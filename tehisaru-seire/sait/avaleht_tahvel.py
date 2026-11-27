@@ -214,8 +214,8 @@ def tahvel(A, vaated, d, vaite_teema, tootus_el_koht):
             f'<details class="tv-r"><summary><span class="tv-t">{e(nimi)}</span>'
             f'<span class="tv-n"><b>{arv}</b><small>{e(sel)}</small></span><span class="tv-k">{kulg}</span>'
             + (f'<span class="tv-ko"><b>{e(el_tel[0])}</b><small>{e(el_tel[1])}</small></span></summary>' if el_tel[0] != "–" else '<span class="tv-ko"><small>–</small></span></summary>')
-            + f'<dl><dt>Kulg</dt><dd>{e(kulg_all)}</dd><dt>Muutus</dt><dd>{muutus}</dd><dt>Väited</dt><dd>{v_html}</dd>'
-            f'<dt>Siht ja reeglid</dt><dd>{siht}</dd><dt>Värskus</dt><dd>{_varskus(kuup, viimane)}</dd></dl>'
+            + f'<dl><dt>Kulg</dt><dd>{e(kulg_all)}</dd><dt>Muutus</dt><dd>{muutus}</dd><dt>Väited meedias</dt><dd>{v_html}</dd>'
+            f'<dt>Siht ja reeglid (eesmärk, mitte tulemus)</dt><dd>{siht}</dd><dt>Värskus</dt><dd>{_varskus(kuup, viimane)}</dd></dl>'
             f'<p class="tv-ava">{menuu(tid, "Ava teema " + nimi + " →")}</p></details>')
 
     sec = f"""
@@ -223,7 +223,7 @@ def tahvel(A, vaated, d, vaite_teema, tootus_el_koht):
   <div class="pn-h"><h2 id="h-teemad"><span class="kys">Mis on iga teema seis?</span> <b>{ARVSONAD[len(R)].capitalize()} teemat, igaüks ühel real</b></h2></div>
   <p class="ps">Teema nimi viib teema lehele. Iga rida on oma skaalal. <span class="tv-lg ee"></span> Eesti, <span class="tv-lg eu"></span> ELi keskmine, <span class="tv-lg siht"></span> siht. Koht ELis on uusima Eurostati aasta kohta.</p>
   <div class="tbl tv-laud"><table><caption class="peidus">Teemade seis</caption>
-  <thead><tr><th scope="col">Teema</th><th scope="col">Praegu</th><th scope="col">Kulg</th><th scope="col">Muutus</th><th scope="col">Koht ELis</th><th scope="col">Väited</th><th scope="col">Siht ja reeglid</th><th scope="col">Värskus</th></tr></thead>
+  <thead><tr><th scope="col">Teema</th><th scope="col">Praegu<small>mõõdetud</small></th><th scope="col">Kulg</th><th scope="col">Muutus</th><th scope="col">Koht ELis</th><th scope="col">Väited<small>meedias, kontrollitud</small></th><th scope="col">Siht ja reeglid<small>eesmärk, mitte tulemus</small></th><th scope="col">Värskus</th></tr></thead>
   <tbody>{"".join(laud)}</tbody></table></div>
   <div class="tv-tel"><div class="tv-pea" aria-hidden="true"><span>Teema</span><span>Praegu</span><span>Kulg</span><span>Koht</span></div>{"".join(tel)}</div>
   <p class="ps tv-riik"><b>Riik ja Eesti:</b> {"; ".join(f'{menuu(tid, nimi)} {e(arv)} {e(sel)}' for tid, nimi, _a, arv, sel, *_r in riik_r)}.</p>

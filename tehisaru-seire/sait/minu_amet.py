@@ -25,6 +25,10 @@ EUROSTAT_URL = "https://ec.europa.eu/eurostat/databrowser/view/lfsq_eisn2/defaul
 AVATUD = ("1", "2", "3", "4")
 ASTE_NIMI = {"4": "aste 4, kõige avatum", "3": "aste 3", "2": "aste 2", "1": "aste 1",
              "minimaalne": "minimaalne kokkupuude", "ei": "ei puutu kokku"}
+# Kust edasi (topelt-teemandi Faas 3, Andrese märkus): sait viitab nõu andjatele, mitte ei anna ise karjäärinõu
+OSKA_URL = "https://uuringud.oska.kutsekoda.ee/uuringud/oska-uldprognoos"
+TK_NOUSTAMINE = "https://www.tootukassa.ee/et/teenused/karjaar-ja-koolitamine/karjaarinoustamine"
+TK_KOONDAMINE = "https://www.tootukassa.ee/et/teenused/toootsingud/koondamise-korral"
 ALUS = "2022"  # sama algusaasta mis Töö lehe hõive võrdlusel
 
 
@@ -154,6 +158,7 @@ def sec_vali(A, am, R):
     <p id="ma-tootajad"></p>
     <p id="ma-ryhm"></p>
     <p id="ma-koond"></p>
+    <p class="ma-edasi"><b>Kust edasi?</b> Millistes valdkondades on töötajaid tulevikus vaja, näitab <a href="{OSKA_URL}">OSKA tööjõuvajaduse prognoos</a>. Töötukassa <a href="{TK_NOUSTAMINE}">karjäärinõustamine</a> on tasuta kõigile, ka töötavale inimesele; koondamise korral vaata <a href="{TK_KOONDAMINE}">Töötukassa juhendit</a>.</p>
     <p class="ps"><a id="ma-link" href="#minu-amet">Link sellele ametile</a></p>
   </article>
   <script type="application/json" id="ma-andmed">{js}</script>
