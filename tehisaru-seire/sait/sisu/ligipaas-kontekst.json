@@ -34,10 +34,10 @@
       "liik": "eelretsenseeritud, väliskatse"
     },
     {
-      "leid": "Klienditoes lahendati AI-abiga tunnis 14% rohkem pöördumisi, kõige rohkem võitsid vähem kogenud töötajad.",
-      "uuring": "Brynjolfsson, Li, Raymond 2023",
-      "url": "https://www.nber.org/papers/w31161",
-      "liik": "väliuuring ettevõttes"
+      "leid": "Klienditoes lahendati AI-abiga tunnis keskmiselt 15% rohkem pöördumisi, kõige rohkem võitsid vähem kogenud töötajad.",
+      "uuring": "Brynjolfsson, Li, Raymond, Quarterly Journal of Economics 2025",
+      "url": "https://doi.org/10.1093/qje/qjae044",
+      "liik": "eelretsenseeritud, loomulik katse ettevõttes"
     },
     {
       "leid": "758 konsultanti: tehisarule sobivates ülesannetes tehti 12% rohkem ja 25% kiiremini, aga tehisarule sobimatus ülesandes andsid AI kasutajad õige lahenduse 19% väiksema tõenäosusega.",

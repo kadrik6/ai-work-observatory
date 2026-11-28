@@ -580,7 +580,7 @@ def test_hangete_loend_on_taielik_ja_head_naited_tulevad_andmetest(A, sait):
     tabel = h.split('class="h-tabel"')[1].split("</table>")[0]
     assert tabel.count("<tr data-hea") == len(L)
     assert tabel.count('data-hea="1"') == sum(r.get("hea") == 3 for r in L)
-    assert f'<b>{sum(r.get("hea") == 3 for r in L)} hanget {len(L)}-st</b>' in h  # h1 (Kadri 11.11.2026, F)
+    assert f'<b>{sum(r.get("hea") == 3 for r in L)} hanget {len(L)}-st vastab kolmele tingimusele</b>' in h  # h1 (Kadri 11.11.2026, F; B10 28.11)
     assert tabel.count("viitenumber") == sum(1 for r in L if not r.get("url"))
 
 
@@ -636,7 +636,7 @@ def test_palkamise_pealkiri_tuleb_andmetest(A, sait):
     # 28.11.2026 (A4, K4): loetakse ainult kehtivaid kuulutusi ja arvud on numbritena
     kuulutusi = sum(1 for f in k for a in f["otsib"]["ametid"] if lehed_uudised._kuulutus_kehtib(a))
     h2 = sait["too.html"].split('id="h-palkamine">')[1].split("</h2>")[0]
-    assert f"({kuulutusi} kuulutust)" in h2 and f"{len(k)} kontrollitud koondajast" in h2
+    assert f"({kuulutusi} kuulutust)" in h2 and "Kontrollitud koondajatest" in h2 and f"{len(k)} kontrollitud koondajast" not in h2
 
 
 def test_uudise_levik_on_valjaannete_arv(A):
@@ -1023,7 +1023,9 @@ def test_neli_vaiteparandust_8_11(sait):
     # 27.11.2026 („Täna“): avalehe h1 on töö kohta; ELi kohad (koos aastaga) on Inimeste ja Ettevõtete real
     assert "hõivatutest" in h1("index.html") and re.search(r"\d+\. 27st · 20\d\d", tekst(_jaotis(sait["index.html"], "teemad")))
     assert "aastaga" not in h1("inimesed.html")
-    assert "küsimus võib erineda" in sait["inimesed.html"] and "küsimus võib erineda" in sait["index.html"]
+    # 28.11.2026: Statistikaamet võrdleb 2025 ja 2026 ise („ühtse metoodika alusel“, IT71), hoiatus „küsimus võib erineda“ kadus
+    assert "Statistikaamet võrdleb" in sait["inimesed.html"] and "Statistikaamet võrdleb ise" in sait["index.html"]
+    assert all("küsimus võib erineda" not in sait[f] and "küsimus võis muutuda" not in sait[f] for f in ("index.html", "inimesed.html", "too.html"))
     # 8.11 õhtu: h1 algab Eestist (läbivaatus P4). 26.11.2026 Kadri: „ei selgu, kas vähendab“ jättis mulje, et mõju pole;
     # uus h1 ütleb mõõdetud mõju (tööalane kasutus, IT71 hõivatud) ja jätab lahtiseks ainult koondamiste põhjuse.
     assert h1("too.html").startswith("Tehisaru muudab Eestis juba tööd")
@@ -1039,7 +1041,7 @@ def test_avalehe_tahvel_numbrid_ja_skaalad(A, sait):
     rida = lambda f: jao.split(f'<th scope="row"><a href="{f}"')[1].split("</tr>")[0]  # noqa: E731
     assert "Iga rida on oma skaalal" in jao and "ELi keskmine" in jao
     assert "Eurostat" in rida("ettevotted.html") and "aastaga ei võrrelda" in rida("ettevotted.html")
-    assert "küsimus võib erineda" in rida("inimesed.html") and "ELi siht 80%" in rida("inimesed.html")
+    assert "Statistikaamet võrdleb ise" in rida("inimesed.html") and "ELi siht 80%" in rida("inimesed.html")
     assert "siht 75%" in rida("ettevotted.html") and 'class="tv-siht"' in rida("ettevotted.html")
     assert "kõrgeim töötus" in rida("too.html") and "põhjust kuunumber ei ütle" in rida("too.html")
     # 27.11.2026: avalik sektor ja hanked on tabeli all real „Riik ja Eesti“ (test_avaleht_on_signaalitahvel)
@@ -1491,7 +1493,7 @@ def test_ai_tooriistade_ligipaas_ettevotete_lehel(sait, A):
     sec = h[h.index('id="ligipaas"'):]
     sec = sec[:sec.index("</section>")]
     assert "Töös: kogumine käib" in sec
-    assert f"{abi.sonaga(len(S), 'seestytlev').capitalize()} kogutud otsusest" in tekst(sec)
+    assert "Kogutud näidetest" in tekst(sec) and "kogutud otsusest" not in tekst(sec)  # B5 28.11.2026: murdu ei tehta
     assert "Näitame arve, mitte osakaale" in sec
     # Riigikontroll 30.05.2025, p 58 käib avaliku sektori kohta: Avaliku sektori lehel (Kadri 14.11.2026)
     assert "33 asutusel puudus asutusesisene kord" not in tekst(sec)
@@ -1528,7 +1530,7 @@ def test_ligipaasu_taust_teised_riigid_ja_uuringud(sait, A):
     assert "direction-001-2025-deepseek" in sec
     assert "süstemaatiline ülevaade" in tekst(sec)
     # sama uuring on Töö lehel 14%; taustaplokk ei tohi näidata teist numbrit
-    assert "tunnis 14% rohkem pöördumisi" in tekst(sec)
+    assert "tunnis keskmiselt 15% rohkem pöördumisi" in tekst(sec)
 
 
 def test_ligipaasu_sundmused_votab_uudised_ja_tagasivaate():
@@ -2196,7 +2198,7 @@ def test_inimesed_on_tahvel_sada_inimest_ja_kasutus_oskused(A, sait):
     tv = _jaotis(h, "tahvel")
     read = _vt_read(tv)
     assert len(read) >= 5 and all(f'id="{a}"' in h for a, _ in read)
-    assert "küsimus võib erineda" in tv and "kontrollimata" in tv
+    assert "ühtne metoodika" in tv
     # Kadri 26.11.2026 (nõrgad numbrid): naabrite kasvu rida (Eurostati aasta vs riiklik järgmine aasta) on tahvlilt maas;
     # tööl kasutamise jagaja on hõivatud ja oskuste rida näitab mõlema allika arvu
     assert "naabrid" not in tv and [k for _, k in read].count("Kui paljud töötajad kasutavad tööl?") == 1

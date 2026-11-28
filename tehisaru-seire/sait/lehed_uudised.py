@@ -41,6 +41,8 @@ ALAMTEEMA = {
 TITLE_ALAM = ' title="Täpsem teema märksõnade järgi; uudis võib olla mitme teema all"'
 
 
+HOIDLAD = ("Zenodo", "Research Square", "OSF Preprints")  # B9 (28.11.2026): hoidla ei ole retsenseeritud kanal
+
 def alamteemad(r):
     """Läbivad täpsemad teemad: pealkirjast; noored ja agendid ka kokkuvõttest (oskused ainult pealkirjast, muidu liiga lai)."""
     pk, kogu = r.get("pealkiri", ""), f'{r.get("pealkiri", "")} {r.get("pohjus", "")} {r.get("arv_tekst", "")}'
@@ -554,13 +556,15 @@ def hanked(A, vaade, vaated=None):
     seis = H.get("seis", {}).get("kuupaev", "")
     viimane_t = max(r["aasta"] for r in aastad)
     poolik = seis[:4] == str(viimane_t) and seis[5:] != "12-31"
-    if max(r["ai_andmed_osakaal"] for r in aastad) >= 1:
-        raise AndmeViga("Hangete pealkiri ütleb „alla 1%“, aga osa on 1% või rohkem")
+    # Läbivaatus 28.11.2026 (B2): „alla 1%“ ütles rohkem kui andmed: valimi 95% vahemik ulatub 1,7%-ni ja osa
+    # leitutest on litsentsihanked. „Umbes 1%“ kehtib, kui klassifikaatori osa on 0,5–1,5%.
+    if not all(0.5 <= r["ai_andmed_osakaal"] < 1.5 for r in aastad if r["aasta"] == viimane_t):
+        raise AndmeViga("Hangete pealkiri ütleb „umbes 1%“, aga viimase aasta osa on alla 0,5% või üle 1,5%")
     V = H["hankimise_viis"]
     kv = {g: 100 - V[g]["ainult_hind_osakaal"] for g in ("ai_andmed", "it_muud", "koik")}
     if not kv["ai_andmed"] > kv["it_muud"]:
         raise AndmeViga("Pealkiri ütleb, et kvaliteeti hinnatakse sagedamini kui teistes IT-hangetes, andmed ei näita seda")
-    kontrolli(vaade, "alla 1%", "sagedamini kui teistes IT-hangetes")
+    kontrolli(vaade, "umbes 1%", "sagedamini kui teistes IT-hangetes")
     K = H["kontsentratsioon"]
     hind = H["hindamine"]
     val = hind["hindamine"]["valitud"]
@@ -787,8 +791,8 @@ def hanked(A, vaade, vaated=None):
     # Kadri 11.11.2026 (ülesehituse kontroll F): head näited (pikk loend) on oma lehel „Riik › Hangete näited“.
     # „Seotud“ rida jäi ära (D): Riigi alamlehtede rida viib samadele lehtedele.
     from abi import alam_h1
-    alam_h1(vaade, "hanked-naited.html", f"Eeskujuks sobib **{n_hea} hanget {len(loend)}-st** ¦ "
-            "hea näide: kvaliteeti hinnati, pakkumusi oli vähemalt kaks ja hange ei katkenud")
+    alam_h1(vaade, "hanked-naited.html", f"**{n_hea} hanget {len(loend)}-st vastab kolmele tingimusele** ¦ "
+            "kvaliteeti hinnati, pakkumusi oli vähemalt kaks ja hange ei katkenud; see kirjeldab hankeprotsessi, mitte hanke tulemust")  # B10 28.11.2026
     # Töölaud (Kadri 19.11.2026 valis näidistest „A ja C koos“): tahvel, kuidas hangitakse, head näited, siis plokid kokkupandult.
     import datetime
     import hanked_tahvel as ht
@@ -857,6 +861,8 @@ def uuringud_too(A):
     for i, (g, nimi) in enumerate(grupid):
         read = alates_aastast(P, TSIT_ALATES) if g == "alates" else [r for r in P["tood"] if r["grupp"] == g]
         if g == "uusimad":
+            # Läbivaatus 28.11.2026 (B9): avalikud hoidlad (Zenodo, Research Square, OSF) ei hinda sisu; neid soovituste alla ei panda
+            read = [r for r in read if not any(h in (r.get("kanal") or "") for h in HOIDLAD)]
             read.sort(key=lambda r: r["avaldatud"], reverse=True)
         elif g == "eesti":
             read.sort(key=lambda r: (r["avaldatud"], r["viiteid"]), reverse=True)
@@ -869,7 +875,7 @@ def uuringud_too(A):
         osad.append(f'<div role="tabpanel" id="pub-{g}" aria-labelledby="tab-{g}"{"" if i == 0 else " hidden"}>{tbl_div("-2 1:6.4em")}<table data-piir><thead><tr><th scope="col">Avaldatud</th><th scope="col" class="v">Tsiteeritud</th><th scope="col">Publikatsioon ja kanal</th></tr></thead><tbody>{li}</tbody></table></div></div>')
     sec_t = f"""
 <section class="pn sp12" id="publikatsioonid" aria-labelledby="h-publikatsioonid">
-  <div class="pn-h"><h2 id="h-publikatsioonid"><span class="kys">Mida tasub lugeda?</span> <b>Uusimad ja enim tsiteeritud tööd</b></h2></div>
+  <div class="pn-h"><h2 id="h-publikatsioonid"><span class="kys">Mida tasub lugeda?</span> <b>Enim tsiteeritud ja uusimad tööd</b> ¦ Uusimaid pole veel keegi tsiteerinud; avalike hoidlate (Zenodo, Research Square, OSF) käsikirjad on välja jäetud.</h2></div>
   <div class="p-tabs" role="tablist" aria-label="Publikatsioonide valik">{"".join(nupud)}</div>
   <p class="ps">Tsiteeringud: {a(OPENALEX_URL, "OpenAlex")}, seisuga {kp(P["meta"]["aeg"][:10])}.</p>
   {"".join(osad)}
@@ -995,7 +1001,7 @@ def palkamine(A):
             selgitused.append(f'<li><b>{e(f)}</b>: {e(x["kaotatud_tekst"])}</li>')
     # Andmepealkirjas on arvud numbritega, kui neid on mitu (läbivaatus 28.11.2026, leid K4)
     n_k = len(kontrollitud)
-    h2 = f'{n_k} kontrollitud koondajast'
+    h2 = 'Kontrollitud koondajatest'  # B5 (28.11.2026): kogutud loendist murdu ei tehta
     sama_t = (f"; {len(sama)} neist samasse ametiliiki, mida koondab" if sama else "; mitte ükski samasse ametiliiki, mida koondab")
     return f"""
 <div class="g12">
