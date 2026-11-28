@@ -1079,19 +1079,22 @@ def toopakkumised(A):
         kat_l = a(p["ametivaldkond_url"], "portaali kategooriad") if p.get("ametivaldkond_url") else (a(alus.split(" ")[0], "CV.ee kaudu") if alus else "")
         kus_l = a(p["asukoht_url"], "portaali asukohad") if p.get("asukoht_url") else (a(alus.split(" ")[0], "CV.ee kaudu") if alus else "")
 
-        def kolm(fookus=0, vk=None, valitav=()):
-            """Kolm veergu. vk = valitud valdkond (Kadri 11.11.2026: linnad ja tööandjad valdkonna järgi).
-            valitav = valdkonnad, mille tulbal klõpsates näeb selle valdkonna linnu ja tööandjaid."""
+        def valdkonna_veerg(valitav=()):
+            """Valdkonna graafik. Valdkonna filtriga (valitav) on graafik lehel üks kord ja valitud tulba märgib sait.js;
+            enne oli sama graafik iga valdkonna vaates uuesti (läbivaatus 28.11.2026, ring 2, O4)."""
+            if valitav:
+                g = klikitav(lihtribad_v(valdkonnad(p), None), valitav, "")
+                vihje = ('klõpsa valdkonnal, et filtreerida <button type="button" class="tp-koik" data-vk="" hidden>kõik valdkonnad</button>')
+                return f'<div><p class="gt">Mis ametivaldkonnas</p><p class="ps">{kat_l}, 12 suuremat; {vihje}</p>{g}</div>'
+            return f'<div><p class="gt">Mis ametivaldkonnas</p><p class="ps">{kat_l}, 12 suuremat</p>{ribad(valdkonnad(p))}</div>'
+
+        def kolm(vk=None, valitav=()):
+            """Kolm veergu: valdkond, linnad, tööandjad. vk = valitud valdkond (Kadri 11.11.2026: linnad ja tööandjad
+            valdkonna järgi). Filtriga vaates (vk või valitav) tuleb ainult linnade ja tööandjate osa."""
             linn_v = vk.get("linnad") if vk else (linn or mk)
             top_v = vk.get("tooandjad") if vk else top
             kelle = f', valdkonnas {e(vk["nimi"].lower())}' if vk else ""
-            if valitav:
-                g = klikitav(lihtribad_v(valdkonnad(p), vk["nimi"] if vk else None), valitav, vk["nimi"] if vk else "")
-                vihje = (f'<button type="button" class="tp-koik" data-vk="">kõik valdkonnad</button>' if vk
-                         else "klõpsa valdkonnal, et filtreerida")
-                veerud = [f'<div><p class="gt">Mis ametivaldkonnas</p><p class="ps">{kat_l}, 12 suuremat; {vihje}</p>{g}</div>']
-            else:
-                veerud = [f'<div><p class="gt">Mis ametivaldkonnas</p><p class="ps">{kat_l}, 12 suuremat</p>{ribad(valdkonnad(p)) if not vk else lihtribad_v(valdkonnad(p), vk["nimi"])}</div>']
+            veerud = [] if (vk or valitav) else [valdkonna_veerg()]
             if linn_v:
                 kt = ("; " + ", ".join(f'{e(r["nimi"]).lower()} {_arvt(r["arv"])}' for r in kaug)) if kaug and not vk else ""
                 veerud.append(f'<div><p class="gt">Kus: linnad{kelle}</p><p class="ps">{kus_l}{kt}</p>{ribad(linn_v, 10)}</div>')
@@ -1099,7 +1102,7 @@ def toopakkumised(A):
                 veerud.append(f'<div><p class="gt">Kes: enim kuulutusi avaldanud tööandjad{kelle}</p><p class="ps">{a(p["top_tooandjad_url"], "portaali tööandjad")}, 12 suuremat</p>{lyhenda(ribad(top_v))}</div>')
             else:
                 veerud.append(f'<div><p class="gt">Kes: tööandjad</p><p class="ps">{e(p.get("top_tooandjad_pohjus") or "Tööandjate arve ei õnnestunud lugeda.")}</p></div>')
-            return f'<div class="tp-kolm">{"".join(veerud)}</div>'
+            return "".join(veerud) if (vk or valitav) else f'<div class="tp-kolm">{"".join(veerud)}</div>'
 
         def lihtribad_v(read, nimi):
             read = read[:12]
@@ -1129,9 +1132,9 @@ def toopakkumised(A):
         if VK:
             vn = [v["nimi"] for v in VK]
             vk_kp = f' ({kp(p["valdkonniti_kuupaev"])})' if p.get("valdkonniti_kuupaev") else ""
-            sisu_ = (f'<div data-vk-sisu="">{kolm(valitav=vn)}</div>'
-                     + "".join(f'<div data-vk-sisu="{e(v["nimi"])}" hidden>{kolm(vk=v, valitav=vn)}</div>' for v in VK)
-                     + f'<p class="ps">Valdkonna linnad ja tööandjad on loetud kuulutustest{vk_kp}: üks kuulutus võib olla mitmes valdkonnas.</p>')
+            sisu_ = (f'<div class="tp-kolm">{valdkonna_veerg(valitav=vn)}<div class="tp-osa" data-vk-sisu="">{kolm(valitav=vn)}</div>'
+                     + "".join(f'<div class="tp-osa" data-vk-sisu="{e(v["nimi"])}" hidden>{kolm(vk=v, valitav=vn)}</div>' for v in VK)
+                     + f'</div><p class="ps">Valdkonna linnad ja tööandjad on loetud kuulutustest{vk_kp}: üks kuulutus võib olla mitmes valdkonnas.</p>')
         else:
             sisu_ = kolm()
         if p.get("jaotuse_kuulutusi"):

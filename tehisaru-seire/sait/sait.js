@@ -305,22 +305,30 @@
     // Tööportaalide valdkonna filter (Kadri 11.11.2026): klõps valdkonna tulbal näitab selle valdkonna linnu ja
     // tööandjaid; valitud tulba uus klõps või „kõik valdkonnad“ viib tagasi.
     document.querySelectorAll('[role="tabpanel"]').forEach(function (paneel) {
-      var vaated = paneel.querySelectorAll('[data-vk-sisu]');
+      // Ainult lähim sakk: portaalide sakid on teise saki sees ja topeltsidumine tühistaks klõpsu
+      var vaated = Array.prototype.filter.call(paneel.querySelectorAll('[data-vk-sisu]'), function (d) {
+        return d.closest('[role="tabpanel"]') === paneel;
+      });
       if (!vaated.length) return;
+      // Valdkonna graafik on lehel üks kord (28.11.2026); valitud tulp ja „kõik valdkonnad“ nupp muutuvad siin
       function vali(v) {
         vaated.forEach(function (d) { d.hidden = d.getAttribute('data-vk-sisu') !== v; });
+        paneel.querySelectorAll('.tp-vk [data-vk]').forEach(function (t) {
+          var on = !!v && t.getAttribute('data-vk') === v;
+          t.setAttribute('aria-pressed', on ? 'true' : 'false');
+          t.classList.toggle('fookus', on);
+        });
+        paneel.querySelectorAll('.tp-koik').forEach(function (k) { k.hidden = !v; });
       }
       paneel.querySelectorAll('[data-vk]').forEach(function (b) {
         function vajuta() {
           var v = b.getAttribute('data-vk');
           if (v && b.getAttribute('aria-pressed') === 'true') v = '';
           vali(v);
-          var uus = paneel.querySelector('[data-vk-sisu="' + (window.CSS && CSS.escape ? CSS.escape(v) : v) + '"] [data-vk="' + (window.CSS && CSS.escape ? CSS.escape(b.getAttribute('data-vk')) : b.getAttribute('data-vk')) + '"]');
-          if (uus && uus !== b && document.activeElement === b) uus.focus();
         }
         b.addEventListener('click', vajuta);
         if (b.tagName !== 'BUTTON') b.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); vajuta(); }
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); b.click(); }
         });
       });
     });
@@ -562,7 +570,7 @@
     var paarid = [
       ['teema', '.u-f[aria-label="Vali teema"] button[data-f]', 'data-f'],
       ['ruhm', 'button[data-r]', 'data-r'],
-      ['valdkond', '[data-vk-sisu=""] .tp-vk [data-vk]', 'data-vk'],
+      ['valdkond', '.tp-vk [data-vk], .tp-koik', 'data-vk'],
       ['liik', '.ek-f[data-k="liik"] button[data-v]', 'data-v'],
       ['kes', '.ek-f[data-k="kes"] button[data-v]', 'data-v'],
       ['uksus', '.ek-f[data-k="uksus"] button[data-v]', 'data-v'],
@@ -570,7 +578,8 @@
     ];
     paarid.forEach(function (p) {
       var nupud = document.querySelectorAll(p[1]);
-      nupud.forEach(function (b) { b.addEventListener('click', function () { if (!window.seireAnkurAvab) sea(p[0], b.getAttribute(p[2]), b); }); });
+      // Valdkonna tulba teine klõps tühistab valiku (aria-pressed="false"): siis kaob see ka aadressist
+      nupud.forEach(function (b) { b.addEventListener('click', function () { if (!window.seireAnkurAvab) sea(p[0], p[0] === 'valdkond' && b.getAttribute('aria-pressed') === 'false' ? '' : b.getAttribute(p[2]), b); }); });
       var v = q.get(p[0]);
       if (v) nupud.forEach(function (b) {
         if (b.getAttribute(p[2]) !== v) return;

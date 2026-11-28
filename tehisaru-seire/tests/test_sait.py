@@ -1511,7 +1511,7 @@ def test_ligipaasu_taust_teised_riigid_ja_uuringud(sait, A):
     leht = {"ligipaas-riigid": _jaotis(sait["avalik-sektor.html"], "ametnikud"), "ligipaas-uuringud": _jaotis(sait["ettevotted.html"], "kasu")}
     sec = leht["ligipaas-riigid"] + leht["ligipaas-uuringud"]
     for plokk, read, pk in [("ligipaas-riigid", K["riigid"], "Soome, Holland, Ühendkuningriik ja USA lubavad ametnikel tehisaru kasutada tingimustega"),
-                            ("ligipaas-uuringud", K["uuringud"], "Kasu on päris, aga mitte igas ülesandes")]:
+                            ("ligipaas-uuringud", K["uuringud"], "Kasu on tegelik, aga mitte igas ülesandes")]:  # 28.11 K2
         osa = leht[plokk]
         pk_osa = osa
         osa = osa[osa.index(f'id="{plokk}"'):]
@@ -1633,7 +1633,9 @@ def test_teemalehel_ainult_oma_reegel_ja_uuringud_ei_kordu(sait):
     """Kadri 11.11.2026 („kõigiga nõus“): teemalehel üks reegel, tähtajad ühes kohas; uuringud ei kordu."""
     for f in ("inimesed.html", "ettevotted.html", "too.html", "avalik-sektor.html", "hanked.html"):
         r = re.search(r'<section class="pn" id="t-reeglid".*?</section>', sait[f], re.S).group(0)
-        assert r.count("<li>") == 1, f
+        # 28.11.2026 (ring 2, O3, Kadri „Jah, kõik soovitused“): avalikule sektorile kaks reeglit, sest kirjaoskuse
+        # kohustus kehtib asutustele juba ja suure riskiga reegel (avalikud teenused) tuleb 2027
+        assert r.count("<li>") == (2 if f == "avalik-sektor.html" else 1), f
         assert 'href="tehisaru-maarus.html#tahtajad"' in r, f
     inim = re.search(r'<section class="pn" id="t-uuringud".*?</section>', sait["inimesed.html"], re.S).group(0)
     assert inim.count("<li>") == 1 and "GDS" not in inim and "veel pole" not in inim
@@ -1849,15 +1851,29 @@ def test_tooportaalide_valdkonna_filter(A):
     cv["valdkonniti"][0]["tooandjad"].append({"nimi": "Siseministeeriumi infotehnoloogia- ja arenduskeskus", "arv": 2})
     h = lehed_uudised.toopakkumised(B)
     # Kadri 11.11.2026: eraldi nupurida raiskas ruumi; valdkonna tulp on ise filter
-    assert "u-f tp-vk" not in h and "ek-f-silt" not in h.split('data-vk-sisu=""')[1].split("</div>")[0]
-    vaikimisi = h[h.index('data-vk-sisu=""'):h.index(f'data-vk-sisu="{v0}"')]
-    assert re.findall(r'data-vk="([^"]*)" role="button"', vaikimisi) == [v0]  # tundmatu valdkond jääb välja
-    assert 'aria-pressed="true"' not in vaikimisi and "klõpsa valdkonnal" in vaikimisi
-    osa = h[h.index(f'data-vk-sisu="{v0}" hidden'):]
+    cv_osa = h[h.index('id="tp-cvee"'):]
+    cv_osa = cv_osa[:cv_osa.index('role="tabpanel"', 20) if 'role="tabpanel"' in cv_osa[20:] else len(cv_osa)]
+    assert "u-f tp-vk" not in h and "ek-f-silt" not in cv_osa
+    # 28.11.2026 (ring 2, O4): valdkonna graafik on portaali sakis üks kord, mitte iga valdkonna vaates uuesti;
+    # valitud tulba ja „kõik valdkonnad“ nupu muudab sait.js
+    assert cv_osa.count('class="ribad lihtne tp-vk"') == 1 and cv_osa.count("Mis ametivaldkonnas") == 1
+    graafik = cv_osa[:cv_osa.index('data-vk-sisu=""')]
+    assert re.findall(r'data-vk="([^"]*)" role="button"', graafik) == [v0]  # tundmatu valdkond jääb välja
+    assert 'aria-pressed="true"' not in graafik and "klõpsa valdkonnal" in graafik
+    assert '<button type="button" class="tp-koik" data-vk="" hidden>kõik valdkonnad</button>' in graafik
+    osa = cv_osa[cv_osa.index(f'data-vk-sisu="{v0}" hidden'):]
     osa = osa[:osa.index('data-vk-sisu', 20) if 'data-vk-sisu' in osa[20:] else len(osa)]
-    assert "Narva" in osa and "Firma OÜ" in osa and f"valdkonnas {v0.lower()}" in osa
-    assert re.search(r'<div class="rida fookus tp-v" data-vk="' + re.escape(v0) + '" role="button" tabindex="0" aria-pressed="true"', osa)
-    assert '<button type="button" class="tp-koik" data-vk="">kõik valdkonnad</button>' in osa
+    assert "Narva" in osa and "Firma OÜ" in osa and f"valdkonnas {v0.lower()}" in osa and "tp-vk" not in osa
+    js = (JUUR / "sait" / "sait.js").read_text(encoding="utf-8")
+    assert "t.classList.toggle('fookus', on)" in js and "k.hidden = !v" in js
+    # portaalide sakid on teise saki sees: filter seotakse ainult lähima sakiga, muidu tühistab teine sidumine klõpsu
+    # (leitud Playwrighti klõpsukontrollis 28.11.2026); tulba teine klõps ja „kõik valdkonnad“ eemaldavad valiku aadressist
+    assert "d.closest('[role=\"tabpanel\"]') === paneel" in js
+    # display: contents ei tohi peidetud valdkonna plokki nähtavaks teha (Playwright 28.11.2026: kõik 12 plokki paistsid)
+    css = (JUUR / "sait" / "stiil.css").read_text(encoding="utf-8")
+    assert ".tp-kolm > .tp-osa:not([hidden]) { display: contents; }" in css
+    assert ".tp-kolm > .tp-osa { display: contents" not in css
+    assert "'.tp-vk [data-vk], .tp-koik'" in js and "p[0] === 'valdkond' && b.getAttribute('aria-pressed') === 'false'" in js
     # Kadri 11.11.2026: pikk nimi lühendina, täisnimi hõljutades
     assert '<abbr title="Siseministeeriumi infotehnoloogia- ja arenduskeskus">SMIT</abbr>' in osa
 
@@ -2857,3 +2873,36 @@ def test_reeglite_vastus_nimetab_jargmise_tahtaja():
     j = {"nimi": "Suure riskiga kasutus", "kuupaev": "2027-12-02"}
     assert teemamall._reeglite_vastus(0, 1, j) == "Suure riskiga kasutus: kehtib alates " + komponendid.kp("2027-12-02")
     assert teemamall._reeglite_vastus(2, 1, j) == "Kaks reeglit on juba jõus ja üks reegel jõustub hiljem"
+
+
+# ---- Läbivaatus, ring 2, 28.11.2026 (dokument CZuTFxTDvSZ6Y1oCru976L; Kadri valis „Jah, kõik soovitused“) ----
+
+def test_ring2_teemalehed(sait):
+    """Inimesed, Ettevõtted, Avalik sektor: üks number ühe raamiga, aasta pealkirjas, ilma sisekoodideta."""
+    av = sait["avalik-sektor.html"]
+    r = re.search(r'<section class="pn" id="t-reeglid".*?</section>', av, re.S).group(0)
+    assert "tehisaru kirjaoskus" in tekst(r) and "Suure riskiga kasutus" in tekst(r)  # A1
+    assert "48-st puudus kord" not in tekst(av) and "oli oma kord" in tekst(_jaotis(av, "asutused"))  # A2
+    assert av.count("Kus uuendus") == 1 and "Kus uuendused pidama jäävad" not in av  # B7
+    assert "„piiratud võimalustega enamus“" in av  # K7
+    ev = sait["ettevotted.html"]
+    juht = tekst(ev.split("</h1>")[1][:1500])
+    assert "retsenseerimata" in juht and "Eesti andmetel on tehisaru seotud" not in ev  # A4
+    assert "aeglasem" in _jaotis(ev, "tahvel") and "% ajakulu" not in ev  # A5
+    assert "Soomest, Rootsist ja Taanist" in ev and "Soome, Rootsi, Taani ja Norra" in tekst(_jaotis(ev, "pohjamaad"))  # B5/O2
+    assert "Kas Eesti on Põhjamaade tasemel?" in ev and "Kus jääb Eesti Põhjamaadest maha?" not in ev  # B6
+    assert "Kasu on päris" not in ev and any(f"skaalal „{t}“" in ev for t in ("piisav", "suurepärane", "ebapiisav"))  # K2, K6
+    inim = sait["inimesed.html"]
+    main = tekst(re.sub(r"<script.*?</script>", "", inim.split("<main")[1].split("</main>")[0], flags=re.S))
+    assert not re.search(r"\bC\d\b", main)  # B4
+    assert re.search(r"\d{4}\. aastal kasutas tehisaru \d+, ELis \d+", tekst(_jaotis(inim, "sada")))  # B1
+    h1 = tekst(re.search(r"<h1>(.*?)</h1>", inim, re.S).group(1))
+    assert h1.startswith("Eestis kasutab tehisaru") and re.search(r"\d+,\d% 16–74-aastastest", h1)  # K1
+    assert "selle järgi oli Eesti" not in inim  # B2
+
+
+def test_tooportaalide_valdkonna_graafik_uks_kord(sait):
+    """O4 (ring 2): valdkonna graafik on iga portaali sakis üks kord (enne 27 korda Töö lehel)."""
+    osa = _jaotis(sait["too.html"], "toopakkumised")
+    sakke = osa.count('role="tabpanel"')
+    assert osa.count("Mis ametivaldkonnas") == sakke
