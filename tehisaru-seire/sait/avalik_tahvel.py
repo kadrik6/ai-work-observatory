@@ -202,7 +202,7 @@ def sec_asutused(D):
     hoiatus = O["oskus-arendus"]["markus"]
     return f"""
 <section class="jaotis" id="asutused" aria-labelledby="h-asutused">
-  <header><h2 id="h-asutused"><span class="kys">Kas tehisaru kasutus on asutustes korraldatud?</span> <b>{kr} asutust {n}-st kasutas tehisaru valmislahendusi ilma oma korrata</b> ¦ töötajad tahavad kõige rohkem õppida just kasutuselevõttu</h2>
+  <header><h2 id="h-asutused"><span class="kys">Kas tehisaru kasutus on asutustes korraldatud?</span> <b>{k} asutusest, kes kasutas tehisaru valmislahendusi, oli oma kord {k - kr}-l</b> ¦ töötajad tahavad kõige rohkem õppida just kasutuselevõttu</h2>
   <p class="alam">Riigikontrolli küsitlus {rk["aasta"]}: vastas {n} ministeeriumi ja suuremat asutust. Üks ruut on üks asutus.</p></header>
   <div class="av-kaks">
     <div><div class="av-qq" role="img" aria-label="{n} asutust: {kr} kasutas ilma korrata, {k - kr} korraga, {n - k} ei kasutanud">{ruudud}</div>

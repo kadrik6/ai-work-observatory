@@ -2086,3 +2086,6 @@ html[data-t] main[data-teema="uudised"] > .pea + .lehel-rida { margin-top: 6px; 
 .minu-amet-l { margin: 4px 0 8px; } .minu-amet-l a { font-weight: 600; color: var(--signal); }
 .tv-laud th small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-3); letter-spacing: 0; }
 .ma-edasi { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid var(--border); }
+
+/* Tööportaalide valdkonna filter (28.11.2026): linnade ja tööandjate osa on sama ruudustiku sees kui valdkonna graafik */
+.tp-kolm > .tp-osa:not([hidden]) { display: contents; }  /* :not([hidden]): muidu kirjutab display üle peitmise */

@@ -78,7 +78,7 @@ def read(D):
              all=f'hanget {u["aasta"]}, {pr(u["ai_andmed_osakaal"])}% kõigist; seisuga {kp(D.seis)}',
              pilt=jaotusriba([("s", n_ai / u["ai_andmed"] * 100), ("m", n_and / u["ai_andmed"] * 100)], f"{n_ai} tehisaru, {n_and} andmed"),
              mrk=(f'Tehisaru {n_ai}, andmed {n_and}. Hanked leidis klassifikaator: täpsus {pr(tul["tapsus"] * 100, 0)}%, saagis {pr(tul["saagis"] * 100, 0)}% '
-                  f'(<a href="#tapsus">test</a>), seega osa leitud hankeid ei ole tehisaru- ega andmehanked ja osa jääb leidmata. '
+                  f'(<a href="#tapsus">test</a>; esialgne, mõõdetud tehisaru tehtud märgendite vastu), seega osa leitud hankeid ei ole tehisaru- ega andmehanked ja osa jääb leidmata. '
                   "Aastaid ei võrrelda enne klassifikaatori uuendust."),
              liik="arvutatud", allikas="Riigihangete register", kuup=kp(D.seis)),
         dict(kys="Kas hinnatakse ka kvaliteeti?", ank="kuidas", ava="Vaata, kuidas hangitakse", sona=tt.sona_osa(kv["ai_andmed"]) + " hangetest",

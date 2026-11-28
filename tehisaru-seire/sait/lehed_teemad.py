@@ -62,7 +62,7 @@ def inimesed(A, vaade, vaated=None):
     if th["aasta"] != too["aasta"]:
         raise AndmeViga("Inimeste leht: hõivatute ja kõigi 16–74-aastaste tööalane kasutus on eri aastast")
     # Kasutuse lehe pealkiri räägib ainult sellest, mis sellel lehel on (Kadri 6.11.2026 22:27, ettepanek 5)
-    kontrolli(vaade, f"tööl kasutab seda {pr(too['vaartus'])}% kõigist 16–74-aastastest")
+    # 28.11.2026 (ring 2, B2): tööalane kasutus on lead'is hõivatutest ja tuleb andmetest (vt `lead` allpool)
 
     # Aasta jooksul: 2025 Eurostat → 2026 riiklik number, ainult kataloogi järgi sama mõõdikuga riigid
     paarid = []
@@ -150,7 +150,7 @@ def inimesed(A, vaade, vaated=None):
     sec_too = f"""
 <section class="jaotis" id="tool" aria-labelledby="h-tool">
   <header>
-    <h2 id="h-tool">Tööl kasutab tehisaru <b>{pr(th["vaartus"])}% Eesti hõivatutest</b> ({th["aasta"]}); kõigist 16–74-aastastest {pr(too["vaartus"])}%, selle järgi oli Eesti ELis {y}. aastal {k_too}. kohal</h2>
+    <h2 id="h-tool">Tööl kasutab tehisaru <b>{pr(th["vaartus"])}% Eesti hõivatutest</b> ({th["aasta"]}) ¦ Kõigist 16–74-aastastest {pr(too["vaartus"])}%. ELiga võrreldakse seda alust: {y}. aastal oli Eesti {pr(andmed.leia(A, TOO, "EE", y)["vaartus"])}%-ga {k_too}. kohal (EL {pr(eu_too["vaartus"])}%).</h2>
     <p class="alam">Hõivatute osakaal on {a(th["url"], "Statistikaameti tabelist IT71")} (rühm „Hõivatud“){f"; aasta varem {pr(th0['vaartus'])}%" if th0 else ""}. Riike võrreldakse kõigi 16–74-aastaste alusel (ka töötud, õpilased ja pensionärid), sest Eurostati võrdlusalus on selline.</p>
   </header>
   <div class="kaks">
@@ -239,9 +239,9 @@ def inimesed(A, vaade, vaated=None):
       {allikarida([("Eurostat, isoc_ai_iaiuxr", EUROSTAT.format("isoc_ai_iaiuxr"), "uuendatud " + kp(m_os["allikas_uuendas"]))])}
     </figure>
     <div class="kulg">
-      {vastavus("osaliselt", f"Sama küsitluse kohta annab Statistikaamet {y}. aastaks {pr(it72['vaartus'])}%, peaaegu kolm korda rohkem kui Eurostat. Põhjus on {e(c6['staatus'])} (lahknevus C6).")}
+      {vastavus("osaliselt", f"Sama küsitluse kohta annab Statistikaamet {y}. aastaks {pr(it72['vaartus'])}%, peaaegu kolm korda rohkem kui Eurostat. Tõenäoline põhjus: Statistikaameti tabelis võib üks inimene olla mitme põhjuse all (põhjuste osakaalud annavad kokku rohkem, kui on mittekasutajaid), Eurostatis ühe all. Statistikaamet pole seda veel kinnitanud.")}
       {faktid([
-          ("Lahknevus C6", "risk", f'Statistikaameti tabelis IT72 võib üks inimene olla mitme põhjuse all, Eurostatis ühe all. Riikide võrdluseks kasuta Eurostati, Eesti muutuse jaoks ainult Statistikaameti numbreid ({a(it72["url"], "IT72")}). ' + link(vaated, "kas-tosi", "Kõik lahknevused", "lahknevused") + "."),
+          ("Kaks allikat", "risk", f'Riikide võrdluseks kasuta Eurostati, Eesti muutuse jaoks ainult Statistikaameti numbreid ({a(it72["url"], "IT72")}). ' + link(vaated, "kas-tosi", "Kõik lahknevused", "lahknevused") + "."),
           ("Muutus", "", f'Statistikaameti järgi langes „puudus oskus“ {pr(it72["vaartus"])}%-lt {pr(it72_uus["vaartus"])}%-le ({y} → {y + 1}). {e(p_langus["reegel"].split(". ", 1)[1] if ". " in p_langus["reegel"] else "")}'),
           ("Väide", "risk", f'Statistikaameti uudis ütles, et tehisarust mitteteadlikke oli mittekasutajate seas 1,4%. Tegelikult on see 1,4% kõigist 16–74-aastastest, mittekasutajatest umbes 5% ({a(vaide["url"], "Statistikaamet, " + kp(vaide["kuupaev"]))}).'),
       ])}
@@ -258,7 +258,9 @@ def inimesed(A, vaade, vaated=None):
 
     if too["aasta"] != too25["aasta"] + 1:
         raise AndmeViga("Tööalase kasutuse muutus eeldab kahte järjestikust võrreldavat aastat")
-    lead = (f"Kasutajaid on aastaga {pr(kasv / ee25['vaartus'] * 100, 0)}% rohkem, kui {ee['aasta']}. aasta küsimus on sama mis {y}. aastal; seda pole veel kontrollitud.")
+    # 28.11.2026 (ring 2, B2): tööalane kasutus on hõivatutest nagu Töö lehel; arv tuleb andmetest, mitte vaated.json-ist
+    lead = (f"Tööl kasutab seda {pr(th['vaartus'])}% hõivatutest ({th['aasta']}). "
+            f"Kasutajaid on aastaga {pr(kasv / ee25['vaartus'] * 100, 0)}% rohkem, kui {ee['aasta']}. aasta küsimus on sama mis {y}. aastal; seda pole veel kontrollitud.")
     # Teemamall A (Kadri 8.11.2026, Töö järel teine teema)
     import teemamall as tm
     from lehed_ulevaade import vaite_teema
@@ -319,8 +321,8 @@ def inimesed(A, vaade, vaated=None):
              liik="mõõdetud", allikas="Eurostat isoc_sk_dskl_i21", kuup=str(ds["aasta"])),
         dict(kys="Kui paljusid takistab oskuste puudus?", ank="ei-oska", ava="Ava riikide võrdlus", sona=tt.sona_osa(J_OS["ee"]),
              arv=f'{pr(J_OS["ee"])}%', all=f'{y}, Eurostat; Statistikaameti järgi {pr(it72["vaartus"])}%',
-             pilt=ribarida(J_OS), mrk=(f'Kaks allikat, kaks arvu: Eurostatis on inimene ühe põhjuse all, Statistikaameti tabelis võib olla mitme all '
-                                       f'(lahknevus C6). Riikide võrdluses kasutatakse Eurostati: ELis {J_OS["koht"]}. väikseim, EL {pr(J_OS["eu"])}%.'),
+             pilt=ribarida(J_OS), mrk=(f'Kaks allikat, kaks arvu: Eurostatis on inimene ühe põhjuse all, Statistikaameti tabelis võib olla mitme all, '
+                                       f'seepärast arve ei võrrelda. Riikide võrdluses kasutatakse Eurostati: ELis {J_OS["koht"]}. väikseim, EL {pr(J_OS["eu"])}%.'),
              liik="mõõdetud", allikas="Eurostat isoc_ai_iaiuxr", kuup=str(y)),
     ]
     vv = [v for v in A["vaited"] if vaite_teema(v) == "inimesed"]
@@ -342,7 +344,7 @@ def inimesed(A, vaade, vaated=None):
     sec_sada = f"""
 <section class="jaotis" id="sada" aria-labelledby="h-sada">
   <header>
-    <h2 id="h-sada"><span class="kys">Kui sada 16–74-aastast Eesti elanikku ritta panna?</span> <b>{pr(k_ee, 0)} kasutas tehisaru, ELis {pr(k_eu, 0)}</b></h2>
+    <h2 id="h-sada"><span class="kys">Kui sada 16–74-aastast Eesti elanikku ritta panna?</span> <b>{y}. aastal kasutas tehisaru {pr(k_ee, 0)}, ELis {pr(k_eu, 0)}</b></h2>
     <p class="alam">Üks ruut on 1% 16–74-aastastest, {y}, Eurostat. Kõik neli rühma on samast küsitlusest, seepärast saab need ühte pilti panna. Uusim Eesti number ({ee["aasta"]}: {tt.p1(ee["vaartus"])}%) on tahvlil.</p>
   </header>
   <div class="tt-wpaar">{vah("Eesti", k_ee, r_ee)}{vah("ELi keskmine", k_eu, r_eu)}</div>
@@ -371,7 +373,7 @@ def inimesed(A, vaade, vaated=None):
     uks = tt.uksikasjad([
         ("andmed", "Kus on Eesti ELis?", "kaart, järjestus, kasv aastaga, tööalane kasutus", sec_andmed),
         ("digi", "Kas digioskused paranevad?", "riigid 2023 → " + str(ds["aasta"]) + ", ELi siht", lisa_sihid(A, sec_digi, "digi", *SIHI_TEEMA["inimesed"])),
-        ("ei-oska", "Kui paljusid takistab oskuste puudus?", "ELi riigid, lahknevus C6", sec_os),
+        ("ei-oska", "Kui paljusid takistab oskuste puudus?", "ELi riigid, Statistikaameti number ja muutus", sec_os),
         ("lopp", "Uuringud, väited, reeglid ja allikad", f'{len(vv)} {"väide" if len(vv) == 1 else "väidet"} · {len(reeglid)} reegel · 3 allikat',
          tm.teema_lopp(t_uuringud, t_vaited, t_reeglid, t_allikad)),
     ])
@@ -928,8 +930,8 @@ def avalik_sektor(A, vaade, vaated=None):
     sec_kiirus = f"""
 <section class="jaotis" id="kiirused" aria-labelledby="h-kiirused">
   <header>
-    <h2 id="h-kiirused">OECD jagab {kokku} asutust kolme rühma: <b>{kl[1]["vaartus"]} kuulub rühma „piiratud enamus“</b>, {kl[0]["vaartus"]} eestvedajad ja {kl[2]["vaartus"]} väikesed katsetajad</h2>
-    <p class="alam">Rühmad tulevad asutuste vastuste sarnasusest (k-keskmiste klasterdus). Iga rühm vajab OECD hinnangul eri tuge: eestvedajaid kasutada eeskujuna, väikeseid toetada ja piiratud enamusel avada võimalused.</p>
+    <h2 id="h-kiirused">OECD jagab {kokku} asutust kolme rühma: <b>{kl[1]["vaartus"]} kuulub rühma „piiratud võimalustega enamus“</b>, {kl[0]["vaartus"]} eestvedajad ja {kl[2]["vaartus"]} väikesed katsetajad</h2>
+    <p class="alam">Rühmad tulevad asutuste vastuste sarnasusest (k-keskmiste klasterdus). Iga rühm vajab OECD hinnangul eri tuge: eestvedajaid kasutada eeskujuna, väikeseid toetada ja piiratud võimalustega enamusel avada võimalused.</p>
   </header>
   <figure aria-labelledby="g-kiirused">
     <figcaption><span class="gt" id="g-kiirused">Asutused OECD rühmade kaupa, asutuste arv</span></figcaption>
@@ -949,14 +951,15 @@ def avalik_sektor(A, vaade, vaated=None):
   {allikarida([("OECD (2026)", OECD_URL, "7. peatükk")])}
 </section>"""
 
-    lead = "Kõik numbrid: OECD avalik raport (2026), küsitlus 2025–2026, ja Riigikontrolli asutuste küsitlus (2025)."
+    lead = "Kõik numbrid: OECD avalik raport (2026), küsitlus 2025–2026 ja Riigikontrolli asutuste küsitlus (2025)."
     # Numbriplaadid uuendus, laiendus ja genai läksid 17.11.2026 ära: leht algab tahvliga (Kadri valis näidistest „A ja C koos“)
     # Hanked on oma menüükoht; lehtede vahel on rida „Seotud“ (Kadri 6.11.2026 22:27, ettepanek 8)
     # Teemamall A (Kadri 8.11.2026): andmed sakkides, siis uuringud, väited, reeglid, allikad
     import teemamall as tm
     from lehed_ulevaade import vaite_teema
     U = A["uuringud"]
-    sec_andmed = tm.andmesakid("avalik-sektor", tm.kys("Kus uuendused pidama jäävad?", "Hindamise ja otsuse ees"),
+    # 28.11.2026 (ring 2, B7): „Kus uuendus pidama jääb?“ on juba nähtav plokk; üksikasjad küsivad muud
+    sec_andmed = tm.andmesakid("avalik-sektor", tm.kys("Mida näitavad teised OECD andmed?", "Uuendusraha tuleb peamiselt ELilt ja mõju mõõdetakse vähe"),
                                "Kõik numbrid on OECD avalikust raportist (2026), küsitlus detsember 2025 kuni veebruar 2026. "
                                "Sakkides on rakendamine, uuenduse liik, tehisaru, rahastus, asutuste rühmad ja OECD soovitused.", [
         ("lehter", "Rakendamine", sec_lehter),
@@ -971,7 +974,8 @@ def avalik_sektor(A, vaade, vaated=None):
         ("Suurbritannia", f'{e(tm.esimene_lause(U["gds2025"]["leid"]))} (GDS {U["gds2025"]["aasta"]})', "too", "ulesanded"),
     ], [("hanked", "Hanked: mida riik ostab", "")])
     t_vaited = tm.vaidete_plokk(A, vaated, "avalik-sektor", vaite_teema)
-    t_reeglid = tm.reeglite_plokk(A, vaated, ["ai-korge-risk-iii"])  # otsused avaliku teenuse saamise kohta
+    # 28.11.2026 (ring 2, A1): kirjaoskuse kohustus kehtib asutustele kui kasutajatele juba 2.2.2025 alates
+    t_reeglid = tm.reeglite_plokk(A, vaated, ["ai-keelud-kirjaoskus", "ai-korge-risk-iii"])  # + otsused avaliku teenuse saamise kohta
     rk = A["leiud"].get("rk-ai-kord")
     t_allikad = tm.allikate_plokk([
         (OECD_NIMI, OECD_URL, "2026-11-03", "CC BY 4.0; küsitlus 12.2025–02.2026"),
@@ -985,9 +989,9 @@ def avalik_sektor(A, vaade, vaated=None):
     D = at.Andmed(A)
     n_all = 1 + (1 if rk else 0)
     uks = tt.uksikasjad([
-        ("andmed", "Kus uuendused pidama jäävad?", "rakendamine, uuenduse liik ja mõju, tehisaru, rahastus, kolm rühma, OECD soovitused", sec_andmed),
+        ("andmed", "Mida näitavad teised OECD andmed?", "rakendamine, uuenduse liik ja mõju, tehisaru, rahastus, kolm rühma, OECD soovitused", sec_andmed),
         ("ametnikud", "Mida ametnikud tohivad kasutada?", "neli riiki, Riigikontrolli küsitlus", sec_ametnikud),
-        ("lopp", "Uuringud, reeglid ja allikad", f'2 uuringut · 1 reegel · {n_all} allikat', tm.teema_lopp(t_uuringud, t_vaited, t_reeglid, t_allikad)),
+        ("lopp", "Uuringud, reeglid ja allikad", f'2 uuringut · 2 reeglit · {n_all} allikat', tm.teema_lopp(t_uuringud, t_vaited, t_reeglid, t_allikad)),
     ])
     # „Seotud“ rida jäi ära: Riigi alamlehtede rida viib samadele lehtedele (Kadri 11.11.2026, D)
     return jaga(A, vaade, lead, [], [
