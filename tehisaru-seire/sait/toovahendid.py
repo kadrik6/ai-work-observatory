@@ -231,8 +231,8 @@ def tahvel(U, A=None):
     ee = ("Eesti arendajate tööriistade kasutust ei mõõda ükski uuring (Stack Overflow 2026 vastas Eestist 35 inimest); "
           "CV.ee kuulutused näitavad ainult, mida tööandjad küsivad." if T else
           "Eesti arendajate kohta eraldi numbrit ei ole (Stack Overflow 2026 vastas Eestist 35 inimest).")
-    ei_tea = (f'<p class="allikas"><b>Mida me ei tea:</b> {ee} Kui paljud kasutavad oma arvutis töötavaid mudeleid, '
-              'ei mõõda ükski esinduslik uuring.</p>')
+    ei_tea = (f'<p class="allikas"><b>Mida me ei tea:</b> {ee} Oma arvutis töötavate mudelite kasutuse kohta pole '
+              'esinduslikku numbrit.</p>')
     i = html.rindex("</section>")
     return html[:i] + ei_tea + html[i:]
 
