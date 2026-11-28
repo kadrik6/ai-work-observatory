@@ -356,7 +356,7 @@ def test_avaleht_on_signaalitahvel(A, sait):
     # Kadri 27.11.2026 („Täna“, kaks osa): mis muutus on enne teemade seisu
     assert main.index('id="muutus"') < main.index('id="teemad"')
     # Kadri 27.11.2026 eelvaade: koondamisteated on loendis üks rida, iga firma üks kord, link Töö koondamistele
-    loend = _jaotis(sait["index.html"], "muutus").split("Mis muutus (")[1].split("Mis tuleb")[0]
+    loend = _jaotis(sait["index.html"], "muutus").split('class="aj-loend"')[1].split("</details>")[0]
     assert loend.count("Koondamine:") == 0 and loend.count("teatas koondamisest") <= 1
     if "teatas koondamisest" in loend:
         rida = tekst(loend.split("teatas koondamisest")[1].split("</li>")[0])
@@ -378,9 +378,41 @@ def test_avaleht_on_signaalitahvel(A, sait):
     css = (ehita.SIIN / "stiil.css").read_text(encoding="utf-8")
     assert ".tv-laud, .tv-aeg-lai { display: none; }" in css and ".tv-tel { display: block; }" in css
     assert "min-height: 56px" in css.split("Avalehe signaalitahvel")[1]
-    aeg = _jaotis(h, "muutus")
-    assert 'class="tv-aeg"' in aeg and "<h3>Mis muutus (30 päeva)</h3>" in aeg and "<h3>Mis tuleb</h3>" in aeg
-    assert re.search(r'id="h-muutus"><span class="kys">Mis muutus ja mis tuleb\?</span> <b>\d+ kannet? 30 päevaga', aeg)
+
+
+def test_avalehe_ajajoon_on_read_ja_laused(A, sait):
+    """Kadri 28.11.2026: ajajoon jääb, aga peab edasi andma midagi olulist; koondamisteated tundusid „lamp“ ja tekst ei
+    öelnud, mida sellest välja lugeda. Iga muutuse liik on oma rida ja rea kõrval lause; koondamise ring on töökohtade
+    arvu järgi ja täidetud ring tähendab seost tehisaruga (põhjusena nimetatud või kaotatud ametid kõrgelt avatud)."""
+    import datetime
+    import avaleht_tahvel as at
+    aeg = _jaotis(sait["index.html"], "muutus")
+    assert 'class="tv-aeg"' not in aeg  # vana täpihunnik on läinud
+    assert re.findall(r'<div class="aj-t"><h3>([^<]+)</h3>', aeg) == ["Koondamised", "Uued numbrid", "Väited meedias", "Tulevad tähtajad"]
+    assert "Täidetud ring" in aeg and "Seos ei ole tõend" in aeg and 'href="too-minu-amet.html"' in aeg
+    assert "Number ei näita, kas muutuse põhjus on tehisaru" in aeg
+    # pealkiri ütleb leiu ja arvud tulevad samast arvutusest nagu rea lause
+    tana = datetime.date.today()
+    tapid, lause, n, seos = at.koondamiste_rida(A, tana, tana - datetime.timedelta(days=at.AJA_PAEVI))
+    h2 = tekst(re.search(r'id="h-muutus">(.*?)</h2>', aeg, re.S).group(1))
+    if n:
+        assert "teatas kahe kuuga koondamisest" in h2 and lause.split(".")[0] in tekst(aeg)
+        assert aeg.count('class="aj-p k s') == sum(t[2] for t in tapid) and aeg.count('class="aj-p k') == len(tapid)
+    # ühisteadet („A; B“) ei joonistata, kui mõlemal firmal on oma teade
+    assert all("; " not in t[4].split(": ", 1)[1].split(",")[0] for t in tapid)
+    # tähtajal on öeldud, keda see puudutab; rida näitab kuni kolm
+    assert aeg.count("<small>Puudutab:") <= 3 and len(re.findall(r'class="aj-p te[el]"', aeg)) <= 3
+    # kõik kanded on loendina klõpsu taga (hõljuk ei tööta puutel)
+    assert '<details class="aj-loend"><summary>Kõik ' in aeg
+    css = (ehita.SIIN / "stiil.css").read_text(encoding="utf-8")
+    assert ".aj-p.k.s {" in css and "grid-template-columns: 1fr" in css.split("/* Ajajoon ridadena")[1].split("@media")[1]
+
+
+def test_koondamise_ring_ja_paigutus():
+    import avaleht_tahvel as at
+    assert at.koondamise_ring(None) == 8 and at.koondamise_ring(343) > at.koondamise_ring(22) > 8
+    ys = at._paiguta([(50, 20), (50, 20), (50, 20)], 72)
+    assert len(set(ys)) == 3 and all(10 <= y <= 62 for y in ys)
 
 
 

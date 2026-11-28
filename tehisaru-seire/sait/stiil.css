@@ -1733,6 +1733,42 @@ html[data-t] h2:has(> .kys) { max-width: 76ch; }
 .tv-loendid li { display: grid; grid-template-columns: 14px 86px 1fr; gap: 8px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
 .tv-loendid time { color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .tv-tel { display: none; }
+/* Ajajoon ridadena (Kadri 28.11.2026): iga muutuse liik on oma rida, rea kõrval lause, mida see tähendab.
+   Koondamise ring: suurus = töökohtade arv, täidetud = seos tehisaruga (vaate ainus fookus). */
+.aj { margin-top: 20px; border-top: 1px solid var(--ink); }
+.aj-r { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 24px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.aj-t h3 { font: 600 15px var(--font-display); margin: 0 0 4px; color: var(--ink); }
+.aj-t p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.aj-sig { color: var(--signal); }
+.aj-rada { position: relative; height: 40px; }
+.aj-k .aj-rada { height: 72px; }
+.aj-telg { padding: 6px 0; border-bottom: 0; }
+.aj-telg .aj-rada { height: 18px; font-size: 12px; color: var(--ink-3); }
+.aj-telg .aj-rada span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.aj-telg .aj-rada span:first-child { transform: none; }
+.aj-telg .aj-rada .tt { color: var(--ink); font-weight: 600; }
+.aj-tana { position: absolute; top: -12px; bottom: -12px; width: 1px; background: repeating-linear-gradient(to bottom, var(--ink-3) 0 3px, transparent 3px 6px); }
+.aj-p { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; width: 10px; height: 10px; box-sizing: border-box; }
+.aj-p.k { border: 1.5px solid var(--ink-3); background: var(--surface); }
+.aj-p.k.s { border-color: var(--signal); background: var(--signal); opacity: .9; }
+.aj-p.k.ta { border-style: dashed; }
+.aj-p.n { background: var(--ink-2); }
+.aj-p.v { width: 12px; height: 12px; border: 1.5px solid var(--ink-3); background: var(--surface); }
+.aj-p.v.r0 { background: var(--tv-risk); border-color: var(--tv-risk); } .aj-p.v.r1 { background: var(--tv-warn); border-color: var(--tv-warn); }
+.aj-p.tel, .aj-p.tee { width: 10px; height: 10px; border-radius: 1px; transform: translate(-50%, -50%) rotate(45deg); background: var(--ink); }
+.aj-p.tee { background: var(--accent); }
+.aj-tl { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.aj-tl li { padding: 2px 0; } .aj-tl time { color: var(--ink-3); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.aj-tl small { display: block; color: var(--ink-3); font-size: 13px; }
+.aj-loend { margin-top: 12px; font-size: 14px; }
+.aj-loend summary { cursor: pointer; color: var(--ink-2); min-height: 32px; display: flex; align-items: center; }
+.aj-loend ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.aj-loend li { display: grid; grid-template-columns: 14px 86px 1fr; gap: 8px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--border); }
+.aj-loend time { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .aj-r { grid-template-columns: 1fr; gap: 10px; }
+  .aj-telg > div:first-child { display: none; }
+}
 @media (max-width: 640px) {
   .tv-laud, .tv-aeg-lai { display: none; }
   .tv-tel { display: block; }
