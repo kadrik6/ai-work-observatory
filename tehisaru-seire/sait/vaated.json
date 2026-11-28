@@ -22,7 +22,7 @@
       "kusimused": "K1–K3",
       "olek": "valmis",
       "kusimus": "Kui paljud Eesti inimesed tehisaru kasutavad ja kas neil on oskusi?",
-      "h1": "Tehisaru kasutab **{inimeste-tehisaru-kasutus|EE|uusim|p0}% Eesti 16–74-aastastest** ¦ tööl kasutab seda 36,9% kõigist 16–74-aastastest.",
+      "h1": "Eestis kasutab tehisaru **{inimeste-tehisaru-kasutus|EE|uusim|p1}% 16–74-aastastest**",
       "osad": "Üks leht: kus on Eesti ELis (kasutus, tööl); kas oskused on olemas (digioskused, ELi siht 80%); kui paljusid takistab oskuste puudus; uuringud, väited, reeglid, allikad."
     },
     {

@@ -179,11 +179,11 @@ def _tootlikkus(A):
     if not kv:
         raise AndmeViga("ars-tootlikkus: puudub rida „Tehisaru + töökorralduse muutus“")
     koos = f"{kv[0]}–{kv[-1]}" if kv[0] != kv[-1] else str(kv[0])
-    yksi = " ¦ tehisaru üksi mõju ei leitud" if all(not r["vaartus"] for r in arvud if r["silt"] == "Tehisaru üksi") else ""
+    yksi = "; tehisaru üksi mõju ei leitud" if all(not r["vaartus"] for r in arvud if r["silt"] == "Tehisaru üksi") else ""
     return f"""
 <section class="jaotis" id="tootlikkus" aria-labelledby="h-tootlikkus">
   <header>
-    <h2 id="h-tootlikkus"><span class="kys">Kui palju tootlikkus kasvas?</span> <b>{koos}%, kui muutus ka töökorraldus</b>{yksi}</h2>
+    <h2 id="h-tootlikkus"><span class="kys">Kui palju tootlikkus kasvas?</span> <b>{koos}%, kui muutus ka töökorraldus</b> ¦ Üks retsenseerimata uuring, Eesti ettevõtted kuni 2023{yksi}.</h2>
     {f'<p class="alam">Tõend: {e(vahter["silt"])}. Ettevõtete registriandmed on ulatuslikud, aga tulemus on nõrga statistilise olulisusega ja retsenseerimata.</p>' if vahter.get("silt") else ""}
     {vastavus("osaliselt", "Uuring kasutab Eesti ettevõtete andmeid kuni 2023. aastani, enne generatiivse tehisaru laia levikut.")}
   </header>
@@ -374,7 +374,7 @@ def _pohjamaad(A):
     return f"""
 <section class="jaotis" id="pohjamaad" aria-labelledby="h-pohjamaad">
   <header>
-    <h2 id="h-pohjamaad"><span class="kys">Kus jääb Eesti Põhjamaadest maha?</span> <b>{sonaga(len(maas), "omastav").capitalize()} näitaja puhul üheksast</b> ¦ {sonaga(len(tasemel), "omastav")} puhul on Eesti Põhjamaade tasemel</h2>
+    <h2 id="h-pohjamaad"><span class="kys">Kas Eesti on Põhjamaade tasemel?</span> <b>{sonaga(len(tasemel)).capitalize()} näitajat {sonaga(len(P), "seestytlev")} on tasemel</b> ¦ Maha jääb {sonaga(len(maas))}: {e(nimed(maas))}. Põhjamaad on siin Soome, Rootsi, Taani ja Norra.</h2>
     {vastavus("osaliselt", "Näitajad on samast küsimustikust kõigis riikides, aga need mõõdavad eri asju (inimesed, ettevõtted, kulud). Ühte koondnumbrit neist ei arvutata.")}
   </header>
   <figure aria-labelledby="g-pohjamaad">
@@ -432,7 +432,7 @@ def _gem(A, ee_el):
     return f"""
 <section class="jaotis" id="gem" aria-labelledby="h-gem">
   <header>
-    <h2 id="h-gem">Eesti eksperdid hindavad uute ettevõtjate tehisaruteadlikkust <b>{pr(v)} punktiga 10-st</b>, mis on GEM&#8209;i skaalal {tase}</h2>
+    <h2 id="h-gem">Eesti eksperdid hindavad uute ettevõtjate tehisaruteadlikkust <b>{pr(v)} punktiga 10-st</b>, mis on GEM&#8209;i skaalal „{tase}“</h2>
     <p class="alam"><b>Eksperthinnang, mitte mõõtmine.</b> Global Entrepreneurship Monitor (GEM) küsis {L["aasta"]}. aastal igas riigis ekspertidelt,
       kui teadlikud on uued ettevõtjad vajadusest tehisarulahendusi arendada ja kasutada. Skaala 0–10.</p>
   </header>
@@ -569,7 +569,8 @@ def ametnike_juhendid(A):
                   f'välismaiseid tehisaru valmislahendusi, aga <b>{n["korrata"]} asutusel puudus asutusesisene kord</b>, kuidas neid '
                   f'korrektselt ja turvaliselt kasutada ({a_(rk["url"], "Riigikontroll " + kp(rk["avaldatud"]))}, {e(rk["koht"].split(";")[0])}). '
                   "Arvud on küsitlusele vastanud asutuste kohta.")]
-        vastus.append(f"{n['korrata']} Eesti asutusel {n['vastas']}-st puudus kord")
+        # 28.11.2026 (ring 2, A2): korrata asutused on kasutajate seast, mitte kõigist vastanutest
+        vastus.append(f"{n['kasutab']} tehisaru kasutanud Eesti asutusest oli oma kord {n['kasutab'] - n['korrata']}-l")
     riigid = ""
     if K.get("riigid"):
         # Kadri „jah, avalda“ 9.11.2026 19:59 (ligipääsu lõime LISA 9.11 õhtu); read algallikast üle kontrollitud
@@ -618,7 +619,7 @@ def _kasu(A, vaated, uuringud, lingid, pais=True):
     return f"""
 <section class="jaotis" id="kasu" aria-labelledby="h-kasu">
   <header>
-    <h2 id="h-kasu">{tm.kys("Kas tehisaru tõstab tootlikkust?", "Kasu on päris, aga mitte igas ülesandes")}</h2>
+    <h2 id="h-kasu">{tm.kys("Kas tehisaru tõstab tootlikkust?", "Kasu on tegelik, aga mitte igas ülesandes")}</h2>
     <p class="alam">Katsetes tegid tehisaru kasutajad tööd rohkem ja kiiremini. Ühes katses said nad tehisarule sobimatus ülesandes vähem õigeid lahendusi, teises hindasid kogenud arendajad oma kiirust valesti.</p>
   </header>
   {katsed}
@@ -653,7 +654,7 @@ def ettevotted(A, vaade, vaated=None):
     vahe, vahe0 = pm - ee_el["vaartus"], pm0 - andmed.leia(A, EB, "EE", 2023)["vaartus"]
     sv = float(siht["siht"])
     lead = ("Kasutus kasvab kiiresti, aga vahe Põhjamaadega on protsendipunktides suurenenud. "
-            "Eesti andmetel on tehisaru seotud suurema tootlikkusega alles siis, kui muutub ka töökorraldus.")
+            "Üks Eesti uuring (retsenseerimata, andmed kuni 2023) leidis tehisaru seose suurema tootlikkusega ainult koos töökorralduse muutusega.")
     # Teemamall A (Kadri 8.11.2026): andmed sakkides, siis uuringud, väited, reeglid, allikad
     import teemamall as tm
     from lehed_ulevaade import vaite_teema
@@ -662,7 +663,7 @@ def ettevotted(A, vaade, vaated=None):
     kas = _kasutus(A, pais=False)
     jagu = kas.index('<section class="jaotis" id="kasutus-uued"')
     pm_ = [andmed.leia(A, EB, g, y)["vaartus"] for g in POHJAMAAD]
-    sec_andmed = tm.andmesakid("ettevotted", tm.kys("Kus on Eesti ELis?", f"{koht}. kohal, Põhjamaadest {pr(vahe)} protsendipunkti taga"),
+    sec_andmed = tm.andmesakid("ettevotted", tm.kys("Kus on Eesti ELis?", f"{koht}. kohal, Soomest, Rootsist ja Taanist keskmiselt {pr(vahe)} protsendipunkti taga"),
                                f'{pr(ee_el["vaartus"])}% ettevõtetest, EL {pr(eu["vaartus"])}%, Soome, Rootsi ja Taani {pr(min(pm_), 0)}–{pr(max(pm_), 0)}% ({y}). '
                                "Riikide uued numbrid ja ekspertide hinnang on eraldi sakkides, sest need ei sobi ELi järjestusse.", [
         ("kasutus", "Kasutus ELis", kas[:jagu]),
@@ -699,7 +700,7 @@ def ettevotted(A, vaade, vaated=None):
         ("soovitused", "Soovitused", _arenguseire(A)),
     ], jid="voimekus", silt="Võimekus")
     sec_kasu = tm.andmesakid(
-        "ettevotted", tm.kys("Kas tehisaru tõstab tootlikkust?", "Kasu on päris, aga mitte igas ülesandes"),
+        "ettevotted", tm.kys("Kas tehisaru tõstab tootlikkust?", "Kasu on tegelik, aga mitte igas ülesandes"),
         "Esimene sakk on katsed ja teised uuringud, teine Eesti ettevõtete tootlikkuse uuring.", [
             ("katsed", "Katsed ja uuringud", kasu),
             ("eesti-firmad", "Eesti ettevõtted", _tootlikkus(A)),
@@ -724,7 +725,7 @@ def ettevotted(A, vaade, vaated=None):
         dict(kys="Kui paljud kasutavad?", ank="andmed", ava="Ava kasutus Eestis ja ELis", sona=tt.sona_osa(ee["vaartus"]),
              arv=f'{pr(ee["vaartus"])}%', all=f'{ee["aasta"]}, vähemalt 10 hõivatuga ettevõtted; siht {pr(sv, 0)}% ({siht["aasta"]})',
              pilt=osariba(ee["vaartus"], 100, sv, silt=f'{pr(ee["vaartus"])}%, siht {pr(sv, 0)}%'),
-             mrk=f'<span class="tv-lg siht"></span>siht {pr(sv, 0)}% ({siht["aasta"]}). {ee["aasta"] - 1}. aastaga ei võrrelda (uus tegevusalade klassifikaator EMTAK 2025).',
+             mrk=f'<span class="tv-lg siht"></span>joon = siht. {ee["aasta"] - 1}. aastaga ei võrrelda (uus tegevusalade klassifikaator EMTAK 2025).',
              liik="mõõdetud", allikas="Statistikaamet " + ee["allikas"].split("tabel ")[-1], kuup=kp(ee["avaldatud"])),
         dict(kys="Kus on Eesti ELis?", ank="andmed", ava="Ava kaart ja riikide järjestus", sona=tt.sona_koht(koht, J["n"]),
              arv=f"{koht}. koht", all=f'{J["n"]} riigist, {y}', pilt=ribarida(J),
@@ -749,7 +750,7 @@ def ettevotted(A, vaade, vaated=None):
     sona_voimekus = ("Jah" if not maas else "Enamikus näitajates" if len(tasemel) * 2 > len(P) else
                      "Pooltes näitajates" if len(tasemel) * 2 == len(P) else "Vähestes näitajates" if tasemel else "Veel mitte")
     read.append(dict(kys="Kas võimekus on Põhjamaade tasemel?", ank="pohjamaad", ava="Vaata üheksat näitajat", sona=sona_voimekus,
-                     arv=f"{len(tasemel)} / {len(P)}", all="näitajat Põhjamaade tasemel",
+                     arv=f"{len(tasemel)} / {len(P)}", all="näitajat Põhjamaade (Soome, Rootsi, Taani, Norra) tasemel",
                      pilt=tt.ruudud(P), mrk=("Maas: " + e(", ".join(p["nimi"][:1].lower() + p["nimi"][1:] if not p["nimi"][1:2].isupper() else p["nimi"] for p in maas)) + "."
                                              if maas else "Üheski näitajas pole maas.") + " Näitajad ja taseme piiri valis seire; teise valikuga oleks arv teine.",
                      liik="mõõdetud", allikas="Eurostat, UNESCO UIS", kuup=f'andmeaastad {min(p["a"] for p in P)}–{max(p["a"] for p in P)}'))

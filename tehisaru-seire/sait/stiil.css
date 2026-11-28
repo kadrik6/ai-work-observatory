@@ -2105,3 +2105,5 @@ html[data-t] main[data-teema="uudised"] > .pea + .lehel-rida { margin-top: 6px; 
 .lk-kaart a:hover, .lk-kaart a:focus-visible { border-color: var(--signal); }
 .lk-kaart b { display: block; color: var(--signal); font: 600 16px var(--font-display); }
 .lk-kaart span { display: block; margin-top: 4px; color: var(--ink-2); font-size: 14px; }
+/* Tööportaalide valdkonna filter (28.11.2026): linnade ja tööandjate osa on sama ruudustiku sees kui valdkonna graafik */
+.tp-kolm > .tp-osa:not([hidden]) { display: contents; }  /* :not([hidden]): muidu kirjutab display üle peitmise */
