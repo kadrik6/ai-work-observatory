@@ -378,9 +378,37 @@ def test_avaleht_on_signaalitahvel(A, sait):
     css = (ehita.SIIN / "stiil.css").read_text(encoding="utf-8")
     assert ".tv-laud, .tv-aeg-lai { display: none; }" in css and ".tv-tel { display: block; }" in css
     assert "min-height: 56px" in css.split("Avalehe signaalitahvel")[1]
-    aeg = _jaotis(h, "muutus")
-    assert 'class="tv-aeg"' in aeg and "<h3>Mis muutus (30 päeva)</h3>" in aeg and "<h3>Mis tuleb</h3>" in aeg
-    assert re.search(r'id="h-muutus"><span class="kys">Mis muutus ja mis tuleb\?</span> <b>\d+ kannet? 30 päevaga', aeg)
+
+
+def test_avalehe_ajajoon_on_kompaktne_ja_utleb_seose(A, sait):
+    """Kadri 28.11.2026: ajajoon jääb ja on kompaktne nagu algul („ridadena liiga laialivalguv“), aga peab edasi andma
+    midagi olulist. Koondamise ring on töökohtade arvu järgi ja täidetud ring tähendab seost tehisaruga (põhjusena
+    nimetatud või kaotatud ametid kõrgelt avatud); joone all on laused, mida see tähendab."""
+    import datetime
+    import avaleht_tahvel as at
+    aeg = _jaotis(sait["index.html"], "muutus")
+    assert aeg.count('<svg class="tv-aeg"') == 1 and "<h3>Mis muutus (60 päeva)</h3>" in aeg and "<h3>Mis tuleb</h3>" in aeg
+    assert re.findall(r'<li class="tv-lause"><b>([^<]+)</b>', aeg) == ["Koondamised", "Numbrid", "Väited"]
+    assert "Seos ei ole tõend" in aeg and 'href="too-minu-amet.html"' in aeg and "ringi suurus = töökohtade arv" in aeg
+    assert "Number ei näita, kas muutuse põhjus on tehisaru" in aeg
+    tana = datetime.date.today()
+    tapid, lause, n, seos = at.koondamiste_rida(A, tana, tana - datetime.timedelta(days=at.AJA_PAEVI))
+    h2 = tekst(re.search(r'id="h-muutus">(.*?)</h2>', aeg, re.S).group(1))
+    if n:
+        assert "teatas kahe kuuga koondamisest" in h2 and lause.split(".")[0] in tekst(aeg)
+        assert aeg.count('class="tv-ks"') == sum(t[2] for t in tapid) and aeg.count('class="tv-k') == len(tapid)
+    # sinine on ainult seosega koondamisel: uued numbrid on hallid (üks fookus)
+    assert 'class="tv-an"' not in aeg
+    # ühisteadet („A; B“) ei joonistata, kui mõlemal firmal on oma teade
+    assert all("; " not in t[5] for t in tapid)
+    assert aeg.count("<small>Puudutab:") <= 3 and len(re.findall(r'class="tv-ae[el]"', aeg)) <= 3
+
+
+def test_koondamise_ring_ja_paigutus():
+    import avaleht_tahvel as at
+    assert at.koondamise_ring(None) == 8 and at.koondamise_ring(343) > at.koondamise_ring(22) > 8
+    ys = at._parv([(50, 20), (50, 20), (50, 20)], 78)
+    assert len(set(ys)) == 3 and all(y <= 78 for y in ys)  # hunnik kasvab joonelt üles, ringid ei kattu
 
 
 
@@ -2726,3 +2754,18 @@ def test_ametiruhmade_kvartalid_eurostatist():
          "value": v, "status": {"2": "u"}}
     read = L.read_vastusest(d)
     assert len(read) == 9 and {r[0] for r in read} == {"2026-Q1"} and ("2026-Q1", "OC1", 11.0, "u") in read
+
+
+def test_paises_on_toos_marge(sait):
+    """Kadri 28.11.2026 valis: sait jääb korrastamise ajaks üles, päises on märge „Töös olev versioon“."""
+    for f, h in sait.items():
+        if f.endswith(".html") and '<header class="top">' in h:
+            assert '<span class="toos"' in h.split("</header>")[0], f
+
+
+def test_avalehe_tahtaeg_on_eesti_keeles():
+    import avaleht_tahvel as at
+    r = {"pealkiri": "European Parliament approves AI Act delays and bans AI nudifier apps",
+         "arv_tekst": "Euroopa Parlament kiitis heaks tehisarumääruse muudatused (423 poolt): kõrge riskiga süsteemid"}
+    assert at._eesti_pealkiri(r) == "Euroopa Parlament kiitis heaks tehisarumääruse muudatused"
+    assert at._eesti_pealkiri({"pealkiri": "Euroopa digikukkur peab jõudma kõigisse riikidesse", "arv_tekst": "x"}).startswith("Euroopa digikukkur")

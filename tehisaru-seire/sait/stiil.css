@@ -493,6 +493,10 @@ h3.veerg { font-size: 13.5px; }
 .pea-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding-top: 14px; }
 .pea-t h1 { max-width: 75ch; }
 .pea-t .tutvus { flex-basis: 100%; max-width: 75ch; margin: 0; font-size: 15px; color: var(--ink-2); }
+/* Kadri 28.11.2026: sait jääb üles, päises märge, et see on töös */
+.tm { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; }
+.toos { font-size: 12px; line-height: 1; color: var(--ink-3); border: 1px solid var(--border); border-radius: 999px; padding: 4px 8px; white-space: nowrap; }
+@media (max-width: 640px) { .toos { font-size: 11px; padding: 3px 6px; } }
 .seis-t { font-size: 13px; color: var(--ink-3); margin-left: auto; }
 .pea-t + nav .sellel { margin-top: 8px; }
 .plaadid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
@@ -1319,7 +1323,8 @@ ol.sammud p { margin: 0; max-width: 72ch; }
 @media (min-width: 681px) {
   .top > .wrap { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: 20px; }
   .top-1 { display: contents; }
-  .top .mark { grid-column: 1; grid-row: 1 / span 2; align-self: center; padding: 0; }  /* kuupäevarida päisest ära (Kadri 26.11.2026) */
+  .top .tm { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+  .top .mark { padding: 0; }  /* kuupäevarida päisest ära (Kadri 26.11.2026) */
   .top .paisteemad { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; display: flex; justify-content: center; }
   .top .menu { margin: 0; align-items: stretch; height: 100%; justify-content: center; }
   .top .menu a, .top .menu span { height: auto; min-height: 44px; }
@@ -1719,7 +1724,7 @@ html[data-t] h2:has(> .kys) { max-width: 76ch; }
 .tv-tapid i { width: 9px; height: 9px; border-radius: 50%; background: var(--mark-ctx); }
 .tv-tapid i.risk { background: var(--tv-risk); } .tv-tapid i.warn { background: var(--tv-warn); }
 .tv-lg { display: inline-block; vertical-align: middle; margin: 0 2px 2px; width: 10px; height: 10px; border-radius: 50%; }
-.tv-lg.ee { background: var(--signal); } .tv-lg.n { background: var(--signal); } .tv-lg.v { background: var(--tv-risk); } .tv-lg.k { background: var(--ink-2); }
+.tv-lg.ee { background: var(--signal); } .tv-lg.n { background: var(--ink-3); } .tv-lg.v { background: var(--tv-risk); } .tv-lg.k { background: var(--ink-2); }
 .tv-lg.eu { width: 2px; height: 14px; border-radius: 0; background: var(--ink); }
 .tv-lg.siht { width: 2.5px; height: 14px; border-radius: 0; background: var(--target); }
 .tv-lg.tel, .tv-lg.tee { width: 9px; height: 9px; border-radius: 1px; transform: rotate(45deg); background: var(--ink); }
@@ -1733,6 +1738,15 @@ html[data-t] h2:has(> .kys) { max-width: 76ch; }
 .tv-loendid li { display: grid; grid-template-columns: 14px 86px 1fr; gap: 8px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
 .tv-loendid time { color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .tv-tel { display: none; }
+/* Ajajoon (Kadri 28.11.2026): kompaktne joon; koondamise ring = töökohtade arv, täidetud = seos tehisaruga (ainus fookus). */
+.tv-ks { fill: var(--signal); } .tv-ko { fill: var(--surface); stroke: var(--ink-3); stroke-width: 1.5; } .tv-ko.ta { stroke-dasharray: 2 2; }
+.tv-v0 { fill: var(--tv-risk); } .tv-v1 { fill: var(--tv-warn); } .tv-v2 { fill: var(--surface); stroke: var(--ink-3); stroke-width: 1.5; }
+.tv-lg.ks { background: var(--signal); } .tv-lg.ko { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+.tv-anr { fill: var(--ink-3); } .tv-lg.nr { background: var(--ink-3); }
+.tv-lg.v0 { background: var(--tv-risk); } .tv-lg.v1 { background: var(--tv-warn); }
+.tv-loendid li.tv-lause { grid-template-columns: 96px 1fr; color: var(--ink-2); line-height: 1.5; }
+.tv-loendid li.tv-lause b { color: var(--ink); font-weight: 600; }
+.tv-loendid li small { display: block; color: var(--ink-3); font-size: 13px; }
 @media (max-width: 640px) {
   .tv-laud, .tv-aeg-lai { display: none; }
   .tv-tel { display: block; }

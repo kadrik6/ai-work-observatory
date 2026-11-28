@@ -426,7 +426,11 @@ def avaleht(A, vaade, vaated):
     voog.append((eeb["avaldatud"], "uus number", "uus", f"Ettevõtete tehisaru kasutus {pr(eeb['vaartus'])}% (Statistikaamet)", eeb["url"]))
     voog = sorted(sorted(set(voog), key=lambda r: (r[1], r[3])), key=lambda r: r[0], reverse=True)  # kindel järjekord
     tana = date.today()
-    sec_aeg = aja_jaotis(voog, tulevad_tahtajad(A, tana), tana, vaated)
+    muut = t_ee - t_aasta_eest
+    numbrilause = (f'Viimati uuenes töötus: {kuu_seesytlev(kuu)} {pr(t_ee)}%, aasta varem {pr(t_aasta_eest)}% '
+                   f'({"+" if muut > 0 else "−" if muut < 0 else "±"}{pr(abs(muut))} protsendipunkti). Number ei näita, kas muutuse põhjus on tehisaru. '
+                   f'{menuu("too", "Töö teema →")}')
+    sec_aeg = aja_jaotis(A, voog, tulevad_tahtajad(A, tana), tana, vaated, numbrilause)
 
     pea = f"""
 <div class="pea-t pea-rahu pilt">
