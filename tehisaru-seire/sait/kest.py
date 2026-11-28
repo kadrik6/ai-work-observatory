@@ -109,8 +109,10 @@ def mega(vaated, fail, kodu, teema_id=None):
     for v in vaated:
         if not v["menuu"] or v.get("teema") or v["olek"] != "valmis":
             continue
-        alam = v.get("alamlehed") or []
-        ul = ("<ul>" + "".join(f'<li>{a(s["fail"], e(s["nimi"]))}</li>' for s in alam) + "</ul>") if len(alam) > 1 else ""
+        # Esmakülastaja teekonnad 28.11.2026 (T4): teema esimene alamleht on sama leht mis teema nimi (Töö = Tööturg ja
+        # uuringud); sama koht kahe nimega pani lugeja arvama, et need on eri lehed. Menüüs on see üks kord.
+        alam = [s for s in (v.get("alamlehed") or []) if s["fail"] != v["fail"]]
+        ul = ("<ul>" + "".join(f'<li>{a(s["fail"], e(s["nimi"]))}</li>' for s in alam) + "</ul>") if alam else ""
         veerud.append(f'<div class="mega-t">{a(v["fail"], e(v["menuu"]), MEGA_NIMI, v["id"])}{ul}'
                       f'<p>{e(v.get("kusimus") or "")}</p></div>')
     lisa = [a(kodu, "Avaleht")] + [a(v["fail"], {"saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart"}.get(v["id"], e(v["id"])))

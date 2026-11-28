@@ -747,6 +747,7 @@ def too(A, vaade, vaated=None):
     import too_tahvel
     import toovahendid
     import minu_amet
+    import ettevotlus
     D = too_tahvel.Andmed(A)
     vv = [v for v in A["vaited"] if vaite_teema(v) == "too"]
     uks = tt.uksikasjad([
@@ -759,10 +760,12 @@ def too(A, vaade, vaated=None):
          tm.teema_lopp(t_uuringud, t_vaited, t_reeglid, t_allikad)),
     ])
     return jaga(A, vaade, lead, [], [
-        ("tahvel", [("tahvel", "Ülevaade")], too_tahvel.tahvel(D)),
+        ("tahvel", [("tahvel", "Ülevaade")], too_tahvel.tahvel(D) + _too_reeglid(A, vaated)),
         ("koondamised", [("koondamised", "Koondamised")], sec_koond + palk_plokk),
         # Kadri 28.11.2026 (Arendajate tööriistad O6): kaart alamlehele, et lugeja selle leiaks
         ("astmed", [("astmed", "Avatud ametid")], too_tahvel.sec_astmed(D) + toovahendid.avalehe_kaart()),
+        # Kadri 28.11.2026 (ettevõtlusega alustajad, valik „Jah, lisa Töö lehele“)
+        ("ettevotlus", [("ettevotlus", "Oma ettevõtlus")], ettevotlus.plokk(A)),
         ("uksikasjad", [("h-uksikasjad", "Üksikasjad")], uks),
         ("uuritakse", [("uuritakse", "Mida uuritakse"), ("publikatsioonid", "Publikatsioonid"), ("eesti-allikad", "Eesti allikad")], sec_uuritakse),
         # Minu amet (Kadri 27.11.2026, topelt-teemandi samm 2): ameti valik, ametirühmad, üksikasjad
@@ -770,6 +773,17 @@ def too(A, vaade, vaated=None):
         # Arendajate tööriistad (Kadri 27.11.2026: eraldi lehel ja visualiseeritult, ka käsurea kasutus)
         *toovahendid.plokid(A, vaade),
     ])
+
+
+def _too_reeglid(A, vaated):
+    """Esmakülastaja teekonnad 28.11.2026 (T4): töötaja ega tööandja ei otsi reegleid „Riik ja Eesti“ alt. Töö tahvli
+    all on üks nähtav rida: millal hakkab kehtima suure riskiga kasutuse (värbamine, töötajate juhtimine) kohustus."""
+    o = next((o for o in A["otsused"] if o["id"] == "ai-korge-risk-iii"), None)
+    if o is None:
+        raise AndmeViga("Töö lehe reeglirida vajab otsuste failis rida ai-korge-risk-iii")
+    return (f'<p class="ps too-reegel"><b>Tööandjale:</b> tehisaru kasutamine värbamisel ja töötajate juhtimisel on ELi '
+            f'tehisaru määruse järgi suure riskiga kasutus; range kohustus kehtib alates {kp(o["kuupaev"])}. '
+            f'{link(vaated, "reeglid", "Reeglid ja otsused →", "tahtajad")}</p>')
 
 
 # ---------------------------------------------------------------- Avalik sektor

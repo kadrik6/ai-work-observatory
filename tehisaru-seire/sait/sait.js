@@ -749,6 +749,44 @@
   });
 })();
 
+// Ameti otsing (Minu amet ja avalehe „Mis sind puudutab?“): ametinimed on Statistikaameti loendist
+// („Raamatupidamise tippspetsialistid“), lugeja kirjutab „raamatupidaja“: kui täpset vastet pole, lühendab otsing
+// sõna lõpust kuni kolm tähte (tüvi), aga mitte alla nelja tähe. ametid: [[kood, nimi, …], …]
+function ametiVasted(ametid, q) {
+  var leitud = [];
+  for (var k = q.length; k >= Math.max(4, q.length - 3) && !leitud.length; k--) {
+    var t = q.slice(0, k);
+    leitud = ametid.filter(function (x) { return x[1].toLowerCase().indexOf(t) >= 0; });
+  }
+  return leitud;
+}
+
+// Avaleht, „Mis sind puudutab?“ (esmakülastaja teekonnad 28.11.2026, T1): otsingukast avalehel, tulemus on link
+// Minu ameti lehele (#amet-XXXX), kus on aste, töötajad, ametirühma hõive ja koondajad. Ilma JS-ita jääb tavaline link.
+(function avaleheAmetiOtsing() {
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', avaleheAmetiOtsing); return; }
+  var a = document.getElementById('ao-andmed');
+  if (!a) return;
+  var L = JSON.parse(a.textContent), sis = document.getElementById('ao-sisend'), tul = document.getElementById('ao-tulemused');
+  document.querySelector('.ao-otsi').hidden = false;
+  sis.addEventListener('input', function () {
+    var q = sis.value.trim().toLowerCase();
+    tul.innerHTML = '';
+    if (q.length < 3) return;
+    var leitud = ametiVasted(L, q);
+    if (!leitud.length) { tul.innerHTML = '<li class="ps">Sellist ametit ei leidnud. Proovi lühemat sõna, näiteks „õpeta“ või „juh“.</li>'; return; }
+    leitud.slice(0, 6).forEach(function (x) {
+      var li = document.createElement('li'), l = document.createElement('a');
+      l.href = 'too-minu-amet.html#amet-' + x[0]; l.textContent = x[1];
+      li.appendChild(l); tul.appendChild(li);
+    });
+    if (leitud.length > 6) { var li = document.createElement('li'); li.className = 'ps'; li.textContent = '… veel ' + (leitud.length - 6) + ' ametit, kirjuta täpsemalt'; tul.appendChild(li); }
+  });
+  sis.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') { var l = tul.querySelector('a'); if (l) { ev.preventDefault(); location.href = l.href; } }
+  });
+})();
+
 // Töö › Minu amet (Kadri 27.11.2026): lugeja kirjutab ameti nime ja näeb ILO astet, töötajate arvu, ametirühma hõive
 // muutust ja koondajaid, kes on seda liiki töökohti kaotanud. Valik jääb aadressi (#amet-2411), et lingi saaks saata.
 (function minuAmet() {
@@ -796,13 +834,7 @@
     var q = sis.value.trim().toLowerCase();
     tul.innerHTML = '';
     if (q.length < 3) return;
-    // Ametinimed on Statistikaameti loendist („Raamatupidamise tippspetsialistid“), lugeja kirjutab „raamatupidaja“:
-    // kui täpset vastet pole, lühendab otsing sõna lõpust kuni kolm tähte (tüvi), aga mitte alla nelja tähe.
-    var leitud = [];
-    for (var k = q.length; k >= Math.max(4, q.length - 3) && !leitud.length; k--) {
-      var t = q.slice(0, k);
-      leitud = D.ametid.filter(function (x) { return x[1].toLowerCase().indexOf(t) >= 0; });
-    }
+    var leitud = ametiVasted(D.ametid, q);
     if (!leitud.length) { tul.innerHTML = '<li class="ps">Sellist ametit ei leidnud. Proovi lühemat sõna, näiteks „õpeta“ või „juh“.</li>'; return; }
     leitud.slice(0, 8).forEach(function (x) {
       var li = document.createElement('li'), b = document.createElement('button');

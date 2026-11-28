@@ -330,54 +330,14 @@ def koondamiste_rida(A, tana, t0):
     return tapid, lause, len(firmad), (len(nimetab), len(avatud))
 
 
-def ajajoone_svg(k_tapid, numbrid, vaited, tulevad, tana, w=900, h=96, paevi_tagasi=60, paevi_ette=400):
-    """Väike ajajoon (Kadri 28.11.2026: „eelmine visuaal … oli kitsam ja väiksem ja mahtus ilusti vaatesse“): mineviku
-    kanded vasakul, tulevad tähtajad paremal, täna vahel, sama päeva täpid virnas. Kuju on sama mis enne; muutus on
-    ainult tähenduses: täidetud sinine täpp = koondamine, millel on seos tehisaruga (vaate ainus fookus), tühi ring =
-    koondamine ilma seoseta, hall = uus number, punane/kollane = väide, mis ütleb rohkem kui allikas."""
-    t0 = tana - datetime.timedelta(days=paevi_tagasi)
-    keskel = w * 0.42
-
-    def X(dd):
-        if dd <= tana:
-            return 10 + (dd - t0).days / paevi_tagasi * (keskel - 10)
-        return keskel + min(paevi_ette, (dd - tana).days) / paevi_ette * (w - keskel - 14)
-    out = [f'<line class="tv-aax" x1="8" x2="{w - 8}" y1="56" y2="56"/>',
-           f'<line class="tv-tana" x1="{keskel:.1f}" x2="{keskel:.1f}" y1="22" y2="84"/>',
-           f'<text class="tv-tt" x="{keskel:.1f}" y="14" text-anchor="middle">täna {kp(tana.isoformat())}</text>',
-           f'<text class="tv-at" x="10" y="88">{kp(t0.isoformat())}</text>']
-    kanded = ([(t[0], "tv-ks" if t[2] else "tv-ko" + ("" if t[3] else " ta"), t[4]) for t in k_tapid]
-              + [(dd, "tv-anr", f"{kp(dd.isoformat())}: {tekst}") for dd, tekst in numbrid]
-              + [(dd, f"tv-v{r}", f"{kp(dd.isoformat())}: {tekst}") for dd, r, tekst in vaited])
-    virn = {}
-    for dd, klass, tekst in sorted(kanded, key=lambda k: (k[0], k[1] != "tv-ks")):
-        if dd < t0 or dd > tana:
-            continue
-        k = virn[round(X(dd) / 12)] = virn.get(round(X(dd) / 12), -1) + 1
-        out.append(f'<circle class="{klass}" cx="{X(dd):.1f}" cy="{56 - min(k, 2) * 12}" r="5"><title>{e(tekst)}</title></circle>')
-    viimane_x = 0
-    for iso, tekst, k, *_ in tulevad:
-        x = X(datetime.date.fromisoformat(iso))
-        out.append(f'<rect class="tv-a{k}" x="{x - 4:.1f}" y="52" width="8" height="8" transform="rotate(45 {x:.1f} 56)"><title>{kp(iso)}: {e(tekst)}</title></rect>')
-        if x - keskel > 44 and x - viimane_x > 70:
-            out.append(f'<text class="tv-at" x="{min(x, w - 40):.1f}" y="80" text-anchor="middle">{kp(iso)}</text>')
-            viimane_x = x
-    return (f'<svg class="tv-aeg" viewBox="0 0 {w} {h}" width="100%" role="img" '
-            f'aria-label="Viimase {paevi_tagasi} päeva muutused ja tulevad tähtajad; sama info on all loendis">{"".join(out)}</svg>')
-
-
-def aja_jaotis(A, voog, tulevad, tana, vaated, numbrilause):
-    """„Mis muutus ja mis tuleb“ (Kadri 28.11.2026). Kompaktne ajajoon nagu algul, aga märgid ütlevad midagi:
-    koondamise ring on töökohtade arvu järgi ja täidetud ring tähendab seost tehisaruga. Joone all kaks veergu.
-    Kadri valis 28.11.2026 variandi A (all laused); joon ise on endisel kujul tagasi väike (Kadri: „eelmine visuaal mahtus ilusti vaatesse“).
-    voog: [(iso, liik, silt, tekst html, url)] (uuemad ees)."""
+def aja_jaotis(A, tulevad, tana, vaated, numbrilause):
+    """„Mis viimati juhtus ja mis tuleb“ (Kadri 28.11.2026; esmakülastaja teekonnad T1–T2): kaks veergu sõnadega,
+    kahe kuu kokkuvõte (koondamised, numbrid, väited) klõpsu taga. Täpitelg kadus (T2): selle sisu nägi ainult hiirega.
+    """
     d = lambda iso: datetime.date.fromisoformat(iso[:10])  # noqa: E731
     t0 = tana - datetime.timedelta(days=AJA_PAEVI)
-    hiljuti = [r for r in voog if t0 <= d(r[0]) <= tana]
-    k_tapid, k_lause, k_n, k_seos = koondamiste_rida(A, tana, t0)
-    numbrid = [(d(r[0]), re.sub("<[^>]+>", "", r[3])) for r in hiljuti if r[1] == "uus number"]
+    _, k_lause, k_n, k_seos = koondamiste_rida(A, tana, t0)
     V = [v for v in A["vaited"] if v["kuupaev"] and t0 <= d(v["kuupaev"]) <= tana]
-    vaited = [(d(v["kuupaev"]), _raskus(v), f'{v["valjaanne"]}: {v["vaide"]} ({RASKUS[_raskus(v)][0].lower()})') for v in V]
     vr = [_raskus(v) for v in V]
     if V:
         jaotus = [f"{sonaga(vr.count(r))} {RASKUS[r][0].lower()}" for r in (0, 1, 2) if vr.count(r)]
@@ -385,11 +345,10 @@ def aja_jaotis(A, voog, tulevad, tana, vaated, numbrilause):
                    f'{", ".join(jaotus)}. {link(vaated, "kas-tosi", "Mida allikas tegelikult ütleb →")}')
     else:
         v_lause = f'Kahe kuu jooksul uusi kontrollitud väiteid pole. {link(vaated, "kas-tosi", "Kõik väited →")}'
-    svg = ajajoone_svg(k_tapid, numbrid, vaited, tulevad, tana, paevi_tagasi=AJA_PAEVI)
-
-    legend = ('<p class="ps tv-lgd"><span class="tv-lg ks"></span> koondamine: põhjusena nimetatud tehisaru või osa kaotatud ametitest tehisarule kõrgelt avatud · <span class="tv-lg ko"></span> koondamine, kumbagi pole · '
-              '<span class="tv-lg nr"></span> uus number · <span class="tv-lg v0"></span><span class="tv-lg v1"></span> väide, mis ütleb rohkem kui allikas · '
-              '<span class="tv-lg tel"></span><span class="tv-lg tee"></span> tähtaeg (EL, Eesti)</p>')
+    # Esmakülastaja teekonnad 28.11.2026, otsus T2: täpitelg kadus, sest täpi sisu nägi ainult hiirega ja sama info oli
+    # all sõnades. „Mis viimati juhtus“ on viis tähtsamat sündmust sõnadega (avaleht_vastused.viimati).
+    from avaleht_vastused import VIIMATI_PAEVI, viimati, viimati_loend
+    vj = viimati(A, tana)
     li1 = "".join(f'<li class="tv-lause"><b>{n}</b><span>{t}</span></li>' for n, t in (
         ("Koondamised", k_lause + ' <a href="too.html#koondamised">Kõik teated</a> · <a href="too-minu-amet.html">Kui avatud on sinu amet? →</a>'),
         ("Numbrid", numbrilause), ("Väited", v_lause)))
@@ -404,15 +363,19 @@ def aja_jaotis(A, voog, tulevad, tana, vaated, numbrilause):
         osad.append(f'{ARVSONAD.get(n_nim, str(n_nim))} nimetab põhjusena tehisaru')
     if n_av:
         osad.append(f'{sonaga(n_av, "alaleytlev")} on osa kaotatud ametitest tehisarule kõrgelt avatud')
-    pealkiri = (f'{ARVSONAD.get(k_n, str(k_n)).capitalize()} ettevõtet teatas kahe kuuga koondamisest'
-                + (f' ¦ {", ".join(osad)[0].upper()}{", ".join(osad)[1:]}' if osad else " ¦ Ükski ei nimeta põhjusena tehisaru")
-                if k_n else f"{len(hiljuti)} kannet kahe kuuga")
+    pealkiri = (f'Kahe kuuga teatas koondamisest {ARVSONAD.get(k_n, str(k_n))} ettevõtet'
+                + (f'; {", ".join(osad)}' if osad else "; ükski ei nimeta põhjusena tehisaru")
+                if k_n else "Kahe kuuga uusi koondamisteateid pole")
     return f"""
 <section class="pn sp12 tv" id="muutus" aria-labelledby="h-muutus">
-  <div class="pn-h"><h2 id="h-muutus"><span class="kys">Mis muutus ja mis tuleb?</span> <b>{pealkiri}</b></h2></div>
-  {legend}
-  <div class="tv-aeg-lai">{svg}</div>
-  <div class="tv-loendid"><div><h3>Mis muutus ({AJA_PAEVI} päeva)</h3><ul>{li1}</ul></div>
-  <div><h3>Mis tuleb</h3><ul>{li2 or "<li>Tulevaid tähtaegu pole.</li>"}</ul></div></div>
-  <p class="allikas">Täidetud ring: ettevõte nimetab põhjusena tehisaru või osa kaotatud ametitest on tehisarule kõrgelt avatud (ILO 2025, kaotatud ametite kõrgeim aste). Avatud ametid ei tõenda, et tehisaru oli põhjus. Koondamisteated on uudistest kogutud, nimekiri pole täielik. Kogu loend: {link(vaated, "kas-tosi", "Usaldus › Värskus", "muutused")}. Tähtajad: {link(vaated, "reeglid", "Reeglid ja otsused", "tahtajad")}.</p>
+  <div class="pn-h"><h2 id="h-muutus"><span class="kys">Mis viimati juhtus ja mis tuleb?</span> <b>{ARVSONAD.get(len(vj), str(len(vj))).capitalize()} tähtsamat sündmust kahe nädalaga</b> ¦ {pealkiri}</h2></div>
+  <div class="tv-loendid"><div><h3>Mis viimati juhtus</h3>{viimati_loend(vj)}
+  <p class="ps"><a href="uudised.html">Kõik uudised →</a></p></div>
+  <div><h3>Mis tuleb</h3><ul>{li2 or "<li>Tulevaid tähtaegu pole.</li>"}</ul>
+  <p class="ps">{link(vaated, "reeglid", "Kõik tähtajad ja reeglid →", "tahtajad")}</p></div></div>
+  <details class="tv-kokku"><summary>Kahe kuu kokkuvõte: koondamised, numbrid ja väited</summary>
+  <ul class="tv-kl">{li1}</ul>
+  <p class="allikas">Koondamise seos tehisaruga: ettevõte nimetab põhjusena tehisaru või osa kaotatud ametitest on tehisarule kõrgelt avatud (ILO 2025, kaotatud ametite kõrgeim aste). Avatud ametid ei tõenda, et tehisaru oli põhjus. Koondamisteated on uudistest kogutud, nimekiri pole täielik. Kogu loend: {link(vaated, "kas-tosi", "Usaldus › Värskus", "muutused")}.</p>
+  </details>
+  <p class="allikas">„Mis viimati juhtus“: viimase {VIIMATI_PAEVI} päeva suured uudised ja uued numbrid, igast rühmast (uus number, töö, riik, maailm) kuni kaks; sama lugu üks kord.</p>
 </section>"""

@@ -1386,7 +1386,7 @@ html[data-t] h1 { font: 400 clamp(26px, 2.5vw, 34px)/1.15 var(--font-display); l
 html[data-t] h1 b { font-weight: 700; }
 html[data-t] .pea-rahu { padding-top: 40px; }
 html[data-t] .pea-rahu .alla { margin-top: 14px; }
-html[data-t] .pea-rahu .tutvus { font-size: 18px; }
+html[data-t] .pea-rahu .tutvus { font-size: 15px; }
 html[data-t] .pea-rahu + nav .sellel { margin-top: 20px; }
 html[data-t] .sellel a { border-color: var(--border); background: transparent; }
 
@@ -1422,7 +1422,7 @@ html[data-t] td small { font-size: 13px; }
 @media (max-width: 680px) {
   html[data-t] h1 { font-size: 28px; }
   html[data-t] .pea-rahu { padding-top: 20px; }
-  html[data-t] .pea-rahu .tutvus { font-size: 16px; }
+  html[data-t] .pea-rahu .tutvus { font-size: 14px; }
   html[data-t] .g12 { gap: 36px 8px; margin-top: 36px; }
 }
 /* telefonis ei tohi tabel lehte laiemaks venitada */
@@ -1730,9 +1730,6 @@ html[data-t] h2:has(> .kys) { max-width: 76ch; }
 .tv-lg.siht { width: 2.5px; height: 14px; border-radius: 0; background: var(--target); }
 .tv-lg.tel, .tv-lg.tee { width: 9px; height: 9px; border-radius: 1px; transform: rotate(45deg); background: var(--ink); }
 .tv-lg.tee { background: var(--accent); }
-.tv-aeg text { font: 11px var(--font-sans); fill: var(--ink-3); } .tv-aeg .tv-tt { fill: var(--ink); font-weight: 600; font-size: 12px; }
-.tv-tana { stroke: var(--ink); stroke-dasharray: 3 3; }
-.tv-an { fill: var(--signal); } .tv-av { fill: var(--tv-risk); } .tv-ak { fill: var(--ink-2); } .tv-ael { fill: var(--ink); } .tv-aee { fill: var(--accent); }
 .tv-loendid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; margin-top: 24px; }
 .tv-loendid h3 { font: 600 15px var(--font-display); margin: 0 0 6px; color: var(--ink); }
 .tv-loendid ul { list-style: none; margin: 0; padding: 0; }
@@ -1740,16 +1737,57 @@ html[data-t] h2:has(> .kys) { max-width: 76ch; }
 .tv-loendid time { color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .tv-tel { display: none; }
 /* Ajajoon (Kadri 28.11.2026): kompaktne joon; koondamise ring = töökohtade arv, täidetud = seos tehisaruga (ainus fookus). */
-.tv-ks { fill: var(--signal); } .tv-ko { fill: var(--surface); stroke: var(--ink-3); stroke-width: 1.5; } .tv-ko.ta { stroke-dasharray: 2 2; }
-.tv-v0 { fill: var(--tv-risk); } .tv-v1 { fill: var(--tv-warn); } .tv-v2 { fill: var(--surface); stroke: var(--ink-3); stroke-width: 1.5; }
-.tv-lg.ks { background: var(--signal); } .tv-lg.ko { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ink-3); }
-.tv-anr { fill: var(--ink-3); } .tv-lg.nr { background: var(--ink-3); }
-.tv-lg.v0 { background: var(--tv-risk); } .tv-lg.v1 { background: var(--tv-warn); }
 .tv-loendid li.tv-lause { grid-template-columns: 96px 1fr; color: var(--ink-2); line-height: 1.5; }
 .tv-loendid li.tv-lause b { color: var(--ink); font-weight: 600; }
 .tv-loendid li small { display: block; color: var(--ink-3); font-size: 13px; }
+/* Avaleht viie vastusena (esmakülastaja teekonnad 28.11.2026, T1) */
+.tn-rida { list-style: none; margin: 20px 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; max-width: 52rem; }
+.tn-rida li { display: grid; gap: 2px; padding: 10px 0 0; border-top: 1px solid var(--border); }
+.tn-s { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.tn-n { font: 700 28px/1.1 var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.tn-p { font-size: 14px; color: var(--ink-2); }
+.tn-v { font-size: 14px; color: var(--ink-3); }
+.tn-rida small { font-size: 13px; color: var(--ink-3); }
+.ao .ao-otsi { max-width: 40rem; margin: 12px 0 4px; }
+.ao-otsi label { display: block; font-weight: 600; margin-bottom: 6px; }
+.ao-otsi input { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 17px;
+  border: 1px solid var(--ink-3); border-radius: 4px; background: var(--surface); color: var(--ink); }
+.ao-otsi input:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
+.ao-otsi .ps { margin: 6px 0 0; }
+.ao-tul { list-style: none; margin: 8px 0 0; padding: 0; }
+.ao-tul li { border-bottom: 1px solid var(--border); }
+.ao-tul a { display: flex; align-items: center; min-height: 44px; padding: 0 4px; }
+.ao-link { margin: 8px 0 0; font-size: 14px; }
+.vj { list-style: none; margin: 0; padding: 0; }
+.vj li { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 2px 8px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 1.45; }
+.vj time { color: var(--ink-3); font-size: 14px; font-variant-numeric: tabular-nums; grid-row: 1 / span 2; }
+.vj .vj-g { font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+.vj li > span:last-child { grid-column: 2; }
+.vj small { display: block; color: var(--ink-3); font-size: 13px; }
+.tv-kokku { margin-top: 16px; }
+.tv-kokku summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.tv-kl { list-style: none; margin: 0; padding: 0; }
+.tv-kl li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.tv-kl li b { color: var(--ink); font-weight: 600; }
+.aj-l { list-style: none; margin: 0; padding: 0; }
+.aj-l > li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.aj-a { font: 700 19px var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.aj-l ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.aj-l ul li { font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.aj-l ul li b { color: var(--ink); }
+.aj-l small { display: block; font-size: 13px; color: var(--ink-3); }
 @media (max-width: 640px) {
-  .tv-laud, .tv-aeg-lai { display: none; }
+  .tn-rida { grid-template-columns: 1fr 1fr 1fr; gap: 8px 12px; }
+  .tn-n { font-size: 22px; }
+  .tn-rida small { font-size: 12px; }
+  .vj li { grid-template-columns: 1fr; }
+  .vj time { grid-row: auto; }
+  .vj li > span:last-child { grid-column: 1; }
+  .tv-kl li { grid-template-columns: 1fr; gap: 2px; }
+  .aj-l > li { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (max-width: 640px) {
+  .tv-laud { display: none; }
   .tv-tel { display: block; }
   .tv-loendid { grid-template-columns: 1fr; margin-top: 8px; }
   .tv-pea, .tv-tel summary { display: grid; grid-template-columns: 100px minmax(0, 1fr) 64px 52px; gap: 6px; align-items: center; }
@@ -2083,7 +2121,7 @@ html[data-t] main[data-teema="uudised"] > .pea + .lehel-rida { margin-top: 6px; 
 .ma-sk li { font-size: 13px; color: var(--ink-3); border-top: 6px solid var(--surface-3); padding-top: 4px; line-height: 1.25; }
 .ma-sk li.on { color: var(--ink); font-weight: 600; border-top-color: var(--signal); }
 @media (max-width: 680px) { .ma-sk li span { display: none; } .ma-kaart { padding: 16px; } }
-.minu-amet-l { margin: 4px 0 8px; } .minu-amet-l a { font-weight: 600; color: var(--signal); }
+
 .tv-laud th small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-3); letter-spacing: 0; }
 .ma-edasi { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid var(--border); }
 
@@ -2107,3 +2145,19 @@ html[data-t] main[data-teema="uudised"] > .pea + .lehel-rida { margin-top: 6px; 
 .lk-kaart span { display: block; margin-top: 4px; color: var(--ink-2); font-size: 14px; }
 /* Tööportaalide valdkonna filter (28.11.2026): linnade ja tööandjate osa on sama ruudustiku sees kui valdkonna graafik */
 .tp-kolm > .tp-osa:not([hidden]) { display: contents; }  /* :not([hidden]): muidu kirjutab display üle peitmise */
+
+/* Töö › Kes alustab oma ettevõtlusega (Kadri 28.11.2026) */
+.ev-ruut figure { margin: 0; }
+.ev-svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 8px 0; overflow: visible; }
+.ev-ax { stroke: var(--border); stroke-width: 1; }
+.ev-t { font: 11px var(--font-sans); fill: var(--ink-3); }
+.ev-j { fill: none; stroke: var(--ink-3); stroke-width: 1.5; }
+.ev-j.f { stroke: var(--signal); stroke-width: 2.5; }
+.ev-s { font: 12px var(--font-sans); fill: var(--ink-2); }
+.ev-s.f { fill: var(--signal); font-weight: 600; }
+.ev-hoiatus { margin: 10px 0 0; padding: 8px 12px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface-2); font-size: 14px; line-height: 1.5; }
+.ev-uks { margin-top: 16px; }
+.ev-uks summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.ev-uks h3 { font: 600 17px var(--font-display); margin: 20px 0 6px; }
+.ev-uks ul { padding-left: 20px; } .ev-uks li { margin: 4px 0; line-height: 1.5; }
+.too-reegel { margin: 12px 0 0; max-width: 80ch; }

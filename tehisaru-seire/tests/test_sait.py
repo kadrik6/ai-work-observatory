@@ -87,7 +87,7 @@ def test_ummardus_pooled_ules():
 def test_h1_numbrid_on_samad_mis_andmetes(A, sait):
     vaated = ehita.lae_vaated()
     for v in vaated:
-        if v["olek"] != "valmis":
+        if v["olek"] != "valmis" or v["id"] in ("avaleht", "kas-tosi"):  # nende h1 arvutatakse andmetest (ehita.ehita)
             continue
         # Kadri 10.11.2026: pikk mall jaguneb „ ¦ “ kohalt lühikeseks h1-ks ja lead-iks; numbrid peavad olema nende kahe sees
         h1 = re.search(r'<h1>(.*?)</h1>(?:\s*<p class="lead">(.*?)</p>)?', sait[v["fail"]], re.S)
@@ -356,7 +356,7 @@ def test_avaleht_on_signaalitahvel(A, sait):
     # Kadri 27.11.2026 („Täna“, kaks osa): mis muutus on enne teemade seisu
     assert main.index('id="muutus"') < main.index('id="teemad"')
     # Kadri 27.11.2026 eelvaade: koondamisteated on loendis üks rida, iga firma üks kord, link Töö koondamistele
-    loend = _jaotis(sait["index.html"], "muutus").split("Mis muutus (")[1].split("Mis tuleb")[0]
+    loend = _jaotis(sait["index.html"], "muutus").split("Kahe kuu kokkuvõte")[1]
     assert loend.count("Koondamine:") == 0 and loend.count("teatas koondamisest") <= 1
     if "teatas koondamisest" in loend:
         rida = tekst(loend.split("teatas koondamisest")[1].split("</li>")[0])
@@ -376,36 +376,59 @@ def test_avaleht_on_signaalitahvel(A, sait):
     assert 'href="avalik-sektor.html"' in riik and 'href="hanked.html"' in riik and "Kolm teemat" in jao
     assert all(f'href="{f}">Ava teema' in tel for f in read)
     css = (ehita.SIIN / "stiil.css").read_text(encoding="utf-8")
-    assert ".tv-laud, .tv-aeg-lai { display: none; }" in css and ".tv-tel { display: block; }" in css
+    assert ".tv-laud { display: none; }" in css and ".tv-tel { display: block; }" in css
     assert "min-height: 56px" in css.split("Avalehe signaalitahvel")[1]
 
 
-def test_avalehe_ajajoon_on_kompaktne_ja_utleb_seose(A, sait):
-    """Kadri 28.11.2026: ajajoon jääb ja on kompaktne nagu algul („ridadena liiga laialivalguv“), aga peab edasi andma
-    midagi olulist. Koondamise ring on töökohtade arvu järgi ja täidetud ring tähendab seost tehisaruga (põhjusena
-    nimetatud või kaotatud ametid kõrgelt avatud); joone all on laused, mida see tähendab."""
+def test_avaleht_viis_vastust(A, sait):
+    """Esmakülastaja teekonnad 28.11.2026 (Kadri „Olgu, proovime seda teed, jätka.“, T1–T3): avaleht vastab viiele
+    küsimusele lugeja järjekorras. Täpitelg kadus (T2), sest täpi sisu nägi ainult hiirega."""
     import datetime
     import avaleht_tahvel as at
-    aeg = _jaotis(sait["index.html"], "muutus")
-    assert aeg.count('<svg class="tv-aeg"') == 1 and "<h3>Mis muutus (60 päeva)</h3>" in aeg and "<h3>Mis tuleb</h3>" in aeg
-    assert re.findall(r'<li class="tv-lause"><b>([^<]+)</b>', aeg) == ["Koondamised", "Numbrid", "Väited"]
-    # 28.11.2026 (läbivaatus O2/B1): „seos“ asemel öeldakse, et avatud ametid ei tõenda põhjust
-    assert "Avatud ametid ei tõenda, et tehisaru oli põhjus" in aeg and 'href="too-minu-amet.html"' in aeg
-    assert "Number ei näita, kas muutuse põhjus on tehisaru" in aeg
+    import avaleht_vastused as av
+    h = sait["index.html"]
+    main = h[h.index("<main"):h.index("</main>")]
+    # järjekord: täna (h1 ja kolm numbrit), mis sind puudutab, mis viimati juhtus ja mis tuleb, kuidas siia jõudsime, teemad
+    kohad = [main.index(x) for x in ('class="tn-rida"', 'id="puudutab"', 'id="muutus"', 'id="ajalugu"', 'id="teemad"')]
+    assert kohad == sorted(kohad)
+    # kolm numbrit, igaühel võrdlus ja allikas (suur number ei ole üksi)
+    rida = main.split('class="tn-rida"')[1].split("</ul>")[0]
+    assert rida.count('class="tn-n"') == 3 and rida.count("aasta varem") == 3 and rida.count("<small>") == 3
+    # metoodika on klõpsu taga, mitte lead'is
+    lead = tekst(re.search(r'<p class="lead">(.*?)</p>', h, re.S).group(1))
+    assert "16–74" not in lead and "valimivea" not in lead and "ega näita veel, kas tööd on vähem" in lead
+    assert "Kuidas neid numbreid lugeda" in main and "valimivea piiri sisse" in main
+    # ameti otsing avalehel: andmed on samad mis Minu ameti lehel ja tulemus viib sinna
+    import json as _json
+    L = _json.loads(re.search(r'id="ao-andmed">(.*?)</script>', h, re.S).group(1))
+    M = _json.loads(re.search(r'id="ma-andmed">(.*?)</script>', sait["too-minu-amet.html"], re.S).group(1))
+    assert [x[:2] for x in M["ametid"]] == L and 'href="too-minu-amet.html"' in _jaotis(h, "puudutab")
+    js = (ehita.SIIN / "sait.js").read_text(encoding="utf-8")
+    assert "'too-minu-amet.html#amet-' + x[0]" in js and js.count("function ametiVasted(") == 1
+    # mis viimati juhtus: kuni viis, uuem üleval, ükski rühm üle kahe, täppe ega SVG-d pole
+    aeg = _jaotis(h, "muutus")
+    assert "<svg" not in aeg and 'class="tv-ks"' not in aeg and "<h3>Mis viimati juhtus</h3>" in aeg and "<h3>Mis tuleb</h3>" in aeg
     tana = datetime.date.today()
-    tapid, lause, n, seos = at.koondamiste_rida(A, tana, tana - datetime.timedelta(days=at.AJA_PAEVI))
-    h2 = tekst(re.search(r'id="h-muutus">(.*?)</h2>', aeg, re.S).group(1))
+    vj = av.viimati(A, tana)
+    assert len(vj) <= av.VIIMATI_N and [r[0] for r in vj] == sorted((r[0] for r in vj), reverse=True)
+    assert all(sum(r[1] == g for r in vj) <= av.RUHMA_PIIR for g in av.RUHMAD)
+    assert aeg.count("<time") >= len(vj) and 'href="uudised.html">Kõik uudised' in aeg
+    # mis tuleb: link reeglitele (T4)
+    assert 'href="tehisaru-maarus.html#tahtajad"' in aeg
+    # kahe kuu kokkuvõte klõpsu taga, laused nagu enne (otsus O2: seos ei ole põhjus)
+    kokku = aeg.split('<details class="tv-kokku">')[1].split("</details>")[0]
+    assert re.findall(r'<li class="tv-lause"><b>([^<]+)</b>', kokku) == ["Koondamised", "Numbrid", "Väited"]
+    assert "Avatud ametid ei tõenda, et tehisaru oli põhjus" in kokku and "Number ei näita, kas muutuse põhjus on tehisaru" in kokku
+    _, lause, n, _ = at.koondamiste_rida(A, tana, tana - datetime.timedelta(days=at.AJA_PAEVI))
+    pea = tekst(aeg.split('<div class="tv-loendid">')[0])  # h2 ja selle alapealkiri (¦ järel)
     if n:
-        assert "teatas kahe kuuga koondamisest" in h2 and lause.split(".")[0] in tekst(aeg)
-        assert aeg.count('class="tv-ks"') == sum(t[2] for t in tapid) and aeg.count('class="tv-k') == len(tapid)
-    # joon on sama väike kui enne (Kadri 28.11.2026 18:09): 96 ühikut kõrge, täpid ühesuurused
-    assert 'viewBox="0 0 900 96"' in aeg and set(re.findall(r'<circle [^>]*r="([\d.]+)"', aeg)) <= {"5"}
-    # sinine on ainult seosega koondamisel: uued numbrid on hallid (üks fookus)
-    assert 'class="tv-an"' not in aeg
-    # ühisteadet („A; B“) ei joonistata, kui mõlemal firmal on oma teade
-    assert all("; " not in t[5] for t in tapid)
-    assert aeg.count("<small>Puudutab:") <= 3  # loendis kolm järgmist, joonel kõik tähtajad 400 päeva ulatuses (nagu enne)
-
+        assert "Kahe kuuga teatas koondamisest" in pea and lause.split(".")[0] in tekst(aeg)
+    # kuidas siia jõudsime: aastad uuemast vanemani, Eurostati ja Statistikaameti ettevõtete numbrid eraldi lausetes
+    aj = _jaotis(h, "ajalugu")
+    aastad = [int(x) for x in re.findall(r'<b class="aj-a">(\d{4})</b>', aj)]
+    assert aastad == sorted(aastad, reverse=True) and aastad[-1] >= av.ALGUS
+    assert "Eurostati numbritega seda otse ei võrrelda" in aj and "ELi tehisaru määrus jõustus" in aj
+    assert "jõustub" not in aj.split('class="aj-l"')[1]  # möödunud tähtaeg on minevikus
 
 
 def test_teemalehel_on_kaart_ja_jarjestus_korvuti(sait):
@@ -1120,7 +1143,7 @@ def test_labivaatus_8_11_parandused(sait):
     # P1: sihte ei järjestata
     assert "kõige kaugemal" not in sait["index.html"]
     # P2: iga „viimati“ ütleb, mille kohta see on
-    assert h2("index.html", "muutus").startswith("Mis muutus ja mis tuleb? ")
+    assert h2("index.html", "muutus").startswith("Mis viimati juhtus ja mis tuleb? ") and "kahe nädalaga" in h2("index.html", "muutus")
     assert h2("lahknevused.html", "muutused").startswith("Mis allikates viimati muutus? Viimane logikanne on")
     # P3: alamlehtede h1 on vastus, mitte teema nimi
     for f, nimi in [("too-kirjandus.html", "Mida maailmas ja Eestis tehisarust ja tööst kirjutatakse")]:
@@ -1149,7 +1172,7 @@ def test_labivaatus_8_11_parandused(sait):
     tut = re.search(r'<p class="tutvus">(.*?)</p>', sait["index.html"], re.S)
     assert tut and "allikaga" in tut.group(1)
     # Kadri 8.11.2026: allikad ja lugemisjuhend on ühe lühikese lingi taga, mitte päises paremal
-    allikad = re.search(r'<details class="allikad-l"><summary>Allikad ja kuupäevad</summary>(.*?)</details>', sait["index.html"], re.S)
+    allikad = re.search(r'<details class="allikad-l"><summary>Kuidas neid numbreid lugeda</summary>(.*?)</details>', sait["index.html"], re.S)
     assert allikad and "kuidas-lugeda.html" in allikad.group(1) and "Statistikaamet" in allikad.group(1)
     assert 'class="seis-t"' not in sait["index.html"]
     js = (Path(__file__).resolve().parents[1] / "sait" / "sait.js").read_text(encoding="utf-8")
@@ -1714,7 +1737,7 @@ def test_koondamised_ei_ole_esikohal(sait):
         assert nupud[0] == "" and "koondamine" not in nupud, (rid, nupud)
     assert lehed_uudised.TEEMA_FILTER["koondamine"] == "too"
     assert 'data-teema="koondamine"' not in u
-    assert "riigi otsus, statistika, üle 50 koondatu" in u
+    assert "Suur uudis: riigi otsus, ametlik statistika või üle 50 koondatu" in u
 
 
 def test_uudiste_teemad_ilma_valdkonnata(sait, A):
@@ -1893,15 +1916,19 @@ def test_tootukassa_oma_sakis_cv_ee_kaudu(A, sait):
     assert "Jaotused on " in tk_osa and "mõõdavad eri asja" in tk_osa and 'class="ribad lihtne tp-vk"' in tk_osa
 
 
-def test_uudiste_numbriplaadid_on_tihedad_ilma_allikareata(sait):
-    """Kadri 11.11.2026: „Seire uudistekogumine“ rida ei andnud infot ja võttis ruumi; plaadid väiksemaks."""
+def test_uudiste_ulaosas_on_nadala_tahtsamad(A, sait):
+    """Esmakülastaja teekonnad 28.11.2026 (T5): arvuplaatide asemel nädala suured uudised loendina, uusim üleval;
+    sama lugu üks kord; arvud väikese reana. „Seire uudistekogumine“ rida ei tule tagasi (Kadri 11.11.2026)."""
+    import datetime
     u = sait["uudised.html"]
-    pais = u[u.index('<aside class="vastus kpi-pais tihe"'):]
-    pais = pais[:pais.index("</aside>")]
-    assert pais.count('class="plaat kp"') == 4
-    assert "Seire uudistekogumine" not in u and 'class="src"' not in pais
-    # teiste lehtede plaatidel on allikas alles
-    assert 'class="src"' in sait["tehisaru-maarus.html"].split('class="vastus kpi-pais"')[1].split("</aside>")[0]  # 19.11.2026: teemalehtedel on tahvel
+    assert 'class="vastus kpi-pais' not in u and "Seire uudistekogumine" not in u
+    j = _jaotis(u, "nadala-tahtsamad")
+    assert u.index('id="nadala-tahtsamad"') < u.index('id="uudised-paevad"')
+    kp_ = re.findall(r'<time datetime="([\d-]+)">', j)
+    assert kp_ == sorted(kp_, reverse=True) and len(kp_) == len(set(re.findall(r'<li><time datetime="[\d-]+">[^<]*</time><span class="vj-g">[^<]*</span><span>([^<]+)', j)))
+    O = A["uudiste_olek"]
+    nadal = (datetime.datetime.fromisoformat(O["viimane_kontroll"]).date() - datetime.timedelta(days=6)).isoformat()
+    assert all(k >= nadal for k in kp_) and "allikat vastas" in j
 
 
 def test_valislingid_avanevad_uues_vahelehes(sait):
@@ -2711,7 +2738,7 @@ def test_arendajate_toovahendite_leht(sait):
     agendid = _jaotis(h, "agendid")
     assert "JetBrains" in agendid and "stackoverflow" not in agendid
     assert "survey.stackoverflow.co" in _jaotis(h, "ide") and "jetbrains" not in _jaotis(h, "ide")
-    assert "Eesti kohta eraldi numbrit ei ole" in t
+    assert "Eesti arendajate tööriistade kasutuse kohta eraldi numbrit ei ole" in t
     assert '<span class="alam-silt">Töö:</span>' in h
 
 
@@ -2725,7 +2752,7 @@ def test_toovahendid_o1_o6(sait):
     tahvel = h[h.index('id="tv-tahvel"'):h.index('id="ajastud"')]
     assert tahvel.count('class="vt-r"') == 7 and "Mida me ei tea:" in tahvel
     # E1 (Kadri 28.11.2026): Eesti IT-kuulutused, tööandjate järgi; märkus ütleb, et see ei ole kasutus
-    assert "Kas Eesti IT-tööandjad küsivad kuulutustes tehisaru?" in tahvel and "tööandjat" in tahvel
+    assert "Kas Eesti IT-kuulutused mainivad tehisaru?" in tahvel and "tööandjat" in tahvel
     assert "mitte mida arendajad kasutavad" in tekst(tahvel) and 'href="#d-tv-ee-kuulutused"' in tahvel
     assert 'id="d-tv-ee-kuulutused"' in h
     # O2: kolm ajajärku, viimane fookuses
@@ -2944,3 +2971,39 @@ def test_tooportaalide_valdkonna_graafik_uks_kord(sait):
     osa = _jaotis(sait["too.html"], "toopakkumised")
     sakke = osa.count('role="tabpanel"')
     assert osa.count("Mis ametivaldkonnas") == sakke
+
+
+def test_too_ettevotlus_plokk(sait):
+    """Kadri 28.11.2026 (ettevõtlusega alustajad, valik „Jah, lisa Töö lehele“): neli joonist ühe lausega, e-residentide
+    hoiatus uute firmade juures, üksikasjad klõpsu taga; laused tulevad andmetest (sisu/ettevotlus.json)."""
+    import ettevotlus
+    h = sait["too.html"]
+    j = _jaotis(h, "ettevotlus")
+    assert h.index('id="astmed"') < h.index('id="ettevotlus"') < h.index('id="h-uksikasjad"')
+    assert j.count('<figure class="pn sp6">') == 4 and j.count('<h3 class="gt">') == 4
+    assert "e-residendid" in j.lower() and 'class="ev-hoiatus"' in j and "seire hinnang" in j
+    T = ettevotlus.lae()
+    D = ettevotlus.andmed(T)
+    assert ettevotlus._arvt(T["tt217"]["aastad"][D["a1"]]["SELF_NS_nr"] * 1000).replace("\u202f", " ") in tekst(j).replace("\u202f", " ")
+    # iga joonise all on allikas koos uuendamise kuupäevaga
+    assert j.count('class="allikas"') >= 5 and all(t in j for t in ("TT217", "sbs_sc_ovw", "lfsa_e2gps", "ER033", "TKS05", "lfsa_esgan2"))
+    uks = j.split('<details class="ev-uks">')[1]
+    assert "Kes alustab töötuna?" in uks and "Tüüpjuhud" in uks and "Mida need numbrid ei näita" in uks
+    assert "ER034" not in j and "ER061U" not in j  # 2021. aasta metoodika murrang
+    assert 'href="#ettevotlus"' in h  # „Sellel lehel“
+
+
+def test_too_reeglid_nahtaval_ja_menuus_kordusi_pole(sait):
+    """Esmakülastaja teekonnad 28.11.2026 (T4): reeglite rida on Töö tahvli all nähtaval; suures menüüs pole sama
+    lehte kaks korda (Töö = Tööturg ja uuringud jne)."""
+    h = sait["too.html"]
+    tahvel = h[h.index('id="tahvel"'):h.index('id="koondamised"')]
+    rida = tahvel.split('class="ps too-reegel"')[1].split("</p>")[0]
+    assert "2.12.2027" in rida and 'href="tehisaru-maarus.html#tahtajad"' in rida
+    for f, s in sait.items():
+        m = re.search(r'<details class="mega">.*?</details>', s, re.S)
+        if not m:
+            continue
+        for blk in re.findall(r'<div class="mega-t">(.*?)</div>', m.group(0), re.S):
+            hrefid = re.findall(r'<a href="([^"]+)"', blk)
+            assert len(hrefid) == len(set(hrefid)), (f, hrefid)
