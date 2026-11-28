@@ -232,12 +232,24 @@ def tahvel(A, vaated, d, vaite_teema, tootus_el_koht):
 
 # ---------------------------------------------------------------- ajajoon
 
+INGLISE = re.compile(r"\b(the|and|approves|of|to|for|with|bans)\b", re.I)
+
+
+def _eesti_pealkiri(r):
+    """Avaleht on eesti keeles (28.11.2026: tähtaeg oli „European Parliament approves …“). Ingliskeelse uudise asemel
+    võetakse kokkuvõtte (arv_tekst) esimene lause ilma sulgudeta."""
+    p = r["pealkiri"]
+    if not INGLISE.search(p) or not r.get("arv_tekst"):
+        return p
+    return re.sub(r"\s*\([^)]*\)", "", r["arv_tekst"]).split(":")[0].split(";")[0].strip()
+
+
 def tulevad_tahtajad(A, tana):
     """ELi tehisaru määruse tähtajad (otsused) ja Eesti tähtajad (uudised, teema riik), tänasest edasi.
     Neljas väli ütleb, keda tähtaeg puudutab (Kadri 28.11.2026: lugeja peab aru saama, mida infoga peale hakata)."""
     iso = tana.isoformat()
     el = [(o["kuupaev"] if len(o["kuupaev"]) == 10 else o["kuupaev"] + "-01", o["nimi"], "el", o.get("kelle_jaoks", "")) for o in A["otsused"]]
-    ee = [(r["tahtaeg"], r["pealkiri"], "ee", r.get("asutus", "")) for r in A.get("uudised", []) if r.get("teema") == "riik" and r.get("tahtaeg")]
+    ee = [(r["tahtaeg"], _eesti_pealkiri(r), "ee", r.get("asutus", "")) for r in A.get("uudised", []) if r.get("teema") == "riik" and r.get("tahtaeg")]
     return sorted(x for x in el + ee if x[0] > iso)
 
 

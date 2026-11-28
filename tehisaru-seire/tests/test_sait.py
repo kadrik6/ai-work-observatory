@@ -2754,3 +2754,18 @@ def test_ametiruhmade_kvartalid_eurostatist():
          "value": v, "status": {"2": "u"}}
     read = L.read_vastusest(d)
     assert len(read) == 9 and {r[0] for r in read} == {"2026-Q1"} and ("2026-Q1", "OC1", 11.0, "u") in read
+
+
+def test_paises_on_toos_marge(sait):
+    """Kadri 28.11.2026 valis: sait jääb korrastamise ajaks üles, päises on märge „Töös olev versioon“."""
+    for f, h in sait.items():
+        if f.endswith(".html") and '<header class="top">' in h:
+            assert '<span class="toos"' in h.split("</header>")[0], f
+
+
+def test_avalehe_tahtaeg_on_eesti_keeles():
+    import avaleht_tahvel as at
+    r = {"pealkiri": "European Parliament approves AI Act delays and bans AI nudifier apps",
+         "arv_tekst": "Euroopa Parlament kiitis heaks tehisarumääruse muudatused (423 poolt): kõrge riskiga süsteemid"}
+    assert at._eesti_pealkiri(r) == "Euroopa Parlament kiitis heaks tehisarumääruse muudatused"
+    assert at._eesti_pealkiri({"pealkiri": "Euroopa digikukkur peab jõudma kõigisse riikidesse", "arv_tekst": "x"}).startswith("Euroopa digikukkur")

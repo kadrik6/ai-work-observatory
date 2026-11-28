@@ -493,6 +493,10 @@ h3.veerg { font-size: 13.5px; }
 .pea-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding-top: 14px; }
 .pea-t h1 { max-width: 75ch; }
 .pea-t .tutvus { flex-basis: 100%; max-width: 75ch; margin: 0; font-size: 15px; color: var(--ink-2); }
+/* Kadri 28.11.2026: sait jääb üles, päises märge, et see on töös */
+.tm { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; }
+.toos { font-size: 12px; line-height: 1; color: var(--ink-3); border: 1px solid var(--border); border-radius: 999px; padding: 4px 8px; white-space: nowrap; }
+@media (max-width: 640px) { .toos { font-size: 11px; padding: 3px 6px; } }
 .seis-t { font-size: 13px; color: var(--ink-3); margin-left: auto; }
 .pea-t + nav .sellel { margin-top: 8px; }
 .plaadid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
@@ -1319,7 +1323,8 @@ ol.sammud p { margin: 0; max-width: 72ch; }
 @media (min-width: 681px) {
   .top > .wrap { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: 20px; }
   .top-1 { display: contents; }
-  .top .mark { grid-column: 1; grid-row: 1 / span 2; align-self: center; padding: 0; }  /* kuupäevarida päisest ära (Kadri 26.11.2026) */
+  .top .tm { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+  .top .mark { padding: 0; }  /* kuupäevarida päisest ära (Kadri 26.11.2026) */
   .top .paisteemad { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; display: flex; justify-content: center; }
   .top .menu { margin: 0; align-items: stretch; height: 100%; justify-content: center; }
   .top .menu a, .top .menu span { height: auto; min-height: 44px; }
