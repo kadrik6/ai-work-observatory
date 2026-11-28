@@ -343,10 +343,10 @@ def uuenduste_loend(A, vaated, ein, ein25, eeb, ds, kuu, t_ee, t_koht, h_uus, h_
 
 
 def tana_h1(A):
-    """Avalehe „Täna“ pealkiri (Kadri 27.11.2026: sait on tänase seisu orienteerumispunkt; topelt-teemandi kontroll:
-    lugeja tahab eristada, mis tööl on juba muutunud ja mis on alles ootus). Väide „töökohtade arvus pole mõju veel näha“
-    kehtib ainult siis, kui hõive muutus avatud ja teistes ametites erineb alla valimivea piiri (sama arvutus nagu Töö
-    lehe plokis #hoive); muidu ehitus peatub ja pealkiri tuleb ümber kirjutada."""
+    """Avalehe „Täna“ pealkiri. Kadri 28.11.2026: „need 2 pealkirja räägivad üksteisele vastu … kõik teised juba näevad,
+    et see mõjutab“. Pealkiri on Töö lehega sama (tehisaru muudab tööd juba praegu); töökohtade kohta ütleb lead, mis
+    märgid on olemas ja et ametite hõive statistika jõuab muutusest maha. Lause „hõive avatud ametites pole teistest
+    selgelt erinenud“ kehtib ainult alla valimivea piiri (sama arvutus nagu Töö lehe plokis #hoive); muidu ehitus peatub."""
     from too_tahvel import PIIR_HOIVE_PR
     eel, uus = andmed.tooalane_hoivatutest(A)
     K = A["kokkupuude"]
@@ -354,14 +354,25 @@ def tana_h1(A):
     g = K["aeg_uhtlane"][("EE", "T")]
     mu = lambda osa_: (g[A1][osa_] / g[A0][osa_] - 1) * 100  # noqa: E731
     if abs(mu("avatud") - mu("muud")) >= PIIR_HOIVE_PR:
-        raise AndmeViga("Avalehe h1 ütleb, et töökohtade arvus pole tehisaru mõju näha, aga hõive avatud ametites erineb "
-                        f"teistest {pr(abs(mu('avatud') - mu('muud')))} p ({A0}–{A1}); kirjuta pealkiri ümber")
+        raise AndmeViga("Avalehe lead ütleb, et hõive avatud ametites pole teistest selgelt erinenud, aga vahe on "
+                        f"{pr(abs(mu('avatud') - mu('muud')))} p ({A0}–{A1}); kirjuta lause ümber")
     jj = (A.get("koondamised") or {}).get("juhtumid", [])
     mainib = sum(r["roll"] in ("otsene", "osaline") for r in jj)
+    F = (A.get("koondajad") or {}).get("firmad") or {}
+    firmad = list(dict.fromkeys(j["ettevote"] for j in jj if j["ettevote"] in F and F[j["ettevote"]].get("avatus")))
+    korge = [f for f in firmad if F[f]["avatus"]["tase"] == "kõrge"]
     eel_l = f", aasta varem {pr(eel['vaartus'])}%" if eel else ""
-    return (f"Tööl kasutab tehisaru **{pr(uus['vaartus'])}% hõivatutest**, töökohtade arvus pole mõju veel näha ¦ "
-            f"See on {uus['aasta']}. aasta number{eel_l}. Hõive tehisarule avatud ametites pole {A0}–{A1} teistest selgelt "
-            f"erinenud. {len(jj)}-st kogutud koondamisteatest {'ükski ei nimeta' if mainib == 0 else ARVSONAD.get(mainib, str(mainib)) + ' nimetab'} tehisaru põhjusena.")
+    margid = []
+    if korge:
+        margid.append(f"{sonaga(len(korge), 'alaleytlev')} koondajal {len(firmad)}-st olid kaotatud ametid tehisarule kõrgelt avatud")
+    if mainib:
+        margid.append(f"{len(jj)}-st koondamisteatest {ARVSONAD.get(mainib, str(mainib))} nimetab tehisaru põhjusena")
+    if not margid:
+        raise AndmeViga("Avalehe lead ütleb, et töökohtades on esimesed märgid, aga koondamiste andmed seda ei näita")
+    return (f"Tehisaru muudab Eestis juba tööd: tööl kasutab seda **{pr(uus['vaartus'])}% hõivatutest** ¦ "
+            f"See on {uus['aasta']}. aasta number{eel_l}. Töökohtades on esimesed märgid: {' ja '.join(margid)}. "
+            f"Ametite statistikas, mis ilmub kvartali kaupa ja hilinemisega, pole tehisarule avatud ametite hõive "
+            f"{A0}–{A1} teistest veel selgelt erinenud.")
 
 
 def avaleht(A, vaade, vaated):

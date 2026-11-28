@@ -1312,8 +1312,9 @@ def test_a1_kujundus_kogu_saidil(sait):
     # hallid asendusid jaheda heleda lehe ja sinakate hallidega (vt test_hele_teema_v9)
     assert "--page: #f5f7fb" in pehme and "--surface-2: #eef1f8" in pehme
     h1 = re.search(r"<h1>(.*?)</h1>", sait["index.html"], re.S).group(1)
-    # 27.11.2026 („Täna“): fookusfraas on number tööl kasutajate kohta
-    assert re.fullmatch(r"Tööl kasutab tehisaru <b>\d+,\d% hõivatutest</b>, töökohtade arvus pole mõju veel näha", h1), h1
+    # 28.11.2026 (Kadri: avalehe ja Töö pealkiri räägivad vastu): sama väide mis Töö lehel, fookus on number
+    assert re.fullmatch(r"Tehisaru muudab Eestis juba tööd: tööl kasutab seda <b>\d+,\d% hõivatutest</b>", h1), h1
+    assert "pole mõju" not in tekst(sait["index.html"]).split("Mis muutus")[0]
 
 
 def test_liikumine_l2_aeglane_ja_vahendatud_liikumise_austus():
