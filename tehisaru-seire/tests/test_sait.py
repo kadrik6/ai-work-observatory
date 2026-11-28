@@ -364,7 +364,8 @@ def test_avaleht_on_signaalitahvel(A, sait):
     assert 'class="plaadid' not in main and 'id="el"' not in main and 'aria-label="Sellel lehel"' not in h
     jao = _jaotis(h, "teemad")
     laud = jao[jao.index('class="tbl tv-laud"'):jao.index('class="tv-tel"')]
-    assert re.findall(r'<th scope="col">([^<]+)</th>', laud) == ["Teema", "Praegu", "Kulg", "Muutus", "Koht ELis", "Väited", "Siht ja reeglid", "Värskus"]
+    # 27.11.2026: veeru nime all võib olla väike märk (mõõdetud / eesmärk / väide), nimi ise ei muutu
+    assert re.findall(r'<th scope="col">([^<]+)(?:<small>[^<]*</small>)?</th>', laud) == ["Teema", "Praegu", "Kulg", "Muutus", "Koht ELis", "Väited", "Siht ja reeglid", "Värskus"]
     read = re.findall(r'<th scope="row"><a href="([^"#]+)', laud)
     # Kadri 27.11.2026: tabel on osa A teemad, Töö esimesena; avalik sektor ja hanked on rida „Riik ja Eesti“ tabeli all
     assert read == ["too.html", "inimesed.html", "ettevotted.html"]
@@ -1311,8 +1312,9 @@ def test_a1_kujundus_kogu_saidil(sait):
     # hallid asendusid jaheda heleda lehe ja sinakate hallidega (vt test_hele_teema_v9)
     assert "--page: #f5f7fb" in pehme and "--surface-2: #eef1f8" in pehme
     h1 = re.search(r"<h1>(.*?)</h1>", sait["index.html"], re.S).group(1)
-    # 27.11.2026 („Täna“): fookusfraas on number tööl kasutajate kohta
-    assert re.fullmatch(r"Tööl kasutab tehisaru <b>\d+,\d% hõivatutest</b>, töökohtade arvus pole mõju veel näha", h1), h1
+    # 28.11.2026 (Kadri: avalehe ja Töö pealkiri räägivad vastu): sama väide mis Töö lehel, fookus on number
+    assert re.fullmatch(r"Tehisaru muudab Eestis juba tööd: tööl kasutab seda <b>\d+,\d% hõivatutest</b>", h1), h1
+    assert "pole mõju" not in tekst(sait["index.html"]).split("Mis muutus")[0]
 
 
 def test_liikumine_l2_aeglane_ja_vahendatud_liikumise_austus():
@@ -2702,6 +2704,15 @@ def test_minu_amet(sait):
     # Lugeja jõuab siia avalehelt ja Töö lehe astmete plokist
     assert 'href="too-minu-amet.html"' in sait["index.html"] and 'href="too-minu-amet.html"' in _jaotis(sait["too.html"], "astmed")
     assert '<span class="alam-silt">Töö:</span>' in h
+    # Kust edasi: viide OSKA-le ja Töötukassale, sait ise karjäärinõu ei anna (27.11.2026)
+    kaart = h.split('id="ma-kaart"')[1].split("</article>")[0]
+    assert "oska.kutsekoda.ee" in kaart and kaart.count("tootukassa.ee") == 2
+
+
+def test_avalehe_tabel_eristab_moodetud_eesmargi_ja_vaite(sait):
+    """Kadri 27.11.2026 plaan (samm 1): lugeja näeb, mis on mõõdetud, mis eesmärk ja mis meedia väide."""
+    pea = _jaotis(sait["index.html"], "teemad").split("</thead>")[0]
+    assert "Praegu<small>mõõdetud</small>" in pea and "eesmärk, mitte tulemus" in pea and "meedias, kontrollitud" in pea
 
 
 def test_ametiruhmade_kvartalid_eurostatist():
