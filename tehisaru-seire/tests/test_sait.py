@@ -389,7 +389,7 @@ def test_avalehe_ajajoon_on_kompaktne_ja_utleb_seose(A, sait):
     aeg = _jaotis(sait["index.html"], "muutus")
     assert aeg.count('<svg class="tv-aeg"') == 1 and "<h3>Mis muutus (60 päeva)</h3>" in aeg and "<h3>Mis tuleb</h3>" in aeg
     assert re.findall(r'<li class="tv-lause"><b>([^<]+)</b>', aeg) == ["Koondamised", "Numbrid", "Väited"]
-    assert "Seos ei ole tõend" in aeg and 'href="too-minu-amet.html"' in aeg and "ringi suurus = töökohtade arv" in aeg
+    assert "Seos ei ole tõend" in aeg and 'href="too-minu-amet.html"' in aeg
     assert "Number ei näita, kas muutuse põhjus on tehisaru" in aeg
     tana = datetime.date.today()
     tapid, lause, n, seos = at.koondamiste_rida(A, tana, tana - datetime.timedelta(days=at.AJA_PAEVI))
@@ -397,18 +397,13 @@ def test_avalehe_ajajoon_on_kompaktne_ja_utleb_seose(A, sait):
     if n:
         assert "teatas kahe kuuga koondamisest" in h2 and lause.split(".")[0] in tekst(aeg)
         assert aeg.count('class="tv-ks"') == sum(t[2] for t in tapid) and aeg.count('class="tv-k') == len(tapid)
+    # joon on sama väike kui enne (Kadri 28.11.2026 18:09): 96 ühikut kõrge, täpid ühesuurused
+    assert 'viewBox="0 0 900 96"' in aeg and set(re.findall(r'<circle [^>]*r="([\d.]+)"', aeg)) <= {"5"}
     # sinine on ainult seosega koondamisel: uued numbrid on hallid (üks fookus)
     assert 'class="tv-an"' not in aeg
     # ühisteadet („A; B“) ei joonistata, kui mõlemal firmal on oma teade
     assert all("; " not in t[5] for t in tapid)
-    assert aeg.count("<small>Puudutab:") <= 3 and len(re.findall(r'class="tv-ae[el]"', aeg)) <= 3
-
-
-def test_koondamise_ring_ja_paigutus():
-    import avaleht_tahvel as at
-    assert at.koondamise_ring(None) == 8 and at.koondamise_ring(343) > at.koondamise_ring(22) > 8
-    ys = at._parv([(50, 20), (50, 20), (50, 20)], 78)
-    assert len(set(ys)) == 3 and all(y <= 78 for y in ys)  # hunnik kasvab joonelt üles, ringid ei kattu
+    assert aeg.count("<small>Puudutab:") <= 3  # loendis kolm järgmist, joonel kõik tähtajad 400 päeva ulatuses (nagu enne)
 
 
 
