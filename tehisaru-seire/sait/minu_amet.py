@@ -107,9 +107,12 @@ def h1(R):
     g, r = max(R.items(), key=lambda x: x[1]["avatud"])
     if g != "4" or abs(r["m"]) >= PIIR_HOIVE_PR:
         raise AndmeViga(f"Minu amet: kõige avatum rühm on {r['nimi']}, hõive muutus {pr(r['m'])}%; kirjuta pealkiri ümber")
-    return (f'Kõige avatumas rühmas, **kontoritöötajatel, on tööd sama palju kui {ALUS}. aastal** ¦ '
-            f'{pr(r["avatud"], 0)}% kontoritöötajatest ja klienditeenindajatest töötab ametites, mida ILO hinnangul '
-            f'generatiivne tehisaru puudutab. Hõive on sama mis {ALUS}. aastal ({mt(r["m"])}).')
+    # Kadri 28.11.2026: pealkiri ei tohi öelda, et tööd on „sama palju“ (vastuolus Töö h1-ga „tehisaru muudab juba
+    # tööd“); ütleb, mis on avatud ja mida statistika veel ei näita.
+    return (f'Kõige avatumad on kontoritöötajad: **{pr(r["avatud"], 0)}% neist töötab tehisarule avatud ametites** ¦ '
+            f'Nii hindab ILO, kui suurt osa ameti ülesannetest generatiivne tehisaru teha või toetada suudab. '
+            f'Rühma hõive pole statistikas {ALUS}. aastaga võrreldes veel selgelt muutunud ({mt(r["m"])}); '
+            f'ametite statistika ilmub kvartali kaupa ja jõuab muutusest maha.')
 
 
 def ryhmade_vastus(R):
@@ -152,7 +155,7 @@ def sec_vali(A, am, R):
   </div>
   <noscript><p class="ps">Ameti otsing vajab JavaScripti. Ametirühmade kokkuvõte on allpool tabelis.</p></noscript>
   <article class="ma-kaart" id="ma-kaart" hidden aria-live="polite">
-    <h3 id="ma-nimi"></h3>
+    <h3 id="ma-nimi">Vali amet</h3>
     <ol class="ma-sk" aria-hidden="true">{skaala}</ol>
     <p id="ma-aste"></p>
     <p id="ma-tootajad"></p>

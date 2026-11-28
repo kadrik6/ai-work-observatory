@@ -459,7 +459,7 @@ def too(A, vaade, vaated=None):
     sec_maailm = f"""
 <section class="jaotis" id="maailm" aria-labelledby="h-maailm">
   <header>
-    <h2 id="h-maailm"><span class="kys">Kas tehisaru võtab töökohti?</span> Kogu tööturul pole mõju veel näha, <b>kitsastes rühmades</b> on tööd vähem ¦ nii näitavad USA ja Taani uuringud</h2>
+    <h2 id="h-maailm"><span class="kys">Kas tehisaru võtab töökohti?</span> <b>Kitsastes rühmades on tööd juba vähem</b> ¦ nii näitavad USA ja Taani uuringud; kogu tööturu tasemel nad muutust veel ei leia</h2>
   </header>
   <div class="kaks">
     <figure aria-labelledby="g-maailm">
@@ -515,7 +515,7 @@ def too(A, vaade, vaated=None):
     sec_eesti = f"""
 <section class="jaotis" id="eesti" aria-labelledby="h-eesti">
   <header>
-    <h2 id="h-eesti"><span class="kys">Mida Eesti uuringud mõõdavad?</span> <b>Mõju töökohtadele veel mitte</b> ¦ need mõõdavad tootlikkust ja takistusi</h2>
+    <h2 id="h-eesti"><span class="kys">Mida Eesti uuringud mõõdavad?</span> <b>Tootlikkust ja takistusi</b> ¦ mõju töökohtadele pole Eestis veel keegi mõõtnud</h2>
     <p class="alam">Seire kogus {len(ee_u)} Eesti uuringut tehisaru ja töö kohta (prognoosid allpool eraldi). Tootlikkuse leid on {link(vaated, "ettevotted", "vaates Ettevõtted", "tootlikkus")}.</p>
   </header>
   {vastavus("ei", "Eesti kohta pole seire leidnud uuringut, mis mõõdaks tehisaru mõju töökohtadele, palkadele või töötundidele. Taani registriandmete uuring on lähim võrdlus.")}

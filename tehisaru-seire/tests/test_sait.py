@@ -2719,7 +2719,10 @@ def test_minu_amet(sait):
     tab = _jaotis(h, "ametiryhmad")
     assert tab.count("<tr") == 10 and '<tr class="fookus"><td><b>Kontoritöötajad' in tab
     # Pealkiri ütleb vastuse; hoiatus „ei ütle, kas töö kaob“ on samas vaates
-    assert re.search(r"Kõige avatumas rühmas, <b>kontoritöötajatel, on tööd sama palju kui 2022\. aastal</b>", h)
+    # Kadri 28.11.2026: mitte „tööd on sama palju“ (vastuolus Töö h1-ga); ütleb avatuse ja mida statistika veel ei näita
+    assert re.search(r"Kõige avatumad on kontoritöötajad: <b>\d+% neist töötab tehisarule avatud ametites</b>", h)
+    assert "sama palju" not in tekst(h.split("</h1>")[0]) and "jõuab muutusest maha" in h
+    assert '<h3 id="ma-nimi">Vali amet</h3>' in h
     assert "See ei ütle, kas töö kaob" in tekst(_jaotis(h, "minu-amet"))
     # Allikad: ILO, Statistikaamet, Eurostat
     for url in ("PA633", "lfsq_eisn2", "ilo"):
@@ -2764,3 +2767,22 @@ def test_avalehe_tahtaeg_on_eesti_keeles():
          "arv_tekst": "Euroopa Parlament kiitis heaks tehisarumääruse muudatused (423 poolt): kõrge riskiga süsteemid"}
     assert at._eesti_pealkiri(r) == "Euroopa Parlament kiitis heaks tehisarumääruse muudatused"
     assert at._eesti_pealkiri({"pealkiri": "Euroopa digikukkur peab jõudma kõigisse riikidesse", "arv_tekst": "x"}).startswith("Euroopa digikukkur")
+
+
+def test_pealkirjades_pole_moju_eitust(sait):
+    """Kadri 28.11.2026: „Kuidas siin saab väita, et ei mõjuta?“ Statistiline mittetulemus ei ole tõend, et mõju pole.
+    Ükski h1/h2 ei ütle „pole mõju“ ega „mõju … veel mitte“; öeldakse, mida andmed veel ei näita."""
+    for f, h in sait.items():
+        if not f.endswith(".html"):
+            continue
+        for t in re.findall(r"<h[12][^>]*>(.*?)</h[12]>", h, re.S):
+            t = tekst(t)
+            assert not re.search(r"pole mõju|mõju\w* (?:veel )?(?:pole|mitte)|mõju töökohtadele veel mitte", t, re.I), (f, t)
+
+
+def test_tookuulutuste_pealkiri_ei_korda_valdkonda(sait):
+    h = re.search(r'id="h-toopakkumised">(.*?)</h2>', sait["too.html"], re.S)
+    if h:
+        t = tekst(h.group(1))
+        valdkonnad = re.findall(r"(\w+) \(", t.split("suurim valdkond:")[-1])
+        assert len(valdkonnad) == len(set(valdkonnad)), t

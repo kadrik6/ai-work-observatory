@@ -362,11 +362,13 @@ def tana_h1(A):
     firmad = list(dict.fromkeys(j["ettevote"] for j in jj if j["ettevote"] in F and F[j["ettevote"]].get("avatus")))
     korge = [f for f in firmad if F[f]["avatus"]["tase"] == "kõrge"]
     eel_l = f", aasta varem {pr(eel['vaartus'])}%" if eel else ""
+    # Arvud on ainult allpool ajajoone pealkirjas (Kadri 28.11.2026 läbivaatus: „11“ tähendas avalehel kahes kohas
+    # eri asju); siin on märgid sõnadega.
     margid = []
-    if korge:
-        margid.append(f"{sonaga(len(korge), 'alaleytlev')} koondajal {len(firmad)}-st olid kaotatud ametid tehisarule kõrgelt avatud")
     if mainib:
-        margid.append(f"{len(jj)}-st koondamisteatest {ARVSONAD.get(mainib, str(mainib))} nimetab tehisaru põhjusena")
+        margid.append("mõni koondaja nimetab tehisaru põhjusena")
+    if korge:
+        margid.append(f"{'mitme' if len(korge) > 1 else 'ühe'} koondaja kaotatud ametid on tehisarule kõrgelt avatud")
     if not margid:
         raise AndmeViga("Avalehe lead ütleb, et töökohtades on esimesed märgid, aga koondamiste andmed seda ei näita")
     return (f"Tehisaru muudab Eestis juba tööd: tööl kasutab seda **{pr(uus['vaartus'])}% hõivatutest** ¦ "

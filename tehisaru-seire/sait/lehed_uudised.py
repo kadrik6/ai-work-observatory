@@ -1032,8 +1032,13 @@ def toopakkumised(A):
     def valdkonnad(p):
         v = p.get("ametivaldkond")
         return [r for r in v if r["nimi"] not in LISASILDID] if isinstance(v, list) else []
-    suurim = [f'{valdkonnad(p)[0]["nimi"].lower()} ({e(p["portaal"])})' for p in P if valdkonnad(p)]
-    h2 = (f'{kp(kp_)} oli {loendid} <b>tööpakkumist</b>; suurim valdkond: '
+    # Sama valdkond mitmes portaalis on üks kord (keeletoimetus 28.11.2026: „teenindus … teenindus“); detail ¦ järel
+    rühm = {}
+    for p in P:
+        if valdkonnad(p):
+            rühm.setdefault(valdkonnad(p)[0]["nimi"].lower(), []).append(e(p["portaal"]))
+    suurim = [f'{v} ({", ".join(pp)})' for v, pp in rühm.items()]
+    h2 = (f'{kp(kp_)} oli {loendid} <b>tööpakkumist</b> ¦ suurim valdkond: '
           + (", ".join(suurim[:-1]) + " ja " + suurim[-1] if len(suurim) > 1 else "".join(suurim)))
 
     def ribad(read, n=12):
