@@ -80,9 +80,13 @@ def vaidete_plokk(A, vaated, tid, teema_jargi, n=3):
 </section>"""
 
 
-def _reeglite_vastus(kehtib, ees):
+def _reeglite_vastus(kehtib, ees, jargmine=None):
+    """Läbivaatus 28.11.2026 (B6): „Üks reegel jõustub hiljem“ ei öelnud, mis reegel ja millal. Kui ees on üks reegel,
+    nimetab vastus selle ja kuupäeva."""
     r = lambda n: f"{sonaga(n)} {'reegel' if n == 1 else 'reeglit'}"  # noqa: E731
-    osad = ([f"{r(kehtib)} on juba jõus"] if kehtib else []) + ([f"{r(ees)} jõustub hiljem"] if ees else [])
+    ees_t = (f"{jargmine['nimi']}: kehtib alates {kp(jargmine['kuupaev'])}"
+             if ees == 1 and jargmine and not kehtib else f"{r(ees)} jõustub hiljem")
+    osad = ([f"{r(kehtib)} on juba jõus"] if kehtib else []) + ([ees_t] if ees else [])
     t = " ja ".join(osad)
     return t[:1].upper() + t[1:]
 
@@ -93,17 +97,19 @@ def reeglite_plokk(A, vaated, ids, tana=None):
     puudu = [i for i in ids if i not in O]
     if puudu:
         raise AndmeViga(f"Teemaploki reeglid puuduvad: {puudu}")
-    read, n_kehtib = [], 0
+    read, n_kehtib, jargmine = [], 0, None
     for i in ids:
         o = O[i]
         kuup = o["kuupaev"] + ("-01" if o.get("tapsus") == "kuu" else "")
         kehtib = kuup < tana
         n_kehtib += kehtib
+        if not kehtib and (jargmine is None or o["kuupaev"] < jargmine["kuupaev"]):
+            jargmine = o
         read.append(f'<li><span class="k">{kp(o["kuupaev"]) if len(o["kuupaev"]) == 10 else e(o["kuupaev"])}</span>'
                     f'<span><b>{e(o["nimi"])}</b> <span class="chip{"" if kehtib else " exp"}">{"kehtib" if kehtib else "tulekul"}</span>'
                     f'<small>{e(o["mida_tahendab"])}</small></span></li>')
     return f"""<section class="pn" id="t-reeglid" aria-labelledby="h-t-reeglid">
-  <h2 id="h-t-reeglid">{kys("Mis reeglid kehtivad?", _reeglite_vastus(n_kehtib, len(ids) - n_kehtib))}</h2>
+  <h2 id="h-t-reeglid">{kys("Mis reeglid kehtivad?", _reeglite_vastus(n_kehtib, len(ids) - n_kehtib, jargmine))}</h2>
   <ul class="t-loend">{"".join(read)}</ul>
   <p class="lingid">{link(vaated, "reeglid", f"Kõik {len(O)} tähtaega (Tehisaru määrus)", "tahtajad")}</p>
 </section>"""

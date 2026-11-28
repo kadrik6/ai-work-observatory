@@ -918,6 +918,21 @@ def uuringud_too(A):
 
 # ---------------------------------------------------------------- Töö: keda koondajad otsivad
 
+def terve_lause(t):
+    """Uudiste koguja lõikab kokkuvõtte kindla märgi kohalt („… kontrollitud. T“). Leht näitab teksti viimase terve
+    lauseni (läbivaatus 28.11.2026, leid A5)."""
+    t = (t or "").strip()
+    if not t or t[-1] in ".!?)”\"…":
+        return t
+    m = max(t.rfind(". "), t.rfind("! "), t.rfind("? "))
+    return t[:m + 1] if m > 0 else t + "…"
+
+
+def _kuulutus_kehtib(a):
+    """Kuulutus on praegu avatud, kui see pole märgitud aegunuks (väli „moodas“ või nimes „tähtaeg möödas“)."""
+    return not a.get("moodas") and "tähtaeg möödas" not in a["nimi"]
+
+
 def palkamine(A):
     """Keda samad ettevõtted, kes koondavad, praegu tööle otsivad (Kadri 6.11.2026). Tühi, kui andmeid pole toodud."""
     F = (A.get("koondajad") or {}).get("firmad")
@@ -932,9 +947,11 @@ def palkamine(A):
             jarjestus.append(j["ettevote"])
     puudu = [f for f in jarjestus if f not in F]
     kontrollitud = [f for f in jarjestus if f in F and F[f]["otsib"].get("kontrollitud")]
-    otsivad = [f for f in kontrollitud if F[f]["otsib"]["ametid"]]
-    kuulutusi = sum(len(F[f]["otsib"]["ametid"]) for f in kontrollitud)
-    sama = [f for f in otsivad if set(F[f]["kaotatud"]) & {a["liik"] for a in F[f]["otsib"]["ametid"]} - {"teadmata", "muu"}]
+    # Aegunud kuulutus ei ole „otsib praegu“ (läbivaatus 28.11.2026, leid A4: RMK kolmest kuulutusest kaks olid aegunud)
+    akt = {f: [a for a in F[f]["otsib"]["ametid"] if _kuulutus_kehtib(a)] for f in kontrollitud}
+    otsivad = [f for f in kontrollitud if akt[f]]
+    kuulutusi = sum(len(akt[f]) for f in kontrollitud)
+    sama = [f for f in otsivad if set(F[f]["kaotatud"]) & {a["liik"] for a in akt[f]} - {"teadmata", "muu"}]
     kp_min = min(F[f]["otsib"]["kontrollitud"] for f in kontrollitud)
     for f in jarjestus:
         # Koondamise arv, põhjus ja uudise link tulid kaartidelt (Kadri MKUS-i kommentaar 7.11.2026 08:48)
@@ -944,7 +961,7 @@ def palkamine(A):
             f'<small>tehisaru: {e(ROLL_NIMI[j["roll"]])}</small>'
             + (f'<small>esimeses teates {e(koondamise_arv(j["arv_varem"]))}</small>' if j.get("arv_uuendus") else "") + '</div>' for j in js)
         pohjused = "".join(
-            f'<div class="pk-k"><p>{e(j["pohjus"])}</p><small>{a(j["url"], j["allikas"])}'
+            f'<div class="pk-k"><p>{e(terve_lause(j["pohjus"]))}</p><small>{a(j["url"], j["allikas"])}'
             f'{" · uudisest, kontrollimata" if j.get("kandidaat") else ""}'
             + (f' · uus arv: {a(j["arv_uuendus"]["url"], j["arv_uuendus"]["allikas"])}, {kp(j["arv_uuendus"]["kuupaev"])}' if j.get("arv_uuendus") else "")
             + '</small></div>' for j in js)
@@ -961,8 +978,8 @@ def palkamine(A):
         elif not o["ametid"]:
             otsib = f'<b>0</b> <span class="kr-pole">{e(o["tekst"])}</span>'
         else:
-            otsib = f'<b>{len(o["ametid"])}</b> ' + "".join(
-                f'<span class="pk-a">{e(a["nimi"])} <span class="u-t{" s" if a["liik"] in kaot and a["liik"] not in ("teadmata", "muu") else ""}">{e(a["liik"])}</span></span>'
+            otsib = f'<b>{len(akt[f])}</b> ' + "".join(
+                f'<span class="pk-a{"" if _kuulutus_kehtib(a) else " moodas"}">{e(a["nimi"])} <span class="u-t{" s" if a["liik"] in kaot and a["liik"] not in ("teadmata", "muu") and _kuulutus_kehtib(a) else ""}">{e(a["liik"])}</span></span>'
                 for a in o["ametid"])
         link_ = f'<small>{a(o["url"], "tööpakkumiste leht")}</small>' if o.get("url") else ""
         # Viis veergu kuue asemel ja ametiliikide pikk selgitus tabeli all (Kadri 7.11.2026: liiga palju infot ühel taustal)
@@ -976,13 +993,14 @@ def palkamine(A):
                     f'<td>{kaotatud}</td><td>{otsib}{sig}{link_}</td></tr>')
         if x.get("kaotatud_tekst"):
             selgitused.append(f'<li><b>{e(f)}</b>: {e(x["kaotatud_tekst"])}</li>')
+    # Andmepealkirjas on arvud numbritega, kui neid on mitu (läbivaatus 28.11.2026, leid K4)
     n_k = len(kontrollitud)
-    h2 = f'{SEESTYTLEV.get(n_k, str(n_k) + "-st").capitalize()} kontrollitud koondajast'
-    sama_t = (f", neist {ARVSONAD.get(len(sama), len(sama))} samasse ametiliiki, mida koondab" if sama else ", aga mitte ükski samasse ametiliiki, mida koondab")
+    h2 = f'{n_k} kontrollitud koondajast'
+    sama_t = (f"; {len(sama)} neist samasse ametiliiki, mida koondab" if sama else "; mitte ükski samasse ametiliiki, mida koondab")
     return f"""
 <div class="g12">
 <section class="pn sp12" id="palkamine" aria-labelledby="h-palkamine">
-  <div class="pn-h"><h2 id="h-palkamine">{h2} otsib praegu Eestis töötajaid <b>{ARVSONAD.get(len(otsivad), len(otsivad))}</b> ({sonaga(kuulutusi)} kuulutust){sama_t}</h2></div>
+  <div class="pn-h"><h2 id="h-palkamine">{h2} otsib praegu Eestis töötajaid <b>{len(otsivad)}</b> ({kuulutusi} kuulutust){sama_t}</h2></div>
   <p class="ps">Tööpakkumiste lehed on kontrollitud {kp(kp_min)}. Sinise äärega ametiliik on sama, mida koondatakse. „Tehisarule avatus“ on kaotatud ametite kõrgeim tase ILO 2025 indeksi järgi; see on seos, mitte põhjus.</p>
   {tbl_div("-3 -4")}<table class="pk"><thead><tr><th scope="col">Ettevõte</th><th scope="col">Koondab Eestis</th><th scope="col">Põhjus ettevõtte sõnul</th><th scope="col">Kaotab</th><th scope="col">Otsib praegu Eestis</th></tr></thead>
   <tbody>{"".join(read)}</tbody></table></div>
@@ -1279,7 +1297,7 @@ def ai_kuulutused(A):
     return f"""
 <div class="g12">
 <section class="pn sp12" id="ai-kuulutused" aria-labelledby="h-ai-kuulutused">
-  <div class="pn-h"><h2 id="h-ai-kuulutused">{_arvt(K["kuulutusi_kokku"])} kuulutusest {R["ai_amet"]["arv"] + R["andmeamet"]["arv"]} on tehisaru- või andmeametid, aga <b>{R["ai_oskus"]["arv"]} muu ameti kuulutust mainib tehisaru</b></h2></div>
+  <div class="pn-h"><h2 id="h-ai-kuulutused">{_arvt(K["kuulutusi_kokku"])} kuulutusest {R["ai_amet"]["arv"] + R["andmeamet"]["arv"]} on tehisaru- või andmeametid; <b>lisaks mainib tehisaru {R["ai_oskus"]["arv"]} muu ameti kuulutust</b></h2></div>
   <p class="ps">CV.ee, {kp(kp_)}. „Uus“ = avaldatud viimase 7 päeva jooksul.</p>
   <div class="plaadid kaks">{plaadid}</div>
   <div class="kaks tk-ribad">

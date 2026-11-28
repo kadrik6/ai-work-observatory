@@ -792,6 +792,7 @@ h3.veerg { font-size: 13.5px; }
 .pk td small { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 3px; }
 .pk td:nth-child(4) .u-t { margin: 0 3px 3px 0; display: inline-block; }
 .pk .pk-a { display: block; margin-top: 2px; }
+.pk .pk-a.moodas { color: var(--ink-3); text-decoration: line-through; }
 .pk td:nth-child(1) { width: 15%; } .pk td:nth-child(2) { width: 12%; } .pk td:nth-child(3) { width: 36%; } .pk td:nth-child(4) { width: 14%; }
 .pk .pk-k + .pk-k { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
 .pk .pk-k p { margin: 0; color: var(--ink-2); line-height: 1.4; }
