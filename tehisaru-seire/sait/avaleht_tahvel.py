@@ -16,7 +16,6 @@ from komponendid import KUUD, e, kp, pr, riik
 from lehed_usaldus import RASKUS, _raskus
 
 VARSKE_PAEVI = 92
-VOO_KLASS = {"uus number": "n", "koondamine": "k"}  # muu (väide) = "v"
 
 
 # ---------------------------------------------------------------- andmed
@@ -242,29 +241,6 @@ def tulevad_tahtajad(A, tana):
     return sorted(x for x in el + ee if x[0] > iso)
 
 
-def koondamised_uheks(kanded):
-    """Loendis on koondamisteated üks rida (Kadri 27.11.2026 eelvaade: seitse koondamisrida tõrjusid uued numbrid loendist
-    välja). Ajajoonel jääb iga teade oma täpiks. silt = "roll\tettevõte\tarv"; mitme firma teade („A; B“) ei loe firmat
-    teist korda."""
-    kk = [r for r in kanded if r[1] == "koondamine"]
-    if len(kk) < 2:
-        return kanded
-    firmad, pohjus = {}, set()
-    for r in sorted(kk, key=lambda r: r[0]):
-        roll, firma, arv = r[2].split("\t")
-        osad = firma.split("; ")
-        for f in osad:
-            if f not in firmad or (len(osad) == 1 and arv != "arv pole teada"):
-                firmad[f] = arv if len(osad) == 1 else firmad.get(f, "arv pole teada")
-        if roll in ("otsene", "osaline"):
-            pohjus.update(osad)
-    nimed = ", ".join(f'{e(f)} {e(a)}' if a != "arv pole teada" else e(f) for f, a in sorted(firmad.items(), key=lambda x: x[0]))
-    p = "ükski ei nimeta" if not pohjus else ("tehisaru nimetab põhjusena " + ", ".join(e(f) for f in sorted(pohjus)))
-    rida = (kk[0][0], "koondamine", "", f"{ARVSONAD.get(len(firmad), str(len(firmad))).capitalize()} ettevõtet teatas koondamisest "
-            f"({nimed}); {p}", "too.html#koondamised")
-    return sorted([r for r in kanded if r[1] != "koondamine"] + [rida], key=lambda r: r[0], reverse=True)
-
-
 AJA_PAEVI = 60  # ajajoone mineviku osa; pealkiri ja ridade laused räägivad samast ajast
 TULEVIK_OSA = 22  # % laiusest tulevastele tähtaegadele (Kadri 28.11.2026: pool joont oli tühi tulevik)
 SEOTUD_ROLL = ("otsene", "osaline")
@@ -276,23 +252,6 @@ def _x(dd, tana, t0, paevi_ette):
     if dd <= tana:
         return (dd - t0).days / (tana - t0).days * keskel
     return keskel + min(1, (dd - tana).days / paevi_ette) * TULEVIK_OSA
-
-
-def _paiguta(tapid, korgus):
-    """tapid: [(x %, d px, …)] → y px, et samal nädalal olevad ringid ei kattuks (eeldus: rida ≈ 400 px lai)."""
-    pandud, out = [], []
-    for t in tapid:
-        x, d = t[0] * 4, t[1]
-        y = korgus / 2
-        for dy in (0, -korgus * .22, korgus * .22, -korgus * .4, korgus * .4):
-            yy = korgus / 2 + dy
-            if all((x - px) ** 2 + (yy - py) ** 2 >= ((d + pd) / 2 + 1) ** 2 for px, py, pd in pandud):
-                y = yy
-                break
-        y = max(d / 2, min(korgus - d / 2, y))
-        pandud.append((x, y, d))
-        out.append(y)
-    return out
 
 
 def koondamise_ring(arv):
@@ -326,7 +285,7 @@ def koondamiste_rida(A, tana, t0):
         arv = j.get("arv_eestis") or j.get("arv_ulem")
         kirjeldus = (f'{kp(j["kuupaev"])}: {firma}, {koondamise_arv(j)}{" töökohta" if arv else ""}; tehisaru: {ROLL_NIMI[roll]}'
                      + ("; kaotatud ametid tehisarule kõrgelt avatud" if tase == "kõrge" else ""))
-        tapid.append((datetime.date.fromisoformat(j["kuupaev"][:10]), koondamise_ring(arv), seos, arv, kirjeldus))
+        tapid.append((datetime.date.fromisoformat(j["kuupaev"][:10]), koondamise_ring(arv), seos, arv, kirjeldus, firma))
     avatud = [f for f in avatud if f not in nimetab]
     firmad = list(dict.fromkeys(f for j in jj for f in j["ettevote"].split("; ")))
     seotud = len(nimetab) + len(avatud)
@@ -344,73 +303,98 @@ def koondamiste_rida(A, tana, t0):
     return tapid, lause, len(firmad), seotud
 
 
+def _parv(tapid, alus, suund=-1, ulem=4, alum=None):
+    """Ringid joonele nii, et need ei kattu: iga ring läheb joonest kõige lähemale vabale kohale (suund −1 = üles,
+    0 = mõlemale poole). tapid: [(x, d)] → [y]. Mõõdud on SVG ühikutes."""
+    pandud, out = [], []
+    for x, d in tapid:
+        y = alus
+        for k in range(0, 120):
+            dy = (k // 2 + 1) * 2 * (1 if k % 2 else -1) if suund == 0 else -2 * k
+            yy = alus + (0 if k == 0 else dy)
+            if all((x - px) ** 2 + (yy - py) ** 2 >= ((d + pd) / 2 + 1.5) ** 2 for px, py, pd in pandud):
+                y = yy
+                break
+        y = max(ulem + d / 2, min((alum or 1e9) - d / 2, y))
+        pandud.append((x, y, d))
+        out.append(y)
+    return out
+
+
+def ajajoone_svg(k_tapid, numbrid, vaited, tulevad, tana, t0, paevi_ette, w=900, h=112, alus=78):
+    """Kompaktne ajajoon (Kadri 28.11.2026 valis variandi A: üks joon nagu algul, aga märgid ütlevad midagi).
+    Koondamise ring: läbimõõt töökohtade arvu järgi, täidetud = seos tehisaruga (vaate ainus fookus); numbrid hallid,
+    väited riski värviga, tähtajad rombid. Sama päeva märgid kuhjuvad joonelt üles."""
+    keskel = w * (100 - TULEVIK_OSA) / 100
+    X = lambda dd: 10 + _x(dd, tana, t0, paevi_ette) / 100 * (w - 24)  # noqa: E731
+    out = [f'<line class="tv-aax" x1="8" x2="{w - 8}" y1="{alus}" y2="{alus}"/>',
+           f'<line class="tv-tana" x1="{keskel:.1f}" x2="{keskel:.1f}" y1="14" y2="{h - 18}"/>',
+           f'<text class="tv-tt" x="{keskel:.1f}" y="10" text-anchor="middle">täna {kp(tana.isoformat())}</text>']
+    for m in sorted({datetime.date(x.year, x.month, 1) for x in (t0 + datetime.timedelta(days=i) for i in range(AJA_PAEVI + 1))}):
+        if m > t0 and X(m) < keskel - 40:
+            out.append(f'<text class="tv-at" x="{X(m):.1f}" y="{h - 6}" text-anchor="middle">{KUUD[m.month - 1]}</text>')
+    margid = ([("k", X(t[0]), t[1] * 0.9, t) for t in k_tapid]
+              + [("n", X(dd), 8, (dd, tekst)) for dd, tekst in numbrid] + [("v", X(dd), 10, (dd, r, tekst)) for dd, r, tekst in vaited])
+    ys = _parv([(m[1], m[2]) for m in margid], alus, ulem=18)
+    for (liik, x, d, t), y in zip(margid, ys):
+        r = d / 2
+        if liik == "k":
+            klass = "tv-ks" if t[2] else "tv-ko" + (" ta" if not t[3] else "")
+            out.append(f'<circle class="{klass}" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}"><title>{e(t[4])}</title></circle>')
+        elif liik == "n":
+            out.append(f'<circle class="tv-anr" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}"><title>{kp(t[0].isoformat())}: {e(t[1])}</title></circle>')
+        else:
+            out.append(f'<circle class="tv-v{t[1]}" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}"><title>{kp(t[0].isoformat())}: {e(t[2])}</title></circle>')
+    for iso, tekst, k, _ in tulevad:
+        x = X(datetime.date.fromisoformat(iso))
+        out.append(f'<rect class="tv-a{k}" x="{x - 4:.1f}" y="{alus - 4}" width="8" height="8" transform="rotate(45 {x:.1f} {alus})"><title>{kp(iso)}: {e(tekst)}</title></rect>')
+    if tulevad:
+        out.append(f'<text class="tv-at" x="{w - 10}" y="{h - 6}" text-anchor="end">{kp(tulevad[-1][0])}</text>')
+    return (f'<svg class="tv-aeg" viewBox="0 0 {w} {h}" width="100%" role="img" '
+            f'aria-label="Viimase {AJA_PAEVI} päeva muutused ja tulevad tähtajad; sama info on all loendis">{"".join(out)}</svg>')
+
+
 def aja_jaotis(A, voog, tulevad, tana, vaated, numbrilause):
-    """„Mis muutus ja mis tuleb“ (Kadri 28.11.2026: ajajoon jääb, aga peab edasi andma midagi olulist). Iga liik on
-    oma rida ja rea kõrval on lause, mida see tähendab. Koondamisteate ringi suurus on töökohtade arv ja täidetud ring
-    tähendab seost tehisaruga; see on vaate ainus fookus. voog: [(iso, liik, silt, tekst html, url)] (uuemad ees)."""
+    """„Mis muutus ja mis tuleb“ (Kadri 28.11.2026). Kompaktne ajajoon nagu algul, aga märgid ütlevad midagi:
+    koondamise ring on töökohtade arvu järgi ja täidetud ring tähendab seost tehisaruga. Joone all kaks veergu.
+    Kadri valis 28.11.2026 kolmest variandist A: üks joon, all laused (B: kolm rida, C: nimed joonel + kuupäevaloend).
+    voog: [(iso, liik, silt, tekst html, url)] (uuemad ees)."""
     d = lambda iso: datetime.date.fromisoformat(iso[:10])  # noqa: E731
     t0 = tana - datetime.timedelta(days=AJA_PAEVI)
     tulevad = tulevad[:3]
     paevi_ette = max(30, (d(tulevad[-1][0]) - tana).days) if tulevad else 30
-    X = lambda dd: _x(dd, tana, t0, paevi_ette)  # noqa: E731
     hiljuti = [r for r in voog if t0 <= d(r[0]) <= tana]
-
     k_tapid, k_lause, k_n, k_seos = koondamiste_rida(A, tana, t0)
-    yk = _paiguta([(X(t[0]), t[1]) for t in k_tapid], 72)
-    k_html = "".join(
-        f'<span class="aj-p k{" s" if seos else ""}{"" if arv else " ta"}" style="left:{X(dd):.2f}%;top:{y:.0f}px;'
-        f'width:{dm:.0f}px;height:{dm:.0f}px" title="{e(kir)}"></span>'
-        for (dd, dm, seos, arv, kir), y in zip(k_tapid, yk))
-
-    numbrid = [r for r in hiljuti if r[1] == "uus number"]
-    n_html = "".join(f'<span class="aj-p n" style="left:{X(d(r[0])):.2f}%;top:16px" title="{kp(r[0])}: {e(re.sub("<[^>]+>", "", r[3]))}"></span>'
-                     for r in numbrid)
-
+    numbrid = [(d(r[0]), re.sub("<[^>]+>", "", r[3])) for r in hiljuti if r[1] == "uus number"]
     V = [v for v in A["vaited"] if v["kuupaev"] and t0 <= d(v["kuupaev"]) <= tana]
+    vaited = [(d(v["kuupaev"]), _raskus(v), f'{v["valjaanne"]}: {v["vaide"]} ({RASKUS[_raskus(v)][0].lower()})') for v in V]
     vr = [_raskus(v) for v in V]
-    yv = _paiguta([(X(d(v["kuupaev"])), 12) for v in V], 40)
-    v_html = "".join(f'<span class="aj-p v r{_raskus(v)}" style="left:{X(d(v["kuupaev"])):.2f}%;top:{y:.0f}px" '
-                     f'title="{kp(v["kuupaev"])}: {e(v["valjaanne"])}: {e(v["vaide"])} ({e(RASKUS[_raskus(v)][0].lower())})"></span>'
-                     for v, y in zip(V, yv))
     if V:
         jaotus = [f"{sonaga(vr.count(r))} {RASKUS[r][0].lower()}" for r in (0, 1, 2) if vr.count(r)]
         v_lause = (f'{sonaga(len(V)).capitalize()} meedias levinud {"väide" if len(V) == 1 else "väidet"} on allikaga võrreldud: '
                    f'{", ".join(jaotus)}. {link(vaated, "kas-tosi", "Mida allikas tegelikult ütleb →")}')
     else:
         v_lause = f'Kahe kuu jooksul uusi kontrollitud väiteid pole. {link(vaated, "kas-tosi", "Kõik väited →")}'
+    svg = ajajoone_svg(k_tapid, numbrid, vaited, tulevad, tana, t0, paevi_ette)
 
-    t_html = "".join(f'<span class="aj-p t{k}" style="left:{X(d(iso)):.2f}%;top:16px" title="{kp(iso)}: {e(t)}"></span>'
-                     for iso, t, k, _ in tulevad)
-    t_li = "".join(f'<li><time datetime="{iso}">{kp(iso)}</time> <span>{e(t if len(t) <= 80 else t[:77].rsplit(" ", 1)[0] + "…")}{f" <small>Puudutab: {e(kd)}</small>" if kd else ""}</span></li>'
-                   for iso, t, k, kd in tulevad)
-
-    keskel = 100 - TULEVIK_OSA
-    kuud = [datetime.date(y, m, 1) for y, m in sorted({(x.year, x.month) for x in (t0 + datetime.timedelta(days=i) for i in range(AJA_PAEVI + 1))})]
-    telg = [f'<span style="left:{X(m):.2f}%">{KUUD[m.month - 1]}</span>' for m in kuud if m > t0 and X(m) < keskel - 8]
-    telg.append(f'<span class="tt" style="left:{keskel}%">täna {kp(tana.isoformat())}</span>')
-    tana_j = f'<i class="aj-tana" style="left:{keskel}%"></i>'
-
-    def rida(nimi, lause, tapid, klass=""):
-        return (f'<div class="aj-r{klass}"><div class="aj-t"><h3>{nimi}</h3><p>{lause}</p></div>'
-                f'<div class="aj-rada" aria-hidden="true">{tana_j}{tapid}</div></div>')
-
-    loend = koondamised_uheks([r for r in voog if 0 <= (tana - d(r[0])).days <= AJA_PAEVI])
-    li1 = "".join(f'<li><span class="tv-lg {VOO_KLASS.get(r[1], "v")}"></span><time datetime="{r[0][:10]}">{kp(r[0])}</time>'
-                  f'<span>{f"<a href={chr(34)}{e(r[4])}{chr(34)}>{r[3]}</a>" if r[4] else r[3]}</span></li>' for r in loend)
+    legend = ('<p class="ps tv-lgd"><span class="tv-lg ks"></span> koondamine, seos tehisaruga · <span class="tv-lg ko"></span> koondamine, seost pole · '
+              'ringi suurus = töökohtade arv · <span class="tv-lg nr"></span> uus number · <span class="tv-lg v0"></span><span class="tv-lg v1"></span> väide, mis ütleb rohkem kui allikas · '
+              '<span class="tv-lg tel"></span><span class="tv-lg tee"></span> tähtaeg (EL, Eesti)</p>')
+    li1 = "".join(f'<li class="tv-lause"><b>{n}</b><span>{t}</span></li>' for n, t in (
+        ("Koondamised", k_lause + ' <a href="too.html#koondamised">Kõik teated</a> · <a href="too-minu-amet.html">Kui avatud on sinu amet? →</a>'),
+        ("Numbrid", numbrilause), ("Väited", v_lause)))
+    li2 = "".join(f'<li><span class="tv-lg t{k}"></span><time datetime="{iso}">{kp(iso)}</time>'
+                  f'<span>{e(t if len(t) <= 80 else t[:77].rsplit(" ", 1)[0] + "…")}{f" <small>Puudutab: {e(kd)}</small>" if kd else ""}</span></li>'
+                  for iso, t, k, kd in tulevad)
     seos_l = f"seos tehisaruga on {ALALEYTLEV.get(k_seos, str(k_seos))}" if k_seos else "ühelgi pole seost tehisaruga"
     pealkiri = (f'{ARVSONAD.get(k_n, str(k_n)).capitalize()} ettevõtet teatas kahe kuuga koondamisest, {seos_l}'
                 if k_n else f"{len(hiljuti)} kannet kahe kuuga")
     return f"""
 <section class="pn sp12 tv" id="muutus" aria-labelledby="h-muutus">
   <div class="pn-h"><h2 id="h-muutus"><span class="kys">Mis muutus ja mis tuleb?</span> <b>{pealkiri}</b></h2></div>
-  <p class="ps aj-juhis">Iga rida on üks muutuse liik viimase {AJA_PAEVI} päeva jooksul; paremal on tulevad tähtajad. Koondamise ring on seda suurem, mida rohkem töökohti kaob. <b class="aj-sig">Täidetud ring</b> tähendab seost tehisaruga: ettevõte nimetab tehisaru põhjusena või kaotatud ametid on tehisarule kõrgelt avatud. Seos ei ole tõend, et tehisaru oli põhjus.</p>
-  <div class="aj">
-    <div class="aj-r aj-telg" aria-hidden="true"><div></div><div class="aj-rada">{"".join(telg)}</div></div>
-    {rida("Koondamised", k_lause + ' <a href="too-minu-amet.html">Kui avatud on sinu amet? →</a>', k_html, " aj-k")}
-    {rida("Uued numbrid", numbrilause, n_html)}
-    {rida("Väited meedias", v_lause, v_html)}
-    {rida("Tulevad tähtajad", f'<ul class="aj-tl">{t_li}</ul>' if t_li else "Tulevaid tähtaegu pole.", t_html)}
-  </div>
-  <details class="aj-loend"><summary>Kõik {len(hiljuti)} kannet loendina</summary><ul>{li1 or "<li>Kandeid pole.</li>"}</ul></details>
-  <p class="allikas">Koondamisteated on uudistest kogutud, nimekiri pole täielik; ametite avatus: ILO 2025. Kogu loend: {link(vaated, "kas-tosi", "Usaldus › Värskus", "muutused")}. Tähtajad: {link(vaated, "reeglid", "Reeglid ja otsused", "tahtajad")}. Uudised: {link(vaated, "uudised", "Uudised")}.</p>
+  {legend}
+  <div class="tv-aeg-lai">{svg}</div>
+  <div class="tv-loendid"><div><h3>Mis muutus ({AJA_PAEVI} päeva)</h3><ul>{li1}</ul></div>
+  <div><h3>Mis tuleb</h3><ul>{li2 or "<li>Tulevaid tähtaegu pole.</li>"}</ul></div></div>
+  <p class="allikas">Täidetud ring: ettevõte nimetab tehisaru põhjusena või kaotatud ametid on tehisarule kõrgelt avatud (ILO 2025). Seos ei ole tõend, et tehisaru oli põhjus. Koondamisteated on uudistest kogutud, nimekiri pole täielik. Kogu loend: {link(vaated, "kas-tosi", "Usaldus › Värskus", "muutused")}. Tähtajad: {link(vaated, "reeglid", "Reeglid ja otsused", "tahtajad")}.</p>
 </section>"""
