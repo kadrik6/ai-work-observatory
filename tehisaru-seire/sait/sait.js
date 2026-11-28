@@ -775,6 +775,9 @@
     el('ma-koond', ff.length
       ? 'Seda liiki töökohti (' + esc(kk.map(function (k) { return k.liik; }).join(', ')) + ') on uudiste järgi koondanud: ' + esc(ff.join(', ')) + '. <a href="too.html#koondamised">Koondamised</a>'
       : 'Kogutud koondamisuudistes pole seda liiki töökohti nimetatud. <a href="too.html#koondamised">Koondamised</a>');
+    // Kadri 28.11.2026 (Arendajate tööriistad O6): IKT tippspetsialistide (ISCO 25) ametitel link tööriistade lehele
+    var it = document.getElementById('ma-it');
+    if (it) it.hidden = kood.indexOf('25') !== 0;
     document.getElementById('ma-link').href = '#amet-' + kood;
     kaart.hidden = false;
     if (location.hash !== '#amet-' + kood) history.replaceState(null, '', '#amet-' + kood);

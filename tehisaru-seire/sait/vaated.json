@@ -73,10 +73,12 @@
         {
           "fail": "too-toovahendid.html",
           "nimi": "Arendajate tööriistad",
-          "lead": "Leht näitab, kuidas muutuvad IT-arendajate töövahendid: agendid, käsurea tööriistad ja arenduskeskkonnad. Kes töötab IT-s, otsib uut tööd või õpib ümber, näeb siit, milliseid tööriistu tööl päriselt kasutatakse.",
+          "lead": "Leht näitab, mis IT-arendajate töövahendites kasvab ja mis taandub: agendid, tehisaru vestlusaknad ja koodiredaktorid. Kes töötab IT-s, otsib uut tööd või õpib ümber, näeb siit, milliseid tööriistu tööl päriselt kasutatakse.",
           "jaotised": [
+            "tv-tahvel",
+            "tv-ajastud",
             "tv-agendid",
-            "tv-kasurida",
+            "tv-too-sisu",
             "tv-kogemus",
             "tv-ide",
             "tv-uksikasjad"

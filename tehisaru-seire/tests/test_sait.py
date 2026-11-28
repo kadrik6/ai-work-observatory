@@ -2697,6 +2697,38 @@ def test_arendajate_toovahendite_leht(sait):
     assert '<span class="alam-silt">Töö:</span>' in h
 
 
+def test_toovahendid_o1_o6(sait):
+    """Kadri 28.11.2026 kinnitas ettepanekud O1–O6: vastustahvel, kolm ajajärku, töö sisu, redaktorid muutusena,
+    käsurea allalaadimised üksikasjadesse ja tee lehele Töö avalehelt ning Minu ametist."""
+    h = sait["too-toovahendid.html"]
+    jrk = [h.index(f'id="{j}"') for j in ("tv-tahvel", "ajastud", "agendid", "too-sisu", "kogemus", "ide", "h-tv-uksikasjad")]
+    assert jrk == sorted(jrk)
+    # O1: kuus rida, vastus sõnaga; „Mida me ei tea“ on tahvli all
+    tahvel = h[h.index('id="tv-tahvel"'):h.index('id="ajastud"')]
+    assert tahvel.count('class="vt-r"') == 6 and "Mida me ei tea:" in tahvel
+    # O2: kolm ajajärku, viimane fookuses
+    aj = _jaotis(h, "ajastud")
+    assert aj.count('<li class="aj') == 3 and aj.count('<li class="aj f"') == 1
+    # O3: kontroll ja ülesanded Stack Overflow 2026 andmetest; JetBrainsi koodiosa on enesehinnang
+    ts = tekst(_jaotis(h, "too-sisu"))
+    assert "Tehisaru koodi kontrollitakse" in ts and "enesehinnang" in ts
+    # O4: redaktorid protsendipunktides 2018 → 2025; 2026 jääb välja
+    ide = _jaotis(h, "ide")
+    assert "protsendipunkti" in tekst(ide) and 'class="ribad muutus"' in ide and "/2026/" not in ide
+    # O5: käsurea plokk on kokkupandud üksikasjade sees, mitte lehe põhiosas
+    det = h[h.index('id="h-tv-uksikasjad"'):]
+    assert 'id="d-tv-kasurida"' in det and 'id="kasurida"' in det
+    assert 'id="h-kasurida"' not in h
+    # Keel: „umbes“ ühe korra; Claude Code'i 2025. aasta number on JetBrainsi 2025. aasta küsitlusest
+    assert "umbes aastaga" not in tekst(h) and "JetBrains Developer Ecosystem 2025" in _jaotis(h, "agendid")
+    assert "Claude Code'i kasutab" in tekst(_jaotis(h, "kogemus"))
+    # O6: kaart Töö avalehel, link Minu ameti kaardil (ISCO 25)
+    assert 'class="lk-kaart"><a href="too-toovahendid.html">' in sait["too.html"]
+    assert 'id="ma-it" hidden' in sait["too-minu-amet.html"]
+    js = (JUUR / "sait" / "sait.js").read_text(encoding="utf-8")
+    assert "it.hidden = kood.indexOf('25') !== 0" in js
+
+
 def test_toovahendite_andmetes_on_iga_rea_juures_link():
     import toovahendid
     U = toovahendid.uuring()

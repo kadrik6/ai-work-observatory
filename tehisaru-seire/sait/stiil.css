@@ -2086,3 +2086,22 @@ html[data-t] main[data-teema="uudised"] > .pea + .lehel-rida { margin-top: 6px; 
 .minu-amet-l { margin: 4px 0 8px; } .minu-amet-l a { font-weight: 600; color: var(--signal); }
 .tv-laud th small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-3); letter-spacing: 0; }
 .ma-edasi { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid var(--border); }
+
+/* Arendajate tööriistad (Kadri 28.11.2026, O1–O6) */
+.ajastud { list-style: none; padding: 0; margin: 16px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ajastud > li.aj { border-top: 4px solid var(--context); padding: 12px 4px 0; min-width: 0; }
+.ajastud > li.aj.f { border-top-color: var(--signal); }
+.ajastud .aj-aeg { font: 600 13px var(--font-sans); color: var(--ink-3); }
+.ajastud h3 { margin: 4px 0 6px; font: 600 18px var(--font-display); }
+.ajastud p { margin: 0 0 8px; color: var(--ink-2); font-size: 14px; }
+.ajastud ul { list-style: none; padding: 0; margin: 0; }
+.ajastud ul li { padding: 6px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.ajastud ul li b { font: 600 20px var(--font-display); display: block; }
+.ajastud .f ul li b { color: var(--signal); }
+@media (max-width: 720px) { .ajastud { grid-template-columns: minmax(0, 1fr); } }
+.tv-kl { stroke: var(--mark-ctx); stroke-width: 2; } .tv-kl.f { stroke: var(--signal); } .tv-kp { fill: var(--mark-ctx); }
+.lk-kaart { margin: 24px 0 0; max-width: 44rem; }
+.lk-kaart a { display: block; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; color: var(--ink); text-decoration: none; }
+.lk-kaart a:hover, .lk-kaart a:focus-visible { border-color: var(--signal); }
+.lk-kaart b { display: block; color: var(--signal); font: 600 16px var(--font-display); }
+.lk-kaart span { display: block; margin-top: 4px; color: var(--ink-2); font-size: 14px; }
