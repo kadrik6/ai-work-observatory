@@ -350,6 +350,10 @@ def sec_kasurida(L):
 </section>""")
     cc = L["Claude Code"]["read"]
     cc_k, cc_n = cc[-1]
+    # Suurim ette (läbivaatus 28.11.2026): sama kuu, kõik neli tööriista; allalaadimised ei ole kasutajad
+    viimane = {n: dict(L[n]["read"]).get(cc_k) for n in ("Claude Code", "OpenAI Codex CLI", "GitHub Copilot CLI", "Gemini CLI")}
+    if None in viimane.values():
+        raise AndmeViga(f"Käsurea lause: kõigil neljal tööriistal peab olema kuu {cc_k}")
     cc_0 = dict(cc).get(f"{int(cc_k[:4]) - 1}{cc_k[4:]}")
     if not cc_0 or cc_n <= cc_0:
         raise AndmeViga("Käsurea pealkiri ütleb, et Claude Code'i allalaadimised kasvasid aastaga; andmed seda ei näita")
@@ -361,7 +365,7 @@ def sec_kasurida(L):
                  f'(<a href="{e(a["url"])}">PyPI, pypistats</a>; varasemad kuud pole saadaval).</p>')
     return f"""
 <div id="kasurida">
-  <p class="ps"><b>Käsurea agente laaditakse alla kümneid miljoneid kordi kuus</b>: Claude Code'i {cc_k[5:]}.{cc_k[:4]} {_arvu(cc_n)} korda, aasta varem {_arvu(cc_0)}. Käsurea agent on tööriist, millele arendaja kirjutab terminalis ülesande ja mis loeb ning muudab koodi ise. Allalaadimised kuus, miljonites, täis kuud. Igal graafikul on oma skaala.</p>
+  <p class="ps"><b>Käsurea agente laaditakse alla {"kümneid kuni sadu" if max(viimane.values()) >= 1e8 else "kümneid"} miljoneid kordi kuus</b>. Allalaadimised kuus {cc_k[5:]}.{cc_k[:4]}: {", ".join(f"{n} {_arvu(v)}" for n, v in sorted(viimane.items(), key=lambda x: -x[1]))}. Claude Code'i laaditi aasta varem {_arvu(cc_0)} korda. Käsurea agent on tööriist, millele arendaja kirjutab terminalis ülesande ja mis loeb ning muudab koodi ise. Allalaadimised kuus, miljonites, täis kuud. Igal graafikul on oma skaala.</p>
   <div class="g12">{"".join(paneelid)}</div>
   <p class="allikas"><b>Allalaadimine ei ole kasutaja.</b> Arvu kasvatavad automaatsed uuendused, testserverid ja robotid. Tööriistu saab paigaldada ka ilma npm-ita (näiteks oma paigaldaja või rakendusega), seepärast ei saa tööriistu nende arvude järgi omavahel võrrelda: vaata ainult iga joone suunda. Codexi mai 2026 hüppe põhjust ei ole teada. Arvud on kogu maailma kohta, Eesti oma ei ole eraldi saadaval.</p>
   {aider}
@@ -415,7 +419,7 @@ def uksikasjad(U, L):
     ai = [(y, _v(U, "Kasutab AI-tööriistu arendustöös", SO, y)[0]) for y in ("2023", "2024", "2025")]
     v26, r26 = _v(U, "Kasutab mõnda AI-tööriista", SO, "2026")
     kasutus = f"""
-<p class="ps">Stack Overflow küsitluses ütles, et kasutab tehisaru arendustöös: {", ".join(f"{y}. aastal {pr(v)}%" for y, v in ai)}. 2026. aastal küsiti teisiti (tööriistaliikide kaupa): mõnda tehisaru tööriista kasutas {pr(v26)}%. Seda ei panda eelmistega ühte ritta.</p>
+<p class="ps">Stack Overflow küsitluses ütles tehisaru arendustöös kasutavat {ai[0][0]}. aastal {pr(ai[0][1])}% vastajatest, {", ".join(f"{y}. aastal {pr(v)}%" for y, v in ai[1:-1])}{" ja " if len(ai) > 2 else ""}{ai[-1][0]}. aastal {pr(ai[-1][1])}%. 2026. aastal küsiti teisiti (tööriistaliikide kaupa): mõnda tehisaru tööriista kasutas {pr(v26)}%. Seda ei panda eelmistega ühte ritta.</p>
 {lihtribad([(f"{y}", v, None) for y, v in ai], 100, 20, fookus=2, k=0)}
 {allikarida([(f"Stack Overflow {y}", _v(U, "Kasutab AI-tööriistu arendustöös", SO, y)[1]["url"], "") for y, _ in ai] + [("2026", r26["url"], "teine küsimus")])}
 """
@@ -515,7 +519,7 @@ def sec_kogemus(K, U):
       {agendid}
     </section>
     <section class="pn sp6" aria-label="Arenduskeskkonnad staaži järgi">
-      <h3 class="gt">Algajad kasutavad sagedamini Neovimi: {pr(nv[0], 0)}% vs {pr(nv[2], 0)}% 16+ aasta staažiga</h3>
+      <h3 class="gt">Neovimi kasutab {pr(nv[0], 0)}% alla kuueaastase ja {pr(nv[2], 0)}% üle 15-aastase staažiga arendajatest</h3>
       <p class="ps">% arenduskeskkonna küsimusele vastanutest. Neovim on terminalis töötav redaktor.</p>
       {ide}
     </section>
