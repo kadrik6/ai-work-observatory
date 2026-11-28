@@ -371,10 +371,10 @@ def tana_h1(A):
     if mainib:
         margid.append("mõni koondaja nimetab põhjusena tehisaru")
     if korge:
-        margid.append(f"{'mitme' if len(korge) > 1 else 'ühe'} koondaja kaotatud ametid on tehisarule kõrgelt avatud")
+        margid.append(f"{'mitmel' if len(korge) > 1 else 'ühel'} koondajal on osa kaotatud ametitest tehisarule kõrgelt avatud")
     if not margid:
         raise AndmeViga("Avalehe lead ütleb, et töökohtades on esimesed märgid, aga koondamiste andmed seda ei näita")
-    eel_l = f", aasta varem {pr(eel['vaartus'])}% (küsimus võis muutuda)" if eel else ""
+    eel_l = f", aasta varem {pr(eel['vaartus'])}%" if eel else ""
     D = Andmed(A)
     return (f"Eestis kasutab tehisaru juba **{pr(ein['vaartus'])}% inimestest**, tööl pool hõivatutest ¦ "
             f"Numbrid on Statistikaameti {uus['aasta']}. aasta küsitlusest (16–74-aastased). Hõivatutest kasutab tehisaru "
@@ -642,8 +642,8 @@ def avatus_rida(A, juhtumid):
     sig_lause = (f' {nimed(sig)} {"otsivad" if len(sig) > 1 else "otsib"} samal ajal IT-, andme- või analüütikatöötajaid.' if sig else "")
     teadmata_lause = (f' {sonaga(len(teadmata), "omastav").capitalize()} koondaja puhul uudis ameteid ei nimeta, nii et avatust ei saa hinnata.'
                       if teadmata else "")
-    return (f'<p class="ps kr-avatus"><b>Seos, mitte põhjus:</b> {sonaga(len(korge), "alaleytlev").capitalize()} koondajal {len(firmad)}-st '
-            f'on kaotatud ametid tehisarule kõrgelt avatud ({ilo_l}): {nimed(korge)}.{sig_lause}{teadmata_lause} '
+    return (f'<p class="ps kr-avatus"><b>Seos, mitte põhjus:</b> {sonaga(len(korge), "alaleytlev").capitalize()} koondajal '
+            f'on osa kaotatud ametitest tehisarule kõrgelt avatud ({ilo_l}): {nimed(korge)}. Koondajate loend on uudistest kogutud ega ole täielik.{sig_lause}{teadmata_lause} '
             f'See mõõt ei sõltu sellest, mida ettevõte ise põhjuseks ütleb. Firmade kaupa on see tabelis <a href="#palkamine">Keda koondajad otsivad</a>.</p>')
 
 # ---------------------------------------------------------------- Töö: kus ja mis valdkonnas palgatakse

@@ -183,7 +183,7 @@ def _tootlikkus(A):
     return f"""
 <section class="jaotis" id="tootlikkus" aria-labelledby="h-tootlikkus">
   <header>
-    <h2 id="h-tootlikkus"><span class="kys">Kui palju tootlikkus kasvas?</span> <b>{koos}%, kui muutus ka töökorraldus</b> ¦ Üks retsenseerimata uuring, Eesti ettevõtted kuni 2023{yksi}.</h2>
+    <h2 id="h-tootlikkus"><span class="kys">Kui palju tootlikkus kasvas?</span> <b>Seos ilmnes ainult koos töökorralduse muutusega ({koos}%)</b> ¦ Üks retsenseerimata uuring, Eesti ettevõtted kuni 2023; tulemus on statistiliselt nõrk{yksi}.</h2>
     {f'<p class="alam">Tõend: {e(vahter["silt"])}. Ettevõtete registriandmed on ulatuslikud, aga tulemus on nõrga statistilise olulisusega ja retsenseerimata.</p>' if vahter.get("silt") else ""}
     {vastavus("osaliselt", "Uuring kasutab Eesti ettevõtete andmeid kuni 2023. aastani, enne generatiivse tehisaru laia levikut.")}
   </header>
@@ -359,6 +359,10 @@ def _pohjamaad(A):
     tasemel = [p for p in P if p["hinnang"] in ("yle", "vahemik")]
     maas = [p for p in P if p["hinnang"] not in ("yle", "vahemik")]
     from abi import OMASTAV
+    # Läbivaatus 28.11.2026 (B4): „tasemel“ tähendas Põhjamaade vahemikku (min–max). T&A kulu oli seal ainult Norra tõttu,
+    # kuigi Põhjamaade keskmisest jäi Eesti 29% maha. Pealkiri ütleb nüüd vahemiku ja eraldi, mitu jääb keskmisest alla.
+    alla_kesk = [p for p in tasemel if p["indeks"] < 100]
+    alla_kesk_l = (f', {sonaga(len(alla_kesk))} neist jääb Põhjamaade keskmisest alla' if alla_kesk else "")
     arv = lambda n: OMASTAV[n] if n in OMASTAV else "mitte ühe"  # noqa: E731  omastav: kolme puhul (keeletoimetus 10.11.2026)
     t_read = [[f'<b>{e(p["nimi"])}</b><small>{e(p["uhik"])}, {p["a"]}</small>', _arvt(p["ee"], p["k"]),
                _arvt(p["pk"], p["k"]), f'{pr(p["indeks"], 0)}', e(PP_HINNANG[p["hinnang"]]),
@@ -374,12 +378,12 @@ def _pohjamaad(A):
     return f"""
 <section class="jaotis" id="pohjamaad" aria-labelledby="h-pohjamaad">
   <header>
-    <h2 id="h-pohjamaad"><span class="kys">Kas Eesti on Põhjamaade tasemel?</span> <b>{sonaga(len(tasemel)).capitalize()} näitajat {sonaga(len(P), "seestytlev")} on tasemel</b> ¦ Maha jääb {sonaga(len(maas))}: {e(nimed(maas))}. Põhjamaad on siin Soome, Rootsi, Taani ja Norra.</h2>
+    <h2 id="h-pohjamaad"><span class="kys">Kas Eesti on Põhjamaade tasemel?</span> <b>{sonaga(len(tasemel)).capitalize()} näitajat {sonaga(len(P), "seestytlev")} on Põhjamaade vahemikus</b>{alla_kesk_l} ¦ Maha jääb {sonaga(len(maas))}: {e(nimed(maas))}. Põhjamaad on siin Soome, Rootsi, Taani ja Norra.</h2>
     {vastavus("osaliselt", "Näitajad on samast küsimustikust kõigis riikides, aga need mõõdavad eri asju (inimesed, ettevõtted, kulud). Ühte koondnumbrit neist ei arvutata.")}
   </header>
   <figure aria-labelledby="g-pohjamaad">
     <figcaption><span class="gt" id="g-pohjamaad">Eesti seitsme riigi seas, iga näitaja oma skaalal</span>
-      <span class="gs">Tumedam lahter = selles reas parem. Eesti veerg on raamitud. Hinnang: tasemel = Põhjamaade (Soome, Rootsi, Taani, Norra) vahemikus või üle selle; maas = alla kõigi Põhjamaade.</span></figcaption>
+      <span class="gs">Tumedam lahter = selles reas parem. Eesti veerg on raamitud. Hinnang: vahemikus = Põhjamaade (Soome, Rootsi, Taani, Norra) madalaima ja kõrgeima vahel või üle selle; maas = alla kõigi Põhjamaade. Indeks 100 = Põhjamaade keskmine.</span></figcaption>
     {maatriks(P, RIIGID7, PP_NIMI, _arvt)}
     {allikarida(allikad)}
   </figure>
@@ -501,8 +505,10 @@ def _ligipaas(A):
     osad = [f"{sonaga(len(rr))} {LIGIPAAS_TEGU[k]} ({aastad(rr)})" for k in LIGIPAAS_NIMI
             for rr in [[r for r in S if r["ligipaas"] == k]] if rr]
     import teemamall as tm
-    pealkiri = tm.kys("Mida firmad töötajatele lubavad?", e(f"{sonaga(len(S), 'seestytlev').capitalize()} kogutud otsusest " + osad[0])) + (
-        e(" ¦ " + (", ".join(osad[1:-1]) + " ja " if len(osad) > 2 else "") + osad[-1]) if len(osad) > 1 else "")
+    # Läbivaatus 28.11.2026 (B5): kogutud loend on näidete kogu, mitte mõõtmine, seega murdu („neli 12-st“) ei tehta
+    pealkiri = tm.kys("Mida firmad töötajatele lubavad?", e("Kogutud näidetest " + osad[0])) + e(
+        " ¦ " + ((", ".join(osad[1:-1]) + " ja " if len(osad) > 2 else "") + osad[-1] + ". " if len(osad) > 1 else "")
+        + "Loend on uudistest kogutud ega ole täielik.")
     a0, a1 = int(min(r["kuupaev"] for r in S)[:4]), int(max(r["kuupaev"] for r in S)[:4])
     read_aastad = []
     for y in range(a1, a0 - 1, -1):
@@ -654,7 +660,8 @@ def ettevotted(A, vaade, vaated=None):
     vahe, vahe0 = pm - ee_el["vaartus"], pm0 - andmed.leia(A, EB, "EE", 2023)["vaartus"]
     sv = float(siht["siht"])
     lead = ("Kasutus kasvab kiiresti, aga vahe Põhjamaadega on protsendipunktides suurenenud. "
-            "Üks Eesti uuring (retsenseerimata, andmed kuni 2023) leidis tehisaru seose suurema tootlikkusega ainult koos töökorralduse muutusega.")
+            "Kaks Eesti uuringut (mõlemad retsenseerimata) seostavad tehisaru suurema tootlikkusega: 2021. aasta andmetel keskmiselt 7,4%, "
+            "andmetes kuni 2023 aga ainult koos töökorralduse muutusega.")
     # Teemamall A (Kadri 8.11.2026): andmed sakkides, siis uuringud, väited, reeglid, allikad
     import teemamall as tm
     from lehed_ulevaade import vaite_teema
@@ -750,7 +757,7 @@ def ettevotted(A, vaade, vaated=None):
     sona_voimekus = ("Jah" if not maas else "Enamikus näitajates" if len(tasemel) * 2 > len(P) else
                      "Pooltes näitajates" if len(tasemel) * 2 == len(P) else "Vähestes näitajates" if tasemel else "Veel mitte")
     read.append(dict(kys="Kas võimekus on Põhjamaade tasemel?", ank="pohjamaad", ava="Vaata üheksat näitajat", sona=sona_voimekus,
-                     arv=f"{len(tasemel)} / {len(P)}", all="näitajat Põhjamaade (Soome, Rootsi, Taani, Norra) tasemel",
+                     arv=f"{len(tasemel)} / {len(P)}", all="näitajat Põhjamaade (Soome, Rootsi, Taani, Norra) vahemikus",
                      pilt=tt.ruudud(P), mrk=("Maas: " + e(", ".join(p["nimi"][:1].lower() + p["nimi"][1:] if not p["nimi"][1:2].isupper() else p["nimi"] for p in maas)) + "."
                                              if maas else "Üheski näitajas pole maas.") + " Näitajad ja taseme piiri valis seire; teise valikuga oleks arv teine.",
                      liik="mõõdetud", allikas="Eurostat, UNESCO UIS", kuup=f'andmeaastad {min(p["a"] for p in P)}–{max(p["a"] for p in P)}'))

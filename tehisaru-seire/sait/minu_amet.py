@@ -190,7 +190,7 @@ def sec_ryhmad(R):
   {tabel(["Ametirühm", "Avatud ametites", "neist aste 3–4", f"Hõivatud {ALUS}", "Viimased 4 kv", "Muutus"], read, fookus_rida=0,
          pealdis="Ametirühmad tehisarule avatuse ja hõive muutuse järgi", tel="1:9em -3 -4")}
   {allikarida([("Eurostat, lfsq_eisn2", EUROSTAT_URL, "tööjõu-uuring, 15+"), ("Statistikaamet, PA633", PA633_URL, "ametite töötajad 2022")])}
-  <p class="allikas">„Avatud ametites“ = rühma töötajate osa, kes 2022. aastal töötasid ametites, mida ILO peab generatiivsele tehisarule avatuks (aste 1–4). „Väike“ = alla {PIIR_HOIVE_PR}% muutus võib olla tööjõu-uuringu valimiviga. {("Eurostat märgib väikese usaldusväärsusega: " + e(", ".join(u)) + ".") if u else ""}</p>
+  <p class="allikas">„Avatud ametites“ = rühma töötajate osa, kes 2022. aastal töötasid ametites, mida ILO peab generatiivsele tehisarule avatuks (aste 1–4). „Väike“ = alla {PIIR_HOIVE_PR}% muutus võib olla tööjõu-uuringu valimiviga. Eurostati tabel usalduspiire ei anna, seepärast on {PIIR_HOIVE_PR}% seire enda ettevaatlik piir. {("Eurostat märgib väikese usaldusväärsusega: " + e(", ".join(u)) + ".") if u else ""}</p>
 </section>"""
 
 

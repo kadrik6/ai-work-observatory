@@ -260,7 +260,7 @@ def inimesed(A, vaade, vaated=None):
         raise AndmeViga("Tööalase kasutuse muutus eeldab kahte järjestikust võrreldavat aastat")
     # 28.11.2026 (ring 2, B2): tööalane kasutus on hõivatutest nagu Töö lehel; arv tuleb andmetest, mitte vaated.json-ist
     lead = (f"Tööl kasutab seda {pr(th['vaartus'])}% hõivatutest ({th['aasta']}). "
-            f"Kasutajaid on aastaga {pr(kasv / ee25['vaartus'] * 100, 0)}% rohkem, kui {ee['aasta']}. aasta küsimus on sama mis {y}. aastal; seda pole veel kontrollitud.")
+            f"Kasutajaid on aastaga {pr(kasv / ee25['vaartus'] * 100, 0)}% rohkem; Statistikaamet võrdleb aastaid ise ühtse metoodika alusel.")
     # Teemamall A (Kadri 8.11.2026, Töö järel teine teema)
     import teemamall as tm
     from lehed_ulevaade import vaite_teema
@@ -299,7 +299,7 @@ def inimesed(A, vaade, vaated=None):
         dict(kys="Kui paljud kasutavad?", ank="kasutus", ava="Ava kasutus Eestis ja ELis", sona=tt.sona_osa(ee["vaartus"]),
              arv=f'{tt.p1(ee["vaartus"])}%', all=f'{ee["aasta"]}, 16–74-aastased',
              pilt=osariba(ee["vaartus"], 100, silt=f'{tt.p1(ee["vaartus"])}%'),
-             mrk=f'Aasta varem {pr(sa25["vaartus"])}% (sama Statistikaameti tabel); küsimus võib erineda, sõnastuse samasus on kontrollimata.',
+             mrk=f'Aasta varem {pr(sa25["vaartus"])}% (sama Statistikaameti tabel, ühtne metoodika; Statistikaamet võrdleb aastaid ise).',
              liik="mõõdetud", allikas="Statistikaamet " + ee["allikas"].split("tabel ")[-1], kuup=kp(ee["avaldatud"])),
         dict(kys="Kus on Eesti ELis?", ank="kasutus", ava="Ava kaart ja riikide järjestus", sona=tt.sona_koht(koht, J_IN["n"]),
              arv=f"{koht}. koht", all=f'{J_IN["n"]} riigist, {y}', pilt=ribarida(J_IN),
@@ -441,7 +441,7 @@ def too(A, vaade, vaated=None):
     if not 45 <= h["vaartus"] <= 55:
         raise AndmeViga(f"Töö h1 ütleb „pool hõivatutest“, aga number on {pr(h['vaartus'])}%")
     kontrolli(vaade, "muudab Eestis juba tööd", f"pool hõivatutest ({pr(h['vaartus'])}%)",
-              f"tööalane kasutus {h['aasta']}. aastal; aasta varem oli {pr(h0['vaartus'])}%, küsimus võis muutuda", "mitu koondamist")
+              f"tööalane kasutus {h['aasta']}. aastal; aasta varem oli {pr(h0['vaartus'])}%", "mitu koondamist")
     if h["aasta"] - 1 != h0["aasta"]:
         raise AndmeViga("Töö h1 „aasta varem“ eeldab kahte järjestikust aastat")
     if _muutus_arv(can["muutus"]) >= 0:
@@ -464,7 +464,7 @@ def too(A, vaade, vaated=None):
     sec_maailm = f"""
 <section class="jaotis" id="maailm" aria-labelledby="h-maailm">
   <header>
-    <h2 id="h-maailm"><span class="kys">Kas tehisaru võtab töökohti?</span> <b>Kitsastes rühmades on tööd juba vähem</b> ¦ nii näitavad USA noorte ja vabakutseliste platvormide uuringud; kogu tööturul ei leia muutust ei Taani ega USA uuringud</h2>
+    <h2 id="h-maailm"><span class="kys">Kas tehisaru võtab töökohti?</span> <b>USA noortel ja vabakutseliste platvormidel on tööd juba vähem</b> ¦ kogu tööturul ei leia muutust ei Taani ega USA uuringud</h2>
   </header>
   <div class="kaks">
     <figure aria-labelledby="g-maailm">
@@ -507,7 +507,7 @@ def too(A, vaade, vaated=None):
       {vastavus("osaliselt", "Katse näitab põhjust, aga ülesanded on kitsad. Kiirem ülesanne ei tähenda veel kiiremat tööd ega rohkem tööd tervikuna.")}
       {faktid([
           ("Miks erinevad", "", e(prog["miks"])),
-          ("Kes võidab", "", f'Klienditoes lahendati tunnis 14% rohkem pöördumisi, algajad 34% rohkem, kogenud töötajate tulemus peaaegu ei muutunud ({a(bryn["url"], "Brynjolfsson jt " + str(bryn["aasta"]))}). Kirjutamisülesannetes võitsid nõrgemad töötajad rohkem ({a(noy["url"], "Noy ja Zhang " + str(noy["aasta"]))}).'),
+          ("Kes võidab", "", f'Klienditoes lahendati tunnis keskmiselt 15% rohkem pöördumisi, vähem kogenud töötajad 30% rohkem; kõige kogenumate töö kiirenes vähe ({a(bryn["url"], "Brynjolfsson jt " + str(bryn["aasta"]))}). Kirjutamisülesannetes võitsid nõrgemad töötajad rohkem ({a(noy["url"], "Noy ja Zhang " + str(noy["aasta"]))}).'),
       ])}
     </div>
   </div>

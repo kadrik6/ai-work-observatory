@@ -147,12 +147,12 @@ def tahvel(A, vaated, d, vaite_teema, tootus_el_koht):
          kulujoon([([(ein25["aasta"], ein25["vaartus"]), (ein["aasta"], ein["vaartus"])], "f")], 0, 100,
                   f"Eesti {ein25['aasta']} {pr(ein25['vaartus'])}%, {ein['aasta']} {pr(ein['vaartus'])}%"),
          f"{ein25['aasta']}–{ein['aasta']}",
-         _muutus(ein["vaartus"] - ein25["vaartus"], f"{'+' if ein['vaartus'] >= ein25['vaartus'] else '−'}{pr(abs(ein['vaartus'] - ein25['vaartus']))} p aastaga", "küsimus võib erineda"),
+         _muutus(ein["vaartus"] - ein25["vaartus"], f"{'+' if ein['vaartus'] >= ein25['vaartus'] else '−'}{pr(abs(ein['vaartus'] - ein25['vaartus']))} p aastaga", "Statistikaamet võrdleb ise"),
          f'<b>{J_in["koht"]}.</b> <small>{J_in["n"]}st · {J_in["y"]}</small>{ribarida(J_in)}', (f'{J_in["koht"]}.', f'{J_in["n"]}st'),
          _vaited(vt["inimesed"], vaated, lahk["inimesed"]),
          menuu("inimesed", f'digioskused {pr(ds["vaartus"])}% → ELi siht {pr(float(siht_ds["siht"]), 0)}% ({siht_ds["aasta"]})', "digi")
          + osariba(ds["vaartus"], 100, float(siht_ds["siht"]), ds_el["vaartus"], silt=f"Digioskused {pr(ds['vaartus'])}%, EL {pr(ds_el['vaartus'])}%, siht {pr(float(siht_ds['siht']), 0)}%"),
-         ein["avaldatud"]),
+         tabeli_uuendus(ein)),
         ("ettevotted", "Ettevõtted", "kasutus", f"{pr(eeb['vaartus'])}%", f"kasutab tehisaru · {eeb['aasta']}",
          kulujoon([(eb_ts["EE"], "f"), (eb_ts[EL], "r")], 0, max(v for s in eb_ts.values() for _, v in s) * 1.1,
                   f"Eurostat {eb_ts['EE'][0][0]}–{eb_ts['EE'][-1][0]}: Eesti {pr(eb_ts['EE'][0][1])}% → {pr(eb_ts['EE'][-1][1])}%, EL {pr(eb_ts[EL][-1][1])}%"),
@@ -162,7 +162,7 @@ def tahvel(A, vaated, d, vaite_teema, tootus_el_koht):
          _vaited(vt["ettevotted"], vaated, lahk["ettevotted"]),
          menuu("ettevotted", f'{pr(eeb["vaartus"])}% → siht {pr(float(siht_ee["siht"]), 0)}% ({siht_ee["aasta"]})', "kasutus")
          + osariba(eeb["vaartus"], 100, float(siht_ee["siht"]), silt=f"Ettevõtted {pr(eeb['vaartus'])}%, siht {pr(float(siht_ee['siht']), 0)}%"),
-         eeb["avaldatud"]),
+         tabeli_uuendus(eeb)),
         ("too", "Töö", "tootus-kuud", f"{pr(t_ee)}%", f"töötus · {KUUD[int(kuu[5:]) - 1]} {kuu[:4]}",
          kulujoon([([(idx[k], v) for k, v in t12], "f"), ([(idx[k], v) for k, v in T[EL] if k in idx], "r")],
                   min(v for k, v in T[EL] + T["EE"] if k in idx) - 0.5, max(v for k, v in T[EL] + T["EE"] if k in idx) + 0.5,
@@ -219,7 +219,7 @@ def tahvel(A, vaated, d, vaite_teema, tootus_el_koht):
 
     sec = f"""
 <section class="pn sp12 tv" id="teemad" aria-labelledby="h-teemad">
-  <div class="pn-h"><h2 id="h-teemad"><span class="kys">Mis on iga teema seis?</span> <b>Tehisaru kasutuselt on Eesti ELis inimeste seas {J_in["koht"]}. ja ettevõtete seas {J_eb["koht"]}.</b> ¦ {ARVSONAD[len(R)].capitalize()} teemat, igaüks ühel real ({J_in["y"]}. aasta Eurostati järjestus)</h2></div>
+  <div class="pn-h"><h2 id="h-teemad"><span class="kys">Mis on iga teema seis?</span> <b>Tehisaru kasutuselt on Eesti ELis inimeste seas {J_in["koht"]}.{viik(J_in)} ja ettevõtete seas {J_eb["koht"]}.{viik(J_eb)}</b> ¦ {ARVSONAD[len(R)].capitalize()} teemat, igaüks ühel real ({J_in["y"]}. aasta Eurostati järjestus)</h2></div>
   <p class="ps">Teema nimi viib teema lehele. Iga rida on oma skaalal. <span class="tv-lg ee"></span> Eesti, <span class="tv-lg eu"></span> ELi keskmine, <span class="tv-lg siht"></span> siht. Koht ELis on uusima Eurostati aasta kohta.</p>
   <div class="tbl tv-laud"><table><caption class="peidus">Teemade seis</caption>
   <thead><tr><th scope="col">Teema</th><th scope="col">Praegu<small>mõõdetud</small></th><th scope="col">Kulg</th><th scope="col">Muutus</th><th scope="col">Koht ELis</th><th scope="col">Väited<small>meedias, kontrollitud</small></th><th scope="col">Siht ja reeglid<small>eesmärk, mitte tulemus</small></th><th scope="col">Värskus</th></tr></thead>
@@ -261,6 +261,26 @@ def tulevad_tahtajad(A, tana):
     return sorted(x for x in el + ee if x[0] > iso or (len(x[4]) == 7 and x[4] >= iso[:7]))
 
 
+VIIK_P = 0.5  # protsendipunkti; Eurostat ei avalda riikide usalduspiire, nii et lähedased kohad on sisuliselt viik
+
+
+def viik(J):
+    """Läbivaatus 28.11.2026 (B1): Eesti 46,6, Malta 46,5, Soome 46,3 – koht ei ütle rohkem kui andmed. Kui naaberkoha
+    vahe on alla VIIK_P, öeldakse seda kohe koha järel."""
+    jrj = sorted(J["v"].values(), reverse=True)
+    i = J["koht"] - 1
+    naabrid = [jrj[j] for j in (i - 1, i + 1) if 0 <= j < len(jrj)]
+    return " (naabritega peaaegu võrdne)" if any(abs(J["ee"] - v) < VIIK_P for v in naabrid) else ""
+
+
+def tabeli_uuendus(r):
+    """Värskuse kuupäev = päev, mil allikas tabelit viimati muutis, nagu avalehe allikate loendis (läbivaatus 28.11.2026,
+    leid A12: Ettevõtete rida näitas esmast avaldamist 16.09, loend hilisemat uuendust 21.10)."""
+    from lehed_ulevaade import tabelite_uuendused
+    allikas, tabel = r["allikas"].split(",")[0].strip(), r["allikas"].split()[-1]
+    return max(r["avaldatud"] or "", tabelite_uuendused().get((allikas, tabel), ""))
+
+
 OMASTAV = {1: "ühe", 2: "kahe", 3: "kolme", 4: "nelja", 5: "viie", 6: "kuue", 7: "seitsme", 8: "kaheksa", 9: "üheksa", 10: "kümne"}
 AJA_PAEVI = 60  # ajajoone mineviku osa; pealkiri ja ridade laused räägivad samast ajast
 SEOTUD_ROLL = ("otsene", "osaline")
@@ -291,7 +311,7 @@ def koondamiste_rida(A, tana, t0):
         seos = roll in SEOTUD_ROLL or tase == "kõrge"
         arv = j.get("arv_eestis") or j.get("arv_ulem")
         kirjeldus = (f'{kp(j["kuupaev"])}: {firma}, {koondamise_arv(j)}{" töökohta" if arv else ""}; tehisaru: {ROLL_NIMI[roll]}'
-                     + ("; kaotatud ametid tehisarule kõrgelt avatud" if tase == "kõrge" else ""))
+                     + ("; osa kaotatud ametitest tehisarule kõrgelt avatud" if tase == "kõrge" else ""))
         tapid.append((datetime.date.fromisoformat(j["kuupaev"][:10]), None, seos, arv, kirjeldus, firma))
     avatud = [f for f in avatud if f not in nimetab]
     firmad = list(dict.fromkeys(f for j in jj for f in j["ettevote"].split("; ")))
@@ -303,7 +323,7 @@ def koondamiste_rida(A, tana, t0):
         if nimetab:
             osad.append(f'põhjusena {"nimetab" if len(nimetab) == 1 else "nimetavad"} tehisaru <b class="aj-sig">{_nimed(nimetab)}</b>')
         if avatud:
-            osad.append(f'kaotatud ametid on tehisarule kõrgelt avatud ettevõtetes <b class="aj-sig">{_nimed(avatud)}</b>')
+            osad.append(f'osa kaotatud ametitest on tehisarule kõrgelt avatud ettevõtetes <b class="aj-sig">{_nimed(avatud)}</b>')
         lause = (f'{ARVSONAD.get(len(firmad), str(len(firmad))).capitalize()} ettevõtet teatas koondamisest. '
                  + (("; ".join(osad) + ".")[0].upper() + ("; ".join(osad) + ".")[1:] if osad
                     else "Ükski ei nimeta tehisaru põhjusena ega kaota tehisarule kõrgelt avatud ameteid."))
@@ -367,7 +387,7 @@ def aja_jaotis(A, voog, tulevad, tana, vaated, numbrilause):
         v_lause = f'Kahe kuu jooksul uusi kontrollitud väiteid pole. {link(vaated, "kas-tosi", "Kõik väited →")}'
     svg = ajajoone_svg(k_tapid, numbrid, vaited, tulevad, tana, paevi_tagasi=AJA_PAEVI)
 
-    legend = ('<p class="ps tv-lgd"><span class="tv-lg ks"></span> koondamine: põhjusena nimetatud tehisaru või kaotatud ametid tehisarule kõrgelt avatud · <span class="tv-lg ko"></span> koondamine, kumbagi pole · '
+    legend = ('<p class="ps tv-lgd"><span class="tv-lg ks"></span> koondamine: põhjusena nimetatud tehisaru või osa kaotatud ametitest tehisarule kõrgelt avatud · <span class="tv-lg ko"></span> koondamine, kumbagi pole · '
               '<span class="tv-lg nr"></span> uus number · <span class="tv-lg v0"></span><span class="tv-lg v1"></span> väide, mis ütleb rohkem kui allikas · '
               '<span class="tv-lg tel"></span><span class="tv-lg tee"></span> tähtaeg (EL, Eesti)</p>')
     li1 = "".join(f'<li class="tv-lause"><b>{n}</b><span>{t}</span></li>' for n, t in (
@@ -383,7 +403,7 @@ def aja_jaotis(A, voog, tulevad, tana, vaated, numbrilause):
     if n_nim:
         osad.append(f'{ARVSONAD.get(n_nim, str(n_nim))} nimetab põhjusena tehisaru')
     if n_av:
-        osad.append(f'{OMASTAV.get(n_av, str(n_av))} kaotatud ametid on tehisarule kõrgelt avatud')
+        osad.append(f'{sonaga(n_av, "alaleytlev")} on osa kaotatud ametitest tehisarule kõrgelt avatud')
     pealkiri = (f'{ARVSONAD.get(k_n, str(k_n)).capitalize()} ettevõtet teatas kahe kuuga koondamisest'
                 + (f' ¦ {", ".join(osad)[0].upper()}{", ".join(osad)[1:]}' if osad else " ¦ Ükski ei nimeta põhjusena tehisaru")
                 if k_n else f"{len(hiljuti)} kannet kahe kuuga")
@@ -394,5 +414,5 @@ def aja_jaotis(A, voog, tulevad, tana, vaated, numbrilause):
   <div class="tv-aeg-lai">{svg}</div>
   <div class="tv-loendid"><div><h3>Mis muutus ({AJA_PAEVI} päeva)</h3><ul>{li1}</ul></div>
   <div><h3>Mis tuleb</h3><ul>{li2 or "<li>Tulevaid tähtaegu pole.</li>"}</ul></div></div>
-  <p class="allikas">Täidetud ring: ettevõte nimetab põhjusena tehisaru või kaotatud ametid on tehisarule kõrgelt avatud (ILO 2025, kaotatud ametite kõrgeim aste). Avatud ametid ei tõenda, et tehisaru oli põhjus. Koondamisteated on uudistest kogutud, nimekiri pole täielik. Kogu loend: {link(vaated, "kas-tosi", "Usaldus › Värskus", "muutused")}. Tähtajad: {link(vaated, "reeglid", "Reeglid ja otsused", "tahtajad")}.</p>
+  <p class="allikas">Täidetud ring: ettevõte nimetab põhjusena tehisaru või osa kaotatud ametitest on tehisarule kõrgelt avatud (ILO 2025, kaotatud ametite kõrgeim aste). Avatud ametid ei tõenda, et tehisaru oli põhjus. Koondamisteated on uudistest kogutud, nimekiri pole täielik. Kogu loend: {link(vaated, "kas-tosi", "Usaldus › Värskus", "muutused")}. Tähtajad: {link(vaated, "reeglid", "Reeglid ja otsused", "tahtajad")}.</p>
 </section>"""

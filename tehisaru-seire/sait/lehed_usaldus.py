@@ -48,7 +48,7 @@ def kas_tosi_h1(A):
     if not all(i in ids for i in PEAMINE_LEID):
         raise AndmeViga("Väidete pealkiri räägib IMFi ja Goldman Sachsi pealkirjadest, aga neid väiteid pole enam loendis")
     lahti = sum(1 for l in A["lahknevused"] if l["staatus"] == "selgitamata")
-    return (f"IMFi ja Goldman Sachsi **„puudutab“ on pealkirjades muutunud sõnaks „kaob“** ¦ "
+    return (f"Kahes pealkirjas on **IMFi ja Goldman Sachsi „puudutab“ muutunud sõnaks „kaob“** ¦ "  # B6 28.11.2026: kaks näidet, mitte üldistus
             f"{ARVSONAD[lahti]} Eurostati ja Statistikaameti lahknevust on selgitamata.")
 
 
@@ -79,7 +79,7 @@ def kas_tosi(A, vaade, vaated=None):
     sec_v = f"""
 <section class="jaotis" id="vaited" aria-labelledby="h-vaited">
   <header>
-    <h2 id="h-vaited"><span class="kys">Kas väited peavad paika?</span> {SEESTYTLEV[n].capitalize()} väitest <b>{ARVSONAD[loend[0]]} ütleb muud kui allikas</b>, {ARVSONAD[loend[1]]} vajab täpsustust</h2>
+    <h2 id="h-vaited"><span class="kys">Kas väited peavad paika?</span> Kontrollitud väidetest <b>{ARVSONAD[loend[0]]} ütleb muud kui allikas</b>, {ARVSONAD[loend[1]]} vajab täpsustust</h2>
     <p class="alam">Seire kontrollis avalikke väiteid, mis tundusid kahtlased, ja võrdles neid algallikaga. See ei näita, kui täpne on meedia keskmiselt. Väide kuulub väljaandele, mitte üksikule ajakirjanikule.</p>
   </header>
   <figure aria-labelledby="g-vaited">
@@ -312,7 +312,7 @@ EI_NAITA = [
     ("Puuduv number ei ole null", "Tehisaru investeeringute kohta avalikku allikat ei leitud. Kui number puudub, ei tähenda see, et kulu või mõju oleks null."),
     ("Tegevused ei ole oskuste test", "Digioskuste näitaja liidab tegevused, mida inimene on teinud. Inimese oskusi ei testita."),
     ("Kõik 16–74-aastased ei ole töötajad", "Tööalase kasutuse osakaal on arvutatud kõigist 16–74-aastastest, ka töötutest ja õpilastest."),
-    ("Statistikaameti 2026. aasta number ei ole sama mis Eurostati 2025. aasta number", "Riiklikud 2026. aasta numbrid ei ole Eurostati omadega täielikult võrreldavad, näiteks Eesti kasutab uut tegevusalade klassifikaatorit."),
+    ("Ettevõtete 2026. aasta number ei ole sama mis Eurostati 2025. aasta number", "Riiklikud 2026. aasta numbrid ei ole Eurostati omadega täielikult võrreldavad, näiteks Eesti kasutab uut tegevusalade klassifikaatorit."),
 ]
 
 
@@ -358,11 +358,19 @@ def _metoodika(A, vaated):
 </section>"""
 
 
+def registri_riik(r):
+    """Allikaregistri riigiveerg. „EL“ on registris Euroopa Liit (Eurostat, ESCO, Cedefop, Eurofound), mitte
+    Eurostati riigikood, mis tähendab Kreekat."""
+    if r["riik"] == "EL" and not r["tuup"].startswith("riiklik"):
+        return "Euroopa Liit"
+    return riik(r["riik"]) if len(r["riik"]) == 2 else r["riik"]
+
+
 def kuidas(A, vaade, vaated=None):
     Al = A["allikad"]
     kontrolli(vaade, f"{len(Al)} allikast")
     riiklik = sum(1 for r in Al if r["tuup"].startswith("riiklik"))
-    a_read = [[f'{a(r["veebileht"], r["organisatsioon"])}<small>{e(riik(r["riik"]) if len(r["riik"]) == 2 else r["riik"])} · {e(r["tuup"])}</small>',
+    a_read = [[f'{a(r["veebileht"], r["organisatsioon"])}<small>{e(registri_riik(r))} · {e(r["tuup"])}</small>',
                e(r["api_tuup"]), e(r["uuendussagedus"]), e(r["viimane_tehisaru_avaldus"])] for r in Al]
     sec_a = f"""
 <section class="jaotis" id="allikad" aria-labelledby="h-allikad">

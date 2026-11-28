@@ -63,12 +63,12 @@
   {
    "id": "dellacqua2023",
    "autorid": "Dell'Acqua, McFowland, Mollick jt",
-   "aasta": 2023,
+   "aasta": 2026,
    "pealkiri": "Navigating the Jagged Technological Frontier",
-   "kanal": "Harvard Business Schooli töödokument",
-   "retsenseeritud": false,
-   "url": "https://www.hbs.edu/faculty/Pages/item.aspx?num=64700",
-   "avaldatud": "2023",
+   "kanal": "Organization Science 37(2) (varem Harvard Business Schooli töödokument 2023)",
+   "retsenseeritud": true,
+   "url": "https://doi.org/10.1287/orsc.2025.21838",
+   "avaldatud": "2026-03",
    "meetod": "katse",
    "kus": "Boston Consulting Group",
    "valim": "758 konsultanti, 18 realistlikku ülesannet",
@@ -86,21 +86,22 @@
    "meetod": "katse",
    "kus": "avatud lähtekoodiga projektid",
    "valim": "16 kogenud arendajat, 246 ülesannet oma tuttavas projektis",
-   "leid": "Tehisaruga kulus ülesandele 19% rohkem aega. Arendajad ise arvasid, et tehisaru säästis 20% aega."
+   "leid": "Tehisaruga kulus ülesandele 19% rohkem aega. Arendajad ise arvasid, et tehisaru säästis 20% aega.",
+   "silt": "väike katse (16 arendajat), eeltrükk"
   },
   {
    "id": "brynjolfsson2023",
    "autorid": "Brynjolfsson, Li, Raymond",
-   "aasta": 2023,
+   "aasta": 2025,
    "pealkiri": "Generative AI at Work",
-   "kanal": "NBER töödokument 31161",
-   "retsenseeritud": false,
-   "url": "https://www.nber.org/papers/w31161",
-   "avaldatud": "2023-04",
+   "kanal": "The Quarterly Journal of Economics 140(2) (varem NBER töödokument 31161)",
+   "retsenseeritud": true,
+   "url": "https://doi.org/10.1093/qje/qjae044",
+   "avaldatud": "2025-05",
    "meetod": "loomulik_katse",
    "kus": "klienditugi, USA ettevõte",
-   "valim": "5179 klienditoe töötajat",
-   "leid": "Tunnis lahendati 14% rohkem pöördumisi, algajatel ja madalama oskusega töötajatel 34% rohkem. Kogenud töötajate tulemus peaaegu ei muutunud."
+   "valim": "5172 klienditoe töötajat",
+   "leid": "Tunnis lahendati keskmiselt 15% rohkem pöördumisi, vähem kogenud ja madalama oskusega töötajatel 30% rohkem. Kõige kogenumate töö kiirenes vähe ja kvaliteet langes veidi."
   },
   {
    "id": "humlum2025",

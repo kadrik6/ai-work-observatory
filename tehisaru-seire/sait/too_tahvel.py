@@ -266,7 +266,7 @@ def read(D):
              arv=mt(D.ee_av), all=f"hõive avatud ametites, {D.A0}–{D.A1}; teistes ametites {mt(D.ee_mu)}",
              pilt=hoive_tapid(D),
              mrk=(f'Alla {PIIR_HOIVE_PR} punkti vahet Eesti kohta suunana ei tõlgendata: number tuleb tööjõu-uuringu valimist ja nii väike vahe '
-                  f'võib olla valimiviga (seire hinnang, Statistikaameti usalduspiire pole kontrollitud). ELis avatud ametites '
+                  f'võib olla valimiviga. Eurostati tabel usalduspiire ei anna, seepärast on {PIIR_HOIVE_PR} punkti seire enda ettevaatlik piir. ELis avatud ametites '
                   f'{mt(D.el_av)}, teistes {mt(D.el_mu)}. Kõige avatumates ametites (aste 3–4) Eestis {mt(D.ee_k)}. Kirjeldus, mitte põhjus.'),
              liik="arvutatud", allikas="Eurostat lfsa_egai2d", kuup="uuendatud 30.10.2026"),
     ]
@@ -316,8 +316,8 @@ def sec_toendid(D):
         raise AndmeViga("Tõendikaart: Cedefopi leius pole enam hõive kasvu 4%")
     ilo_m = next(r["protsent"] for r in T["avatus"]["riigid"] if r["nimi"] == "Maailm")
     bryn = U["brynjolfsson2023"]
-    if "14%" not in bryn["leid"]:
-        raise AndmeViga("Tõendikaart: Brynjolfsson 2023 leius pole enam 14%")
+    if "15%" not in bryn["leid"]:  # QJE 2025 versioon (NBER 2023 töödokumendis oli 14%)
+        raise AndmeViga("Tõendikaart: Brynjolfsson jt leius pole enam 15%")
     vahter = U["vahter2026"]
     L = lambda d, tulemus: lahter(d["liik"], tulemus, d["allikas"], d["url"])  # noqa: E731
     yks = len(D.k_pohjusena)
@@ -337,7 +337,7 @@ def sec_toendid(D):
          [lahter("uudised", "ükski ettevõte ei ütle nii" if yks == 0 else "üks ettevõte ütleb nii" if yks == 1 else f"{yks} ettevõtet ütleb nii", f"Eesti uudised, {len(D.kj)} teadet"), lahter(),
           L(_uu(U, "challenger2026"), f"{pr(ai_t / ch['kokku'] * 100, 0)}% teatatud koondamistest"), lahter()]),
         ("Kas töö läheb kiiremaks?", "ulesanded", True,
-         [lahter(), lahter(), L(_uu(U, "brynjolfsson2023"), "klienditoes +14%"),
+         [lahter(), lahter(), L(_uu(U, "brynjolfsson2023"), "klienditoes +15%"),
           lahter("katse", f"{'+' if kmin >= 0 else '−'}{pr(abs(kmin), 0)}% … +{pr(kmax, 0)}%", f"{len(kz)} katset")]),
         ("Kas tootlikkus kasvab?", "eesti", False,
          [L(_uu(U, "vahter2026"), "ilma töökorralduse muutuseta ei"), lahter(), lahter(), lahter()]),

@@ -322,8 +322,8 @@ def too_sisu(U):
     u = [(s, _v(U, n, SO, "2026")[0], None) for s, n in ul]
     if not (k[0][1] > 50 > k[-1][1]):
         raise AndmeViga("Töö sisu pealkiri ütleb, et enamik kontrollib tehisaru koodi ja vähesed ei kontrolli")
-    if u[-1][1] >= min(v for _, v, _ in u[:-1]):
-        raise AndmeViga("Töö sisu: tootmissüsteemide käitus ei ole enam kõige harvem ülesanne; kirjuta pealkiri ümber")
+    if u[0][1] < max(v for _, v, _ in u):
+        raise AndmeViga("Töö sisu: koodi kirjutamine ei ole enam kõige sagedasem ülesanne; kirjuta pealkiri ümber")
     r_k = _v(U, kon[0][1], SO, "2026")[1]
     r_u = _v(U, ul[0][1], SO, "2026")[1]
     agent, r_a = _v(U, "Agendi täielikult kirjutatud koodi osa (keskmine)", JB, "2026")
@@ -341,7 +341,7 @@ def too_sisu(U):
       {allikarida([("Stack Overflow 2026", r_k["url"], f"n {_tuh(r_k['valim_kusimusele'])}")])}
     </section>
     <section class="pn sp6" aria-label="Milleks kasutatakse">
-      <h3 class="gt">Tehisaru kasutatakse kõige sagedamini koodi kirjutamiseks, kõige harvem tootmissüsteemide käituseks</h3>
+      <h3 class="gt">Tehisaru kasutatakse kõige sagedamini koodi kirjutamiseks ({pr(u[0][1], 0)}%), tootmissüsteemide käituseks {pr(u[-1][1], 0)}%</h3>
       {lihtribad(u, 100, 20, fookus=4)}
       {allikarida([("Stack Overflow 2026", r_u["url"], f"n {_tuh(r_u['valim_kusimusele'])}"), ("JetBrains 2026", r_a["url"], "koodi osa")])}
     </section>

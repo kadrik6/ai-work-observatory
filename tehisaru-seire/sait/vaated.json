@@ -46,7 +46,7 @@
       "kusimused": "K6, K7",
       "olek": "valmis",
       "kusimus": "Milliseid töid tehisaru mõjutab ja mida tõendid tegelikult ütlevad?",
-      "h1": "**Tehisaru muudab Eestis juba tööd**: pool hõivatutest (49,2%) kasutab seda ¦ See on tööalane kasutus 2026. aastal; aasta varem oli 33,1%, küsimus võis muutuda. Eesti statistika ei näita veel, mitu koondamist on tehisaru põhjustanud.",
+      "h1": "**Tehisaru muudab Eestis juba tööd**: pool hõivatutest (49,2%) kasutab seda ¦ See on tööalane kasutus 2026. aastal; aasta varem oli 33,1%; Statistikaamet võrdleb aastaid ise. Eesti statistika ei näita veel, mitu koondamist on tehisaru põhjustanud.",
       "osad": "Kolm alamlehte: Tööturg ja uuringud (tahvel kuue Eesti küsimusega, töötus kuu kaupa, koondamised, hõive avatuse astme järgi; üksikasjad kokkupandult: kus on tõendeid, teised tööturu andmed, uuringud mujal ja Eestis, avatud ametid); Arendajate tööriistad (agendid, käsurea tööriistad, tööriistad staaži järgi ja arenduskeskkonnad maailmas); Kirjandus (publikatsioonide kataloog).",
       "alamlehed": [
         {
@@ -137,7 +137,7 @@
       "kusimused": "K8",
       "olek": "valmis",
       "kusimus": "Mida riik tehisaru ja andmete kohta hangib ja kust leida häid näiteid?",
-      "h1": "Tehisaru- ja andmehanked on **alla 1% riigihangetest** ¦ kvaliteeti hinnatakse neis sagedamini kui teistes IT-hangetes.",
+      "h1": "Tehisaru- ja andmehanked on **umbes 1% riigihangetest** ¦ kvaliteeti hinnatakse neis sagedamini kui teistes IT-hangetes.",
       "osad": "Tahvel kuue küsimusega; kuidas hangitakse (kolm näitajat kolmes rühmas); head näited (kolm tingimust ja teadmata osa); kokkupandult aastad, innovatsioonimärk, hankijad, litsentsid, täpsus, reeglid ja allikad; otsitav loend headest näidetest",
       "teema": "avalik-sektor",
       "alamlehed": [
@@ -231,7 +231,7 @@
       "kusimused": "K12, K13",
       "olek": "valmis",
       "kusimus": "Kas see väide on tõsi ja kas allikad räägivad sama?",
-      "h1": "IMFi ja Goldman Sachsi **„puudutab“ on pealkirjades muutunud sõnaks „kaob“**; kaks Eurostati ja Statistikaameti lahknevust on selgitamata.",
+      "h1": "Kahes pealkirjas on **IMFi ja Goldman Sachsi „puudutab“ muutunud sõnaks „kaob“**; kaks Eurostati ja Statistikaameti lahknevust on selgitamata.",
       "osad": "Kaks alamlehte: Väited; Lahknevused ja värskus (lahknevused, värskus ja muutuste logi).",
       "alamlehed": [
         {
@@ -245,7 +245,7 @@
           "fail": "lahknevused.html",
           "nimi": "Lahknevused ja värskus",
           "h1": "Kus allikad lahknevad ja kui värsked on numbrid",
-          "lead": "Lahknevused jäävad nähtavale, kuni allikas need selgitab: ministeerium ja Statistikaamet kontrollivad ise, kas viga on allikas.",
+          "lead": "Lahknevused jäävad nähtavale, kuni allikas need selgitab.",
           "jaotised": [
             "lahknevused",
             "varskus"
