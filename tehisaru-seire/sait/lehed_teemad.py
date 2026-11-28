@@ -761,7 +761,8 @@ def too(A, vaade, vaated=None):
     return jaga(A, vaade, lead, [], [
         ("tahvel", [("tahvel", "Ülevaade")], too_tahvel.tahvel(D)),
         ("koondamised", [("koondamised", "Koondamised")], sec_koond + palk_plokk),
-        ("astmed", [("astmed", "Avatud ametid")], too_tahvel.sec_astmed(D)),
+        # Kadri 28.11.2026 (Arendajate tööriistad O6): kaart alamlehele, et lugeja selle leiaks
+        ("astmed", [("astmed", "Avatud ametid")], too_tahvel.sec_astmed(D) + toovahendid.avalehe_kaart()),
         ("uksikasjad", [("h-uksikasjad", "Üksikasjad")], uks),
         ("uuritakse", [("uuritakse", "Mida uuritakse"), ("publikatsioonid", "Publikatsioonid"), ("eesti-allikad", "Eesti allikad")], sec_uuritakse),
         # Minu amet (Kadri 27.11.2026, topelt-teemandi samm 2): ameti valik, ametirühmad, üksikasjad

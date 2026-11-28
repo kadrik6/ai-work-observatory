@@ -162,6 +162,7 @@ def sec_vali(A, am, R):
     <p id="ma-tootajad"></p>
     <p id="ma-ryhm"></p>
     <p id="ma-koond"></p>
+    <p id="ma-it" hidden>IT-arendaja töövahendid muutuvad kiiresti: <a href="too-toovahendid.html">Arendajate tööriistad: mis kasvab, mis kahaneb</a>.</p>
     <p class="ma-edasi"><b>Kust edasi?</b> Millistes valdkondades on töötajaid tulevikus vaja, näitab <a href="{OSKA_URL}">OSKA tööjõuvajaduse prognoos</a>. Töötukassa <a href="{TK_NOUSTAMINE}">karjäärinõustamine</a> on tasuta kõigile, ka töötavale inimesele; koondamise korral vaata <a href="{TK_KOONDAMINE}">Töötukassa juhendit</a>.</p>
     <p class="ps"><a id="ma-link" href="#minu-amet">Link sellele ametile</a></p>
   </article>

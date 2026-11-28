@@ -34,7 +34,7 @@ Agendid,Agendi alustatud PR-id GitHubis,GitHub Octoverse,2026,märts 2026,,17,"K
 Agendid,Agendi alustatud PR-id GitHubis,GitHub Octoverse,2026,september 2026,,40,"Üle 40%; 110 mln PR-i",https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/,"Platvormi mõõtmine, alampiir"
 Agendid,Copilot kuukasutajatest agendifunktsioone kasutav osa,GitHub Octoverse,2025,2025,,35,"Copiloti kuised aktiivsed kasutajad",https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/,
 Agendid,Copilot kuukasutajatest agendifunktsioone kasutav osa,GitHub Octoverse,2026,2026,,55,"Copiloti kuised aktiivsed kasutajad",https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/,
-Tööriist,Claude Code kasutus tööl,JetBrains AI Pulse,2025,aprill–juuni 2025,,3,"Professionaalsed arendajad; ligikaudu 3%",https://blog.jetbrains.com/research/2026/04/which-ai-coding-tools-do-developers-actually-use-at-work/,"JetBrainsi lained on kaalutud sama raamistiku järgi"
+Tööriist,Claude Code kasutus tööl,JetBrains Developer Ecosystem,2025,aprill–juuni 2025,,3,"Professionaalsed arendajad; ligikaudu 3%; JetBrains Developer Ecosystem 2025, mida tsiteerib AI Pulse",https://blog.jetbrains.com/research/2026/04/which-ai-coding-tools-do-developers-actually-use-at-work/,"JetBrainsi lained on kaalutud sama raamistiku järgi"
 Tööriist,Claude Code kasutus tööl,JetBrains AI Pulse,2026,jaanuar 2026,10000+,18,"Professionaalsed arendajad",https://blog.jetbrains.com/research/2026/04/which-ai-coding-tools-do-developers-actually-use-at-work/,
 Tööriist,Claude Code kasutus tööl,JetBrains Developer Ecosystem,2026,mai–juuli 2026,15000+,39,"Professionaalsed arendajad",https://blog.jetbrains.com/research/2026/08/ai-coding-agent-adoption-2026/,
 Tööriist,GitHub Copilot kasutus tööl,JetBrains Developer Ecosystem,2025,2025,,29,"Professionaalsed arendajad",https://blog.jetbrains.com/research/2026/08/ai-coding-agent-adoption-2026/,
@@ -69,3 +69,25 @@ Mudelid,Programmeerimise osa kõigist tokenitest,OpenRouter State of AI,2025,nov
 Mudelid,Anthropicu osa programmeerimise kulust,OpenRouter State of AI,2025,2025,,60,"Üle 60% suurema osa perioodist; 17.11.2025 nädalal alla 60",https://openrouter.ai/state-of-ai,"Ühe platvormi liiklus"
 Kood,Agendi täielikult kirjutatud koodi osa (keskmine),JetBrains Developer Ecosystem,2026,mai–juuli 2026,15000+,47,"Enesehinnang eelmise kuu töökoodi kohta; vahemike keskpunktid",https://blog.jetbrains.com/research/2026/08/how-much-code-do-developers-really-let-agents-write/,"Enesehinnang"
 Kood,Täiesti käsitsi kirjutatud koodi osa (keskmine),JetBrains Developer Ecosystem,2026,mai–juuli 2026,15000+,27,"vt eelmine",https://blog.jetbrains.com/research/2026/08/how-much-code-do-developers-really-let-agents-write/,"Enesehinnang"
+IDE,Notepad++ kasutajad,Stack Overflow Developer Survey,2018,2018,75398,34.2,"Kõik vastajad",https://insights.stackoverflow.com/survey/2018,
+IDE,Notepad++ kasutajad,Stack Overflow Developer Survey,2025,29.05.–23.06.2025,26143,27.4,"Kõik vastajad",https://survey.stackoverflow.co/2025/technology,
+IDE,Vim kasutajad,Stack Overflow Developer Survey,2018,2018,75398,25.8,"Kõik vastajad",https://insights.stackoverflow.com/survey/2018,
+IDE,Vim kasutajad,Stack Overflow Developer Survey,2025,29.05.–23.06.2025,26143,24.3,"Kõik vastajad",https://survey.stackoverflow.co/2025/technology,
+IDE,IntelliJ IDEA kasutajad,Stack Overflow Developer Survey,2018,2018,75398,24.9,"Kõik vastajad",https://insights.stackoverflow.com/survey/2018,
+IDE,IntelliJ IDEA kasutajad,Stack Overflow Developer Survey,2025,29.05.–23.06.2025,26143,27.1,"Kõik vastajad",https://survey.stackoverflow.co/2025/technology,
+IDE,Visual Studio kasutajad,Stack Overflow Developer Survey,2025,29.05.–23.06.2025,26143,29.0,"Kõik vastajad",https://survey.stackoverflow.co/2025/technology,
+IDE,Sublime Text kasutajad,Stack Overflow Developer Survey,2025,29.05.–23.06.2025,26143,10.5,"Kõik vastajad",https://survey.stackoverflow.co/2025/technology,
+IDE,Eclipse kasutajad,Stack Overflow Developer Survey,2025,29.05.–23.06.2025,26143,7.1,"Kõik vastajad",https://survey.stackoverflow.co/2025/technology,
+IDE,Neovim kasutajad,Stack Overflow Developer Survey,2025,29.05.–23.06.2025,26143,14.0,"Kõik vastajad",https://survey.stackoverflow.co/2025/technology,
+Töö sisu,Kontrollib AI väljundit: käivitab ise,Stack Overflow Developer Survey,2026,23.06.–05.08.2026,13162,76.5,"Kuidas kontrollid AI tööriista väljundit; mitu valikut",https://survey.stackoverflow.co/2026/ai/data,
+Töö sisu,Kontrollib AI väljundit: võrdleb koodibaasiga,Stack Overflow Developer Survey,2026,23.06.–05.08.2026,13162,63.9,"vt eelmine",https://survey.stackoverflow.co/2026/ai/data,
+Töö sisu,Kontrollib AI väljundit: vaatab teste ja turvamõju,Stack Overflow Developer Survey,2026,23.06.–05.08.2026,13162,53.0,"vt eelmine",https://survey.stackoverflow.co/2026/ai/data,
+Töö sisu,Kontrollib AI väljundit: loeb ametlikku dokumentatsiooni,Stack Overflow Developer Survey,2026,23.06.–05.08.2026,13162,38.0,"vt eelmine",https://survey.stackoverflow.co/2026/ai/data,
+Töö sisu,Kasutab AI väljundit kontrollimata,Stack Overflow Developer Survey,2026,23.06.–05.08.2026,13162,9.6,"vt eelmine",https://survey.stackoverflow.co/2026/ai/data,
+Töö sisu,Kasutab AI-d: kood tuttavas valdkonnas,Stack Overflow Developer Survey,2026,23.06.–05.08.2026,12547,69.3,"Ülesanded, milleks praegu kasutab AI-d või agente",https://survey.stackoverflow.co/2026/ai/data,
+Töö sisu,Kasutab AI-d: vigade otsimine ja ümberkirjutamine,Stack Overflow Developer Survey,2026,23.06.–05.08.2026,12547,63.8,"vt eelmine",https://survey.stackoverflow.co/2026/ai/data,
+Töö sisu,Kasutab AI-d: testide kirjutamine,Stack Overflow Developer Survey,2026,23.06.–05.08.2026,12547,58.1,"vt eelmine",https://survey.stackoverflow.co/2026/ai/data,
+Töö sisu,Kasutab AI-d: koodi ülevaatus,Stack Overflow Developer Survey,2026,23.06.–05.08.2026,12547,40.5,"vt eelmine",https://survey.stackoverflow.co/2026/ai/data,
+Töö sisu,Kasutab AI-d: tootmissüsteemide käitus,Stack Overflow Developer Survey,2026,23.06.–05.08.2026,12547,19.9,"vt eelmine",https://survey.stackoverflow.co/2026/ai/data,
+AI kasutus,Kasutab üldist AI-vestlusrobotit iga päev,Stack Overflow Developer Survey,2026,23.06.–05.08.2026,14478,65.6,"Vestlusroboti kasutajatest",https://survey.stackoverflow.co/2026/ai/data,
+Agendid,Kasutab AI-d ainult automaatse lõpetamise režiimis,Stack Overflow Developer Survey,2025,29.05.–23.06.2025,,13.8,"Kõik vastajad, agentide küsimus",https://survey.stackoverflow.co/2025/ai,

@@ -3011,5 +3011,96 @@
 }
 ],
 "valdkonnata": 0,
-"piirangud": "Ainult üks portaal (CV.ee); CV Keskuse otsing ei andnud automaatsel lugemisel tulemusi ja Töötukassa robots.txt keelab otsingulehed. Sama ametikoht võib olla mitmes portaalis. Pealkiri 'analüütik' ilma andmesõnata ei lähe andmeametite alla (äri-, finants- ja turbeanalüütikud)."
+"piirangud": "Ainult üks portaal (CV.ee); CV Keskuse otsing ei andnud automaatsel lugemisel tulemusi ja Töötukassa robots.txt keelab otsingulehed. Sama ametikoht võib olla mitmes portaalis. Pealkiri 'analüütik' ilma andmesõnata ei lähe andmeametite alla (äri-, finants- ja turbeanalüütikud).",
+"it_toovahendid": {
+"kuupaev": "2026-11-28",
+"it_kuulutusi": 226,
+"it_tooandjaid": 85,
+"ai_mainib": {
+"kuulutusi": 79,
+"tooandjaid": 27
+},
+"ai_toovahend_nimega": {
+"kuulutusi": 9,
+"tooandjaid": 5
+},
+"vahendid": [
+{
+"nimi": "VS Code",
+"kuulutusi": 0,
+"tooandjaid": 0
+},
+{
+"nimi": "Visual Studio",
+"kuulutusi": 0,
+"tooandjaid": 0
+},
+{
+"nimi": "JetBrainsi IDE-d",
+"kuulutusi": 0,
+"tooandjaid": 0
+},
+{
+"nimi": "Vim/Neovim",
+"kuulutusi": 0,
+"tooandjaid": 0
+},
+{
+"nimi": "Eclipse",
+"kuulutusi": 0,
+"tooandjaid": 0
+},
+{
+"nimi": "GitHub Copilot",
+"kuulutusi": 2,
+"tooandjaid": 2
+},
+{
+"nimi": "Cursor",
+"kuulutusi": 3,
+"tooandjaid": 2
+},
+{
+"nimi": "Claude",
+"kuulutusi": 9,
+"tooandjaid": 5
+},
+{
+"nimi": "ChatGPT/OpenAI",
+"kuulutusi": 4,
+"tooandjaid": 2
+},
+{
+"nimi": "Gemini",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "AI-agendid",
+"kuulutusi": 8,
+"tooandjaid": 5
+}
+],
+"ajalugu": [
+{
+"kuupaev": "2026-11-28",
+"it_kuulutusi": 226,
+"it_tooandjaid": 85,
+"ai_mainib_tooandjaid": 27,
+"ai_nimega_tooandjaid": 5,
+"VS Code": 0,
+"Visual Studio": 0,
+"JetBrainsi IDE-d": 0,
+"Vim/Neovim": 0,
+"Eclipse": 0,
+"GitHub Copilot": 2,
+"Cursor": 3,
+"Claude": 9,
+"ChatGPT/OpenAI": 4,
+"Gemini": 1,
+"AI-agendid": 8
+}
+],
+"markus": "CV.ee valdkond Infotehnoloogia. Loetakse pealkirja ja kuulutuse teksti märksõnu; käsitsi ei kontrollitud. Näitab, mida tööandjad kuulutuses nimetavad, mitte mida arendajad kasutavad. 28.11 rida on loetud käsitsi kell 21.09 (IT-kuulutused eraldi päringuga), edasi igapäevane jooks."
+}
 }
