@@ -574,6 +574,8 @@
       var v = q.get(p[0]);
       if (v) nupud.forEach(function (b) {
         if (b.getAttribute(p[2]) !== v) return;
+        // 28.11.2026: sakk võib olla kokkupandud ploki sees (Töö › Mida näitavad teised tööturu andmed?); ava see
+        for (var d = b.closest('details:not([open])'); d; d = d.parentElement && d.parentElement.closest('details:not([open])')) d.open = true;
         b.click();
         var pn = b.closest('[role="tabpanel"]');
         if (pn && pn.hidden) { var n = document.querySelector('[role="tab"][aria-controls="' + pn.id + '"]'); if (n) n.click(); }
@@ -593,6 +595,7 @@
     // plokk kannab vana saki nime (data-vana-sakk); aadress saab ploki ankru ja leht kerib sinna.
     var vana = q.get('sakk') && document.querySelector('[data-vana-sakk="' + String(q.get('sakk')).replace(/[^a-z0-9-]/gi, '') + '"]');
     if (vana && vana.id) {
+      for (var d = vana.closest('details:not([open])'); d; d = d.parentElement && d.parentElement.closest('details:not([open])')) d.open = true;
       try { history.replaceState(history.state, '', location.pathname + '#' + vana.id); } catch (e) { /* sandbox */ }
       vana.scrollIntoView();
       return;

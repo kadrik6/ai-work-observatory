@@ -435,8 +435,11 @@ def too(A, vaade, vaated=None):
     h0, h = andmed.tooalane_hoivatutest(A)
     if h0 is None:
         raise AndmeViga("Töö h1 vajab tööalase kasutuse kahte aastat (IT71, hõivatud)")
-    kontrolli(vaade, "muudab Eestis juba tööd", f"{pr(h['vaartus'])}% hõivatutest",
-              f"See on {h['aasta']}. aasta number, aasta varem oli {pr(h0['vaartus'])}%", "mitu koondamist")
+    # Läbivaatus 28.11.2026 (K1): „tööd … tööl“ oli sama tüve kordus; „pool“ kehtib ainult 45–55% puhul
+    if not 45 <= h["vaartus"] <= 55:
+        raise AndmeViga(f"Töö h1 ütleb „pool hõivatutest“, aga number on {pr(h['vaartus'])}%")
+    kontrolli(vaade, "muudab Eestis juba tööd", f"pool hõivatutest ({pr(h['vaartus'])}%)",
+              f"tööalane kasutus {h['aasta']}. aastal; aasta varem oli {pr(h0['vaartus'])}%, küsimus võis muutuda", "mitu koondamist")
     if h["aasta"] - 1 != h0["aasta"]:
         raise AndmeViga("Töö h1 „aasta varem“ eeldab kahte järjestikust aastat")
     if _muutus_arv(can["muutus"]) >= 0:
@@ -459,7 +462,7 @@ def too(A, vaade, vaated=None):
     sec_maailm = f"""
 <section class="jaotis" id="maailm" aria-labelledby="h-maailm">
   <header>
-    <h2 id="h-maailm"><span class="kys">Kas tehisaru võtab töökohti?</span> Kogu tööturul pole mõju veel näha, <b>kitsastes rühmades</b> on tööd vähem ¦ nii näitavad USA ja Taani uuringud</h2>
+    <h2 id="h-maailm"><span class="kys">Kas tehisaru võtab töökohti?</span> <b>Kitsastes rühmades on tööd juba vähem</b> ¦ nii näitavad USA noorte ja vabakutseliste platvormide uuringud; kogu tööturul ei leia muutust ei Taani ega USA uuringud</h2>
   </header>
   <div class="kaks">
     <figure aria-labelledby="g-maailm">
@@ -515,7 +518,7 @@ def too(A, vaade, vaated=None):
     sec_eesti = f"""
 <section class="jaotis" id="eesti" aria-labelledby="h-eesti">
   <header>
-    <h2 id="h-eesti"><span class="kys">Mida Eesti uuringud mõõdavad?</span> <b>Mõju töökohtadele veel mitte</b> ¦ need mõõdavad tootlikkust ja takistusi</h2>
+    <h2 id="h-eesti"><span class="kys">Mida Eesti uuringud mõõdavad?</span> <b>Tootlikkust ja takistusi</b> ¦ mõju töökohtadele pole Eestis veel keegi mõõtnud</h2>
     <p class="alam">Seire kogus {len(ee_u)} Eesti uuringut tehisaru ja töö kohta (prognoosid allpool eraldi). Tootlikkuse leid on {link(vaated, "ettevotted", "vaates Ettevõtted", "tootlikkus")}.</p>
   </header>
   {vastavus("ei", "Eesti kohta pole seire leidnud uuringut, mis mõõdaks tehisaru mõju töökohtadele, palkadele või töötundidele. Taani registriandmete uuring on lähim võrdlus.")}
@@ -593,9 +596,9 @@ def too(A, vaade, vaated=None):
     # piiri (too_tahvel.PIIR_HOIVE_PR, seire hinnang). ELi valim on suur, seal öeldakse suund alati.
     from too_tahvel import PIIR_HOIVE_PR
     if abs(ee_av - ee_mu) >= PIIR_HOIVE_PR:
-        hoive_lause = f'Eestis kasvas hõive avatud ametites <b>{"vähem" if ee_av < ee_mu else "rohkem"} kui teistes</b>'
+        hoive_lause = f'Eestis kasvas hõive avatud ametites {"vähem" if ee_av < ee_mu else "rohkem"} kui teistes ({mt(ee_av)} ja {mt(ee_mu)})'
     else:
-        hoive_lause = f'Eestis on avatud ja teiste ametite vahe <b>liiga väike, et suunda öelda</b> ({mt(ee_av)} ja {mt(ee_mu)})'
+        hoive_lause = f'Eestis muutus hõive avatud ametites {mt(ee_av)} ja teistes {mt(ee_mu)}; vahe jääb valimivea piiri sisse'
     el_lause = f'ELis kasvas hõive avatud ametites {"rohkem" if el_av > el_mu else "vähem"} kui teistes ({mt(el_av)} ja {mt(el_mu)})'
     m_read = [("Eesti, avatud ametid", "aste 1–4", ee_av, mt(ee_av)), ("Eesti, teised ametid", "minimaalne või ei puutu", ee_mu, mt(ee_mu)),
               ("EL, avatud ametid", "aste 1–4", el_av, mt(el_av)), ("EL, teised ametid", "minimaalne või ei puutu", el_mu, mt(el_mu))]
@@ -607,7 +610,7 @@ def too(A, vaade, vaated=None):
     sec_hoive = f"""
 <section class="jaotis" id="hoive" aria-labelledby="h-hoive">
   <header>
-    <h2 id="h-hoive"><span class="kys">Kuidas muutus hõive avatud ametites?</span> {hoive_lause} ¦ {A0}–{A1}. {el_lause}</h2>
+    <h2 id="h-hoive"><span class="kys">Kuidas muutus hõive avatud ametites ELis?</span> <b>{el_lause}</b> ¦ {A0}–{A1}: {hoive_lause}.</h2>
   </header>
   <div class="kaks">
     <figure aria-labelledby="g-hoive">
@@ -688,7 +691,7 @@ def too(A, vaade, vaated=None):
     # Teemamall A (Kadri 8.11.2026): number → graafik sakkides → uuringud → väited → reeglid → allikad.
     import teemamall as tm
     from komponendid import KUUD
-    from lehed_ulevaade import PAV_URL, REG_URL, UNE_URL, UNE_UUENDATUD, _loe, _kv, koondamiste_viimane, reg_tootud, vaite_teema
+    from lehed_ulevaade import PAV_URL, REG_URL, UNE_URL, _loe, _kv, koondamiste_viimane, reg_tootud, une_tabel_kp, vaite_teema
     # Kadri 11.11.2026: koondamised olid liiga suure fookuse all (esimese saki 3/4). Kadri 25.11.2026 (oluline enne valikulist):
     # töötus kuu kaupa ja koondamised on tahvli all nähtaval, sest need uuenevad ja nende pärast tullakse; ülejäänud
     # andmestikud on üksikasjades sakkidena ja tabel „Keda koondajad otsivad“ avaneb koondamiste graafiku all.
@@ -697,7 +700,9 @@ def too(A, vaade, vaated=None):
                   f'<span>iga koondamise arv, põhjus ettevõtte sõnul, uudise link ja avatud töökohad</span></summary>{sec_palk}</details>'
                   if sec_palk.strip() else "")
     sec_andmed = tm.andmesakid("too", tm.kys("Mida näitavad teised tööturu andmed?", "Need numbrid ei ütle veel, kas põhjus on tehisaru"),
-                               "Iga sakk on üks andmestik. Töötus kuu kaupa ja koondamised on lehe alguses.", [
+                               "Iga sakk on üks andmestik. Koondamised ja avatud ametid on lehe alguses.", [
+        # Läbivaatus 28.11.2026, otsus O4: töötuse graafikud on üksikasjades; tahvli rida näitab töötust edasi
+        ("tootus", "Töötus", sec_tootus),
         ("vabad", "Vabad kohad", vabad_ametikohad()),
         ("portaalid", "Tööportaalid", toopakkumised(A)),
         ("ai-tood", "Tehisaru- ja andmetööd", ai_kuulutused(A)),
@@ -713,7 +718,7 @@ def too(A, vaade, vaated=None):
     import datetime as _dt
     ak_vanus = (_dt.date.fromisoformat(A["toopakkumised"]["uuendatud"][:10]) - _dt.date.fromisoformat(A["ai_kuulutused"]["uuendatud"][:10])).days
     allikad = [
-        ("Töötus kuu kaupa, Eurostat une_rt_m", UNE_URL, UNE_UUENDATUD, "sesoonselt tasandatud"),
+        ("Töötus kuu kaupa, Eurostat une_rt_m", UNE_URL, une_tabel_kp(), "sesoonselt tasandatud"),
         ("Registreeritud töötud kuu kaupa, Statistikaamet TT065", REG_URL, reg_tootud()[1], "Töötukassas arvel olijad; ei ole töötuse määr"),
         ("Koondamised, uudised", "", koondamiste_viimane(A["koondamised"]), "viimane teade või arvu täpsustus; uudistest kogutud, nimekiri pole täielik"),
         ("Tööpakkumised, 3 portaali", "", A["toopakkumised"]["uuendatud"][:10], "kogutakse iga päev"),
@@ -744,7 +749,7 @@ def too(A, vaade, vaated=None):
     vv = [v for v in A["vaited"] if vaite_teema(v) == "too"]
     uks = tt.uksikasjad([
         ("toendid", "Kus on tõendeid?", "8 küsimust ja 4 kohta: milline uuring on olemas ja milline puudub", too_tahvel.sec_toendid(D)),
-        ("andmed", "Mida näitavad teised tööturu andmed?", "vabad kohad, tööportaalid, AI-tööd, töötus ELis, prognoos", sec_andmed),
+        ("andmed", "Mida näitavad teised tööturu andmed?", "töötus, vabad kohad, tööportaalid, AI-tööd, töötus ELis, prognoos", sec_andmed),
         ("maailm", "Mida uuringud mujal leidsid?", "töökohad ja ülesannete kiirus", sec_maailm + sec_kiirus),
         ("eesti", "Mida Eesti uuringud mõõdavad?", "tootlikkus ja takistused", sec_eesti),
         ("ametid", "Kui avatud on Eesti ametid?", "ILO astmed, ametid, hõive muutus", sec_kokkupuude + sec_hoive),
@@ -753,7 +758,6 @@ def too(A, vaade, vaated=None):
     ])
     return jaga(A, vaade, lead, [], [
         ("tahvel", [("tahvel", "Ülevaade")], too_tahvel.tahvel(D)),
-        ("tootus", [("tootus-kuud", "Töötus")], sec_tootus),
         ("koondamised", [("koondamised", "Koondamised")], sec_koond + palk_plokk),
         ("astmed", [("astmed", "Avatud ametid")], too_tahvel.sec_astmed(D)),
         ("uksikasjad", [("h-uksikasjad", "Üksikasjad")], uks),

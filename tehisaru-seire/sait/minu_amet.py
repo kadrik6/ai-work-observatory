@@ -107,9 +107,13 @@ def h1(R):
     g, r = max(R.items(), key=lambda x: x[1]["avatud"])
     if g != "4" or abs(r["m"]) >= PIIR_HOIVE_PR:
         raise AndmeViga(f"Minu amet: kõige avatum rühm on {r['nimi']}, hõive muutus {pr(r['m'])}%; kirjuta pealkiri ümber")
-    return (f'Kõige avatumas rühmas, **kontoritöötajatel, on tööd sama palju kui {ALUS}. aastal** ¦ '
-            f'{pr(r["avatud"], 0)}% kontoritöötajatest ja klienditeenindajatest töötab ametites, mida ILO hinnangul '
-            f'generatiivne tehisaru puudutab. Hõive on sama mis {ALUS}. aastal ({mt(r["m"])}).')
+    # Kadri 28.11.2026: pealkiri ei tohi öelda, et tööd on „sama palju“ (vastuolus Töö h1-ga „tehisaru muudab juba
+    # tööd“); ütleb, mis on avatud ja mida statistika veel ei näita.
+    # Läbivaatus 28.11.2026: K2 (sama tüvi kaks korda), A11 (protsent on seire arvutus, mitte ILO number), K3 („jääb maha“)
+    return (f'Enim puudutab tehisaru kontoritöötajaid: **{pr(r["avatud"], 0)}% neist on tehisarule avatud ametites** ¦ '
+            f'Arvutus: ILO hinnang iga ameti kohta ja Statistikaameti {ALUS}. aasta töötajate arv. '
+            f'Rühma hõive pole {ALUS}. aastaga võrreldes veel selgelt muutunud ({mt(r["m"])}); '
+            f'ametite statistika ilmub kvartali kaupa ja jääb muutusest maha.')
 
 
 def ryhmade_vastus(R):
@@ -142,7 +146,7 @@ def sec_vali(A, am, R):
 <section class="jaotis ma" id="minu-amet" aria-labelledby="h-minu-amet">
   <header>
     <h2 id="h-minu-amet"><span class="kys">Kui avatud on minu amet?</span> Kirjuta ameti nimi</h2>
-    <p class="alam">{len(am)} ametit Statistikaameti ja ILO ametiloendist. Aste näitab, kui suurt osa ameti ülesannetest generatiivne tehisaru puudutab. See ei ütle, kas töö kaob.</p>
+    <p class="alam">{len(am)} ametit: ILO loendi ametid, mille töötajate arvu Statistikaamet avaldab. Aste näitab, kui suure osa ameti ülesannetest saab generatiivne tehisaru ära teha (ILO hinnang). See ei ütle, kas töö kaob.</p>
   </header>
   <div class="ma-otsi" hidden>
     <label for="ma-sisend">Amet</label>
@@ -152,7 +156,7 @@ def sec_vali(A, am, R):
   </div>
   <noscript><p class="ps">Ameti otsing vajab JavaScripti. Ametirühmade kokkuvõte on allpool tabelis.</p></noscript>
   <article class="ma-kaart" id="ma-kaart" hidden aria-live="polite">
-    <h3 id="ma-nimi"></h3>
+    <h3 id="ma-nimi">Vali amet</h3>
     <ol class="ma-sk" aria-hidden="true">{skaala}</ol>
     <p id="ma-aste"></p>
     <p id="ma-tootajad"></p>
@@ -193,7 +197,7 @@ def uksikasjad():
     import teema_tahvel as tt
     lugemine = """
 <ul>
-<li><b>Aste tuleb ILO 2025. aasta indeksist.</b> ILO hindas iga ameti ülesandeid: kui suurt osa neist generatiivne tehisaru suudab teha või toetada. Astmed 1–4 on avatud ametid, 4 on kõige avatum.</li>
+<li><b>Aste tuleb ILO 2025. aasta indeksist.</b> ILO hindas iga ameti ülesandeid: kui suure osa neist saab generatiivne tehisaru ära teha. Astmed 1–4 on avatud ametid, 4 on kõige avatum.</li>
 <li><b>Töötajate arv on 2022. aasta oktoobri seis</b> (Statistikaamet, täistööajale taandatult). Uuemat ametite kaupa arvu Statistikaamet ei avalda.</li>
 <li><b>Hõive muutus on ametirühma, mitte ameti kohta.</b> Tööjõu-uuring avaldab kvartali kaupa ainult üheksa pearühma. Nelja kvartali keskmine silub aastaaja mõju.</li>
 <li><b>Koondajad on uudistest.</b> Ametiliigi seos ISCO ametitega on lihtsustus: uudis ütleb näiteks „analüütikud“, mitte täpset ametit.</li>

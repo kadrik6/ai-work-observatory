@@ -34,9 +34,9 @@ class Andmed:
     """Tahvli, tõendikaardi ja astmete pildi ühised numbrid; iga number tuleb samast failist mis lehe plokis."""
 
     def __init__(self, A):
-        from lehed_ulevaade import LUHI, UNE_UUENDATUD, _kv, _loe, tootus
+        from lehed_ulevaade import LUHI, _kv, _loe, tootus, une_tabel_kp
         self.A, self.T, self.U = A, A["tooelu"], A["uuringud"]
-        self.une_uuendatud = UNE_UUENDATUD
+        self.une_uuendatud = une_tabel_kp()
         TM = tootus()
         self.tm = TM
         self.kuu, self.t_ee = TM["EE"][-1]
@@ -121,17 +121,17 @@ def jaotusriba(osad, silt, w=150):
 
 
 def hoive_tapid(D, w=150, h=44):
-    """Hõive muutus kõige avatumates ametites (aste 3–4): Eesti täpp üleval, ELi ring all, nulljoon vahel."""
+    """Hõive muutus Eestis: avatud ametid (täpp) ja teised ametid (ring), nulljoon vahel."""
     lo, hi = -2, 6
-    X = lambda v: 8 + (min(hi, max(lo, v)) - lo) / (hi - lo) * (w - 40)  # noqa: E731
+    X = lambda v: 8 + (min(hi, max(lo, v)) - lo) / (hi - lo) * (w - 52)  # noqa: E731
     out = [f'<line class="tv-ax" x1="{X(0):.1f}" x2="{X(0):.1f}" y1="2" y2="{h - 2}"/>']
-    for i, (nimi, v, f) in enumerate([("EE", D.ee_k, "f"), ("EL", D.el_k, "r")]):
+    for i, (nimi, v, f) in enumerate([("avatud", D.ee_av, "f"), ("teised", D.ee_mu, "r")]):
         yy = 12 + i * 20
         out.append(f'<line class="tv-l{f}" x1="{X(0):.1f}" x2="{X(v):.1f}" y1="{yy}" y2="{yy}" stroke-width="2"/>'
                    + (f'<circle class="tv-pf" cx="{X(v):.1f}" cy="{yy}" r="3.5"/>' if f == "f" else f'<circle class="tt-ring" cx="{X(v):.1f}" cy="{yy}" r="3.5"/>')
                    + f'<text class="tt-t{" b" if f == "f" else ""}" x="{max(X(v), X(0)) + 8:.1f}" y="{yy + 4}">{nimi}</text>')
-    return (f'<svg class="tt-svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Hõive muutus {D.A0}–{D.A1} '
-            f'kõige avatumates ametites: Eesti {mt(D.ee_k)}, EL {mt(D.el_k)}">{"".join(out)}</svg>')
+    return (f'<svg class="tt-svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Hõive muutus Eestis {D.A0}–{D.A1}: '
+            f'avatud ametites {mt(D.ee_av)}, teistes ametites {mt(D.ee_mu)}">{"".join(out)}</svg>')
 
 
 # Sõnaga vastuse piirid (25.11.2026). Vastus arvutatakse andmetest; piir on kirjas siin, et seda saaks muuta ühes kohas.
@@ -172,6 +172,22 @@ def sona_hoive(v):
     return "Jah" if v < 0 else "Ei, rohkem"
 
 
+def sona_vahe(v):
+    """Avatud ja teiste ametite hõive muutuse vahe (protsendipunkti). Alla piiri suunda ei öelda."""
+    if abs(v) < PIIR_HOIVE_PR:
+        return "Selget vahet ei ole"
+    return "Jah" if v < 0 else "Ei, rohkem"
+
+
+def hoive_vahe_lause(D):
+    """Üks lause avatud ja teiste ametite hõivest: avaleht ja Töö ütlevad sama (läbivaatus 28.11.2026, O3)."""
+    if abs(D.ee_av - D.ee_mu) >= PIIR_HOIVE_PR:
+        return (f'Eestis kasvas hõive avatud ametites {D.A0}–{D.A1} {"vähem" if D.ee_av < D.ee_mu else "rohkem"} kui teistes '
+                f'({mt(D.ee_av)} ja {mt(D.ee_mu)})')
+    return (f'Eestis muutus hõive avatud ametites {D.A0}–{D.A1} {mt(D.ee_av)} ja teistes {mt(D.ee_mu)}; '
+            f'vahe jääb valimivea piiri sisse')
+
+
 def teate_ruudud(kj, r=11):
     """Üks ruut teate kohta, vanemast uuemani; värv näitab, mida ettevõte tehisaru kohta ütles. Ei ole osakaal: teated on valik."""
     read = sorted(kj, key=lambda x: x["kuupaev"])
@@ -193,12 +209,25 @@ def read(D):
         k_lause = (f'{len(pohjus)} {"ettevõte" if len(pohjus) == 1 else "ettevõtet"} '
                    f'({", ".join(e(r["ettevote"]) for r in pohjus)}) nimetas põhjusena tehisaru, otsese põhjusena {D.k_otsene if D.k_otsene else "mitte ükski"}')
     too, th, th0 = D.too, D.too_h, D.too_h0
+    # Läbivaatus 28.11.2026 (B3): küsitluse kuuhinnang ja Töötukassa register võivad näidata eri suunda; vastus ütleb,
+    # millest „jah“ tuleb, ja register on samas märkuses. Neid kahte numbrit ei võrrelda ega liideta.
+    from lehed_ulevaade import kuu_seesytlev, reg_tootud
+    rk, _ = reg_tootud()
+    (r_kuu, r_n), (_, r_n0) = rk[-1], rk[-13]
+    r_muut = (r_n / r_n0 - 1) * 100
+    t_sona = sona_tootus(D)
+    if t_sona == "Jah" and r_muut <= -PIIR_VABAD_PR:
+        t_sona = "Küsitluse järgi jah"
+    elif t_sona.startswith("Ei") and r_muut >= PIIR_VABAD_PR:
+        t_sona = "Küsitluse järgi ei"
+    reg_l = (f' Töötukassa registris oli {kuu_seesytlev(r_kuu)} {_arvt(r_n)} töötut, '
+             f'{pr(abs(r_muut), 0)}% {"vähem" if r_muut < 0 else "rohkem"} kui aasta varem; see ei ole töötuse määr ja neid ei võrrelda.')
     return [
-        dict(kys="Kas töötus kasvab?", ank="tootus-kuud", ava="Vaata töötuse graafikut", sona=sona_tootus(D), arv=f"{pr(D.t_ee)}%",
+        dict(kys="Kas töötus kasvab?", ank="tootus-kuud", ava="Vaata töötuse graafikut", sona=t_sona, arv=f"{pr(D.t_ee)}%",
              all=f'{KUUD[int(kuu[5:]) - 1]} {kuu[:4]}, aasta varem {pr(D.t_ee0)}%',
              pilt=kulujoon([([(i, v) for i, (k, v) in enumerate(TM[EL]) if k in ee_kuud], "r"), ([(i, v) for i, (_, v) in enumerate(TM["EE"])], "f")],
                            5, 9, f"Töötus kuu kaupa: Eesti {pr(D.t_ee)}%, EL {pr(D.t_el)}%", w=150, h=40),
-             mrk=f'ELis {pr(D.t_el)}% (pildil punktiirjoon). Kuunumber ei ütle, kas põhjus on tehisaru.',
+             mrk=f'ELis {pr(D.t_el)}% (pildil punktiirjoon). Kuunumber ei ütle, kas põhjus on tehisaru.' + reg_l,
              liik="mõõdetud", allikas="Eurostat une_rt_m", kuup=f"uuendatud {kp(D.une_uuendatud)}"),
         dict(kys="Kas tööandjad otsivad vähem?", ank="vabad-kohad", ava="Ava vabade ametikohtade andmed", sona=sona_vabad(D), arv=_arvt(D.v_n),
              all=f'vaba ametikohta, {D.v_kv.replace(" kvartal", " kv")}; {abs(D.v_muut):.0f}% {"vähem" if D.v_muut < 0 else "rohkem"} kui aasta varem',
@@ -230,12 +259,15 @@ def read(D):
              pilt=jaotusriba([("s", K["korge"]), ("m", K["avatud"] - K["korge"])], f'Aste 3–4 {pr(K["korge"], 0)}%, aste 1–2 {pr(K["avatud"] - K["korge"], 0)}%'),
              mrk=f'Kokku {pr(K["avatud"], 0)}% töötajatest on ametites, mille ülesandeid generatiivne tehisaru puudutab. Kokkupuude ei ole mõju.',
              liik="arvutatud", allikas="ILO indeks, Statistikaamet", kuup="2022"),
-        dict(kys="Kas kõige avatumates ametites on tööd vähem?", ank="astmed", ava="Vaata hõivet avatuse astme järgi", sona=sona_hoive(D.ee_k),
-             arv=mt(D.ee_k), all=f"hõive astmes 3–4, {D.A0}–{D.A1}; ELis {mt(D.el_k)}",
+        # Läbivaatus 28.11.2026, otsus O3 (Kadri valis „kõik soovitused“): üks peamine mõõt kõigil lehtedel = avatud ametid
+        # (aste 1–4) võrreldes teistega. Muutus ilma võrdlusrühmata ütleb vähe, sest majandus oli 2023–2024 langusel.
+        # Alla valimivea piiri suunda ei öelda (Kadri 26.11.2026), aga mõlemad arvud on näha.
+        dict(kys="Kas avatud ametites on tööd vähem?", ank="astmed", ava="Vaata hõivet avatuse astme järgi", sona=sona_vahe(D.ee_av - D.ee_mu),
+             arv=mt(D.ee_av), all=f"hõive avatud ametites, {D.A0}–{D.A1}; teistes ametites {mt(D.ee_mu)}",
              pilt=hoive_tapid(D),
-             mrk=(f'Alla {PIIR_HOIVE_PR}% muutust Eesti kohta ei tõlgendata: number tuleb tööjõu-uuringu valimist ja nii väike vahe '
-                  f'võib olla valimiviga (seire hinnang, Statistikaameti usalduspiire pole kontrollitud). '
-                  f'Kõigis avatud ametites kokku (aste 1–4) {mt(D.ee_av)}, teistes ametites {mt(D.ee_mu)}. Kirjeldus, mitte põhjus.'),
+             mrk=(f'Alla {PIIR_HOIVE_PR} punkti vahet Eesti kohta suunana ei tõlgendata: number tuleb tööjõu-uuringu valimist ja nii väike vahe '
+                  f'võib olla valimiviga (seire hinnang, Statistikaameti usalduspiire pole kontrollitud). ELis avatud ametites '
+                  f'{mt(D.el_av)}, teistes {mt(D.el_mu)}. Kõige avatumates ametites (aste 3–4) Eestis {mt(D.ee_k)}. Kirjeldus, mitte põhjus.'),
              liik="arvutatud", allikas="Eurostat lfsa_egai2d", kuup="uuendatud 30.10.2026"),
     ]
 
@@ -303,7 +335,7 @@ def sec_toendid(D):
           lahter("registriandmed", " ja ".join(e(r["muutus"]) for r in vabak), f"platvormid, {max(U[r['uuring']]['aasta'] for r in vabak)}")]),
         ("Kas koondamise põhjus on tehisaru?", "koondamised", True,
          [lahter("uudised", "ükski ettevõte ei ütle nii" if yks == 0 else "üks ettevõte ütleb nii" if yks == 1 else f"{yks} ettevõtet ütleb nii", f"Eesti uudised, {len(D.kj)} teadet"), lahter(),
-          L(_uu(U, "challenger2026"), f"{pr(ai_t / ch['kokku'] * 100, 0)}% teadetest"), lahter()]),
+          L(_uu(U, "challenger2026"), f"{pr(ai_t / ch['kokku'] * 100, 0)}% teatatud koondamistest"), lahter()]),
         ("Kas töö läheb kiiremaks?", "ulesanded", True,
          [lahter(), lahter(), L(_uu(U, "brynjolfsson2023"), "klienditoes +14%"),
           lahter("katse", f"{'+' if kmin >= 0 else '−'}{pr(abs(kmin), 0)}% … +{pr(kmax, 0)}%", f"{len(kz)} katset")]),
@@ -383,20 +415,15 @@ def _astmed_joonis(D):
 
 def sec_astmed(D):
     ilo = D.U["ilo2025"]
-    # Pealkiri ütleb Eesti kohta suuna ainult siis, kui muutus on üle valimivea piiri (PIIR_HOIVE_PR); ELi kohta alati.
-    if D.el_k <= 0:
-        raise AndmeViga("Astmete pealkiri ütleb, et ELis kõige avatumates ametites hõive kasvas; andmed seda enam ei näita")
-    if selge_muutus(D.ee_k):
-        ee_lause = f'<b>Eestis hõive {"vähenes" if D.ee_k < 0 else "kasvas"} {pr(abs(D.ee_k))}%</b>'
-    else:
-        ee_lause = f'<b>Eestis selget muutust ei ole</b> ({mt(D.ee_k)})'
+    # Läbivaatus 28.11.2026 (O3): pealkiri ütleb peamise mõõdu (avatud vs teised); joonis näitab astmeid eraldi.
+    el = f'{"rohkem" if D.el_av > D.el_mu else "vähem"} kui teistes ({mt(D.el_av)} ja {mt(D.el_mu)})'
     g1 = D.K["aeg_uhtlane"][("EE", "T")][D.A1]
     from lehed_ulevaade import EUROSTAT
     return f"""
 <section class="jaotis" id="astmed" aria-labelledby="h-astmed">
   <header>
-    <h2 id="h-astmed"><span class="kys">Kas kõige avatumates ametites (aste 3–4) on tööd vähem?</span> {ee_lause}, ELis kasvas hõive {pr(D.el_k)}%</h2>
-    <p class="alam">Aste näitab, kui suurt osa ameti ülesannetest generatiivne tehisaru puudutab (ILO hinnang). <a href="too-minu-amet.html">Vaata oma ametit</a></p>
+    <h2 id="h-astmed"><span class="kys">Kas avatud ametites on tööd vähem?</span> <b>{hoive_vahe_lause(D)}</b> ¦ ELis kasvas hõive avatud ametites {el}. Joonisel on iga aste eraldi.</h2>
+    <p class="alam">Aste näitab, kui suure osa ameti ülesannetest saab generatiivne tehisaru ära teha (ILO hinnang). <a href="too-minu-amet.html">Vaata oma ametit</a></p>
   </header>
   <figure class="as-fig">{_astmed_joonis(D)}</figure>
   {allikarida([("Eurostat, lfsa_egai2d", EUROSTAT.format("lfsa_egai2d"), "uuendatud 30.10.2026"), (f"ILO {ilo['aasta']}, kokkupuute indeks", ilo["url"], ""),

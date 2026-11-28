@@ -299,6 +299,13 @@ def tabelite_uuendused():
     return {(r["allikas"], r["tabel"]): r["uuendatud"] for r in read}
 
 
+def une_tabel_kp():
+    """Millal Eurostat töötuse kuutabelit viimati uuendas. Avalehe allikate loend ja Töö leht näitavad sama kuupäeva
+    (läbivaatus 28.11.2026, leid A10: avalehel oli 24.11, Töö lehel 30.10). Kui tabeli kuupäeva pole, on see kuurea
+    viimase muutuse päev."""
+    return max(UNE_UUENDATUD, tabelite_uuendused().get(("Eurostat", "une_rt_m"), ""))
+
+
 def uuenduste_loend(A, vaated, ein, ein25, eeb, ds, kuu, t_ee, t_koht, h_uus, h_seis):
     """Avalehe „Allikad ja kuupäevad“: iga avalehe number eraldi, allikas, tabel ja allika viimane uuendus, uusim üleval.
     Kadri 26.11.2026: statistika eri osad uuenevad eri päeval ja hilisemad uuendused peavad siin näha olema.
@@ -343,36 +350,37 @@ def uuenduste_loend(A, vaated, ein, ein25, eeb, ds, kuu, t_ee, t_koht, h_uus, h_
 
 
 def tana_h1(A):
-    """Avalehe „Täna“ pealkiri. Kadri 28.11.2026: „need 2 pealkirja räägivad üksteisele vastu … kõik teised juba näevad,
-    et see mõjutab“. Pealkiri on Töö lehega sama (tehisaru muudab tööd juba praegu); töökohtade kohta ütleb lead, mis
-    märgid on olemas ja et ametite hõive statistika jõuab muutusest maha. Lause „hõive avatud ametites pole teistest
-    selgelt erinenud“ kehtib ainult alla valimivea piiri (sama arvutus nagu Töö lehe plokis #hoive); muidu ehitus peatub."""
-    from too_tahvel import PIIR_HOIVE_PR
+    """Avalehe „Täna“ pealkiri. Läbivaatus 28.11.2026, otsus O1 (Kadri valis „kõik soovitused“): avaleht ütleb tehisaru
+    tänase seisu tervikuna (kasutus ja töö), Töö leht ütleb töö seisu. Pealkirjad ei räägi teineteisele vastu (Kadri
+    28.11.2026: „need 2 pealkirja räägivad üksteisele vastu“): mõlemad ütlevad, et tööalane kasutus on mõõdetud ja
+    töökohtades on esimesed märgid. Hõive lause on sama mis Töö lehe plokis #astmed (too_tahvel.hoive_vahe_lause, O3).
+    IT71 2025. ja 2026. aasta küsimuse sõnastuse samasust Statistikaamet tabeli juures ei näita: lead ütleb seda (A9)."""
+    from too_tahvel import Andmed, hoive_vahe_lause
     eel, uus = andmed.tooalane_hoivatutest(A)
-    K = A["kokkupuude"]
-    A0, A1 = 2022, max(K["aeg"][("EE", "T")])
-    g = K["aeg_uhtlane"][("EE", "T")]
-    mu = lambda osa_: (g[A1][osa_] / g[A0][osa_] - 1) * 100  # noqa: E731
-    if abs(mu("avatud") - mu("muud")) >= PIIR_HOIVE_PR:
-        raise AndmeViga("Avalehe lead ütleb, et hõive avatud ametites pole teistest selgelt erinenud, aga vahe on "
-                        f"{pr(abs(mu('avatud') - mu('muud')))} p ({A0}–{A1}); kirjuta lause ümber")
+    ein = andmed.leia(A, IN, "EE", "uusim")
+    if int(ein["aasta"]) != int(uus["aasta"]):
+        raise AndmeViga(f"Avalehe pealkiri paneb kõrvuti inimeste ({ein['aasta']}) ja hõivatute ({uus['aasta']}) numbri; aastad peavad olema samad")
+    if not 45 <= uus["vaartus"] <= 55:
+        raise AndmeViga(f"Avalehe pealkiri ütleb „pool hõivatutest“, aga number on {pr(uus['vaartus'])}%")
     jj = (A.get("koondamised") or {}).get("juhtumid", [])
     mainib = sum(r["roll"] in ("otsene", "osaline") for r in jj)
     F = (A.get("koondajad") or {}).get("firmad") or {}
     firmad = list(dict.fromkeys(j["ettevote"] for j in jj if j["ettevote"] in F and F[j["ettevote"]].get("avatus")))
     korge = [f for f in firmad if F[f]["avatus"]["tase"] == "kõrge"]
-    eel_l = f", aasta varem {pr(eel['vaartus'])}%" if eel else ""
     margid = []
-    if korge:
-        margid.append(f"{sonaga(len(korge), 'alaleytlev')} koondajal {len(firmad)}-st olid kaotatud ametid tehisarule kõrgelt avatud")
     if mainib:
-        margid.append(f"{len(jj)}-st koondamisteatest {ARVSONAD.get(mainib, str(mainib))} nimetab tehisaru põhjusena")
+        margid.append("mõni koondaja nimetab põhjusena tehisaru")
+    if korge:
+        margid.append(f"{'mitme' if len(korge) > 1 else 'ühe'} koondaja kaotatud ametid on tehisarule kõrgelt avatud")
     if not margid:
         raise AndmeViga("Avalehe lead ütleb, et töökohtades on esimesed märgid, aga koondamiste andmed seda ei näita")
-    return (f"Tehisaru muudab Eestis juba tööd: tööl kasutab seda **{pr(uus['vaartus'])}% hõivatutest** ¦ "
-            f"See on {uus['aasta']}. aasta number{eel_l}. Töökohtades on esimesed märgid: {' ja '.join(margid)}. "
-            f"Ametite statistikas, mis ilmub kvartali kaupa ja hilinemisega, pole tehisarule avatud ametite hõive "
-            f"{A0}–{A1} teistest veel selgelt erinenud.")
+    eel_l = f", aasta varem {pr(eel['vaartus'])}% (küsimus võis muutuda)" if eel else ""
+    D = Andmed(A)
+    return (f"Eestis kasutab tehisaru juba **{pr(ein['vaartus'])}% inimestest**, tööl pool hõivatutest ¦ "
+            f"Numbrid on Statistikaameti {uus['aasta']}. aasta küsitlusest (16–74-aastased). Hõivatutest kasutab tehisaru "
+            f"tööalaselt {pr(uus['vaartus'])}%{eel_l}. "
+            f"Töökohtades on esimesed märgid: {' ja '.join(margid)}. "
+            f"Ametite aastastatistikas (viimane aasta {D.A1}): {hoive_vahe_lause(D)}.")
 
 
 def avaleht(A, vaade, vaated):
@@ -407,7 +415,7 @@ def avaleht(A, vaade, vaated):
     m = re.search(r"ELis (\d+)\. kõrgeim \((\d{4})\)", re.sub(r"<[^>]+>", "", tootus_el()))
     t_koht = (f"ELis {m.group(1)}. kõrgeim töötus ({m.group(2)})", (f"{m.group(1)}.", "kõrgeim töötus")) if m else ("–", ("–", ""))
     sec_tahvel, _ = tahvel(A, vaated, {"ein": ein, "ein25": ein25, "eeb": eeb, "ds": ds, "T": T, "kuu": kuu, "t_ee": t_ee, "t_el": t_el,
-                                       "t_aasta_eest": t_aasta_eest, "h_uus": h_uus, "une_uuendatud": UNE_UUENDATUD,
+                                       "t_aasta_eest": t_aasta_eest, "h_uus": h_uus, "une_uuendatud": une_tabel_kp(),
                                        "oecd_kuupaev": OECD_KUUPAEV}, vaite_teema, t_koht)
 
     voog = []
@@ -505,10 +513,10 @@ def too_eesti(A):
         f"Aasta varem {pr(aasta_tagasi)}%, muutus {'+' if t_ee >= aasta_tagasi else '−'}{pr(abs(t_ee - aasta_tagasi))} protsendipunkti. ")
     sec_t = f"""
 <section class="pn sp6" id="tootus-kuud" data-vana-sakk="sakk-tootus" aria-labelledby="h-tootus-kuud">
-  <div class="pn-h"><h2 id="h-tootus-kuud">Eesti töötus oli {kuu_seesytlev(kuu)} {kuu[:4]} <b>{pr(t_ee)}%</b>, ELis {pr(t_el)}%</h2></div>
+  <div class="pn-h"><h2 id="h-tootus-kuud">{kuu[:4]}. aasta {kuu_seesytlev(kuu)} oli Eesti töötus <b>{pr(t_ee)}%</b>, ELis {pr(t_el)}%</h2></div>
   <p class="ps">Töötuse määr, %, sesoonselt tasandatud, {k0[5:]}.{k0[:4]}–{kuu[5:]}.{kuu[:4]}. {muutus}Kuunumber ei ütle, kas põhjus on tehisaru.</p>
   {joonis}
-  {allikarida([("Eurostat une_rt_m", UNE_URL, f"uuendatud {kp(UNE_UUENDATUD)}")])}
+  {allikarida([("Eurostat une_rt_m", UNE_URL, f"uuendatud {kp(une_tabel_kp())}")])}
 </section>"""
     # Registreeritud töötud (Kadri 25.11.2026: määr on septembri oma, uuem kuu on olemas ainult selle arvu kohta)
     RT, r_avaldatud = reg_tootud()
@@ -525,7 +533,7 @@ def too_eesti(A):
     r_arv = lambda x: f"{x:,}".replace(",", NBSP)  # noqa: E731
     sec_t += f"""
 <section class="pn sp6" id="reg-tootud" aria-labelledby="h-reg-tootud">
-  <div class="pn-h"><h2 id="h-reg-tootud">Töötukassas oli {kuu_seesytlev(r_kuu)} {r_kuu[:4]} arvel <b>{r_arv(r_n)}</b> töötut</h2></div>
+  <div class="pn-h"><h2 id="h-reg-tootud">{r_kuu[:4]}. aasta {kuu_seesytlev(r_kuu)} oli Töötukassas arvel <b>{r_arv(r_n)}</b> töötut</h2></div>
   <p class="ps">Registreeritud töötute arv, tuhandetes, {RT[0][0][5:]}.{RT[0][0][:4]}–{r_kuu[5:]}.{r_kuu[:4]}. Aasta varem {r_arv(r_n0)}, muutus {'+' if r_muut >= 0 else '−'}{pr(abs(r_muut), 0)}%. See ei ole töötuse määr: määr tuleb küsitlusest ja loeb ka tööotsijaid, kes Töötukassas arvel ei ole. Neid kahte numbrit ei võrrelda.</p>
   {r_joonis}
   {allikarida([("Statistikaamet TT065", REG_URL, f"avaldatud {kp(r_avaldatud)}")])}
@@ -544,8 +552,13 @@ def too_eesti(A):
     if mainib == 0:
         k_lause = "<b>Ükski ettevõte</b> ei nimetanud tehisaru koondamise põhjusena"
     else:
+        # Läbivaatus 28.11.2026 (K10): „…, otsese põhjusena üks“ oli elliptiline
+        if mainib == 1:
+            otse_l = "otsese põhjusena" if otsene else "mitte otsese põhjusena"
+        else:
+            otse_l = ("mitte ükski neist" if otsene == 0 else "üks neist" if otsene == 1 else f"{otse} neist") + " otsese põhjusena"
         k_lause = (f'<b>{ARVSONAD.get(mainib, str(mainib)).capitalize()} {"ettevõte" if mainib == 1 else "ettevõtet"}</b> nimetas koondamise põhjusena tehisaru, '
-                   f'otsese põhjusena {otse}')
+                   f'{otse_l}')
     k_pea = f'<div class="pn-h"><h2 id="h-koondamised">{k_lause}</h2></div>'
     # Keskel: töökohad ettevõtte kaupa, värv näitab, mida ettevõte tehisaru kohta ütles (Kadri 5.11 23:06)
     RYHM = {"otsene": ("s", "nimetas tehisaru põhjusena"), "osaline": ("s", "nimetas tehisaru põhjusena"),
@@ -586,8 +599,8 @@ def too_eesti(A):
     legend = "".join(f'<span><i class="kr-t {k}"></i>{e(t)}</span>' for k, t in [("s", "nimetas tehisaru põhjusena"), ("m", "mainis tehisaru muul moel"), ("t", "tehisaru ei mainitud või eitati")])
     sec_v = f"""
 <div class="kk-vis" id="koondamised-visuaal">
-  <h3 class="kk-h3" id="h-koondamised-v"><b>{pohjus} töökoha</b> puhul nimetati üheks põhjuseks tehisaru</h3>
-  <p class="ps">Kogutud on {len(juhtumid)} koondamisteadet, kokku {piir}{kokku} töökohta. See ei ole kõigi Eesti koondamiste loend (ainult need, mille puhul uudis küsis tehisaru kohta), seepärast osakaalu ei arvutata. Teated ajajärjekorras, uuemad üleval; tulp näitab teatatud töökohti (viimane teade {kp(juhtumid[0]["kuupaev"])}).</p>
+  <h3 class="kk-h3" id="h-koondamised-v"><b>{pohjus} töökoha</b> puhul nimetati ühe põhjusena tehisaru</h3>
+  <p class="ps">Kogutud on {len(juhtumid)} koondamisteadet, kokku {piir}{kokku} töökohta. See ei ole kõigi Eesti koondamiste loend, vaid uudistes ilmunud teated; seepärast osakaalu ei arvutata. Teated ajajärjekorras, uuemad üleval; tulp näitab teatatud töökohti (viimane teade {kp(juhtumid[0]["kuupaev"])}).</p>
   {avatus_rida(A, juhtumid)}
   <div class="kr-aeg">{ribad}</div>
   <p class="kr-leg">{legend}</p>
@@ -694,7 +707,7 @@ def tootus_el():
         return ""
     g, k, aastad, tbl, uuendatud = b
     a0, a1 = aastad[0], aastad[-1]
-    h2 = (f"Eesti töötus on ELis <b>{k[a1]}. kõrgeim</b> ({a1}); {a0}. aastal oli Eesti {k[a0]}. kohal"
+    h2 = (f"Eesti töötus on ELis <b>{k[a1]}. kõrgeim</b> ({a1}); {a0}. aastal oli Eesti {k[a0]}. kõrgeim"
           if k.get(a0) else f"Eesti töötus on ELis <b>{k[a1]}. kõrgeim</b> ({a1})")
     return f"""
 <div class="g12">
