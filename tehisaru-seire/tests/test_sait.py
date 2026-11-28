@@ -2721,7 +2721,11 @@ def test_toovahendid_o1_o6(sait):
     assert jrk == sorted(jrk)
     # O1: kuus rida, vastus sõnaga; „Mida me ei tea“ on tahvli all
     tahvel = h[h.index('id="tv-tahvel"'):h.index('id="ajastud"')]
-    assert tahvel.count('class="vt-r"') == 6 and "Mida me ei tea:" in tahvel
+    assert tahvel.count('class="vt-r"') == 7 and "Mida me ei tea:" in tahvel
+    # E1 (Kadri 28.11.2026): Eesti IT-kuulutused, tööandjate järgi; märkus ütleb, et see ei ole kasutus
+    assert "Kas Eesti IT-tööandjad küsivad kuulutustes tehisaru?" in tahvel and "tööandjat" in tahvel
+    assert "mitte mida arendajad kasutavad" in tekst(tahvel) and 'href="#d-tv-ee-kuulutused"' in tahvel
+    assert 'id="d-tv-ee-kuulutused"' in h
     # O2: kolm ajajärku, viimane fookuses
     aj = _jaotis(h, "ajastud")
     assert aj.count('<li class="aj') == 3 and aj.count('<li class="aj f"') == 1

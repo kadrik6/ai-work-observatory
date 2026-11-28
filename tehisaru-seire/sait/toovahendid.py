@@ -135,7 +135,19 @@ def _kalle(seeriad, w=150, h=48):
     return f'<svg class="tt-svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{e(silt)}">{"".join(out)}</svg>'
 
 
-def tahvel(U):
+def ee_kuulutused(A):
+    """E1 (Kadri 28.11.2026): CV.ee Infotehnoloogia kuulutused, mis nimetavad tehisaru või tööriistu. Loetakse tööandjaid,
+    mitte kuulutusi, sest üks tööandja võib anda kümneid kuulutusi. Kui andmeid pole, rida ja plokk jäävad ära."""
+    T = (A or {}).get("ai_kuulutused", {}).get("it_toovahendid")
+    if not T:
+        return None
+    n = T["it_tooandjaid"]
+    if not (0 < T["ai_toovahend_nimega"]["tooandjaid"] <= T["ai_mainib"]["tooandjaid"] <= n):
+        raise AndmeViga("ai-tookuulutused.json it_toovahendid: tööandjate arvud ei klapi (tööriist ≤ tehisaru ≤ kõik)")
+    return T
+
+
+def tahvel(U, A=None):
     """O1 (Kadri 28.11.2026): kuus küsimust, vastus sõnaga arvutatakse numbrist. Iga rida on ühest allikast."""
     import teema_tahvel as tt
     from too_tahvel import jaotusriba
@@ -199,10 +211,28 @@ def tahvel(U):
              mrk=f"Siin on 2025, sest 2026. aastal muutus küsimus ja vastajaid oli umbes poole vähem (2026: {pr(vs26, 0)}%).",
              liik="mõõdetud", allikas="Stack Overflow Developer Survey", kuup="2018–2025"),
     ]
+    T = ee_kuulutused(A)
+    if T:
+        n, ai_t, nim_t = T["it_tooandjaid"], T["ai_mainib"]["tooandjaid"], T["ai_toovahend_nimega"]["tooandjaid"]
+        toimetid = [v["nimi"] for v in T["vahendid"] if v["nimi"] in ("VS Code", "Visual Studio", "JetBrainsi IDE-d", "Vim/Neovim", "Eclipse")]
+        red0 = all(v["tooandjaid"] == 0 for v in T["vahendid"] if v["nimi"] in toimetid)
+        read.append(dict(
+            kys="Kas Eesti IT-tööandjad küsivad kuulutustes tehisaru?", ank="d-tv-ee-kuulutused", ava="Vaata tööriistade kaupa",
+            sona=tt.sona_osa(ai_t / n * 100), arv=f"{ai_t} tööandjat {n}-st",
+            all=f"mainib tehisaru IT-kuulutuses; tööriista nimetab {nim_t}",
+            pilt=jaotusriba([("s", nim_t / n * 100), ("m", (ai_t - nim_t) / n * 100)],
+                            f"Tehisaru tööriista nimetab {nim_t}, tehisaru mainib kokku {ai_t} tööandjat {n}-st"),
+            mrk=(f"CV.ee Infotehnoloogia kuulutused {kp(T['kuupaev'])}, märksõnad, käsitsi kontrollimata. Tume osa: nimetab tehisaru "
+                 f"tööriista; hele: mainib tehisaru muul moel. Näitab, mida tööandja kuulutuses nimetab, mitte mida arendajad kasutavad."
+                 + (" Koodiredaktoreid ei nimetanud ükski kuulutus." if red0 else "")),
+            liik="arvutatud", allikas="Seire arvutus CV.ee kuulutustest", kuup=kp(T["kuupaev"])))
     html = tt.vastustahvel("tv-tahvel", "Mis arendajate töövahendites muutub?",
                            "Iga rida on ühest allikast ja oma skaalal; eri ridade numbreid ei võrrelda. Kõik numbrid on kogu maailma kohta.", read)
-    ei_tea = ('<p class="allikas"><b>Mida me ei tea:</b> Eesti arendajate kohta eraldi numbrit ei ole (Stack Overflow 2026 vastas '
-              'Eestist 35 inimest). Kui paljud kasutavad oma arvutis töötavaid mudeleid, ei mõõda ükski esinduslik uuring.</p>')
+    ee = ("Eesti arendajate tööriistade kasutust ei mõõda ükski uuring (Stack Overflow 2026 vastas Eestist 35 inimest); "
+          "CV.ee kuulutused näitavad ainult, mida tööandjad küsivad." if T else
+          "Eesti arendajate kohta eraldi numbrit ei ole (Stack Overflow 2026 vastas Eestist 35 inimest).")
+    ei_tea = (f'<p class="allikas"><b>Mida me ei tea:</b> {ee} Kui paljud kasutavad oma arvutis töötavaid mudeleid, '
+              'ei mõõda ükski esinduslik uuring.</p>')
     i = html.rindex("</section>")
     return html[:i] + ei_tea + html[i:]
 
@@ -414,7 +444,7 @@ def _ribad(U, read, lopp, fookus=0):
     return lihtribad([(silt, _v(U, n, a, y)[0], None) for silt, n, a, y in read], lopp, 20, fookus=fookus, k=0)
 
 
-def uksikasjad(U, L):
+def uksikasjad(U, L, A=None):
     import teema_tahvel as tt
     ai = [(y, _v(U, "Kasutab AI-tööriistu arendustöös", SO, y)[0]) for y in ("2023", "2024", "2025")]
     v26, r26 = _v(U, "Kasutab mõnda AI-tööriista", SO, "2026")
@@ -449,7 +479,19 @@ def uksikasjad(U, L):
 <li><b>Küsitlustele vastavad need, kes ise tahavad.</b> Stack Overflow ja JetBrainsi vastajad ei ole kõigi arendajate juhuvalim; JetBrains kaalub tulemusi, Stack Overflow mitte.</li>
 <li><b>Allikaid ei liideta.</b> Stack Overflow ja JetBrainsi numbreid ei panda ühte aegritta, sest küsimus ja vastajad on erinevad.</li>
 </ul>"""
+    T = ee_kuulutused(A)
+    ee = ""
+    if T:
+        ee = f"""
+<p class="ps">CV.ee valdkonna Infotehnoloogia kuulutused {kp(T["kuupaev"])}: {T["it_kuulutusi"]} kuulutust, {T["it_tooandjaid"]} tööandjat. Loeme tööandjaid, sest üks tööandja võib anda kümneid kuulutusi. Märksõnad pealkirjas ja tekstis, käsitsi kontrollimata. See näitab, mida tööandja kuulutuses nimetab, mitte mida arendajad tööl kasutavad. Andmeid kogutakse edaspidi iga päev.</p>
+{tabel(["Mida kuulutus nimetab", "Tööandjaid", "Kuulutusi"],
+       [["<b>Tehisaru, kokku</b>", str(T["ai_mainib"]["tooandjaid"]), str(T["ai_mainib"]["kuulutusi"])],
+        ["<b>Tehisaru tööriist, kokku</b>", str(T["ai_toovahend_nimega"]["tooandjaid"]), str(T["ai_toovahend_nimega"]["kuulutusi"])]]
+       + [[e(v["nimi"]), str(v["tooandjaid"]), str(v["kuulutusi"])] for v in sorted(T["vahendid"], key=lambda v: (-v["tooandjaid"], -v["kuulutusi"]))],
+       pealdis="CV.ee IT-kuulutused, mis nimetavad tehisaru või tööriista", tel="1:40%")}
+{allikarida([("CV.ee, valdkond Infotehnoloogia", "https://www.cv.ee/et/search", f"loetud {kp(T['kuupaev'])}")])}"""
     return tt.uksikasjad([
+        ("tv-ee-kuulutused", "Mida Eesti IT-kuulutused nimetavad?", "CV.ee, tööandjad ja kuulutused tööriistade kaupa", ee),
         ("tv-kasutus", "Kui paljud arendajad kasutavad tehisaru?", "Stack Overflow 2023–2026", kasutus),
         ("tv-kasurida", "Kui palju agente terminali laaditakse?", "npm allalaadimised kuus, see ei ole kasutajate arv", sec_kasurida(L)),
         ("tv-mudelid", "Milliste ettevõtete mudeleid kasutatakse?", "Stack Overflow 2026, OpenRouter", mudelid),
@@ -535,13 +577,13 @@ def plokid(A, vaade):
     U, L = uuring(), allalaadimised()
     alam_h1(vaade, "too-toovahendid.html", h1(U))
     return [
-        ("tv-tahvel", [("tv-tahvel", "Kokkuvõte")], tahvel(U)),
+        ("tv-tahvel", [("tv-tahvel", "Kokkuvõte")], tahvel(U, A)),
         ("tv-ajastud", [("ajastud", "Enne ja nüüd")], ajastud(U)),
         ("tv-agendid", [("agendid", "Agendid")], sec_agendid(U)),
         ("tv-too-sisu", [("too-sisu", "Töö sisu")], too_sisu(U)),
         ("tv-kogemus", [("kogemus", "Staaži järgi")], sec_kogemus(kogemus(), U)),
         ("tv-ide", [("ide", "Redaktorid")], redaktorid(U)),
-        ("tv-uksikasjad", [("h-tv-uksikasjad", "Üksikasjad")], uksikasjad(U, L)),
+        ("tv-uksikasjad", [("h-tv-uksikasjad", "Üksikasjad")], uksikasjad(U, L, A)),
     ]
 
 
