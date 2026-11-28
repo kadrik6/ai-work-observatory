@@ -2711,7 +2711,7 @@ def test_arendajate_toovahendite_leht(sait):
     agendid = _jaotis(h, "agendid")
     assert "JetBrains" in agendid and "stackoverflow" not in agendid
     assert "survey.stackoverflow.co" in _jaotis(h, "ide") and "jetbrains" not in _jaotis(h, "ide")
-    assert "Eesti kohta eraldi numbrit ei ole" in t
+    assert "Eesti arendajate tööriistade kasutuse kohta eraldi numbrit ei ole" in t
     assert '<span class="alam-silt">Töö:</span>' in h
 
 
@@ -2725,7 +2725,7 @@ def test_toovahendid_o1_o6(sait):
     tahvel = h[h.index('id="tv-tahvel"'):h.index('id="ajastud"')]
     assert tahvel.count('class="vt-r"') == 7 and "Mida me ei tea:" in tahvel
     # E1 (Kadri 28.11.2026): Eesti IT-kuulutused, tööandjate järgi; märkus ütleb, et see ei ole kasutus
-    assert "Kas Eesti IT-tööandjad küsivad kuulutustes tehisaru?" in tahvel and "tööandjat" in tahvel
+    assert "Kas Eesti IT-kuulutused mainivad tehisaru?" in tahvel and "tööandjat" in tahvel
     assert "mitte mida arendajad kasutavad" in tekst(tahvel) and 'href="#d-tv-ee-kuulutused"' in tahvel
     assert 'id="d-tv-ee-kuulutused"' in h
     # O2: kolm ajajärku, viimane fookuses
