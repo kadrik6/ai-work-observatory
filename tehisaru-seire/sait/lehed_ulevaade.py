@@ -124,8 +124,8 @@ KPI_VER1 = {  # avalehe kuus plaati läksid 14.11.2026 ära (avaleht on signaali
             "us-muud": ("tekst", "riba"), "us-lahk": ("tekst",), "us-uudis": ("tekst",),
             "kl-allikad": ("tekst",), "kl-klassid": ("tekst",), "kl-uuringud": ("tekst",),
             "ma-jargmine": ("muutus", "tekst"), "ma-korge": ("muutus", "tekst"), "ma-osad": ("muutus", "riba"),
-            "tk-ai": ("muutus", "tekst"), "tk-andmed": ("muutus", "tekst"), "tk-oskus": ("muutus", "tekst"),
-            "ud-ee": ("muutus",), "ud-maailm": ("muutus",), "ud-suured": ("tekst",), "ud-kontroll": ("tekst",)}
+            "tk-ai": ("muutus", "tekst"), "tk-andmed": ("muutus", "tekst"), "tk-oskus": ("muutus", "tekst")}
+# Uudiste plaadid (ud-*) asendusid 28.11.2026 loendiga „Nädala tähtsamad“ (esmakülastaja teekonnad, T5)
 
 
 def kpi_pais(*plaadid, tihe=False):

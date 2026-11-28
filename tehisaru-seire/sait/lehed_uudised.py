@@ -240,27 +240,31 @@ def uudised(A, vaade, vaated=None):
     vk = datetime.datetime.fromisoformat(viimane)
     korras = sum(1 for s in O["allikad"] if s["ok"])
 
-    def _suurim(read):
-        s = [r for r in read if r.get("suur")]
-        return s[0] if s else (read[0] if read else None)
-
-    ee_s, m_s = _suurim(ee), _suurim(m)
-    from lehed_ulevaade import kpi_pais, kpi_plaat
     nadal = (vk.date() - datetime.timedelta(days=6)).isoformat()
     uusi = lambda read: sum(r["kuupaev"] >= nadal for r in read)  # noqa: E731
-    # Kadri 11.11.2026: allikarida „Seire uudistekogumine“ ei andnud infot ja võttis ruumi; plaadid on madalamad,
-    # et uudised paistaks kiiremini. Kust uudised tulevad, on jaotises „Allikad“.
-    aside = kpi_pais(
-        kpi_plaat("ud-ee", "Eesti uudised", str(len(ee)), "",
-                  {"muutus": (f"+{uusi(ee)} nädalaga", f'uusim {kp(ee[0]["kuupaev"])}' if ee else "")}, "", fookus=True),
-        kpi_plaat("ud-maailm", "Maailma uudised ja uuringud", str(len(m)), "",
-                  {"muutus": (f"+{uusi(m)} nädalaga", f'uusim {kp(m[0]["kuupaev"])}' if m else "")}, ""),
-        kpi_plaat("ud-suured", "Suured uudised", str(len(suured)), "",
-                  {"tekst": f"riigi otsus, statistika, üle 50 koondatu · <b>{arvamusi} arvamuslugu</b>"}, ""),
-        kpi_plaat("ud-kontroll", "Viimane kontroll", f"{vk.day}.{vk.month:02d}", f"{vk:%H.%M}",
-                  {"tekst": f'<b>{korras}/{len(O["allikad"])}</b> allikat vastas · 7.23 ja 17.53'}, ""),
-        tihe=True,
-    )
+    # Esmakülastaja teekonnad 28.11.2026 (T5): esimesel ekraanil olid neli arvuplaati (arv ei ole uudis) ja „Suured
+    # uudised“ ei olnud klikitav. Nüüd on üleval nädala suured uudised loendina, arvud väikese reana selle all.
+    # Sama lugu (jätkulugu, sama ettevõte) on üks kord, uusim jääb.
+    from avaleht_tahvel import _eesti_pealkiri
+    nadala, nahtud = [], set()
+    for r in suured:
+        if r["kuupaev"] < nadal or r.get("liik") == "eksitav":
+            continue
+        if r.get("ettevote") and r["ettevote"] in nahtud:
+            continue
+        nahtud.add(r.get("ettevote") or r["pealkiri"])
+        nadala.append(r)
+    li = "".join(
+        f'<li><time datetime="{r["kuupaev"]}">{kp(r["kuupaev"])}</time><span class="vj-g">{"Eesti" if r["piirkond"] == "EE" else "Maailm"}</span>'
+        f'<span>{e(_eesti_pealkiri(r).rstrip("."))}.<small><a href="{e(r["url"])}" rel="noopener">{e(r["allikas"])}</a>'
+        f'{" · " + e(r["arv_tekst"][:140]) if r.get("arv_tekst") and not r["arv_tekst"].lower().startswith("jätkulugu") else ""}</small></span></li>'
+        for r in nadala)
+    sec_nadal = f"""
+<section class="pn sp12" id="nadala-tahtsamad" aria-labelledby="h-nadala-tahtsamad">
+  <div class="pn-h"><h2 id="h-nadala-tahtsamad"><span class="kys">Mis oli nädala tähtsam?</span> <b>{"Üks suur uudis" if len(nadala) == 1 else f"{sonaga(len(nadala)).capitalize()} suurt uudist" if nadala else "Suuri uudiseid pole"} seitsme päevaga</b></h2></div>
+  {f'<ol class="vj">{li}</ol>' if li else '<p class="ps">Seitsme päeva jooksul suuri uudiseid pole. Kõik uudised on allpool.</p>'}
+  <p class="ps u-arvud">Suur uudis: riigi otsus, ametlik statistika või üle 50 koondatu. Kokku Eesti uudiseid {len(ee)} (+{uusi(ee)} nädalaga), maailma uudiseid ja uuringuid {len(m)} (+{uusi(m)}), arvamuslugusid {arvamusi}. Viimane kontroll {vk.day}.{vk.month:02d} kell {vk:%H.%M}, {korras}/{len(O["allikad"])} allikat vastas.</p>
+</section>"""
     lead = "Arvamus ei ole tõend."
 
     allikad = "".join(f'<li><span class="{"ok" if s["ok"] else "risk"}">{"vastas" if s["ok"] else "ei vastanud"}</span> {e(s["nimi"])}</li>' for s in O["allikad"])
@@ -280,7 +284,7 @@ def uudised(A, vaade, vaated=None):
     sakk = lambda rid, nimi, n, valitud: (  # noqa: E731
         f'<button type="button" role="tab" id="tab-{rid}" aria-controls="{rid}" aria-selected="{"true" if valitud else "false"}">'
         f'{nimi} <span class="arv">{n}</span></button>')
-    sec_u = f"""
+    sec_u = sec_nadal + f"""
 <div class="g12">
 <section class="pn sp12 u-ajajoon" id="uudised-paevad" aria-labelledby="h-uudised-paevad">
   <div class="pn-h"><h2 id="h-uudised-paevad">Uudised päevade kaupa, uusim üleval</h2></div>
@@ -292,12 +296,12 @@ def uudised(A, vaade, vaated=None):
     # Kadri 12.11.2026: „löö ettekanded, üritused ja podcastid uudiste kõrvale lahku“ – igaüks oma alamleht
     osad = ettekannete_osad(A, vaade)
     return jaga(A, vaade, lead, [], [
-        ("uudised", [("uudised-paevad", "Uudised")], sec_u),
+        ("uudised", [("nadala-tahtsamad", "Nädala tähtsamad"), ("uudised-paevad", "Uudised")], sec_u),
         ("allikad", [("uudiste-allikad", "Allikad")], sec_k),
         ("ettekanded", [("ettekanded", "Ettekanded"), ("ettekannete-allikad", "Allikad")], osad["ettekanded"]),
         ("uritused", [("tulekul", "Tulekul")], osad["uritused"]),
         ("podcastid", [("podcastid", "Podcastid"), ("podcastide-allikad", "Allikad")], osad["podcastid"]),
-    ], aside=aside)
+    ])
 
 
 # ---------------------------------------------------------------- Ettekanded (Kadri 8.11.2026)

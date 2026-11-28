@@ -2145,3 +2145,19 @@ html[data-t] main[data-teema="uudised"] > .pea + .lehel-rida { margin-top: 6px; 
 .lk-kaart span { display: block; margin-top: 4px; color: var(--ink-2); font-size: 14px; }
 /* Tööportaalide valdkonna filter (28.11.2026): linnade ja tööandjate osa on sama ruudustiku sees kui valdkonna graafik */
 .tp-kolm > .tp-osa:not([hidden]) { display: contents; }  /* :not([hidden]): muidu kirjutab display üle peitmise */
+
+/* Töö › Kes alustab oma ettevõtlusega (Kadri 28.11.2026) */
+.ev-ruut figure { margin: 0; }
+.ev-svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 8px 0; overflow: visible; }
+.ev-ax { stroke: var(--border); stroke-width: 1; }
+.ev-t { font: 11px var(--font-sans); fill: var(--ink-3); }
+.ev-j { fill: none; stroke: var(--ink-3); stroke-width: 1.5; }
+.ev-j.f { stroke: var(--signal); stroke-width: 2.5; }
+.ev-s { font: 12px var(--font-sans); fill: var(--ink-2); }
+.ev-s.f { fill: var(--signal); font-weight: 600; }
+.ev-hoiatus { margin: 10px 0 0; padding: 8px 12px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface-2); font-size: 14px; line-height: 1.5; }
+.ev-uks { margin-top: 16px; }
+.ev-uks summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.ev-uks h3 { font: 600 17px var(--font-display); margin: 20px 0 6px; }
+.ev-uks ul { padding-left: 20px; } .ev-uks li { margin: 4px 0; line-height: 1.5; }
+.too-reegel { margin: 12px 0 0; max-width: 80ch; }
