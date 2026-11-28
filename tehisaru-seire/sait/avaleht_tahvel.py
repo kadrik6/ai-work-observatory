@@ -254,21 +254,7 @@ def tulevad_tahtajad(A, tana):
 
 
 AJA_PAEVI = 60  # ajajoone mineviku osa; pealkiri ja ridade laused räägivad samast ajast
-TULEVIK_OSA = 22  # % laiusest tulevastele tähtaegadele (Kadri 28.11.2026: pool joont oli tühi tulevik)
 SEOTUD_ROLL = ("otsene", "osaline")
-
-
-def _x(dd, tana, t0, paevi_ette):
-    """Asukoht protsentides: minevik 0 … (100 − TULEVIK_OSA), täna, tulevik kuni 100."""
-    keskel = 100 - TULEVIK_OSA
-    if dd <= tana:
-        return (dd - t0).days / (tana - t0).days * keskel
-    return keskel + min(1, (dd - tana).days / paevi_ette) * TULEVIK_OSA
-
-
-def koondamise_ring(arv):
-    """Ringi läbimõõt px: pindala kasvab koondatute arvuga (√). Arv teadmata → väike katkendringiga täpp."""
-    return 8 + arv ** 0.5 * 1.1 if arv else 8
 
 
 def _nimed(ff):
@@ -297,7 +283,7 @@ def koondamiste_rida(A, tana, t0):
         arv = j.get("arv_eestis") or j.get("arv_ulem")
         kirjeldus = (f'{kp(j["kuupaev"])}: {firma}, {koondamise_arv(j)}{" töökohta" if arv else ""}; tehisaru: {ROLL_NIMI[roll]}'
                      + ("; kaotatud ametid tehisarule kõrgelt avatud" if tase == "kõrge" else ""))
-        tapid.append((datetime.date.fromisoformat(j["kuupaev"][:10]), koondamise_ring(arv), seos, arv, kirjeldus, firma))
+        tapid.append((datetime.date.fromisoformat(j["kuupaev"][:10]), None, seos, arv, kirjeldus, firma))
     avatud = [f for f in avatud if f not in nimetab]
     firmad = list(dict.fromkeys(f for j in jj for f in j["ettevote"].split("; ")))
     seotud = len(nimetab) + len(avatud)
@@ -315,66 +301,49 @@ def koondamiste_rida(A, tana, t0):
     return tapid, lause, len(firmad), seotud
 
 
-def _parv(tapid, alus, suund=-1, ulem=4, alum=None):
-    """Ringid joonele nii, et need ei kattu: iga ring läheb joonest kõige lähemale vabale kohale (suund −1 = üles,
-    0 = mõlemale poole). tapid: [(x, d)] → [y]. Mõõdud on SVG ühikutes."""
-    pandud, out = [], []
-    for x, d in tapid:
-        y = alus
-        for k in range(0, 120):
-            dy = (k // 2 + 1) * 2 * (1 if k % 2 else -1) if suund == 0 else -2 * k
-            yy = alus + (0 if k == 0 else dy)
-            if all((x - px) ** 2 + (yy - py) ** 2 >= ((d + pd) / 2 + 1.5) ** 2 for px, py, pd in pandud):
-                y = yy
-                break
-        y = max(ulem + d / 2, min((alum or 1e9) - d / 2, y))
-        pandud.append((x, y, d))
-        out.append(y)
-    return out
+def ajajoone_svg(k_tapid, numbrid, vaited, tulevad, tana, w=900, h=96, paevi_tagasi=60, paevi_ette=400):
+    """Väike ajajoon (Kadri 28.11.2026: „eelmine visuaal … oli kitsam ja väiksem ja mahtus ilusti vaatesse“): mineviku
+    kanded vasakul, tulevad tähtajad paremal, täna vahel, sama päeva täpid virnas. Kuju on sama mis enne; muutus on
+    ainult tähenduses: täidetud sinine täpp = koondamine, millel on seos tehisaruga (vaate ainus fookus), tühi ring =
+    koondamine ilma seoseta, hall = uus number, punane/kollane = väide, mis ütleb rohkem kui allikas."""
+    t0 = tana - datetime.timedelta(days=paevi_tagasi)
+    keskel = w * 0.42
 
-
-def ajajoone_svg(k_tapid, numbrid, vaited, tulevad, tana, t0, paevi_ette, w=900, h=112, alus=78):
-    """Kompaktne ajajoon (Kadri 28.11.2026 valis variandi A: üks joon nagu algul, aga märgid ütlevad midagi).
-    Koondamise ring: läbimõõt töökohtade arvu järgi, täidetud = seos tehisaruga (vaate ainus fookus); numbrid hallid,
-    väited riski värviga, tähtajad rombid. Sama päeva märgid kuhjuvad joonelt üles."""
-    keskel = w * (100 - TULEVIK_OSA) / 100
-    X = lambda dd: 10 + _x(dd, tana, t0, paevi_ette) / 100 * (w - 24)  # noqa: E731
-    out = [f'<line class="tv-aax" x1="8" x2="{w - 8}" y1="{alus}" y2="{alus}"/>',
-           f'<line class="tv-tana" x1="{keskel:.1f}" x2="{keskel:.1f}" y1="14" y2="{h - 18}"/>',
-           f'<text class="tv-tt" x="{keskel:.1f}" y="10" text-anchor="middle">täna {kp(tana.isoformat())}</text>']
-    for m in sorted({datetime.date(x.year, x.month, 1) for x in (t0 + datetime.timedelta(days=i) for i in range(AJA_PAEVI + 1))}):
-        if m > t0 and X(m) < keskel - 40:
-            out.append(f'<text class="tv-at" x="{X(m):.1f}" y="{h - 6}" text-anchor="middle">{KUUD[m.month - 1]}</text>')
-    margid = ([("k", X(t[0]), t[1] * 0.9, t) for t in k_tapid]
-              + [("n", X(dd), 8, (dd, tekst)) for dd, tekst in numbrid] + [("v", X(dd), 10, (dd, r, tekst)) for dd, r, tekst in vaited])
-    ys = _parv([(m[1], m[2]) for m in margid], alus, ulem=18)
-    for (liik, x, d, t), y in zip(margid, ys):
-        r = d / 2
-        if liik == "k":
-            klass = "tv-ks" if t[2] else "tv-ko" + (" ta" if not t[3] else "")
-            out.append(f'<circle class="{klass}" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}"><title>{e(t[4])}</title></circle>')
-        elif liik == "n":
-            out.append(f'<circle class="tv-anr" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}"><title>{kp(t[0].isoformat())}: {e(t[1])}</title></circle>')
-        else:
-            out.append(f'<circle class="tv-v{t[1]}" cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}"><title>{kp(t[0].isoformat())}: {e(t[2])}</title></circle>')
+    def X(dd):
+        if dd <= tana:
+            return 10 + (dd - t0).days / paevi_tagasi * (keskel - 10)
+        return keskel + min(paevi_ette, (dd - tana).days) / paevi_ette * (w - keskel - 14)
+    out = [f'<line class="tv-aax" x1="8" x2="{w - 8}" y1="56" y2="56"/>',
+           f'<line class="tv-tana" x1="{keskel:.1f}" x2="{keskel:.1f}" y1="22" y2="84"/>',
+           f'<text class="tv-tt" x="{keskel:.1f}" y="14" text-anchor="middle">täna {kp(tana.isoformat())}</text>',
+           f'<text class="tv-at" x="10" y="88">{kp(t0.isoformat())}</text>']
+    kanded = ([(t[0], "tv-ks" if t[2] else "tv-ko" + ("" if t[3] else " ta"), t[4]) for t in k_tapid]
+              + [(dd, "tv-anr", f"{kp(dd.isoformat())}: {tekst}") for dd, tekst in numbrid]
+              + [(dd, f"tv-v{r}", f"{kp(dd.isoformat())}: {tekst}") for dd, r, tekst in vaited])
+    virn = {}
+    for dd, klass, tekst in sorted(kanded, key=lambda k: (k[0], k[1] != "tv-ks")):
+        if dd < t0 or dd > tana:
+            continue
+        k = virn[round(X(dd) / 12)] = virn.get(round(X(dd) / 12), -1) + 1
+        out.append(f'<circle class="{klass}" cx="{X(dd):.1f}" cy="{56 - min(k, 2) * 12}" r="5"><title>{e(tekst)}</title></circle>')
+    viimane_x = 0
     for iso, tekst, k, _ in tulevad:
         x = X(datetime.date.fromisoformat(iso))
-        out.append(f'<rect class="tv-a{k}" x="{x - 4:.1f}" y="{alus - 4}" width="8" height="8" transform="rotate(45 {x:.1f} {alus})"><title>{kp(iso)}: {e(tekst)}</title></rect>')
-    if tulevad:
-        out.append(f'<text class="tv-at" x="{w - 10}" y="{h - 6}" text-anchor="end">{kp(tulevad[-1][0])}</text>')
+        out.append(f'<rect class="tv-a{k}" x="{x - 4:.1f}" y="52" width="8" height="8" transform="rotate(45 {x:.1f} 56)"><title>{kp(iso)}: {e(tekst)}</title></rect>')
+        if x - keskel > 44 and x - viimane_x > 70:
+            out.append(f'<text class="tv-at" x="{min(x, w - 40):.1f}" y="80" text-anchor="middle">{kp(iso)}</text>')
+            viimane_x = x
     return (f'<svg class="tv-aeg" viewBox="0 0 {w} {h}" width="100%" role="img" '
-            f'aria-label="Viimase {AJA_PAEVI} päeva muutused ja tulevad tähtajad; sama info on all loendis">{"".join(out)}</svg>')
+            f'aria-label="Viimase {paevi_tagasi} päeva muutused ja tulevad tähtajad; sama info on all loendis">{"".join(out)}</svg>')
 
 
 def aja_jaotis(A, voog, tulevad, tana, vaated, numbrilause):
     """„Mis muutus ja mis tuleb“ (Kadri 28.11.2026). Kompaktne ajajoon nagu algul, aga märgid ütlevad midagi:
     koondamise ring on töökohtade arvu järgi ja täidetud ring tähendab seost tehisaruga. Joone all kaks veergu.
-    Kadri valis 28.11.2026 kolmest variandist A: üks joon, all laused (B: kolm rida, C: nimed joonel + kuupäevaloend).
+    Kadri valis 28.11.2026 variandi A (all laused); joon ise on endisel kujul tagasi väike (Kadri: „eelmine visuaal mahtus ilusti vaatesse“).
     voog: [(iso, liik, silt, tekst html, url)] (uuemad ees)."""
     d = lambda iso: datetime.date.fromisoformat(iso[:10])  # noqa: E731
     t0 = tana - datetime.timedelta(days=AJA_PAEVI)
-    tulevad = tulevad[:3]
-    paevi_ette = max(30, (d(tulevad[-1][0]) - tana).days) if tulevad else 30
     hiljuti = [r for r in voog if t0 <= d(r[0]) <= tana]
     k_tapid, k_lause, k_n, k_seos = koondamiste_rida(A, tana, t0)
     numbrid = [(d(r[0]), re.sub("<[^>]+>", "", r[3])) for r in hiljuti if r[1] == "uus number"]
@@ -387,17 +356,17 @@ def aja_jaotis(A, voog, tulevad, tana, vaated, numbrilause):
                    f'{", ".join(jaotus)}. {link(vaated, "kas-tosi", "Mida allikas tegelikult ütleb →")}')
     else:
         v_lause = f'Kahe kuu jooksul uusi kontrollitud väiteid pole. {link(vaated, "kas-tosi", "Kõik väited →")}'
-    svg = ajajoone_svg(k_tapid, numbrid, vaited, tulevad, tana, t0, paevi_ette)
+    svg = ajajoone_svg(k_tapid, numbrid, vaited, tulevad, tana, paevi_tagasi=AJA_PAEVI)
 
     legend = ('<p class="ps tv-lgd"><span class="tv-lg ks"></span> koondamine, seos tehisaruga · <span class="tv-lg ko"></span> koondamine, seost pole · '
-              'ringi suurus = töökohtade arv · <span class="tv-lg nr"></span> uus number · <span class="tv-lg v0"></span><span class="tv-lg v1"></span> väide, mis ütleb rohkem kui allikas · '
+              '<span class="tv-lg nr"></span> uus number · <span class="tv-lg v0"></span><span class="tv-lg v1"></span> väide, mis ütleb rohkem kui allikas · '
               '<span class="tv-lg tel"></span><span class="tv-lg tee"></span> tähtaeg (EL, Eesti)</p>')
     li1 = "".join(f'<li class="tv-lause"><b>{n}</b><span>{t}</span></li>' for n, t in (
         ("Koondamised", k_lause + ' <a href="too.html#koondamised">Kõik teated</a> · <a href="too-minu-amet.html">Kui avatud on sinu amet? →</a>'),
         ("Numbrid", numbrilause), ("Väited", v_lause)))
     li2 = "".join(f'<li><span class="tv-lg t{k}"></span><time datetime="{iso}">{kp(iso)}</time>'
                   f'<span>{e(t if len(t) <= 80 else t[:77].rsplit(" ", 1)[0] + "…")}{f" <small>Puudutab: {e(kd)}</small>" if kd else ""}</span></li>'
-                  for iso, t, k, kd in tulevad)
+                  for iso, t, k, kd in tulevad[:3])
     seos_l = f"seos tehisaruga on {ALALEYTLEV.get(k_seos, str(k_seos))}" if k_seos else "ühelgi pole seost tehisaruga"
     pealkiri = (f'{ARVSONAD.get(k_n, str(k_n)).capitalize()} ettevõtet teatas kahe kuuga koondamisest, {seos_l}'
                 if k_n else f"{len(hiljuti)} kannet kahe kuuga")
