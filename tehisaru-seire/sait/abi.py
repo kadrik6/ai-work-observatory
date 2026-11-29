@@ -85,23 +85,53 @@ class Jagatud(str):
         return s
 
 
+def laenud(vaated):
+    """Plokid, mille mõni vaade võtab teiselt vaatelt: alamlehe jaotis kujul „vaate-id:võti“ (uus ülesehitus 30.11.2026).
+    Tagastab {"vaate-id:võti"}. Nii saab leht koosneda mitme ehitaja plokkidest ja iga plokk on saidil ühes kohas."""
+    return {j for v in vaated for s in v.get("alamlehed", []) if "vaade" not in s for j in s.get("jaotised") or [] if ":" in j}
+
+
 def jaga(A, vaade, lead, ree, plokid, aside=None):
     """plokid: [(võti, [(ankur, lühike nimi)], html)]. vaade["alamlehed"]: [{fail, nimi, h1?, lead?, jaotised:[võti]}].
 
     Esimene alamleht saab vaate pealkirja ja numbrikastid. Tühi html (nt andmeid pole) jäetakse välja.
     Ehitus kukub, kui mõni plokk jääb alamlehest välja või on kahes kohas.
+
+    Laenamine: jaotis „teine-vaade:võti“ võtab ploki teise vaate ehitajalt. Laenatud plokk ei jää andja lehele.
+    Andja peab olema ehitatud enne võtjat (ehita.py järjestab vaated); A["_laenatud"] ja A["_plokid"] täidab ehitus.
     """
-    plokid = [p for p in plokid if p[2].strip()]
+    vid = vaade["id"]
+    laenatud = A.get("_laenatud", set())
+    ladu = A.setdefault("_plokid", {})
+    ladu[vid] = {p[0]: p for p in plokid}  # ka tühjad: võtja teab, et plokk on olemas, aga andmeid pole
+    valja = {k for k in ladu[vid] if f"{vid}:{k}" in laenatud}
+    plokid = [p for p in plokid if p[2].strip() and p[0] not in valja]
     alamad = [s for s in vaade.get("alamlehed", []) if "vaade" not in s]  # {"vaade": id} = teine vaade sama teema all
     if not alamad:
         return pea(A, vaade, lead, [l for _, ll, _ in plokid for l in ll], ree, aside=aside) + "".join(h for *_, h in plokid)
     voti = {p[0]: p for p in plokid}
-    kasutatud = [k for s in alamad for k in s["jaotised"] if k in voti]
-    if sorted(kasutatud) != sorted(voti) or len(set(kasutatud)) != len(kasutatud):
-        raise AndmeViga(f"Vaate {vaade['id']} alamlehed ei jaga plokke täpselt: {sorted(voti)} vs {kasutatud}")
+
+    def vota(j):
+        """Jaotise plokk: oma võti või „vaade:võti“. None = plokk on olemas, aga tühi."""
+        if ":" not in j:
+            return voti.get(j)
+        andja, _, k = j.partition(":")
+        if andja not in ladu:
+            raise AndmeViga(f"Vaade {vid} võtab ploki {j}, aga vaade {andja} ei ole veel ehitatud (või pole „valmis“)")
+        if k not in ladu[andja]:
+            raise AndmeViga(f"Vaade {vid} võtab ploki {j}, aga vaatel {andja} sellist plokki pole: {sorted(ladu[andja])}")
+        p = ladu[andja][k]
+        return p if p[2].strip() else None
+
+    omad = [k for s in alamad for k in s["jaotised"] if ":" not in k and k in voti]
+    if sorted(omad) != sorted(voti) or len(set(omad)) != len(omad):
+        raise AndmeViga(f"Vaate {vid} alamlehed ei jaga plokke täpselt: {sorted(voti)} vs {omad}")
+    koik = [k for s in alamad for k in s["jaotised"]]
+    if len(set(koik)) != len(koik):
+        raise AndmeViga(f"Vaate {vid} alamlehtedel on sama plokk kaks korda: {sorted(k for k in set(koik) if koik.count(k) > 1)}")
     lehed = {}
     for i, s in enumerate(alamad):
-        oma = [voti[k] for k in s["jaotised"] if k in voti]
+        oma = [p for p in (vota(k) for k in s["jaotised"]) if p]
         lingid = [l for _, ll, _ in oma for l in ll]
         lingid = lingid if len(lingid) > 1 else []
         if i == 0:

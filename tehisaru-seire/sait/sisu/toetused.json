@@ -1,0 +1,25 @@
+{
+ "selgitus": "Alustaja toetuste seis. Hooldatakse käsitsi (otsus O10, 30.11.2026): kord nädalas vaadatakse toetuse andja lehelt, kas taotlemine on avatud, ja uuendatakse välja „kontrollitud“. seis: avatud, suletud või lõppenud. Leht märgib ise, kui kontroll on üle 14 päeva vana (sait/voimalus.py).",
+ "toetused": [
+  {
+   "nimi": "Starditoetus",
+   "andja": "Ettevõtluse ja Innovatsiooni Sihtasutus (EIS)",
+   "kellele": "kuni kolme aasta vanune ettevõte, kes loob vähemalt ühe täistööajaga töökoha",
+   "summa": "kuni 20 000 eurot, omaosalus vähemalt 5000 eurot",
+   "seis": "suletud",
+   "seisu_tekst": "taotlusvoor avati märtsis 2026; EISi lehel on taotlemine suletud",
+   "url": "https://eis.ee/teenused/starditoetus/",
+   "kontrollitud": "2026-11-30"
+  },
+  {
+   "nimi": "Ettevõtluse alustamise toetus",
+   "andja": "Töötukassa",
+   "kellele": "töötuna arvel olev alustaja",
+   "summa": "kuni 6000 eurot",
+   "seis": "lõppenud",
+   "seisu_tekst": "toetus lõppes 1.4.2026",
+   "url": "https://www.tootukassa.ee/en/node/3685",
+   "kontrollitud": "2026-11-28"
+  }
+ ]
+}

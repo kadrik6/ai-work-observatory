@@ -8,7 +8,11 @@ const PILDID = process.argv[3] || null;
 const U = [
   {nimi: 'Ajakirjanik: Eesti inimeste tehisaru kasutus ja allikas', klikid: [], siht: '#teemad .tv-arv:visible, #teemad .tv-n b:visible', tekst: /65/},
   // Uus ülesehitus 30.11.2026: menüü on nelja lugeja küsimuse järgi, rühmad on teisel real
-  {nimi: 'Töötaja: kas tehisaru võtab töökohti', klikid: ['Mis muutub?', 'Tööturg ja uuringud'], siht: 'h1'},
+  {nimi: 'Töötaja: kas tehisaru võtab töökohti', klikid: ['Mis muutub?', 'Tööturg'], siht: 'h1'},
+  // 2. samm 30.11.2026: küsimus „Kus on võimalus?“ ja kolm suunda
+  {nimi: 'Raamatupidaja: mida kuulutused tehisaru kohta küsivad', klikid: ['Kus on võimalus?', 'Samas ametis edasi'], siht: '#ai-kuulutused'},
+  {nimi: 'Tööotsija: kus on vabu ametikohti', klikid: ['Kus on võimalus?', 'Teine amet või valdkond'], siht: '#vabad-kohad'},
+  {nimi: 'Alustaja: kas mõni toetus on avatud', klikid: ['Kus on võimalus?', 'Oma ettevõte'], siht: '#toetused'},
   {nimi: 'Kontoritöötaja: kui paljud minu ametirühmas tehisaru tööl kasutavad', klikid: ['Kes mida teeb?'], siht: '#ametid'},
   {nimi: 'Analüütik: kas Eurostat ja Statistikaamet lahknevad', klikid: ['css:footer a:text-is("Lahknevused ja värskus")'], siht: '#lahknevused'},
   {nimi: 'Hankija: hea näide tehisaruhankest', klikid: ['Kes mida teeb?', 'Riigihanked', 'css:main a[href="hanked-naited.html"]'], siht: '#loend'},

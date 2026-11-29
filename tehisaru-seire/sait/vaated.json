@@ -9,9 +9,9 @@
       "vanem": null,
       "kusimused": "K1, K4, K11",
       "olek": "valmis",
-      "kusimus": "Mis on tehisaru kasutuse peamised numbrid praegu ja kas neid võib usaldada?",
+      "kusimus": "Mis on tehisaru ja töö seis Eestis täna ja kust edasi vaadata?",
       "h1": "Tehisaru kasutuses on Eesti inimesed ELis {inimeste-tehisaru-kasutus|EE|uusim:alus|koht}. ja **ettevõtted {ettevotete-tehisaru-kasutus|EE|uusim:alus|koht}. kohal** ({inimeste-tehisaru-kasutus|EE|uusim:alus|a})",
-      "osad": "Kuus numbriplaati; teemade tabel; ELi kaart ja järjestus; töötuse prognoos ja kuunumber; ettevõtete trend; Mis muutus; sihid; hanked; väited"
+      "osad": "Tänane seis ühe lausega ja kolm numbrit; mis viimati juhtus ja mis tuleb; neli ust (menüü neli küsimust sihtlehe vastusega); ameti otsing; klõpsu taga teemade tahvel ja ajatelg."
     },
     {
       "id": "uudised",
@@ -23,7 +23,7 @@
       "olek": "valmis",
       "kusimus": "Mida on tehisarust, andmetest ja tööst Eestis ja maailmas viimati teatatud ning kas see on tõend või arvamus?",
       "h1": "Tehisaru ja töö uudised Eestist ja maailmast ¦ uudis, uuring ja **arvamus** on eraldi märgitud.",
-      "osad": "Uudised Eestist ja maailmast koos allikatega; samas menüüpunktis tööturg ja uuringud, väidete kontroll, ettekanded, üritused ja podcastid.",
+      "osad": "Uudised Eestist ja maailmast koos allikatega; samas menüüpunktis tööturg, väidete kontroll, ettekanded, üritused ja podcastid.",
       "alamlehed": [
         {
           "fail": "uudised.html",
@@ -36,7 +36,7 @@
         {
           "vaade": "too",
           "fail": "too.html",
-          "nimi": "Tööturg ja uuringud"
+          "nimi": "Tööturg"
         },
         {
           "vaade": "kas-tosi",
@@ -131,10 +131,51 @@
       "koht": "menüü",
       "vanem": "avaleht",
       "kusimused": "–",
-      "olek": "kavas",
+      "olek": "valmis",
       "kusimus": "Mis suunda võtta, kui tehisaru muudab minu tööd: samas ametis edasi, teine amet või oma ettevõte?",
-      "h1": "Kolm suunda: samas ametis edasi, teine amet või valdkond, oma ettevõte",
-      "osad": "Kavas: kolm suunda, igaühe juures andmed ja mida need ei näita."
+      "h1": "Kolm suunda: samas ametis edasi, teine amet või valdkond, oma ettevõte (pealkiri arvutatakse andmetest: sait/voimalus.py)",
+      "osad": "Ülevaade kolme suuna tahvliga ja kolm suuna lehte: samas ametis edasi (tehisaru kuulutustes, katsed, tööriistad), teine amet või valdkond (vabad ametikohad, tööpakkumised, kasutuselevõtt tegevusalal), oma ettevõte (väite kontroll, toetuste seis, alustajate andmed, riigihanked).",
+      "alamlehed": [
+        {
+          "fail": "kus-on-voimalus.html",
+          "nimi": "Ülevaade",
+          "jaotised": [
+            "suunad",
+            "ei-naita"
+          ]
+        },
+        {
+          "fail": "voimalus-samas-ametis.html",
+          "nimi": "Samas ametis edasi",
+          "h1": "Samas ametis edasi",
+          "jaotised": [
+            "too:ai-tood",
+            "too:kiirus",
+            "v-tooriistad"
+          ]
+        },
+        {
+          "fail": "voimalus-teine-amet.html",
+          "nimi": "Teine amet või valdkond",
+          "h1": "Teine amet või valdkond",
+          "jaotised": [
+            "too:vabad",
+            "too:portaalid",
+            "v-alad"
+          ]
+        },
+        {
+          "fail": "voimalus-oma-ettevote.html",
+          "nimi": "Oma ettevõte",
+          "h1": "Oma ettevõte",
+          "jaotised": [
+            "v-vaide",
+            "v-toetused",
+            "too:ettevotlus",
+            "v-hanked"
+          ]
+        }
+      ]
     },
     {
       "id": "reeglid",
@@ -158,17 +199,16 @@
       "olek": "valmis",
       "kusimus": "Milliseid töid tehisaru mõjutab ja mida tõendid tegelikult ütlevad?",
       "h1": "**Tehisaru muudab Eestis juba tööd**: pool hõivatutest (49,2%) kasutab seda ¦ See on tööalane kasutus 2026. aastal; aasta varem oli 33,1%; Statistikaamet võrdleb aastaid ise. Eesti statistika ei näita veel, mitu koondamist on tehisaru põhjustanud.",
-      "osad": "Kolm alamlehte: Tööturg ja uuringud (tahvel kuue Eesti küsimusega, töötus kuu kaupa, koondamised, hõive avatuse astme järgi; üksikasjad kokkupandult: kus on tõendeid, teised tööturu andmed, uuringud mujal ja Eestis, avatud ametid); Arendajate tööriistad (agendid, käsurea tööriistad, tööriistad staaži järgi ja arenduskeskkonnad maailmas); Kirjandus (publikatsioonide kataloog).",
+      "osad": "Tööturg (tahvel Eesti küsimustega, koondamised ja palkamine, hõive avatuse astme järgi; üksikasjad kokkupandult: kus on tõendeid, töötus, uuringud mujal ja Eestis, avatud ametid); Minu amet; Arendajad ja IT (agendid, tööriistad, Eesti IT-kuulutused); Kirjandus (publikatsioonide kataloog). Vabad ametikohad, tööpakkumised, katsed ja alustajad on lehel „Kus on võimalus?“.",
       "alamlehed": [
         {
           "fail": "too.html",
-          "nimi": "Tööturg ja uuringud",
+          "nimi": "Tööturg",
           "jaotised": [
             "tahvel",
-            "tootus",
             "koondamised",
+            "koondajad",
             "astmed",
-            "ettevotlus",
             "uksikasjad"
           ]
         },
@@ -188,6 +228,7 @@
           "lead": "Leht näitab, mis IT-arendajate töövahendites kasvab ja mis taandub: agendid, tehisaru vestlusaknad ja koodiredaktorid. Kes töötab IT-s, otsib uut tööd või õpib ümber, näeb siit, milliseid tööriistu tööl päriselt kasutatakse.",
           "jaotised": [
             "tv-tahvel",
+            "tv-kuulutused",
             "tv-ajastud",
             "tv-agendid",
             "tv-too-sisu",
