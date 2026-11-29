@@ -620,9 +620,10 @@ def too_eesti(A):
     st_lause = (f' Ametirühmade statistika ulatub {_lopuni(st_lopp)}; {n_valjas} {"teadet" if n_valjas > 1 else "teade"} '
                 f'tuli hiljem ja {"need on" if n_valjas > 1 else "see on"} märgitud „pole veel statistikas“.'
                 if n_valjas else "")
+    ST_MARK = ' <span class="kr-st">pole veel statistikas</span>'
     ribad = "".join(
         f'<p class="kr-kuu">{KUUD[int(k[5:]) - 1].capitalize()} {k[:4]}'
-        f'{" <span class=\"kr-st\">pole veel statistikas</span>" if valjas_kuu(k) else ""}</p>'
+        f'{ST_MARK if valjas_kuu(k) else ""}</p>'
         f'<div class="kr-ribad" role="list" aria-label="Koondamisteated, {KUUD[int(k[5:]) - 1]} {k[:4]}">{"".join(_rida(r) for r in read)}</div>'
         for k, read in kuud)
     legend = "".join(f'<span><i class="kr-t {k}"></i>{e(t)}</span>' for k, t in [("s", "nimetas tehisaru põhjusena"), ("m", "mainis tehisaru muul moel"), ("t", "tehisaru ei mainitud või eitati")])
