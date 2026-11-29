@@ -1,5 +1,5 @@
 {
-  "selgitus": "Saidikaart. Sisu tuleb sisuloogika hinnangust (doc VZ3PrrjkCpDpvc4PXocAG6, Kadri kinnitas 4.11.2026). h1 on mall: {näitaja|riik|aasta|vorm}, **fraas** = fookus. olek: valmis = ehitatud; kavas = sisu kinnitatud, lehte veel pole.",
+  "selgitus": "Saidikaart. Sisu tuleb sisuloogika hinnangust (doc VZ3PrrjkCpDpvc4PXocAG6, Kadri kinnitas 4.11.2026). h1 on mall: {näitaja|riik|aasta|vorm}, **fraas** = fookus. olek: valmis = ehitatud; kavas = sisu kinnitatud, lehte veel pole. Uus ülesehitus (Kadri 30.11.2026): menüü on nelja lugeja küsimuse järgi. Menüüpunkt = vaade, millel on „menuu“ ja ei ole „teema“; selle „alamlehed“ on teine rida ({\"vaade\": id} = teise vaate leht, „ka“ = lehed sama kirje all, „jalus“: true = leht on jaluses).",
   "vaated": [
     {
       "id": "avaleht",
@@ -14,177 +14,16 @@
       "osad": "Kuus numbriplaati; teemade tabel; ELi kaart ja järjestus; töötuse prognoos ja kuunumber; ettevõtete trend; Mis muutus; sihid; hanked; väited"
     },
     {
-      "id": "inimesed",
-      "fail": "inimesed.html",
-      "menuu": "Inimesed",
-      "koht": "menüü",
-      "vanem": "avaleht",
-      "kusimused": "K1–K3",
-      "olek": "valmis",
-      "kusimus": "Kui paljud Eesti inimesed tehisaru kasutavad ja kas neil on oskusi?",
-      "h1": "Eestis kasutab tehisaru **{inimeste-tehisaru-kasutus|EE|uusim|p1}% 16–74-aastastest**",
-      "osad": "Üks leht: kus on Eesti ELis (kasutus, tööl); kas oskused on olemas (digioskused, ELi siht 80%); kui paljusid takistab oskuste puudus; uuringud, väited, reeglid, allikad."
-    },
-    {
-      "id": "ettevotted",
-      "fail": "ettevotted.html",
-      "menuu": "Ettevõtted",
-      "koht": "menüü",
-      "vanem": "avaleht",
-      "kusimused": "K4, K5",
-      "olek": "valmis",
-      "kusimus": "Kui suur osa ettevõtetest kasutab tehisaru ja kus on Eesti ELi riikide seas?",
-      "h1": "{ettevotete-tehisaru-kasutus|EE|uusim|a}. aastal kasutas tehisaru **{ettevotete-tehisaru-kasutus|EE|uusim|p0}% vähemalt 10 hõivatuga Eesti ettevõtetest** ¦ ELi võrdluses ({ettevotete-tehisaru-kasutus|EE|uusim:alus|a}) oli Eesti keskmisest ees, Soomest, Rootsist ja Taanist taga.",
-      "osad": "Üks leht: kus on Eesti ELis; mida firmad töötajatele lubavad; kas tasub (uuringud ja tootlikkus); kui digitaalsed on VKEd ja T&A; Põhjamaade võrdlus; Arenguseire soovitused; väited, reeglid, allikad."
-    },
-    {
-      "id": "too",
-      "fail": "too.html",
-      "menuu": "Töö",
-      "koht": "menüü",
-      "vanem": "avaleht",
-      "kusimused": "K6, K7",
-      "olek": "valmis",
-      "kusimus": "Milliseid töid tehisaru mõjutab ja mida tõendid tegelikult ütlevad?",
-      "h1": "**Tehisaru muudab Eestis juba tööd**: pool hõivatutest (49,2%) kasutab seda ¦ See on tööalane kasutus 2026. aastal; aasta varem oli 33,1%; Statistikaamet võrdleb aastaid ise. Eesti statistika ei näita veel, mitu koondamist on tehisaru põhjustanud.",
-      "osad": "Kolm alamlehte: Tööturg ja uuringud (tahvel kuue Eesti küsimusega, töötus kuu kaupa, koondamised, hõive avatuse astme järgi; üksikasjad kokkupandult: kus on tõendeid, teised tööturu andmed, uuringud mujal ja Eestis, avatud ametid); Arendajate tööriistad (agendid, käsurea tööriistad, tööriistad staaži järgi ja arenduskeskkonnad maailmas); Kirjandus (publikatsioonide kataloog).",
-      "alamlehed": [
-        {
-          "fail": "too.html",
-          "nimi": "Tööturg ja uuringud",
-          "jaotised": [
-            "tahvel",
-            "tootus",
-            "koondamised",
-            "astmed",
-            "ettevotlus",
-            "uksikasjad"
-          ]
-        },
-        {
-          "fail": "too-minu-amet.html",
-          "nimi": "Minu amet",
-          "lead": "Kirjuta allpool oma ameti nimi: näed ILO hinnangut, töötajate arvu, ametirühma hõive muutust ja koondajaid.",
-          "jaotised": [
-            "ma-vali",
-            "ma-ryhmad",
-            "ma-uksikasjad"
-          ]
-        },
-        {
-          "fail": "too-toovahendid.html",
-          "nimi": "Arendajate tööriistad",
-          "lead": "Leht näitab, mis IT-arendajate töövahendites kasvab ja mis taandub: agendid, tehisaru vestlusaknad ja koodiredaktorid. Kes töötab IT-s, otsib uut tööd või õpib ümber, näeb siit, milliseid tööriistu tööl päriselt kasutatakse.",
-          "jaotised": [
-            "tv-tahvel",
-            "tv-ajastud",
-            "tv-agendid",
-            "tv-too-sisu",
-            "tv-kogemus",
-            "tv-ide",
-            "tv-uksikasjad"
-          ]
-        },
-        {
-          "fail": "too-kirjandus.html",
-          "nimi": "Kirjandus",
-          "h1": "Mida maailmas ja Eestis tehisarust ja tööst kirjutatakse",
-          "jaotised": [
-            "uuritakse"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "avalik-sektor",
-      "fail": "avalik-sektor.html",
-      "menuu": "Riik ja Eesti",
-      "koht": "menüü",
-      "vanem": "avaleht",
-      "kusimused": "K8",
-      "olek": "valmis",
-      "kusimus": "Kuidas riik tehisaru kasutab, mida ta ostab ja millised reeglid kehtivad?",
-      "h1": "Iga neljas avaliku sektori uuendaja kasutas **generatiivset tehisaru** ¦ uuendustest jõuab laiendamiseni vaid kolmandik.",
-      "osad": "Töölaud (17.11.2026): tahvel kuue küsimusega, uuenduse teekond (OECD etapid ja hindamine), 48 asutuse tehisaru kord (Riigikontroll) ja oskussoovid; üksikasjad kokkupandult: OECD avalik raport (doi 10.1787/c2c09a06-en), ametnike juhendid, uuringud, reeglid, allikad. Hanked on oma menüüpunkt.",
-      "alamlehed": [
-        {
-          "vaade": "avalik-sektor",
-          "fail": "avalik-sektor.html",
-          "nimi": "Avalik sektor"
-        },
-        {
-          "vaade": "hanked",
-          "fail": "hanked.html",
-          "nimi": "Hanked"
-        },
-        {
-          "vaade": "hanked",
-          "fail": "hanked-naited.html",
-          "nimi": "Hangete näited"
-        },
-        {
-          "vaade": "reeglid",
-          "fail": "tehisaru-maarus.html",
-          "nimi": "Reeglid ja otsused"
-        }
-      ]
-    },
-    {
-      "id": "hanked",
-      "fail": "hanked.html",
-      "menuu": "Hanked",
-      "koht": "menüü",
-      "vanem": "avaleht",
-      "kusimused": "K8",
-      "olek": "valmis",
-      "kusimus": "Mida riik tehisaru ja andmete kohta hangib ja kust leida häid näiteid?",
-      "h1": "Tehisaru- ja andmehanked on **umbes 1% riigihangetest** ¦ kvaliteeti hinnatakse neis sagedamini kui teistes IT-hangetes.",
-      "osad": "Tahvel kuue küsimusega; kuidas hangitakse (kolm näitajat kolmes rühmas); head näited (kolm tingimust ja teadmata osa); kokkupandult aastad, innovatsioonimärk, hankijad, litsentsid, täpsus, reeglid ja allikad; otsitav loend headest näidetest",
-      "teema": "avalik-sektor",
-      "alamlehed": [
-        {
-          "fail": "hanked.html",
-          "nimi": "Hanked",
-          "jaotised": [
-            "tahvel",
-            "kuidas",
-            "naited-kokku",
-            "uksikasjad"
-          ]
-        },
-        {
-          "fail": "hanked-naited.html",
-          "nimi": "Hangete näited",
-          "jaotised": [
-            "naited"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "reeglid",
-      "fail": "tehisaru-maarus.html",
-      "menuu": "Reeglid ja otsused",
-      "koht": "menüü",
-      "vanem": "avaleht",
-      "kusimused": "K9, K10",
-      "olek": "valmis",
-      "kusimus": "Millal ELi tehisaru määruse osad kehtima hakkavad?",
-      "h1": "Suure riskiga kasutuse reeglid värbamises ja hariduses kehtivad alates **2.12.2027** ¦ ELi tehisaru määrus kehtib üldiselt alates 2.08.2026.",
-      "osad": "Üks leht: ELi tehisaru määruse tähtajad; Eesti otsused ja tähtajad igapäevasest uudistekogumisest; teiste riikide tehisarustrateegiad ja sihid (ainult tabel, sihte ei võrrelda). Sihid on oma teema juures (Inimesed, Ettevõtted, Hanked).",
-      "teema": "avalik-sektor"
-    },
-    {
       "id": "uudised",
       "fail": "uudised.html",
-      "menuu": "Uudised",
+      "menuu": "Mis muutub?",
       "koht": "menüü",
       "vanem": "avaleht",
       "kusimused": "K11, K12",
       "olek": "valmis",
       "kusimus": "Mida on tehisarust, andmetest ja tööst Eestis ja maailmas viimati teatatud ning kas see on tõend või arvamus?",
       "h1": "Tehisaru ja töö uudised Eestist ja maailmast ¦ uudis, uuring ja **arvamus** on eraldi märgitud.",
-      "osad": "Uudised Eestist ja maailmast koos allikatega; väidete kontroll on menüüs Usaldus.",
+      "osad": "Uudised Eestist ja maailmast koos allikatega; samas menüüpunktis tööturg ja uuringud, väidete kontroll, ettekanded, üritused ja podcastid.",
       "alamlehed": [
         {
           "fail": "uudised.html",
@@ -193,6 +32,16 @@
             "uudised",
             "allikad"
           ]
+        },
+        {
+          "vaade": "too",
+          "fail": "too.html",
+          "nimi": "Tööturg ja uuringud"
+        },
+        {
+          "vaade": "kas-tosi",
+          "fail": "kas-see-on-tosi.html",
+          "nimi": "Kas see on tõsi?"
         },
         {
           "fail": "ettekanded.html",
@@ -224,10 +73,146 @@
       ]
     },
     {
+      "id": "kes",
+      "fail": "kes-mida-teeb.html",
+      "menuu": "Kes mida teeb?",
+      "koht": "menüü",
+      "vanem": "avaleht",
+      "kusimused": "K1, K4",
+      "olek": "valmis",
+      "kusimus": "Kes Eestis tehisaru tööl ja õppimisel kasutab ning kui suur on rühmade vahe?",
+      "h1": "Kes Eestis tehisaru tööl kasutab (pealkiri arvutatakse andmetest: sait/kes_mida_teeb.py)",
+      "osad": "Tahvel rühmade kaupa; inimeste rühmad Eestis, ELis ja Soomes samal aastal; ettevõtted tegevusala ja suuruse järgi; mida need numbrid ei näita; allikad. Samas menüüpunktis rühmade lehed.",
+      "alamlehed": [
+        {
+          "vaade": "kes",
+          "fail": "kes-mida-teeb.html",
+          "nimi": "Ülevaade"
+        },
+        {
+          "vaade": "too",
+          "fail": "too-minu-amet.html",
+          "nimi": "Minu amet"
+        },
+        {
+          "vaade": "inimesed",
+          "fail": "inimesed.html",
+          "nimi": "Inimesed"
+        },
+        {
+          "vaade": "too",
+          "fail": "too-toovahendid.html",
+          "nimi": "Arendajad ja IT"
+        },
+        {
+          "vaade": "ettevotted",
+          "fail": "ettevotted.html",
+          "nimi": "Ettevõtted"
+        },
+        {
+          "vaade": "avalik-sektor",
+          "fail": "avalik-sektor.html",
+          "nimi": "Avalik sektor"
+        },
+        {
+          "vaade": "hanked",
+          "fail": "hanked.html",
+          "nimi": "Riigihanked",
+          "ka": [
+            "hanked-naited.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voimalus",
+      "fail": "kus-on-voimalus.html",
+      "menuu": "Kus on võimalus?",
+      "koht": "menüü",
+      "vanem": "avaleht",
+      "kusimused": "–",
+      "olek": "kavas",
+      "kusimus": "Mis suunda võtta, kui tehisaru muudab minu tööd: samas ametis edasi, teine amet või oma ettevõte?",
+      "h1": "Kolm suunda: samas ametis edasi, teine amet või valdkond, oma ettevõte",
+      "osad": "Kavas: kolm suunda, igaühe juures andmed ja mida need ei näita."
+    },
+    {
+      "id": "reeglid",
+      "fail": "tehisaru-maarus.html",
+      "menuu": "Mida riik ja EL otsustavad?",
+      "koht": "menüü",
+      "vanem": "avaleht",
+      "kusimused": "K9, K10",
+      "olek": "valmis",
+      "kusimus": "Millal ELi tehisaru määruse osad kehtima hakkavad?",
+      "h1": "Suure riskiga kasutuse reeglid värbamises ja hariduses kehtivad alates **2.12.2027** ¦ ELi tehisaru määrus kehtib üldiselt alates 2.08.2026.",
+      "osad": "Üks leht: ELi tehisaru määruse tähtajad; Eesti otsused ja tähtajad igapäevasest uudistekogumisest; teiste riikide tehisarustrateegiad ja sihid (ainult tabel, sihte ei võrrelda). Sihid on oma teema juures (Inimesed, Ettevõtted, Hanked)."
+    },
+    {
+      "id": "too",
+      "fail": "too.html",
+      "menuu": "Töö",
+      "koht": "„Mis muutub?“ ja „Kes mida teeb?“ all",
+      "vanem": "avaleht",
+      "kusimused": "K6, K7",
+      "olek": "valmis",
+      "kusimus": "Milliseid töid tehisaru mõjutab ja mida tõendid tegelikult ütlevad?",
+      "h1": "**Tehisaru muudab Eestis juba tööd**: pool hõivatutest (49,2%) kasutab seda ¦ See on tööalane kasutus 2026. aastal; aasta varem oli 33,1%; Statistikaamet võrdleb aastaid ise. Eesti statistika ei näita veel, mitu koondamist on tehisaru põhjustanud.",
+      "osad": "Kolm alamlehte: Tööturg ja uuringud (tahvel kuue Eesti küsimusega, töötus kuu kaupa, koondamised, hõive avatuse astme järgi; üksikasjad kokkupandult: kus on tõendeid, teised tööturu andmed, uuringud mujal ja Eestis, avatud ametid); Arendajate tööriistad (agendid, käsurea tööriistad, tööriistad staaži järgi ja arenduskeskkonnad maailmas); Kirjandus (publikatsioonide kataloog).",
+      "alamlehed": [
+        {
+          "fail": "too.html",
+          "nimi": "Tööturg ja uuringud",
+          "jaotised": [
+            "tahvel",
+            "tootus",
+            "koondamised",
+            "astmed",
+            "ettevotlus",
+            "uksikasjad"
+          ]
+        },
+        {
+          "fail": "too-minu-amet.html",
+          "nimi": "Minu amet",
+          "lead": "Kirjuta allpool oma ameti nimi: näed ILO hinnangut, töötajate arvu, ametirühma hõive muutust ja koondajaid.",
+          "jaotised": [
+            "ma-vali",
+            "ma-ryhmad",
+            "ma-uksikasjad"
+          ]
+        },
+        {
+          "fail": "too-toovahendid.html",
+          "nimi": "Arendajad ja IT",
+          "lead": "Leht näitab, mis IT-arendajate töövahendites kasvab ja mis taandub: agendid, tehisaru vestlusaknad ja koodiredaktorid. Kes töötab IT-s, otsib uut tööd või õpib ümber, näeb siit, milliseid tööriistu tööl päriselt kasutatakse.",
+          "jaotised": [
+            "tv-tahvel",
+            "tv-ajastud",
+            "tv-agendid",
+            "tv-too-sisu",
+            "tv-kogemus",
+            "tv-ide",
+            "tv-uksikasjad"
+          ]
+        },
+        {
+          "fail": "too-kirjandus.html",
+          "nimi": "Kirjandus",
+          "h1": "Mida maailmas ja Eestis tehisarust ja tööst kirjutatakse",
+          "jaotised": [
+            "uuritakse"
+          ],
+          "jalus": true
+        }
+      ],
+      "teema": "uudised"
+    },
+    {
       "id": "kas-tosi",
       "fail": "kas-see-on-tosi.html",
-      "menuu": "Usaldus",
-      "koht": "menüü",
+      "menuu": "Kas see on tõsi?",
+      "koht": "„Mis muutub?“ all",
       "vanem": "avaleht",
       "kusimused": "K12, K13",
       "olek": "valmis",
@@ -250,6 +235,79 @@
           "jaotised": [
             "lahknevused",
             "varskus"
+          ],
+          "jalus": true
+        }
+      ],
+      "teema": "uudised"
+    },
+    {
+      "id": "inimesed",
+      "fail": "inimesed.html",
+      "menuu": "Inimesed",
+      "koht": "„Kes mida teeb?“ all",
+      "vanem": "avaleht",
+      "kusimused": "K1–K3",
+      "olek": "valmis",
+      "kusimus": "Kui paljud Eesti inimesed tehisaru kasutavad ja kas neil on oskusi?",
+      "h1": "Eestis kasutab tehisaru **{inimeste-tehisaru-kasutus|EE|uusim|p1}% 16–74-aastastest**",
+      "osad": "Üks leht: kus on Eesti ELis (kasutus, tööl); kas oskused on olemas (digioskused, ELi siht 80%); kui paljusid takistab oskuste puudus; uuringud, väited, reeglid, allikad.",
+      "teema": "kes"
+    },
+    {
+      "id": "ettevotted",
+      "fail": "ettevotted.html",
+      "menuu": "Ettevõtted",
+      "koht": "„Kes mida teeb?“ all",
+      "vanem": "avaleht",
+      "kusimused": "K4, K5",
+      "olek": "valmis",
+      "kusimus": "Kui suur osa ettevõtetest kasutab tehisaru ja kus on Eesti ELi riikide seas?",
+      "h1": "{ettevotete-tehisaru-kasutus|EE|uusim|a}. aastal kasutas tehisaru **{ettevotete-tehisaru-kasutus|EE|uusim|p0}% vähemalt 10 hõivatuga Eesti ettevõtetest** ¦ ELi võrdluses ({ettevotete-tehisaru-kasutus|EE|uusim:alus|a}) oli Eesti keskmisest ees, Soomest, Rootsist ja Taanist taga.",
+      "osad": "Üks leht: kus on Eesti ELis; mida firmad töötajatele lubavad; kas tasub (uuringud ja tootlikkus); kui digitaalsed on VKEd ja T&A; Põhjamaade võrdlus; Arenguseire soovitused; väited, reeglid, allikad.",
+      "teema": "kes"
+    },
+    {
+      "id": "avalik-sektor",
+      "fail": "avalik-sektor.html",
+      "menuu": "Avalik sektor",
+      "koht": "„Kes mida teeb?“ all",
+      "vanem": "avaleht",
+      "kusimused": "K8",
+      "olek": "valmis",
+      "kusimus": "Kuidas riik tehisaru kasutab, mida ta ostab ja millised reeglid kehtivad?",
+      "h1": "Iga neljas avaliku sektori uuendaja kasutas **generatiivset tehisaru** ¦ uuendustest jõuab laiendamiseni vaid kolmandik.",
+      "osad": "Töölaud (17.11.2026): tahvel kuue küsimusega, uuenduse teekond (OECD etapid ja hindamine), 48 asutuse tehisaru kord (Riigikontroll) ja oskussoovid; üksikasjad kokkupandult: OECD avalik raport (doi 10.1787/c2c09a06-en), ametnike juhendid, uuringud, reeglid, allikad. Hanked on oma menüüpunkt.",
+      "teema": "kes"
+    },
+    {
+      "id": "hanked",
+      "fail": "hanked.html",
+      "menuu": "Riigihanked",
+      "koht": "„Kes mida teeb?“ all",
+      "vanem": "avaleht",
+      "kusimused": "K8",
+      "olek": "valmis",
+      "kusimus": "Mida riik tehisaru ja andmete kohta hangib ja kust leida häid näiteid?",
+      "h1": "Tehisaru- ja andmehanked on **umbes 1% riigihangetest** ¦ kvaliteeti hinnatakse neis sagedamini kui teistes IT-hangetes.",
+      "osad": "Tahvel kuue küsimusega; kuidas hangitakse (kolm näitajat kolmes rühmas); head näited (kolm tingimust ja teadmata osa); kokkupandult aastad, innovatsioonimärk, hankijad, litsentsid, täpsus, reeglid ja allikad; otsitav loend headest näidetest",
+      "teema": "kes",
+      "alamlehed": [
+        {
+          "fail": "hanked.html",
+          "nimi": "Hanked",
+          "jaotised": [
+            "tahvel",
+            "kuidas",
+            "naited-kokku",
+            "uksikasjad"
+          ]
+        },
+        {
+          "fail": "hanked-naited.html",
+          "nimi": "Hangete näited",
+          "jaotised": [
+            "naited"
           ]
         }
       ]
@@ -287,7 +345,7 @@
       "kusimused": "–",
       "olek": "valmis",
       "kusimus": "Mis vaated saidil on ja mis on iga vaate vastus?",
-      "h1": "Saidil on **kaheksa teemat**, avaleht ja „Kuidas lugeda“ ¦ iga vaade vastab ühele lugeja küsimusele.",
+      "h1": "Saidil on **neli küsimust**, avaleht ja „Kuidas lugeda“ ¦ iga vaade vastab ühele lugeja küsimusele.",
       "osad": "Kõik vaated, nende lugeja küsimus ja peamine vastus ühes tabelis"
     }
   ]

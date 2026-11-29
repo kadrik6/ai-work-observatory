@@ -232,7 +232,7 @@ def tahvel(A, vaated, d, vaite_teema, tootus_el_koht):
   <thead><tr><th scope="col">Teema</th><th scope="col">Praegu<small>mõõdetud</small></th><th scope="col">Kulg</th><th scope="col">Muutus</th><th scope="col">Koht ELis</th><th scope="col">Väited<small>meedias, kontrollitud</small></th><th scope="col">Siht ja reeglid<small>eesmärk, mitte tulemus</small></th><th scope="col">Värskus</th></tr></thead>
   <tbody>{"".join(laud)}</tbody></table></div>
   <div class="tv-tel"><div class="tv-pea" aria-hidden="true"><span>Teema</span><span>Praegu</span><span>Kulg</span><span>Koht</span></div>{"".join(tel)}</div>
-  <p class="ps tv-riik"><b>Riik ja Eesti.</b> {" ".join(f'{menuu(tid, nimi)}: {e(arv)} {e(sel)}.' for tid, nimi, _a, arv, sel, *_r in riik_r)}</p>
+  <p class="ps tv-riik"><b>Riik.</b> {" ".join(f'{menuu(tid, nimi)}: {e(arv)} {e(sel)}.' for tid, nimi, _a, arv, sel, *_r in riik_r)}</p>
   <p class="allikas">Värske: allikas on avaldatud kuni {VARSKE_PAEVI} päeva enne uusimat allikat ({kp(viimane)}). Iga numbri allikas on teema lehel numbri juures.</p>
 </section>"""
     return sec, R
@@ -382,7 +382,7 @@ def aja_jaotis(A, tulevad, tana, vaated, numbrilause):
   <p class="ps">{link(vaated, "reeglid", "Kõik tähtajad ja reeglid →", "tahtajad")}</p></div></div>
   <details class="tv-kokku"><summary>Kahe kuu kokkuvõte: koondamised, numbrid ja väited</summary>
   <ul class="tv-kl">{li1}</ul>
-  <p class="allikas">Koondamise seos tehisaruga: ettevõte nimetab põhjusena tehisaru või koondab ametikohti, mis on ILO 2025 hinnangul tehisarule kõige avatumad. Avatud ametid ei tõenda, et tehisaru oli põhjus. Koondamisteated on uudistest kogutud, nimekiri pole täielik. Kogu loend: {link(vaated, "kas-tosi", "Usaldus › Värskus", "muutused")}.</p>
+  <p class="allikas">Koondamise seos tehisaruga: ettevõte nimetab põhjusena tehisaru või koondab ametikohti, mis on ILO 2025 hinnangul tehisarule kõige avatumad. Avatud ametid ei tõenda, et tehisaru oli põhjus. Koondamisteated on uudistest kogutud, nimekiri pole täielik. Kogu loend: {link(vaated, "kas-tosi", "Lahknevused ja värskus", "muutused")}.</p>
   </details>
   <p class="allikas">„Mis viimati juhtus“ näitab viimase {VIIMATI_PAEVI} päeva suuri uudiseid ja uusi numbreid, igast rühmast (uus number, töö, riik, maailm) kuni kaks. Sama lugu on loendis üks kord.</p>
 </section>"""

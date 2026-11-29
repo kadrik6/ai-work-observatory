@@ -778,8 +778,13 @@ def ettevotted(A, vaade, vaated=None):
          tm.teema_lopp("", t_vaited, t_reeglid, t_allikad)),
     ])
     # Kleepuvas reas on üks link küsimuse kohta; kokkupandud plokk avaneb, kui ankur on selle sees (sait.js avaAnkur).
+    # Uus ülesehitus (Kadri 30.11.2026): rühmalehe kolm küsimust (mis aastaga muutus, milleks kasutatakse, mis takistab)
+    # on tahvli järel nähtaval; ELi koht, Põhjamaad ja uuringud jäävad nende alla.
+    import kes_mida_teeb
+    ryhmaplokid = kes_mida_teeb.ettevotete_plokid(A) if A.get("ryhmad") else []
     return jaga(A, vaade, lead, [], [
         ("tahvel", [("tahvel", "Ülevaade")], sec_tahvel),
+        *ryhmaplokid,
         ("pohjamaad", [("pohjamaad", "Põhjamaad")], _pohjamaad(A)),
         ("uksikasjad", [("andmed", "Kus ELis?"), ("ligipaas", "Mida firmad lubavad?"), ("kasu", "Kas tasub?"), ("voimekus", "Võimekus"),
                         ("t-vaited", "Väited"), ("t-allikad", "Allikad")], uks),
@@ -815,7 +820,8 @@ import lehed_teemad as _t  # noqa: E402
 import lehed_usaldus as _u  # noqa: E402
 import lehed_ulevaade as _o  # noqa: E402
 import lehed_uudised as _n  # noqa: E402
+import kes_mida_teeb as _k  # noqa: E402
 
 EHITAJAD = {"avaleht": _o.avaleht, "inimesed": _t.inimesed, "ettevotted": ettevotted, "too": _t.too,
             "avalik-sektor": _t.avalik_sektor, "reeglid": _t.reeglid, "kas-tosi": _u.kas_tosi, "kuidas": _u.kuidas, "saidist": _u.saidist,
-            "hanked": _n.hanked, "uudised": _n.uudised}
+            "hanked": _n.hanked, "uudised": _n.uudised, "kes": _k.kes}

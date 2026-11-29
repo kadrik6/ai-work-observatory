@@ -2192,3 +2192,33 @@ html[data-t] main[data-teema="uudised"] > .pea + .lehel-rida { margin-top: 6px; 
   .ik-ms { grid-column: 1 / -1; grid-row: 3; flex-wrap: wrap; margin-top: 2px; }
   .ik-veel > summary { min-height: 44px; display: flex; align-items: center; }
 }
+
+/* Kes mida teeb? (uus ülesehitus 30.11.2026): pika nimega read ja kolm märki ühel teljel (Eesti, EL, Soome) */
+.kmt .rida, .kmt .telg { grid-template-columns: 15em minmax(0, 1fr) 3.4em; column-gap: 14px; }
+.kmt.hantlid .rida, .kmt.hantlid .telg { grid-template-columns: 15em minmax(0, 1fr) 6.6em; }
+.kmt .rida { padding: 5px 0; }
+.kmt .rida .n { white-space: normal; text-align: left; color: var(--ink); overflow: visible; }
+.kmt .rida .n small { display: block; font-size: 13.6px; line-height: 1.3; font-weight: 400; color: var(--ink-3); }
+.kmt:not(.lihtne):not(.hantlid) .rida .rada { height: 18px; }
+.kmt:not(.lihtne):not(.hantlid) .rada::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: var(--border); }
+.kmt-vahe { position: absolute; top: 8px; height: 2px; background: var(--mark-ctx); }
+.kmt .tapp.ee, .kmt-leg .tapp.ee { background: var(--mark-signal); z-index: 2; }
+.kmt .tapp.fi, .kmt-leg .tapp.fi { background: var(--surface); border: 2px solid var(--mark-ctx); z-index: 1; }
+.kmt-el { position: absolute; top: 1px; height: 16px; width: 3px; margin-left: -1.5px; background: var(--context-strong); z-index: 1; }
+.kmt:not(.lihtne):not(.hantlid) .rida .v { color: var(--signal); font-weight: 700; }
+.kmt-leg { flex-wrap: wrap; gap: 6px 20px; }
+.kmt-leg span { display: inline-flex; align-items: center; gap: 7px; }
+.margis.kmt-leg i.tapp, .margis.kmt-leg i.kmt-el { position: static; margin: 0; display: inline-block; }
+.margis.kmt-leg i.tapp { width: 12px; height: 12px; border-radius: 50%; }
+.margis.kmt-leg i.tapp.ee { border: 0; }
+.margis.kmt-leg i.kmt-el { height: 14px; width: 3px; border: 0; background: var(--context-strong); }
+.kmt-piir { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; max-width: 80ch; font-size: 16px; line-height: 1.5; }
+@media (max-width: 720px) {
+  .kmt .rida, .kmt.hantlid .rida { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
+  .kmt .rida .n { grid-column: 1 / -1; }
+  .kmt .telg, .kmt.hantlid .telg { grid-template-columns: minmax(0, 1fr) 3.4em; }
+  .kmt.hantlid .telg { grid-template-columns: minmax(0, 1fr) 6.6em; }
+  .kmt .telg > span:first-child { display: none; }
+  .kmt .rida .v { min-width: 3.4em; }
+  .kmt.hantlid .rida .v { min-width: 6.6em; }
+}

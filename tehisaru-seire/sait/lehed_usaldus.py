@@ -138,8 +138,9 @@ def kas_tosi(A, vaade, vaated=None):
                   "Seire uudiste kontroll"),
     )
     # Kadri 11.11.2026 (ülesehituse kontroll E): menüüpunkt „Usaldus“ avab selle lehe, seega ütleb lead, mida osa tervikuna näitab
-    lead = (f"Usaldus kontrollib kolme asja: kas väide vastab allikale ({sonaga(n)} väidet), kus Eurostat ja Statistikaamet "
-            f"annavad eri numbri ja kui värsked on numbrid. Väited on kontrollitud algallika järgi ühel skaalal.")
+    # Uus ülesehitus 30.11.2026: leht on „Mis muutub?“ all nimega „Kas see on tõsi?“; lahknevused ja värskus on jaluses
+    lead = (f"Siin on {sonaga(n)} meedias liikunud väidet, igaüks kontrollitud algallika järgi ühel skaalal. "
+            f"Kus Eurostat ja Statistikaamet annavad eri numbri ja kui värsked on numbrid, näitab leht „Lahknevused ja värskus“.")
     # Usaldus (Kadri 6.11.2026 22:27): väited, lahknevused ja värskus on üks teema kolmel alamlehel
     return jaga(A, vaade, lead, [], [
         ("vaited", [("vaited", "Väited")], sec_v),
@@ -484,9 +485,9 @@ def _uuenemine(A):
         ("Publikatsioonid (Töö)", "ise, esmaspäeviti (OpenAlex)", d((P or {}).get("meta", {}).get("aeg", "")), "Mitte midagi."),
         ("Uuringute leiud ja kokkuvõtted (Töö)", "otsing ja mustand ise, iga päev; saidile pärast kinnitust", d(viim_uuring),
          f"Mustandi kinnitamine (leid ja arvud allika kokkuvõttest). {_ootab(Oo.get('uuringud'))}"),
-        ("Väited (Usaldus › Väited)", "uudistest ise, kontroll algallika vastu; saidile pärast kinnitust", d(viim_vaide),
+        ("Väited (Mis muutub? › Kas see on tõsi?)", "uudistest ise, kontroll algallika vastu; saidile pärast kinnitust", d(viim_vaide),
          f"Hinnangu kinnitamine. {_ootab(Oo.get('vaited'))}"),
-        ("Lahknevused (Usaldus › Lahknevused)", "ise, kui allikad annavad sama asja kohta eri numbri", d(A.get("uuendatud", "")),
+        ("Lahknevused (jaluses: Lahknevused ja värskus)", "ise, kui allikad annavad sama asja kohta eri numbri", d(A.get("uuendatud", "")),
          "Põhjuse selgitamine allikaga."),
         ("OECD avaliku sektori raport", "uue väljaande otsing ise, iga päev", d(Ov.get("kontrollitud", "")),
          (f"Leitud uus väljaanne „{Ov['uued'][0]['pealkiri']}“ ({kp(Ov['uued'][0]['kuupaev'])}): numbrid tuleb üle kanda."
@@ -513,7 +514,7 @@ SAIDIST_LUGEJAD = [  # (kes, mida otsib, [(vaate id, lingi tekst, ankur)])
     ("Ametnik või otsustaja", "kus Eesti on ELi skaalal, mida riik hangib ja millal määruse nõuded kehtima hakkavad",
      [("avalik-sektor", "Avalik sektor", ""), ("hanked", "Hanked", ""), ("reeglid", "Tehisaru määrus", "")]),
     ("Ajakirjanik", "kas meedias liikuv väide vastab allikale ja kas allikad räägivad sama",
-     [("kas-tosi", "Usaldus", "")]),
+     [("kas-tosi", "Kas see on tõsi?", "")]),
     ("Uurija või analüütik", "mida uuringud tööturu kohta tegelikult näitavad ja kuidas numbreid võrrelda",
      [("too", "Töö", ""), ("kuidas", "Kuidas lugeda", "")]),
 ]
@@ -542,7 +543,7 @@ def saidist(A, vaade, vaated):
 </section>
 <section class="jaotis" id="teemad" aria-labelledby="h-teemad">
   <header>
-    <h2 id="h-teemad">Saidil on <b>{ARVSONAD.get(len(teemad), len(teemad))} teemat</b>; iga teema vastab ühele küsimusele</h2>
+    <h2 id="h-teemad">Saidil on <b>{ARVSONAD.get(len(teemad), len(teemad))} vaadet</b>; iga vaade vastab ühele küsimusele</h2>
     <p class="alam">Pealkiri on sama, mis teema lehel, ja selle numbrid tulevad andmetest.</p>
   </header>
   {tabel(["Teema", "Küsimus", "Vastus praegu"], t_read, numbrid=[], piir=True, pealdis="Saidi teemad")}
@@ -560,7 +561,7 @@ def saidist(A, vaade, vaated):
   <header><h2 id="h-kuidas-tootab">Sait <b>uueneb ise</b> ¦ uued uuringud ja väited lähevad lehele alles pärast inimese kinnitust</h2></header>
   <ul class="loend">
     <li>Statistika, uudised, koondamised, tööpakkumised ja hanked tulevad allikatest automaatselt. Mis ja kui tihti uueneb: {link(vaated, "kuidas", "Mis uueneb ise", "uuendused")}.</li>
-    <li>Kui kaks allikat annavad sama asja kohta eri numbri, jääb lahknevus nähtavale ja seda ei peideta: {link(vaated, "kas-tosi", "Usaldus")}.</li>
+    <li>Kui kaks allikat annavad sama asja kohta eri numbri, jääb lahknevus nähtavale ja seda ei peideta: {link(vaated, "kas-tosi", "Lahknevused ja värskus", "lahknevused")}.</li>
     <li>Tehisaru- ja andmehanked märgistab keelemudel; märgistust on võrreldud käsitsi pimeülevaatusega ja tulemus on hangete lehel.</li>
   </ul>
 </section>

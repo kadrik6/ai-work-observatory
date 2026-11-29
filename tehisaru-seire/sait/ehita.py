@@ -174,6 +174,9 @@ def ehita(valjund=VALJUND, A=None):
         if v["id"] == "avaleht":  # „Täna“ (Kadri 27.11.2026): pealkiri arvutatakse andmetest ja kontrollitakse
             from avaleht_tehniline import h1 as tana_h1  # Kadri 29.11.2026: avaleht tehnilisele lugejale
             v["h1"] = tana_h1(A)
+        if v["id"] == "kes":  # „Kes mida teeb?“ (30.11.2026): pealkirja numbrid tulevad failist sisu/ryhmad.csv
+            from kes_mida_teeb import h1 as kes_h1
+            v["h1"] = kes_h1(A)
         taida(v["h1"], A)  # iga h1 mall peab olema täidetav, ka ehitamata vaatel
     valjund = Path(valjund)
     valjund.mkdir(parents=True, exist_ok=True)

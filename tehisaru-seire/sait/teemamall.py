@@ -76,7 +76,7 @@ def vaidete_plokk(A, vaated, tid, teema_jargi, n=3):
     return f"""<section class="pn" id="t-vaited" aria-labelledby="h-t-vaited">
   <h2 id="h-t-vaited">{kys("Mida meedias väidetakse?", f"{len(vv)} kontrollitud, " + (f"{muud} ütleb muud kui allikas" if muud else "ükski ei ütle muud kui allikas"))}</h2>
   <ul class="t-vaited">{read}</ul>
-  <p class="lingid">{link(vaated, "kas-tosi", "Kõik väited ja hinnangute selgitus (Usaldus)")}</p>
+  <p class="lingid">{link(vaated, "kas-tosi", "Kõik väited ja hinnangute selgitus")}</p>
 </section>"""
 
 
