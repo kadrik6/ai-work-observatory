@@ -1054,7 +1054,7 @@ def test_neli_vaiteparandust_8_11(sait):
     assert h1("too.html").startswith("Tehisaru muudab Eestis juba tööd")
     hanked = _jaotis(sait["hanked.html"], "tahvel")  # 19.11.2026: hangete arv on tahvli esimesel real
     avaleht = tekst(_jaotis(sait["index.html"], "teemad").split('class="ps tv-riik"')[1].split("</p>")[0])
-    assert re.search(r"Hanked (\d+) ", avaleht).group(1) == re.search(r'class="vt-n"[^>]*>umbes (\d+)<', hanked).group(1)
+    assert re.search(r"Hanked: (\d+) ", avaleht).group(1) == re.search(r'class="vt-n"[^>]*>umbes (\d+)<', hanked).group(1)
     assert "jaan" not in avaleht
 
 
@@ -1928,7 +1928,7 @@ def test_uudiste_ulaosas_on_nadala_tahtsamad(A, sait):
     assert kp_ == sorted(kp_, reverse=True) and len(kp_) == len(set(re.findall(r'<li><time datetime="[\d-]+">[^<]*</time><span class="vj-g">[^<]*</span><span>([^<]+)', j)))
     O = A["uudiste_olek"]
     nadal = (datetime.datetime.fromisoformat(O["viimane_kontroll"]).date() - datetime.timedelta(days=6)).isoformat()
-    assert all(k >= nadal for k in kp_) and "allikat vastas" in j
+    assert all(k >= nadal for k in kp_) and re.search(r"vastasid kõik \d+ allikat|vastas \d+ allikat \d+-st", j)
 
 
 def test_valislingid_avanevad_uues_vahelehes(sait):
@@ -3007,3 +3007,19 @@ def test_too_reeglid_nahtaval_ja_menuus_kordusi_pole(sait):
         for blk in re.findall(r'<div class="mega-t">(.*?)</div>', m.group(0), re.S):
             hrefid = re.findall(r'<a href="([^"]+)"', blk)
             assert len(hrefid) == len(set(hrefid)), (f, hrefid)
+
+
+def test_keeletoimetus_29_11(sait):
+    """Kadri 29.11.2026: „nägin pealehel halba eesti keele kasutust“. Need vead ei tohi tagasi tulla."""
+    avaleht = tekst(sait["index.html"])
+    koik = " ".join(tekst(h) for h in sait.values())
+    # vale väljend („jääb maha“) ja inglispärane „kõrgelt avatud“ (highly exposed)
+    assert "jõuab muutusest maha" not in koik and "kõrgelt avatud" not in koik
+    assert "Ametite statistika jääb muutustest maha" in avaleht
+    # väidete arv ei ütle „kõik vastavad allikale“, kui väited vajavad täpsustust
+    assert "kõik vastavad allikale" not in avaleht or "vajab täpsustust" not in avaleht.split("kõik vastavad allikale")[0][-200:]
+    assert "tehisaru: kaudne" not in koik and "tehisaru: pole põhjus" not in koik
+    # neljakohaline arv tekstis ei ole liigendatud (R36): ettevõtluse plokk
+    ev = tekst(sait["too.html"].split('id="ettevotlus"')[1].split("</section>")[0])
+    assert not re.search(r"(?<![\d \xa0 ])\d[ \xa0 ]\d{3}(?![\d \xa0 ])", ev.replace(" (", "(")), ev
+    assert "firma" not in ev

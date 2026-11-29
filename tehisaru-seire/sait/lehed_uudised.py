@@ -254,16 +254,28 @@ def uudised(A, vaade, vaated=None):
             continue
         nahtud.add(r.get("ettevote") or r["pealkiri"])
         nadala.append(r)
+
+    def lisa(r):
+        """Keeletoimetus 29.11.2026: märkus ei korda pealkirja ega katke sõna keskelt."""
+        t = r.get("arv_tekst") or ""
+        if not t or t.lower().startswith("jätkulugu"):
+            return ""
+        pk = _eesti_pealkiri(r).rstrip(".")
+        if t.lower().startswith(pk.lower()):
+            t = t[len(pk):].strip(" .;:()")
+        if len(t) > 140:
+            t = t[:139].rsplit(" ", 1)[0].rstrip(",;:(") + "…"
+        return " · " + e(t) if t else ""
     li = "".join(
         f'<li><time datetime="{r["kuupaev"]}">{kp(r["kuupaev"])}</time><span class="vj-g">{"Eesti" if r["piirkond"] == "EE" else "Maailm"}</span>'
         f'<span>{e(_eesti_pealkiri(r).rstrip("."))}.<small><a href="{e(r["url"])}" rel="noopener">{e(r["allikas"])}</a>'
-        f'{" · " + e(r["arv_tekst"][:140]) if r.get("arv_tekst") and not r["arv_tekst"].lower().startswith("jätkulugu") else ""}</small></span></li>'
+        f'{lisa(r)}</small></span></li>'
         for r in nadala)
     sec_nadal = f"""
 <section class="pn sp12" id="nadala-tahtsamad" aria-labelledby="h-nadala-tahtsamad">
   <div class="pn-h"><h2 id="h-nadala-tahtsamad"><span class="kys">Mis oli nädala tähtsam?</span> <b>{"Üks suur uudis" if len(nadala) == 1 else f"{sonaga(len(nadala)).capitalize()} suurt uudist" if nadala else "Suuri uudiseid pole"} seitsme päevaga</b></h2></div>
   {f'<ol class="vj">{li}</ol>' if li else '<p class="ps">Seitsme päeva jooksul suuri uudiseid pole. Kõik uudised on allpool.</p>'}
-  <p class="ps u-arvud">Suur uudis: riigi otsus, ametlik statistika või üle 50 koondatu. Kokku Eesti uudiseid {len(ee)} (+{uusi(ee)} nädalaga), maailma uudiseid ja uuringuid {len(m)} (+{uusi(m)}), arvamuslugusid {arvamusi}. Viimane kontroll {vk.day}.{vk.month:02d} kell {vk:%H.%M}, {korras}/{len(O["allikad"])} allikat vastas.</p>
+  <p class="ps u-arvud">Suur uudis: riigi otsus, ametlik statistika või üle 50 koondatu. Kokku on Eesti uudiseid {len(ee)} (nädalaga +{uusi(ee)}), maailma uudiseid ja uuringuid {len(m)} (+{uusi(m)}) ja arvamuslugusid {arvamusi}. Viimati kontrolliti {kp(viimane[:10])} kell {vk:%H.%M}; {f"vastasid kõik {korras} allikat" if korras == len(O["allikad"]) else f"vastas {korras} allikat {len(O['allikad'])}-st"}.</p>
 </section>"""
     lead = "Arvamus ei ole tõend."
 
@@ -949,7 +961,7 @@ def palkamine(A):
     K = (A.get("koondamised") or {}).get("juhtumid") or []
     if not F or not K:
         return ""
-    from lehed_ulevaade import ROLL_NIMI, koondamise_arv
+    from lehed_ulevaade import ROLL_LAUSE, koondamise_arv
     jarjestus, read, selgitused = [], [], []
     K = sorted(K, key=lambda r: r["kuupaev"], reverse=True)
     for j in K:
@@ -968,7 +980,7 @@ def palkamine(A):
         js = [j for j in K if j["ettevote"] == f]
         arvud = "".join(
             f'<div class="pk-k" id="pk-{e(j["id"])}"><b>{e(koondamise_arv(j))}</b> <span class="pk-d">{j["kuupaev"][5:7]}.{j["kuupaev"][:4]}</span>'
-            f'<small>tehisaru: {e(ROLL_NIMI[j["roll"]])}</small>'
+            f'<small>{e(ROLL_LAUSE[j["roll"]])}</small>'
             + (f'<small>esimeses teates {e(koondamise_arv(j["arv_varem"]))}</small>' if j.get("arv_uuendus") else "") + '</div>' for j in js)
         pohjused = "".join(
             f'<div class="pk-k"><p>{e(terve_lause(j["pohjus"]))}</p><small>{a(j["url"], j["allikas"])}'
