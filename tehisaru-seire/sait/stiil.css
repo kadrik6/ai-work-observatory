@@ -653,6 +653,7 @@ h3.veerg { font-size: 13.5px; }
 .kr-aeg { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 4px; max-width: 780px; }  /* laiemal venib tulp tühjaks ja arv jääb nimest kaugele (Kadri 26.11.2026) */
 .kr-kuu { margin: 8px 0 0; padding-bottom: 3px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--ink); }
 .kr-kuu:first-child { margin-top: 0; }
+.kr-st { margin-left: 8px; font-weight: 400; color: var(--ink-2); }
 /* Nimi ühel real, kuupäev selle all (Kadri 26.11.2026). Laial ekraanil on nimeveerg nii lai, et pikk nimi ei murdu;
    kitsal on nimi ja kuupäev ühel real tulba kohal. */
 @media (min-width: 700px) {

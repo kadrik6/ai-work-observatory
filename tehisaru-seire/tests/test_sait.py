@@ -396,7 +396,7 @@ def test_avaleht_viis_vastust(A, sait):
     assert rida.count('class="tn-n"') == 3 and rida.count("aasta varem") == 3 and rida.count("<small>") == 3
     # metoodika on klõpsu taga, mitte lead'is
     lead = tekst(re.search(r'<p class="lead">(.*?)</p>', h, re.S).group(1))
-    assert "16–74" not in lead and "valimivea" not in lead and "ega näita veel, kas tööd on vähem" in lead
+    assert "16–74" not in lead and "valimivea" not in lead and ("ega näita veel, kas tööd on vähem" in lead or "pole selles veel sees" in lead)
     assert "Kuidas neid numbreid lugeda" in main and "valimivea piiri sisse" in main
     # ameti otsing avalehel: andmed on samad mis Minu ameti lehel ja tulemus viib sinna
     import json as _json
@@ -543,7 +543,7 @@ def test_iga_koondamine_on_tulbal_ja_tabelis_arvu_pohjuse_ja_lingiga(A, sait):
     kp_ = {r["id"]: r["kuupaev"] for r in A["koondamised"]["juhtumid"]}
     assert [kp_[k] for k in tulbad] == sorted(kp_.values(), reverse=True)
     vis = h[h.index('id="koondamised-visuaal"'):h.index('class="kr-leg"')]
-    kuud = re.findall(r'<p class="kr-kuu">(.*?)</p>', vis)
+    kuud = [re.sub(r' <span class="kr-st">.*?</span>', '', k) for k in re.findall(r'<p class="kr-kuu">(.*?)</p>', vis)]
     assert len(kuud) == len({v[:7] for v in kp_.values()}) == vis.count('class="kr-ribad"')
     assert kuud[0] == f'{komponendid.KUUD[int(max(kp_.values())[5:7]) - 1].capitalize()} {max(kp_.values())[:4]}'
     assert "uuemad üleval" in vis and "ei ole kõigi Eesti koondamiste loend" in vis
@@ -2555,9 +2555,16 @@ def test_too_uks_kusimus_uks_number(A, sait):
     rida = [r for r in _jaotis(h, "tahvel").split('<details class="vt-r">') if "Kas avatud ametites on tööd vähem?" in r]
     assert len(rida) == 1
     kokku, markus = rida[0].split("</summary>")
-    assert f'<span class="vt-n">{tt_.mt(D.ee_av)}</span>' in kokku and f"teistes ametites {tt_.mt(D.ee_mu)}" in tekst(kokku)
-    assert f"<b>{tt_.sona_vahe(D.ee_av - D.ee_mu)}</b>" in kokku
-    assert 'href="#astmed"' in markus and f"(aste 3–4) Eestis {tt_.mt(D.ee_k)}" in tekst(markus)
+    # Kadri 29.11.2026: kui koondamisteated tulid pärast statistika viimast päeva, ütleb rida seda ja statistika on märkuses
+    S = tt_.statistikast_valjas(D)
+    if S["korge"]:
+        assert "<b>Sügise koondamisi statistikas veel pole</b>" in kokku and "ulatuvad" in tekst(markus)
+        assert tt_.mt(D.ee_av) in tekst(markus) and tt_.mt(D.ee_mu) in tekst(markus) and 'href="#koondamised"' in markus
+        assert all(f in tekst(markus) for f in S["korge"]) and "pole selles veel sees" in tekst(h[h.find('id="h-astmed"'):][:1500])
+    else:
+        assert f'<span class="vt-n">{tt_.mt(D.ee_av)}</span>' in kokku and f"teistes ametites {tt_.mt(D.ee_mu)}" in tekst(kokku)
+        assert f"<b>{tt_.sona_vahe(D.ee_av - D.ee_mu)}</b>" in kokku
+        assert 'href="#astmed"' in markus and f"(aste 3–4) Eestis {tt_.mt(D.ee_k)}" in tekst(markus)
     h2 = tekst(re.search(r'<h2 id="h-astmed">(.*?)</h2>', h, re.S).group(1))
     assert tt_.mt(D.ee_av) in h2 and tt_.mt(D.ee_mu) in h2
     assert [tt_.sona_vahe(v) for v in (-6.0, -4.9, 0.0, 4.9, 5.0)] == ["Jah"] + ["Selget vahet ei ole"] * 3 + ["Ei, rohkem"]
@@ -3015,7 +3022,7 @@ def test_keeletoimetus_29_11(sait):
     koik = " ".join(tekst(h) for h in sait.values())
     # vale väljend („jääb maha“) ja inglispärane „kõrgelt avatud“ (highly exposed)
     assert "jõuab muutusest maha" not in koik and "kõrgelt avatud" not in koik
-    assert "Ametite statistika jääb muutustest maha" in avaleht
+    assert "Ametite statistika ulatub" in avaleht or "Ametite statistika jääb muutustest maha" in avaleht
     # väidete arv ei ütle „kõik vastavad allikale“, kui väited vajavad täpsustust
     assert "kõik vastavad allikale" not in avaleht or "vajab täpsustust" not in avaleht.split("kõik vastavad allikale")[0][-200:]
     assert "tehisaru: kaudne" not in koik and "tehisaru: pole põhjus" not in koik
@@ -3023,3 +3030,33 @@ def test_keeletoimetus_29_11(sait):
     ev = tekst(sait["too.html"].split('id="ettevotlus"')[1].split("</section>")[0])
     assert not re.search(r"(?<![\d \xa0 ])\d[ \xa0 ]\d{3}(?![\d \xa0 ])", ev.replace(" (", "(")), ev
     assert "firma" not in ev
+
+
+def test_statistikas_sees_voi_valjas(A, sait):
+    """Kadri 29.11.2026: „Oluline ongi eristada, et need koondamised suuremad, mis on olnud, kas need on statistikas sees või väljas
+    hetkel.“ Iga statistikal põhinev vastus ütleb oma viimase päeva ja seda, kas hilisemad koondamisteated on selles sees."""
+    import copy
+    import too_tahvel as tt_
+    D = tt_.Andmed(A)
+    S = tt_.statistikast_valjas(D)
+    lopp = S["U"]["kvartal"][1]
+    hiljem = [j for j in D.kj if j["kuupaev"][:10] > lopp.isoformat()]
+    assert len(S["valjas"]) == len(hiljem)
+    h = sait["too.html"]
+    plokk = tekst(h[h.find('id="koondamised-visuaal"'):][:6000])
+    if hiljem:
+        assert f"Ametirühmade statistika ulatub {tt_.lopuni(lopp)}; {len(hiljem)} " in plokk and "pole veel statistikas" in plokk
+        assert "pole selles veel sees" in tekst(sait["index.html"])
+        toot = [r for r in _jaotis(h, "tahvel").split('<details class="vt-r">') if "Kas töötus kasvab?" in r]
+        assert len(toot) == 1 and "pole neis veel sees" in tekst(toot[0])
+    # Kuu enne statistika viimast päeva ei saa märget, sest töö lõpeb alles 15–90 päeva pärast teadet
+    from komponendid import KUUD
+    for k in re.findall(r'<p class="kr-kuu">(.*?)</p>', h, re.S):
+        kuu, aasta = tekst(k).split()[:2]
+        assert ("pole veel statistikas" in k) == (int(aasta) * 12 + KUUD.index(kuu.lower()) > lopp.year * 12 + lopp.month - 1)
+    # Kui kõik teated on statistikas sees, tuleb vana vastus tagasi
+    A2 = copy.deepcopy(A)
+    for j in A2["koondamised"]["juhtumid"]:
+        j["kuupaev"] = "2026-01-15"
+    S2 = tt_.statistikast_valjas(tt_.Andmed(A2))
+    assert not S2["valjas"] and not S2["korge"] and tt_.tootus_valjas(tt_.Andmed(A2)) == ""
