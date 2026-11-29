@@ -1,13 +1,13 @@
 {
 "kirjeldus": "Tehisaru- ja andmetööde kuulutused CV.ee-s. Kolm rühma: ai_amet = pealkirjas on tehisaru (AI, ML, LLM, tehisintellekt, masinõpe, andmeteadlane jne); andmeamet = pealkirjas on andmed, data, BI, analytics, statistik või andmebaas; ai_oskus = muu amet, mille kuulutuse tekst mainib tehisaru või tehisaru tööriistu; ai_firma_noue = muu amet, kus tehisaru on ainult tööandja ühises lauses (sama lõik vähemalt kolmes selle firma kuulutuses, nt firma üldnõue). Rühmad ei kattu. Märksõnapõhine liigitus, mitte käsitsi kontrollitud.",
 "allikas": "CV.ee avalik otsing (https://www.cv.ee/et/search), kõik kuulutused",
-"uuendatud": "2026-11-28T07:28+02:00",
-"kuulutusi_kokku": 3347,
-"portaali_kokku": 3347,
+"uuendatud": "2026-11-29T07:27+02:00",
+"kuulutusi_kokku": 3308,
+"portaali_kokku": 3308,
 "uus_tahendab": "kuulutus, mida eelmisel kontrollil polnud",
 "ruhmad": {
 "ai_amet": {
-"arv": 19,
+"arv": 17,
 "uusi": 0,
 "tooandjad": [
 {
@@ -31,10 +31,6 @@
 "arv": 1
 },
 {
-"nimi": "Colliers International",
-"arv": 1
-},
-{
 "nimi": "Inbank",
 "arv": 1
 },
@@ -51,10 +47,6 @@
 "arv": 1
 },
 {
-"nimi": "Töötukassa vahendatud pakkumised",
-"arv": 1
-},
-{
 "nimi": "TalTech (Tallinna Tehnikaülikool)",
 "arv": 1
 },
@@ -66,7 +58,7 @@
 "maakonnad": [
 {
 "nimi": "Harjumaa",
-"arv": 13
+"arv": 11
 },
 {
 "nimi": "Eesti (täpsustamata)",
@@ -80,7 +72,7 @@
 },
 "andmeamet": {
 "arv": 35,
-"uusi": 3,
+"uusi": 0,
 "tooandjad": [
 {
 "nimi": "Bolt",
@@ -160,7 +152,7 @@
 },
 "ai_oskus": {
 "arv": 70,
-"uusi": 1,
+"uusi": 0,
 "tooandjad": [
 {
 "nimi": "Bolt",
@@ -260,7 +252,7 @@
 },
 "ai_firma_noue": {
 "arv": 44,
-"uusi": 1,
+"uusi": 0,
 "tooandjad": [
 {
 "nimi": "Bolt",
@@ -285,7 +277,7 @@
 "kaugtoo": "HYBRID",
 "avaldatud": "2026-11-27",
 "url": "https://www.cv.ee/et/vacancy/1686251",
-"uus": true,
+"uus": false,
 "valdkonnad": [
 "Infotehnoloogia",
 "Pangandus / kindlustus"
@@ -300,7 +292,7 @@
 "kaugtoo": "HYBRID",
 "avaldatud": "2026-11-27",
 "url": "https://www.cv.ee/et/vacancy/1686222",
-"uus": true,
+"uus": false,
 "valdkonnad": [
 "Infotehnoloogia"
 ]
@@ -314,7 +306,7 @@
 "kaugtoo": "ON_SITE",
 "avaldatud": "2026-11-27",
 "url": "https://www.cv.ee/et/vacancy/1686202",
-"uus": true,
+"uus": false,
 "valdkonnad": [
 "Avalik sektor",
 "Infotehnoloogia"
@@ -805,7 +797,7 @@
 "kaugtoo": "ON_SITE",
 "avaldatud": "2026-11-28",
 "url": "https://www.cv.ee/et/vacancy/1686420",
-"uus": true,
+"uus": false,
 "valdkonnad": [
 "Teenindus"
 ]
@@ -1820,7 +1812,7 @@
 "kaugtoo": "ON_SITE",
 "avaldatud": "2026-11-27",
 "url": "https://www.cv.ee/et/vacancy/1686308",
-"uus": true,
+"uus": false,
 "valdkonnad": [
 "Infotehnoloogia"
 ]
@@ -2500,20 +2492,6 @@
 ]
 },
 {
-"id": 1674519,
-"ruhm": "ai_amet",
-"pealkiri": "AI-Assisted Workflow Automation Engineer",
-"tooandja": "Colliers International",
-"maakond": "Harjumaa",
-"kaugtoo": "HYBRID",
-"avaldatud": "2026-11-25",
-"url": "https://www.cv.ee/et/vacancy/1674519",
-"uus": false,
-"valdkonnad": [
-"Infotehnoloogia"
-]
-},
-{
 "id": 1679475,
 "ruhm": "ai_amet",
 "pealkiri": "System & AI Security Engineer",
@@ -2633,20 +2611,6 @@
 ]
 },
 {
-"id": 1675882,
-"ruhm": "ai_amet",
-"pealkiri": "AI-põhine töövoogude automatiseerimise insener",
-"tooandja": "Töötukassa vahendatud pakkumised",
-"maakond": "Harjumaa",
-"kaugtoo": "HYBRID",
-"avaldatud": "2026-10-31",
-"url": "https://www.cv.ee/et/vacancy/1675882",
-"uus": false,
-"valdkonnad": [
-"Infotehnoloogia"
-]
-},
-{
 "id": 1675520,
 "ruhm": "ai_amet",
 "pealkiri": "Senior Forward Deployed AI Engineer",
@@ -2748,14 +2712,22 @@
 "andmeamet": 35,
 "ai_oskus": 70,
 "ai_firma_noue": 44
+},
+{
+"kuupaev": "2026-11-29",
+"kuulutusi_kokku": 3308,
+"ai_amet": 17,
+"andmeamet": 35,
+"ai_oskus": 70,
+"ai_firma_noue": 44
 }
 ],
-"valdkonniti_kuupaev": "2026-11-28",
+"valdkonniti_kuupaev": "2026-11-29",
 "valdkonniti_markus": "CV.ee valdkonnad (sama nimestik mis toopakkumised.json ametivaldkond). kokku = kõik CV.ee kuulutused selles valdkonnas samal päeval; rühmade arvud on sama valdkonna kuulutused rühmas. Mitme valdkonnaga kuulutus on iga valdkonna all.",
 "valdkonniti": [
 {
 "nimi": "Teenindus",
-"kokku": 689,
+"kokku": 683,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 6,
@@ -2763,7 +2735,7 @@
 },
 {
 "nimi": "Tootmine / töötlemine",
-"kokku": 499,
+"kokku": 498,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 3,
@@ -2771,7 +2743,7 @@
 },
 {
 "nimi": "Haridus / teadus",
-"kokku": 366,
+"kokku": 363,
 "ai_amet": 1,
 "andmeamet": 3,
 "ai_oskus": 3,
@@ -2779,31 +2751,31 @@
 },
 {
 "nimi": "Tervishoid ja sotsiaaltöö",
-"kokku": 306,
+"kokku": 302,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 0,
 "ai_firma_noue": 0
 },
 {
-"nimi": "Logistika / transport",
-"kokku": 298,
-"ai_amet": 0,
-"andmeamet": 0,
-"ai_oskus": 5,
-"ai_firma_noue": 5
-},
-{
 "nimi": "Ehitus / kinnisvara",
-"kokku": 297,
+"kokku": 296,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 1,
 "ai_firma_noue": 0
 },
 {
+"nimi": "Logistika / transport",
+"kokku": 295,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 5,
+"ai_firma_noue": 5
+},
+{
 "nimi": "Müük",
-"kokku": 236,
+"kokku": 233,
 "ai_amet": 1,
 "andmeamet": 0,
 "ai_oskus": 1,
@@ -2811,7 +2783,7 @@
 },
 {
 "nimi": "Tehnika",
-"kokku": 229,
+"kokku": 228,
 "ai_amet": 5,
 "andmeamet": 4,
 "ai_oskus": 2,
@@ -2819,15 +2791,15 @@
 },
 {
 "nimi": "Infotehnoloogia",
-"kokku": 226,
-"ai_amet": 17,
+"kokku": 223,
+"ai_amet": 15,
 "andmeamet": 30,
 "ai_oskus": 40,
 "ai_firma_noue": 22
 },
 {
 "nimi": "Avalik sektor",
-"kokku": 221,
+"kokku": 220,
 "ai_amet": 1,
 "andmeamet": 5,
 "ai_oskus": 0,
@@ -2835,7 +2807,7 @@
 },
 {
 "nimi": "Turism / hotellindus / toitlustus",
-"kokku": 216,
+"kokku": 213,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 1,
@@ -2843,7 +2815,7 @@
 },
 {
 "nimi": "Kaubandus",
-"kokku": 195,
+"kokku": 192,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 1,
@@ -2851,7 +2823,7 @@
 },
 {
 "nimi": "Korrakaitse / päästeteenistus / julgeolek",
-"kokku": 171,
+"kokku": 168,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 0,
@@ -2859,7 +2831,7 @@
 },
 {
 "nimi": "Juhtimine",
-"kokku": 137,
+"kokku": 136,
 "ai_amet": 3,
 "andmeamet": 1,
 "ai_oskus": 5,
@@ -2867,7 +2839,7 @@
 },
 {
 "nimi": "Turundus / reklaam",
-"kokku": 95,
+"kokku": 91,
 "ai_amet": 1,
 "andmeamet": 0,
 "ai_oskus": 6,
@@ -2875,15 +2847,23 @@
 },
 {
 "nimi": "Administratiivtöö",
-"kokku": 87,
+"kokku": 85,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 6,
 "ai_firma_noue": 0
 },
 {
+"nimi": "Energeetika / elekter",
+"kokku": 74,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 1,
+"ai_firma_noue": 0
+},
+{
 "nimi": "Finants / raamatupidamine",
-"kokku": 78,
+"kokku": 74,
 "ai_amet": 0,
 "andmeamet": 8,
 "ai_oskus": 5,
@@ -2891,23 +2871,15 @@
 },
 {
 "nimi": "Põllumajandus / keskkonnakaitse",
-"kokku": 72,
+"kokku": 70,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 0,
 "ai_firma_noue": 0
 },
 {
-"nimi": "Energeetika / elekter",
-"kokku": 72,
-"ai_amet": 0,
-"andmeamet": 0,
-"ai_oskus": 1,
-"ai_firma_noue": 0
-},
-{
 "nimi": "Pangandus / kindlustus",
-"kokku": 62,
+"kokku": 60,
 "ai_amet": 4,
 "andmeamet": 11,
 "ai_oskus": 4,
@@ -2915,7 +2887,7 @@
 },
 {
 "nimi": "Elektroonika / telekommunikatsioon",
-"kokku": 47,
+"kokku": 49,
 "ai_amet": 0,
 "andmeamet": 1,
 "ai_oskus": 5,
@@ -2963,7 +2935,7 @@
 },
 {
 "nimi": "Kvaliteedikontroll",
-"kokku": 9,
+"kokku": 8,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 0,
@@ -2971,7 +2943,7 @@
 },
 {
 "nimi": "Farmaatsia",
-"kokku": 9,
+"kokku": 7,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 0,
@@ -3011,14 +2983,13 @@
 }
 ],
 "valdkonnata": 0,
-"piirangud": "Ainult üks portaal (CV.ee); CV Keskuse otsing ei andnud automaatsel lugemisel tulemusi ja Töötukassa robots.txt keelab otsingulehed. Sama ametikoht võib olla mitmes portaalis. Pealkiri 'analüütik' ilma andmesõnata ei lähe andmeametite alla (äri-, finants- ja turbeanalüütikud).",
 "it_toovahendid": {
-"kuupaev": "2026-11-28",
-"it_kuulutusi": 226,
-"it_tooandjaid": 85,
+"kuupaev": "2026-11-29",
+"it_kuulutusi": 223,
+"it_tooandjaid": 84,
 "ai_mainib": {
-"kuulutusi": 79,
-"tooandjaid": 27
+"kuulutusi": 77,
+"tooandjaid": 26
 },
 "ai_toovahend_nimega": {
 "kuulutusi": 9,
@@ -3099,8 +3070,27 @@
 "ChatGPT/OpenAI": 4,
 "Gemini": 1,
 "AI-agendid": 8
+},
+{
+"kuupaev": "2026-11-29",
+"it_kuulutusi": 223,
+"it_tooandjaid": 84,
+"ai_mainib_tooandjaid": 26,
+"ai_nimega_tooandjaid": 5,
+"VS Code": 0,
+"Visual Studio": 0,
+"JetBrainsi IDE-d": 0,
+"Vim/Neovim": 0,
+"Eclipse": 0,
+"GitHub Copilot": 2,
+"Cursor": 3,
+"Claude": 9,
+"ChatGPT/OpenAI": 4,
+"Gemini": 1,
+"AI-agendid": 8
 }
 ],
-"markus": "CV.ee valdkond Infotehnoloogia. Loetakse pealkirja ja kuulutuse teksti märksõnu; käsitsi ei kontrollitud. Näitab, mida tööandjad kuulutuses nimetavad, mitte mida arendajad kasutavad. 28.11 rida on loetud käsitsi kell 21.09 (IT-kuulutused eraldi päringuga), edasi igapäevane jooks."
-}
+"markus": "CV.ee valdkond Infotehnoloogia. Loetakse pealkirja ja kuulutuse teksti märksõnu; käsitsi ei kontrollitud. Näitab, mida tööandjad kuulutuses nimetavad, mitte mida arendajad kasutavad."
+},
+"piirangud": "Ainult üks portaal (CV.ee); CV Keskuse otsing ei andnud automaatsel lugemisel tulemusi ja Töötukassa robots.txt keelab otsingulehed. Sama ametikoht võib olla mitmes portaalis. Pealkiri 'analüütik' ilma andmesõnata ei lähe andmeametite alla (äri-, finants- ja turbeanalüütikud)."
 }

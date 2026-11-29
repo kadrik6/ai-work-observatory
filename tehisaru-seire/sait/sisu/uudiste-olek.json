@@ -1,25 +1,25 @@
 {
-  "viimane_kontroll": "2026-11-28T18:05:00+02:00",
+  "viimane_kontroll": "2026-11-29T07:55:00+02:00",
   "allikad": [
     {
       "nimi": "ERR uudised (RSS)",
       "ok": true,
-      "markus": "28.11 hommik: valimisteenistuse juhi intervjuu (m-hääletus, jätkulugu)"
+      "markus": "29.11 hommik: uusi asjakohaseid lugusid pole"
     },
     {
       "nimi": "ERR News (RSS)",
       "ok": true,
-      "markus": "28.11 hommik: uusi asjakohaseid lugusid pole"
+      "markus": "29.11 hommik: Nordea lugu (olemas)"
     },
     {
       "nimi": "Uudisteotsing (Eesti)",
       "ok": true,
-      "markus": "28.11: Lidli töötajate juturobot, Signal (Delfi); koondajate jätkulood olid olemas"
+      "markus": "29.11: idapiiri tolliametnikud (Õhtuleht); koondajate jätkulood olemas"
     },
     {
       "nimi": "Uudisteotsing (maailm)",
       "ok": true,
-      "markus": "28.11: SAP-i loo levik 12; ombudsman tehisaru standardite läbipaistvusest"
+      "markus": "29.11: IMF-i töödokument 26/220 (VoxEU); SAP kordused"
     },
     {
       "nimi": "Challenger kuuaruanne",
@@ -29,27 +29,27 @@
     {
       "nimi": "Arenguseire Keskus (RSS)",
       "ok": true,
-      "markus": "28.11: uut postitust pole"
+      "markus": "29.11: platvormitöö lühiraport (28.11)"
     },
     {
       "nimi": "Eesti.ai uudised",
       "ok": true,
-      "markus": "28.11: uut uudist pole"
+      "markus": "29.11: Arunädala kokkuvõte 27.11 (ligi 10 000 osalejat)"
     },
     {
       "nimi": "Statistikaamet uudised",
       "ok": true,
-      "markus": "28.11: uut asjakohast uudist pole"
+      "markus": "29.11: uut asjakohast uudist pole"
     },
     {
       "nimi": "Riigi otsingud (site: ja uudised)",
       "ok": true,
-      "markus": "28.11: uusi riigi otsuseid pole; KONTROLL 4/7"
+      "markus": "29.11: uusi riigi otsuseid pole; KONTROLL 4/7"
     },
     {
       "nimi": "OECD uudised (otsing)",
       "ok": true,
-      "markus": "28.11: töö kohta uut pole"
+      "markus": "29.11: ei kontrollitud eraldi"
     },
     {
       "nimi": "Riikide strateegiad",

@@ -187,5 +187,21 @@
 "leid": "44% euroala töötajatest kasutas tehisaru tööl vähemalt kord nädalas ja 18% iga päev. Töötajad ootavad, et viie aasta pärast kasutab tehisaru 46% nende sektori töötajatest (aasta varem oodati 34%). Kasutajatest 56% ütleb, et teeb tehisaruga rohkem tööd ja 47%, et kvaliteetsemat. Tarbijad peavad tehisaru pigem töökaotuse riskiks kui sissetuleku kasvatajaks. Mõju tööle on vastajate enda hinnang.",
 "lisatud": "2026-11-28",
 "seire_kinnitatud": "2026-11-28"
+},
+{
+"id": "imfando2026",
+"autorid": "S. Ando, D. Kirti, W. Lin, A. Szami Ilman",
+"aasta": 2026,
+"pealkiri": "How is labor demand changing as AI improves? New global evidence",
+"kanal": "IMF Working Paper 26/220 (VoxEU kolumn)",
+"retsenseeritud": false,
+"url": "https://cepr.org/voxeu/columns/how-labour-demand-changing-ai-improves",
+"avaldatud": "2026-11-29",
+"meetod": "loomulik_katse",
+"kus": "110 riiki",
+"valim": "üle 700 miljoni veebikuulutuse kuni 2026. aasta aprillini; erinevuste erinevuse meetod, võrreldakse sama riigi, haru ja kuu sees tehisarule enam ja vähem avatud ameteid",
+"leid": "Tehisarule enam avatud ametites langes tööandjate nõudlus ligi 10% võrreldes vähem avatud ametitega. Langus tekkis 2024–2025 ega ole süvenenud, kuigi tehisaru võimekus kasvas. Uusi tehisaruoskusi (nt RAG, agentide ehitamine) küsitakse kõige rohkem just enam avatud ametites ja neid oskusi küsivates firmades kasvab kuulutuste arv kiiremini.",
+"lisatud": "2026-11-29",
+"seire_kinnitatud": "2026-11-29"
 }
 ]
