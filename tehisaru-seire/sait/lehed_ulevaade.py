@@ -380,19 +380,25 @@ def tana_h1(A):
     if not margid:
         raise AndmeViga("Avalehe lead ütleb, et töökohtades on esimesed märgid, aga koondamiste andmed seda ei näita")
     # T1 (28.11.2026): lead on üks lihtne lause; numbrid on all kolmes kastis, metoodika klõpsu taga (tana_metoodika)
+    # Kadri 29.11.2026: lugeja peab nägema, kas sügise suured koondamised on statistikas sees või väljas
+    from too_tahvel import Andmed, kuuvahemik, lopuni, statistikast_valjas
+    S = statistikast_valjas(Andmed(A))
+    stat = (f"Ametite statistika ulatub {lopuni(S['U']['kvartal'][1])}, nii et {kuuvahemik(S['kuud'], ses=True)} teatatud koondamised pole selles veel sees."
+            if S["valjas"] else "Ametite statistika jääb muutustest maha ega näita veel, kas tööd on vähem.")
     return (f"Eestis kasutab tehisaru juba **{pr(ein['vaartus'])}% inimestest**, tööl pool hõivatutest ¦ "
-            f"Tööturul on esimesed märgid: {' ja '.join(margid)}. Ametite statistika jääb muutustest maha "
-            "ega näita veel, kas tööd on vähem.")
+            f"Tööturul on esimesed märgid: {' ja '.join(margid)}. {stat}")
 
 
 def tana_metoodika(A):
     """Avalehe numbrite lugemisjuhis (enne lead'is, T1: lugeja tahtis teada, mis toimub, ja sai metoodika)."""
-    from too_tahvel import Andmed, hoive_vahe_lause
+    from too_tahvel import Andmed, hoive_vahe_lause, lopuni, statistika_ulatus
     eel, uus = andmed.tooalane_hoivatutest(A)
     D = Andmed(A)
+    U = statistika_ulatus(D)
     return (f"Inimeste ja hõivatute numbrid on Statistikaameti {uus['aasta']}. aasta küsitlusest (16–74-aastased); "
             f"tööl kasutajate jagaja on hõivatud, mitte kõik inimesed. Statistikaamet peab kahe aasta numbreid võrreldavaks. "
-            f"Ametite aastastatistikas (viimane aasta {D.A1}): {hoive_vahe_lause(D)}.")
+            f"Ametite aastastatistikas (viimane aasta {D.A1}): {hoive_vahe_lause(D)}. Ametirühmade kvartaliandmed ulatuvad "
+            f"{lopuni(U['kvartal'][1])} ja töötus {lopuni(U['tootus'][1])}; hilisemad koondamisteated pole statistikas veel sees.")
 
 
 def avaleht(A, vaade, vaated):
@@ -605,15 +611,25 @@ def too_eesti(A):
         if not kuud or kuud[-1][0] != r["kuupaev"][:7]:
             kuud.append((r["kuupaev"][:7], []))
         kuud[-1][1].append(r)
+    # Kadri 29.11.2026: lugeja peab nägema, kas teade on statistikas sees. Kuu, mis algab pärast ametirühmade kvartaliandmete
+    # viimast päeva, saab märke „pole veel statistikas“; varasemaid kuid ei märgita, sest töö lõpeb 15–90 päeva pärast teadet.
+    from too_tahvel import Andmed as _TA, lopuni as _lopuni, statistika_ulatus as _ulatus
+    st_lopp = _ulatus(_TA(A))["kvartal"][1]
+    valjas_kuu = lambda k: k > st_lopp.isoformat()[:7]  # noqa: E731
+    n_valjas = sum(valjas_kuu(r["kuupaev"][:7]) for r in juhtumid)
+    st_lause = (f' Ametirühmade statistika ulatub {_lopuni(st_lopp)}; {n_valjas} {"teadet" if n_valjas > 1 else "teade"} '
+                f'tuli hiljem ja {"need on" if n_valjas > 1 else "see on"} märgitud „pole veel statistikas“.'
+                if n_valjas else "")
     ribad = "".join(
-        f'<p class="kr-kuu">{KUUD[int(k[5:]) - 1].capitalize()} {k[:4]}</p>'
+        f'<p class="kr-kuu">{KUUD[int(k[5:]) - 1].capitalize()} {k[:4]}'
+        f'{" <span class=\"kr-st\">pole veel statistikas</span>" if valjas_kuu(k) else ""}</p>'
         f'<div class="kr-ribad" role="list" aria-label="Koondamisteated, {KUUD[int(k[5:]) - 1]} {k[:4]}">{"".join(_rida(r) for r in read)}</div>'
         for k, read in kuud)
     legend = "".join(f'<span><i class="kr-t {k}"></i>{e(t)}</span>' for k, t in [("s", "nimetas tehisaru põhjusena"), ("m", "mainis tehisaru muul moel"), ("t", "tehisaru ei mainitud või eitati")])
     sec_v = f"""
 <div class="kk-vis" id="koondamised-visuaal">
   <h3 class="kk-h3" id="h-koondamised-v"><b>{pohjus} töökoha</b> puhul nimetati ühe põhjusena tehisaru</h3>
-  <p class="ps">Kogutud on {len(juhtumid)} koondamisteadet, kokku {piir}{kokku} töökohta. See ei ole kõigi Eesti koondamiste loend, vaid uudistes ilmunud teated; seepärast osakaalu ei arvutata. Teated ajajärjekorras, uuemad üleval; tulp näitab teatatud töökohti (viimane teade {kp(juhtumid[0]["kuupaev"])}).</p>
+  <p class="ps">Kogutud on {len(juhtumid)} koondamisteadet, kokku {piir}{kokku} töökohta. See ei ole kõigi Eesti koondamiste loend, vaid uudistes ilmunud teated; seepärast osakaalu ei arvutata. Teated ajajärjekorras, uuemad üleval; tulp näitab teatatud töökohti (viimane teade {kp(juhtumid[0]["kuupaev"])}).{st_lause}</p>
   {avatus_rida(A, juhtumid)}
   <div class="kr-aeg">{ribad}</div>
   <p class="kr-leg">{legend}</p>

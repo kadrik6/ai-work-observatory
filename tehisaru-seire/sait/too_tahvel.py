@@ -13,6 +13,9 @@ from komponendid import allikarida, e, kp, pr
 import teema_tahvel as tt
 
 NB = " "
+KUUD_OM = ["jaanuari", "veebruari", "märtsi", "aprilli", "mai", "juuni", "juuli", "augusti", "septembri", "oktoobri", "novembri",
+           "detsembri"]
+ROOMA = ("I", "II", "III", "IV")
 KUUD = ["jaanuar", "veebruar", "märts", "aprill", "mai", "juuni", "juuli", "august", "september", "oktoober", "november", "detsember"]
 # Mida ettevõte tehisaru kohta ütles: s = nimetas põhjusena, m = mainis muul moel, t = ei maininud või eitas (sama mis koondamiste ribadel)
 ROLL = {"otsene": "s", "osaline": "s", "kaudne": "m", "tulevikus": "m", "ei_pohjus": "t", "ei_mainita": "t"}
@@ -155,6 +158,112 @@ def sona_vabad(D):
     return "Jah" if D.v_muut <= -PIIR_VABAD_PR else ("Ei, rohkem" if D.v_muut >= PIIR_VABAD_PR else "Umbes sama palju")
 
 
+# ---------------------------------------------------------------- kas koondamised on statistikas
+
+def statistika_ulatus(D):
+    """Kadri 29.11.2026: „Oluline ongi eristada, et need koondamised suuremad … kas need on statistikas sees või väljas.“
+    Iga Eesti tööturu statistika viimane päev: ametite aastastatistika, ametirühmade kvartalid ja töötuse kuu."""
+    import calendar
+    import csv
+    import datetime
+    from pathlib import Path
+    with open(Path(__file__).resolve().parent / "sisu" / "ee-hoive-pearyhm-kvartal.csv", encoding="utf-8") as f:
+        kv = max(r["kvartal"] for r in csv.DictReader(f))
+    q = int(kv[-1])
+    a, k = int(D.kuu[:4]), int(D.kuu[5:7])
+    return {"aasta": datetime.date(D.A1, 12, 31),
+            "kvartal": (f"{kv[:4]}. aasta {ROOMA[q - 1]} kvartal", datetime.date(int(kv[:4]), 3 * q, calendar.monthrange(int(kv[:4]), 3 * q)[1])),
+            "tootus": (f"{KUUD[k - 1]} {a}", datetime.date(a, k, calendar.monthrange(a, k)[1]))}
+
+
+def lopuni(p):
+    """2026-06-30 → „2026. aasta juuni lõpuni“."""
+    return f"{p.year}. aasta lõpuni" if (p.month, p.day) == (12, 31) else f"{p.year}. aasta {KUUD_OM[p.month - 1]} lõpuni"
+
+
+def statistikast_valjas(D):
+    """Koondamisteated, mis tulid pärast ametirühmade kvartaliandmete viimast päeva; ettevõtted, kelle koondatavate seas on
+    tehisarule väga avatud ameteid (koondajad.json avatus, ILO 2025), ja nende teatatud töökohad (iga ettevõte üks kord, suurim teade)."""
+    import datetime
+    U = statistika_ulatus(D)
+    lopp = U["kvartal"][1]
+    valjas = [j for j in D.kj if datetime.date.fromisoformat(j["kuupaev"][:10]) > lopp]
+    F = (D.A.get("koondajad") or {}).get("firmad") or {}
+    korge, arv, teadmata = [], {}, False
+    for j in valjas:
+        for f in j["ettevote"].split("; "):
+            if ((F.get(f) or {}).get("avatus") or {}).get("tase") != "kõrge":
+                continue
+            if f not in korge:
+                korge.append(f)
+            n = j.get("arv_eestis")
+            if n is None:
+                teadmata = teadmata or f not in arv
+            else:
+                arv[f] = max(arv.get(f, 0), n)
+    teadmata = any(f not in arv for f in korge)
+    kuud = sorted({j["kuupaev"][:7] for j in valjas})
+    return dict(U=U, valjas=valjas, korge=korge, arv=sum(arv.values()), teadmata=teadmata, kuud=kuud)
+
+
+def _nimed(ff):
+    return (", ".join(e(f) for f in ff[:-1]) + " ja " + e(ff[-1])) if len(ff) > 1 else e(ff[0])
+
+
+def kuuvahemik(kuud, ses=False):
+    """„oktoober – november 2026“ või ses=True: „oktoobris–novembris 2026“."""
+    K = [k + "s" if not k.endswith(("r", "t")) else k for k in KUUD_OM] if ses else KUUD
+    a, b = kuud[0], kuud[-1]
+    if a == b:
+        return f"{K[int(a[5:]) - 1]} {a[:4]}"
+    vahe = "–" if ses else " – "
+    return f"{K[int(a[5:]) - 1]}{'' if a[:4] == b[:4] else ' ' + a[:4]}{vahe}{K[int(b[5:]) - 1]} {b[:4]}"
+
+
+def jouab_statistikasse(kuud):
+    """Etteteatamise aeg on 15–90 päeva (töölepingu seadus § 97), seega jõuab teade statistikasse järgmise kvartali andmetes."""
+    a, k = int(kuud[-1][:4]), int(kuud[-1][5:])
+    q = (k - 1) // 3 + 1
+    return f"{a}. aasta {ROOMA[q - 1]} kvartali või hilisemates andmetes"
+
+
+def ulatus_svg(D, S, w=150, h=46):
+    """Pilt: kust kuni ulatub statistika (hall riba: aastaandmed jämedam, kvartaliandmed peenem) ja millal tulid hilisemad
+    koondamisteated (fookusvärvi täpid). All on aastate märgid, et lugeja näeks vahet statistika lõpu ja teadete vahel."""
+    import datetime
+    U = S["U"]
+    t0 = datetime.date(U["aasta"].year, 1, 1)
+    t1 = max(datetime.date.fromisoformat(j["kuupaev"][:10]) for j in D.kj)
+    X = lambda d: 4 + (d - t0).days / max(1, (t1 - t0).days) * (w - 12)  # noqa: E731
+    xa, xk = X(U["aasta"]), X(U["kvartal"][1])
+    out = [f'<line class="tv-ax" x1="4" x2="{w - 4}" y1="28" y2="28"/>',
+           f'<rect class="tv-c" x="4" y="22" width="{xa - 4:.1f}" height="12" rx="2"/>',
+           f'<rect class="tv-c" x="{xa:.1f}" y="25" width="{xk - xa:.1f}" height="6" rx="1"/>',
+           f'<text class="tt-t" x="4" y="15">statistika</text>']
+    for a in range(t0.year, t1.year + 1):
+        xt = X(datetime.date(a, 1, 1))
+        out.append(f'<line class="tv-ax" x1="{xt:.1f}" x2="{xt:.1f}" y1="35" y2="38"/><text class="tt-t" x="{xt:.1f}" y="46">{a}</text>')
+    for j in S["valjas"]:
+        out.append(f'<circle class="tv-pf" cx="{X(datetime.date.fromisoformat(j["kuupaev"][:10])):.1f}" cy="28" r="3.5"/>')
+    out.append(f'<text class="tt-t f" x="{w - 4}" y="15" text-anchor="end">teated</text>')
+    return (f'<svg class="tt-svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Ametite statistika ulatub '
+            f'{lopuni(U["kvartal"][1])}; {len(S["valjas"])} koondamisteadet tuli hiljem">{"".join(out)}</svg>')
+
+
+def _sygis_lause(D):
+    S = statistikast_valjas(D)
+    return f'; {kuuvahemik(S["kuud"], ses=True)} teatatud koondamised pole selles veel sees' if S["valjas"] else ""
+
+
+def tootus_valjas(D):
+    """Töötuse märkus: mitu koondamisteadet tuli pärast töötuse viimast kuud (Kadri 29.11.2026)."""
+    import datetime
+    lopp = statistika_ulatus(D)["tootus"][1]
+    hiljem = sorted({j["kuupaev"][:7] for j in D.kj if datetime.date.fromisoformat(j["kuupaev"][:10]) > lopp})
+    n = sum(datetime.date.fromisoformat(j["kuupaev"][:10]) > lopp for j in D.kj)
+    return (f' Töötuse andmed ulatuvad {lopuni(lopp)}; {kuuvahemik(hiljem, ses=True)} tulnud {n} koondamisteadet pole neis veel sees.' if n else "")
+
+
 def sona_koondamised(D):
     """Vastus ütleb, mida ettevõtted ise teatasid; ettevõtte selgitus ei tõenda põhjust."""
     n = len(D.k_pohjusena)
@@ -227,7 +336,7 @@ def read(D):
              all=f'{KUUD[int(kuu[5:]) - 1]} {kuu[:4]}, aasta varem {pr(D.t_ee0)}%',
              pilt=kulujoon([([(i, v) for i, (k, v) in enumerate(TM[EL]) if k in ee_kuud], "r"), ([(i, v) for i, (_, v) in enumerate(TM["EE"])], "f")],
                            5, 9, f"Töötus kuu kaupa: Eesti {pr(D.t_ee)}%, EL {pr(D.t_el)}%", w=150, h=40),
-             mrk=f'ELis {pr(D.t_el)}% (pildil punktiirjoon). Kuunumber ei ütle, kas põhjus on tehisaru.' + reg_l,
+             mrk=f'ELis {pr(D.t_el)}% (pildil punktiirjoon). Kuunumber ei ütle, kas põhjus on tehisaru.' + reg_l + tootus_valjas(D),
              liik="mõõdetud", allikas="Eurostat une_rt_m", kuup=f"uuendatud {kp(D.une_uuendatud)}"),
         dict(kys="Kas tööandjad otsivad vähem?", ank="vabad-kohad", ava="Ava vabade ametikohtade andmed", sona=sona_vabad(D), arv=_arvt(D.v_n),
              all=f'vaba ametikohta, {D.v_kv.replace(" kvartal", " kv")}; {abs(D.v_muut):.0f}% {"vähem" if D.v_muut < 0 else "rohkem"} kui aasta varem',
@@ -262,7 +371,7 @@ def read(D):
         # Läbivaatus 28.11.2026, otsus O3 (Kadri valis „kõik soovitused“): üks peamine mõõt kõigil lehtedel = avatud ametid
         # (aste 1–4) võrreldes teistega. Muutus ilma võrdlusrühmata ütleb vähe, sest majandus oli 2023–2024 langusel.
         # Alla valimivea piiri suunda ei öelda (Kadri 26.11.2026), aga mõlemad arvud on näha.
-        dict(kys="Kas avatud ametites on tööd vähem?", ank="astmed", ava="Vaata hõivet avatuse astme järgi", sona=sona_vahe(D.ee_av - D.ee_mu),
+        avatud_rida(D) if statistikast_valjas(D)["korge"] else dict(kys="Kas avatud ametites on tööd vähem?", ank="astmed", ava="Vaata hõivet avatuse astme järgi", sona=sona_vahe(D.ee_av - D.ee_mu),
              arv=mt(D.ee_av), all=f"hõive avatud ametites, {D.A0}–{D.A1}; teistes ametites {mt(D.ee_mu)}",
              pilt=hoive_tapid(D),
              mrk=(f'Alla {PIIR_HOIVE_PR} punkti vahet Eesti kohta suunana ei tõlgendata: number tuleb tööjõu-uuringu valimist ja nii väike vahe '
@@ -270,6 +379,26 @@ def read(D):
                   f'{mt(D.el_av)}, teistes {mt(D.el_mu)}. Kõige avatumates ametites (aste 3–4) Eestis {mt(D.ee_k)}. Kirjeldus, mitte põhjus.'),
              liik="arvutatud", allikas="Eurostat lfsa_egai2d", kuup="uuendatud 30.10.2026"),
     ]
+
+
+def avatud_rida(D):
+    """Kadri 29.11.2026: rida ütles 2025. aasta põhjal „Selget vahet ei ole“, kuigi suuremad koondamised tulid 2026. aasta sügisel
+    ja neid statistikas veel pole. Nüüd ütleb vastus, et sügise koondamisi statistikas veel pole, ja näitab neid eraldi;
+    statistika tulemus ja selle viimane päev on märkuses. Kui statistika jõuab teadetele järele, tuleb vana rida tagasi."""
+    S = statistikast_valjas(D)
+    U, n_f = S["U"], len(S["korge"])
+    arv = (f'{"vähemalt " if S["teadmata"] else ""}{_arvt(S["arv"])}' if S["arv"] else f'{n_f} {"ettevõte" if n_f == 1 else "ettevõtet"}')
+    all_ = ((f'koondatavat {n_f} ettevõttes, kus koondamine puudutab ka tehisarule väga avatud ameteid; teatatud {kuuvahemik(S["kuud"], ses=True)}')
+            if S["arv"] else f'koondab tehisarule väga avatud ametikohti; teatatud {kuuvahemik(S["kuud"], ses=True)}')
+    mrk = (f'Ametirühmade kvartaliandmed ulatuvad {lopuni(U["kvartal"][1])} ja ametite aastastatistika {lopuni(U["aasta"])}: '
+           f'{hoive_vahe_lause(D)}. {kuuvahemik(S["kuud"], ses=True).capitalize()} tuli {len(S["valjas"])} koondamisteadet, mis pole statistikas veel sees. Töö lõpeb etteteatamise aja '
+           f'(15–90 päeva) järel, nii et statistikasse jõuavad need {jouab_statistikasse(S["kuud"])}. '
+           f'Tehisarule väga avatud ameteid koondavad {_nimed(S["korge"])}. '
+           'Avatud ametid ei tõenda, et põhjus on tehisaru; teated on uudistest kogutud ja loend pole täielik.')
+    return dict(kys="Kas avatud ametites on tööd vähem?", ank="koondamised", ava="Vaata koondamisi ettevõtte kaupa",
+                sona="Sügise koondamisi statistikas veel pole", arv=arv, all=all_, pilt=ulatus_svg(D, S), mrk=mrk,
+                liik="uudised", allikas="Eesti uudised; Eurostat lfsq_eisn2 ja lfsa_egai2d",
+                kuup=f'viimane teade {kp(max(r["kuupaev"] for r in D.kj))}')
 
 
 def tahvel(D):
@@ -422,7 +551,7 @@ def sec_astmed(D):
     return f"""
 <section class="jaotis" id="astmed" aria-labelledby="h-astmed">
   <header>
-    <h2 id="h-astmed"><span class="kys">Kas avatud ametites on tööd vähem?</span> <b>{hoive_vahe_lause(D)}</b> ¦ ELis kasvas hõive avatud ametites {el}. Joonisel on iga aste eraldi.</h2>
+    <h2 id="h-astmed"><span class="kys">Kas avatud ametites on tööd vähem?</span> <b>{hoive_vahe_lause(D)}</b> ¦ Statistika ulatub {lopuni(statistika_ulatus(D)["aasta"])}{_sygis_lause(D)}. ELis kasvas hõive avatud ametites {el}. Joonisel on iga aste eraldi.</h2>
     <p class="alam">Aste näitab, kui suure osa ameti ülesannetest saab generatiivne tehisaru ära teha (ILO hinnang). <a href="too-minu-amet.html">Vaata oma ametit</a></p>
   </header>
   <figure class="as-fig">{_astmed_joonis(D)}</figure>
