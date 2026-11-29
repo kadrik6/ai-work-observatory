@@ -41,11 +41,11 @@ def ameti_otsing():
     andm = json.dumps([[a["kood"], a["nimi"]] for a in am], ensure_ascii=False, separators=(",", ":"))
     return f"""
 <section class="pn sp12 ao" id="puudutab" aria-labelledby="h-puudutab">
-  <div class="pn-h"><h2 id="h-puudutab"><span class="kys">Mis sind puudutab?</span> <b>Vaata oma ametit</b> ¦ kui suure osa selle ülesannetest saab generatiivne tehisaru ära teha (ILO hinnang) ja kas Eestis on seda liiki töökohti koondatud</h2></div>
+  <div class="pn-h"><h2 id="h-puudutab"><span class="kys">Mis sind puudutab?</span> <b>Vaata oma ametit</b> ¦ näed, kui suure osa ameti ülesannetest saab generatiivne tehisaru ära teha (ILO hinnang) ja kas Eestis on selliseid töökohti koondatud</h2></div>
   <div class="ao-otsi" hidden>
     <label for="ao-sisend">Sinu amet</label>
     <input id="ao-sisend" type="search" autocomplete="off" placeholder="nt raamatupidaja, õpetaja, keevitaja" aria-controls="ao-tulemused" aria-describedby="ao-abi">
-    <p id="ao-abi" class="ps">Kirjuta vähemalt kolm tähte ja vali amet. {len(am)} ametit Statistikaameti loendist.</p>
+    <p id="ao-abi" class="ps">Kirjuta vähemalt kolm tähte ja vali amet. Loendis on {len(am)} ametit Statistikaameti andmetest.</p>
     <ul id="ao-tulemused" class="ao-tul" aria-live="polite"></ul>
   </div>
   <p class="ao-link"><a href="too-minu-amet.html">Kõik ametid ja ametirühmad →</a></p>
@@ -85,7 +85,7 @@ def viimati(A, tana, paevi=VIIMATI_PAEVI):
     Näidatakse ajajärjekorras, uuem üleval (sisuloogika 12: sündmused ajajärjekorras).
     Tagastab [(iso, rühm, lause, allikas, url, märkus)]."""
     from avaleht_tahvel import _eesti_pealkiri
-    from lehed_ulevaade import ROLL_NIMI, koondamise_arv
+    from lehed_ulevaade import ROLL_LAUSE, koondamise_arv
     t0 = (tana - datetime.timedelta(days=paevi)).isoformat()
     tana_i = tana.isoformat()
     juht = {}
@@ -101,11 +101,12 @@ def viimati(A, tana, paevi=VIIMATI_PAEVI):
         firmad = [f for f in (r.get("ettevote") or "").split("; ") if f]
         arv = max([juht[f].get("arv_eestis") or juht[f].get("arv_ulem") or 0 for f in firmad if f in juht] or [0])
         markus = ""
+        lause = _eesti_pealkiri(r).rstrip(".")
         if g == "töö" and firmad and firmad[0] in juht:
             j = juht[firmad[0]]
-            markus = f"tehisaru: {ROLL_NIMI[j['roll']]}" + (f"; Eestis {koondamise_arv(j)}" if koondamise_arv(j) != "arv pole teada" else "")
+            markus = ROLL_LAUSE[j['roll']] + (f"; Eestis {koondamise_arv(j)}" if koondamise_arv(j) != "arv pole teada" and koondamise_arv(j) not in lause else "")
         jrk = (-arv if g == "töö" else 0, 0 if r.get("valdkond") == "tehisaru" else 1, "".join(chr(255 - ord(c)) for c in r["kuupaev"]))
-        kand.append({"iso": r["kuupaev"][:10], "g": g, "lause": _eesti_pealkiri(r).rstrip("."), "allikas": r.get("allikas", ""),
+        kand.append({"iso": r["kuupaev"][:10], "g": g, "lause": lause, "allikas": r.get("allikas", ""),
                      "url": r.get("url", ""), "markus": markus, "firmad": set(firmad), "jrk": jrk})
     for s in A.get("sundmused", []):  # seire enda uued numbrid (allikas avaldas uue aasta)
         if s["liik"] == "allikas" and t0 <= s["kuupaev"] <= tana_i:
@@ -139,9 +140,9 @@ def viimati_loend(read):
 MINEVIK = {  # otsuste faili nimed on tuleviku vormis („jõustub“); möödunud tähtaeg saab mineviku lause
     "ai-maarus-joustub": "ELi tehisaru määrus jõustus",
     "ai-keelud-kirjaoskus": "Keelatud kasutusviisid ja tehisaru kirjaoskuse kohustus hakkasid kehtima",
-    "ai-uldmudelid": "Üldotstarbeliste mudelite (näiteks ChatGPT taga olevate mudelite) reeglid hakkasid kehtima",
+    "ai-uldmudelid": "Hakkasid kehtima üldotstarbeliste mudelite (näiteks ChatGPT aluseks olevate) reeglid",
     "ai-omnibus": "Määruse lihtsustus (omnibuss) jõustus",
-    "ai-uldkohaldamine": "Määrust hakati üldiselt kohaldama, sealhulgas läbipaistvusreegleid",
+    "ai-uldkohaldamine": "Hakkasid kehtima määruse üldreeglid, sealhulgas läbipaistvusreeglid",
 }
 ALGUS = 2021
 
@@ -164,7 +165,7 @@ def ajalugu(A, tana):
     in_aeg = ""
     for r in V:
         if r["naitaja"] == IN:
-            lisa(r["aasta"], f'Tehisaru kasutas <b>{pr(r["vaartus"])}% 16–74-aastastest</b>', r["allikas"].replace(", tabel", ""),
+            lisa(r["aasta"], f'Tehisaru kasutas <b>{pr(r["vaartus"])}% 16–74-aastastest</b>', r["allikas"].replace(", tabel", "").replace("Eurostat, ", "Eurostat "),
                  r["avaldatud"] if r["avaldatud"][:4] == str(r["aasta"]) else "")
             if not r["allikas"].startswith("Eurostat"):
                 in_aeg = r["avaldatud"]
@@ -183,8 +184,8 @@ def ajalugu(A, tana):
         f'<li><b class="aj-a">{a_}</b><ul>' + "".join(f'<li>{t}<small>{e(s)}</small></li>' for _, t, s in sorted(P[a_])) + "</ul></li>"
         for a_ in sorted(P, reverse=True))
     esimene, viimane = eb_eu[0], eb_eu[-1]
-    h2 = (f'<span class="kys">Kuidas siia jõudsime?</span> <b>Ettevõtete tehisaru kasutus kasvas {esimene["aasta"]}–{viimane["aasta"]} '
-          f'{pr(esimene["vaartus"])}%-lt {pr(viimane["vaartus"])}%-le</b> ¦ ELi tehisaru määrus jõustub osade kaupa 2024–2028')
+    h2 = (f'<span class="kys">Kuidas siia jõudsime?</span> <b>Ettevõtete tehisaru kasutus kasvas {pr(esimene["vaartus"])}%-lt ({esimene["aasta"]}) '
+          f'{pr(viimane["vaartus"])}%-le ({viimane["aasta"]})</b> ¦ ELi tehisaru määrus jõustus 2024. aastal ja selle reeglid hakkavad kehtima osade kaupa kuni 2028. aastani')
     return h2, f'<ol class="aj-l">{read}</ol>'
 
 

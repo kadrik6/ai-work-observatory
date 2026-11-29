@@ -174,7 +174,7 @@ def kpi_plaat(pid, lbl, big, per, kontekst, src, fookus=False, href=""):
 # Esmakordsele lugejale (kolleeg, kes saab lingi): mis sait see on. Kadri 8.11.2026, enne kolleegidele näitamist.
 # Lühike päis (Kadri 8.11.2026: pealkiri ja selle all olev tekst lühemaks, allikad ühe lingi taha)
 # Kadri 27.11.2026 (eesmärk): sait on „täna“ orienteerumise koht: tehisaru seis, mõju tööle ja mis on muutunud
-TUTVUS = "Igapäevane ülevaade: kui palju Eestis tehisaru kasutatakse, mida see tööga teeb ja mis on muutunud. Iga number on allikaga."
+TUTVUS = "Igapäevane ülevaade: kui palju Eestis tehisaru kasutatakse, kuidas see tööd muudab ja mis on muutunud. Iga number on allikaga."
 
 KOOPIA_KES = {"ma-": "ELi tehisaru määrus"}
 
@@ -373,14 +373,15 @@ def tana_h1(A):
     korge = [f for f in firmad if F[f]["avatus"]["tase"] == "kõrge"]
     margid = []
     if mainib:
-        margid.append("mõni koondaja nimetab põhjusena tehisaru")
+        margid.append("mõni ettevõte nimetab koondamise põhjusena tehisaru")
     if korge:
-        margid.append(f"{'mitmel' if len(korge) > 1 else 'ühel'} koondajal on osa kaotatud ametitest tehisarule kõrgelt avatud")
+        margid.append(f"{'mitu' if len(korge) > 1 else 'üks'} koondab tehisarule väga avatud ametikohti" if mainib
+                      else f"{'mitu ettevõtet koondab' if len(korge) > 1 else 'üks ettevõte koondab'} tehisarule väga avatud ametikohti")
     if not margid:
         raise AndmeViga("Avalehe lead ütleb, et töökohtades on esimesed märgid, aga koondamiste andmed seda ei näita")
     # T1 (28.11.2026): lead on üks lihtne lause; numbrid on all kolmes kastis, metoodika klõpsu taga (tana_metoodika)
     return (f"Eestis kasutab tehisaru juba **{pr(ein['vaartus'])}% inimestest**, tööl pool hõivatutest ¦ "
-            f"Töökohtades on esimesed märgid: {' ja '.join(margid)}. Ametite statistika jõuab muutusest maha "
+            f"Tööturul on esimesed märgid: {' ja '.join(margid)}. Ametite statistika jääb muutustest maha "
             "ega näita veel, kas tööd on vähem.")
 
 
@@ -390,7 +391,7 @@ def tana_metoodika(A):
     eel, uus = andmed.tooalane_hoivatutest(A)
     D = Andmed(A)
     return (f"Inimeste ja hõivatute numbrid on Statistikaameti {uus['aasta']}. aasta küsitlusest (16–74-aastased); "
-            f"tööl kasutajate jagaja on hõivatud, mitte kõik inimesed. Statistikaamet võrdleb aastaid ise. "
+            f"tööl kasutajate jagaja on hõivatud, mitte kõik inimesed. Statistikaamet peab kahe aasta numbreid võrreldavaks. "
             f"Ametite aastastatistikas (viimane aasta {D.A1}): {hoive_vahe_lause(D)}.")
 
 
@@ -467,6 +468,9 @@ def avaleht(A, vaade, vaated):
 
 # ---------------------------------------------------------------- Töö vaate Eesti rida
 
+# Keeletoimetus 29.11.2026: „tehisaru: kaudne“ ei olnud lause; lugejale terve ütlus
+ROLL_LAUSE = {"otsene": "tehisaru on põhjus", "osaline": "tehisaru on üks põhjus", "kaudne": "kaudne seos tehisaruga",
+              "tulevikus": "tehisaru võib mõjutada tulevikus", "ei_pohjus": "tehisaru ei ole põhjus", "ei_mainita": "tehisaru ei mainita"}
 ROLL_NIMI = {"otsene": "otsene põhjus", "osaline": "üks põhjus", "kaudne": "kaudne", "tulevikus": "võib tulevikus",
              "ei_pohjus": "pole põhjus", "ei_mainita": "ei mainita"}
 
@@ -651,8 +655,8 @@ def avatus_rida(A, juhtumid):
     sig_lause = (f' {nimed(sig)} {"otsivad" if len(sig) > 1 else "otsib"} samal ajal IT-, andme- või analüütikatöötajaid.' if sig else "")
     teadmata_lause = (f' {sonaga(len(teadmata), "omastav").capitalize()} koondaja puhul uudis ameteid ei nimeta, nii et avatust ei saa hinnata.'
                       if teadmata else "")
-    return (f'<p class="ps kr-avatus"><b>Seos, mitte põhjus:</b> {sonaga(len(korge), "alaleytlev").capitalize()} koondajal '
-            f'on osa kaotatud ametitest tehisarule kõrgelt avatud ({ilo_l}): {nimed(korge)}. Koondajate loend on uudistest kogutud ega ole täielik.{sig_lause}{teadmata_lause} '
+    return (f'<p class="ps kr-avatus"><b>Seos, mitte põhjus:</b> {sonaga(len(korge)).capitalize()} {"ettevõtet koondavad" if len(korge) > 1 else "ettevõte koondab"} '
+            f'tehisarule väga avatud ametikohti ({ilo_l}): {nimed(korge)}. Koondajate loend on uudistest kogutud ega ole täielik.{sig_lause}{teadmata_lause} '
             f'See mõõt ei sõltu sellest, mida ettevõte ise põhjuseks ütleb. Firmade kaupa on see tabelis <a href="#palkamine">Keda koondajad otsivad</a>.</p>')
 
 # ---------------------------------------------------------------- Töö: kus ja mis valdkonnas palgatakse

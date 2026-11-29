@@ -19,7 +19,7 @@ SISU = Path(__file__).resolve().parent / "sisu"
 NB = " "
 
 # Pressiteadetest ja meediast pärit arvud: ei uuene ise, kuupäev on juures (uurimislõim 28.11.2026)
-E_RESIDENDID = {"arv": "üle 4 200", "muutus": "umbes 36%", "kuni": "15.9.2026", "aasta": 2026,
+E_RESIDENDID = {"arv": "üle 4200", "muutus": "umbes 36%", "kuni": "15. septembriks", "aasta": 2026,
                 "url": "https://news.err.ee/1610138350/e-residents-founded-over-4-200-companies-in-estonia-this-year", "allikas": "ERR News"}
 ETTEVOTLUSKONTO = {"arv": 23236, "noori": "ligi 11 000", "seis": "1.11.2025",
                    "url": "https://emta.ee/uudised/ettevotluskontode-kaudu-tanavu-teenitud-ligi-46-miljonit-eurot"}
@@ -30,7 +30,8 @@ TEGEVUSALA = {"F": "Ehitus", "M": "Kutse-, teadus- ja tehnikaalane tegevus", "G"
 
 
 def _arvt(n):
-    return f"{n:,.0f}".replace(",", NB)
+    # Keeletoimetus 29.11.2026: neljakohalist arvu tekstis ei liigendata (õigekirja põhireeglid R36)
+    return f"{n:,.0f}".replace(",", NB) if abs(n) >= 10000 else f"{n:.0f}"
 
 
 def lae():
@@ -135,20 +136,20 @@ def plokk(A=None):
     t1 = D["t1"]
     tv = D["te"][t1]
     el_ka = "ei kasvanud" if D["el_kasv"] <= 0.5 else f"kasvas {pr(D['el_kasv'])} punkti"
-    h2 = (f'<span class="kys">Kes alustab oma ettevõtlusega?</span> <b>Üksi töötavaid ettevõtjaid on {_arvt(n1)}, '
-          f'{a0}. aastal oli {_arvt(n0)}</b> ¦ Hõive kasvab väga väikestes firmades ja palgatöö kõrvalt tegutseb ettevõtjana '
-          f'{_arvt(tv["EE_sal_self"] * 1000)} inimest. Uute firmade hüpe {D["q_aasta"]}. aastal tuleb aga suures osas e-residentidest.')
-    hoiatus = (f'<p class="ev-hoiatus"><b>Hüpe ei ole ainult Eesti inimestest.</b> E-residendid asutasid {E_RESIDENDID["aasta"]}. aastal '
-               f'{E_RESIDENDID["kuni"]} seisuga {E_RESIDENDID["arv"]} Eesti ettevõtte, {E_RESIDENDID["muutus"]} rohkem kui aasta varem '
+    h2 = (f'<span class="kys">Kes alustab oma ettevõtlusega?</span> <b>Üksi töötavaid ettevõtjaid on {_arvt(n1)}; '
+          f'{a0}. aastal oli neid {_arvt(n0)}</b> ¦ Hõive kasvab kuni üheksa töötajaga ettevõtetes ja palgatöö kõrvalt tegutseb ettevõtjana '
+          f'{_arvt(tv["EE_sal_self"] * 1000)} inimest. Uute ettevõtete hüpe {D["q_aasta"]}. aastal tuleb aga suures osas e-residentidelt.')
+    hoiatus = (f'<p class="ev-hoiatus"><b>Hüpe ei tule ainult Eesti inimestelt.</b> E-residendid asutasid {E_RESIDENDID["aasta"]}. aastal '
+               f'{E_RESIDENDID["kuni"]} {E_RESIDENDID["arv"]} Eesti ettevõtte, {E_RESIDENDID["muutus"]} rohkem kui aasta varem '
                f'(<a href="{E_RESIDENDID["url"]}">{E_RESIDENDID["allikas"]}</a>). Eesti osanikega uusi ettevõtteid asutati '
                f'{D["tk1"]}. aastal {_arvt(D["tk"][D["tk1"]])}, aasta varem {_arvt(D["tk"][str(int(D["tk1"]) - 1)])}'
                + (" ehk peaaegu sama palju" if sama_tk else "") + f' (<a href="{T["tks05"]["url"]}">Statistikaamet TKS05</a>). '
-               f'Allikad loevad erinevalt, seega täpset jaotust ei saa arvutada; see on seire hinnang.</p>')
+               f'Allikad loevad ettevõtteid eri moodi, seega täpset jaotust ei saa arvutada. Et hüpe tuleb suures osas e-residentidelt, on seire hinnang.</p>')
     return f"""
 <section class="pn sp12 ev" id="ettevotlus" aria-labelledby="h-ettevotlus">
   <div class="pn-h"><h2 id="h-ettevotlus">{h2}</h2></div>
   <div class="g12 ev-ruut">
-    <figure class="pn sp6"><h3 class="gt">Palgatöötajateta ettevõtjate osa tõusis {pr(D["yksi"][a0])}%-lt {pr(D["yksi"][a1])}%-le hõivatutest; teisi palkavaid ettevõtjaid on {pr(D["p_min"])}–{pr(D["p_max"])}% (alates 2017)</h3>
+    <figure class="pn sp6"><h3 class="gt">Palgatöötajateta ettevõtjate osa tõusis {a0}. aastast {pr(D["yksi"][a0])}%-lt {pr(D["yksi"][a1])}%-le hõivatutest; teisi palkavate ettevõtjate osa on 2017. aastast olnud {pr(D["p_min"])}–{pr(D["p_max"])}%</h3>
       {g1}
       {allikarida([("Statistikaamet TT217", T["tt217"]["url"], f"tööjõu-uuring, põhitöö, uuendatud {kp(T['tt217']['uuendatud'])}")])}
     </figure>
@@ -159,10 +160,10 @@ def plokk(A=None):
     </figure>
     <figure class="pn sp6"><h3 class="gt">Palgatöö kõrvalt on ettevõtja {_arvt(tv["EE_sal_self"] * 1000)} inimest, {pr(D["ee_osa"][t1])}% hõivatutest (ELis {pr(D["el_osa"][t1])}%)</h3>
       {g3}
-      <p class="ps">Lisaks kasutas ettevõtluskontot {ETTEVOTLUSKONTO["seis"]} seisuga {_arvt(ETTEVOTLUSKONTO["arv"])} inimest, neist {ETTEVOTLUSKONTO["noori"]} 21–30-aastased (<a href="{ETTEVOTLUSKONTO["url"]}">Maksu- ja Tolliamet</a>). Need kaks arvu kattuvad osaliselt.</p>
+      <p class="ps">Lisaks kasutas ettevõtluskontot {ETTEVOTLUSKONTO["seis"]} seisuga {_arvt(ETTEVOTLUSKONTO["arv"])} inimest, neist {ETTEVOTLUSKONTO["noori"]} olid 21–30-aastased (<a href="{ETTEVOTLUSKONTO["url"]}">Maksu- ja Tolliamet</a>). Need kaks arvu kattuvad osaliselt.</p>
       {allikarida([("Eurostat lfsa_e2gps", T["teine"]["url"], f"palgatöötajad, kelle teine töö on ettevõtja; uuendatud {kp(T['teine']['uuendatud'])}")])}
     </figure>
-    <figure class="pn sp6"><h3 class="gt">{D["q_aasta"]}. aasta {KV_SONA[len(D["kv"])]} registreeriti {pr(kasv)}% rohkem ettevõtteid kui aasta varem; kasvust {pr(j_osa, 0)}% tuli infost ja sidest</h3>
+    <figure class="pn sp6"><h3 class="gt">{D["q_aasta"]}. aasta {KV_SONA[len(D["kv"])]} registreeriti {pr(kasv)}% rohkem ettevõtteid kui aasta varem; kasvust {pr(j_osa, 0)}% tuli tegevusalalt info ja side</h3>
       <p class="ps">Registreeritud uued ettevõtted koos FIE-dega, {KV_SONA[len(D["kv"])]} ({", ".join(f"{q}." for q in D["kv"])} kvartal)</p>
       {g4}
       <p class="ps">Neist info ja side: {" → ".join(f"{_arvt(j)} ({a})" for a, (_, j) in sorted(D["reg"].items()))}.</p>
@@ -191,7 +192,7 @@ def uksikasjad(T, D):
   <h3>Kes alustab töötuna?</h3>
   <ul>
     <li>Töötukassa ettevõtluse alustamise toetust (kuni 6000 eurot) sai Töötukassa juhi hinnangul keskmiselt 450–500 inimest aastas (<a href="https://majandus.postimees.ee/8358887/tootukassa-kaotab-ettevotluse-alustamise-toetuse-mis-saab-edasi">Postimees, 10.11.2025</a>).</li>
-    <li>Toetus lõppes 1.4.2026; taotlusi sai esitada 31.3.2026-ni (<a href="https://www.tootukassa.ee/en/node/3685">Töötukassa</a>). Valitsuse teate järgi kasutas teenust 0,4% töötutest ja „vaid iga kümnes tekitas endale ettevõtlusega püsiva töökoha“; mida „püsiv töökoht“ tähendab, teade ei ütle (<a href="https://lounaeestlane.ee/aprillis-lopetab-tootukassa-ettevotlustoe-dubleerimise">Lõunaeestlane, 15.1.2026</a>).</li>
+    <li>Toetus lõppes 1.4.2026; taotlusi sai esitada 31. märtsini 2026 (<a href="https://www.tootukassa.ee/en/node/3685">Töötukassa</a>). Valitsuse teate järgi kasutas teenust 0,4% töötutest ja „vaid iga kümnes tekitas endale ettevõtlusega püsiva töökoha“; mida „püsiv töökoht“ tähendab, teade ei ütle (<a href="https://lounaeestlane.ee/aprillis-lopetab-tootukassa-ettevotlustoe-dubleerimise">Lõunaeestlane, 15.1.2026</a>).</li>
     <li>Alustajaid toetab edaspidi Ettevõtluse ja Innovatsiooni Sihtasutus (EIS). Toetuse saajate tegevusalade ja hilisema käekäigu kohta avalikku tabelit pole.</li>
   </ul>
   <h3>Tüüpjuhud</h3>
@@ -199,13 +200,13 @@ def uksikasjad(T, D):
   <ul>
     <li><b>Palgatöötaja, kes annab õhtuti koolitusi.</b> Ettevõtluskonto kasutajatest ligi pooled on 21–30-aastased; Maksu- ja Tolliamet nimetab tüüpilisena eraõpetajaid, koolitajaid, mentoreid, hoidjaid, käsitöölisi ja platvormitöö tegijaid.</li>
     <li><b>Ehitaja, kes töötab üksi.</b> Ehitus on suurim ja üks kiiremini kasvanud tegevusala ettevõtjate seas.</li>
-    <li><b>IT-konsultant oma osaühinguga.</b> Programmeerimise ja IT-konsultatsiooni firmasid tuli 2026. aastal juurde rohkem kui ühelgi teisel tegevusalal; osa neist asutavad e-residendid.</li>
+    <li><b>IT-konsultant oma osaühinguga.</b> Programmeerimise ja IT-konsultatsiooni ettevõtteid tuli 2026. aastal juurde rohkem kui ühelgi teisel tegevusalal; osa neist asutavad e-residendid.</li>
     <li><b>Töötu, kes alustas toetusega.</b> Kuni 2026. aasta kevadeni umbes 500 inimest aastas; see tee lõppes 1.4.2026.</li>
   </ul>
   <h3>Mida need numbrid ei näita</h3>
   <ul>
-    <li>Kes kust liigub: numbrid on seis, mitte voog. Me ei näe, kas mikrofirmade töötajad tulid suurtest firmadest ega kas üksi töötav ettevõtja oli varem palgatöötaja.</li>
-    <li>Kas uus firma tegeleb tehisaruga: tegevusalade loendis (EMTAK) pole tehisaru koodi. Registreerimine ei tähenda ka tegutsemist.</li>
+    <li>Kes kust liigub: numbrid on seis, mitte voog. Me ei näe, kas mikroettevõtete töötajad tulid suurtest ettevõtetest ega kas üksi töötav ettevõtja oli varem palgatöötaja.</li>
+    <li>Kas uus ettevõte tegeleb tehisaruga: tegevusalade loendis (EMTAK) pole tehisaru koodi. Registreerimine ei tähenda ka tegutsemist.</li>
     <li>Tööjõu-uuring on valikuuring: väikesed muutused võivad olla valimiviga, seepärast on näidatud aasta keskmised.</li>
   </ul>
   </details>"""
