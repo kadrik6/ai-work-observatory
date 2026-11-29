@@ -147,8 +147,9 @@ def ee_kuulutused(A):
     return T
 
 
-def tahvel(U, A=None):
-    """O1 (Kadri 28.11.2026): kuus küsimust, vastus sõnaga arvutatakse numbrist. Iga rida on ühest allikast."""
+def tahvli_read(U):
+    """O1 (Kadri 28.11.2026): kuus küsimust, vastus sõnaga arvutatakse numbrist. Iga rida on ühest allikast.
+    Avaleht (29.11.2026) kasutab osa samadest ridadest, seepärast on read eraldi funktsioonis."""
     import teema_tahvel as tt
     from too_tahvel import jaotusriba
     nadal, _ = _v(U, "Kasutab agente vähemalt kord nädalas tööl", JB, "2026")
@@ -218,6 +219,29 @@ def tahvel(U, A=None):
              mrk=f"Siin on 2025, sest 2026. aastal muutus küsimus ja vastajaid oli umbes poole vähem (2026: {pr(vs26, 0)}%).",
              liik="mõõdetud", allikas="Stack Overflow Developer Survey", kuup="2018–2025"),
     ]
+    return read
+
+
+def kogemuse_rida(K, U):
+    """Avalehe rida (29.11.2026): koodiagentide kasutus staaži järgi, samad arvud mis plokis #kogemus."""
+    pea = "Kasutab koodiassistenti või koodiagenti"
+    a = {g: K[("AISelect", pea, g)]["osa"] for g in RYHMAD}
+    if not (a["1–5"] < a["6–15"] and a["1–5"] < a["16+"]):
+        raise AndmeViga("Avalehe kogemuse rida ütleb, et 1–5 aasta staažiga arendajad kasutavad koodiagente kõige vähem")
+    return dict(kys="Kas staaž muudab kasutust?", ank="kogemus", ava="Vaata staaži järgi",
+                sona="Kogenumad kasutavad agente sagedamini", arv=f"{pr(a['6–15'], 0)}%",
+                all=f"6–15 aastat tööl; 1–5 aastat {pr(a['1–5'], 0)}%", pilt=_kaks(a["1–5"], a["6–15"], "1–5 a", "6–15 a"),
+                mrk=(f"Koodiassistenti või koodiagenti kasutab {pr(a['1–5'], 0)}% 1–5, {pr(a['6–15'], 0)}% 6–15 ja "
+                     f"{pr(a['16+'], 0)}% üle 15 aasta staažiga vastajatest. Stack Overflow ei avalda seda staaži järgi; arvutatud "
+                     "toorandmetest, kõigi vastajate arv klapib avaldatud arvuga."),
+                liik="arvutatud", allikas="Stack Overflow Developer Survey 2026, toorandmed", kuup="kogutud 23.06.–05.08.2026")
+
+
+def tahvel(U, A=None):
+    """Arendajate tööriistade lehe tahvel: kuus rida ja Eesti kuulutuste rida."""
+    import teema_tahvel as tt
+    from too_tahvel import jaotusriba
+    read = tahvli_read(U)
     T = ee_kuulutused(A)
     if T:
         n, ai_t, nim_t = T["it_tooandjaid"], T["ai_mainib"]["tooandjaid"], T["ai_toovahend_nimega"]["tooandjaid"]

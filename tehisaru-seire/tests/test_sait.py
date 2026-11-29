@@ -388,16 +388,25 @@ def test_avaleht_viis_vastust(A, sait):
     import avaleht_vastused as av
     h = sait["index.html"]
     main = h[h.index("<main"):h.index("</main>")]
-    # järjekord: täna (h1 ja kolm numbrit), mis sind puudutab, mis viimati juhtus ja mis tuleb, kuidas siia jõudsime, teemad
-    kohad = [main.index(x) for x in ('class="tn-rida"', 'id="puudutab"', 'id="muutus"', 'id="ajalugu"', 'id="teemad"')]
+    # Kadri 29.11.2026 valis „IT-lugejad ja värbajad“: kolm numbrit, Eesti kuulutused, tööriistad, koondajad, mis viimati
+    # juhtus ja mis tuleb, üldnäitajate rida; teemade tabel, ajalugu ja ameti otsing on klõpsu taga (Üksikasjad)
+    kohad = [main.index(x) for x in ('class="tn-rida"', 'id="kuulutused"', 'id="tooriistad"', 'id="koondajad"', 'id="muutus"',
+                                     'class="uld"', 'id="h-uksikasjad"', 'id="teemad"', 'id="ajalugu"', 'id="puudutab"')]
     assert kohad == sorted(kohad)
+    yks = main[main.index('id="h-uksikasjad"'):]
+    assert all(f'id="{x}"' in yks for x in ("teemad", "ajalugu", "puudutab"))
     # kolm numbrit, igaühel võrdlus ja allikas (suur number ei ole üksi)
     rida = main.split('class="tn-rida"')[1].split("</ul>")[0]
-    assert rida.count('class="tn-n"') == 3 and rida.count("aasta varem") == 3 and rida.count("<small>") == 3
-    # metoodika on klõpsu taga, mitte lead'is
+    assert rida.count('class="tn-n"') == 3 and rida.count("<small>") == 3
+    assert all(tekst(v).strip() for v in re.findall(r'<span class="tn-v">(.*?)</span>', rida))
+    # lead ei seleta põhitõdesid (Kadri 29.11.2026); metoodika on klõpsu taga
     lead = tekst(re.search(r'<p class="lead">(.*?)</p>', h, re.S).group(1))
-    assert "16–74" not in lead and "valimivea" not in lead and ("ega näita veel, kas tööd on vähem" in lead or "pole selles veel sees" in lead)
+    assert "16–74" not in lead and "valimivea" not in lead and "Agent on tööriist" not in lead
     assert "Kuidas neid numbreid lugeda" in main and "valimivea piiri sisse" in main
+    # statistika ulatus on koondajate juures (Kadri 29.11.2026: kas koondamised on statistikas sees)
+    from too_tahvel import Andmed, statistikast_valjas
+    if statistikast_valjas(Andmed(A))["valjas"]:
+        assert "pole selles veel sees" in tekst(_jaotis(h, "koondajad"))
     # ameti otsing avalehel: andmed on samad mis Minu ameti lehel ja tulemus viib sinna
     import json as _json
     L = _json.loads(re.search(r'id="ao-andmed">(.*?)</script>', h, re.S).group(1))
@@ -463,7 +472,7 @@ def test_too_vaates_on_eesti_tooturg_praegu(A, sait):
     # pealkiri ütleb, mitu nimetas tehisaru otsese põhjusena; see tuleb andmetest
     otsene = sum(r["roll"] == "otsene" for r in juhtumid)
     assert ("mitte ükski" if otsene == 0 else abi.ARVSONAD[otsene]) in h.split('id="h-koondamised">')[1].split("</h2>")[0]
-    # koondamised on ainult Töö vaates
+    # koondamisteadete loend on ainult Töö vaates; avalehel on koondajate kokkuvõte (#koondajad, 29.11.2026)
     assert 'id="koondamised"' not in sait["index.html"]
 
 
@@ -1044,7 +1053,9 @@ def test_neli_vaiteparandust_8_11(sait):
     """Sisuloogika ülevaatus 8.11.2026: ELi kohtadel aasta, kasvu võrreldavus, Töö h1 USA kohta, hangete üks number."""
     h1 = lambda f: tekst(re.search(r"<h1>(.*?)</h1>", sait[f], re.S).group(1))  # noqa: E731
     # 27.11.2026 („Täna“): avalehe h1 on töö kohta; ELi kohad (koos aastaga) on Inimeste ja Ettevõtete real
-    assert "hõivatutest" in h1("index.html") and re.search(r"\d+\. 27st · 20\d\d", tekst(_jaotis(sait["index.html"], "teemad")))
+    # 29.11.2026: avalehe h1 on agentide kohta; hõivatute number on üldnäitajate real
+    uld = tekst(re.search(r'<p class="uld">(.*?)</p>', sait["index.html"], re.S).group(1))
+    assert "hõivatutest" in uld and re.search(r"\d+\. 27st · 20\d\d", tekst(_jaotis(sait["index.html"], "teemad")))
     assert "aastaga" not in h1("inimesed.html")
     # 28.11.2026: Statistikaamet võrdleb 2025 ja 2026 ise („ühtse metoodika alusel“, IT71), hoiatus „küsimus võib erineda“ kadus
     assert "Statistikaamet võrdleb" in sait["inimesed.html"] and "Statistikaamet võrdleb ise" in sait["index.html"]
@@ -1367,7 +1378,8 @@ def test_a1_kujundus_kogu_saidil(sait):
     h1 = re.search(r"<h1>(.*?)</h1>", sait["index.html"], re.S).group(1)
     # 28.11.2026 (Kadri: avalehe ja Töö pealkiri räägivad vastu): sama väide mis Töö lehel, fookus on number
     # 28.11.2026 (läbivaatus O1): avaleht ütleb laiema numbri (kõik inimesed), Töö leht tööalase; mõlemad ütlevad sama suuna
-    assert re.fullmatch(r"Eestis kasutab tehisaru juba <b>\d+,\d% inimestest</b>, tööl (pool|\d+,\d%) hõivatutest", h1), h1
+    # 29.11.2026 (Kadri valis „IT-lugejad ja värbajad“): avaleht ütleb agentide kohta; Töö leht ei räägi sellele vastu
+    assert h1 == "Agendid on arendaja <b>tavaline tööriist</b>", h1
     h1_too = re.search(r"<h1>(.*?)</h1>", sait["too.html"], re.S).group(1)
     assert h1 != h1_too and "muudab Eestis juba tööd" in h1_too
     assert "pole mõju" not in tekst(sait["index.html"]).split("Mis muutus")[0]
@@ -3060,3 +3072,29 @@ def test_statistikas_sees_voi_valjas(A, sait):
         j["kuupaev"] = "2026-01-15"
     S2 = tt_.statistikast_valjas(tt_.Andmed(A2))
     assert not S2["valjas"] and not S2["korge"] and tt_.tootus_valjas(tt_.Andmed(A2)) == ""
+
+
+def test_avaleht_tehnilisele_lugejale(A, sait):
+    """Kadri 29.11.2026: avaleht on tehnilisele lugejale, aga ei ütle seda („ei ole vaja öelda, et IT“); Eesti kuulutuste
+    loend ei veni pikaks (6 rida nähtaval, ülejäänu klõpsu taga); arvud tulevad andmetest."""
+    import avaleht_tehniline as at
+    h = sait["index.html"]
+    main = tekst(re.sub(r"<script.*?</script>", "", h[h.index("<main"):h.index("</main>")], flags=re.S))
+    assert not re.search(r"IT-lugeja|IT-inimes|tehnilis(?:ele|tele) (?:lugeja|inimes)", main)
+    T = at.kuulutused(A)
+    if not T:
+        assert 'id="kuulutused"' not in h
+        return
+    k = _jaotis(h, "kuulutused")
+    nahtav = k.split('<details class="ik-veel">')[0]
+    assert nahtav.count("<li>") == min(at.NAHTAV, k.count("<li>"))
+    paarid = {(r["tooandja"], r["pealkiri"]) for r in T["kuulutused"]}
+    assert k.count("<li>") == len(paarid)  # sama tööandja ja pealkiri on üks rida
+    assert f'{T["it_kuulutusi"]} kuulutust, {T["it_tooandjaid"]} tööandjat' in tekst(k)
+    lingid = re.findall(r'<li>.*?href="([^"]+)"', k, re.S)
+    assert len(lingid) == len(paarid) and all(u.startswith("https://www.cv.ee/") for u in lingid)
+    assert set(T["margid_tooandjaid"]) <= set(at.OSASTAV)
+    assert f'{T["tooandjaid_nimega"]} tööandjat {T["it_tooandjaid"]}-st' in tekst(re.search(r'<p class="lead">(.*?)</p>', h, re.S).group(1))
+    # ilma loendita (vana andmefail) jääb plokk ära, ehitus ei peatu
+    A2 = {**A, "ai_kuulutused": {**A["ai_kuulutused"], "it_toovahendid": {k_: v for k_, v in T.items() if k_ != "kuulutused"}}}
+    assert at.kuulutused(A2) is None
