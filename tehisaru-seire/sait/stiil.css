@@ -2162,3 +2162,33 @@ html[data-t] main[data-teema="uudised"] > .pea + .lehel-rida { margin-top: 6px; 
 .ev-uks h3 { font: 600 17px var(--font-display); margin: 20px 0 6px; }
 .ev-uks ul { padding-left: 20px; } .ev-uks li { margin: 4px 0; line-height: 1.5; }
 .too-reegel { margin: 12px 0 0; max-width: 80ch; }
+
+/* Avaleht tehnilisele lugejale (29.11.2026): Eesti kuulutused, märgid ja üldnäitajate rida.
+   Kadri 29.11.2026: kuulutuste loend ei veni pikaks; üks kuulutus = üks rida, 6 rida nähtaval */
+.ik { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 32px; align-items: start; }
+.ik-l { list-style: none; margin: 0; padding: 0; }
+.ik-l li { display: grid; grid-template-columns: 5.6em minmax(0, 8.5em) minmax(0, 1fr) auto auto; gap: 0 10px; padding: 5px 0; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.5; align-items: baseline; }
+.ik-a { color: var(--ink-3); font-variant-numeric: tabular-nums; font-size: 13px; }
+.ik-f { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ik-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ik-t a { color: var(--ink); font-weight: 600; }
+.ik-t small { color: var(--ink-3); font-weight: 400; }
+.ik-ms { display: flex; gap: 4px; flex-wrap: nowrap; }
+.ik-m { font-size: 12px; line-height: 1.4; padding: 0 6px; border-radius: 999px; border: 1px solid var(--border); color: var(--ink-2); white-space: nowrap; }
+.ik-m.t { border-color: var(--signal); color: var(--signal); }
+.ik-p { color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 13px; }
+.ik-veel > summary { cursor: pointer; padding: 6px 0; color: var(--signal); font-size: 14px; }
+.lk-v { margin: 0; font-size: 14px; }
+.uld { margin: 32px 0 0; padding-top: 12px; border-top: 1px solid var(--border); color: var(--ink-2); font-size: 15px; max-width: 64rem; }
+@media (max-width: 1100px) {
+  .ik { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .ik-l li { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 8px; padding: 6px 0; }
+  .ik-a { grid-column: 1; grid-row: 1; }
+  .ik-f { grid-column: 2; grid-row: 1; font-size: 13px; }
+  .ik-p { grid-column: 3; grid-row: 1; }
+  .ik-t { grid-column: 1 / -1; grid-row: 2; white-space: normal; }
+  .ik-ms { grid-column: 1 / -1; grid-row: 3; flex-wrap: wrap; margin-top: 2px; }
+  .ik-veel > summary { min-height: 44px; display: flex; align-items: center; }
+}

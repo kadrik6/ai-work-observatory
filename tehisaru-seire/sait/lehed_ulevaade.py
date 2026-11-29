@@ -174,7 +174,7 @@ def kpi_plaat(pid, lbl, big, per, kontekst, src, fookus=False, href=""):
 # Esmakordsele lugejale (kolleeg, kes saab lingi): mis sait see on. Kadri 8.11.2026, enne kolleegidele näitamist.
 # Lühike päis (Kadri 8.11.2026: pealkiri ja selle all olev tekst lühemaks, allikad ühe lingi taha)
 # Kadri 27.11.2026 (eesmärk): sait on „täna“ orienteerumise koht: tehisaru seis, mõju tööle ja mis on muutunud
-TUTVUS = "Igapäevane ülevaade: kui palju Eestis tehisaru kasutatakse, kuidas see tööd muudab ja mis on muutunud. Iga number on allikaga."
+TUTVUS = "Igapäevane ülevaade: kuidas tehisaru muudab arendaja ja andmetöötaja tööd, mida Eesti tööandjad küsivad ja kes koondab. Iga number on allikaga."
 
 KOOPIA_KES = {"ma-": "ELi tehisaru määrus"}
 
@@ -444,32 +444,32 @@ def avaleht(A, vaade, vaated):
                    f'{menuu("too", "Töö teema →")}')
     sec_aeg = aja_jaotis(A, tulevad_tahtajad(A, tana), tana, vaated, numbrilause)
 
-    # Täna (esmakülastaja teekonnad 28.11.2026, T1): pealkiri, kolm numbrit koos võrdlusega, metoodika klõpsu taga
+    # Kadri 29.11.2026 valis kaardil „IT-lugejad ja värbajad“: avalehe ülaosas on agendid, Eesti kuulutused, tööriistad ja
+    # koondamised; üldnäitajad on ühe reana ja teemade tahvel, ameti otsing ja ajalugu klõpsu taga (avaleht_tehniline.py).
+    import avaleht_tehniline as at
+    from teema_tahvel import uksikasjad
     eel, uus = andmed.tooalane_hoivatutest(A)
-    numbrid = numbririda([
-        ("Inimesed", f"{pr(ein['vaartus'])}%", f"16–74-aastastest, {ein['aasta']}", f"aasta varem {pr(ein25['vaartus'])}%",
-         a(ein["url"], "Statistikaamet IT71") + " · " + a(ein25["url"], f"Eurostat {ein25['aasta']}")),
-        ("Tööl", f"{pr(uus['vaartus'])}%", f"hõivatutest, {uus['aasta']}", f"aasta varem {pr(eel['vaartus'])}%" if eel else "",
-         a(ein["url"], "Statistikaamet IT71")),
-        ("Töötus", f"{pr(t_ee)}%", kuu_nimetav(kuu), f"aasta varem {pr(t_aasta_eest)}%", a(UNE_URL, "Eurostat une_rt_m")),
-    ])
+    T = at.kuulutused(A)
     pea = f"""
 <div class="pea-t pea-rahu pilt">
   <h1>{taida(vaade["h1"], A)}</h1>
   <div class="alla">
-    {numbrid}
-    <details class="allikad-l"><summary>Kuidas neid numbreid lugeda</summary><div>
-      <p>{tana_metoodika(A)}</p>
-      {uuenduste_loend(A, vaated, ein, ein25, eeb, ds, kuu, t_ee, t_koht, h_uus, h_seis)}
-      <p>Kuupäev on päev, mil allikas tabelit viimati muutis; uusim on üleval. {menuu("kuidas", "Kuidas numbreid lugeda")}</p>
-    </div></details>
+    {at.numbrid(A)}
     <p class="tutvus">{TUTVUS} {menuu("saidist", "Mis see sait on?")}</p>
   </div>
 </div>"""
-    # Viis vastust lugeja järjekorras (T1): täna, mis sind puudutab, mis viimati juhtus ja mis tuleb, kuidas siia jõudsime;
-    # teemade tabel jääb alla muutmata kujul
-    return (pea + '<div class="g12">' + ameti_otsing() + "</div>" + '<div class="g12">' + sec_aeg + "</div>"
-            + '<div class="g12">' + ajaloo_jaotis(A, tana, vaated) + "</div>" + '<div class="g12">' + sec_tahvel + "</div>")
+    pohi = "".join(f'<div class="g12">{x}</div>' for x in ((at.sec_kuulutused(T) if T else ""), at.sec_tooriistad(A),
+                                                             at.sec_koondamised(A, vaated)) if x)
+    metoodika = (f'<p>{tana_metoodika(A)}</p>{uuenduste_loend(A, vaated, ein, ein25, eeb, ds, kuu, t_ee, t_koht, h_uus, h_seis)}'
+                 f'<p>Kuupäev on päev, mil allikas tabelit viimati muutis; uusim on üleval. {menuu("kuidas", "Kuidas numbreid lugeda")}</p>')
+    lisa = uksikasjad([
+        ("teemad", "Eesti tehisaru kasutus teemade kaupa", "inimesed, ettevõtted, töö, avalik sektor, hanked", sec_tahvel),
+        ("ajalugu", "Kuidas siia jõudsime?", "ajatelg 2021–2026", ajaloo_jaotis(A, tana, vaated)),
+        ("amet", "Mis puudutab sinu ametit?", "ameti otsing", ameti_otsing()),
+    ])
+    allikad = f'<details class="allikad-l"><summary>Kuidas neid numbreid lugeda</summary><div>{metoodika}</div></details>'
+    return (pea + pohi + '<div class="g12">' + sec_aeg + "</div>"
+            + at.uldpilt(A, ein, uus, t_ee, kuu, eeb, vaated) + allikad + lisa)
 
 
 # ---------------------------------------------------------------- Töö vaate Eesti rida
