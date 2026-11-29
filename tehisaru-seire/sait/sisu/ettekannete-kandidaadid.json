@@ -1,6 +1,1556 @@
 {
  "kandidaadid": [
   {
+   "id": "lex-fridman-cal-newport",
+   "allikas": "lex-fridman",
+   "pealkiri": "#166 – Cal Newport: Deep Work, Focus, Productivity, Email, and Social Media",
+   "avaldatud": "2021-03-05",
+   "url": "https://lexfridman.com/cal-newport/",
+   "tekst_url": "https://lexfridman.com/cal-newport/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-josh-barnett",
+   "allikas": "lex-fridman",
+   "pealkiri": "#165 – Josh Barnett: Philosophy of Violence, Power, and the Martial Arts",
+   "avaldatud": "2021-03-01",
+   "url": "https://lexfridman.com/josh-barnett/",
+   "tekst_url": "https://lexfridman.com/josh-barnett/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-andrew-huberman-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#164 – Andrew Huberman: Sleep, Dreams, Creativity & the Limits of the Human Mind",
+   "avaldatud": "2021-02-28",
+   "url": "https://lexfridman.com/andrew-huberman-2/",
+   "tekst_url": "https://lexfridman.com/andrew-huberman-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-eric-weinstein-4",
+   "allikas": "lex-fridman",
+   "pealkiri": "#163 – Eric Weinstein: Difficult Conversations, Freedom of Speech, and Physics",
+   "avaldatud": "2021-02-23",
+   "url": "https://lexfridman.com/eric-weinstein-4/",
+   "tekst_url": "https://lexfridman.com/eric-weinstein-4/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jim-keller-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#162 – Jim Keller: The Future of Computing, AI, Life, and Consciousness",
+   "avaldatud": "2021-02-18",
+   "url": "https://lexfridman.com/jim-keller-2/",
+   "tekst_url": "https://lexfridman.com/jim-keller-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jason-calacanis",
+   "allikas": "lex-fridman",
+   "pealkiri": "#161 – Jason Calacanis: Startups, Angel Investing, Capitalism, and Friendship",
+   "avaldatud": "2021-02-15",
+   "url": "https://lexfridman.com/jason-calacanis/",
+   "tekst_url": "https://lexfridman.com/jason-calacanis/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-brendan-eich",
+   "allikas": "lex-fridman",
+   "pealkiri": "#160 – Brendan Eich: JavaScript, Firefox, Mozilla, and Brave",
+   "avaldatud": "2021-02-12",
+   "url": "https://lexfridman.com/brendan-eich/",
+   "tekst_url": "https://lexfridman.com/brendan-eich/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-richard-craib",
+   "allikas": "lex-fridman",
+   "pealkiri": "#159 – Richard Craib: WallStreetBets, Numerai, and the Future of Stock Trading",
+   "avaldatud": "2021-02-07",
+   "url": "https://lexfridman.com/richard-craib/",
+   "tekst_url": "https://lexfridman.com/richard-craib/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-zev-weinstein",
+   "allikas": "lex-fridman",
+   "pealkiri": "#158 – Zev Weinstein: The Next Generation of Big Ideas and Brave Minds",
+   "avaldatud": "2021-02-05",
+   "url": "https://lexfridman.com/zev-weinstein/",
+   "tekst_url": "https://lexfridman.com/zev-weinstein/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-natalya-bailey",
+   "allikas": "lex-fridman",
+   "pealkiri": "#157 – Natalya Bailey: Rocket Engines and Electric Spacecraft Propulsion",
+   "avaldatud": "2021-02-01",
+   "url": "https://lexfridman.com/natalya-bailey/",
+   "tekst_url": "https://lexfridman.com/natalya-bailey/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-tim-dillon",
+   "allikas": "lex-fridman",
+   "pealkiri": "#156 – Tim Dillon: Comedy, Power, Conspiracy Theories, and Freedom",
+   "avaldatud": "2021-01-29",
+   "url": "https://lexfridman.com/tim-dillon/",
+   "tekst_url": "https://lexfridman.com/tim-dillon/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ama1",
+   "allikas": "lex-fridman",
+   "pealkiri": "Lex Fridman: Ask Me Anything – AMA January 2021",
+   "avaldatud": "2021-01-27",
+   "url": "https://lexfridman.com/ama1/",
+   "tekst_url": "https://lexfridman.com/ama1/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-max-tegmark-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#155 – Max Tegmark: AI and Physics",
+   "avaldatud": "2021-01-18",
+   "url": "https://lexfridman.com/max-tegmark-2/",
+   "tekst_url": "https://lexfridman.com/max-tegmark-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-avi-loeb",
+   "allikas": "lex-fridman",
+   "pealkiri": "#154 – Avi Loeb: Aliens, Black Holes, and the Mystery of the Oumuamua",
+   "avaldatud": "2021-01-14",
+   "url": "https://lexfridman.com/avi-loeb/",
+   "tekst_url": "https://lexfridman.com/avi-loeb/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dmitry-korkin-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#153 – Dmitry Korkin: Evolution of Proteins, Viruses, Life, and AI",
+   "avaldatud": "2021-01-11",
+   "url": "https://lexfridman.com/dmitry-korkin-2/",
+   "tekst_url": "https://lexfridman.com/dmitry-korkin-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dan-gable",
+   "allikas": "lex-fridman",
+   "pealkiri": "#152 – Dan Gable: Olympic Wrestling, Mental Toughness & the Making of Champions",
+   "avaldatud": "2021-01-09",
+   "url": "https://lexfridman.com/dan-gable/",
+   "tekst_url": "https://lexfridman.com/dan-gable/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dan-kokotov",
+   "allikas": "lex-fridman",
+   "pealkiri": "#151 – Dan Kokotov: Speech Recognition with AI and Humans",
+   "avaldatud": "2021-01-04",
+   "url": "https://lexfridman.com/dan-kokotov/",
+   "tekst_url": "https://lexfridman.com/dan-kokotov/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-michael-malice-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#150 – Michael Malice: The White Pill, Freedom, Hope, and Happiness Amidst Chaos",
+   "avaldatud": "2020-12-31",
+   "url": "https://lexfridman.com/michael-malice-2/",
+   "tekst_url": "https://lexfridman.com/michael-malice-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-diana-walsh-pasulka",
+   "allikas": "lex-fridman",
+   "pealkiri": "#149 – Diana Walsh Pasulka: Aliens, Technology, Religion, and the Nature of Belief",
+   "avaldatud": "2020-12-28",
+   "url": "https://lexfridman.com/diana-walsh-pasulka/",
+   "tekst_url": "https://lexfridman.com/diana-walsh-pasulka/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-charles-isbell-and-michael-littman",
+   "allikas": "lex-fridman",
+   "pealkiri": "#148 – Charles Isbell and Michael Littman: Machine Learning and Education",
+   "avaldatud": "2020-12-26",
+   "url": "https://lexfridman.com/charles-isbell-and-michael-littman/",
+   "tekst_url": "https://lexfridman.com/charles-isbell-and-michael-littman/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dmitri-dolgov",
+   "allikas": "lex-fridman",
+   "pealkiri": "#147 – Dmitri Dolgov: Waymo and the Future of Self-Driving Cars",
+   "avaldatud": "2020-12-20",
+   "url": "https://lexfridman.com/dmitri-dolgov/",
+   "tekst_url": "https://lexfridman.com/dmitri-dolgov/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-michael-mina",
+   "allikas": "lex-fridman",
+   "pealkiri": "#146 – Michael Mina: Rapid Testing, Viruses, and the Engineering Mindset",
+   "avaldatud": "2020-12-19",
+   "url": "https://lexfridman.com/michael-mina/",
+   "tekst_url": "https://lexfridman.com/michael-mina/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-matthew-johnson",
+   "allikas": "lex-fridman",
+   "pealkiri": "#145 – Matthew Johnson: Psychedelics",
+   "avaldatud": "2020-12-14",
+   "url": "https://lexfridman.com/matthew-johnson/",
+   "tekst_url": "https://lexfridman.com/matthew-johnson/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-michael-littman",
+   "allikas": "lex-fridman",
+   "pealkiri": "#144 – Michael Littman: Reinforcement Learning and the Future of AI",
+   "avaldatud": "2020-12-13",
+   "url": "https://lexfridman.com/michael-littman/",
+   "tekst_url": "https://lexfridman.com/michael-littman/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-john-clarke",
+   "allikas": "lex-fridman",
+   "pealkiri": "#143 – John Clarke: The Art of Fighting and the Pursuit of Excellence",
+   "avaldatud": "2020-12-06",
+   "url": "https://lexfridman.com/john-clarke/",
+   "tekst_url": "https://lexfridman.com/john-clarke/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-manolis-kellis-4",
+   "allikas": "lex-fridman",
+   "pealkiri": "#142 – Manolis Kellis: Meaning of Life, the Universe, and Everything",
+   "avaldatud": "2020-11-30",
+   "url": "https://lexfridman.com/manolis-kellis-4/",
+   "tekst_url": "https://lexfridman.com/manolis-kellis-4/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-erik-brynjolfsson",
+   "allikas": "lex-fridman",
+   "pealkiri": "#141 – Erik Brynjolfsson: Economics of AI, Social Networks, and Technology",
+   "avaldatud": "2020-11-25",
+   "url": "https://lexfridman.com/erik-brynjolfsson/",
+   "tekst_url": "https://lexfridman.com/erik-brynjolfsson/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-lisa-feldman-barrett-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#140 – Lisa Feldman Barrett: Love, Evolution, and the Human Brain",
+   "avaldatud": "2020-11-20",
+   "url": "https://lexfridman.com/lisa-feldman-barrett-2/",
+   "tekst_url": "https://lexfridman.com/lisa-feldman-barrett-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-andrew-huberman",
+   "allikas": "lex-fridman",
+   "pealkiri": "#139 – Andrew Huberman: Neuroscience of Optimal Performance",
+   "avaldatud": "2020-11-16",
+   "url": "https://lexfridman.com/andrew-huberman/",
+   "tekst_url": "https://lexfridman.com/andrew-huberman/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-yaron-brook",
+   "allikas": "lex-fridman",
+   "pealkiri": "#138 – Yaron Brook: Ayn Rand and the Philosophy of Objectivism",
+   "avaldatud": "2020-11-13",
+   "url": "https://lexfridman.com/yaron-brook/",
+   "tekst_url": "https://lexfridman.com/yaron-brook/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-alex-filippenko",
+   "allikas": "lex-fridman",
+   "pealkiri": "#137 – Alex Filippenko: Supernovae, Dark Energy, Aliens & the Expanding Universe",
+   "avaldatud": "2020-11-08",
+   "url": "https://lexfridman.com/alex-filippenko/",
+   "tekst_url": "https://lexfridman.com/alex-filippenko/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dan-carlin",
+   "allikas": "lex-fridman",
+   "pealkiri": "#136 – Dan Carlin: Hardcore History",
+   "avaldatud": "2020-11-03",
+   "url": "https://lexfridman.com/dan-carlin/",
+   "tekst_url": "https://lexfridman.com/dan-carlin/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-charles-isbell",
+   "allikas": "lex-fridman",
+   "pealkiri": "#135 – Charles Isbell: Computing, Interactive AI, and Race in America",
+   "avaldatud": "2020-11-02",
+   "url": "https://lexfridman.com/charles-isbell/",
+   "tekst_url": "https://lexfridman.com/charles-isbell/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-eric-weinstein-3",
+   "allikas": "lex-fridman",
+   "pealkiri": "#134 – Eric Weinstein: On the Nature of Good and Evil, Genius and Madness",
+   "avaldatud": "2020-10-30",
+   "url": "https://lexfridman.com/eric-weinstein-3/",
+   "tekst_url": "https://lexfridman.com/eric-weinstein-3/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-manolis-kellis-3",
+   "allikas": "lex-fridman",
+   "pealkiri": "#133 – Manolis Kellis: Biology of Disease",
+   "avaldatud": "2020-10-25",
+   "url": "https://lexfridman.com/manolis-kellis-3/",
+   "tekst_url": "https://lexfridman.com/manolis-kellis-3/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-george-hotz-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#132 – George Hotz: Hacking the Simulation & Learning to Drive with Neural Nets",
+   "avaldatud": "2020-10-22",
+   "url": "https://lexfridman.com/george-hotz-2/",
+   "tekst_url": "https://lexfridman.com/george-hotz-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-chris-lattner-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#131 – Chris Lattner: The Future of Computing and Programming Languages",
+   "avaldatud": "2020-10-19",
+   "url": "https://lexfridman.com/chris-lattner-2/",
+   "tekst_url": "https://lexfridman.com/chris-lattner-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-scott-aaronson-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#130 – Scott Aaronson: Computational Complexity and Consciousness",
+   "avaldatud": "2020-10-12",
+   "url": "https://lexfridman.com/scott-aaronson-2/",
+   "tekst_url": "https://lexfridman.com/scott-aaronson-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-lisa-feldman-barrett",
+   "allikas": "lex-fridman",
+   "pealkiri": "#129 – Lisa Feldman Barrett: Counterintuitive Ideas About How the Brain Works",
+   "avaldatud": "2020-10-04",
+   "url": "https://lexfridman.com/lisa-feldman-barrett/",
+   "tekst_url": "https://lexfridman.com/lisa-feldman-barrett/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-michael-malice",
+   "allikas": "lex-fridman",
+   "pealkiri": "#128 – Michael Malice: Anarchy, Democracy, Libertarianism, Love, and Trolling",
+   "avaldatud": "2020-10-02",
+   "url": "https://lexfridman.com/michael-malice/",
+   "tekst_url": "https://lexfridman.com/michael-malice/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-joe-rogan",
+   "allikas": "lex-fridman",
+   "pealkiri": "#127 – Joe Rogan: Conversations, Ideas, Love, Freedom & The Joe Rogan Experience",
+   "avaldatud": "2020-09-26",
+   "url": "https://lexfridman.com/joe-rogan/",
+   "tekst_url": "https://lexfridman.com/joe-rogan/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-james-gosling",
+   "allikas": "lex-fridman",
+   "pealkiri": "#126 – James Gosling: Java, JVM, Emacs, and the Early Days of Computing",
+   "avaldatud": "2020-09-24",
+   "url": "https://lexfridman.com/james-gosling/",
+   "tekst_url": "https://lexfridman.com/james-gosling/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ryan-hall",
+   "allikas": "lex-fridman",
+   "pealkiri": "#125 – Ryan Hall: Martial Arts and the Philosophy of Violence, Power, and Grace",
+   "avaldatud": "2020-09-20",
+   "url": "https://lexfridman.com/ryan-hall/",
+   "tekst_url": "https://lexfridman.com/ryan-hall/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-stephen-wolfram-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#124 – Stephen Wolfram: Fundamental Theory of Physics, Life, and the Universe",
+   "avaldatud": "2020-09-15",
+   "url": "https://lexfridman.com/stephen-wolfram-2/",
+   "tekst_url": "https://lexfridman.com/stephen-wolfram-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-manolis-kellis-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#123 – Manolis Kellis: Origin of Life, Humans, Ideas, Suffering, and Happiness",
+   "avaldatud": "2020-09-12",
+   "url": "https://lexfridman.com/manolis-kellis-2/",
+   "tekst_url": "https://lexfridman.com/manolis-kellis-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-david-fravor",
+   "allikas": "lex-fridman",
+   "pealkiri": "#122 – David Fravor: UFOs, Aliens, Fighter Jets, and Aerospace Engineering",
+   "avaldatud": "2020-09-08",
+   "url": "https://lexfridman.com/david-fravor/",
+   "tekst_url": "https://lexfridman.com/david-fravor/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-lex-solo-grandmother",
+   "allikas": "lex-fridman",
+   "pealkiri": "Lex Solo #3 – In Memory of My Grandmother",
+   "avaldatud": "2020-09-07",
+   "url": "https://lexfridman.com/lex-solo-grandmother/",
+   "tekst_url": "https://lexfridman.com/lex-solo-grandmother/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-eugenia-kuyda",
+   "allikas": "lex-fridman",
+   "pealkiri": "#121 – Eugenia Kuyda: Friendship with an AI Companion",
+   "avaldatud": "2020-09-05",
+   "url": "https://lexfridman.com/eugenia-kuyda/",
+   "tekst_url": "https://lexfridman.com/eugenia-kuyda/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-lex-solo-neuralink",
+   "allikas": "lex-fridman",
+   "pealkiri": "Lex Solo #2 – The Future of Neuralink",
+   "avaldatud": "2020-09-01",
+   "url": "https://lexfridman.com/lex-solo-neuralink/",
+   "tekst_url": "https://lexfridman.com/lex-solo-neuralink/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-francois-chollet-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#120 – François Chollet: Measures of Intelligence",
+   "avaldatud": "2020-08-31",
+   "url": "https://lexfridman.com/francois-chollet-2/",
+   "tekst_url": "https://lexfridman.com/francois-chollet-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-david-eagleman",
+   "allikas": "lex-fridman",
+   "pealkiri": "#119 – David Eagleman: Neuroplasticity and the Livewired Brain",
+   "avaldatud": "2020-08-26",
+   "url": "https://lexfridman.com/david-eagleman/",
+   "tekst_url": "https://lexfridman.com/david-eagleman/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-grant-sanderson-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#118 – Grant Sanderson: Math, Manim, Neural Networks & Teaching with 3Blue1Brown",
+   "avaldatud": "2020-08-23",
+   "url": "https://lexfridman.com/grant-sanderson-2/",
+   "tekst_url": "https://lexfridman.com/grant-sanderson-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-sheldon-solomon",
+   "allikas": "lex-fridman",
+   "pealkiri": "#117 – Sheldon Solomon: Death and Meaning",
+   "avaldatud": "2020-08-20",
+   "url": "https://lexfridman.com/sheldon-solomon/",
+   "tekst_url": "https://lexfridman.com/sheldon-solomon/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-sara-seager",
+   "allikas": "lex-fridman",
+   "pealkiri": "#116 – Sara Seager: Search for Planets and Life Outside Our Solar System",
+   "avaldatud": "2020-08-16",
+   "url": "https://lexfridman.com/sara-seager/",
+   "tekst_url": "https://lexfridman.com/sara-seager/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dileep-george",
+   "allikas": "lex-fridman",
+   "pealkiri": "#115 – Dileep George: Brain-Inspired AI",
+   "avaldatud": "2020-08-14",
+   "url": "https://lexfridman.com/dileep-george/",
+   "tekst_url": "https://lexfridman.com/dileep-george/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-russ-tedrake",
+   "allikas": "lex-fridman",
+   "pealkiri": "#114 – Russ Tedrake: Underactuated Robotics, Control, Dynamics and Touch",
+   "avaldatud": "2020-08-09",
+   "url": "https://lexfridman.com/russ-tedrake/",
+   "tekst_url": "https://lexfridman.com/russ-tedrake/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-manolis-kellis",
+   "allikas": "lex-fridman",
+   "pealkiri": "#113 – Manolis Kellis: Human Genome and Evolutionary Dynamics",
+   "avaldatud": "2020-07-31",
+   "url": "https://lexfridman.com/manolis-kellis/",
+   "tekst_url": "https://lexfridman.com/manolis-kellis/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ian-hutchinson",
+   "allikas": "lex-fridman",
+   "pealkiri": "#112 – Ian Hutchinson: Nuclear Fusion, Plasma Physics, and Religion",
+   "avaldatud": "2020-07-29",
+   "url": "https://lexfridman.com/ian-hutchinson/",
+   "tekst_url": "https://lexfridman.com/ian-hutchinson/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-richard-karp",
+   "allikas": "lex-fridman",
+   "pealkiri": "#111 – Richard Karp: Algorithms and Computational Complexity",
+   "avaldatud": "2020-07-26",
+   "url": "https://lexfridman.com/richard-karp/",
+   "tekst_url": "https://lexfridman.com/richard-karp/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jitendra-malik",
+   "allikas": "lex-fridman",
+   "pealkiri": "#110 – Jitendra Malik: Computer Vision",
+   "avaldatud": "2020-07-21",
+   "url": "https://lexfridman.com/jitendra-malik/",
+   "tekst_url": "https://lexfridman.com/jitendra-malik/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-brian-kernighan",
+   "allikas": "lex-fridman",
+   "pealkiri": "#109 – Brian Kernighan: UNIX, C, AWK, AMPL, and Go Programming",
+   "avaldatud": "2020-07-18",
+   "url": "https://lexfridman.com/brian-kernighan/",
+   "tekst_url": "https://lexfridman.com/brian-kernighan/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-sergey-levine",
+   "allikas": "lex-fridman",
+   "pealkiri": "#108 – Sergey Levine: Robotics and Machine Learning",
+   "avaldatud": "2020-07-14",
+   "url": "https://lexfridman.com/sergey-levine/",
+   "tekst_url": "https://lexfridman.com/sergey-levine/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-peter-singer",
+   "allikas": "lex-fridman",
+   "pealkiri": "#107 – Peter Singer: Suffering in Humans, Animals, and AI",
+   "avaldatud": "2020-07-08",
+   "url": "https://lexfridman.com/peter-singer/",
+   "tekst_url": "https://lexfridman.com/peter-singer/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-matt-botvinick",
+   "allikas": "lex-fridman",
+   "pealkiri": "#106 – Matt Botvinick: Neuroscience, Psychology, and AI at DeepMind",
+   "avaldatud": "2020-07-03",
+   "url": "https://lexfridman.com/matt-botvinick/",
+   "tekst_url": "https://lexfridman.com/matt-botvinick/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-robert-langer",
+   "allikas": "lex-fridman",
+   "pealkiri": "#105 – Robert Langer: Edison of Medicine",
+   "avaldatud": "2020-06-30",
+   "url": "https://lexfridman.com/robert-langer/",
+   "tekst_url": "https://lexfridman.com/robert-langer/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-david-patterson",
+   "allikas": "lex-fridman",
+   "pealkiri": "#104 – David Patterson: Computer Architecture and Data Storage",
+   "avaldatud": "2020-06-27",
+   "url": "https://lexfridman.com/david-patterson/",
+   "tekst_url": "https://lexfridman.com/david-patterson/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ben-goertzel",
+   "allikas": "lex-fridman",
+   "pealkiri": "#103 – Ben Goertzel: Artificial General Intelligence",
+   "avaldatud": "2020-06-22",
+   "url": "https://lexfridman.com/ben-goertzel/",
+   "tekst_url": "https://lexfridman.com/ben-goertzel/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-steven-pressfield",
+   "allikas": "lex-fridman",
+   "pealkiri": "#102 – Steven Pressfield: The War of Art",
+   "avaldatud": "2020-06-20",
+   "url": "https://lexfridman.com/steven-pressfield/",
+   "tekst_url": "https://lexfridman.com/steven-pressfield/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-joscha-bach",
+   "allikas": "lex-fridman",
+   "pealkiri": "#101 – Joscha Bach: Artificial Consciousness and the Nature of Reality",
+   "avaldatud": "2020-06-13",
+   "url": "https://lexfridman.com/joscha-bach/",
+   "tekst_url": "https://lexfridman.com/joscha-bach/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-karl-friston",
+   "allikas": "lex-fridman",
+   "pealkiri": "#99 – Karl Friston: Neuroscience and the Free Energy Principle",
+   "avaldatud": "2020-05-28",
+   "url": "https://lexfridman.com/karl-friston/",
+   "tekst_url": "https://lexfridman.com/karl-friston/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-sertac-karaman",
+   "allikas": "lex-fridman",
+   "pealkiri": "#97 – Sertac Karaman: Robots That Fly and Robots That Drive",
+   "avaldatud": "2020-05-20",
+   "url": "https://lexfridman.com/sertac-karaman/",
+   "tekst_url": "https://lexfridman.com/sertac-karaman/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-stephen-schwarzman",
+   "allikas": "lex-fridman",
+   "pealkiri": "#96 – Stephen Schwarzman: Going Big in Business, Investing, and AI",
+   "avaldatud": "2020-05-15",
+   "url": "https://lexfridman.com/stephen-schwarzman/",
+   "tekst_url": "https://lexfridman.com/stephen-schwarzman/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dawn-song",
+   "allikas": "lex-fridman",
+   "pealkiri": "#95 – Dawn Song: Adversarial Machine Learning and Computer Security",
+   "avaldatud": "2020-05-12",
+   "url": "https://lexfridman.com/dawn-song/",
+   "tekst_url": "https://lexfridman.com/dawn-song/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ilya-sutskever",
+   "allikas": "lex-fridman",
+   "pealkiri": "#94 – Ilya Sutskever: Deep Learning",
+   "avaldatud": "2020-05-08",
+   "url": "https://lexfridman.com/ilya-sutskever/",
+   "tekst_url": "https://lexfridman.com/ilya-sutskever/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-daphne-koller",
+   "allikas": "lex-fridman",
+   "pealkiri": "#93 – Daphne Koller: Biomedicine and Machine Learning",
+   "avaldatud": "2020-05-05",
+   "url": "https://lexfridman.com/daphne-koller/",
+   "tekst_url": "https://lexfridman.com/daphne-koller/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-harry-cliff",
+   "allikas": "lex-fridman",
+   "pealkiri": "#92 – Harry Cliff: Particle Physics and the Large Hadron Collider",
+   "avaldatud": "2020-04-29",
+   "url": "https://lexfridman.com/harry-cliff/",
+   "tekst_url": "https://lexfridman.com/harry-cliff/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jack-dorsey",
+   "allikas": "lex-fridman",
+   "pealkiri": "#91 – Jack Dorsey: Square, Cryptocurrency, and Artificial Intelligence",
+   "avaldatud": "2020-04-24",
+   "url": "https://lexfridman.com/jack-dorsey/",
+   "tekst_url": "https://lexfridman.com/jack-dorsey/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dmitry-korkin",
+   "allikas": "lex-fridman",
+   "pealkiri": "#90 – Dmitry Korkin: Computational Biology of Coronavirus",
+   "avaldatud": "2020-04-22",
+   "url": "https://lexfridman.com/dmitry-korkin/",
+   "tekst_url": "https://lexfridman.com/dmitry-korkin/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-stephen-wolfram",
+   "allikas": "lex-fridman",
+   "pealkiri": "#89 – Stephen Wolfram: Cellular Automata, Computation, and Physics",
+   "avaldatud": "2020-04-18",
+   "url": "https://lexfridman.com/stephen-wolfram/",
+   "tekst_url": "https://lexfridman.com/stephen-wolfram/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-eric-weinstein-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#88 – Eric Weinstein: Geometric Unity and the Call for New Ideas, Leaders & Institutions",
+   "avaldatud": "2020-04-13",
+   "url": "https://lexfridman.com/eric-weinstein-2/",
+   "tekst_url": "https://lexfridman.com/eric-weinstein-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-richard-dawkins",
+   "allikas": "lex-fridman",
+   "pealkiri": "#87 – Richard Dawkins: Evolution, Intelligence, Simulation, and Memes",
+   "avaldatud": "2020-04-09",
+   "url": "https://lexfridman.com/richard-dawkins/",
+   "tekst_url": "https://lexfridman.com/richard-dawkins/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-david-silver",
+   "allikas": "lex-fridman",
+   "pealkiri": "#86 – David Silver: AlphaGo, AlphaZero, and Deep Reinforcement Learning",
+   "avaldatud": "2020-04-03",
+   "url": "https://lexfridman.com/david-silver/",
+   "tekst_url": "https://lexfridman.com/david-silver/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-roger-penrose",
+   "allikas": "lex-fridman",
+   "pealkiri": "#85 – Roger Penrose: Physics of Consciousness and the Infinite Universe",
+   "avaldatud": "2020-03-31",
+   "url": "https://lexfridman.com/roger-penrose/",
+   "tekst_url": "https://lexfridman.com/roger-penrose/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-nick-bostrom",
+   "allikas": "lex-fridman",
+   "pealkiri": "#83 – Nick Bostrom: Simulation and Superintelligence",
+   "avaldatud": "2020-03-26",
+   "url": "https://lexfridman.com/nick-bostrom/",
+   "tekst_url": "https://lexfridman.com/nick-bostrom/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-simon-sinek",
+   "allikas": "lex-fridman",
+   "pealkiri": "#82 – Simon Sinek: Leadership, Hard Work, Optimism and the Infinite Game",
+   "avaldatud": "2020-03-21",
+   "url": "https://lexfridman.com/simon-sinek/",
+   "tekst_url": "https://lexfridman.com/simon-sinek/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-anca-dragan",
+   "allikas": "lex-fridman",
+   "pealkiri": "#81 – Anca Dragan: Human-Robot Interaction and Reward Engineering",
+   "avaldatud": "2020-03-19",
+   "url": "https://lexfridman.com/anca-dragan/",
+   "tekst_url": "https://lexfridman.com/anca-dragan/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-vitalik-buterin",
+   "allikas": "lex-fridman",
+   "pealkiri": "#80 – Vitalik Buterin: Ethereum, Cryptocurrency, and the Future of Money",
+   "avaldatud": "2020-03-16",
+   "url": "https://lexfridman.com/vitalik-buterin/",
+   "tekst_url": "https://lexfridman.com/vitalik-buterin/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-lee-smolin",
+   "allikas": "lex-fridman",
+   "pealkiri": "#79 – Lee Smolin: Quantum Gravity and Einstein’s Unfinished Revolution",
+   "avaldatud": "2020-03-07",
+   "url": "https://lexfridman.com/lee-smolin/",
+   "tekst_url": "https://lexfridman.com/lee-smolin/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ann-druyan",
+   "allikas": "lex-fridman",
+   "pealkiri": "#78 – Ann Druyan: Cosmos, Carl Sagan, Voyager, and the Beauty of Science",
+   "avaldatud": "2020-03-05",
+   "url": "https://lexfridman.com/ann-druyan/",
+   "tekst_url": "https://lexfridman.com/ann-druyan/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-alex-garland",
+   "allikas": "lex-fridman",
+   "pealkiri": "#77 – Alex Garland: Ex Machina, Devs, Annihilation, and the Poetry of Science",
+   "avaldatud": "2020-03-03",
+   "url": "https://lexfridman.com/alex-garland/",
+   "tekst_url": "https://lexfridman.com/alex-garland/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-john-hopfield",
+   "allikas": "lex-fridman",
+   "pealkiri": "#76 – John Hopfield: Physics View of the Mind and Neurobiology",
+   "avaldatud": "2020-02-29",
+   "url": "https://lexfridman.com/john-hopfield/",
+   "tekst_url": "https://lexfridman.com/john-hopfield/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-marcus-hutter",
+   "allikas": "lex-fridman",
+   "pealkiri": "#75 – Marcus Hutter: Universal Artificial Intelligence, AIXI, and AGI",
+   "avaldatud": "2020-02-26",
+   "url": "https://lexfridman.com/marcus-hutter/",
+   "tekst_url": "https://lexfridman.com/marcus-hutter/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-michael-i-jordan",
+   "allikas": "lex-fridman",
+   "pealkiri": "#74 – Michael I. Jordan: Machine Learning, Recommender Systems, and the Future of AI",
+   "avaldatud": "2020-02-24",
+   "url": "https://lexfridman.com/michael-i-jordan/",
+   "tekst_url": "https://lexfridman.com/michael-i-jordan/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-andrew-ng",
+   "allikas": "lex-fridman",
+   "pealkiri": "#73 – Andrew Ng: Deep Learning, Education, and Real-World AI",
+   "avaldatud": "2020-02-20",
+   "url": "https://lexfridman.com/andrew-ng/",
+   "tekst_url": "https://lexfridman.com/andrew-ng/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-scott-aaronson",
+   "allikas": "lex-fridman",
+   "pealkiri": "#72 – Scott Aaronson: Quantum Computing",
+   "avaldatud": "2020-02-17",
+   "url": "https://lexfridman.com/scott-aaronson/",
+   "tekst_url": "https://lexfridman.com/scott-aaronson/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-vladimir-vapnik-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "Vladimir Vapnik: Predicates, Invariants, and the Essence of Intelligence",
+   "avaldatud": "2020-02-14",
+   "url": "https://lexfridman.com/vladimir-vapnik-2/",
+   "tekst_url": "https://lexfridman.com/vladimir-vapnik-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jim-keller",
+   "allikas": "lex-fridman",
+   "pealkiri": "Jim Keller: Moore’s Law, Microprocessors, Abstractions, and First Principles",
+   "avaldatud": "2020-02-05",
+   "url": "https://lexfridman.com/jim-keller/",
+   "tekst_url": "https://lexfridman.com/jim-keller/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-david-chalmers",
+   "allikas": "lex-fridman",
+   "pealkiri": "David Chalmers: The Hard Problem of Consciousness",
+   "avaldatud": "2020-01-29",
+   "url": "https://lexfridman.com/david-chalmers/",
+   "tekst_url": "https://lexfridman.com/david-chalmers/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-cristos-goodrow",
+   "allikas": "lex-fridman",
+   "pealkiri": "Cristos Goodrow: YouTube Algorithm",
+   "avaldatud": "2020-01-25",
+   "url": "https://lexfridman.com/cristos-goodrow/",
+   "tekst_url": "https://lexfridman.com/cristos-goodrow/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-paul-krugman",
+   "allikas": "lex-fridman",
+   "pealkiri": "Paul Krugman: Economics of Innovation, Automation, Safety Nets & Universal Basic Income",
+   "avaldatud": "2020-01-21",
+   "url": "https://lexfridman.com/paul-krugman/",
+   "tekst_url": "https://lexfridman.com/paul-krugman/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ayanna-howard",
+   "allikas": "lex-fridman",
+   "pealkiri": "Ayanna Howard: Human-Robot Interaction and Ethics of Safety-Critical Systems",
+   "avaldatud": "2020-01-17",
+   "url": "https://lexfridman.com/ayanna-howard/",
+   "tekst_url": "https://lexfridman.com/ayanna-howard/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-daniel-kahneman",
+   "allikas": "lex-fridman",
+   "pealkiri": "Daniel Kahneman: Thinking Fast and Slow, Deep Learning, and AI",
+   "avaldatud": "2020-01-14",
+   "url": "https://lexfridman.com/daniel-kahneman/",
+   "tekst_url": "https://lexfridman.com/daniel-kahneman/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-grant-sanderson",
+   "allikas": "lex-fridman",
+   "pealkiri": "Grant Sanderson: 3Blue1Brown and the Beauty of Mathematics",
+   "avaldatud": "2020-01-07",
+   "url": "https://lexfridman.com/grant-sanderson/",
+   "tekst_url": "https://lexfridman.com/grant-sanderson/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-stephen-kotkin",
+   "allikas": "lex-fridman",
+   "pealkiri": "Stephen Kotkin: Stalin, Putin, and the Nature of Power",
+   "avaldatud": "2020-01-03",
+   "url": "https://lexfridman.com/stephen-kotkin/",
+   "tekst_url": "https://lexfridman.com/stephen-kotkin/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-donald-knuth",
+   "allikas": "lex-fridman",
+   "pealkiri": "Donald Knuth: Algorithms, TeX, Life, and The Art of Computer Programming",
+   "avaldatud": "2019-12-30",
+   "url": "https://lexfridman.com/donald-knuth/",
+   "tekst_url": "https://lexfridman.com/donald-knuth/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-melanie-mitchell",
+   "allikas": "lex-fridman",
+   "pealkiri": "Melanie Mitchell: Concepts, Analogies, Common Sense & Future of AI",
+   "avaldatud": "2019-12-28",
+   "url": "https://lexfridman.com/melanie-mitchell/",
+   "tekst_url": "https://lexfridman.com/melanie-mitchell/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jim-gates",
+   "allikas": "lex-fridman",
+   "pealkiri": "Jim Gates: Supersymmetry, String Theory and Proving Einstein Right",
+   "avaldatud": "2019-12-25",
+   "url": "https://lexfridman.com/jim-gates/",
+   "tekst_url": "https://lexfridman.com/jim-gates/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-sebastian-thrun",
+   "allikas": "lex-fridman",
+   "pealkiri": "Sebastian Thrun: Flying Cars, Autonomous Vehicles, and Education",
+   "avaldatud": "2019-12-21",
+   "url": "https://lexfridman.com/sebastian-thrun/",
+   "tekst_url": "https://lexfridman.com/sebastian-thrun/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-michael-stevens",
+   "allikas": "lex-fridman",
+   "pealkiri": "Michael Stevens: Vsauce",
+   "avaldatud": "2019-12-17",
+   "url": "https://lexfridman.com/michael-stevens/",
+   "tekst_url": "https://lexfridman.com/michael-stevens/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-rohit-prasad",
+   "allikas": "lex-fridman",
+   "pealkiri": "Rohit Prasad: Amazon Alexa and Conversational AI",
+   "avaldatud": "2019-12-14",
+   "url": "https://lexfridman.com/rohit-prasad/",
+   "tekst_url": "https://lexfridman.com/rohit-prasad/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-judea-pearl",
+   "allikas": "lex-fridman",
+   "pealkiri": "Judea Pearl: Causal Reasoning, Counterfactuals, Bayesian Networks, and the Path to AGI",
+   "avaldatud": "2019-12-11",
+   "url": "https://lexfridman.com/judea-pearl/",
+   "tekst_url": "https://lexfridman.com/judea-pearl/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-whitney-cummings",
+   "allikas": "lex-fridman",
+   "pealkiri": "Whitney Cummings: Comedy, Robotics, Neurology, and Love",
+   "avaldatud": "2019-12-05",
+   "url": "https://lexfridman.com/whitney-cummings/",
+   "tekst_url": "https://lexfridman.com/whitney-cummings/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ray-dalio",
+   "allikas": "lex-fridman",
+   "pealkiri": "Ray Dalio: Principles, the Economic Machine, Artificial Intelligence & the Arc of Life",
+   "avaldatud": "2019-12-02",
+   "url": "https://lexfridman.com/ray-dalio/",
+   "tekst_url": "https://lexfridman.com/ray-dalio/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-noam-chomsky",
+   "allikas": "lex-fridman",
+   "pealkiri": "Noam Chomsky: Language, Cognition, and Deep Learning",
+   "avaldatud": "2019-11-29",
+   "url": "https://lexfridman.com/noam-chomsky/",
+   "tekst_url": "https://lexfridman.com/noam-chomsky/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-gilbert-strang",
+   "allikas": "lex-fridman",
+   "pealkiri": "Gilbert Strang: Linear Algebra, Deep Learning, Teaching, and MIT OpenCourseWare",
+   "avaldatud": "2019-11-25",
+   "url": "https://lexfridman.com/gilbert-strang/",
+   "tekst_url": "https://lexfridman.com/gilbert-strang/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dava-newman",
+   "allikas": "lex-fridman",
+   "pealkiri": "Dava Newman: Space Exploration, Space Suits, and Life on Mars",
+   "avaldatud": "2019-11-22",
+   "url": "https://lexfridman.com/dava-newman/",
+   "tekst_url": "https://lexfridman.com/dava-newman/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-michael-kearns",
+   "allikas": "lex-fridman",
+   "pealkiri": "Michael Kearns: Algorithmic Fairness, Bias, Privacy, and Ethics in Machine Learning",
+   "avaldatud": "2019-11-19",
+   "url": "https://lexfridman.com/michael-kearns/",
+   "tekst_url": "https://lexfridman.com/michael-kearns/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-elon-musk-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "Elon Musk: Neuralink, AI, Autopilot, and the Pale Blue Dot",
+   "avaldatud": "2019-11-12",
+   "url": "https://lexfridman.com/elon-musk-2/",
+   "tekst_url": "https://lexfridman.com/elon-musk-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-bjarne-stroustrup",
+   "allikas": "lex-fridman",
+   "pealkiri": "Bjarne Stroustrup: C++",
+   "avaldatud": "2019-11-07",
+   "url": "https://lexfridman.com/bjarne-stroustrup/",
+   "tekst_url": "https://lexfridman.com/bjarne-stroustrup/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-sean-carroll-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "Sean Carroll: Quantum Mechanics and the Many-Worlds Interpretation",
+   "avaldatud": "2019-11-01",
+   "url": "https://lexfridman.com/sean-carroll-2/",
+   "tekst_url": "https://lexfridman.com/sean-carroll-2/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-garry-kasparov",
+   "allikas": "lex-fridman",
+   "pealkiri": "Garry Kasparov: Chess, Deep Blue, AI, and Putin",
+   "avaldatud": "2019-10-27",
+   "url": "https://lexfridman.com/garry-kasparov/",
+   "tekst_url": "https://lexfridman.com/garry-kasparov/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-michio-kaku",
+   "allikas": "lex-fridman",
+   "pealkiri": "Michio Kaku: Future of Humans, Aliens, Space Travel & Physics",
+   "avaldatud": "2019-10-22",
+   "url": "https://lexfridman.com/michio-kaku/",
+   "tekst_url": "https://lexfridman.com/michio-kaku/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-david-ferrucci",
+   "allikas": "lex-fridman",
+   "pealkiri": "David Ferrucci: IBM Watson, Jeopardy & Deep Conversations with AI",
+   "avaldatud": "2019-10-11",
+   "url": "https://lexfridman.com/david-ferrucci/",
+   "tekst_url": "https://lexfridman.com/david-ferrucci/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-gary-marcus",
+   "allikas": "lex-fridman",
+   "pealkiri": "Gary Marcus: Toward a Hybrid of Deep Learning and Symbolic AI",
+   "avaldatud": "2019-10-03",
+   "url": "https://lexfridman.com/gary-marcus/",
+   "tekst_url": "https://lexfridman.com/gary-marcus/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-peter-norvig",
+   "allikas": "lex-fridman",
+   "pealkiri": "Peter Norvig: Artificial Intelligence: A Modern Approach",
+   "avaldatud": "2019-09-30",
+   "url": "https://lexfridman.com/peter-norvig/",
+   "tekst_url": "https://lexfridman.com/peter-norvig/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-leonard-susskind",
+   "allikas": "lex-fridman",
+   "pealkiri": "Leonard Susskind: Quantum Mechanics, String Theory, and Black Holes",
+   "avaldatud": "2019-09-26",
+   "url": "https://lexfridman.com/leonard-susskind/",
+   "tekst_url": "https://lexfridman.com/leonard-susskind/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-regina-barzilay",
+   "allikas": "lex-fridman",
+   "pealkiri": "Regina Barzilay: Deep Learning for Cancer Diagnosis and Treatment",
+   "avaldatud": "2019-09-23",
+   "url": "https://lexfridman.com/regina-barzilay/",
+   "tekst_url": "https://lexfridman.com/regina-barzilay/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-colin-angle",
+   "allikas": "lex-fridman",
+   "pealkiri": "Colin Angle: iRobot",
+   "avaldatud": "2019-09-19",
+   "url": "https://lexfridman.com/colin-angle/",
+   "tekst_url": "https://lexfridman.com/colin-angle/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-francois-chollet",
+   "allikas": "lex-fridman",
+   "pealkiri": "François Chollet: Keras, Deep Learning, and the Progress of AI",
+   "avaldatud": "2019-09-14",
+   "url": "https://lexfridman.com/francois-chollet/",
+   "tekst_url": "https://lexfridman.com/francois-chollet/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-vijay-kumar",
+   "allikas": "lex-fridman",
+   "pealkiri": "Vijay Kumar: Flying Robots",
+   "avaldatud": "2019-09-08",
+   "url": "https://lexfridman.com/vijay-kumar/",
+   "tekst_url": "https://lexfridman.com/vijay-kumar/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-yann-lecun",
+   "allikas": "lex-fridman",
+   "pealkiri": "Yann LeCun: Deep Learning, Convolutional Neural Networks, and Self-Supervised Learning",
+   "avaldatud": "2019-08-31",
+   "url": "https://lexfridman.com/yann-lecun/",
+   "tekst_url": "https://lexfridman.com/yann-lecun/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jeremy-howard",
+   "allikas": "lex-fridman",
+   "pealkiri": "Jeremy Howard: fast.ai Deep Learning Courses and Research",
+   "avaldatud": "2019-08-27",
+   "url": "https://lexfridman.com/jeremy-howard/",
+   "tekst_url": "https://lexfridman.com/jeremy-howard/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-pamela-mccorduck",
+   "allikas": "lex-fridman",
+   "pealkiri": "Pamela McCorduck: Machines Who Think and the Early Days of AI",
+   "avaldatud": "2019-08-23",
+   "url": "https://lexfridman.com/pamela-mccorduck/",
+   "tekst_url": "https://lexfridman.com/pamela-mccorduck/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-keoki-jackson",
+   "allikas": "lex-fridman",
+   "pealkiri": "Keoki Jackson: Lockheed Martin",
+   "avaldatud": "2019-08-19",
+   "url": "https://lexfridman.com/keoki-jackson/",
+   "tekst_url": "https://lexfridman.com/keoki-jackson/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-paola-arlotta",
+   "allikas": "lex-fridman",
+   "pealkiri": "Paola Arlotta: Brain Development from Stem Cell to Organoid",
+   "avaldatud": "2019-08-12",
+   "url": "https://lexfridman.com/paola-arlotta/",
+   "tekst_url": "https://lexfridman.com/paola-arlotta/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-george-hotz",
+   "allikas": "lex-fridman",
+   "pealkiri": "George Hotz: Comma.ai, OpenPilot, and Autonomous Vehicles",
+   "avaldatud": "2019-08-05",
+   "url": "https://lexfridman.com/george-hotz/",
+   "tekst_url": "https://lexfridman.com/george-hotz/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-kevin-scott",
+   "allikas": "lex-fridman",
+   "pealkiri": "Kevin Scott: Microsoft CTO",
+   "avaldatud": "2019-08-01",
+   "url": "https://lexfridman.com/kevin-scott/",
+   "tekst_url": "https://lexfridman.com/kevin-scott/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-gustav-soderstrom",
+   "allikas": "lex-fridman",
+   "pealkiri": "Gustav Soderstrom: Spotify",
+   "avaldatud": "2019-07-29",
+   "url": "https://lexfridman.com/gustav-soderstrom/",
+   "tekst_url": "https://lexfridman.com/gustav-soderstrom/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-chris-urmson",
+   "allikas": "lex-fridman",
+   "pealkiri": "Chris Urmson: Self-Driving Cars at Aurora, Google, CMU, and DARPA",
+   "avaldatud": "2019-07-22",
+   "url": "https://lexfridman.com/chris-urmson/",
+   "tekst_url": "https://lexfridman.com/chris-urmson/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-kai-fu-lee",
+   "allikas": "lex-fridman",
+   "pealkiri": "Kai-Fu Lee: AI Superpowers – China and Silicon Valley",
+   "avaldatud": "2019-07-15",
+   "url": "https://lexfridman.com/kai-fu-lee/",
+   "tekst_url": "https://lexfridman.com/kai-fu-lee/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-sean-carroll",
+   "allikas": "lex-fridman",
+   "pealkiri": "Sean Carroll: The Nature of the Universe, Life, and Intelligence",
+   "avaldatud": "2019-07-10",
+   "url": "https://lexfridman.com/sean-carroll/",
+   "tekst_url": "https://lexfridman.com/sean-carroll-transcript",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jeff-hawkins",
+   "allikas": "lex-fridman",
+   "pealkiri": "Jeff Hawkins: Thousand Brains Theory of Intelligence",
+   "avaldatud": "2019-07-01",
+   "url": "https://lexfridman.com/jeff-hawkins/",
+   "tekst_url": "https://lexfridman.com/jeff-hawkins/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-rosalind-picard",
+   "allikas": "lex-fridman",
+   "pealkiri": "Rosalind Picard: Affective Computing, Emotion, Privacy, and Health",
+   "avaldatud": "2019-06-17",
+   "url": "https://lexfridman.com/rosalind-picard/",
+   "tekst_url": "https://lexfridman.com/rosalind-picard/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-gavin-miller",
+   "allikas": "lex-fridman",
+   "pealkiri": "Gavin Miller: Adobe Research",
+   "avaldatud": "2019-06-10",
+   "url": "https://lexfridman.com/gavin-miller/",
+   "tekst_url": "https://lexfridman.com/gavin-miller/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-rajat-monga",
+   "allikas": "lex-fridman",
+   "pealkiri": "Rajat Monga: TensorFlow",
+   "avaldatud": "2019-06-03",
+   "url": "https://lexfridman.com/rajat-monga/",
+   "tekst_url": "https://lexfridman.com/rajat-monga/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-chris-lattner",
+   "allikas": "lex-fridman",
+   "pealkiri": "Chris Lattner: Compilers, LLVM, Swift, TPU, and ML Accelerators",
+   "avaldatud": "2019-05-13",
+   "url": "https://lexfridman.com/chris-lattner/",
+   "tekst_url": "https://lexfridman.com/chris-lattner/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-oriol-vinyals",
+   "allikas": "lex-fridman",
+   "pealkiri": "Oriol Vinyals: DeepMind AlphaStar, StarCraft, Language, and Sequences",
+   "avaldatud": "2019-04-29",
+   "url": "https://lexfridman.com/oriol-vinyals/",
+   "tekst_url": "https://lexfridman.com/oriol-vinyals/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ian-goodfellow",
+   "allikas": "lex-fridman",
+   "pealkiri": "Ian Goodfellow: Generative Adversarial Networks (GANs)",
+   "avaldatud": "2019-04-18",
+   "url": "https://lexfridman.com/ian-goodfellow/",
+   "tekst_url": "https://lexfridman.com/ian-goodfellow/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-elon-musk",
+   "allikas": "lex-fridman",
+   "pealkiri": "Elon Musk: Tesla Autopilot",
+   "avaldatud": "2019-04-12",
+   "url": "https://lexfridman.com/elon-musk/",
+   "tekst_url": "https://lexfridman.com/elon-musk/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-greg-brockman",
+   "allikas": "lex-fridman",
+   "pealkiri": "Greg Brockman: OpenAI and AGI",
+   "avaldatud": "2019-04-03",
+   "url": "https://lexfridman.com/greg-brockman/",
+   "tekst_url": "https://lexfridman.com/greg-brockman/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-eric-weinstein",
+   "allikas": "lex-fridman",
+   "pealkiri": "Eric Weinstein: Revolutionary Ideas in Science, Math, and Society",
+   "avaldatud": "2019-03-20",
+   "url": "https://lexfridman.com/eric-weinstein/",
+   "tekst_url": "https://lexfridman.com/eric-weinstein/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-leslie-kaelbling",
+   "allikas": "lex-fridman",
+   "pealkiri": "Leslie Kaelbling: Reinforcement Learning, Planning, and Robotics",
+   "avaldatud": "2019-03-12",
+   "url": "https://lexfridman.com/leslie-kaelbling/",
+   "tekst_url": "https://lexfridman.com/leslie-kaelbling/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-kyle-vogt",
+   "allikas": "lex-fridman",
+   "pealkiri": "Kyle Vogt: Cruise Automation",
+   "avaldatud": "2019-02-07",
+   "url": "https://lexfridman.com/kyle-vogt/",
+   "tekst_url": "https://lexfridman.com/kyle-vogt-transcript",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-tomaso-poggio",
+   "allikas": "lex-fridman",
+   "pealkiri": "Tomaso Poggio: Brains, Minds, and Machines",
+   "avaldatud": "2019-01-19",
+   "url": "https://lexfridman.com/tomaso-poggio/",
+   "tekst_url": "https://lexfridman.com/tomaso-poggio/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-tuomas-sandholm",
+   "allikas": "lex-fridman",
+   "pealkiri": "Tuomas Sandholm: Poker and Game Theory",
+   "avaldatud": "2018-12-28",
+   "url": "https://lexfridman.com/tuomas-sandholm/",
+   "tekst_url": "https://lexfridman.com/tuomas-sandholm/",
+   "leitud": "2026-11-29",
+   "olek": "vana"
+  },
+  {
    "id": "TfrGnsILJ-Y",
    "allikas": "ilo",
    "pealkiri": "Port of Cape Town Operational Excellence Programme. People. Performance. Partnership",
@@ -3417,1556 +4967,6 @@
    "tekst_url": "https://lexfridman.com/rana-el-kaliouby/",
    "leitud": "2026-11-27",
    "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-ray-kurzweil",
-   "allikas": "lex-fridman",
-   "pealkiri": "#321 – Ray Kurzweil: Singularity, Superintelligence, and Immortality",
-   "avaldatud": "2022-09-17",
-   "url": "https://lexfridman.com/ray-kurzweil/",
-   "tekst_url": "https://lexfridman.com/ray-kurzweil/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-christopher-capozzola",
-   "allikas": "lex-fridman",
-   "pealkiri": "#320 – Christopher Capozzola: World War I, Ideology, Propaganda, and Politics",
-   "avaldatud": "2022-09-14",
-   "url": "https://lexfridman.com/christopher-capozzola/",
-   "tekst_url": "https://lexfridman.com/christopher-capozzola/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-botez-sisters",
-   "allikas": "lex-fridman",
-   "pealkiri": "#319 – Botez Sisters: Chess, Streaming, and Fame",
-   "avaldatud": "2022-09-09",
-   "url": "https://lexfridman.com/botez-sisters/",
-   "tekst_url": "https://lexfridman.com/botez-sisters/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-nick-lane",
-   "allikas": "lex-fridman",
-   "pealkiri": "#318 – Nick Lane: Origin of Life, Evolution, Aliens, Biology, and Consciousness",
-   "avaldatud": "2022-09-07",
-   "url": "https://lexfridman.com/nick-lane/",
-   "tekst_url": "https://lexfridman.com/nick-lane-transcript",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-john-vervaeke",
-   "allikas": "lex-fridman",
-   "pealkiri": "#317 – John Vervaeke: Meaning Crisis, Atheism, Religion & the Search for Wisdom",
-   "avaldatud": "2022-09-04",
-   "url": "https://lexfridman.com/john-vervaeke/",
-   "tekst_url": "https://lexfridman.com/john-vervaeke/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-noam-chomsky-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#316 – Noam Chomsky: Putin, Ukraine, China, and Nuclear War",
-   "avaldatud": "2022-08-31",
-   "url": "https://lexfridman.com/noam-chomsky-2/",
-   "tekst_url": "https://lexfridman.com/noam-chomsky-2/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-magnus-carlsen",
-   "allikas": "lex-fridman",
-   "pealkiri": "#315 – Magnus Carlsen: Greatest Chess Player of All Time",
-   "avaldatud": "2022-08-27",
-   "url": "https://lexfridman.com/magnus-carlsen/",
-   "tekst_url": "https://lexfridman.com/magnus-carlsen/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-liv-boeree",
-   "allikas": "lex-fridman",
-   "pealkiri": "#314 – Liv Boeree: Poker, Game Theory, AI, Simulation, Aliens & Existential Risk",
-   "avaldatud": "2022-08-24",
-   "url": "https://lexfridman.com/liv-boeree/",
-   "tekst_url": "https://lexfridman.com/liv-boeree/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jordan-peterson",
-   "allikas": "lex-fridman",
-   "pealkiri": "#313 – Jordan Peterson: Life, Death, Power, Fame, and Meaning",
-   "avaldatud": "2022-08-19",
-   "url": "https://lexfridman.com/jordan-peterson/",
-   "tekst_url": "https://lexfridman.com/jordan-peterson/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-duncan-trussell",
-   "allikas": "lex-fridman",
-   "pealkiri": "#312 – Duncan Trussell: Comedy, Sentient Robots, Suffering, Love & Burning Man",
-   "avaldatud": "2022-08-16",
-   "url": "https://lexfridman.com/duncan-trussell/",
-   "tekst_url": "https://lexfridman.com/duncan-trussell/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-magatte-wade",
-   "allikas": "lex-fridman",
-   "pealkiri": "#311 – Magatte Wade: Africa, Capitalism, Communism, and the Future of Humanity",
-   "avaldatud": "2022-08-13",
-   "url": "https://lexfridman.com/magatte-wade/",
-   "tekst_url": "https://lexfridman.com/magatte-wade/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-andrew-bustamante",
-   "allikas": "lex-fridman",
-   "pealkiri": "#310 – Andrew Bustamante: CIA Spy",
-   "avaldatud": "2022-08-08",
-   "url": "https://lexfridman.com/andrew-bustamante/",
-   "tekst_url": "https://lexfridman.com/andrew-bustamante/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-john-carmack",
-   "allikas": "lex-fridman",
-   "pealkiri": "#309 – John Carmack: Doom, Quake, VR, AGI, Programming, Video Games, and Rockets",
-   "avaldatud": "2022-08-04",
-   "url": "https://lexfridman.com/john-carmack/",
-   "tekst_url": "https://lexfridman.com/john-carmack/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-ryan-graves",
-   "allikas": "lex-fridman",
-   "pealkiri": "#308 – Ryan Graves: UFOs, Fighter Jets, and Aliens",
-   "avaldatud": "2022-08-01",
-   "url": "https://lexfridman.com/ryan-graves/",
-   "tekst_url": "https://lexfridman.com/ryan-graves/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-brian-armstrong",
-   "allikas": "lex-fridman",
-   "pealkiri": "#307 – Brian Armstrong: Coinbase, Cryptocurrency, and Government Regulation",
-   "avaldatud": "2022-07-29",
-   "url": "https://lexfridman.com/brian-armstrong/",
-   "tekst_url": "https://lexfridman.com/brian-armstrong/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-oriol-vinyals-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#306 – Oriol Vinyals: Deep Learning and Artificial General Intelligence",
-   "avaldatud": "2022-07-26",
-   "url": "https://lexfridman.com/oriol-vinyals-2/",
-   "tekst_url": "https://lexfridman.com/oriol-vinyals-2/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-martin-rees",
-   "allikas": "lex-fridman",
-   "pealkiri": "#305 – Martin Rees: Black Holes, Alien Life, Dark Matter, and the Big Bang",
-   "avaldatud": "2022-07-23",
-   "url": "https://lexfridman.com/martin-rees/",
-   "tekst_url": "https://lexfridman.com/martin-rees/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-robert-barron",
-   "allikas": "lex-fridman",
-   "pealkiri": "#304 – Bishop Robert Barron: Christianity and the Catholic Church",
-   "avaldatud": "2022-07-20",
-   "url": "https://lexfridman.com/robert-barron/",
-   "tekst_url": "https://lexfridman.com/robert-barron/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-steve-keen",
-   "allikas": "lex-fridman",
-   "pealkiri": "#303 – Steve Keen: Marxism, Capitalism, and Economics",
-   "avaldatud": "2022-07-17",
-   "url": "https://lexfridman.com/steve-keen/",
-   "tekst_url": "https://lexfridman.com/steve-keen/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-richard-haier",
-   "allikas": "lex-fridman",
-   "pealkiri": "#302 – Richard Haier: IQ Tests, Human Intelligence, and Group Differences",
-   "avaldatud": "2022-07-14",
-   "url": "https://lexfridman.com/richard-haier/",
-   "tekst_url": "https://lexfridman.com/richard-haier/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jack-barsky",
-   "allikas": "lex-fridman",
-   "pealkiri": "#301 – Jack Barsky: KGB Spy",
-   "avaldatud": "2022-07-09",
-   "url": "https://lexfridman.com/jack-barsky/",
-   "tekst_url": "https://lexfridman.com/jack-barsky/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-joe-rogan-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#300 – Joe Rogan: Comedy, Controversy, Aliens, UFOs, Putin, CIA, and Freedom",
-   "avaldatud": "2022-07-04",
-   "url": "https://lexfridman.com/joe-rogan-2/",
-   "tekst_url": "https://lexfridman.com/joe-rogan-2/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-demis-hassabis",
-   "allikas": "lex-fridman",
-   "pealkiri": "#299 – Demis Hassabis: DeepMind",
-   "avaldatud": "2022-07-01",
-   "url": "https://lexfridman.com/demis-hassabis/",
-   "tekst_url": "https://lexfridman.com/demis-hassabis/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-susan-cain",
-   "allikas": "lex-fridman",
-   "pealkiri": "#298 – Susan Cain: The Power of Introverts and Loneliness",
-   "avaldatud": "2022-06-28",
-   "url": "https://lexfridman.com/susan-cain/",
-   "tekst_url": "https://lexfridman.com/susan-cain/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jonathan-reisman",
-   "allikas": "lex-fridman",
-   "pealkiri": "#297 – Jonathan Reisman: The Human Body – From Sex & Sperm to Hands & Heart",
-   "avaldatud": "2022-06-25",
-   "url": "https://lexfridman.com/jonathan-reisman/",
-   "tekst_url": "https://lexfridman.com/jonathan-reisman/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-douglas-murray",
-   "allikas": "lex-fridman",
-   "pealkiri": "#296 – Douglas Murray: Racism, Marxism, and the War on the West",
-   "avaldatud": "2022-06-21",
-   "url": "https://lexfridman.com/douglas-murray/",
-   "tekst_url": "https://lexfridman.com/douglas-murray/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-richard-wolff",
-   "allikas": "lex-fridman",
-   "pealkiri": "#295 – Richard Wolff: Marxism and Communism",
-   "avaldatud": "2022-06-17",
-   "url": "https://lexfridman.com/richard-wolff/",
-   "tekst_url": "https://lexfridman.com/richard-wolff/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-tony-fadell",
-   "allikas": "lex-fridman",
-   "pealkiri": "#294 – Tony Fadell: iPhone, iPod, and Nest",
-   "avaldatud": "2022-06-15",
-   "url": "https://lexfridman.com/tony-fadell/",
-   "tekst_url": "https://lexfridman.com/tony-fadell/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-donald-hoffman",
-   "allikas": "lex-fridman",
-   "pealkiri": "#293 – Donald Hoffman: Reality is an Illusion – How Evolution Hid the Truth",
-   "avaldatud": "2022-06-12",
-   "url": "https://lexfridman.com/donald-hoffman/",
-   "tekst_url": "https://lexfridman.com/donald-hoffman/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-robin-hanson",
-   "allikas": "lex-fridman",
-   "pealkiri": "#292 – Robin Hanson: Alien Civilizations, UFOs, and the Future of Humanity",
-   "avaldatud": "2022-06-09",
-   "url": "https://lexfridman.com/robin-hanson/",
-   "tekst_url": "https://lexfridman.com/robin-hanson/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jonathan-haidt",
-   "allikas": "lex-fridman",
-   "pealkiri": "#291 – Jonathan Haidt: The Case Against Social Media",
-   "avaldatud": "2022-06-04",
-   "url": "https://lexfridman.com/jonathan-haidt/",
-   "tekst_url": "https://lexfridman.com/jonathan-haidt/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-dan-reynolds",
-   "allikas": "lex-fridman",
-   "pealkiri": "#290 – Dan Reynolds: Imagine Dragons",
-   "avaldatud": "2022-05-30",
-   "url": "https://lexfridman.com/dan-reynolds/",
-   "tekst_url": "https://lexfridman.com/dan-reynolds/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-stephen-kotkin-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#289 – Stephen Kotkin: Putin, Zelenskyy, and War in Ukraine",
-   "avaldatud": "2022-05-25",
-   "url": "https://lexfridman.com/stephen-kotkin-2/",
-   "tekst_url": "https://lexfridman.com/stephen-kotkin-2/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-sarma-melngailis",
-   "allikas": "lex-fridman",
-   "pealkiri": "#288 – Sarma Melngailis: Bad Vegan",
-   "avaldatud": "2022-05-23",
-   "url": "https://lexfridman.com/sarma-melngailis/",
-   "tekst_url": "https://lexfridman.com/sarma-melngailis/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-bobby-lee",
-   "allikas": "lex-fridman",
-   "pealkiri": "#287 – Bobby Lee: Comedy, Skyrim, Sex Robots, Love, Fame, and Power",
-   "avaldatud": "2022-05-20",
-   "url": "https://lexfridman.com/bobby-lee/",
-   "tekst_url": "https://lexfridman.com/bobby-lee/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-oliver-stone",
-   "allikas": "lex-fridman",
-   "pealkiri": "#286 – Oliver Stone: Vladimir Putin and War in Ukraine",
-   "avaldatud": "2022-05-17",
-   "url": "https://lexfridman.com/oliver-stone/",
-   "tekst_url": "https://lexfridman.com/oliver-stone/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-glenn-loury",
-   "allikas": "lex-fridman",
-   "pealkiri": "#285 – Glenn Loury: Race, Racism, Identity Politics, and Cancel Culture",
-   "avaldatud": "2022-05-14",
-   "url": "https://lexfridman.com/glenn-loury/",
-   "tekst_url": "https://lexfridman.com/glenn-loury/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-saifedean-ammous",
-   "allikas": "lex-fridman",
-   "pealkiri": "#284 – Saifedean Ammous: Bitcoin, Anarchy, and Austrian Economics",
-   "avaldatud": "2022-05-11",
-   "url": "https://lexfridman.com/saifedean-ammous/",
-   "tekst_url": "https://lexfridman.com/saifedean-ammous/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-chris-mason",
-   "allikas": "lex-fridman",
-   "pealkiri": "#283 – Chris Mason: Space Travel, Colonization, and Long-Term Survival in Space",
-   "avaldatud": "2022-05-08",
-   "url": "https://lexfridman.com/chris-mason/",
-   "tekst_url": "https://lexfridman.com/chris-mason/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-david-buss",
-   "allikas": "lex-fridman",
-   "pealkiri": "#282 – David Buss: Sex, Dating, Relationships, and Sex Differences",
-   "avaldatud": "2022-05-04",
-   "url": "https://lexfridman.com/david-buss/",
-   "tekst_url": "https://lexfridman.com/david-buss/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-grimes",
-   "allikas": "lex-fridman",
-   "pealkiri": "#281 – Grimes: Music, AI, and the Future of Humanity",
-   "avaldatud": "2022-04-29",
-   "url": "https://lexfridman.com/grimes/",
-   "tekst_url": "https://lexfridman.com/grimes/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-cristiano-amon",
-   "allikas": "lex-fridman",
-   "pealkiri": "#280 – Cristiano Amon: Qualcomm CEO",
-   "avaldatud": "2022-04-27",
-   "url": "https://lexfridman.com/cristiano-amon/",
-   "tekst_url": "https://lexfridman.com/cristiano-amon/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-alien-debate",
-   "allikas": "lex-fridman",
-   "pealkiri": "#279 – Alien Debate: Sara Walker and Lee Cronin",
-   "avaldatud": "2022-04-24",
-   "url": "https://lexfridman.com/alien-debate/",
-   "tekst_url": "https://lexfridman.com/alien-debate/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-skye-fitzgerald",
-   "allikas": "lex-fridman",
-   "pealkiri": "#278 – Skye Fitzgerald: Hunger, War, and Human Suffering",
-   "avaldatud": "2022-04-20",
-   "url": "https://lexfridman.com/skye-fitzgerald/",
-   "tekst_url": "https://lexfridman.com/skye-fitzgerald/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-andrew-huberman-3",
-   "allikas": "lex-fridman",
-   "pealkiri": "#277 – Andrew Huberman: Focus, Stress, Relationships, and Friendship",
-   "avaldatud": "2022-04-17",
-   "url": "https://lexfridman.com/andrew-huberman-3/",
-   "tekst_url": "https://lexfridman.com/andrew-huberman-3/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-michael-saylor",
-   "allikas": "lex-fridman",
-   "pealkiri": "#276 – Michael Saylor: Bitcoin, Inflation, and the Future of Money",
-   "avaldatud": "2022-04-14",
-   "url": "https://lexfridman.com/michael-saylor/",
-   "tekst_url": "https://lexfridman.com/michael-saylor-transcript",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-rick-rubin",
-   "allikas": "lex-fridman",
-   "pealkiri": "#275 – Rick Rubin: Legendary Music Producer",
-   "avaldatud": "2022-04-10",
-   "url": "https://lexfridman.com/rick-rubin/",
-   "tekst_url": "https://lexfridman.com/rick-rubin/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-karl-deisseroth",
-   "allikas": "lex-fridman",
-   "pealkiri": "#274 – Karl Deisseroth: Depression, Schizophrenia, and Psychiatry",
-   "avaldatud": "2022-04-07",
-   "url": "https://lexfridman.com/karl-deisseroth/",
-   "tekst_url": "https://lexfridman.com/karl-deisseroth/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-chris-blattman",
-   "allikas": "lex-fridman",
-   "pealkiri": "#273 – Chris Blattman: War and Violence",
-   "avaldatud": "2022-04-03",
-   "url": "https://lexfridman.com/chris-blattman/",
-   "tekst_url": "https://lexfridman.com/chris-blattman/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-brett-johnson",
-   "allikas": "lex-fridman",
-   "pealkiri": "#272 – Brett Johnson: US Most Wanted Cybercriminal",
-   "avaldatud": "2022-03-27",
-   "url": "https://lexfridman.com/brett-johnson/",
-   "tekst_url": "https://lexfridman.com/brett-johnson/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-ariel-ekblaw",
-   "allikas": "lex-fridman",
-   "pealkiri": "#271 – Ariel Ekblaw: Space Colonization and Self-Assembling Space Megastructures",
-   "avaldatud": "2022-03-23",
-   "url": "https://lexfridman.com/ariel-ekblaw/",
-   "tekst_url": "https://lexfridman.com/ariel-ekblaw/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-david-wolpe",
-   "allikas": "lex-fridman",
-   "pealkiri": "#270 – David Wolpe: Judaism",
-   "avaldatud": "2022-03-16",
-   "url": "https://lexfridman.com/david-wolpe/",
-   "tekst_url": "https://lexfridman.com/david-wolpe/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-lee-cronin",
-   "allikas": "lex-fridman",
-   "pealkiri": "#269 – Lee Cronin: Origin of Life, Aliens, Complexity, and Consciousness",
-   "avaldatud": "2022-03-11",
-   "url": "https://lexfridman.com/lee-cronin/",
-   "tekst_url": "https://lexfridman.com/lee-cronin/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-robert-proctor",
-   "allikas": "lex-fridman",
-   "pealkiri": "#268 – Robert Proctor: Nazi Science and Ideology",
-   "avaldatud": "2022-03-05",
-   "url": "https://lexfridman.com/robert-proctor/",
-   "tekst_url": "https://lexfridman.com/robert-proctor/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-mark-zuckerberg",
-   "allikas": "lex-fridman",
-   "pealkiri": "#267 – Mark Zuckerberg: Meta, Facebook, Instagram, and the Metaverse",
-   "avaldatud": "2022-02-26",
-   "url": "https://lexfridman.com/mark-zuckerberg/",
-   "tekst_url": "https://lexfridman.com/mark-zuckerberg/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-nicole-perlroth",
-   "allikas": "lex-fridman",
-   "pealkiri": "#266 – Nicole Perlroth: Cybersecurity and the Weapons of Cyberwar",
-   "avaldatud": "2022-02-20",
-   "url": "https://lexfridman.com/nicole-perlroth/",
-   "tekst_url": "https://lexfridman.com/nicole-perlroth/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-devon-larratt",
-   "allikas": "lex-fridman",
-   "pealkiri": "#265 – Devon Larratt: Arm Wrestling",
-   "avaldatud": "2022-02-16",
-   "url": "https://lexfridman.com/devon-larratt/",
-   "tekst_url": "https://lexfridman.com/devon-larratt/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-tim-urban",
-   "allikas": "lex-fridman",
-   "pealkiri": "#264 – Tim Urban: Elon Musk, Neuralink, AI, Aliens, and the Future of Humanity",
-   "avaldatud": "2022-02-13",
-   "url": "https://lexfridman.com/tim-urban/",
-   "tekst_url": "https://lexfridman.com/tim-urban/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-john-abramson",
-   "allikas": "lex-fridman",
-   "pealkiri": "#263 – John Abramson: Big Pharma",
-   "avaldatud": "2022-02-11",
-   "url": "https://lexfridman.com/john-abramson/",
-   "tekst_url": "https://lexfridman.com/john-abramson/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-garry-nolan",
-   "allikas": "lex-fridman",
-   "pealkiri": "#262 – Garry Nolan: UFOs and Aliens",
-   "avaldatud": "2022-02-06",
-   "url": "https://lexfridman.com/garry-nolan/",
-   "tekst_url": "https://lexfridman.com/garry-nolan/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-philip-goff",
-   "allikas": "lex-fridman",
-   "pealkiri": "#261 – Philip Goff: Consciousness, Panpsychism, and the Philosophy of Mind",
-   "avaldatud": "2022-02-03",
-   "url": "https://lexfridman.com/philip-goff/",
-   "tekst_url": "https://lexfridman.com/philip-goff/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-georges-st-pierre-john-danaher-gordon-ryan",
-   "allikas": "lex-fridman",
-   "pealkiri": "#260 – Georges St-Pierre, John Danaher & Gordon Ryan: The Greatest of All Time",
-   "avaldatud": "2022-01-30",
-   "url": "https://lexfridman.com/georges-st-pierre-john-danaher-gordon-ryan/",
-   "tekst_url": "https://lexfridman.com/georges-st-pierre-john-danaher-gordon-ryan/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-thomas-tull",
-   "allikas": "lex-fridman",
-   "pealkiri": "#259 – Thomas Tull: From Batman Dark Knight Trilogy to AI and the Rolling Stones",
-   "avaldatud": "2022-01-26",
-   "url": "https://lexfridman.com/thomas-tull/",
-   "tekst_url": "https://lexfridman.com/thomas-tull/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-yann-lecun-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#258 – Yann LeCun: Dark Matter of Intelligence and Self-Supervised Learning",
-   "avaldatud": "2022-01-22",
-   "url": "https://lexfridman.com/yann-lecun-2/",
-   "tekst_url": "https://lexfridman.com/yann-lecun-2/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-brian-keating",
-   "allikas": "lex-fridman",
-   "pealkiri": "#257 – Brian Keating: Cosmology, Astrophysics, Aliens & Losing the Nobel Prize",
-   "avaldatud": "2022-01-18",
-   "url": "https://lexfridman.com/brian-keating/",
-   "tekst_url": "https://lexfridman.com/brian-keating/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-nationalism-debate",
-   "allikas": "lex-fridman",
-   "pealkiri": "#256 – Nationalism Debate: Yaron Brook and Yoram Hazony",
-   "avaldatud": "2022-01-15",
-   "url": "https://lexfridman.com/nationalism-debate/",
-   "tekst_url": "https://lexfridman.com/nationalism-debate/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-mark-normand",
-   "allikas": "lex-fridman",
-   "pealkiri": "#255 – Mark Normand: Comedy!",
-   "avaldatud": "2022-01-08",
-   "url": "https://lexfridman.com/mark-normand/",
-   "tekst_url": "https://lexfridman.com/mark-normand/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jay-bhattacharya",
-   "allikas": "lex-fridman",
-   "pealkiri": "#254 – Jay Bhattacharya: The Case Against Lockdowns",
-   "avaldatud": "2022-01-04",
-   "url": "https://lexfridman.com/jay-bhattacharya/",
-   "tekst_url": "https://lexfridman.com/jay-bhattacharya/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-michael-malice-5",
-   "allikas": "lex-fridman",
-   "pealkiri": "#253 – Michael Malice: New Year’s Special",
-   "avaldatud": "2021-12-31",
-   "url": "https://lexfridman.com/michael-malice-5/",
-   "tekst_url": "https://lexfridman.com/michael-malice-5/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-elon-musk-3",
-   "allikas": "lex-fridman",
-   "pealkiri": "#252 – Elon Musk: SpaceX, Mars, Tesla Autopilot, Self-Driving, Robotics, and AI",
-   "avaldatud": "2021-12-28",
-   "url": "https://lexfridman.com/elon-musk-3/",
-   "tekst_url": "https://lexfridman.com/elon-musk-3/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-ray-dalio-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#251 – Ray Dalio: Money, Power, and the Collapse of Empires",
-   "avaldatud": "2021-12-25",
-   "url": "https://lexfridman.com/ray-dalio-2/",
-   "tekst_url": "https://lexfridman.com/ray-dalio-2/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-peter-wang",
-   "allikas": "lex-fridman",
-   "pealkiri": "#250 – Peter Wang: Python and the Source Code of Humans, Computers, and Reality",
-   "avaldatud": "2021-12-23",
-   "url": "https://lexfridman.com/peter-wang/",
-   "tekst_url": "https://lexfridman.com/peter-wang/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-albert-bourla",
-   "allikas": "lex-fridman",
-   "pealkiri": "#249 – Albert Bourla: Pfizer CEO",
-   "avaldatud": "2021-12-18",
-   "url": "https://lexfridman.com/albert-bourla/",
-   "tekst_url": "https://lexfridman.com/albert-bourla/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-norman-naimark",
-   "allikas": "lex-fridman",
-   "pealkiri": "#248 – Norman Naimark: Genocide, Stalin, Hitler, Mao, and Absolute Power",
-   "avaldatud": "2021-12-13",
-   "url": "https://lexfridman.com/norman-naimark/",
-   "tekst_url": "https://lexfridman.com/norman-naimark/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jamie-metzl",
-   "allikas": "lex-fridman",
-   "pealkiri": "#247 – Jamie Metzl: Lab Leak Theory",
-   "avaldatud": "2021-12-08",
-   "url": "https://lexfridman.com/jamie-metzl/",
-   "tekst_url": "https://lexfridman.com/jamie-metzl/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-peter-woit",
-   "allikas": "lex-fridman",
-   "pealkiri": "#246 – Peter Woit: Theories of Everything and Why String Theory is Not Even Wrong",
-   "avaldatud": "2021-12-03",
-   "url": "https://lexfridman.com/peter-woit/",
-   "tekst_url": "https://lexfridman.com/peter-woit/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-tom-brands",
-   "allikas": "lex-fridman",
-   "pealkiri": "#245 – Tom Brands: Iowa Wrestling",
-   "avaldatud": "2021-11-30",
-   "url": "https://lexfridman.com/tom-brands/",
-   "tekst_url": "https://lexfridman.com/tom-brands-transcript",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-robert-crews",
-   "allikas": "lex-fridman",
-   "pealkiri": "#244 – Robert Crews: Afghanistan, Taliban, Bin Laden, and War in the Middle East",
-   "avaldatud": "2021-11-28",
-   "url": "https://lexfridman.com/robert-crews/",
-   "tekst_url": "https://lexfridman.com/robert-crews/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-kevin-systrom",
-   "allikas": "lex-fridman",
-   "pealkiri": "#243 – Kevin Systrom: Instagram",
-   "avaldatud": "2021-11-23",
-   "url": "https://lexfridman.com/kevin-systrom/",
-   "tekst_url": "https://lexfridman.com/kevin-systrom/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-ben-askren",
-   "allikas": "lex-fridman",
-   "pealkiri": "#242 – Ben Askren: Wrestling and MMA",
-   "avaldatud": "2021-11-20",
-   "url": "https://lexfridman.com/ben-askren/",
-   "tekst_url": "https://lexfridman.com/ben-askren/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-boris-sofman",
-   "allikas": "lex-fridman",
-   "pealkiri": "#241 – Boris Sofman: Waymo, Cozmo, Self-Driving Cars, and the Future of Robotics",
-   "avaldatud": "2021-11-16",
-   "url": "https://lexfridman.com/boris-sofman/",
-   "tekst_url": "https://lexfridman.com/boris-sofman/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-neal-stephenson",
-   "allikas": "lex-fridman",
-   "pealkiri": "#240 – Neal Stephenson: Sci-Fi, Space, Aliens, AI, VR & the Future of Humanity",
-   "avaldatud": "2021-11-11",
-   "url": "https://lexfridman.com/neal-stephenson/",
-   "tekst_url": "https://lexfridman.com/neal-stephenson/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-niall-ferguson",
-   "allikas": "lex-fridman",
-   "pealkiri": "#239 – Niall Ferguson: History of Money, Power, War, and Truth",
-   "avaldatud": "2021-11-08",
-   "url": "https://lexfridman.com/niall-ferguson/",
-   "tekst_url": "https://lexfridman.com/niall-ferguson/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-francis-collins",
-   "allikas": "lex-fridman",
-   "pealkiri": "#238 – Francis Collins: National Institutes of Health (NIH)",
-   "avaldatud": "2021-11-05",
-   "url": "https://lexfridman.com/francis-collins/",
-   "tekst_url": "https://lexfridman.com/francis-collins/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-steve-viscelli",
-   "allikas": "lex-fridman",
-   "pealkiri": "#237 – Steve Viscelli: Trucking and the Decline of the American Dream",
-   "avaldatud": "2021-11-03",
-   "url": "https://lexfridman.com/steve-viscelli/",
-   "tekst_url": "https://lexfridman.com/steve-viscelli/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jimmy-pedro",
-   "allikas": "lex-fridman",
-   "pealkiri": "#236 – Jimmy Pedro: Judo and the Forging of Champions",
-   "avaldatud": "2021-10-31",
-   "url": "https://lexfridman.com/jimmy-pedro/",
-   "tekst_url": "https://lexfridman.com/jimmy-pedro/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-michael-mina-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#235 – Michael Mina: Rapid COVID Testing",
-   "avaldatud": "2021-10-29",
-   "url": "https://lexfridman.com/michael-mina-2/",
-   "tekst_url": "https://lexfridman.com/michael-mina-2/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-stephen-wolfram-3",
-   "allikas": "lex-fridman",
-   "pealkiri": "#234 – Stephen Wolfram: Complexity and the Fabric of Reality",
-   "avaldatud": "2021-10-27",
-   "url": "https://lexfridman.com/stephen-wolfram-3/",
-   "tekst_url": "https://lexfridman.com/stephen-wolfram-3/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-carl-hart",
-   "allikas": "lex-fridman",
-   "pealkiri": "#233 – Carl Hart: Heroin, Cocaine, MDMA, Alcohol & the Role of Drugs in Society",
-   "avaldatud": "2021-10-23",
-   "url": "https://lexfridman.com/carl-hart/",
-   "tekst_url": "https://lexfridman.com/carl-hart/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-brian-greene",
-   "allikas": "lex-fridman",
-   "pealkiri": "#232 – Brian Greene: Quantum Gravity, Big Bang, Aliens, Life, Death, and Meaning",
-   "avaldatud": "2021-10-20",
-   "url": "https://lexfridman.com/brian-greene/",
-   "tekst_url": "https://lexfridman.com/brian-greene/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-alex-gladstein",
-   "allikas": "lex-fridman",
-   "pealkiri": "#231 – Alex Gladstein: Bitcoin, Authoritarianism, and Human Rights",
-   "avaldatud": "2021-10-16",
-   "url": "https://lexfridman.com/alex-gladstein/",
-   "tekst_url": "https://lexfridman.com/alex-gladstein/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-kelsi-sheren",
-   "allikas": "lex-fridman",
-   "pealkiri": "#230 – Kelsi Sheren: War, Artillery, PTSD, and Love",
-   "avaldatud": "2021-10-14",
-   "url": "https://lexfridman.com/kelsi-sheren/",
-   "tekst_url": "https://lexfridman.com/kelsi-sheren/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-richard-wrangham",
-   "allikas": "lex-fridman",
-   "pealkiri": "#229 – Richard Wrangham: Role of Violence, Sex, and Fire in Human Evolution",
-   "avaldatud": "2021-10-10",
-   "url": "https://lexfridman.com/richard-wrangham/",
-   "tekst_url": "https://lexfridman.com/richard-wrangham/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-rza",
-   "allikas": "lex-fridman",
-   "pealkiri": "#228 – RZA: Wu-Tang Clan, Kung Fu, Chess, God, Life, and Death",
-   "avaldatud": "2021-10-05",
-   "url": "https://lexfridman.com/rza/",
-   "tekst_url": "https://lexfridman.com/rza/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-sean-kelly",
-   "allikas": "lex-fridman",
-   "pealkiri": "#227 – Sean Kelly: Existentialism, Nihilism, and the Search for Meaning",
-   "avaldatud": "2021-09-30",
-   "url": "https://lexfridman.com/sean-kelly/",
-   "tekst_url": "https://lexfridman.com/sean-kelly/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jo-boaler",
-   "allikas": "lex-fridman",
-   "pealkiri": "#226 – Jo Boaler: How to Learn Math",
-   "avaldatud": "2021-09-27",
-   "url": "https://lexfridman.com/jo-boaler/",
-   "tekst_url": "https://lexfridman.com/jo-boaler/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jeffrey-shainline",
-   "allikas": "lex-fridman",
-   "pealkiri": "#225 – Jeffrey Shainline: Neuromorphic Computing and Optoelectronic Intelligence",
-   "avaldatud": "2021-09-26",
-   "url": "https://lexfridman.com/jeffrey-shainline/",
-   "tekst_url": "https://lexfridman.com/jeffrey-shainline/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-travis-oliphant",
-   "allikas": "lex-fridman",
-   "pealkiri": "#224 – Travis Oliphant: NumPy, SciPy, Anaconda, Python & Scientific Programming",
-   "avaldatud": "2021-09-23",
-   "url": "https://lexfridman.com/travis-oliphant/",
-   "tekst_url": "https://lexfridman.com/travis-oliphant/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-travis-stevens",
-   "allikas": "lex-fridman",
-   "pealkiri": "#223 – Travis Stevens: Judo, Olympics, and Mental Toughness",
-   "avaldatud": "2021-09-21",
-   "url": "https://lexfridman.com/travis-stevens/",
-   "tekst_url": "https://lexfridman.com/travis-stevens/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jay-mcclelland",
-   "allikas": "lex-fridman",
-   "pealkiri": "#222 – Jay McClelland: Neural Networks and the Emergence of Cognition",
-   "avaldatud": "2021-09-20",
-   "url": "https://lexfridman.com/jay-mcclelland/",
-   "tekst_url": "https://lexfridman.com/jay-mcclelland/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-douglas-lenat",
-   "allikas": "lex-fridman",
-   "pealkiri": "#221 – Douglas Lenat: Cyc and the Quest to Solve Common Sense Reasoning in AI",
-   "avaldatud": "2021-09-15",
-   "url": "https://lexfridman.com/douglas-lenat/",
-   "tekst_url": "https://lexfridman.com/douglas-lenat/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-niels-jorgensen",
-   "allikas": "lex-fridman",
-   "pealkiri": "#220 – Niels Jorgensen: New York Firefighters and the Heroes of 9/11",
-   "avaldatud": "2021-09-11",
-   "url": "https://lexfridman.com/niels-jorgensen/",
-   "tekst_url": "https://lexfridman.com/niels-jorgensen/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-donald-knuth-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#219 – Donald Knuth: Programming, Algorithms, Hard Problems & the Game of Life",
-   "avaldatud": "2021-09-09",
-   "url": "https://lexfridman.com/donald-knuth-2/",
-   "tekst_url": "https://lexfridman.com/donald-knuth-2/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jaron-lanier",
-   "allikas": "lex-fridman",
-   "pealkiri": "#218 – Jaron Lanier: Virtual Reality, Social Media & the Future of Humans and AI",
-   "avaldatud": "2021-09-06",
-   "url": "https://lexfridman.com/jaron-lanier/",
-   "tekst_url": "https://lexfridman.com/jaron-lanier/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-rodney-brooks",
-   "allikas": "lex-fridman",
-   "pealkiri": "#217 – Rodney Brooks: Robotics",
-   "avaldatud": "2021-09-03",
-   "url": "https://lexfridman.com/rodney-brooks/",
-   "tekst_url": "https://lexfridman.com/rodney-brooks/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-vincent-racaniello",
-   "allikas": "lex-fridman",
-   "pealkiri": "#216 – Vincent Racaniello: Viruses and Vaccines",
-   "avaldatud": "2021-09-01",
-   "url": "https://lexfridman.com/vincent-racaniello/",
-   "tekst_url": "https://lexfridman.com/vincent-racaniello/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-wojciech-zaremba",
-   "allikas": "lex-fridman",
-   "pealkiri": "#215 – Wojciech Zaremba: OpenAI Codex, GPT-3, Robotics, and the Future of AI",
-   "avaldatud": "2021-08-29",
-   "url": "https://lexfridman.com/wojciech-zaremba/",
-   "tekst_url": "https://lexfridman.com/wojciech-zaremba/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jed-buchwald",
-   "allikas": "lex-fridman",
-   "pealkiri": "#214 – Jed Buchwald: Isaac Newton and the Philosophy of Science",
-   "avaldatud": "2021-08-27",
-   "url": "https://lexfridman.com/jed-buchwald/",
-   "tekst_url": "https://lexfridman.com/jed-buchwald/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-barry-barish",
-   "allikas": "lex-fridman",
-   "pealkiri": "#213 – Barry Barish: Gravitational Waves and the Most Precise Device Ever Built",
-   "avaldatud": "2021-08-23",
-   "url": "https://lexfridman.com/barry-barish/",
-   "tekst_url": "https://lexfridman.com/barry-barish/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-joscha-bach-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#212 – Joscha Bach: Nature of Reality, Dreams, and Consciousness",
-   "avaldatud": "2021-08-21",
-   "url": "https://lexfridman.com/joscha-bach-2/",
-   "tekst_url": "https://lexfridman.com/joscha-bach-2/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-brian-muraresku",
-   "allikas": "lex-fridman",
-   "pealkiri": "#211 – Brian Muraresku: The Secret History of Psychedelics",
-   "avaldatud": "2021-08-15",
-   "url": "https://lexfridman.com/brian-muraresku/",
-   "tekst_url": "https://lexfridman.com/brian-muraresku/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-matt-walker",
-   "allikas": "lex-fridman",
-   "pealkiri": "#210 – Matt Walker: Sleep",
-   "avaldatud": "2021-08-11",
-   "url": "https://lexfridman.com/matt-walker/",
-   "tekst_url": "https://lexfridman.com/matt-walker/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-luis-and-joao-batalha",
-   "allikas": "lex-fridman",
-   "pealkiri": "#209 – Luís and João Batalha: Fermat’s Library and the Art of Studying Papers",
-   "avaldatud": "2021-08-09",
-   "url": "https://lexfridman.com/luis-and-joao-batalha/",
-   "tekst_url": "https://lexfridman.com/luis-and-joao-batalha/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jeff-hawkins-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#208 – Jeff Hawkins: The Thousand Brains Theory of Intelligence",
-   "avaldatud": "2021-08-08",
-   "url": "https://lexfridman.com/jeff-hawkins-2/",
-   "tekst_url": "https://lexfridman.com/jeff-hawkins-2/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-chris-duffin",
-   "allikas": "lex-fridman",
-   "pealkiri": "#207 – Chris Duffin: The Mad Scientist of Strength",
-   "avaldatud": "2021-08-03",
-   "url": "https://lexfridman.com/chris-duffin/",
-   "tekst_url": "https://lexfridman.com/chris-duffin/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-ishan-misra",
-   "allikas": "lex-fridman",
-   "pealkiri": "#206 – Ishan Misra: Self-Supervised Deep Learning in Computer Vision",
-   "avaldatud": "2021-07-31",
-   "url": "https://lexfridman.com/ishan-misra/",
-   "tekst_url": "https://lexfridman.com/ishan-misra/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-zach-bitter",
-   "allikas": "lex-fridman",
-   "pealkiri": "#205 – Zach Bitter: Ultramarathon Running",
-   "avaldatud": "2021-07-29",
-   "url": "https://lexfridman.com/zach-bitter/",
-   "tekst_url": "https://lexfridman.com/zach-bitter/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-cumrun-vafa",
-   "allikas": "lex-fridman",
-   "pealkiri": "#204 – Cumrun Vafa: String Theory",
-   "avaldatud": "2021-07-26",
-   "url": "https://lexfridman.com/cumrun-vafa/",
-   "tekst_url": "https://lexfridman.com/cumrun-vafa/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-anya-fernald",
-   "allikas": "lex-fridman",
-   "pealkiri": "#203 – Anya Fernald: Regenerative Farming and the Art of Cooking Meat",
-   "avaldatud": "2021-07-23",
-   "url": "https://lexfridman.com/anya-fernald/",
-   "tekst_url": "https://lexfridman.com/anya-fernald/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-rick-doblin",
-   "allikas": "lex-fridman",
-   "pealkiri": "#202 – Rick Doblin: Psychedelics",
-   "avaldatud": "2021-07-21",
-   "url": "https://lexfridman.com/rick-doblin/",
-   "tekst_url": "https://lexfridman.com/rick-doblin/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-konstantin-batygin",
-   "allikas": "lex-fridman",
-   "pealkiri": "#201 – Konstantin Batygin: Planet 9 and the Edge of Our Solar System",
-   "avaldatud": "2021-07-19",
-   "url": "https://lexfridman.com/konstantin-batygin/",
-   "tekst_url": "https://lexfridman.com/konstantin-batygin/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-michael-malice-3",
-   "allikas": "lex-fridman",
-   "pealkiri": "#200 – Michael Malice: Totalitarianism and Anarchy",
-   "avaldatud": "2021-07-15",
-   "url": "https://lexfridman.com/michael-malice-3/",
-   "tekst_url": "https://lexfridman.com/michael-malice-3/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-roger-reaves",
-   "allikas": "lex-fridman",
-   "pealkiri": "#199 – Roger Reaves: Smuggling Drugs for Pablo Escobar and the Medellin Cartel",
-   "avaldatud": "2021-07-11",
-   "url": "https://lexfridman.com/roger-reaves/",
-   "tekst_url": "https://lexfridman.com/roger-reaves/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-sara-walker",
-   "allikas": "lex-fridman",
-   "pealkiri": "#198 – Sara Walker: The Origin of Life on Earth and Alien Worlds",
-   "avaldatud": "2021-07-09",
-   "url": "https://lexfridman.com/sara-walker/",
-   "tekst_url": "https://lexfridman.com/sara-walker/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jocko-willink",
-   "allikas": "lex-fridman",
-   "pealkiri": "#197 – Jocko Willink: War, Leadership, and Discipline",
-   "avaldatud": "2021-07-05",
-   "url": "https://lexfridman.com/jocko-willink/",
-   "tekst_url": "https://lexfridman.com/jocko-willink/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-yeonmi-park",
-   "allikas": "lex-fridman",
-   "pealkiri": "#196 – Yeonmi Park: North Korea",
-   "avaldatud": "2021-07-01",
-   "url": "https://lexfridman.com/yeonmi-park/",
-   "tekst_url": "https://lexfridman.com/yeonmi-park/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-clara-sousa-silva",
-   "allikas": "lex-fridman",
-   "pealkiri": "#195 – Clara Sousa-Silva: Searching for Signs of Life on Venus and Other Planets",
-   "avaldatud": "2021-06-28",
-   "url": "https://lexfridman.com/clara-sousa-silva/",
-   "tekst_url": "https://lexfridman.com/clara-sousa-silva/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-bret-weinstein",
-   "allikas": "lex-fridman",
-   "pealkiri": "#194 – Bret Weinstein: Truth, Science, and Censorship in the Time of a Pandemic",
-   "avaldatud": "2021-06-25",
-   "url": "https://lexfridman.com/bret-weinstein/",
-   "tekst_url": "https://lexfridman.com/bret-weinstein/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-rob-reid",
-   "allikas": "lex-fridman",
-   "pealkiri": "#193 – Rob Reid: The Existential Threat of Engineered Viruses and Lab Leaks",
-   "avaldatud": "2021-06-21",
-   "url": "https://lexfridman.com/rob-reid/",
-   "tekst_url": "https://lexfridman.com/rob-reid/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-charles-hoskinson",
-   "allikas": "lex-fridman",
-   "pealkiri": "#192 – Charles Hoskinson: Cardano",
-   "avaldatud": "2021-06-16",
-   "url": "https://lexfridman.com/charles-hoskinson/",
-   "tekst_url": "https://lexfridman.com/charles-hoskinson/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-daniel-schmachtenberger",
-   "allikas": "lex-fridman",
-   "pealkiri": "#191 – Daniel Schmachtenberger: Steering Civilization Away from Self-Destruction",
-   "avaldatud": "2021-06-14",
-   "url": "https://lexfridman.com/daniel-schmachtenberger/",
-   "tekst_url": "https://lexfridman.com/daniel-schmachtenberger/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jordan-ellenberg",
-   "allikas": "lex-fridman",
-   "pealkiri": "#190 – Jordan Ellenberg: Mathematics of High-Dimensional Shapes and Geometries",
-   "avaldatud": "2021-06-13",
-   "url": "https://lexfridman.com/jordan-ellenberg/",
-   "tekst_url": "https://lexfridman.com/jordan-ellenberg/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-david-sinclair",
-   "allikas": "lex-fridman",
-   "pealkiri": "#189 – David Sinclair: Extending the Human Lifespan Beyond 100 Years",
-   "avaldatud": "2021-06-07",
-   "url": "https://lexfridman.com/david-sinclair/",
-   "tekst_url": "https://lexfridman.com/david-sinclair/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-vitalik-buterin-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#188 – Vitalik Buterin: Ethereum 2.0",
-   "avaldatud": "2021-06-03",
-   "url": "https://lexfridman.com/vitalik-buterin-2/",
-   "tekst_url": "https://lexfridman.com/vitalik-buterin-2/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-frank-wilczek",
-   "allikas": "lex-fridman",
-   "pealkiri": "#187 – Frank Wilczek: Physics of Quarks, Dark Matter, Complexity, Life & Aliens",
-   "avaldatud": "2021-05-29",
-   "url": "https://lexfridman.com/frank-wilczek/",
-   "tekst_url": "https://lexfridman.com/frank-wilczek/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-bryan-johnson",
-   "allikas": "lex-fridman",
-   "pealkiri": "#186 – Bryan Johnson: Kernel Brain-Computer Interfaces",
-   "avaldatud": "2021-05-24",
-   "url": "https://lexfridman.com/bryan-johnson/",
-   "tekst_url": "https://lexfridman.com/bryan-johnson/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-sam-harris",
-   "allikas": "lex-fridman",
-   "pealkiri": "#185 – Sam Harris: Consciousness, Free Will, Psychedelics, AI, UFOs, and Meaning",
-   "avaldatud": "2021-05-20",
-   "url": "https://lexfridman.com/sam-harris/",
-   "tekst_url": "https://lexfridman.com/sam-harris/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-katherine-de-kleer",
-   "allikas": "lex-fridman",
-   "pealkiri": "#184 – Katherine de Kleer: Planets, Moons, and Asteroids in Our Solar System",
-   "avaldatud": "2021-05-17",
-   "url": "https://lexfridman.com/katherine-de-kleer/",
-   "tekst_url": "https://lexfridman.com/katherine-de-kleer/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-po-shen-loh",
-   "allikas": "lex-fridman",
-   "pealkiri": "#183 – Po-Shen Loh: Mathematics, Math Olympiad, Combinatorics & Contact Tracing",
-   "avaldatud": "2021-05-14",
-   "url": "https://lexfridman.com/po-shen-loh/",
-   "tekst_url": "https://lexfridman.com/po-shen-loh/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-john-danaher",
-   "allikas": "lex-fridman",
-   "pealkiri": "#182 – John Danaher: The Path to Mastery in Jiu Jitsu, Grappling, Judo, and MMA",
-   "avaldatud": "2021-05-09",
-   "url": "https://lexfridman.com/john-danaher/",
-   "tekst_url": "https://lexfridman.com/john-danaher/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-sergey-nazarov",
-   "allikas": "lex-fridman",
-   "pealkiri": "#181 – Sergey Nazarov: Chainlink, Smart Contracts, and Oracle Networks",
-   "avaldatud": "2021-05-01",
-   "url": "https://lexfridman.com/sergey-nazarov/",
-   "tekst_url": "https://lexfridman.com/sergey-nazarov/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jeremi-suri",
-   "allikas": "lex-fridman",
-   "pealkiri": "#180 – Jeremi Suri: History of American Power",
-   "avaldatud": "2021-04-30",
-   "url": "https://lexfridman.com/jeremi-suri/",
-   "tekst_url": "https://lexfridman.com/jeremi-suri/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-georges-st-pierre",
-   "allikas": "lex-fridman",
-   "pealkiri": "#179 – Georges St-Pierre: The Science of Fighting",
-   "avaldatud": "2021-04-26",
-   "url": "https://lexfridman.com/georges-st-pierre/",
-   "tekst_url": "https://lexfridman.com/georges-st-pierre/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-michael-malice-and-yaron-brook",
-   "allikas": "lex-fridman",
-   "pealkiri": "#178 – Michael Malice and Yaron Brook: Ayn Rand, Human Nature, and Anarchy",
-   "avaldatud": "2021-04-24",
-   "url": "https://lexfridman.com/michael-malice-and-yaron-brook/",
-   "tekst_url": "https://lexfridman.com/michael-malice-and-yaron-brook/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-risto-miikkulainen",
-   "allikas": "lex-fridman",
-   "pealkiri": "#177 – Risto Miikkulainen: Neuroevolution and Evolutionary Computation",
-   "avaldatud": "2021-04-19",
-   "url": "https://lexfridman.com/risto-miikkulainen/",
-   "tekst_url": "https://lexfridman.com/risto-miikkulainen/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-robert-breedlove",
-   "allikas": "lex-fridman",
-   "pealkiri": "#176 – Robert Breedlove: Philosophy of Bitcoin from First Principles",
-   "avaldatud": "2021-04-17",
-   "url": "https://lexfridman.com/robert-breedlove/",
-   "tekst_url": "https://lexfridman.com/robert-breedlove/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-yannis-pappas",
-   "allikas": "lex-fridman",
-   "pealkiri": "#175 – Yannis Pappas: History and Comedy",
-   "avaldatud": "2021-04-12",
-   "url": "https://lexfridman.com/yannis-pappas/",
-   "tekst_url": "https://lexfridman.com/yannis-pappas/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-tyler-cowen",
-   "allikas": "lex-fridman",
-   "pealkiri": "#174 – Tyler Cowen: Economic Growth and the Fight Against Conformity and Mediocrity",
-   "avaldatud": "2021-04-10",
-   "url": "https://lexfridman.com/tyler-cowen/",
-   "tekst_url": "https://lexfridman.com/tyler-cowen/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-nic-carter",
-   "allikas": "lex-fridman",
-   "pealkiri": "#173 – Nic Carter: Bitcoin Core Values, Layered Scaling, and Blocksize Debates",
-   "avaldatud": "2021-04-01",
-   "url": "https://lexfridman.com/nic-carter/",
-   "tekst_url": "https://lexfridman.com/nic-carter/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-ryan-schiller",
-   "allikas": "lex-fridman",
-   "pealkiri": "#172 – Ryan Schiller: Librex and the Free Exchange of Ideas on College Campuses",
-   "avaldatud": "2021-03-30",
-   "url": "https://lexfridman.com/ryan-schiller/",
-   "tekst_url": "https://lexfridman.com/ryan-schiller/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-anthony-pompliano",
-   "allikas": "lex-fridman",
-   "pealkiri": "#171 – Anthony Pompliano: Bitcoin",
-   "avaldatud": "2021-03-25",
-   "url": "https://lexfridman.com/anthony-pompliano/",
-   "tekst_url": "https://lexfridman.com/anthony-pompliano/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-ronald-sullivan",
-   "allikas": "lex-fridman",
-   "pealkiri": "#170 – Ronald Sullivan: The Ideal of Justice in the Face of Controversy and Evil",
-   "avaldatud": "2021-03-22",
-   "url": "https://lexfridman.com/ronald-sullivan/",
-   "tekst_url": "https://lexfridman.com/ronald-sullivan/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-ryan-hall-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#169 – Ryan Hall: Solving Martial Arts from First Principles",
-   "avaldatud": "2021-03-20",
-   "url": "https://lexfridman.com/ryan-hall-2/",
-   "tekst_url": "https://lexfridman.com/ryan-hall-2/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-silvio-micali",
-   "allikas": "lex-fridman",
-   "pealkiri": "#168 – Silvio Micali: Cryptocurrency, Blockchain, Algorand, Bitcoin, and Ethereum",
-   "avaldatud": "2021-03-15",
-   "url": "https://lexfridman.com/silvio-micali/",
-   "tekst_url": "https://lexfridman.com/silvio-micali/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-saagar-enjeti",
-   "allikas": "lex-fridman",
-   "pealkiri": "#167 – Saagar Enjeti: Politics, History, and Power",
-   "avaldatud": "2021-03-14",
-   "url": "https://lexfridman.com/saagar-enjeti/",
-   "tekst_url": "https://lexfridman.com/saagar-enjeti/",
-   "leitud": "2026-11-27",
-   "olek": "vana"
   }
  ],
  "kanalid": {
@@ -4979,6 +4979,6 @@
   "uttv": 44182,
   "tds": "UC9ptGynkOPe3vFRW6otoI3g"
  },
- "uuendatud": "2026-11-28",
+ "uuendatud": "2026-11-29",
  "vead": []
 }
