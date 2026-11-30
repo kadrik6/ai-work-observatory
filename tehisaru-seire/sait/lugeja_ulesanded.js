@@ -7,10 +7,16 @@ const PILDID = process.argv[3] || null;
 // Iga ülesanne: algus, klikid (lingi tekst päises/sisus), siht (CSS), mida peab nägema
 const U = [
   {nimi: 'Ajakirjanik: Eesti inimeste tehisaru kasutus ja allikas', klikid: [], siht: '#teemad .tv-arv:visible, #teemad .tv-n b:visible', tekst: /65/},
-  {nimi: 'Kodanik: kas tehisaru võtab töökohti', klikid: ['Töö'], siht: 'h1'},
-  {nimi: 'Analüütik: kas Eurostat ja Statistikaamet lahknevad', klikid: ['Usaldus', 'Lahknevused'], siht: '#lahknevused'},
-  {nimi: 'Hankija: hea näide tehisaruhankest', klikid: ['Hanked', 'Leia hea näide'], siht: '#loend'},
-  {nimi: 'Otsustaja: ettevõtete siht ja kaugus', klikid: ['Ettevõtted'], siht: '#kasutus .siht-rida'},
+  // Uus ülesehitus 30.11.2026: menüü on nelja lugeja küsimuse järgi, rühmad on teisel real
+  {nimi: 'Töötaja: kas tehisaru võtab töökohti', klikid: ['Mis muutub?', 'Tööturg'], siht: 'h1'},
+  // 2. samm 30.11.2026: küsimus „Kus on võimalus?“ ja kolm suunda
+  {nimi: 'Raamatupidaja: mida kuulutused tehisaru kohta küsivad', klikid: ['Kus on võimalus?', 'Samas ametis edasi'], siht: '#ai-kuulutused'},
+  {nimi: 'Tööotsija: kus on vabu ametikohti', klikid: ['Kus on võimalus?', 'Teine amet või valdkond'], siht: '#vabad-kohad'},
+  {nimi: 'Alustaja: kas mõni toetus on avatud', klikid: ['Kus on võimalus?', 'Oma ettevõte'], siht: '#toetused'},
+  {nimi: 'Kontoritöötaja: kui paljud minu ametirühmas tehisaru tööl kasutavad', klikid: ['Kes mida teeb?'], siht: '#ametid'},
+  {nimi: 'Analüütik: kas Eurostat ja Statistikaamet lahknevad', klikid: ['css:footer a:text-is("Lahknevused ja värskus")'], siht: '#lahknevused'},
+  {nimi: 'Hankija: hea näide tehisaruhankest', klikid: ['Kes mida teeb?', 'Riigihanked', 'css:main a[href="hanked-naited.html"]'], siht: '#loend'},
+  {nimi: 'Otsustaja: ettevõtete siht ja kaugus', klikid: ['Kes mida teeb?', 'Ettevõtted'], siht: '#kasutus .siht-rida'},
   {nimi: 'Kadri: mis täna muutus', klikid: [], siht: '#muutus'},
 ];
 (async () => {
@@ -85,10 +91,10 @@ const U = [
     const y0 = await p.evaluate(() => scrollY);
     // hiireklõps koordinaadile: locator.click() kerib enne klõpsu ja rikuks tagasi-nupu mõõtmise
     if (!(await p.locator('ul.menu').isVisible())) { const sb = await p.locator('details.mega > summary').boundingBox(); await p.mouse.click(sb.x + 5, sb.y + 5); await p.waitForTimeout(150); }
-    const bx = await p.locator('ul.menu a:text-is("Töö"):visible, .mega-paneel a:text-is("Töö"):visible').first().boundingBox();
+    const bx = await p.locator('ul.menu a:text-is("Kes mida teeb?"):visible, .mega-paneel a:text-is("Kes mida teeb?"):visible').first().boundingBox();
     await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); await p.waitForTimeout(250);
     await p.goBack(); await p.waitForTimeout(300);
-    console.log(`${w}px | tagasi-nupp: avalehelt (kerimine ${y0}) Töö lehele ja tagasi → ${p.url().split('/').pop()}, kerimine ${await p.evaluate(() => scrollY)}`);
+    console.log(`${w}px | tagasi-nupp: avalehelt (kerimine ${y0}) lehele „Kes mida teeb?“ ja tagasi → ${p.url().split('/').pop()}, kerimine ${await p.evaluate(() => scrollY)}`);
     if (PILDID) await p.screenshot({path: path.join(PILDID, `index-${w}.png`)});
     await p.close();
   }

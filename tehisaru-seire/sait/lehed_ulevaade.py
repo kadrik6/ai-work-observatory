@@ -174,7 +174,7 @@ def kpi_plaat(pid, lbl, big, per, kontekst, src, fookus=False, href=""):
 # Esmakordsele lugejale (kolleeg, kes saab lingi): mis sait see on. Kadri 8.11.2026, enne kolleegidele näitamist.
 # Lühike päis (Kadri 8.11.2026: pealkiri ja selle all olev tekst lühemaks, allikad ühe lingi taha)
 # Kadri 27.11.2026 (eesmärk): sait on „täna“ orienteerumise koht: tehisaru seis, mõju tööle ja mis on muutunud
-TUTVUS = "Igapäevane ülevaade: kuidas tehisaru muudab arendaja ja andmetöötaja tööd, mida Eesti tööandjad küsivad ja kes koondab. Iga number on allikaga."
+TUTVUS = "Igapäevane ülevaade: kuidas tehisaru muudab tööd Eestis, mida eri rühmad teevad ja kuhu saab liikuda. Iga number on allikaga."
 
 KOOPIA_KES = {"ma-": "ELi tehisaru määrus"}
 
@@ -444,32 +444,57 @@ def avaleht(A, vaade, vaated):
                    f'{menuu("too", "Töö teema →")}')
     sec_aeg = aja_jaotis(A, tulevad_tahtajad(A, tana), tana, vaated, numbrilause)
 
-    # Kadri 29.11.2026 valis kaardil „IT-lugejad ja värbajad“: avalehe ülaosas on agendid, Eesti kuulutused, tööriistad ja
-    # koondamised; üldnäitajad on ühe reana ja teemade tahvel, ameti otsing ja ajalugu klõpsu taga (avaleht_tehniline.py).
-    import avaleht_tehniline as at
+    # Uus ülesehitus (Kadri 30.11.2026, otsus O9): avalehel on tänane seis, viimased muutused, neli ust ja ameti otsing.
+    # Arendajate tahvel (29.11.2026) on lehe „Arendajad ja IT“ algus; teemade tahvel ja ajalugu on klõpsu taga.
     from teema_tahvel import uksikasjad
+    from too_tahvel import Andmed
+    from abi import a
     eel, uus = andmed.tooalane_hoivatutest(A)
-    T = at.kuulutused(A)
+    D = Andmed(A)
+    it71 = "https://andmed.stat.ee/et/stat/majandus__infotehnoloogia__infotehnoloogia-leibkonnas/IT71"
+    numbrid = numbririda([
+        ("Tehisaru tööl", f"{pr(uus['vaartus'])}%", f"hõivatutest, {uus['aasta']}", f"aasta varem {pr(eel['vaartus'])}%", a(it71, "Statistikaamet IT71")),
+        ("Töötus", f"{pr(t_ee)}%", kuu_nimetav(kuu), f"aasta varem {pr(t_aasta_eest)}%; ELis {pr(t_el)}%", a(UNE_URL, "Eurostat une_rt_m")),
+        ("Vabad ametikohad", f"{int(round(D.v_n)):,}".replace(",", " "), D.v_kv, f'{abs(D.v_muut):.0f}% {"vähem" if D.v_muut < 0 else "rohkem"} kui aasta varem',
+         a(PAV_URL, "Statistikaamet PAV011")),
+    ])
     pea = f"""
 <div class="pea-t pea-rahu pilt">
   <h1>{taida(vaade["h1"], A)}</h1>
   <div class="alla">
-    {at.numbrid(A)}
+    {numbrid}
     <p class="tutvus">{TUTVUS} {menuu("saidist", "Mis see sait on?")}</p>
   </div>
 </div>"""
-    pohi = "".join(f'<div class="g12">{x}</div>' for x in ((at.sec_kuulutused(T) if T else ""), at.sec_tooriistad(A),
-                                                             at.sec_koondamised(A, vaated)) if x)
     metoodika = (f'<p>{tana_metoodika(A)}</p>{uuenduste_loend(A, vaated, ein, ein25, eeb, ds, kuu, t_ee, t_koht, h_uus, h_seis)}'
                  f'<p>Kuupäev on päev, mil allikas tabelit viimati muutis; uusim on üleval. {menuu("kuidas", "Kuidas numbreid lugeda")}</p>')
     lisa = uksikasjad([
         ("teemad", "Eesti tehisaru kasutus teemade kaupa", "inimesed, ettevõtted, töö, avalik sektor, hanked", sec_tahvel),
         ("ajalugu", "Kuidas siia jõudsime?", "ajatelg 2021–2026", ajaloo_jaotis(A, tana, vaated)),
-        ("amet", "Mis puudutab sinu ametit?", "ameti otsing", ameti_otsing()),
     ])
     allikad = f'<details class="allikad-l"><summary>Kuidas neid numbreid lugeda</summary><div>{metoodika}</div></details>'
-    return (pea + pohi + '<div class="g12">' + sec_aeg + "</div>"
-            + at.uldpilt(A, ein, uus, t_ee, kuu, eeb, vaated) + allikad + lisa)
+    return (pea + '<div class="g12">' + sec_aeg + "</div>" + uksed(A, vaated)
+            + '<div class="g12">' + ameti_otsing() + "</div>" + allikad + lisa)
+
+
+UKSED = ("uudised", "kes", "voimalus", "reeglid")
+
+
+def uksed(A, vaated):
+    """Neli ust: menüü neli küsimust, igaühe all sihtlehe pealkirja esimene pool. Nii ütleb avaleht sama, mida leht ise
+    (Kadri 28.11.2026: pealkirjad ei tohi teineteisele vastu rääkida)."""
+    rida = []
+    for vid in UKSED:
+        v = next((x for x in vaated if x["id"] == vid), None)
+        if v is None or v["olek"] != "valmis":
+            raise AndmeViga(f"Avalehe uks viib vaatele {vid}, mis ei ole valmis")
+        vastus = re.sub(r"<[^>]+>", "", taida(v["h1"], A).split("¦")[0]).strip()
+        rida.append(f'<li><a href="{v["fail"]}"><span class="uks-k">{e(v["menuu"])}</span><span class="uks-v">{vastus}</span></a></li>')
+    return f"""
+<section class="jaotis uksed" id="uksed" aria-labelledby="h-uksed">
+  <header><h2 id="h-uksed"><span class="kys">Mida siit leiab?</span> <b>Neli küsimust, iga vastuse taga on andmed</b></h2></header>
+  <ul class="uks-l">{"".join(rida)}</ul>
+</section>"""
 
 
 # ---------------------------------------------------------------- Töö vaate Eesti rida

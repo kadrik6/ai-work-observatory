@@ -39,6 +39,7 @@ jobs:
           python sait/lae_ee_kvartal.py || echo "HOIATUS ametirühmade hõive jäi eelmise seisuga"
           python sait/lae_reg_tootud.py || echo "HOIATUS registreeritud töötud jäid eelmise seisuga"
           python sait/lae_ettevotlus.py || echo "HOIATUS ettevõtluse andmed jäid eelmise seisuga"
+          python sait/lae_ryhmad.py || echo "HOIATUS rühmade kaupa kasutus jäi eelmise seisuga"
           python sait/lae_uuendused.py || echo "HOIATUS tabelite uuendamise kuupäevad jäid eelmise seisuga"
           python sait/oecd_valvur.py || echo "HOIATUS OECD valvur jäi eelmise seisuga"
       - name: Sait ehitub ja testid läbivad
@@ -58,6 +59,7 @@ jobs:
                   tehisaru-seire/sait/sisu/vabad-jarjestus.csv tehisaru-seire/sait/sisu/el-jarjestus.csv \
                   tehisaru-seire/sait/sisu/oecd-valvur.json tehisaru-seire/sait/sisu/eurostat-tootus-kuud.csv \
                   tehisaru-seire/sait/sisu/ee-hoive-pearyhm-kvartal.csv \
+                  tehisaru-seire/sait/sisu/ryhmad.csv \
                   tehisaru-seire/sait/sisu/reg-tootud-kuud.csv tehisaru-seire/sait/sisu/tabelite-uuendused.csv \
                   tehisaru-seire/sait/sisu/ettevotlus.json
           if git diff --cached --quiet; then echo "Uusi numbreid pole"; exit 0; fi

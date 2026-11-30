@@ -851,3 +851,14 @@ function ametiVasted(ametid, q) {
   var m = location.hash.match(/^#amet-(\d{4})$/);
   if (m) naita(m[1], false);
 })();
+
+// Kolinud ankrud (30.11.2026): vana jagatud link, näiteks too.html#vabad-kohad, viib lehele, kuhu plokk kolis.
+// Kaart tuleb ehitusest (ehita.KOLINUD_ANKRUD); kui ankur on sellel lehel olemas, ei juhtu midagi.
+document.addEventListener('DOMContentLoaded', function () {
+  var k = document.getElementById('kolinud'), a = location.hash.slice(1);
+  if (!k || !a || document.getElementById(a)) return;
+  try {
+    var uus = JSON.parse(k.textContent)[a];
+    if (uus) location.replace(uus + '#' + a);
+  } catch (e) { /* vigane kaart: leht jääb paigale */ }
+});

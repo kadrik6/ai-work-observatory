@@ -127,11 +127,24 @@ def suuna_ankrud(lehed, vaated):
         if leht not in ankrud or ankur in ankrud[leht]:
             return m.group(0)
         kus = [g for g in sorted(grupp.get(leht, ())) if g in ankrud and ankur in ankrud[g]]
+        if not kus:  # plokk on laenatud teise vaate lehele (abi.jaga): ankur on saidil mujal
+            kus = [g for g in sorted(ankrud) if ankur in ankrud[g]]
         if len(kus) > 1:
-            raise EhitusViga(f"{f}: ankur #{ankur} on mitmel teema lehel: {kus}")
+            raise EhitusViga(f"{f}: ankur #{ankur} on mitmel lehel: {kus}")
         return f'href="{kus[0]}#{ankur}"' if kus else m.group(0)
 
-    return {f: re.sub(r'href="([a-z0-9-]+\.html)#([^"]+)"', lambda m, f=f: asenda(m, f), t) for f, t in lehed.items()}
+    def paljas(m, f):
+        """Lehe sisene link (#x), mille sihtplokk on laenatud teisele lehele: link viib sinna, kus plokk on."""
+        ankur = m.group(1)
+        if ankur in ankrud[f]:
+            return m.group(0)
+        kus = [g for g in sorted(ankrud) if ankur in ankrud[g]]
+        if len(kus) > 1:
+            raise EhitusViga(f"{f}: ankur #{ankur} puudub sellel lehel ja on mitmel teisel: {kus}")
+        return f'href="{kus[0]}#{ankur}"' if kus else m.group(0)
+
+    lehed = {f: re.sub(r'href="([a-z0-9-]+\.html)#([^"]+)"', lambda m, f=f: asenda(m, f), t) for f, t in lehed.items()}
+    return {f: re.sub(r'href="#([^"]+)"', lambda m, f=f: paljas(m, f), t) for f, t in lehed.items()}
 
 
 def kontrolli_ankrud(lehed):
@@ -155,6 +168,32 @@ VANAD_AADRESSID = {"reeglid-ja-sihid.html": "tehisaru-maarus.html", "uudised-vai
                    "eesti-otsused.html": "tehisaru-maarus.html#eesti-otsused",
                    "riikide-strateegiad.html": "tehisaru-maarus.html#strateegiad", "varskus.html": "lahknevused.html#varskus"}
 
+# Jagatud link vanale ankrule (too.html#vabad-kohad) pärast ploki kolimist teisele lehele (30.11.2026, uus ülesehitus):
+# server ankrut ei näe, seepärast viib sait.js lugeja õigele lehele. {leht: {ankur: uus leht}}; ehitus kontrollib sihti.
+KOLINUD_ANKRUD = {
+    "too.html": {"ai-kuulutused": "voimalus-samas-ametis.html", "ulesanded": "voimalus-samas-ametis.html",
+                 "vabad-kohad": "voimalus-teine-amet.html", "toopakkumised": "voimalus-teine-amet.html",
+                 "ettevotlus": "voimalus-oma-ettevote.html"},
+    "index.html": {"kuulutused": "too-toovahendid.html", "tooriistad": "voimalus-samas-ametis.html", "koondajad": "too.html"},
+}
+
+
+def kolinud_ankrud(lehed):
+    """Lisab lehele kolinud ankrute kaardi (sait.js loeb seda). Ankur ei tohi vanal lehel alles olla ja peab uuel olemas olema."""
+    for leht, kaart in KOLINUD_ANKRUD.items():
+        if leht not in lehed:
+            continue
+        for ankur, uus in kaart.items():
+            if f'id="{ankur}"' in lehed[leht]:
+                raise EhitusViga(f"Kolinud ankur #{ankur} on lehel {leht} alles (KOLINUD_ANKRUD)")
+            if f'id="{ankur}"' not in lehed.get(uus, ""):
+                raise EhitusViga(f"Kolinud ankur #{ankur} puudub sihtlehel {uus} (KOLINUD_ANKRUD)")
+        silt = f'<script type="application/json" id="kolinud">{json.dumps(kaart, ensure_ascii=False, sort_keys=True)}</script>'
+        if lehed[leht].count("</body>") != 1:
+            raise EhitusViga(f"{leht}: kolinud ankrute kaarti ei saa lisada (</body> ei ole üks kord)")
+        lehed[leht] = lehed[leht].replace("</body>", silt + "\n</body>")
+    return lehed
+
 
 def suunaja(uus):
     kanoon = kest.aadress(uus.partition("#")[0])
@@ -172,14 +211,27 @@ def ehita(valjund=VALJUND, A=None):
             from lehed_usaldus import kas_tosi_h1
             v["h1"] = kas_tosi_h1(A)
         if v["id"] == "avaleht":  # „Täna“ (Kadri 27.11.2026): pealkiri arvutatakse andmetest ja kontrollitakse
-            from avaleht_tehniline import h1 as tana_h1  # Kadri 29.11.2026: avaleht tehnilisele lugejale
+            from lehed_ulevaade import tana_h1  # uus ülesehitus 30.11.2026: avaleht ütleb tänase seisu, arendajate tahvel on oma lehel
             v["h1"] = tana_h1(A)
+        if v["id"] == "kes":  # „Kes mida teeb?“ (30.11.2026): pealkirja numbrid tulevad failist sisu/ryhmad.csv
+            from kes_mida_teeb import h1 as kes_h1
+            v["h1"] = kes_h1(A)
+        if v["id"] == "voimalus":  # „Kus on võimalus?“ (30.11.2026): pealkirja numbrid tulevad andmetest
+            from voimalus import h1 as voimaluse_h1
+            v["h1"] = voimaluse_h1(A)
         taida(v["h1"], A)  # iga h1 mall peab olema täidetav, ka ehitamata vaatel
     valjund = Path(valjund)
     valjund.mkdir(parents=True, exist_ok=True)
     valmis = [v for v in vaated if v["olek"] == "valmis"]
     olemas = {v["fail"] for v in valmis} | {s["fail"] for v in valmis for s in v.get("alamlehed", [])}
     kirjutatud = {}
+    # Plokkide laenamine vaadete vahel (abi.jaga): andja ehitatakse enne võtjat; sama plokki ei võta kaks vaadet
+    from abi import laenud
+    A["_laenatud"], A["_plokid"] = laenud(valmis), {}
+    votjad = [j for v in valmis for s in v.get("alamlehed", []) if "vaade" not in s for j in s.get("jaotised") or [] if ":" in j]
+    if len(set(votjad)) != len(votjad):
+        raise EhitusViga(f"Sama plokk on laenatud kahte kohta: {sorted(j for j in set(votjad) if votjad.count(j) > 1)}")
+    valmis = sorted(valmis, key=lambda v: any(":" in j for s in v.get("alamlehed", []) if "vaade" not in s for j in s.get("jaotised") or []))
     for v in valmis:
         if v["id"] == "saidikaart":
             sisu = lehed.saidikaart(A, v, vaated)
@@ -201,6 +253,7 @@ def ehita(valjund=VALJUND, A=None):
     for f, t in kirjutatud.items():
         kontrolli(f, t, olemas)
     kontrolli_ankrud(kirjutatud)
+    kirjutatud = kolinud_ankrud(kirjutatud)
     for f, t in kirjutatud.items():
         (valjund / f).write_text(t, encoding="utf-8")
     import margendid  # andmestiku märgendid viitavad lehe ankrule: see peab olemas olema

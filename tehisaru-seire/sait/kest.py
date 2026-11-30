@@ -65,6 +65,41 @@ TEEMA_JS = ("<script>(function(){var t=null;try{t=localStorage.getItem('seire-te
             "document.documentElement.setAttribute('data-t','1')})()</script>")
 
 
+NIMED = {"saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart"}
+# Jaluse lehtede järjekord (uus ülesehitus 30.11.2026): lugemisjuhis enne, saidi enda kirjeldus viimasena
+JALUSE_JARJEKORD = ["kuidas-lugeda.html", "lahknevused.html", "too-kirjandus.html", "saidikaart.html", "saidist.html"]
+
+
+def _on_real(s, fail):
+    """Kas teise rea kirje `s` tähistab lehte `fail`. „ka“: lehed, mis kuuluvad sama kirje alla (nt hangete näited)."""
+    return s["fail"] == fail or fail in s.get("ka", ())
+
+
+def lehe_teema(vaated, vaade, fail):
+    """Menüüpunkt, mille alla leht kuulub (uus ülesehitus, Kadri 30.11.2026: menüü on lugeja küsimuste, mitte
+    vaadete järgi). Ühe vaate lehed võivad olla eri punktide all (Töö: tööturg „Mis muutub?“ all, „Minu amet“
+    „Kes mida teeb?“ all), seepärast otsitakse teema faili järgi, mitte vaate järgi.
+    Tagastab None, kui leht on jaluses (alamlehe kirjes „jalus“: true). Menüüta vaade (avaleht, saidikaart) on iseenda teema."""
+    if not vaade["menuu"]:
+        return vaade
+    for t in vaated:
+        if t["menuu"] and not t.get("teema") and (t["fail"] == fail or any(_on_real(s, fail) for s in t.get("alamlehed", []))):
+            return t
+    oma = next((s for s in vaade.get("alamlehed", []) if s.get("fail") == fail), None)
+    if oma and oma.get("jalus"):
+        return None
+    raise ValueError(f"Leht {fail} (vaade {vaade['id']}) ei ole ühegi menüüpunkti all ega jaluses (vaated.json)")
+
+
+def jaluse_lehed(vaated):
+    """[(fail, nimi)]: menüüta vaated ja alamlehed märkega „jalus“, kindlas järjekorras."""
+    out = [(v["fail"], NIMED.get(v["id"], v["id"])) for v in vaated
+           if not v["menuu"] and v["id"] != "avaleht" and v["olek"] == "valmis"]
+    out += [(s["fail"], s["nimi"]) for v in vaated if v["olek"] == "valmis" for s in v.get("alamlehed", []) if s.get("jalus")]
+    koht = lambda f: JALUSE_JARJEKORD.index(f) if f in JALUSE_JARJEKORD else len(JALUSE_JARJEKORD)  # noqa: E731
+    return sorted(out, key=lambda x: koht(x[0]))
+
+
 def menuu(vaated, praegune):
     # Avaleht menüü esimeseks (Kadri 9.11.2026 00:25: ainult saidi nime kaudu ei olnud avaleht leitav)
     kodu = next((v for v in vaated if v["id"] == "avaleht"), None)
@@ -91,10 +126,11 @@ def sellel_lehel(lingid):
 
 def alamlehed(vaade, fail):
     """Teema alamlehed sakkidena pealkirja all (navigatsioon B, Kadri 6.11.2026 22:51)."""
-    li = "".join(f'<li><a href="{s["fail"]}"{AKTIIVNE if s["fail"] == fail else ""}>{e(s["nimi"])}</a></li>'
-                 for s in vaade["alamlehed"])
+    li = "".join(f'<li><a href="{s["fail"]}"{AKTIIVNE if _on_real(s, fail) else ""}>{e(s["nimi"])}</a></li>'
+                 for s in vaade["alamlehed"] if not s.get("jalus"))
+    silt = vaade["menuu"] if vaade["menuu"].endswith("?") else vaade["menuu"] + ":"  # küsimuse järel koolonit ei ole
     # Kadri 11.11.2026 (C): alamlehtede rida on teine menüürida, mitte sakk; sakid on ainult andmevaadetel samal lehel
-    return (f'<nav class="alam" aria-label="{e(vaade["menuu"])}: alamlehed"><span class="alam-silt">{e(vaade["menuu"])}:</span>'
+    return (f'<nav class="alam" aria-label="{e(vaade["menuu"])}: alamlehed"><span class="alam-silt">{e(silt)}</span>'
             f'<ul class="alamlehed">{li}</ul></nav>')
 
 
@@ -111,12 +147,11 @@ def mega(vaated, fail, kodu, teema_id=None):
             continue
         # Esmakülastaja teekonnad 28.11.2026 (T4): teema esimene alamleht on sama leht mis teema nimi (Töö = Tööturg ja
         # uuringud); sama koht kahe nimega pani lugeja arvama, et need on eri lehed. Menüüs on see üks kord.
-        alam = [s for s in (v.get("alamlehed") or []) if s["fail"] != v["fail"]]
+        alam = [s for s in (v.get("alamlehed") or []) if s["fail"] != v["fail"] and not s.get("jalus")]
         ul = ("<ul>" + "".join(f'<li>{a(s["fail"], e(s["nimi"]))}</li>' for s in alam) + "</ul>") if alam else ""
         veerud.append(f'<div class="mega-t">{a(v["fail"], e(v["menuu"]), MEGA_NIMI, v["id"])}{ul}'
                       f'<p>{e(v.get("kusimus") or "")}</p></div>')
-    lisa = [a(kodu, "Avaleht")] + [a(v["fail"], {"saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart"}.get(v["id"], e(v["id"])))
-                                   for v in vaated if not v["menuu"] and v["id"] != "avaleht" and v["olek"] == "valmis"]
+    lisa = [a(kodu, "Avaleht")] + [a(f, e(n)) for f, n in jaluse_lehed(vaated)]
     return (f'<details class="mega"><summary><span class="mega-arvuti">Kõik teemad</span><span class="mega-tel">Menüü</span></summary>'
             f'<nav class="mega-paneel" aria-label="Kõik teemad"><div class="mega-ruut">{"".join(veerud)}</div>'
             f'<p class="mega-lisa">{" · ".join(lisa)}</p></nav></details>')
@@ -193,8 +228,9 @@ def leht(A, vaated, vaade, sisu, title, fail=None):
     # Navigatsioon B (Kadri 6.11.2026 22:51): päises teemad ja „Kõik teemad“; teema alamlehed sakkidena pealkirja all;
     # „Sellel lehel“ on igal ekraanil üks rida sakkide all, mis kerimisel jääb päise alla kleepuma
     # (Kadri lukustas 8.11.2026 21:24 R1; parem veerg kitsendas sisu).
-    teema = next((v for v in vaated if v["id"] == vaade["teema"]), None) if vaade.get("teema") else vaade
-    sakid = alamlehed(teema, fail) if teema.get("alamlehed") else ""
+    teema = lehe_teema(vaated, vaade, fail)  # None = jaluse leht: teist rida ja menüümärget ei ole
+    teema_id = teema["id"] if teema else "jalus"
+    sakid = alamlehed(teema, fail) if teema and any(not s.get("jalus") for s in teema.get("alamlehed", [])) else ""
     m = re.search(r'<nav aria-label="Sellel lehel">.*?</nav>', sisu, re.S)
     lehel = _olemasolevad(m.group(0), sisu) if m else ""
     if m and not lehel:
@@ -213,16 +249,17 @@ def leht(A, vaated, vaade, sisu, title, fail=None):
     kodu = avaleht["fail"] if avaleht["olek"] == "valmis" else "saidikaart.html"
     if vaade["id"] != "avaleht":  # rada: kus lugeja on (Avaleht › Töö › Uuringud)
         osad = [f'<a href="{kodu}">Avaleht</a>']
-        nimi = teema["menuu"] or {"saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart"}.get(teema["id"], teema["id"])
-        alam = next((s for s in teema.get("alamlehed", []) if s["fail"] == fail), None)
-        osad.append(f'<a href="{teema["fail"]}">{e(nimi)}</a>' if alam and fail != teema["fail"] else f"<span>{e(nimi)}</span>")
-        if alam and fail != teema["fail"]:
-            osad.append(f'<span>{e(alam["nimi"])}</span>')
+        if teema is None:
+            osad.append(f'<span>{e(next(s["nimi"] for s in vaade["alamlehed"] if s["fail"] == fail))}</span>')
+        else:
+            nimi = teema["menuu"] or NIMED.get(teema["id"], teema["id"])
+            alam = next((s for s in teema.get("alamlehed", []) if _on_real(s, fail) and not s.get("jalus")), None)
+            osad.append(f'<a href="{teema["fail"]}">{e(nimi)}</a>' if alam and fail != teema["fail"] else f"<span>{e(nimi)}</span>")
+            if alam and fail != teema["fail"]:
+                osad.append(f'<span>{e(alam["nimi"])}</span>')
         k = sisu.index("<h1")
         sisu = sisu[:k] + f'<nav class="rada" aria-label="Asukoht"><p>{" › ".join(osad)}</p></nav>' + sisu[k:]
-    nimed = {"saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart"}
-    jalus_lingid = [f'<a href="{v["fail"]}">{e(v["menuu"] or nimed.get(v["id"], v["id"]))}</a>'
-                    for v in vaated if not v["menuu"] and v["id"] != "avaleht" and v["olek"] == "valmis"]
+    jalus_lingid = [f'<a href="{f}"{AKTIIVNE if f == fail else ""}>{e(n)}</a>' for f, n in jaluse_lehed(vaated)]
     kavas = [v for v in vaated if not v["menuu"] and v["olek"] != "valmis" and v["id"] != "avaleht"]
     jalus_lingid += [f'{e("Kuidas lugeda" if v["id"] == "kuidas" else v["id"])} (tulekul)' for v in kavas]
     import margendid  # andmestiku märgendid (Kadri 27.11.2026, nähtavus otsingus)
@@ -254,13 +291,13 @@ def leht(A, vaated, vaade, sisu, title, fail=None):
     <div class="top-1">
       <div class="tm"><a class="mark" href="{kodu}"{' aria-current="page"' if vaade["id"] == "avaleht" else ""}>Tehisaru seire</a>
       <span class="toos" title="Sisu ja ülesehitus muutuvad veel">Töös olev versioon</span></div>
-      {mega(vaated, fail, kodu, vaade.get("teema") or vaade["id"])}
+      {mega(vaated, fail, kodu, teema_id)}
       <button class="teema" type="button" aria-label="Teema" title="Teema"><svg class="pool" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg><svg class="kuu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="paike" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
     </div>
-    <nav aria-label="Teemad" class="paisteemad"><ul class="menu">{menuu(vaated, vaade.get("teema") or vaade["id"])}</ul></nav>
+    <nav aria-label="Teemad" class="paisteemad"><ul class="menu">{menuu(vaated, teema_id)}</ul></nav>
   </div>
 </header>
-<main id="sisu" class="wrap" data-teema="{e(teema["id"])}">
+<main id="sisu" class="wrap" data-teema="{e(vaade["id"])}">
 {sisu}
 </main>
 <footer class="jalus">

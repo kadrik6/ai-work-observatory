@@ -702,12 +702,10 @@ def too(A, vaade, vaated=None):
                   f'<span>iga koondamise arv, põhjus ettevõtte sõnul, uudise link ja avatud töökohad</span></summary>{sec_palk}</details>'
                   if sec_palk.strip() else "")
     sec_andmed = tm.andmesakid("too", tm.kys("Mida näitavad teised tööturu andmed?", "Need numbrid ei ütle veel, kas põhjus on tehisaru"),
-                               "Iga sakk on üks andmestik. Koondamised ja avatud ametid on lehe alguses.", [
+                               "Iga sakk on üks andmestik. Koondamised ja avatud ametid on lehe alguses; vabad ametikohad ja tööpakkumised on lehel „Kus on võimalus?“.", [
         # Läbivaatus 28.11.2026, otsus O4: töötuse graafikud on üksikasjades; tahvli rida näitab töötust edasi
+        # Uus ülesehitus 30.11.2026: vabad ametikohad, tööportaalid ja tehisaru kuulutustes on lehel „Kus on võimalus?“
         ("tootus", "Töötus", sec_tootus),
-        ("vabad", "Vabad kohad", vabad_ametikohad()),
-        ("portaalid", "Tööportaalid", toopakkumised(A)),
-        ("ai-tood", "Tehisaru- ja andmetööd", ai_kuulutused(A)),
         ("tootus-el", "Töötus ELis", tootus_el()),
         ("prognoos", "Prognoos", sec_tulevik),
     ])
@@ -748,12 +746,13 @@ def too(A, vaade, vaated=None):
     import toovahendid
     import minu_amet
     import ettevotlus
+    import avaleht_tehniline
     D = too_tahvel.Andmed(A)
     vv = [v for v in A["vaited"] if vaite_teema(v) == "too"]
     uks = tt.uksikasjad([
         ("toendid", "Kus on tõendeid?", "8 küsimust ja 4 kohta: milline uuring on olemas ja milline puudub", too_tahvel.sec_toendid(D)),
-        ("andmed", "Mida näitavad teised tööturu andmed?", "töötus, vabad kohad, tööportaalid, AI-tööd, töötus ELis, prognoos", sec_andmed),
-        ("maailm", "Mida uuringud mujal leidsid?", "töökohad ja ülesannete kiirus", sec_maailm + sec_kiirus),
+        ("andmed", "Mida näitavad teised tööturu andmed?", "töötus kuu kaupa, töötus ELis, prognoos", sec_andmed),
+        ("maailm", "Mida uuringud mujal leidsid?", "töökohad USA-s, Taanis ja vabakutseliste platvormidel", sec_maailm),
         ("eesti", "Mida Eesti uuringud mõõdavad?", "tootlikkus ja takistused", sec_eesti),
         ("ametid", "Kui avatud on Eesti ametid?", "ILO astmed, ametid, hõive muutus", sec_kokkupuude + sec_hoive),
         ("lopp", "Väited, reeglid ja allikad", f'{len(vv)} {"väide" if len(vv) == 1 else "väidet"} · 1 reegel · {len(allikad)} allikat',
@@ -762,11 +761,21 @@ def too(A, vaade, vaated=None):
     return jaga(A, vaade, lead, [], [
         ("tahvel", [("tahvel", "Ülevaade")], too_tahvel.tahvel(D) + _too_reeglid(A, vaated)),
         ("koondamised", [("koondamised", "Koondamised")], sec_koond + palk_plokk),
+        # Avatud ametite koondajad (29.11.2026 avalehe plokk): kes koondab ja keda sama ettevõte samal ajal otsib
+        ("koondajad", [("koondajad", "Avatud ametite koondajad")], (lambda x: f'<div class="g12">{x}</div>' if x else "")(avaleht_tehniline.sec_koondamised(A, vaated))),
         # Kadri 28.11.2026 (Arendajate tööriistad O6): kaart alamlehele, et lugeja selle leiaks
         ("astmed", [("astmed", "Avatud ametid")], too_tahvel.sec_astmed(D) + toovahendid.avalehe_kaart()),
         # Kadri 28.11.2026 (ettevõtlusega alustajad, valik „Jah, lisa Töö lehele“)
         ("ettevotlus", [("ettevotlus", "Oma ettevõtlus")], ettevotlus.plokk(A)),
         ("uksikasjad", [("h-uksikasjad", "Üksikasjad")], uks),
+        # Uus ülesehitus 30.11.2026: need plokid laenab vaade „voimalus“ (vaated.json, jaotis „too:võti“)
+        ("kiirus", [("ulesanded", "Mis on toiminud")], sec_kiirus),
+        ("ai-tood", [("ai-kuulutused", "Tehisaru kuulutustes")], ai_kuulutused(A)),
+        ("vabad", [("vabad-kohad", "Vabad ametikohad")], vabad_ametikohad()),
+        ("portaalid", [("toopakkumised", "Tööpakkumised")], toopakkumised(A)),
+        # Eesti IT-kuulutuste märksõnad (29.11.2026 avalehe plokk) on lehe „Arendajad ja IT“ osa
+        ("tv-kuulutused", [("kuulutused", "Eesti kuulutused")],
+         (lambda T_: f'<div class="g12">{avaleht_tehniline.sec_kuulutused(T_)}</div>' if T_ else "")(avaleht_tehniline.kuulutused(A))),
         ("uuritakse", [("uuritakse", "Mida uuritakse"), ("publikatsioonid", "Publikatsioonid"), ("eesti-allikad", "Eesti allikad")], sec_uuritakse),
         # Minu amet (Kadri 27.11.2026, topelt-teemandi samm 2): ameti valik, ametirühmad, üksikasjad
         *minu_amet.plokid(A, vaade),
