@@ -44,30 +44,12 @@
           "nimi": "Kas see on tõsi?"
         },
         {
-          "fail": "ettekanded.html",
-          "nimi": "Ettekanded",
-          "h1": "Ettekanded",
-          "lead": "Iga ettekanne on avalik salvestis seminarilt, konverentsilt või veebiseminarilt.",
+          "fail": "kuula-ja-vaata.html",
+          "nimi": "Kuula ja vaata",
+          "h1": "Kuula ja vaata",
+          "lead": "Ettekanded on avalikud salvestised seminaridelt ja konverentsidelt, podcastid on valitud lõigud pikkadest vestlustest. Üritused ja tähtajad tulevad igapäevasest uudistekogumisest.",
           "jaotised": [
-            "ettekanded"
-          ]
-        },
-        {
-          "fail": "uritused.html",
-          "nimi": "Üritused",
-          "h1": "Üritused",
-          "lead": "Eesti riigi tulevased üritused ja tähtajad igapäevasest uudistekogumisest.",
-          "jaotised": [
-            "uritused"
-          ]
-        },
-        {
-          "fail": "podcastid.html",
-          "nimi": "Podcastid",
-          "h1": "Podcastid",
-          "lead": "Valitud lõigud pikkadest vestlustest, kokkuvõte on meie sõnadega.",
-          "jaotised": [
-            "podcastid"
+            "kuula"
           ]
         }
       ]

@@ -515,7 +515,7 @@ def test_menuu_on_neli_lugeja_kusimust(sait):
         oma = "hanked.html" if f == "hanked-naited.html" else f  # hangete näited on rea „Riigihanked“ all
         assert alam.count('aria-current="page"') == 1 and f'href="{oma}" aria-current="page"' in alam, f
     assert '<ul class="sellel"></ul>' not in "".join(sait.values())
-    muutub = ["uudised.html", "too.html", "kas-see-on-tosi.html", "ettekanded.html", "uritused.html", "podcastid.html"]
+    muutub = ["uudised.html", "too.html", "kas-see-on-tosi.html", KV]
     for f in muutub:
         assert '<a href="uudised.html" aria-current="page">Mis muutub?</a>' in sait[f], f
         alam = re.search(r'<ul class="alamlehed">(.*?)</ul>', sait[f]).group(1)
@@ -741,21 +741,55 @@ def test_uudised_on_ajajoonel_paevade_kaupa(A, sait):
         for alg_, sisu in re.findall(r'(<div class="u-paev[ "][^>]*>)(.*?)</ul></div>', osa, re.S):  # päev ilma nähtava uudiseta on peidus
             assert alg_.endswith(" hidden>") == (re.search(r'<li (?![^>]*\bhidden\b)[^>]*>', sisu) is None), alg_
     assert '<div class="p-tabs u-sakid" role="tablist" aria-label="Piirkond">' in h
-    assert 'href="ettekanded.html">Ettekanded</a>' in h and 'href="podcastid.html">Podcastid</a>' in h
+    assert f'href="{KV}">Kuula ja vaata</a>' in h and "podcastid.html" not in h and "ettekanded.html" not in h
     js = (ehita.SIIN / "sait.js").read_text(encoding="utf-8")
     assert "s.textContent = v === 0 ? 'täna' : 'eile'" in js  # täna/eile lugeja kuupäeva järgi, mitte ehitamise päeva järgi
     assert "g.hidden = !g.querySelector('.u-voog li:not([hidden])')" in js
 
 
-def test_ettekanded_uritused_ja_podcastid_eraldi_lehtedel(A, sait):
-    """Kadri 12.11.2026: „löö ettekanded, üritused ja podcastid uudiste kõrvale lahku“."""
+KV = "kuula-ja-vaata.html"
+
+
+def _kv(sait, sakk):
+    """Lehe „Kuula ja vaata“ ühe saki paneel: ettekanded, podcastid või uritused."""
+    osa = sait[KV].split(f'class="kv-paneel" id="kv-{sakk}"', 1)[1]
+    return osa.split('<div role="tabpanel"', 1)[0].split("</main>", 1)[0]
+
+
+def test_kuula_ja_vaata_on_uks_leht_kolme_sakiga(sait, tmp_path):
+    """Uus ülesehitus 30.11.2026 (plaani tabel): Ettekanded, Podcastid ja Üritused on üks leht kolme sakiga.
+    Vana aadress avab õige saki ja ühtegi id-d ei ole lehel kaks korda."""
+    h = sait[KV]
+    sakid = re.findall(r'<button type="button" role="tab" id="tab-(kv-[a-z]+)" aria-controls="\1" aria-selected="(true|false)">([^<]+) <span class="arv">(\d+)</span>', h)
+    assert [(s[0], s[1], s[2]) for s in sakid] == [("kv-ettekanded", "true", "Ettekanded"), ("kv-podcastid", "false", "Podcastid"),
+                                                    ("kv-uritused", "false", "Üritused ja tähtajad")]
+    n_ek, n_pod = _ettekannete_arv()
+    assert (int(sakid[0][3]), int(sakid[1][3])) == (n_ek, n_pod)  # saki arv = kirjete arv failis
+    paneelid = re.findall(r'<div role="tabpanel" class="kv-paneel" id="(kv-[a-z]+)" aria-labelledby="tab-\1"( hidden)?>', h)
+    assert paneelid == [("kv-ettekanded", ""), ("kv-podcastid", " hidden"), ("kv-uritused", " hidden")]
+    assert h.count("<h1>") == 1 and f"{n_ek + n_pod} kokkuvõtet" in tekst(re.search(r"<h1>(.*?)</h1>", h, re.S).group(1))
+    idd = re.findall(r'\sid="([^"]+)"', h)
+    assert len(idd) == len(set(idd)), [i for i in set(idd) if idd.count(i) > 1]
+    # Vanad aadressid viivad ankrule, mis on õige saki sees (sait.js avaAnkur avab peidetud saki)
+    for vana, ankur, sakk in (("ettekanded.html", "ettekanded", "ettekanded"), ("podcastid.html", "podcastid", "podcastid"),
+                              ("uritused.html", "tulekul", "uritused")):
+        assert ehita.VANAD_AADRESSID[vana] == f"{KV}#{ankur}" and f'id="{ankur}"' in _kv(sait, sakk), vana
+        assert vana not in sait  # vana nimega päris lehte enam ei ehitata
+    js = (ehita.SIIN / "sait.js").read_text(encoding="utf-8")
+    assert "avaAnkur" in js and "[role=\"tabpanel\"]" in js.replace("'", '"')
+
+
+def test_ettekanded_uritused_ja_podcastid_eraldi_sakkides(A, sait):
+    """Kadri 12.11.2026: „löö ettekanded, üritused ja podcastid uudiste kõrvale lahku“. Uus ülesehitus 30.11.2026:
+    üks leht „Kuula ja vaata“ kolme sakiga; iga loend on oma sakis ja oma filtriga."""
     import copy
     from komponendid import kp
-    assert 'id="tulekul"' in sait["uritused.html"] and 'id="tulekul"' not in sait["ettekanded.html"]
-    assert 'href="tehisaru-maarus.html#eesti-otsused">Eesti otsused</a>' in sait["uritused.html"]
-    assert 'data-liik="podcast"' not in sait["ettekanded.html"] and 'data-liik="podcast"' in sait["podcastid.html"]
-    assert 'data-liik="seminar"' not in sait["podcastid.html"]
-    assert 'data-k="liik"' not in sait["podcastid.html"]  # ühe valikuga liigirida jääb ära
+    ek, pod, ur = (_kv(sait, x) for x in ("ettekanded", "podcastid", "uritused"))
+    assert 'id="tulekul"' in ur and 'id="tulekul"' not in ek + pod
+    assert 'href="tehisaru-maarus.html#eesti-otsused">Eesti otsused</a>' in ur
+    assert 'data-liik="podcast"' not in ek and 'data-liik="podcast"' in pod
+    assert 'data-liik="seminar"' not in pod
+    assert 'data-k="liik"' not in pod  # ühe valikuga liigirida jääb ära
     vaade = copy.deepcopy(next(v for v in ehita.lae_vaated() if v["id"] == "uudised"))
     B = copy.deepcopy(A)
     B["uudised"] = [dict(A["uudised"][0], teema="riik", tahtaeg=t, pealkiri=f"Üritus {t}", url=f"https://n.ee/{t}")
@@ -763,9 +797,8 @@ def test_ettekanded_uritused_ja_podcastid_eraldi_lehtedel(A, sait):
     ees, sec = lehed_uudised.tulekul(B, "2026-11-11")
     assert [r["tahtaeg"] for r in ees] == ["2026-11-20", "2026-12-01"]  # möödunud kaob, lähim eespool
     assert sec.index("Üritus 2026-11-20") < sec.index("Üritus 2026-12-01") and f'<span class="d">{kp("2026-11-20")}</span>' in sec
-    lehed_uudised.ettekanded(B, vaade, "2026-11-11")
-    h1 = next(s for s in vaade["alamlehed"] if s["fail"] == "uritused.html")["h1"]
-    assert f"**{kp('2026-11-20')}**" in h1
+    assert lehed_uudised.ettekannete_osad(B, vaade, "2026-11-11")["arvud"]["lahim"] == "2026-11-20"
+    assert f'<a href="#tulekul">{kp("2026-11-20")}</a>' in lehed_uudised.kuula_ja_vaata(B, vaade, "2026-11-11")  # lähim kuupäev on sakkide kohal
     assert "praegu pole" in lehed_uudised.tulekul({**B, "uudised": []}, "2026-11-11")[1]
 
 
@@ -1312,7 +1345,7 @@ def test_ettekanded_alamleht(A):
     from sait import lehed_uudised
     from andmekiht import AndmeViga
     vaade = copy.deepcopy(next(v for v in json.loads((ehita.SIIN / "vaated.json").read_text(encoding="utf-8"))["vaated"] if v["id"] == "uudised"))
-    assert [s["fail"] for s in vaade["alamlehed"] if "vaade" not in s] == ["uudised.html", "ettekanded.html", "uritused.html", "podcastid.html"]
+    assert [s["fail"] for s in vaade["alamlehed"] if "vaade" not in s] == ["uudised.html", KV]
     E = {"allikad": [{"id": "ut-dss", "nimi": "TÜ seminar", "url": "https://cs.ut.ee/", "liik": "seminar"}],
          "ettekanded": [{"id": "x", "esineja": "Mari Maasikas", "amet": "juht", "pealkiri": "Pealkiri", "allikas": "ut-dss",
                          "uritus": "Seminar", "kuupaev": "2025", "video": "https://youtu.be/abc?t=1", "kokkuvote": "Lühike.",
@@ -1322,7 +1355,7 @@ def test_ettekanded_alamleht(A):
     h = lehed_uudised.ettekanded({**A, "ettekanded": E, "ootel": {"ettekanded": 0}}, vaade)
     assert h.index("Uuem") < h.index("Pealkiri")  # uuemad eespool, ka siis kui kuupäev on ainult aasta
     assert '<span class="d">2025</span>' in h and "27.05.2026" in h and "<li>kaks</li>" in h
-    assert "2 kokkuvõtet" in next(s for s in vaade["alamlehed"] if s["fail"] == "ettekanded.html")["h1"]
+    assert "2 kokkuvõtet" in next(s for s in vaade["alamlehed"] if s["fail"] == KV)["h1"]
     # Tühi olek ütleb, mitu ootab kinnitust
     assert "3 ootab" in lehed_uudised.ettekanded({**A, "ettekanded": None, "ootel": {"ettekanded": 3}}, vaade)
     # Allikas peab olema usaldatud loendis
@@ -1711,7 +1744,7 @@ def test_tuhja_uuringute_ja_vaidete_plokki_ei_naidata(sait):
 def test_ettekanded_on_valdkonna_ruhmades(sait):
     """Kadri 11.11.2026: ühes nimekirjas oli kõik segamini; ettekanded on valdkonna rühmades, igas uuemad eespool."""
     from sait import lehed_uudised
-    h = sait["ettekanded.html"]
+    h = _kv(sait, "ettekanded")
     ruhmad = re.findall(r'<div class="ek-r" id="ek-([a-z-]+)">', h)
     assert len(ruhmad) >= 2 and "muu" not in ruhmad  # igal kinnitatud kirjel on rühm
     assert ruhmad == [k for k in lehed_uudised.ETTEKANDE_RUHM if k in ruhmad]  # kindel järjekord
@@ -1741,7 +1774,7 @@ def test_ulesehituse_kontroll_a_b_c_e(sait):
         m = re.search(r'aria-label="Sellel lehel">(.*?)</nav>', h, re.S)
         if m:
             assert m.group(1).count("<li>") >= kest.LEHEL_MIN, f
-    assert 'aria-label="Sellel lehel"' not in sait["ettekanded.html"] and 'aria-label="Valdkonnad"' in sait["ettekanded.html"]
+    assert 'aria-label="Sellel lehel"' not in sait[KV] and 'aria-label="Valdkonnad"' in sait[KV]
     # B: avalehe kiibid ei kanna teemalehtede nimesid
     m = re.search(r'aria-label="Sellel lehel">(.*?)</nav>', sait["index.html"], re.S)  # 14.11.2026: avalehel kaks plokki, rida puudub
     if m:
@@ -1768,11 +1801,11 @@ def _ettekannete_arv():
 
 def test_podcastid_ettekannete_lehel(sait):
     """Kadri 11.11.2026: Lex Fridmani ja Mindscape'i podcastid Ettekannete lehel, uus rühm „Taust“."""
-    h = sait["podcastid.html"]
-    assert 'id="ek-taust"' in h and "Taust: mõistus ja informatsioon" in h
+    h = _kv(sait, "podcastid")
+    assert 'id="pk-taust"' in h and "Taust: mõistus ja informatsioon" in h
     n_ek, n_pod = _ettekannete_arv()
     assert n_pod >= 18 and h.count('data-liik="podcast"') == n_pod
-    k = sait["ettekanded.html"]
+    k = _kv(sait, "ettekanded")
     assert n_ek >= 10 and k.count('data-liik="seminar"') + k.count('data-liik="veebiseminar"') == n_ek
     assert '<span class="u-l arv">podcast</span>' in h and "lõik algab 0:15:28" in h
     assert "Lex Fridman Podcast" in h and "Mindscape (Sean Carroll)" in h
@@ -1874,16 +1907,16 @@ def test_uudiste_allika_logo(A, tmp_path, monkeypatch):
 def test_ettekannete_filter_liigi_ja_allika_jargi(sait, A):
     """Kadri 11.11.2026: „lisa allika põhine filtreerimine ettekannete juurde + ettekande meetod (podcastid, seminarid jms)“."""
     n_ek, n_pod = _ettekannete_arv()
-    for f, kk, kokku in (("ettekanded.html", ("liik", "kes"), n_ek), ("podcastid.html", ("kes",), n_pod)):
-        h = sait[f]
+    for f, kk, kokku in (("ettekanded", ("liik", "kes"), n_ek), ("podcastid", ("kes",), n_pod)):
+        h = _kv(sait, f)
         for k in kk:
             osa = h[h.index(f'class="u-f ek-f" data-k="{k}"'):]
             osa = osa[:osa.index("</div>")]
             nupud = re.findall(r'data-v="([^"]*)" aria-pressed="(true|false)">([^<]+)<span class="arv">(\d+)</span>', osa)
             assert nupud[0][:2] == ("", "true") and int(nupud[0][3]) == kokku
             assert sum(int(n) for _, _, _, n in nupud[1:]) == kokku, k  # iga ettekanne on täpselt ühes nupus
-    h = sait["podcastid.html"]
-    assert 'data-v="seminar"' in sait["ettekanded.html"] and re.search(r'<li [^>]*data-kes="[a-z0-9-]+"', h)
+    h = _kv(sait, "podcastid")
+    assert 'data-v="seminar"' in _kv(sait, "ettekanded") and re.search(r'<li [^>]*data-kes="[a-z0-9-]+"', h)
     assert re.search(r'<li data-liik="podcast" data-allikas="lex-fridman" data-kes="', h)
     assert 'class="ps ek-tyhi" hidden' in h
     # Allika liik peab olema lubatud
@@ -2155,10 +2188,10 @@ def test_riikide_strateegiad_tabelina(A):
 
 def test_uritused_ja_uudiste_plaadid_ilma_korduseta(sait):
     """No UI slop läbivaatus 14.11.2026: ürituste lehel ei korda pealkirjad sama lauset; rühma kirjeldus sobib ka podcastidele."""
-    h = sait["uritused.html"]
+    h = _kv(sait, "uritused")
     assert h.count("lähim eespool") <= 1 and "Praegu tulevad siia" not in h
     assert not re.search(r'<h2 id="h-tulekul">Tulekul', h)
-    p = sait["podcastid.html"]
+    p = _kv(sait, "podcastid")
     assert "Kuidas ettevõtted tehisaru kasutusele võtavad" not in p
 
 
@@ -2773,7 +2806,7 @@ def test_alamlehe_pais_pildiga(sait):
     assert 'main[data-teema="uudised"] > .pea::after' in css  # D: peenike joon all
     assert 'html[data-t][data-seire-teema="dark"] main > .pea::before' in css and "avaleht-tume.jpg" in css
     assert 'html[data-t][data-seire-teema="soft"] main > .pea::before { filter: none; background-color: #546ab6;' in css
-    for f in ("ettekanded.html", "uritused.html", "podcastid.html", "uudised.html"):
+    for f in (KV, "uudised.html"):
         assert '<main id="sisu" class="wrap" data-teema="uudised">' in sait[f], f
     assert '<main id="sisu" class="wrap" data-teema="too">' in sait["too.html"]
     assert 'class="pea' not in sait["index.html"].replace('class="pea-', "")  # avalehe päis (pea-rahu) ei muutu

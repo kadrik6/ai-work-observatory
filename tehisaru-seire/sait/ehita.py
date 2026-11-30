@@ -166,7 +166,10 @@ VANAD_AADRESSID = {"reeglid-ja-sihid.html": "tehisaru-maarus.html", "uudised-vai
                    "inimesed-oskused.html": "inimesed.html#digi", "ettevotted-voimekus.html": "ettevotted.html#kasu",
                    "too-uuringud.html": "too.html#maailm", "too-ametid.html": "too.html#kokkupuude",
                    "eesti-otsused.html": "tehisaru-maarus.html#eesti-otsused",
-                   "riikide-strateegiad.html": "tehisaru-maarus.html#strateegiad", "varskus.html": "lahknevused.html#varskus"}
+                   "riikide-strateegiad.html": "tehisaru-maarus.html#strateegiad", "varskus.html": "lahknevused.html#varskus",
+                   # Uus ülesehitus 30.11.2026: kolm lehte on üks leht „Kuula ja vaata“; ankur avab õige saki
+                   "ettekanded.html": "kuula-ja-vaata.html#ettekanded", "podcastid.html": "kuula-ja-vaata.html#podcastid",
+                   "uritused.html": "kuula-ja-vaata.html#tulekul"}
 
 # Jagatud link vanale ankrule (too.html#vabad-kohad) pärast ploki kolimist teisele lehele (30.11.2026, uus ülesehitus):
 # server ankrut ei näe, seepärast viib sait.js lugeja õigele lehele. {leht: {ankur: uus leht}}; ehitus kontrollib sihti.

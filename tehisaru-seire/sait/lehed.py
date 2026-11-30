@@ -567,8 +567,6 @@ def ametnike_juhendid(A):
     if not K.get("riigid") and not rk:
         return ""
     eesti, vastus = [], []
-    if K.get("riigid"):
-        vastus.append(f"{sonaga(len(K['riigid'])).capitalize()} riiki lubavad tingimustega")
     if rk:
         n = {r["ruhm"]: int(r["vaartus"]) for r in A["leiud_arvud"] if r["leid"] == "rk-ai-kord"}
         eesti = [("Eesti asutused", "s", f'Riigikontrolli küsitluses ({rk["aasta"]}) kasutas {n["kasutab"]} vastanud asutust {n["vastas"]}-st '
@@ -577,12 +575,14 @@ def ametnike_juhendid(A):
                   "Arvud on küsitlusele vastanud asutuste kohta.")]
         # 28.11.2026 (ring 2, A2): korrata asutused on kasutajate seast, mitte kõigist vastanutest
         vastus.append(f"{n['kasutab']} tehisaru kasutanud Eesti asutusest oli oma kord {n['kasutab'] - n['korrata']}-l")
+    if K.get("riigid"):  # Kadri 30.11.2026: Eesti enne, teised riigid võrdluseks
+        vastus.append(f"{sonaga(len(K['riigid']))} võrdlusriiki lubavad tingimustega")
     riigid = ""
     if K.get("riigid"):
         # Kadri „jah, avalda“ 9.11.2026 19:59 (ligipääsu lõime LISA 9.11 õhtu); read algallikast üle kontrollitud
         riigid = f"""
   <div class="lp-lisa" id="ligipaas-riigid">
-    <p>Soome, Holland, Ühendkuningriik ja USA lubavad ametnikel tehisaru kasutada tingimustega. Piirid tulevad peamiselt andmetest ja mõjust. Üksikuid tööriistu on keelatud turvariski tõttu: näiteks Austraalia keelas 4.02.2025 DeepSeeki kõigis riigiasutuste süsteemides ja seadmetes (<a href="https://www.protectivesecurity.gov.au/publications-library/direction-001-2025-deepseek-products-applications-and-web-services">PSPF Direction 001-2025</a>).</p>
+    <p><b>Võrdluseks teised riigid.</b> Soome, Holland, Ühendkuningriik ja USA lubavad ametnikel tehisaru kasutada tingimustega. Piirid tulevad peamiselt andmetest ja mõjust. Üksikuid tööriistu on keelatud turvariski tõttu: näiteks Austraalia keelas 4.02.2025 DeepSeeki kõigis riigiasutuste süsteemides ja seadmetes (<a href="https://www.protectivesecurity.gov.au/publications-library/direction-001-2025-deepseek-products-applications-and-web-services">PSPF Direction 001-2025</a>).</p>
     {tabel(["Riik", "Mida juhend ütleb", "Allikas"],
            [[f"<b>{e(r['riik'])}</b>", e(r["tekst"]), f'<a href="{e(r["url"])}">{e(r["allikas"])}</a>'] for r in K["riigid"]],
            pealdis="Kuidas teised riigid ametnike tehisaru kasutust korraldavad", numbrid=[], tel="1:26% 3:30%")}
@@ -590,11 +590,12 @@ def ametnike_juhendid(A):
     return f"""
 <section class="jaotis" id="ametnikud" aria-labelledby="h-ametnikud">
   <header>
-    <h2 id="h-ametnikud">{tm.kys("Mida ametnikud tohivad kasutada?", e(", ".join(vastus)))}</h2>
+    <h2 id="h-ametnikud">{tm.kys("Mida ametnikud tohivad kasutada?", e((lambda t: t[:1].upper() + t[1:])(", ".join(vastus))))}</h2>
   </header>
+  {faktid(eesti, koik_lahti=True) if eesti else ""}
   {riigid}
-  {faktid(eesti + ([("Valik", "", "Neli riiki on valik, mitte kõigi riikide ülevaade. Juhendid on võrdlusmaterjal, Eestile mitte siduvad. "
-          "Soome juhendi lehte ei saanud otse avada, rida põhineb OECD.AI kirjeldusel.")] if riigid else []), koik_lahti=True)}
+  {faktid(([("Valik", "", "Neli riiki on valik, mitte kõigi riikide ülevaade. Juhendid on võrdlusmaterjal, Eestile mitte siduvad. "
+          "Soome juhendi lehte ei saanud otse avada, rida põhineb OECD.AI kirjeldusel.")] if riigid else []), koik_lahti=True) if riigid else ""}
 </section>"""
 
 

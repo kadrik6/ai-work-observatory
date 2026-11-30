@@ -2233,3 +2233,7 @@ html[data-t] main[data-teema="uudised"] > .pea + .lehel-rida { margin-top: 6px; 
 .uks-v { display: block; margin-top: 4px; color: var(--ink-2); max-width: 60ch; }
 .uks-l a:hover .uks-k, .uks-l a:focus-visible .uks-k { text-decoration: underline; }
 @media (max-width: 720px) { .uks-l { grid-template-columns: minmax(0, 1fr); } }
+
+/* „Kuula ja vaata“ (30.11.2026): ettekanded, podcastid ja üritused ühel lehel kolme sakiga */
+.kv-lahim { margin: 0 0 8px; }
+.kv-paneel { margin-top: 16px; }
