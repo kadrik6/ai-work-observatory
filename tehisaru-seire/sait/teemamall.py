@@ -62,56 +62,37 @@ def uuringute_plokk(vaated, read, lingid, vastus=None):
 </section>"""
 
 
-def vaidete_plokk(A, vaated, tid, teema_jargi, n=3):
-    """Teema väited raskuse järgi (kõige eksitavam enne); kõik väited jäävad Usalduse alla."""
-    vv = sorted((v for v in A["vaited"] if teema_jargi(v) == tid), key=lambda v: (_raskus(v), v["kuupaev"]))
-    if not vv:
-        return ""  # tühja plokki ei näidata (Kadri 11.11.2026); kõik väited on Usalduse all
-    muud = sum(_raskus(v) == 0 for v in vv)
-    read = "".join(
-        f'<li><span class="verd {RASKUS[_raskus(v)][1]}">{e(v["hinnang"])}</span>'
-        f'<span>{e(v["vaide"])}<small>{e(v["valjaanne"])}{", " + kp(v["kuupaev"]) if v["kuupaev"] else ""}</small>'
-        f'<small class="oige">{e(v["oige_lause"] or v["selgitus"])}</small></span></li>'
-        for v in vv[:n])
-    return f"""<section class="pn" id="t-vaited" aria-labelledby="h-t-vaited">
-  <h2 id="h-t-vaited">{kys("Mida meedias väidetakse?", f"{len(vv)} kontrollitud, " + (f"{muud} ütleb muud kui allikas" if muud else "ükski ei ütle muud kui allikas"))}</h2>
-  <ul class="t-vaited">{read}</ul>
-  <p class="lingid">{link(vaated, "kas-tosi", "Kõik väited ja hinnangute selgitus")}</p>
-</section>"""
-
-
-def _reeglite_vastus(kehtib, ees, jargmine=None):
-    """Läbivaatus 28.11.2026 (B6): „Üks reegel jõustub hiljem“ ei öelnud, mis reegel ja millal. Kui ees on üks reegel,
-    nimetab vastus selle ja kuupäeva."""
-    r = lambda n: f"{sonaga(n)} {'reegel' if n == 1 else 'reeglit'}"  # noqa: E731
-    ees_t = (f"{jargmine['nimi']}: kehtib alates {kp(jargmine['kuupaev'])}"
-             if ees == 1 and jargmine and not kehtib else f"{r(ees)} jõustub hiljem")
-    osad = ([f"{r(kehtib)} on juba jõus"] if kehtib else []) + ([ees_t] if ees else [])
-    t = " ja ".join(osad)
-    return t[:1].upper() + t[1:]
-
-
-def reeglite_plokk(A, vaated, ids, tana=None):
+def viidete_plokk(A, vaated, tid, teema_jargi, reegli_ids, tana=None):
+    """Uus ülesehitus 30.11.2026 (plaani tabel „Praegu → uues ülesehituses“): teemalehel ei korrata väiteid ega reegleid.
+    Väited on ühes kohas lehel „Kas see on tõsi?“ ja reeglid lehel „Mida riik ja EL otsustavad?“; siin on kummagi kohta
+    üks rida: mitu väidet on kontrollitud ja mis reegel seda teemat puudutab. Tühja rida ei näidata (Kadri 11.11.2026)."""
     tana = tana or datetime.date.today().isoformat()
     O = {o["id"]: o for o in A["otsused"]}
-    puudu = [i for i in ids if i not in O]
+    puudu = [i for i in reegli_ids if i not in O]
     if puudu:
         raise AndmeViga(f"Teemaploki reeglid puuduvad: {puudu}")
-    read, n_kehtib, jargmine = [], 0, None
-    for i in ids:
-        o = O[i]
-        kuup = o["kuupaev"] + ("-01" if o.get("tapsus") == "kuu" else "")
-        kehtib = kuup < tana
-        n_kehtib += kehtib
-        if not kehtib and (jargmine is None or o["kuupaev"] < jargmine["kuupaev"]):
-            jargmine = o
-        read.append(f'<li><span class="k">{kp(o["kuupaev"]) if len(o["kuupaev"]) == 10 else e(o["kuupaev"])}</span>'
-                    f'<span><b>{e(o["nimi"])}</b> <span class="chip{"" if kehtib else " exp"}">{"kehtib" if kehtib else "tulekul"}</span>'
-                    f'<small>{e(o["mida_tahendab"])}</small></span></li>')
-    return f"""<section class="pn" id="t-reeglid" aria-labelledby="h-t-reeglid">
-  <h2 id="h-t-reeglid">{kys("Mis reeglid kehtivad?", _reeglite_vastus(n_kehtib, len(ids) - n_kehtib, jargmine))}</h2>
-  <ul class="t-loend">{"".join(read)}</ul>
-  <p class="lingid">{link(vaated, "reeglid", f"Kõik {len(O)} tähtaega (Tehisaru määrus)", "tahtajad")}</p>
+    read = []
+    vv = [v for v in A["vaited"] if teema_jargi(v) == tid]
+    if vv:
+        muud = sum(_raskus(v) == 0 for v in vv)
+        read.append(("Väited", f"Selle teema kohta on kontrollitud meediaväiteid {len(vv)}, "
+                     + (f"neist {muud} ütleb muud kui allikas" if muud else "ükski neist ei ütle muud kui allikas")
+                     + f". {link(vaated, 'kas-tosi', 'Kõik väited ja hinnangud: Kas see on tõsi?')}"))
+    if reegli_ids:
+        osad = []
+        for i in reegli_ids:
+            o = O[i]
+            kuup = o["kuupaev"] + ("-01" if o.get("tapsus") == "kuu" else "")
+            millal = kp(o["kuupaev"]) if len(o["kuupaev"]) == 10 else e(o["kuupaev"])
+            osad.append(f'<b>{e(o["nimi"])}</b> ({"kehtib alates" if kuup < tana else "hakkab kehtima"} {millal})')
+        read.append(("Reeglid", f"Seda teemat puudutab ELi tehisaru määrusest: {'; '.join(osad)}. "
+                     + link(vaated, "reeglid", "Mida reegel tähendab ja kõik tähtajad", "tahtajad")))
+    if not read:
+        return ""
+    pealkiri = " ja ".join(k.lower() for k, _ in read).capitalize() + " selle teema kohta"  # ainult see, mis plokis päriselt on
+    return f"""<section class="pn" id="t-viited" aria-labelledby="h-t-viited">
+  <h2 id="h-t-viited">{e(pealkiri)}</h2>
+  <ul class="t-loend">{"".join(f'<li><span class="k">{e(k)}</span><span>{t}</span></li>' for k, t in read)}</ul>
 </section>"""
 
 
@@ -140,8 +121,8 @@ def allikate_plokk(read):
 </section>"""
 
 
-def teema_lopp(uuringud, vaited, reeglid, allikad):
-    return f'<div class="teema-lopp">{uuringud}{vaited}{reeglid}{allikad}</div>'
+def teema_lopp(uuringud, viited, allikad):
+    return f'<div class="teema-lopp">{uuringud}{viited}{allikad}</div>'
 
 
 def esimene_lause(tekst):

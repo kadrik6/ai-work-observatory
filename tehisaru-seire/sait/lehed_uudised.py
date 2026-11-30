@@ -824,8 +824,7 @@ def hanked(A, vaade, vaated=None):
         ("tapsus", "Täpsus", sec_tapsus),
     ])
     t_uuringud = tm.uuringute_plokk(vaated, [], [("avalik-sektor", "Avalik sektor (OECD 2026)", "")])
-    t_vaited = tm.vaidete_plokk(A, vaated, "hanked", vaite_teema)
-    t_reeglid = tm.reeglite_plokk(A, vaated, ["ai-uldkohaldamine"])  # kehtib juba ostetavatele süsteemidele
+    t_viited = tm.viidete_plokk(A, vaated, "hanked", vaite_teema, ["ai-uldkohaldamine"])  # kehtib juba ostetavatele süsteemidele
     t_allikad = tm.allikate_plokk([
         ("Riigihangete register ja TED", HANKED_URL, H["seis"]["kuupaev"], "uuendatakse GitHub Actionsiga"),
         ("Käsitsi pimeülevaatus, 100 hanget", "", KASITSI["kuupaev"], f'kokkulangevus {KASITSI["kokku"]}%, kappa {KASITSI["kappa"]}'),
@@ -842,7 +841,7 @@ def hanked(A, vaade, vaated=None):
     D = ht.Andmed(H, KASITSI, float(A["avalik"]["hanked-innovatsioon"]["vaartus"]))
     uks = tt.uksikasjad([
         ("andmed", "Kuidas riik tehisaru ostab?", "aastad, innovatsioonimärk, hankijad, litsentsid, täpsus", sec_andmed + markus),
-        ("lopp", "Reeglid ja allikad", "1 reegel · 2 allikat", tm.teema_lopp(t_uuringud, t_vaited, t_reeglid, t_allikad)),
+        ("lopp", "Allikad ja viited", "2 allikat · viide reeglitele", tm.teema_lopp(t_uuringud, t_viited, t_allikad)),
     ])
     return jaga(A, vaade, lead, [], [
         ("tahvel", [("tahvel", "Ülevaade")], ht.tahvel(D)),

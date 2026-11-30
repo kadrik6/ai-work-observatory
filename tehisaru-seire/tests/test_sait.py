@@ -1181,7 +1181,7 @@ def test_too_leht_teemamall_a(sait):
     # 28.11.2026 (läbivaatus O4): töötus on andmesakkides esimene, nähtaval on koondamised ja avatud ametid
     # 30.11.2026 (2. samm): koondajad tulid avalehelt siia; kuulutused, vabad kohad ja portaalid läksid suuna lehtedele
     jrk = [h.index(x) for x in ('id="tahvel"', 'id="koondamised"', 'id="koondajad"', 'id="astmed"', 'id="toendid"', 'id="andmed"',
-                                'id="tootus-kuud"', 'id="t-vaited"', 'id="t-reeglid"', 'id="t-allikad"')]
+                                'id="tootus-kuud"', 'id="t-viited"', 'id="t-allikad"')]
     assert jrk == sorted(jrk)
     assert 'id="t-uuringud"' not in h  # Kadri 11.11.2026: uuringud on alamlehel Töö › Uuringud
     for vana in ("tootus-kuud", "koondamised", "tootus-el", "palkamine", "tulevik"):
@@ -1215,9 +1215,9 @@ def test_koik_teemalehed_jargivad_malli_a(sait):
     """Kadri 8.11.2026: sama plokijärjekord igal teemalehel."""
     for f in ("inimesed.html", "ettevotted.html", "too.html", "avalik-sektor.html", "hanked.html"):
         h = sait[f]
-        jrk = [h.find(x) for x in ('id="andmed"', 'id="t-uuringud"', 'id="t-vaited"', 'id="t-reeglid"', 'id="t-allikad"')]
-        # Uuringud ja väited võivad puududa, kui teemal neid pole (Kadri 11.11.2026); olemasolevate järjekord on sama
-        assert jrk[0] != -1 and jrk[3] != -1 and jrk[4] != -1, f
+        jrk = [h.find(x) for x in ('id="andmed"', 'id="t-uuringud"', 'id="t-viited"', 'id="t-allikad"')]
+        # Uuringud võivad puududa, kui teemal neid pole (Kadri 11.11.2026); olemasolevate järjekord on sama
+        assert jrk[0] != -1 and jrk[2] != -1 and jrk[3] != -1, f
         jrk = [i for i in jrk if i != -1]
         assert jrk == sorted(jrk), f
         # iga sakkidega plokk näitab korraga ühte sakki (Ettevõtetel on kolm sakkidega plokki, Kadri 14.11.2026)
@@ -1739,7 +1739,9 @@ def test_tuhja_uuringute_ja_vaidete_plokki_ei_naidata(sait):
         m = re.search(r'<nav class="lehel[^"]*" aria-label="Sellel lehel">(.*?)</nav>', h, re.S)
         for ank in re.findall(r'href="#([^"]+)"', m.group(1) if m else ""):
             assert f'id="{ank}"' in h, (f, ank)  # „Sellel lehel“ ei viita puuduvale plokile
-    assert 'id="t-vaited"' not in sait["hanked.html"] and 'id="t-uuringud"' not in sait["hanked.html"]
+    assert 'id="t-uuringud"' not in sait["hanked.html"]
+    hv = re.search(r'<section class="pn" id="t-viited".*?</section>', sait["hanked.html"], re.S).group(0)
+    assert "<li>" in hv and hv.count("<li>") == 1 and "Väited" not in hv  # hangete kohta väiteid pole: väidete rida ei tehta
 
 def test_ettekanded_on_valdkonna_ruhmades(sait):
     """Kadri 11.11.2026: ühes nimekirjas oli kõik segamini; ettekanded on valdkonna rühmades, igas uuemad eespool."""
@@ -1754,14 +1756,34 @@ def test_ettekanded_on_valdkonna_ruhmades(sait):
     assert all(r.get("ruhm") in lehed_uudised.ETTEKANDE_RUHM for r in E["ettekanded"])
 
 
-def test_teemalehel_ainult_oma_reegel_ja_uuringud_ei_kordu(sait):
-    """Kadri 11.11.2026 („kõigiga nõus“): teemalehel üks reegel, tähtajad ühes kohas; uuringud ei kordu."""
-    for f in ("inimesed.html", "ettevotted.html", "too.html", "avalik-sektor.html", "hanked.html"):
-        r = re.search(r'<section class="pn" id="t-reeglid".*?</section>', sait[f], re.S).group(0)
-        # 28.11.2026 (ring 2, O3, Kadri „Jah, kõik soovitused“): avalikule sektorile kaks reeglit, sest kirjaoskuse
-        # kohustus kehtib asutustele juba ja suure riskiga reegel (avalikud teenused) tuleb 2027
-        assert r.count("<li>") == (2 if f == "avalik-sektor.html" else 1), f
-        assert 'href="tehisaru-maarus.html#tahtajad"' in r, f
+def test_teemalehel_ei_korrata_vaiteid_ega_reegleid(A, sait):
+    """Uus ülesehitus 30.11.2026 (plaani tabel): plokid „Mida meedias väidetakse?“ ja „Mis reeglid kehtivad?“ on teemalehtedelt
+    ära. Väited on lehel „Kas see on tõsi?“ ja reeglid lehel „Mida riik ja EL otsustavad?“; teemalehel on kummagi kohta
+    üks viiterida. Kadri 11.11.2026 kehtib edasi: teemalehel nimetatakse ainult selle teema reegel."""
+    import teemamall as tm
+    from lehed_ulevaade import vaite_teema
+    for f, tid, reegleid in (("inimesed.html", "inimesed", 1), ("ettevotted.html", "ettevotted", 1), ("too.html", "too", 1),
+                             ("avalik-sektor.html", "avalik-sektor", 2), ("hanked.html", "hanked", 1)):
+        h = sait[f]
+        assert 'id="t-vaited"' not in h and 'id="t-reeglid"' not in h and 'href="#t-vaited"' not in h, f
+        assert "Mida meedias väidetakse?" not in h and "Mis reeglid kehtivad?" not in h and 'class="t-vaited"' not in h, f
+        r = re.search(r'<section class="pn" id="t-viited".*?</section>', h, re.S).group(0)
+        vaiteid = sum(vaite_teema(v) == tid for v in A["vaited"])
+        assert r.count("<li>") == (2 if vaiteid else 1), f
+        if vaiteid:
+            assert f"kontrollitud meediaväiteid {vaiteid}," in tekst(r) and 'href="kas-see-on-tosi.html"' in r, f
+        # 28.11.2026 (ring 2, O3): avalikule sektorile kaks reeglit, teistele üks; tähendus ja tähtajad on ühes kohas
+        assert tekst(r).count("kehtib alates") + tekst(r).count("hakkab kehtima") == reegleid, f
+        assert 'href="tehisaru-maarus.html#tahtajad"' in r and "<small>" not in r, f  # reegli selgitust siin ei korrata
+    # Väidete ja reeglite täielik sisu on oma lehel alles
+    assert 'id="tahtajad"' in sait["tehisaru-maarus.html"] and len(re.findall(r'<li class="vaide ', sait["kas-see-on-tosi.html"])) >= 3
+    O = {"otsused": [{"id": "x", "nimi": "Reegel", "kuupaev": "2027-12-02", "mida_tahendab": "…"}], "vaited": []}
+    p = tm.viidete_plokk(O, [], "too", lambda v: "", ["x"], tana="2026-11-30")
+    assert "hakkab kehtima " + komponendid.kp("2027-12-02") in tekst(p) and "Väited" not in p and "Reeglid selle teema kohta" in p
+    assert "kehtib alates" in tm.viidete_plokk(O, [], "too", lambda v: "", ["x"], tana="2028-01-01")
+    assert tm.viidete_plokk(O, [], "too", lambda v: "", []) == ""  # tühja plokki ei näidata
+    with pytest.raises(andmekiht.AndmeViga):
+        tm.viidete_plokk(O, [], "too", lambda v: "", ["puudub"])
     inim = re.search(r'<section class="pn" id="t-uuringud".*?</section>', sait["inimesed.html"], re.S).group(0)
     assert inim.count("<li>") == 1 and "GDS" not in inim and "veel pole" not in inim
 
@@ -3042,20 +3064,12 @@ def test_aegunud_kuulutust_ei_loeta(A, sait):
     assert ".pk .pk-a.moodas" in css and "line-through" in css.split(".pk .pk-a.moodas")[1].split("}")[0]
 
 
-def test_reeglite_vastus_nimetab_jargmise_tahtaja():
-    """B6: kui kehtivat reeglit pole ja ees on üks, ütleb vastus selle nime ja kuupäeva."""
-    import teemamall
-    j = {"nimi": "Suure riskiga kasutus", "kuupaev": "2027-12-02"}
-    assert teemamall._reeglite_vastus(0, 1, j) == "Suure riskiga kasutus: kehtib alates " + komponendid.kp("2027-12-02")
-    assert teemamall._reeglite_vastus(2, 1, j) == "Kaks reeglit on juba jõus ja üks reegel jõustub hiljem"
-
-
 # ---- Läbivaatus, ring 2, 28.11.2026 (dokument CZuTFxTDvSZ6Y1oCru976L; Kadri valis „Jah, kõik soovitused“) ----
 
 def test_ring2_teemalehed(sait):
     """Inimesed, Ettevõtted, Avalik sektor: üks number ühe raamiga, aasta pealkirjas, ilma sisekoodideta."""
     av = sait["avalik-sektor.html"]
-    r = re.search(r'<section class="pn" id="t-reeglid".*?</section>', av, re.S).group(0)
+    r = re.search(r'<section class="pn" id="t-viited".*?</section>', av, re.S).group(0)
     assert "tehisaru kirjaoskus" in tekst(r) and "Suure riskiga kasutus" in tekst(r)  # A1
     assert "48-st puudus kord" not in tekst(av) and "oli oma kord" in tekst(_jaotis(av, "asutused"))  # A2
     assert av.count("Kus uuendus") == 1 and "Kus uuendused pidama jäävad" not in av  # B7

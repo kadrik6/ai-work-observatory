@@ -854,12 +854,13 @@ function ametiVasted(ametid, q) {
 
 // Kolinud ankrud (30.11.2026): vana jagatud link, näiteks too.html#vabad-kohad, viib lehele, kuhu plokk kolis.
 // Kaart tuleb ehitusest (ehita.KOLINUD_ANKRUD); kui ankur on sellel lehel olemas, ei juhtu midagi.
+// Siht kujul „leht.html#nimi“ tähendab, et ankur sai uue nime (näiteks #t-vaited on nüüd #t-viited).
 document.addEventListener('DOMContentLoaded', function () {
   var k = document.getElementById('kolinud'), a = location.hash.slice(1);
   if (!k || !a || document.getElementById(a)) return;
   try {
     var uus = JSON.parse(k.textContent)[a];
-    if (uus) location.replace(uus + '#' + a);
+    if (uus) location.replace(uus.indexOf('#') < 0 ? uus + '#' + a : uus);
   } catch (e) { /* vigane kaart: leht jääb paigale */ }
 });
 

@@ -685,8 +685,7 @@ def ettevotted(A, vaade, vaated=None):
         ("OECD", f'{lyh("calvino2023")} (Calvino ja Fontanelli {U["calvino2023"]["aasta"]})', "ettevotted", "tootlikkus"),
         ("Katse", f'Firmad, kes nägid teiste ümberkorraldatud töövooge, leidsid 44% rohkem kasutusviise ja teenisid 1,9 korda rohkem tulu (Kim jt {U["kim2026"]["aasta"]}).', "too", "ulesanded"),
     ], "", pais=False)
-    t_vaited = tm.vaidete_plokk(A, vaated, "ettevotted", vaite_teema)
-    t_reeglid = tm.reeglite_plokk(A, vaated, ["ai-uldkohaldamine"])  # läbipaistvus, nt klienditeeninduse vestlusrobot
+    t_viited = tm.viidete_plokk(A, vaated, "ettevotted", vaite_teema, ["ai-uldkohaldamine"])  # läbipaistvus, nt klienditeeninduse vestlusrobot
     t_allikad = tm.allikate_plokk([
         (f"Kasutus, {ee['allikas']}", ee["url"], ee["avaldatud"], f"{ee['aasta']}, vähemalt 10 hõivatuga ettevõtted"),
         ("ELi võrdlus, Eurostat isoc_eb_ai", "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table",
@@ -762,21 +761,16 @@ def ettevotted(A, vaade, vaated=None):
                      pilt=tt.ruudud(P), mrk=("Maas: " + e(", ".join(p["nimi"][:1].lower() + p["nimi"][1:] if not p["nimi"][1:2].isupper() else p["nimi"] for p in maas)) + "."
                                              if maas else "Üheski näitajas pole maas.") + " Näitajad ja taseme piiri valis seire; teise valikuga oleks arv teine.",
                      liik="mõõdetud", allikas="Eurostat, UNESCO UIS", kuup=f'andmeaastad {min(p["a"] for p in P)}–{max(p["a"] for p in P)}'))
-    vv = [v for v in A["vaited"] if vaite_teema(v) == "ettevotted"]
     allikad = [ee["avaldatud"], ee_el.get("avaldatud"), A["leiud"]["gem-ai-teadlikkus"]["avaldatud"], siht["kontrollitud"]]
     allikad = [d + "-01" if d and len(d) == 7 else d for d in allikad]
-    O = {o["id"]: o for o in A["otsused"]}
-    import datetime as _dt
-    tana = _dt.date.today().isoformat()
-    reeglid = [(O[i]["nimi"], (O[i]["kuupaev"] + ("-01" if O[i].get("tapsus") == "kuu" else "")) < tana) for i in ["ai-uldkohaldamine"]]
     sec_tahvel = tt.vastustahvel("tahvel", "Mis on ettevõtete seis?", "Iga rida on oma skaalal; eri ridade numbreid ei võrrelda.", read)
     uks = tt.uksikasjad([
         ("andmed", "Kus on Eesti ELis?", "kaart, järjestus, riikide 2026. aasta numbrid, ekspertide hinnang", sec_andmed),
         ("ligipaas", "Mida firmad töötajatele lubavad?", f"{len(S)} otsust ja põhjused", _ligipaas(A)),
         ("kasu", "Kas tehisaru tõstab tootlikkust?", "katsed, Eesti ja OECD uuringud", sec_kasu),
         ("voimekus", "Kas ettevõtetel on võimekust kasvada?", "digi, teadus- ja arendustöö, soovitused", voimekus),
-        ("lopp", "Väited, reeglid ja allikad", f"{len(vv)} väidet · {len(reeglid)} reegel · {len(allikad)} allikat",
-         tm.teema_lopp("", t_vaited, t_reeglid, t_allikad)),
+        ("lopp", "Allikad ja viited", f"{len(allikad)} allikat · viide väidetele ja reeglitele",
+         tm.teema_lopp("", t_viited, t_allikad)),
     ])
     # Kleepuvas reas on üks link küsimuse kohta; kokkupandud plokk avaneb, kui ankur on selle sees (sait.js avaAnkur).
     # Uus ülesehitus (Kadri 30.11.2026): rühmalehe kolm küsimust (mis aastaga muutus, milleks kasutatakse, mis takistab)
@@ -788,7 +782,7 @@ def ettevotted(A, vaade, vaated=None):
         *ryhmaplokid,
         ("pohjamaad", [("pohjamaad", "Põhjamaad")], _pohjamaad(A)),
         ("uksikasjad", [("andmed", "Kus ELis?"), ("ligipaas", "Mida firmad lubavad?"), ("kasu", "Kas tasub?"), ("voimekus", "Võimekus"),
-                        ("t-vaited", "Väited"), ("t-allikad", "Allikad")], uks),
+                        ("t-allikad", "Allikad")], uks),
     ])
 
 
