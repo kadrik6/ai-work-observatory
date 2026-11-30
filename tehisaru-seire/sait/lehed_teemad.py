@@ -275,9 +275,8 @@ def inimesed(A, vaade, vaated=None):
     t_uuringud = tm.uuringute_plokk(vaated, [
         ("USA", f'{lyh("bick2024")} ({e(U["bick2024"]["autorid"].split(",")[0])} jt {U["bick2024"]["aasta"]})', "too", "ulesanded"),
     ], [("inimesed", "Oskused", "digi"), ("too", "Uuringud töö kohta", "maailm")])
-    t_vaited = tm.vaidete_plokk(A, vaated, "inimesed", vaite_teema)
     # Kadri 11.11.2026: teemalehel ainult selle teema reegel, kõik tähtajad on Tehisaru määruse lehel
-    t_reeglid = tm.reeglite_plokk(A, vaated, ["ai-keelud-kirjaoskus"])
+    t_viited = tm.viidete_plokk(A, vaated, "inimesed", vaite_teema, ["ai-keelud-kirjaoskus"])
     t_allikad = tm.allikate_plokk([
         (f"Kasutus, {ee['allikas']}", ee["url"], ee["avaldatud"], f"{ee['aasta']}, 16–74-aastased"),
         (f"Tööl, {too['allikas']}", too["url"], too["avaldatud"], f"{too['aasta']}, kõigist 16–74-aastastest"),
@@ -325,10 +324,6 @@ def inimesed(A, vaade, vaated=None):
                                        f'seepärast arve ei võrrelda. Riikide võrdluses kasutatakse Eurostati: ELis {J_OS["koht"]}. väikseim, EL {pr(J_OS["eu"])}%.'),
              liik="mõõdetud", allikas="Eurostat isoc_ai_iaiuxr", kuup=str(y)),
     ]
-    vv = [v for v in A["vaited"] if vaite_teema(v) == "inimesed"]
-    O = {o["id"]: o for o in A["otsused"]}
-    tana = datetime.date.today().isoformat()
-    reeglid = [(O[i]["nimi"], (O[i]["kuupaev"] + ("-01" if O[i].get("tapsus") == "kuu" else "")) < tana) for i in ["ai-keelud-kirjaoskus"]]
     sec_tahvel = tt.vastustahvel("tahvel", "Mis on inimeste seis?", "Iga rida on oma skaalal; eri ridade numbreid ei võrrelda.", read)
     # Sada inimest: neli rühma samast Eurostati küsitlusest (mittekasutaja on ühe põhjuse all), seepärast tohib neid ühte pilti panna
     def ruhmad(g):
@@ -374,15 +369,15 @@ def inimesed(A, vaade, vaated=None):
         ("andmed", "Kus on Eesti ELis?", "kaart, järjestus, kasv aastaga, tööalane kasutus", sec_andmed),
         ("digi", "Kas digioskused paranevad?", "riigid 2023 → " + str(ds["aasta"]) + ", ELi siht", lisa_sihid(A, sec_digi, "digi", *SIHI_TEEMA["inimesed"])),
         ("ei-oska", "Kui paljusid takistab oskuste puudus?", "ELi riigid, Statistikaameti number ja muutus", sec_os),
-        ("lopp", "Uuringud, väited, reeglid ja allikad", f'{len(vv)} {"väide" if len(vv) == 1 else "väidet"} · {len(reeglid)} reegel · 3 allikat',
-         tm.teema_lopp(t_uuringud, t_vaited, t_reeglid, t_allikad)),
+        ("lopp", "Uuringud, allikad ja viited", "1 uuring · 3 allikat · viide väidetele ja reeglitele",
+         tm.teema_lopp(t_uuringud, t_viited, t_allikad)),
     ])
     # Kadri 14.11.2026 („Jah, kõigil teemadel“): alamleht Oskused on selle lehe plokid; kokkupandud plokk avaneb ankrult (sait.js avaAnkur)
     return jaga(A, vaade, lead, [], [
         ("tahvel", [("tahvel", "Ülevaade")], sec_tahvel),
         ("sada", [("sada", "Sada inimest")], sec_sada),
         ("kasutus-oskused", [("kasutus-oskused", "Kasutus ja oskused")], sec_sk),
-        ("uksikasjad", [("andmed", "Kus ELis?"), ("digi", "Oskused"), ("ei-oska", "Oskuste puudus"), ("t-vaited", "Väited"), ("t-allikad", "Allikad")], uks),
+        ("uksikasjad", [("andmed", "Kus ELis?"), ("digi", "Oskused"), ("ei-oska", "Oskuste puudus"), ("t-allikad", "Allikad")], uks),
     ])
 
 
@@ -710,8 +705,7 @@ def too(A, vaade, vaated=None):
         ("prognoos", "Prognoos", sec_tulevik),
     ])
     t_uuringud = ""  # Kadri 11.11.2026: uuringud on ühes kohas, alamlehel Töö › Uuringud (teine rida)
-    t_vaited = tm.vaidete_plokk(A, vaated, "too", vaite_teema)
-    t_reeglid = tm.reeglite_plokk(A, vaated, ["ai-korge-risk-iii"])  # värbamine ja töötajate juhtimine
+    t_viited = tm.viidete_plokk(A, vaated, "too", vaite_teema, ["ai-korge-risk-iii"])  # värbamine ja töötajate juhtimine
     vabad = [r for r in _loe("vabad-ametikohad.csv") if r["tabel"] == "PAV011"] if (Path(__file__).resolve().parent / "sisu" / "vabad-ametikohad.csv").exists() else []
     kv_v = max((r["periood"] for r in vabad), key=_kv) if vabad else None
     # AI-kuulutuste kogumine võib katkeda (25.11.2026: fail oli 10.11 seisuga); võrdlus sama päeva portaalide failiga
@@ -748,15 +742,14 @@ def too(A, vaade, vaated=None):
     import ettevotlus
     import avaleht_tehniline
     D = too_tahvel.Andmed(A)
-    vv = [v for v in A["vaited"] if vaite_teema(v) == "too"]
     uks = tt.uksikasjad([
         ("toendid", "Kus on tõendeid?", "8 küsimust ja 4 kohta: milline uuring on olemas ja milline puudub", too_tahvel.sec_toendid(D)),
         ("andmed", "Mida näitavad teised tööturu andmed?", "töötus kuu kaupa, töötus ELis, prognoos", sec_andmed),
         ("maailm", "Mida uuringud mujal leidsid?", "töökohad USA-s, Taanis ja vabakutseliste platvormidel", sec_maailm),
         ("eesti", "Mida Eesti uuringud mõõdavad?", "tootlikkus ja takistused", sec_eesti),
         ("ametid", "Kui avatud on Eesti ametid?", "ILO astmed, ametid, hõive muutus", sec_kokkupuude + sec_hoive),
-        ("lopp", "Väited, reeglid ja allikad", f'{len(vv)} {"väide" if len(vv) == 1 else "väidet"} · 1 reegel · {len(allikad)} allikat',
-         tm.teema_lopp(t_uuringud, t_vaited, t_reeglid, t_allikad)),
+        ("lopp", "Allikad ja viited", f"{len(allikad)} allikat · viide väidetele ja reeglitele",
+         tm.teema_lopp(t_uuringud, t_viited, t_allikad)),
     ])
     return jaga(A, vaade, lead, [], [
         ("tahvel", [("tahvel", "Ülevaade")], too_tahvel.tahvel(D) + _too_reeglid(A, vaated)),
@@ -997,9 +990,8 @@ def avalik_sektor(A, vaade, vaated=None):
         ("Eesti", "Alla 40-aastased hindavad oma tehisaru kirjaoskust kõrgemaks; juhid on enesekindlamad, aga mitte selles, kuidas tehisaru asutuses tööle panna (OECD 2026).", "avalik-sektor", "tehisaru"),
         ("Suurbritannia", f'{e(tm.esimene_lause(U["gds2025"]["leid"]))} (GDS {U["gds2025"]["aasta"]})', "too", "ulesanded"),
     ], [("hanked", "Hanked: mida riik ostab", "")])
-    t_vaited = tm.vaidete_plokk(A, vaated, "avalik-sektor", vaite_teema)
     # 28.11.2026 (ring 2, A1): kirjaoskuse kohustus kehtib asutustele kui kasutajatele juba 2.2.2025 alates
-    t_reeglid = tm.reeglite_plokk(A, vaated, ["ai-keelud-kirjaoskus", "ai-korge-risk-iii"])  # + otsused avaliku teenuse saamise kohta
+    t_viited = tm.viidete_plokk(A, vaated, "avalik-sektor", vaite_teema, ["ai-keelud-kirjaoskus", "ai-korge-risk-iii"])  # + otsused avaliku teenuse saamise kohta
     rk = A["leiud"].get("rk-ai-kord")
     t_allikad = tm.allikate_plokk([
         (OECD_NIMI, OECD_URL, "2026-11-03", "CC BY 4.0; küsitlus 12.2025–02.2026"),
@@ -1015,7 +1007,7 @@ def avalik_sektor(A, vaade, vaated=None):
     uks = tt.uksikasjad([
         ("andmed", "Mida näitavad teised OECD andmed?", "rakendamine, uuenduse liik ja mõju, tehisaru, rahastus, kolm rühma, OECD soovitused", sec_andmed),
         ("ametnikud", "Mida ametnikud tohivad kasutada?", "neli riiki, Riigikontrolli küsitlus", sec_ametnikud),
-        ("lopp", "Uuringud, reeglid ja allikad", f'2 uuringut · 2 reeglit · {n_all} allikat', tm.teema_lopp(t_uuringud, t_vaited, t_reeglid, t_allikad)),
+        ("lopp", "Uuringud, allikad ja viited", f'2 uuringut · {n_all} {"allikas" if n_all == 1 else "allikat"} · viide reeglitele', tm.teema_lopp(t_uuringud, t_viited, t_allikad)),
     ])
     # „Seotud“ rida jäi ära: Riigi alamlehtede rida viib samadele lehtedele (Kadri 11.11.2026, D)
     return jaga(A, vaade, lead, [], [

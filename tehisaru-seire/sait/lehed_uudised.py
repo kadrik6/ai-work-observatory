@@ -305,14 +305,12 @@ def uudised(A, vaade, vaated=None):
   {_uudiste_paneel("maailma-uudised", m, viimane, peidus=True)}
 </section>
 </div>"""
-    # Kadri 12.11.2026: „löö ettekanded, üritused ja podcastid uudiste kõrvale lahku“ – igaüks oma alamleht
-    osad = ettekannete_osad(A, vaade)
+    # Kadri 12.11.2026: „löö ettekanded, üritused ja podcastid uudiste kõrvale lahku“. Uus ülesehitus 30.11.2026:
+    # need kolm on üks leht „Kuula ja vaata“ kolme sakiga (teine menüürida lühenes kuuelt lingilt neljale).
     return jaga(A, vaade, lead, [], [
         ("uudised", [("nadala-tahtsamad", "Nädala tähtsamad"), ("uudised-paevad", "Uudised")], sec_u),
         ("allikad", [("uudiste-allikad", "Allikad")], sec_k),
-        ("ettekanded", [("ettekanded", "Ettekanded"), ("ettekannete-allikad", "Allikad")], osad["ettekanded"]),
-        ("uritused", [("tulekul", "Tulekul")], osad["uritused"]),
-        ("podcastid", [("podcastid", "Podcastid"), ("podcastide-allikad", "Allikad")], osad["podcastid"]),
+        ("kuula", [], kuula_ja_vaata(A, vaade)),
     ])
 
 
@@ -412,17 +410,21 @@ def tulekul(A, tana):
 
 def ettekanded(A, vaade, tana=None):
     """Kõik kolm alamlehe osa ühes tekstis (testidele ja vanadele kutsujatele)."""
-    return "".join(ettekannete_osad(A, vaade, tana).values())
+    return "".join(v for k, v in ettekannete_osad(A, vaade, tana).items() if k != "arvud")
 
 
-def _ek_loend(sid, read, allikad, pealkiri, tuhi):
-    """Ettekannete või podcastide loend valdkonna rühmades koos liigi- ja allikafiltriga (Kadri 11.11.2026)."""
+def _ek_loend(sid, read, allikad, pealkiri, tuhi, eesliide="ek"):
+    """Ettekannete või podcastide loend valdkonna rühmades koos liigi- ja allikafiltriga (Kadri 11.11.2026).
+    eesliide: rühmaploki id algus (kolm märki: sait.js loeb rühma võtme kohalt id.slice(3)). Ettekanded ja podcastid
+    on samal lehel, seepärast ei tohi mõlemal olla id="ek-too"."""
+    if len(eesliide) != 2:
+        raise AndmeViga("_ek_loend: eesliide peab olema kaks märki (sait.js: id.slice(3))")
     from collections import Counter
     ruhmad = {k: [r for r in read if (r.get("ruhm") if r.get("ruhm") in ETTEKANDE_RUHM else "muu") == k] for k in ETTEKANDE_RUHM}
     ruhmad = {k: v for k, v in ruhmad.items() if v}
-    valik = "".join(f'<a href="#ek-{k}" data-ruhm="{k}">{e(ETTEKANDE_RUHM[k][0])} <span class="arv">{len(v)}</span></a>' for k, v in ruhmad.items())
+    valik = "".join(f'<a href="#{eesliide}-{k}" data-ruhm="{k}">{e(ETTEKANDE_RUHM[k][0])} <span class="arv">{len(v)}</span></a>' for k, v in ruhmad.items())
     plokid = "".join(
-        f'<div class="ek-r" id="ek-{k}"><h3>{e(ETTEKANDE_RUHM[k][0])} <span class="arv">{len(v)}</span></h3>'
+        f'<div class="ek-r" id="{eesliide}-{k}"><h3>{e(ETTEKANDE_RUHM[k][0])} <span class="arv">{len(v)}</span></h3>'
         f'<p class="ps">{e(ETTEKANDE_RUHM[k][1])}</p>'
         f'<ul class="u-voog ek">{"".join(_ettekanne(r, allikad) for r in v)}</ul></div>' for k, v in ruhmad.items())
     liigid = Counter(allikad[r["allikas"]].get("liik") for r in read)
@@ -475,34 +477,58 @@ def ettekannete_osad(A, vaade, tana=None):
     ootel = (A.get("ootel") or {}).get("ettekanded", 0)
     from abi import alam_h1
     n, m = len(tk), len(pod)
-    alam_h1(vaade, "ettekanded.html",
-            f"Ettekanded: **{n} {'kokkuvõte' if n == 1 else 'kokkuvõtet'}** seminaride ja konverentside salvestistest"
-            " ¦ kokkuvõte on meie sõnadega, esineja kogemus ei ole mõõtmistulemus" if n
-            else "Ettekanded: **kokkuvõtted ootavad kinnitust**")
-    alam_h1(vaade, "uritused.html",
-            f"Tulekul: järgmine üritus või tähtaeg on **{kp(ees[0]['tahtaeg'])}**" if ees
-            else "Tulekul: **tulevasi üritusi praegu pole**")
-    alam_h1(vaade, "podcastid.html",
-            f"Podcastid: **{m} {'vestlus' if m == 1 else 'vestlust'}** tehisaru arengust, tööst ja mõistusest"
-            " ¦ külalise arvamus on arvamus, mitte mõõtmine" if m else "Podcastid: **kokkuvõtted ootavad kinnitust**")
+    # Üks leht „Kuula ja vaata“ (30.11.2026): h1 ütleb kokkuvõtete arvu, lähim üritus on saki nimes ja lead-is
+    kokku = n + m
+    alam_h1(vaade, KUULA_FAIL,
+            (f"Kuula ja vaata: **{kokku} {'kokkuvõte' if kokku == 1 else 'kokkuvõtet'}** ettekannetest ja podcastidest"
+             " ¦ kokkuvõte on meie sõnadega; esineja kogemus ja külalise arvamus ei ole mõõtmistulemus") if kokku
+            else "Kuula ja vaata: **kokkuvõtted ootavad kinnitust**")
     oot = f", <b>{ootel} ootab kinnitust</b>" if ootel and read else ""
     pod_al = [a for a in allikad.values() if a.get("liik") == "podcast"]
     tk_al = [a for a in allikad.values() if a.get("liik") != "podcast"]
     return {
         "ettekanded": '<div class="g12">' + _ek_loend(
-            "ettekanded", tk, allikad, f"Kuula ja vaata: ettekanded valdkonna järgi, igas uuemad eespool{oot}",
+            "ettekanded", tk, allikad, f"Ettekanded valdkonna järgi, igas uuemad eespool{oot}",
             f"Ettekandeid pole veel kinnitatud{f' ({ootel} ootab)' if ootel else ''}.") + _ek_allikad(
             "ettekannete-allikad", tk_al, "Usaldatud seminarid ja konverentsid",
             "Kokkuvõte tehakse salvestise subtiitritest ja seda kontrollitakse paari väite kaupa; subtiitrite teksti saidil ei hoita. "
             "Uus ettekanne läheb saidile pärast kinnitamist.") + "</div>",
         "uritused": '<div class="g12">' + sec_tul + "</div>",
         "podcastid": '<div class="g12">' + _ek_loend(
-            "podcastid", pod, allikad, "Kuula: podcastid valdkonna järgi, igas uuemad eespool",
-            "Podcaste pole veel kinnitatud.") + _ek_allikad(
+            "podcastid", pod, allikad, "Podcastid valdkonna järgi, igas uuemad eespool",
+            "Podcaste pole veel kinnitatud.", eesliide="pk") + _ek_allikad(
             "podcastide-allikad", pod_al, "Usaldatud podcastid",
             "Kokkuvõte tehakse avalikust transkriptist valitud lõigu kohta; transkripti teksti saidil ei hoita. "
             "Külalise arvamus on märgitud arvamusena. Uus osa läheb saidile pärast kinnitamist.") + "</div>",
+        "arvud": {"ettekanded": n, "podcastid": m, "uritused": len(ees), "lahim": ees[0]["tahtaeg"] if ees else None},
     }
+
+
+KUULA_FAIL = "kuula-ja-vaata.html"
+# saki id, nimi, osa võti (ettekannete_osad). Saki id on aadressis (?sakk=…); loendi ankur (#podcastid) avab saki ise.
+KUULA_SAKID = (("kv-ettekanded", "Ettekanded", "ettekanded"), ("kv-podcastid", "Podcastid", "podcastid"),
+               ("kv-uritused", "Üritused ja tähtajad", "uritused"))
+
+
+def kuula_ja_vaata(A, vaade, tana=None):
+    """Ettekanded, podcastid ja tulevased üritused ühel lehel kolme sakiga (uus ülesehitus 30.11.2026, plaani tabel
+    „Praegu → uues ülesehituses“). Sakid, mitte üks pikk leht: loendeid ei võrrelda omavahel ja igal on oma filter.
+    Vana aadress (podcastid.html) suunab ankrule #podcastid, mis avab õige saki (sait.js avaAnkur)."""
+    osad = ettekannete_osad(A, vaade, tana)
+    arv = osad["arvud"]
+    nupud = "".join(
+        f'<button type="button" role="tab" id="tab-{sid}" aria-controls="{sid}" aria-selected="{"true" if i == 0 else "false"}">'
+        f'{e(nimi)} <span class="arv">{arv[voti]}</span></button>' for i, (sid, nimi, voti) in enumerate(KUULA_SAKID))
+    paneelid = "".join(
+        f'<div role="tabpanel" class="kv-paneel" id="{sid}" aria-labelledby="tab-{sid}"{"" if i == 0 else " hidden"}>{osad[voti]}</div>'
+        for i, (sid, _, voti) in enumerate(KUULA_SAKID))
+    lahim = (f' Järgmine üritus või tähtaeg on <a href="#tulekul">{kp(arv["lahim"])}</a>.' if arv["lahim"] else "")
+    return f"""
+<div class="kv">
+  <p class="ps kv-lahim">Vali, mida näha tahad.{lahim}</p>
+  <div class="p-tabs u-sakid" role="tablist" aria-label="Kuula ja vaata">{nupud}</div>
+  {paneelid}
+</div>"""
 
 
 # ---------------------------------------------------------------- Hanked: litsentsid (Kadri 8.11.2026)
@@ -798,8 +824,7 @@ def hanked(A, vaade, vaated=None):
         ("tapsus", "Täpsus", sec_tapsus),
     ])
     t_uuringud = tm.uuringute_plokk(vaated, [], [("avalik-sektor", "Avalik sektor (OECD 2026)", "")])
-    t_vaited = tm.vaidete_plokk(A, vaated, "hanked", vaite_teema)
-    t_reeglid = tm.reeglite_plokk(A, vaated, ["ai-uldkohaldamine"])  # kehtib juba ostetavatele süsteemidele
+    t_viited = tm.viidete_plokk(A, vaated, "hanked", vaite_teema, ["ai-uldkohaldamine"])  # kehtib juba ostetavatele süsteemidele
     t_allikad = tm.allikate_plokk([
         ("Riigihangete register ja TED", HANKED_URL, H["seis"]["kuupaev"], "uuendatakse GitHub Actionsiga"),
         ("Käsitsi pimeülevaatus, 100 hanget", "", KASITSI["kuupaev"], f'kokkulangevus {KASITSI["kokku"]}%, kappa {KASITSI["kappa"]}'),
@@ -816,7 +841,7 @@ def hanked(A, vaade, vaated=None):
     D = ht.Andmed(H, KASITSI, float(A["avalik"]["hanked-innovatsioon"]["vaartus"]))
     uks = tt.uksikasjad([
         ("andmed", "Kuidas riik tehisaru ostab?", "aastad, innovatsioonimärk, hankijad, litsentsid, täpsus", sec_andmed + markus),
-        ("lopp", "Reeglid ja allikad", "1 reegel · 2 allikat", tm.teema_lopp(t_uuringud, t_vaited, t_reeglid, t_allikad)),
+        ("lopp", "Allikad ja viited", "2 allikat · viide reeglitele", tm.teema_lopp(t_uuringud, t_viited, t_allikad)),
     ])
     return jaga(A, vaade, lead, [], [
         ("tahvel", [("tahvel", "Ülevaade")], ht.tahvel(D)),

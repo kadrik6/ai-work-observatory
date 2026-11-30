@@ -75,6 +75,19 @@ def test_statistikaameti_vastusest_jaavad_tegevusala_ja_suuruse_read():
     assert {r["uuendatud"] for r in read} == {"2026-09-03"} and {r["geo"] for r in read} == {"EE"}
 
 
+def test_statistikaameti_inimeste_tabelist_tuleb_protsent_ruhmast():
+    # IT71: ainult „% vastavas isikute rühmas“; internetikasutajate protsent (suurem) ja isikute arv jäävad välja
+    d = {"id": ["Näitaja", "Isikute rühm", "Tehisintellekti kasutamise eesmärk", "Vaatlusperiood"], "size": [2, 2, 1, 2],
+         "dimension": {"Näitaja": {"category": {"index": {"PC_IND": 0, "PC_I_USER": 1}}},
+                       "Isikute rühm": {"category": {"index": {"SAL_SELF_FAM": 0, "Y65_74": 1}}},
+                       "Tehisintellekti kasutamise eesmärk": {"category": {"index": {"II_IUAIWP": 0}}},
+                       "Vaatlusperiood": {"category": {"index": {"2025": 0, "2026": 1}}}},
+         "value": [33.1, 49.2, 3.2, None, 35.0, 51.0, 5.0, 9.0]}
+    read = lae_ryhmad.sa_inimesed("IT71", d, "2026-09-10")
+    assert sorted((r["ryhm"], r["aasta"], r["vaartus"]) for r in read) == [("SAL_SELF_FAM", 2025, 33.1), ("SAL_SELF_FAM", 2026, 49.2), ("Y65_74", 2025, 3.2)]
+    assert {r["naitaja"] for r in read} == {"I_IUAIWP"} and {r["geo"] for r in read} == {"EE"} and {r["tabel"] for r in read} == {"IT71"}
+
+
 def test_laadija_kukub_kui_pohirida_puudub_ja_ei_kirjuta_sama_seisu():
     with pytest.raises(ValueError):
         lae_ryhmad.kontrolli([{"tabel": "isoc_eb_ai", "ryhm": "GE250", "geo": "EE", "naitaja": "E_AI_TANY", "liik": "suurus"}])
@@ -97,8 +110,12 @@ def test_ryhmade_fail_on_iga_paeva_toovoos():
 def test_pealkirja_numbrid_tulevad_failist(A, sait):
     R = kmt.Ryhmad(A)
     ict, muud = R.inimene(kmt.TOOL, "ISCO_ICT"), R.inimene(kmt.TOOL, "ISCO_ICTX")
+    pea = sait["kes-mida-teeb.html"].split('id="tahvel"')[0]
     h1 = tekst(re.search(r"<h1>(.*?)</h1>", sait["kes-mida-teeb.html"], re.S).group(1))
     assert f"{kmt.p0(ict)}% IT-spetsialistidest" in h1 and f"{kmt.p0(muud)}% teistest töötajatest" in h1
+    # Juhtlõigus on Eesti uusim aasta ja Eesti enda muutus (Statistikaamet IT71), mitte võrdlus teiste riikidega
+    v0, v1 = R.eesti_vaja(kmt.TOOL, "SAL_SELF_FAM")
+    assert f"{R.aasta['IT71']}. aastal {kmt.p0(v1)}%, aasta varem {kmt.p0(v0)}%" in tekst(pea)
     # „igas rühmas ELi keskmisest ees“ on arvutatud: kui üks rühm jääb alla, muutub sõna
     read = kmt.inimeste_read(R, kmt.TOOL, ["ISCO_ICT", "ISCO_ICTX", "ISCO0_5", "ISCO6_9"])
     assert (kmt.ees_sona(read) == "igas rühmas") == all(r[2] > r[3] for r in read)
@@ -111,24 +128,79 @@ def test_pealkirja_numbrid_tulevad_failist(A, sait):
 def test_tahvli_sona_ja_number_klapivad(A, sait):
     R = kmt.Ryhmad(A)
     tahvel = jaotis(sait["kes-mida-teeb.html"], "tahvel")
-    for ryhm, naitaja in (("ISCO_ICT", kmt.TOOL), ("ISCO_ICTX", kmt.TOOL), ("ISCO6_9", kmt.TOOL), ("STUD", kmt.OPPES), ("UNE", kmt.KASUTAS)):
-        v = R.inimene(naitaja, ryhm)
+    for ryhm in ("ISCO_ICT", "ISCO0_5", "ISCO6_9"):  # ametirühmad: Eurostati Eesti rida
+        v = R.inimene(kmt.TOOL, ryhm)
         assert f"<b>{kmt._vaike(v)}</b><span class=\"vt-n\">{kmt.p0(v)}%</span>" in tahvel, ryhm
+    for ryhm, naitaja in (("SAL_SELF_FAM", kmt.TOOL), ("STUD", kmt.OPPES), ("UNE", kmt.KASUTAS)):  # Eesti uusim aasta ja aasta varem
+        v0, v1 = R.eesti_vaja(naitaja, ryhm)
+        assert f"<b>{kmt._vaike(v1)}</b><span class=\"vt-n\">{kmt.p0(v1)}%</span>" in tahvel, ryhm
+        assert f"aasta varem {kmt.p0(v0)}% ({'+' if v1 >= v0 else '−'}{kmt.p0(abs(v1 - v0))} punkti)" in tahvel, ryhm
     assert kmt._vaike(7.9) == "Alla kümnendiku" and kmt._vaike(30.3) == "Umbes kolmandik"
     # Ettevõtete ja avaliku sektori rida ütleb, et see on teine küsitlus
     assert "eri küsitlusest" in tekst(tahvel) and "Teine küsitlus ja teine kogum" in tahvel
 
 
-def test_eesti_el_ja_soome_on_samast_aastast(A, sait):
-    with open(lae_ryhmad.FAIL, encoding="utf-8") as f:
-        read = [r for r in csv.DictReader(f) if r["allikas"] == "Eurostat"]
-    for tabel in {r["tabel"] for r in read}:
-        assert len({r["aasta"] for r in read if r["tabel"] == tabel}) == 1, tabel  # üks aasta tabeli kohta, kõigil riikidel sama
+def test_eesti_number_on_ees_ja_teised_riigid_ainult_eli_vordluses(A, sait):
+    """Kadri 30.11.2026: leht on Eesti kohta. Soome ega teise riigi number ei ole tahvlil, pealkirjas ega põhijoonisel;
+    ELi keskmine ja Soome on ainult klõpsu taga plokis „Võrdlus ELiga“ (ja allikate loendis)."""
     h = sait["kes-mida-teeb.html"]
+    peamine = h.split("<main", 1)[1].split('id="t-allikad"')[0]
+    nahtav = re.sub(r"<details(?! class=\"vt-r\")[^>]*>.*?</details>", "", peamine, flags=re.S)  # tahvli read jäävad sisse
+    assert "Soome" not in tekst(nahtav) and 'class="tapp fi"' not in nahtav
+    assert "Soome" not in tekst(re.search(r"<h1>(.*?)</h1>", h, re.S).group(1))
+    assert "Kõik numbrid on Eesti kohta" in tekst(jaotis(h, "tahvel")) and "Soome" not in tekst(jaotis(h, "tahvel"))
     for sid in ("ametid", "seisund", "alad"):
         osa = jaotis(h, sid)
-        assert "samast küsitlusest" in osa and "Näita andmetabelit" in osa and 'class="allikas"' in osa, sid
-        assert osa.count('class="tapp ee"') >= 4, sid
+        ees, taga = osa.split("<details", 1)
+        assert "Eestis" in tekst(ees) and 'class="allikas"' in ees, sid  # põhijoonis on Eesti kohta ja allikaga
+        assert "Võrdlus ELiga" in taga and "samast küsitlusest" in taga and 'class="tapp fi"' in taga, sid
+    # Avaliku sektori lehel on Eesti fakt enne teiste riikide juhendeid
+    av = jaotis(sait["avalik-sektor.html"], "ametnikud")
+    assert av.index("Eesti asutused") < av.index('id="ligipaas-riigid"') and "Võrdluseks teised riigid" in av
+
+
+def test_eesti_muutus_tuleb_statistikaametist_ja_eli_vordlus_samast_aastast(A, sait):
+    with open(lae_ryhmad.FAIL, encoding="utf-8") as f:
+        koik = list(csv.DictReader(f))
+    read = [r for r in koik if r["allikas"] == "Eurostat"]
+    for tabel in {r["tabel"] for r in read}:
+        assert len({r["aasta"] for r in read if r["tabel"] == tabel}) == 1, tabel  # üks aasta tabeli kohta, kõigil riikidel sama
+    assert {r["aasta"] for r in koik if r["tabel"] == "IT71"} == {"2025", "2026"} and {r["geo"] for r in koik if r["tabel"] == "IT71"} == {"EE"}
+    R = kmt.Ryhmad(A)
+    # Sama küsitlus: Statistikaameti 2025. aasta rida ja Eurostati Eesti rida ei tohi lahkneda (ümardus kuni 0,1)
+    for ryhm, naitaja in (("SAL_SELF_FAM", kmt.KASUTAS), ("UNE", kmt.KASUTAS), ("STUD", kmt.KASUTAS), ("SAL_SELF_FAM", kmt.TOOL)):
+        assert abs(R.v("IT71", naitaja, "inimesed", ryhm, aasta=R.aasta["isoc_ai_iaiu"]) - R.inimene(naitaja, ryhm)) <= 0.1, (ryhm, naitaja)
+    seis = jaotis(sait["kes-mida-teeb.html"], "seisund")
+    for ryhm in ("STUD", "SAL_SELF_FAM", "UNE", "IND_TOTAL"):
+        v0, v1 = R.eesti_vaja(kmt.KASUTAS, ryhm)
+        assert f"{komp(v0)} → {komp(v1)}" in seis, ryhm
+    assert 'aria-labelledby="g-vanus"' in seis and "55–64-aastased" in seis
+    with pytest.raises(andmekiht.AndmeViga):  # ilma Statistikaameti ridadeta lehte ei ehitata (pooltühja tahvlit ei näidata)
+        kmt.h1(dict(A, ryhmad=[r for r in A["ryhmad"] if r["tabel"] != "IT71"]))
+
+
+def test_kaks_vaadet_naitavad_samu_numbreid(A, sait):
+    """Kadri 30.11.2026 16:59: analüütiline lugeja tahab näha muutust ja kõiki numbreid korraga, teine lugeja vastust sõnadega.
+    Üks leht, kaks vaadet: Kokkuvõte (tahvel) ja Analüüs (tabel uusima numbri, aasta varasema taseme, muutuse ja ELi keskmisega)."""
+    tahvel = jaotis(sait["kes-mida-teeb.html"], "tahvel")
+    assert tahvel.count('data-vaade="kokku" aria-pressed="true"') == 1 and tahvel.count('data-vaade="analuus" aria-pressed="false"') == 1
+    assert 'class="vt-read v-kokku"' in tahvel and tahvel.count('<div class="v-analuus">') == 1
+    kokku, analuus = tahvel.split('<div class="v-analuus">')
+    R = kmt.Ryhmad(A)
+    for ryhm, naitaja in (("SAL_SELF_FAM", kmt.TOOL), ("STUD", kmt.OPPES), ("UNE", kmt.KASUTAS)):
+        v0, v1 = R.eesti_vaja(naitaja, ryhm)
+        assert f'<span class="vt-n">{kmt.p0(v1)}%</span>' in kokku and f">{komp(v1)}<" in analuus and f">{komp(v0)}<" in analuus, ryhm
+        assert f'{"▲" if v1 > v0 else "▼"}</span> {"+" if v1 >= v0 else "−"}{komp(abs(v1 - v0))}' in analuus, ryhm
+    for ryhm in ("ISCO_ICT", "ISCO0_5", "ISCO6_9"):  # ametirühmadel on üks aasta: muutust ei näidata
+        assert f">{komp(R.inimene(kmt.TOOL, ryhm))}<" in analuus, ryhm
+    assert kokku.count('<details class="vt-r">') == analuus.count("<tr>") - 1  # sama arv ridu mõlemas vaates (tabelil lisaks päis)
+    assert "ei võrrelda" in analuus and "ei ole iseenesest hea ega halb" in analuus  # muutus ilma hea/halva värvita
+    # Lüliti on ülevaatel ja kahel uuel rühmalehel (tests/test_ryhmalehed.py); teistel lehtedel vaadet ei vahetata
+    assert sorted(f for f, h in sait.items() if 'class="vaade-l"' in h) == ["kes-mida-teeb.html", "kontoritoo.html", "oppijad.html"]
+    js = (JUUR / "sait" / "sait.js").read_text(encoding="utf-8")
+    css = (JUUR / "sait" / "stiil.css").read_text(encoding="utf-8")
+    assert "'seire-vaade'" in js and "searchParams.set('vaade', v)" in js and "main figure > details" in js
+    assert 'html[data-vaade="analuus"] .v-kokku { display: none; }' in css and ".v-analuus { display: none; }" in css
 
 
 def test_puuduv_soome_arv_jatab_margi_ara_ja_tuhja_rida_ei_tehta(A):
@@ -148,12 +220,13 @@ def test_ettevotete_2026_arvu_ei_vorrelda_2025_aastaga(A, sait):
     R = kmt.Ryhmad(A)
     v25, v26 = R.vaja("IT149", "E_AI_TANY", "tegevusala", "TOTAL", aasta=2025), R.vaja("IT1490", "E_AI_TANY", "tegevusala", "TOTAL")
     h = sait["ettevotted.html"]
-    muutus = jaotis(h, "muutus")
-    hantel, uus = muutus.split('aria-labelledby="g-uus"')
+    hantel = jaotis(h, "muutus")
+    uus = jaotis(sait["kes-mida-teeb.html"], "alad").split("<details", 1)[0]  # 2026. aasta tase on ainult lehel „Kes mida teeb?“
+    assert "g-uus" not in h and 'href="kes-mida-teeb.html#alad"' in hantel
     # Hantel on 2024 → 2025 tabeli IT149 sees; 2026. aasta number on ainult eraldi joonisel
     assert f"{komp(R.vaja('IT149', 'E_AI_TANY', 'tegevusala', 'TOTAL', aasta=2024))} → {komp(v25)}" in hantel
     assert "2024 → 2025" in hantel and "2026" not in re.search(r'<div class="ribad hantlid kmt".*?</div></div>', hantel, re.S).group(0)
-    assert f"{komp(v26)}%" in uus and "Varasemate aastatega ei võrrelda" in uus and "IT1490" in uus
+    assert f"{komp(v26)}%" in uus and "varasemate aastatega neid ei võrrelda" in uus and "IT1490" in uus
     # Kusagil lehel ei ole 2025 → 2026 muutust ega kasvu protsendipunktides nende kahe arvu vahel
     koik = tekst(h) + tekst(sait["kes-mida-teeb.html"])
     assert f"{komp(v25)} → {komp(v26)}" not in koik and komp(v26 - v25) + " protsendipunkti" not in koik

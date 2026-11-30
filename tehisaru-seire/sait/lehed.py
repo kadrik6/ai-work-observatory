@@ -567,8 +567,6 @@ def ametnike_juhendid(A):
     if not K.get("riigid") and not rk:
         return ""
     eesti, vastus = [], []
-    if K.get("riigid"):
-        vastus.append(f"{sonaga(len(K['riigid'])).capitalize()} riiki lubavad tingimustega")
     if rk:
         n = {r["ruhm"]: int(r["vaartus"]) for r in A["leiud_arvud"] if r["leid"] == "rk-ai-kord"}
         eesti = [("Eesti asutused", "s", f'Riigikontrolli küsitluses ({rk["aasta"]}) kasutas {n["kasutab"]} vastanud asutust {n["vastas"]}-st '
@@ -577,12 +575,14 @@ def ametnike_juhendid(A):
                   "Arvud on küsitlusele vastanud asutuste kohta.")]
         # 28.11.2026 (ring 2, A2): korrata asutused on kasutajate seast, mitte kõigist vastanutest
         vastus.append(f"{n['kasutab']} tehisaru kasutanud Eesti asutusest oli oma kord {n['kasutab'] - n['korrata']}-l")
+    if K.get("riigid"):  # Kadri 30.11.2026: Eesti enne, teised riigid võrdluseks
+        vastus.append(f"{sonaga(len(K['riigid']))} võrdlusriiki lubavad tingimustega")
     riigid = ""
     if K.get("riigid"):
         # Kadri „jah, avalda“ 9.11.2026 19:59 (ligipääsu lõime LISA 9.11 õhtu); read algallikast üle kontrollitud
         riigid = f"""
   <div class="lp-lisa" id="ligipaas-riigid">
-    <p>Soome, Holland, Ühendkuningriik ja USA lubavad ametnikel tehisaru kasutada tingimustega. Piirid tulevad peamiselt andmetest ja mõjust. Üksikuid tööriistu on keelatud turvariski tõttu: näiteks Austraalia keelas 4.02.2025 DeepSeeki kõigis riigiasutuste süsteemides ja seadmetes (<a href="https://www.protectivesecurity.gov.au/publications-library/direction-001-2025-deepseek-products-applications-and-web-services">PSPF Direction 001-2025</a>).</p>
+    <p><b>Võrdluseks teised riigid.</b> Soome, Holland, Ühendkuningriik ja USA lubavad ametnikel tehisaru kasutada tingimustega. Piirid tulevad peamiselt andmetest ja mõjust. Üksikuid tööriistu on keelatud turvariski tõttu: näiteks Austraalia keelas 4.02.2025 DeepSeeki kõigis riigiasutuste süsteemides ja seadmetes (<a href="https://www.protectivesecurity.gov.au/publications-library/direction-001-2025-deepseek-products-applications-and-web-services">PSPF Direction 001-2025</a>).</p>
     {tabel(["Riik", "Mida juhend ütleb", "Allikas"],
            [[f"<b>{e(r['riik'])}</b>", e(r["tekst"]), f'<a href="{e(r["url"])}">{e(r["allikas"])}</a>'] for r in K["riigid"]],
            pealdis="Kuidas teised riigid ametnike tehisaru kasutust korraldavad", numbrid=[], tel="1:26% 3:30%")}
@@ -590,11 +590,12 @@ def ametnike_juhendid(A):
     return f"""
 <section class="jaotis" id="ametnikud" aria-labelledby="h-ametnikud">
   <header>
-    <h2 id="h-ametnikud">{tm.kys("Mida ametnikud tohivad kasutada?", e(", ".join(vastus)))}</h2>
+    <h2 id="h-ametnikud">{tm.kys("Mida ametnikud tohivad kasutada?", e((lambda t: t[:1].upper() + t[1:])(", ".join(vastus))))}</h2>
   </header>
+  {faktid(eesti, koik_lahti=True) if eesti else ""}
   {riigid}
-  {faktid(eesti + ([("Valik", "", "Neli riiki on valik, mitte kõigi riikide ülevaade. Juhendid on võrdlusmaterjal, Eestile mitte siduvad. "
-          "Soome juhendi lehte ei saanud otse avada, rida põhineb OECD.AI kirjeldusel.")] if riigid else []), koik_lahti=True)}
+  {faktid(([("Valik", "", "Neli riiki on valik, mitte kõigi riikide ülevaade. Juhendid on võrdlusmaterjal, Eestile mitte siduvad. "
+          "Soome juhendi lehte ei saanud otse avada, rida põhineb OECD.AI kirjeldusel.")] if riigid else []), koik_lahti=True) if riigid else ""}
 </section>"""
 
 
@@ -684,8 +685,7 @@ def ettevotted(A, vaade, vaated=None):
         ("OECD", f'{lyh("calvino2023")} (Calvino ja Fontanelli {U["calvino2023"]["aasta"]})', "ettevotted", "tootlikkus"),
         ("Katse", f'Firmad, kes nägid teiste ümberkorraldatud töövooge, leidsid 44% rohkem kasutusviise ja teenisid 1,9 korda rohkem tulu (Kim jt {U["kim2026"]["aasta"]}).', "too", "ulesanded"),
     ], "", pais=False)
-    t_vaited = tm.vaidete_plokk(A, vaated, "ettevotted", vaite_teema)
-    t_reeglid = tm.reeglite_plokk(A, vaated, ["ai-uldkohaldamine"])  # läbipaistvus, nt klienditeeninduse vestlusrobot
+    t_viited = tm.viidete_plokk(A, vaated, "ettevotted", vaite_teema, ["ai-uldkohaldamine"])  # läbipaistvus, nt klienditeeninduse vestlusrobot
     t_allikad = tm.allikate_plokk([
         (f"Kasutus, {ee['allikas']}", ee["url"], ee["avaldatud"], f"{ee['aasta']}, vähemalt 10 hõivatuga ettevõtted"),
         ("ELi võrdlus, Eurostat isoc_eb_ai", "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table",
@@ -761,21 +761,16 @@ def ettevotted(A, vaade, vaated=None):
                      pilt=tt.ruudud(P), mrk=("Maas: " + e(", ".join(p["nimi"][:1].lower() + p["nimi"][1:] if not p["nimi"][1:2].isupper() else p["nimi"] for p in maas)) + "."
                                              if maas else "Üheski näitajas pole maas.") + " Näitajad ja taseme piiri valis seire; teise valikuga oleks arv teine.",
                      liik="mõõdetud", allikas="Eurostat, UNESCO UIS", kuup=f'andmeaastad {min(p["a"] for p in P)}–{max(p["a"] for p in P)}'))
-    vv = [v for v in A["vaited"] if vaite_teema(v) == "ettevotted"]
     allikad = [ee["avaldatud"], ee_el.get("avaldatud"), A["leiud"]["gem-ai-teadlikkus"]["avaldatud"], siht["kontrollitud"]]
     allikad = [d + "-01" if d and len(d) == 7 else d for d in allikad]
-    O = {o["id"]: o for o in A["otsused"]}
-    import datetime as _dt
-    tana = _dt.date.today().isoformat()
-    reeglid = [(O[i]["nimi"], (O[i]["kuupaev"] + ("-01" if O[i].get("tapsus") == "kuu" else "")) < tana) for i in ["ai-uldkohaldamine"]]
     sec_tahvel = tt.vastustahvel("tahvel", "Mis on ettevõtete seis?", "Iga rida on oma skaalal; eri ridade numbreid ei võrrelda.", read)
     uks = tt.uksikasjad([
         ("andmed", "Kus on Eesti ELis?", "kaart, järjestus, riikide 2026. aasta numbrid, ekspertide hinnang", sec_andmed),
         ("ligipaas", "Mida firmad töötajatele lubavad?", f"{len(S)} otsust ja põhjused", _ligipaas(A)),
         ("kasu", "Kas tehisaru tõstab tootlikkust?", "katsed, Eesti ja OECD uuringud", sec_kasu),
         ("voimekus", "Kas ettevõtetel on võimekust kasvada?", "digi, teadus- ja arendustöö, soovitused", voimekus),
-        ("lopp", "Väited, reeglid ja allikad", f"{len(vv)} väidet · {len(reeglid)} reegel · {len(allikad)} allikat",
-         tm.teema_lopp("", t_vaited, t_reeglid, t_allikad)),
+        ("lopp", "Allikad ja viited", f"{len(allikad)} allikat · viide väidetele ja reeglitele",
+         tm.teema_lopp("", t_viited, t_allikad)),
     ])
     # Kleepuvas reas on üks link küsimuse kohta; kokkupandud plokk avaneb, kui ankur on selle sees (sait.js avaAnkur).
     # Uus ülesehitus (Kadri 30.11.2026): rühmalehe kolm küsimust (mis aastaga muutus, milleks kasutatakse, mis takistab)
@@ -787,7 +782,7 @@ def ettevotted(A, vaade, vaated=None):
         *ryhmaplokid,
         ("pohjamaad", [("pohjamaad", "Põhjamaad")], _pohjamaad(A)),
         ("uksikasjad", [("andmed", "Kus ELis?"), ("ligipaas", "Mida firmad lubavad?"), ("kasu", "Kas tasub?"), ("voimekus", "Võimekus"),
-                        ("t-vaited", "Väited"), ("t-allikad", "Allikad")], uks),
+                        ("t-allikad", "Allikad")], uks),
     ])
 
 
@@ -822,7 +817,9 @@ import lehed_ulevaade as _o  # noqa: E402
 import lehed_uudised as _n  # noqa: E402
 import kes_mida_teeb as _k  # noqa: E402
 import voimalus as _v  # noqa: E402
+import ryhmalehed as _r  # noqa: E402
 
 EHITAJAD = {"avaleht": _o.avaleht, "inimesed": _t.inimesed, "ettevotted": ettevotted, "too": _t.too,
             "avalik-sektor": _t.avalik_sektor, "reeglid": _t.reeglid, "kas-tosi": _u.kas_tosi, "kuidas": _u.kuidas, "saidist": _u.saidist,
-            "hanked": _n.hanked, "uudised": _n.uudised, "kes": _k.kes, "voimalus": _v.voimalus}
+            "hanked": _n.hanked, "uudised": _n.uudised, "kes": _k.kes, "voimalus": _v.voimalus,
+            "kontoritoo": _r.kontoritoo, "oppijad": _r.oppijad}

@@ -59,11 +59,13 @@ def sona_muutus(vahe, piir, kasv, kahanemine, sama):
     return sama if abs(vahe) < piir else kasv if vahe > 0 else kahanemine
 
 
-def vastustahvel(hid, kysimus, hoiatus, read):
+def vastustahvel(hid, kysimus, hoiatus, read, ees="", lisa=""):
     """Kadri 25.11.2026: oluline enne valikulist. Rida = küsimus, vastus sõnaga, number ja väike pilt.
     Märkus, tõendi liik ja allikas avanevad real (sama muster igal laiusel), link viib graafiku juurde.
     read: [dict(kys, ank, sona, arv, all, pilt, mrk, liik, allikas, kuup, ava)]. sona on arvutatud andmetest, mitte käsitsi kirjutatud.
-    Valikuline `leht` (nt „inimesed.html“): graafik on teisel lehel ja link viib sinna, `ank` on selle lehe ankur."""
+    Valikuline `leht` (nt „inimesed.html“): graafik on teisel lehel ja link viib sinna, `ank` on selle lehe ankur.
+    `ees` on html päise ja ridade vahel (nt vaate lüliti), `lisa` on sama tahvli analüüsivaade: siis on read vaates „Kokkuvõte“
+    (klass v-kokku) ja `lisa` vaates „Analüüs“ (klass v-analuus); sait.js vahetab neid."""
     for r in read:
         if r["liik"] not in LIIK:
             raise AndmeViga(f"Tahvli rida „{r['kys']}“: tundmatu tõendi liik {r['liik']}")
@@ -82,7 +84,7 @@ def vastustahvel(hid, kysimus, hoiatus, read):
     <h2 id="h-{hid}">{kysimus}</h2>
     <p class="alam">{hoiatus}</p>
   </header>
-  <div class="vt-read">{rida}</div>
+  {ees}<div class="vt-read{" v-kokku" if lisa else ""}">{rida}</div>{f'<div class="v-analuus">{lisa}</div>' if lisa else ""}
 </section>"""
 
 

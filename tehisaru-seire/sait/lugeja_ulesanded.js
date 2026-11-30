@@ -6,7 +6,8 @@ const D = 'file://' + path.resolve(process.argv[2] || path.join(__dirname, '..',
 const PILDID = process.argv[3] || null;
 // Iga ülesanne: algus, klikid (lingi tekst päises/sisus), siht (CSS), mida peab nägema
 const U = [
-  {nimi: 'Ajakirjanik: Eesti inimeste tehisaru kasutus ja allikas', klikid: [], siht: '#teemad .tv-arv:visible, #teemad .tv-n b:visible', tekst: /65/},
+  // Avaleht ütleb tänase seisu pealkirjas (uus avaleht 30.11.2026); teemade tahvel on klõpsu taga
+  {nimi: 'Ajakirjanik: Eesti inimeste tehisaru kasutus ja allikas', klikid: [], siht: 'h1', tekst: /\d\d,\d% inimestest/},
   // Uus ülesehitus 30.11.2026: menüü on nelja lugeja küsimuse järgi, rühmad on teisel real
   {nimi: 'Töötaja: kas tehisaru võtab töökohti', klikid: ['Mis muutub?', 'Tööturg'], siht: 'h1'},
   // 2. samm 30.11.2026: küsimus „Kus on võimalus?“ ja kolm suunda
@@ -14,9 +15,13 @@ const U = [
   {nimi: 'Tööotsija: kus on vabu ametikohti', klikid: ['Kus on võimalus?', 'Teine amet või valdkond'], siht: '#vabad-kohad'},
   {nimi: 'Alustaja: kas mõni toetus on avatud', klikid: ['Kus on võimalus?', 'Oma ettevõte'], siht: '#toetused'},
   {nimi: 'Kontoritöötaja: kui paljud minu ametirühmas tehisaru tööl kasutavad', klikid: ['Kes mida teeb?'], siht: '#ametid'},
+  // Teine ring 30.11.2026: kaks rühmalehte; kõigi 16–74-aastaste leht on ülevaate lehelt lingiga
+  {nimi: 'Kontoritöötaja: mis takistab tehisaru kasutamist', klikid: ['Kes mida teeb?', 'Kontoritöö ja spetsialistid'], siht: '#takistab'},
+  {nimi: 'Üliõpilane: kui paljud õppijad kasutavad tehisaru õpingutes', klikid: ['Kes mida teeb?', 'Õppijad ja tööotsijad'], siht: '#tahvel', tekst: /õpingutes/},
+  {nimi: 'Analüütik: kõigi inimeste numbrid ja Eesti koht ELis', klikid: ['Kes mida teeb?', 'css:main a[href="inimesed.html"]'], siht: '#tahvel', tekst: /Kus on Eesti ELis/},
   {nimi: 'Analüütik: kas Eurostat ja Statistikaamet lahknevad', klikid: ['css:footer a:text-is("Lahknevused ja värskus")'], siht: '#lahknevused'},
   {nimi: 'Hankija: hea näide tehisaruhankest', klikid: ['Kes mida teeb?', 'Riigihanked', 'css:main a[href="hanked-naited.html"]'], siht: '#loend'},
-  {nimi: 'Otsustaja: ettevõtete siht ja kaugus', klikid: ['Kes mida teeb?', 'Ettevõtted'], siht: '#kasutus .siht-rida'},
+  {nimi: 'Otsustaja: ettevõtete digitaliseerimise siht ja kaugus', klikid: ['Kes mida teeb?', 'Ettevõtted'], siht: '#digi .siht-rida'},
   {nimi: 'Kadri: mis täna muutus', klikid: [], siht: '#muutus'},
 ];
 (async () => {

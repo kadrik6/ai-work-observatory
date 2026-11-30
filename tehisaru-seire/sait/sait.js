@@ -854,11 +854,46 @@ function ametiVasted(ametid, q) {
 
 // Kolinud ankrud (30.11.2026): vana jagatud link, näiteks too.html#vabad-kohad, viib lehele, kuhu plokk kolis.
 // Kaart tuleb ehitusest (ehita.KOLINUD_ANKRUD); kui ankur on sellel lehel olemas, ei juhtu midagi.
+// Siht kujul „leht.html#nimi“ tähendab, et ankur sai uue nime (näiteks #t-vaited on nüüd #t-viited).
 document.addEventListener('DOMContentLoaded', function () {
   var k = document.getElementById('kolinud'), a = location.hash.slice(1);
   if (!k || !a || document.getElementById(a)) return;
   try {
     var uus = JSON.parse(k.textContent)[a];
-    if (uus) location.replace(uus + '#' + a);
+    if (uus) location.replace(uus.indexOf('#') < 0 ? uus + '#' + a : uus);
   } catch (e) { /* vigane kaart: leht jääb paigale */ }
 });
+
+// Kaks lugemisviisi (Kadri 30.11.2026): Kokkuvõte = vastus sõnadega ja väike joonis; Analüüs = kõik numbrid, muutus ja
+// ELi võrdlus kohe lahti. Näidis lehel „Kes mida teeb?“. Valik jääb brauserisse ja aadressi (?vaade=analuus), et
+// analüüsivaadet saaks lingiga jagada. Lehel, kus lülitit ei ole, ei muutu midagi.
+(function () {
+  var VOTI = 'seire-vaade';
+  function loe() {
+    var v = null;
+    try { v = new URLSearchParams(location.search).get('vaade'); } catch (e) { /* vana brauser */ }
+    if (v !== 'analuus' && v !== 'kokku') { try { v = localStorage.getItem(VOTI); } catch (e) { v = null; } }
+    return v === 'analuus' ? 'analuus' : 'kokku';
+  }
+  function sea(l, v, kirjuta) {
+    document.documentElement.setAttribute('data-vaade', v);
+    [].forEach.call(l.querySelectorAll('button[data-vaade]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-vaade') === v)); });
+    [].forEach.call(document.querySelectorAll('main figure > details, main details.v-ava'), function (d) { d.open = v === 'analuus'; });
+    if (!kirjuta) return;
+    try { localStorage.setItem(VOTI, v); } catch (e) { /* privaatne aken */ }
+    try {
+      var u = new URL(location.href);
+      if (v === 'analuus') u.searchParams.set('vaade', v); else u.searchParams.delete('vaade');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* sandbox */ }
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var l = document.querySelector('.vaade-l');
+    if (!l) return;
+    sea(l, loe(), false);
+    l.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('button[data-vaade]');
+      if (b) sea(l, b.getAttribute('data-vaade'), true);
+    });
+  });
+})();

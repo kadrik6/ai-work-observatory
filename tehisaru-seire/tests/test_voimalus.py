@@ -93,13 +93,17 @@ def test_vana_ankur_viib_uuele_lehele(sait):
         lehel = json.loads(re.search(r'<script type="application/json" id="kolinud">(.*?)</script>', sait[leht]).group(1))
         assert lehel == kaart
         for ankur, uus in kaart.items():
-            assert f'id="{ankur}"' not in sait[leht] and f'id="{ankur}"' in sait[uus], (leht, ankur)
+            sihtleht, _, uus_ankur = uus.partition("#")
+            assert f'id="{ankur}"' not in sait[leht] and f'id="{uus_ankur or ankur}"' in sait[sihtleht], (leht, ankur)
     assert "kolinud" not in sait[TEINE]
+    # ankur, mis sai uue nime: teemalehe vana väite- ja reegliploki link viib samal lehel viiteploki juurde
+    assert ehita.KOLINUD_ANKRUD["too.html"]["t-vaited"] == "too.html#t-viited"
+    assert ehita.KOLINUD_ANKRUD["hanked.html"]["t-reeglid"] == "hanked.html#t-viited"
     js = (JUUR / "sait" / "sait.js").read_text(encoding="utf-8")
-    assert "getElementById('kolinud')" in js and "location.replace(uus + '#' + a)" in js
+    assert "getElementById('kolinud')" in js and "location.replace(uus.indexOf('#') < 0 ? uus + '#' + a : uus)" in js
     # vigane kaart peatab ehituse: ankur, mis on vanal lehel alles
     with pytest.raises(ehita.EhitusViga, match="alles"):
-        siht = "".join(f'<p id="{x}"></p>' for x in ehita.KOLINUD_ANKRUD["too.html"])
+        siht = '<p id="t-viited"></p>' + "".join(f'<p id="{x}"></p>' for x in ehita.KOLINUD_ANKRUD["too.html"])
         ehita.kolinud_ankrud({"too.html": '<p id="vabad-kohad"></p></body>', SAMAS: siht, TEINE: siht, OMA: siht})
 
 

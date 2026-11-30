@@ -166,7 +166,10 @@ VANAD_AADRESSID = {"reeglid-ja-sihid.html": "tehisaru-maarus.html", "uudised-vai
                    "inimesed-oskused.html": "inimesed.html#digi", "ettevotted-voimekus.html": "ettevotted.html#kasu",
                    "too-uuringud.html": "too.html#maailm", "too-ametid.html": "too.html#kokkupuude",
                    "eesti-otsused.html": "tehisaru-maarus.html#eesti-otsused",
-                   "riikide-strateegiad.html": "tehisaru-maarus.html#strateegiad", "varskus.html": "lahknevused.html#varskus"}
+                   "riikide-strateegiad.html": "tehisaru-maarus.html#strateegiad", "varskus.html": "lahknevused.html#varskus",
+                   # Uus ülesehitus 30.11.2026: kolm lehte on üks leht „Kuula ja vaata“; ankur avab õige saki
+                   "ettekanded.html": "kuula-ja-vaata.html#ettekanded", "podcastid.html": "kuula-ja-vaata.html#podcastid",
+                   "uritused.html": "kuula-ja-vaata.html#tulekul"}
 
 # Jagatud link vanale ankrule (too.html#vabad-kohad) pärast ploki kolimist teisele lehele (30.11.2026, uus ülesehitus):
 # server ankrut ei näe, seepärast viib sait.js lugeja õigele lehele. {leht: {ankur: uus leht}}; ehitus kontrollib sihti.
@@ -176,18 +179,24 @@ KOLINUD_ANKRUD = {
                  "ettevotlus": "voimalus-oma-ettevote.html"},
     "index.html": {"kuulutused": "too-toovahendid.html", "tooriistad": "voimalus-samas-ametis.html", "koondajad": "too.html"},
 }
+# Teemalehtede väite- ja reegliplokid on 30.11.2026 üks viiteplokk; vana ankur viib samal lehel uue ploki juurde.
+# Siht kujul „leht.html#uus-ankur“ tähendab, et ankur sai ka uue nime.
+for _leht in ("inimesed.html", "ettevotted.html", "too.html", "avalik-sektor.html", "hanked.html"):
+    KOLINUD_ANKRUD.setdefault(_leht, {}).update({"t-vaited": f"{_leht}#t-viited", "t-reeglid": f"{_leht}#t-viited"})
 
 
 def kolinud_ankrud(lehed):
-    """Lisab lehele kolinud ankrute kaardi (sait.js loeb seda). Ankur ei tohi vanal lehel alles olla ja peab uuel olemas olema."""
+    """Lisab lehele kolinud ankrute kaardi (sait.js loeb seda). Ankur ei tohi vanal lehel alles olla ja peab uuel olemas olema.
+    Siht „leht.html#nimi“ annab ankrule ka uue nime."""
     for leht, kaart in KOLINUD_ANKRUD.items():
         if leht not in lehed:
             continue
         for ankur, uus in kaart.items():
             if f'id="{ankur}"' in lehed[leht]:
                 raise EhitusViga(f"Kolinud ankur #{ankur} on lehel {leht} alles (KOLINUD_ANKRUD)")
-            if f'id="{ankur}"' not in lehed.get(uus, ""):
-                raise EhitusViga(f"Kolinud ankur #{ankur} puudub sihtlehel {uus} (KOLINUD_ANKRUD)")
+            sihtleht, _, uus_ankur = uus.partition("#")
+            if f'id="{uus_ankur or ankur}"' not in lehed.get(sihtleht, ""):
+                raise EhitusViga(f"Kolinud ankur #{uus_ankur or ankur} puudub sihtlehel {sihtleht} (KOLINUD_ANKRUD)")
         silt = f'<script type="application/json" id="kolinud">{json.dumps(kaart, ensure_ascii=False, sort_keys=True)}</script>'
         if lehed[leht].count("</body>") != 1:
             raise EhitusViga(f"{leht}: kolinud ankrute kaarti ei saa lisada (</body> ei ole üks kord)")
@@ -219,6 +228,9 @@ def ehita(valjund=VALJUND, A=None):
         if v["id"] == "voimalus":  # „Kus on võimalus?“ (30.11.2026): pealkirja numbrid tulevad andmetest
             from voimalus import h1 as voimaluse_h1
             v["h1"] = voimaluse_h1(A)
+        if v["id"] in ("kontoritoo", "oppijad"):  # rühmalehed (30.11.2026, teine ring): pealkirja numbrid tulevad failist sisu/ryhmad.csv
+            import ryhmalehed
+            v["h1"] = {"kontoritoo": ryhmalehed.kontoritoo_h1, "oppijad": ryhmalehed.oppijad_h1}[v["id"]](A)
         taida(v["h1"], A)  # iga h1 mall peab olema täidetav, ka ehitamata vaatel
     valjund = Path(valjund)
     valjund.mkdir(parents=True, exist_ok=True)
