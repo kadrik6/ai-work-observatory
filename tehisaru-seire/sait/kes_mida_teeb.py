@@ -322,11 +322,40 @@ def kes(A, vaade, vaated):
                      pilt=osariba(float(gk["vaartus"]), 100, silt=f'{gk["vaartus"]}%'),
                      mrk=e(gk["markus"]) + " Teine küsitlus ja teine kogum kui ülemistel ridadel.",
                      liik="mõõdetud", allikas="OECD, avaliku sektori innovatsiooniuuring", kuup=e(gk["koht"])))
+    # ---- kaks lugemisviisi (Kadri 30.11.2026 16:59): Kokkuvõte = vastus sõnadega; Analüüs = kõik numbrid, muutus ja võrdlus ühes tabelis.
+    # Tehisaru kasutuse kasv ei ole iseenesest hea ega halb, seepärast on muutus noole ja numbriga, ilma rohelise ja punaseta.
+    def nool(v0, v1):
+        d = v1 - v0
+        return (f'<span class="va-m"><span aria-hidden="true">{"▲" if d > 0 else "▼" if d < 0 else "■"}</span> '
+                f'{"+" if d >= 0 else "−"}{pr(abs(d))}</span>')
+
+    def a_rida(nimi, aasta, allikas, v, v0=None, el=None, markus=""):
+        return [f"{e(nimi)}<small>{aasta}, {e(allikas)}</small>", pr(v), pr(v0) if v0 is not None else f'<span class="va-p">{e(markus) or "–"}</span>',
+                nool(v0, v) if v0 is not None else "–", pr(el) if el is not None else "–"]
+
+    a_read = [a_rida("Kõik hõivatud tööl", yn, "Statistikaamet", hoiv_too[1], hoiv_too[0], R.inimene(TOOL, "SAL_SELF_FAM", ELK))]
+    a_read += [a_rida(nimi, y, "Eurostat", amet[g][2], el=amet[g][3])
+               for g, nimi in (("ISCO_ICT", "IT-spetsialistid tööl"), ("ISCO0_5", "Kontori- ja teenindusametid tööl"), ("ISCO6_9", "Oskus- ja lihttööametid tööl"))]
+    if stud_oppes is not None:
+        a_read.append(a_rida("Õppijad õppetöös", yn, "Statistikaamet", stud_oppes[1], stud_oppes[0], R.inimene(OPPES, "STUD", ELK)))
+    a_read.append(a_rida("Töötud, mis tahes eesmärgil", yn, "Statistikaamet", tootu[1], tootu[0], R.inimene(KASUTAS, "UNE", ELK)))
+    a_read.append(a_rida("Ettevõtted", ya, "Statistikaamet", ev_nyyd, el=kokku[1], markus="ei võrrelda"))
+    a_read.append([f'Avaliku sektori uuendajad<small>OECD küsitlus, {gk["lugeja"]}/{gk["nimetaja"]} keskvalitsuse uuendajat</small>',
+                   pr(float(gk["vaartus"]), 0), "–", "–", "–"])
+    analuus = (tabel(["Rühm", "Uusim, %", "Aasta varem, %", "Muutus, punkti", f"ELi keskmine {y}, %"], a_read,
+                     pealdis="Tehisaru kasutus Eestis rühmade kaupa: uusim number, aasta varasem tase, muutus ja ELi keskmine", tel="1:34% -3")
+               + f'<p class="alam">Muutus on protsendipunktides sama allika kahe aasta vahel. Ametirühmade kohta on avaldatud ainult {y}. aasta. '
+                 f'Ettevõtete {ya}. aasta numbrit ei võrrelda varasemaga, sest tegevusalade liigitus muutus. ELi keskmine on {y}. aasta kohta '
+                 f'(Eurostat); samal aastal oli Eesti hõivatute number {pr(hoiv_too[0])}% ja ettevõtete oma {pr(kokku[0])}%. '
+                 'Kasutuse kasv ei ole iseenesest hea ega halb, seepärast näitab nool ainult suunda.</p>')
+    lyliti = ('<div class="vaade-l" role="group" aria-label="Vaade"><span>Vaade:</span>'
+              '<button type="button" data-vaade="kokku" aria-pressed="true">Kokkuvõte</button>'
+              '<button type="button" data-vaade="analuus" aria-pressed="false">Analüüs</button></div>')
     sec_tahvel = tt.vastustahvel(
         "tahvel", "Kui suur osa igast rühmast Eestis tehisaru kasutab?",
-        f"Kõik numbrid on Eesti kohta. Hõivatute, õppijate ja töötute read on {yn}. aastast ja kriips ribal näitab aasta varasemat taset. "
+        f'Kõik numbrid on Eesti kohta. Hõivatute, õppijate ja töötute read on {yn}. aastast<span class="v-kokku"> ja kriips ribal näitab aasta varasemat taset</span>. '
         f"Ametirühmade uusim number on {y}. aastast. Ettevõtete ja avaliku sektori rida on eri küsitlusest: neid teiste ridadega ei võrrelda.",
-        read)
+        read, ees=lyliti, lisa=analuus)
 
     def vordlus(read_, aasta, pealdis, lause, tabel_url, tabel_nimi, tabel_kuup, esimene="Rühm"):
         """ELi võrdlus klõpsu taga: lause, kolme märgiga joonis (Eesti, ELi keskmine, Soome) ja tabel. Sama aasta, sama küsitlus."""

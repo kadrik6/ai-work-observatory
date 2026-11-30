@@ -179,6 +179,30 @@ def test_eesti_muutus_tuleb_statistikaametist_ja_eli_vordlus_samast_aastast(A, s
         kmt.h1(dict(A, ryhmad=[r for r in A["ryhmad"] if r["tabel"] != "IT71"]))
 
 
+def test_kaks_vaadet_naitavad_samu_numbreid(A, sait):
+    """Kadri 30.11.2026 16:59: analüütiline lugeja tahab näha muutust ja kõiki numbreid korraga, teine lugeja vastust sõnadega.
+    Üks leht, kaks vaadet: Kokkuvõte (tahvel) ja Analüüs (tabel uusima numbri, aasta varasema taseme, muutuse ja ELi keskmisega)."""
+    tahvel = jaotis(sait["kes-mida-teeb.html"], "tahvel")
+    assert tahvel.count('data-vaade="kokku" aria-pressed="true"') == 1 and tahvel.count('data-vaade="analuus" aria-pressed="false"') == 1
+    assert 'class="vt-read v-kokku"' in tahvel and tahvel.count('<div class="v-analuus">') == 1
+    kokku, analuus = tahvel.split('<div class="v-analuus">')
+    R = kmt.Ryhmad(A)
+    for ryhm, naitaja in (("SAL_SELF_FAM", kmt.TOOL), ("STUD", kmt.OPPES), ("UNE", kmt.KASUTAS)):
+        v0, v1 = R.eesti_vaja(naitaja, ryhm)
+        assert f'<span class="vt-n">{kmt.p0(v1)}%</span>' in kokku and f">{komp(v1)}<" in analuus and f">{komp(v0)}<" in analuus, ryhm
+        assert f'{"▲" if v1 > v0 else "▼"}</span> {"+" if v1 >= v0 else "−"}{komp(abs(v1 - v0))}' in analuus, ryhm
+    for ryhm in ("ISCO_ICT", "ISCO0_5", "ISCO6_9"):  # ametirühmadel on üks aasta: muutust ei näidata
+        assert f">{komp(R.inimene(kmt.TOOL, ryhm))}<" in analuus, ryhm
+    assert kokku.count('<details class="vt-r">') == analuus.count("<tr>") - 1  # sama arv ridu mõlemas vaates (tabelil lisaks päis)
+    assert "ei võrrelda" in analuus and "ei ole iseenesest hea ega halb" in analuus  # muutus ilma hea/halva värvita
+    # Lüliti on praegu ainult näidislehel; teistel lehtedel vaadet ei vahetata
+    assert [f for f, h in sait.items() if 'class="vaade-l"' in h] == ["kes-mida-teeb.html"]
+    js = (JUUR / "sait" / "sait.js").read_text(encoding="utf-8")
+    css = (JUUR / "sait" / "stiil.css").read_text(encoding="utf-8")
+    assert "'seire-vaade'" in js and "searchParams.set('vaade', v)" in js and "main figure > details" in js
+    assert 'html[data-vaade="analuus"] .v-kokku { display: none; }' in css and ".v-analuus { display: none; }" in css
+
+
 def test_puuduv_soome_arv_jatab_margi_ara_ja_tuhja_rida_ei_tehta(A):
     B = dict(A, ryhmad=[r for r in A["ryhmad"] if not (r["tabel"] == "isoc_ai_iaiu" and r["ryhm"] == "ISCO6_9" and r["geo"] == "FI")
                         and not (r["tabel"] == "isoc_ai_iaiu" and r["ryhm"] == "ISCO0_5" and r["geo"] == "EU27_2020")])

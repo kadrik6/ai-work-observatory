@@ -2237,3 +2237,19 @@ html[data-t] main[data-teema="uudised"] > .pea + .lehel-rida { margin-top: 6px; 
 /* „Kuula ja vaata“ (30.11.2026): ettekanded, podcastid ja üritused ühel lehel kolme sakiga */
 .kv-lahim { margin: 0 0 8px; }
 .kv-paneel { margin-top: 16px; }
+
+/* Kaks lugemisviisi (Kadri 30.11.2026): Kokkuvõte ja Analüüs. Näidis lehel „Kes mida teeb?“; sait.js seab html[data-vaade]. */
+.vaade-l { display: flex; align-items: center; gap: 4px; margin: 0 0 8px; font: 500 14px/1 var(--font-sans); color: var(--ink-2); }
+.vaade-l span { margin-right: 4px; }
+.vaade-l button { font: 500 14px/1 var(--font-sans); min-height: 30px; padding: 6px 12px; background: none; color: var(--ink-2); cursor: pointer;
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
+.vaade-l button:hover { color: var(--signal); }
+.vaade-l button[aria-pressed="true"] { color: var(--signal); border-bottom-color: var(--signal); font-weight: 600; }
+@media (pointer: coarse) { .vaade-l button { min-height: 44px; } }
+.v-analuus { display: none; }
+html[data-vaade="analuus"] .v-analuus { display: block; }
+html[data-vaade="analuus"] .v-kokku { display: none; }
+.va-m { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+.va-p { color: var(--ink-2); font-size: 13.6px; }
+html[data-t] .tbl.tf:not(.koik) td .va-m, html[data-t] .tbl.tf:not(.koik) td .va-m * { white-space: nowrap; }
+.kmt-vrd { font: 700 16px/1.3 var(--font-display, var(--font-sans)); margin: 16px 0 4px; }
