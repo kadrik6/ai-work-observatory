@@ -228,6 +228,9 @@ def ehita(valjund=VALJUND, A=None):
         if v["id"] == "voimalus":  # „Kus on võimalus?“ (30.11.2026): pealkirja numbrid tulevad andmetest
             from voimalus import h1 as voimaluse_h1
             v["h1"] = voimaluse_h1(A)
+        if v["id"] in ("kontoritoo", "oppijad"):  # rühmalehed (30.11.2026, teine ring): pealkirja numbrid tulevad failist sisu/ryhmad.csv
+            import ryhmalehed
+            v["h1"] = {"kontoritoo": ryhmalehed.kontoritoo_h1, "oppijad": ryhmalehed.oppijad_h1}[v["id"]](A)
         taida(v["h1"], A)  # iga h1 mall peab olema täidetav, ka ehitamata vaatel
     valjund = Path(valjund)
     valjund.mkdir(parents=True, exist_ok=True)

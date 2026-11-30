@@ -195,8 +195,8 @@ def test_kaks_vaadet_naitavad_samu_numbreid(A, sait):
         assert f">{komp(R.inimene(kmt.TOOL, ryhm))}<" in analuus, ryhm
     assert kokku.count('<details class="vt-r">') == analuus.count("<tr>") - 1  # sama arv ridu mõlemas vaates (tabelil lisaks päis)
     assert "ei võrrelda" in analuus and "ei ole iseenesest hea ega halb" in analuus  # muutus ilma hea/halva värvita
-    # Lüliti on praegu ainult näidislehel; teistel lehtedel vaadet ei vahetata
-    assert [f for f, h in sait.items() if 'class="vaade-l"' in h] == ["kes-mida-teeb.html"]
+    # Lüliti on ülevaatel ja kahel uuel rühmalehel (tests/test_ryhmalehed.py); teistel lehtedel vaadet ei vahetata
+    assert sorted(f for f, h in sait.items() if 'class="vaade-l"' in h) == ["kes-mida-teeb.html", "kontoritoo.html", "oppijad.html"]
     js = (JUUR / "sait" / "sait.js").read_text(encoding="utf-8")
     css = (JUUR / "sait" / "stiil.css").read_text(encoding="utf-8")
     assert "'seire-vaade'" in js and "searchParams.set('vaade', v)" in js and "main figure > details" in js

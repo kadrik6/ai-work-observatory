@@ -506,13 +506,17 @@ def test_menuu_on_neli_lugeja_kusimust(sait):
     for f in voim:
         assert '<a href="kus-on-voimalus.html" aria-current="page">Kus on võimalus?</a>' in sait[f], f
         assert re.findall(r'href="([^"]+)"', re.search(r'<ul class="alamlehed">(.*?)</ul>', sait[f]).group(1)) == voim, f
-    kes = ["kes-mida-teeb.html", "too-minu-amet.html", "inimesed.html", "too-toovahendid.html", "ettevotted.html", "avalik-sektor.html", "hanked.html"]
-    for f in kes + ["hanked-naited.html"]:
+    # Teine ring (30.11.2026): „Inimesed“ asemel kaks rühmalehte; kõigi 16–74-aastaste leht (inimesed.html) on ülevaate all
+    kes = ["kes-mida-teeb.html", "too-minu-amet.html", "kontoritoo.html", "too-toovahendid.html", "oppijad.html", "ettevotted.html",
+           "avalik-sektor.html", "hanked.html"]
+    for f in kes + ["hanked-naited.html", "inimesed.html"]:
         assert '<a href="kes-mida-teeb.html" aria-current="page">Kes mida teeb?</a>' in sait[f], f
         alam = re.search(r'<ul class="alamlehed">(.*?)</ul>', sait[f]).group(1)
         assert re.findall(r'href="([^"]+)"', alam) == kes, f
-        assert re.findall(r">([^<>]+)</a>", alam) == ["Ülevaade", "Minu amet", "Inimesed", "Arendajad ja IT", "Ettevõtted", "Avalik sektor", "Riigihanked"], f
-        oma = "hanked.html" if f == "hanked-naited.html" else f  # hangete näited on rea „Riigihanked“ all
+        assert re.findall(r">([^<>]+)</a>", alam) == ["Ülevaade", "Minu amet", "Kontoritöö ja spetsialistid", "Arendajad ja IT", "Õppijad ja tööotsijad",
+                                                         "Ettevõtted", "Avalik sektor", "Riigihanked"], f
+        # hangete näited on rea „Riigihanked“ all, kõigi inimeste leht rea „Ülevaade“ all
+        oma = {"hanked-naited.html": "hanked.html", "inimesed.html": "kes-mida-teeb.html"}.get(f, f)
         assert alam.count('aria-current="page"') == 1 and f'href="{oma}" aria-current="page"' in alam, f
     assert '<ul class="sellel"></ul>' not in "".join(sait.values())
     muutub = ["uudised.html", "too.html", "kas-see-on-tosi.html", KV]

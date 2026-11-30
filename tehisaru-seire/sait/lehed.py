@@ -817,7 +817,9 @@ import lehed_ulevaade as _o  # noqa: E402
 import lehed_uudised as _n  # noqa: E402
 import kes_mida_teeb as _k  # noqa: E402
 import voimalus as _v  # noqa: E402
+import ryhmalehed as _r  # noqa: E402
 
 EHITAJAD = {"avaleht": _o.avaleht, "inimesed": _t.inimesed, "ettevotted": ettevotted, "too": _t.too,
             "avalik-sektor": _t.avalik_sektor, "reeglid": _t.reeglid, "kas-tosi": _u.kas_tosi, "kuidas": _u.kuidas, "saidist": _u.saidist,
-            "hanked": _n.hanked, "uudised": _n.uudised, "kes": _k.kes, "voimalus": _v.voimalus}
+            "hanked": _n.hanked, "uudised": _n.uudised, "kes": _k.kes, "voimalus": _v.voimalus,
+            "kontoritoo": _r.kontoritoo, "oppijad": _r.oppijad}

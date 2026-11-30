@@ -2251,3 +2251,7 @@ html[data-vaade="analuus"] .v-kokku { display: none; }
 .va-p { color: var(--ink-2); font-size: 13.6px; }
 html[data-t] .tbl.tf:not(.koik) td .va-m, html[data-t] .tbl.tf:not(.koik) td .va-m * { white-space: nowrap; }
 .kmt-vrd { font: 700 16px/1.3 var(--font-display, var(--font-sans)); margin: 16px 0 4px; }
+
+/* Teise rea silt („Kes mida teeb?“) on telefonis peidus (30.11.2026, kaheksa alamlehte): sama nimi on kohe üleval rajas
+   ja lingid saavad kogu laiuse. Ekraanilugejale jääb nav-elemendi nimi. */
+@media (max-width: 600px) { nav.alam .alam-silt { display: none; } }

@@ -23,7 +23,7 @@
       "olek": "valmis",
       "kusimus": "Mida on tehisarust, andmetest ja tööst Eestis ja maailmas viimati teatatud ning kas see on tõend või arvamus?",
       "h1": "Tehisaru ja töö uudised Eestist ja maailmast ¦ uudis, uuring ja **arvamus** on eraldi märgitud.",
-      "osad": "Uudised Eestist ja maailmast koos allikatega; samas menüüpunktis tööturg, väidete kontroll, ettekanded, üritused ja podcastid.",
+      "osad": "Uudised Eestist ja maailmast koos allikatega; samas menüüpunktis tööturg, väidete kontroll ning leht „Kuula ja vaata“ (ettekanded, podcastid, üritused).",
       "alamlehed": [
         {
           "fail": "uudised.html",
@@ -64,12 +64,15 @@
       "olek": "valmis",
       "kusimus": "Kes Eestis tehisaru tööl ja õppimisel kasutab ning kui suur on rühmade vahe?",
       "h1": "Kes Eestis tehisaru tööl kasutab (pealkiri arvutatakse andmetest: sait/kes_mida_teeb.py)",
-      "osad": "Tahvel rühmade kaupa; inimeste rühmad Eestis, ELis ja Soomes samal aastal; ettevõtted tegevusala ja suuruse järgi; mida need numbrid ei näita; allikad. Samas menüüpunktis rühmade lehed.",
+      "osad": "Tahvel rühmade kaupa; inimesed ameti, tööturu seisundi ja vanuse järgi; ettevõtted tegevusala järgi; mida need numbrid ei näita; allikad. Samas menüüpunktis rühmade lehed; kõigi 16–74-aastaste leht (inimesed.html) on ülevaate all.",
       "alamlehed": [
         {
           "vaade": "kes",
           "fail": "kes-mida-teeb.html",
-          "nimi": "Ülevaade"
+          "nimi": "Ülevaade",
+          "ka": [
+            "inimesed.html"
+          ]
         },
         {
           "vaade": "too",
@@ -77,14 +80,19 @@
           "nimi": "Minu amet"
         },
         {
-          "vaade": "inimesed",
-          "fail": "inimesed.html",
-          "nimi": "Inimesed"
+          "vaade": "kontoritoo",
+          "fail": "kontoritoo.html",
+          "nimi": "Kontoritöö ja spetsialistid"
         },
         {
           "vaade": "too",
           "fail": "too-toovahendid.html",
           "nimi": "Arendajad ja IT"
+        },
+        {
+          "vaade": "oppijad",
+          "fail": "oppijad.html",
+          "nimi": "Õppijad ja tööotsijad"
         },
         {
           "vaade": "ettevotted",
@@ -265,10 +273,36 @@
       "teema": "uudised"
     },
     {
+      "id": "kontoritoo",
+      "fail": "kontoritoo.html",
+      "menuu": "Kontoritöö ja spetsialistid",
+      "koht": "„Kes mida teeb?“ all",
+      "vanem": "avaleht",
+      "kusimused": "K1, K6",
+      "olek": "valmis",
+      "kusimus": "Kui paljud kontori- ja spetsialistiametites töötajad tehisaru tööl kasutavad, mis on aastaga muutunud ja mis takistab?",
+      "h1": "Kontori- ja teenindusametites kasutab tehisaru tööl (pealkiri arvutatakse andmetest: sait/ryhmalehed.py)",
+      "osad": "Tahvel kolme küsimusega (kasutus tööl, muutus aastaga, mis takistab) ja kaks vaadet; kasutus ametirühmas eesmärgi järgi; hõivatute muutus aastaga; mittekasutamise põhjused; mida need numbrid ei näita; allikad.",
+      "teema": "kes"
+    },
+    {
+      "id": "oppijad",
+      "fail": "oppijad.html",
+      "menuu": "Õppijad ja tööotsijad",
+      "koht": "„Kes mida teeb?“ all",
+      "vanem": "avaleht",
+      "kusimused": "K1",
+      "olek": "valmis",
+      "kusimus": "Kui paljud õppijad ja töötud tehisaru kasutavad, milleks ja mis on aastaga muutunud?",
+      "h1": "Tehisaru kasutab õppijatest ja töötutest (pealkiri arvutatakse andmetest: sait/ryhmalehed.py)",
+      "osad": "Tahvel nelja küsimusega ja kaks vaadet; õppijate ja töötute kasutus eesmärgi järgi kahel aastal; töötute mittekasutamise põhjused; võrdlus ELiga klõpsu taga; mida need numbrid ei näita; allikad.",
+      "teema": "kes"
+    },
+    {
       "id": "inimesed",
       "fail": "inimesed.html",
-      "menuu": "Inimesed",
-      "koht": "„Kes mida teeb?“ all",
+      "menuu": "Kõik inimesed",
+      "koht": "„Kes mida teeb?“ all, ülevaate lehelt lingiga",
       "vanem": "avaleht",
       "kusimused": "K1–K3",
       "olek": "valmis",

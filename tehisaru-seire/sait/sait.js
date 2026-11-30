@@ -878,7 +878,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function sea(l, v, kirjuta) {
     document.documentElement.setAttribute('data-vaade', v);
     [].forEach.call(l.querySelectorAll('button[data-vaade]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-vaade') === v)); });
-    [].forEach.call(document.querySelectorAll('main figure > details'), function (d) { d.open = v === 'analuus'; });
+    [].forEach.call(document.querySelectorAll('main figure > details, main details.v-ava'), function (d) { d.open = v === 'analuus'; });
     if (!kirjuta) return;
     try { localStorage.setItem(VOTI, v); } catch (e) { /* privaatne aken */ }
     try {

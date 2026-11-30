@@ -256,7 +256,13 @@ def leht(A, vaated, vaade, sisu, title, fail=None):
             alam = next((s for s in teema.get("alamlehed", []) if _on_real(s, fail) and not s.get("jalus")), None)
             osad.append(f'<a href="{teema["fail"]}">{e(nimi)}</a>' if alam and fail != teema["fail"] else f"<span>{e(nimi)}</span>")
             if alam and fail != teema["fail"]:
-                osad.append(f'<span>{e(alam["nimi"])}</span>')
+                if alam["fail"] == fail:
+                    osad.append(f'<span>{e(alam["nimi"])}</span>')
+                else:  # leht on teise rea kirje all („ka“, nt hangete näited, kõik inimesed): raja lõpus on lehe oma nimi
+                    if alam["fail"] != teema["fail"]:
+                        osad.append(f'<a href="{alam["fail"]}">{e(alam["nimi"])}</a>')
+                    oma = next((x["nimi"] for x in vaade.get("alamlehed", []) if x.get("fail") == fail), None) or vaade["menuu"]
+                    osad.append(f'<span>{e(oma)}</span>')
         k = sisu.index("<h1")
         sisu = sisu[:k] + f'<nav class="rada" aria-label="Asukoht"><p>{" › ".join(osad)}</p></nav>' + sisu[k:]
     jalus_lingid = [f'<a href="{f}"{AKTIIVNE if f == fail else ""}>{e(n)}</a>' for f, n in jaluse_lehed(vaated)]

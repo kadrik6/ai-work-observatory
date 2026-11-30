@@ -180,9 +180,46 @@ def _allikas(osad):
     return '<p class="allikas">Allikas: ' + "; ".join(f'<a href="{e(u)}">{e(t)}</a> ({e(l)})' for t, u, l in osad) + ".</p>"
 
 
+def suur(s):
+    """Esimene täht suureks; ülejäänud jääb nagu on (str.capitalize teeks „IT-spetsialistid“ väikeseks)."""
+    return s[:1].upper() + s[1:]
+
+
 def _vaike(v):
     """Vastus sõnaga: alla kümnendiku eraldi, muidu teemalehtede ühine piiride tabel."""
     return "Alla kümnendiku" if v < 10 else tt.sona_osa(v)
+
+
+# Kaks lugemisviisi (Kadri 30.11.2026 16:59): Kokkuvõte = vastus sõnadega; Analüüs = kõik numbrid, muutus ja võrdlus ühes tabelis.
+# Tehisaru kasutuse kasv ei ole iseenesest hea ega halb, seepärast on muutus noole ja numbriga, ilma rohelise ja punaseta.
+LYLITI = ('<div class="vaade-l" role="group" aria-label="Vaade"><span>Vaade:</span>'
+          '<button type="button" data-vaade="kokku" aria-pressed="true">Kokkuvõte</button>'
+          '<button type="button" data-vaade="analuus" aria-pressed="false">Analüüs</button></div>')
+
+
+def nool(v0, v1):
+    d = v1 - v0
+    return (f'<span class="va-m"><span aria-hidden="true">{"▲" if d > 0 else "▼" if d < 0 else "■"}</span> '
+            f'{"+" if d >= 0 else "−"}{pr(abs(d))}</span>')
+
+
+def a_rida(nimi, aasta, allikas, v, v0=None, el=None, markus=""):
+    """Analüüsivaate tabeli rida: nimi, uusim, aasta varem, muutus noolega, ELi keskmine. Puuduv lahter on kriips või märkus."""
+    return [f"{e(nimi)}<small>{aasta}, {e(allikas)}</small>", pr(v), pr(v0) if v0 is not None else f'<span class="va-p">{e(markus) or "–"}</span>',
+            nool(v0, v) if v0 is not None else "–", pr(el) if el is not None else "–"]
+
+
+def vordlus(read_, aasta, pealdis, lause, tabel_url, tabel_nimi, tabel_kuup, esimene="Rühm"):
+    """ELi võrdlus klõpsu taga: lause, kolme märgiga joonis (Eesti, ELi keskmine, Soome) ja tabel. Sama aasta, sama küsitlus."""
+    return (f'<h3 class="kmt-vrd">Võrdlus ELiga, {aasta}</h3><p class="alam">{e(lause)} Eesti, ELi keskmine ja Soome on samast küsitlusest.</p>'
+            f'{punktiread(read_, silt=f"Võrdlus ELiga, {aasta}.")}{_allikas([(tabel_nimi, tabel_url, "uuendatud " + tabel_kuup)])}'
+            f'{punktitabel(read_, pealdis, esimene)}')
+
+
+def muutuse_tabel(yn, read_, pealdis, esimene="Rühm"):
+    """Kaks aastat ja muutus punktides. read_: [(nimi, alamtekst, aasta varem, uusim)]; yn = uusim aasta."""
+    return tabel([esimene, f"{yn - 1}, %", f"{yn}, %", "Muutus, punkti"],
+                 [[e(n), pr(v0), pr(v1), ("+" if v1 >= v0 else "−") + pr(abs(v1 - v0))] for n, _, v0, v1 in read_], pealdis=pealdis, tel="1:46%")
 
 
 # ---------------------------------------------------------------- andmed lehe jaoks
@@ -299,13 +336,13 @@ def kes(A, vaade, vaated):
     amet_all = f"{y}, ametirühmade uusim number"
     read = [
         sa_rida("Kõik hõivatud tööl", hoiv_too, "ametid", "Ava ametirühmade võrdlus",
-                e(INIMESED["SAL_SELF_FAM"][2].capitalize()) + "; tehisaru kasutamine tööülesannetes viimase kolme kuu jooksul."),
+                e(suur(INIMESED["SAL_SELF_FAM"][2])) + "; tehisaru kasutamine tööülesannetes viimase kolme kuu jooksul."),
         rida("IT-spetsialistid tööl", amet["ISCO_ICT"][2], amet_all, "tv-tahvel", "Ava arendajate tööriistad",
              e(INIMESED["ISCO_ICT"][2]) + "." + el_lause(amet["ISCO_ICT"]), leht="too-toovahendid.html"),
         rida("Kontori- ja teenindusametid tööl", amet["ISCO0_5"][2], amet_all, "ametid", "Ava ametirühmade võrdlus",
-             e(INIMESED["ISCO0_5"][2].capitalize()) + "." + el_lause(amet["ISCO0_5"])),
+             e(suur(INIMESED["ISCO0_5"][2])) + "." + el_lause(amet["ISCO0_5"])),
         rida("Oskus- ja lihttööametid tööl", amet["ISCO6_9"][2], amet_all, "ametid", "Ava ametirühmade võrdlus",
-             e(INIMESED["ISCO6_9"][2].capitalize()) + "." + el_lause(amet["ISCO6_9"])),
+             e(suur(INIMESED["ISCO6_9"][2])) + "." + el_lause(amet["ISCO6_9"])),
     ]
     if stud_oppes is not None:
         read.append(sa_rida("Õppijad õppetöös", stud_oppes, "seisund", "Ava õppijad, hõivatud ja töötud",
@@ -322,17 +359,7 @@ def kes(A, vaade, vaated):
                      pilt=osariba(float(gk["vaartus"]), 100, silt=f'{gk["vaartus"]}%'),
                      mrk=e(gk["markus"]) + " Teine küsitlus ja teine kogum kui ülemistel ridadel.",
                      liik="mõõdetud", allikas="OECD, avaliku sektori innovatsiooniuuring", kuup=e(gk["koht"])))
-    # ---- kaks lugemisviisi (Kadri 30.11.2026 16:59): Kokkuvõte = vastus sõnadega; Analüüs = kõik numbrid, muutus ja võrdlus ühes tabelis.
-    # Tehisaru kasutuse kasv ei ole iseenesest hea ega halb, seepärast on muutus noole ja numbriga, ilma rohelise ja punaseta.
-    def nool(v0, v1):
-        d = v1 - v0
-        return (f'<span class="va-m"><span aria-hidden="true">{"▲" if d > 0 else "▼" if d < 0 else "■"}</span> '
-                f'{"+" if d >= 0 else "−"}{pr(abs(d))}</span>')
-
-    def a_rida(nimi, aasta, allikas, v, v0=None, el=None, markus=""):
-        return [f"{e(nimi)}<small>{aasta}, {e(allikas)}</small>", pr(v), pr(v0) if v0 is not None else f'<span class="va-p">{e(markus) or "–"}</span>',
-                nool(v0, v) if v0 is not None else "–", pr(el) if el is not None else "–"]
-
+    # ---- analüüsivaate tabel (lüliti ja read: LYLITI, a_rida)
     a_read = [a_rida("Kõik hõivatud tööl", yn, "Statistikaamet", hoiv_too[1], hoiv_too[0], R.inimene(TOOL, "SAL_SELF_FAM", ELK))]
     a_read += [a_rida(nimi, y, "Eurostat", amet[g][2], el=amet[g][3])
                for g, nimi in (("ISCO_ICT", "IT-spetsialistid tööl"), ("ISCO0_5", "Kontori- ja teenindusametid tööl"), ("ISCO6_9", "Oskus- ja lihttööametid tööl"))]
@@ -348,24 +375,11 @@ def kes(A, vaade, vaated):
                  f'Ettevõtete {ya}. aasta numbrit ei võrrelda varasemaga, sest tegevusalade liigitus muutus. ELi keskmine on {y}. aasta kohta '
                  f'(Eurostat); samal aastal oli Eesti hõivatute number {pr(hoiv_too[0])}% ja ettevõtete oma {pr(kokku[0])}%. '
                  'Kasutuse kasv ei ole iseenesest hea ega halb, seepärast näitab nool ainult suunda.</p>')
-    lyliti = ('<div class="vaade-l" role="group" aria-label="Vaade"><span>Vaade:</span>'
-              '<button type="button" data-vaade="kokku" aria-pressed="true">Kokkuvõte</button>'
-              '<button type="button" data-vaade="analuus" aria-pressed="false">Analüüs</button></div>')
     sec_tahvel = tt.vastustahvel(
         "tahvel", "Kui suur osa igast rühmast Eestis tehisaru kasutab?",
         f'Kõik numbrid on Eesti kohta. Hõivatute, õppijate ja töötute read on {yn}. aastast<span class="v-kokku"> ja kriips ribal näitab aasta varasemat taset</span>. '
         f"Ametirühmade uusim number on {y}. aastast. Ettevõtete ja avaliku sektori rida on eri küsitlusest: neid teiste ridadega ei võrrelda.",
-        read, ees=lyliti, lisa=analuus)
-
-    def vordlus(read_, aasta, pealdis, lause, tabel_url, tabel_nimi, tabel_kuup, esimene="Rühm"):
-        """ELi võrdlus klõpsu taga: lause, kolme märgiga joonis (Eesti, ELi keskmine, Soome) ja tabel. Sama aasta, sama küsitlus."""
-        return (f'<h3 class="kmt-vrd">Võrdlus ELiga, {aasta}</h3><p class="alam">{e(lause)} Eesti, ELi keskmine ja Soome on samast küsitlusest.</p>'
-                f'{punktiread(read_, silt=f"Võrdlus ELiga, {aasta}.")}{_allikas([(tabel_nimi, tabel_url, "uuendatud " + tabel_kuup)])}'
-                f'{punktitabel(read_, pealdis, esimene)}')
-
-    def muutuse_tabel(read_, pealdis, esimene="Rühm"):
-        return tabel([esimene, f"{yn - 1}, %", f"{yn}, %", "Muutus, punkti"],
-                     [[e(n), pr(v0), pr(v1), ("+" if v1 >= v0 else "−") + pr(abs(v1 - v0))] for n, _, v0, v1 in read_], pealdis=pealdis, tel="1:46%")
+        read, ees=LYLITI, lisa=analuus)
 
     amet_ee = sorted(((n, al, ee) for n, al, ee, _el, _fi in tool), key=lambda r: -r[2])
     ict, kasi = amet["ISCO_ICT"], amet["ISCO6_9"]
@@ -387,6 +401,7 @@ def kes(A, vaade, vaated):
       <ul class="kmt-piir">{maaratlused(AMETID)}</ul>
       <p class="alam">Rühmad on Eurostati omad ja kattuvad osaliselt: IT-spetsialistid on ka kontori- ja teenindusametite sees ning mõlemad on kõigi hõivatute sees. Ridu ei liideta.</p></div></details>
   </figure>
+  <p class="ps">Mis on aastaga muutunud ja mis takistab: {link(vaated, "kontoritoo", "Kontoritöö ja spetsialistid")}. Arendajate tööriistad: <a href="too-toovahendid.html">Arendajad ja IT</a>.</p>
 </section>"""
 
     kasv = max(seis_ee[:3], key=lambda r: r[3] - r[2])
@@ -400,7 +415,7 @@ def kes(A, vaade, vaated):
       {hantliread(vanus, 100, 20)}
       <p class="peidus">{e("; ".join(f"{n}: {pr(v0)}% → {pr(v1)}%" for n, _, v0, v1 in vanus))}.</p>
       {_allikas([("Statistikaamet, IT71", url_sa, "avaldatud " + kuup_sa)])}
-      <details><summary>Näita andmetabelit</summary><div>{muutuse_tabel(vanus, f"Tehisaru kasutanud inimesed vanuse järgi, {yn - 1} ja {yn}", "Vanus")}</div></details>
+      <details><summary>Näita andmetabelit</summary><div>{muutuse_tabel(yn, vanus, f"Tehisaru kasutanud inimesed vanuse järgi, {yn - 1} ja {yn}", "Vanus")}</div></details>
     </figure>"""
     sec_seis = f"""
 <section class="jaotis" id="seisund" aria-labelledby="h-seisund">
@@ -416,11 +431,12 @@ def kes(A, vaade, vaated):
       <p class="peidus">{e("; ".join(f"{n}: {pr(v0)}% → {pr(v1)}%" for n, _, v0, v1 in seis_ee))}.</p>
       {_allikas([("Statistikaamet, IT71", url_sa, "avaldatud " + kuup_sa)])}
       <details><summary>Näita võrdlust ELiga, andmetabelit ja rühmade määratlust</summary><div>
-        {muutuse_tabel(seis_ee, f"Tehisaru kasutanud inimesed tööturu seisundi järgi, {yn - 1} ja {yn}")}
+        {muutuse_tabel(yn, seis_ee, f"Tehisaru kasutanud inimesed tööturu seisundi järgi, {yn - 1} ja {yn}")}
         {vordlus(seis, y, f"Tehisaru kasutanud inimesed tööturu seisundi järgi, {y}", f"ELi võrdlus on {y}. aasta kohta; {yn}. aasta numbreid teiste riikide kohta veel ei ole. Eesti oli {ees_sona(seis)} ELi keskmisest ees.", url_in, "Eurostat, isoc_ai_iaiu", kuup_in)}
         <ul class="kmt-piir">{maaratlused(SEISUND)}</ul></div></details>
     </figure>{fig_vanus}
   </div>
+  <p class="ps">Milleks õppijad ja töötud tehisaru kasutavad: {link(vaated, "oppijad", "Õppijad ja tööotsijad")}. Kõigi 16–74-aastaste numbrid, digioskused ja Eesti koht ELis: {link(vaated, "inimesed", "kõik inimesed")}.</p>
 </section>"""
 
     fi_lause = (f" Soome oli ees {sonaga(fi_ees, 'alaleytlev')} tegevusalal {SEESTYTLEV.get(len(fi_read), str(len(fi_read)))}, mille kohta Soome number on avaldatud."
