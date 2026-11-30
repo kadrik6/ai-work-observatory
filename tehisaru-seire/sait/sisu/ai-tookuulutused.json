@@ -1,3375 +1,3357 @@
 {
-  "kirjeldus": "Tehisaru- ja andmetööde kuulutused CV.ee-s. Kolm rühma: ai_amet = pealkirjas on tehisaru (AI, ML, LLM, tehisintellekt, masinõpe, andmeteadlane jne); andmeamet = pealkirjas on andmed, data, BI, analytics, statistik või andmebaas; ai_oskus = muu amet, mille kuulutuse tekst mainib tehisaru või tehisaru tööriistu; ai_firma_noue = muu amet, kus tehisaru on ainult tööandja ühises lauses (sama lõik vähemalt kolmes selle firma kuulutuses, nt firma üldnõue). Rühmad ei kattu. Märksõnapõhine liigitus, mitte käsitsi kontrollitud.",
-  "allikas": "CV.ee avalik otsing (https://www.cv.ee/et/search), kõik kuulutused",
-  "uuendatud": "2026-11-29T07:27+02:00",
-  "kuulutusi_kokku": 3308,
-  "portaali_kokku": 3308,
-  "uus_tahendab": "kuulutus, mida eelmisel kontrollil polnud",
-  "ruhmad": {
-    "ai_amet": {
-      "arv": 17,
-      "uusi": 0,
-      "tooandjad": [
-        {
-          "nimi": "Bolt",
-          "arv": 4
-        },
-        {
-          "nimi": "Playtech Estonia OÜ",
-          "arv": 3
-        },
-        {
-          "nimi": "LHV Bank AS",
-          "arv": 2
-        },
-        {
-          "nimi": "Snoika OÜ",
-          "arv": 1
-        },
-        {
-          "nimi": "Nordea Estonia",
-          "arv": 1
-        },
-        {
-          "nimi": "Inbank",
-          "arv": 1
-        },
-        {
-          "nimi": "Tervise ja Heaolu Infosüsteemide Keskus",
-          "arv": 1
-        },
-        {
-          "nimi": "ERGO Insurance SE",
-          "arv": 1
-        },
-        {
-          "nimi": "Helmes AS",
-          "arv": 1
-        },
-        {
-          "nimi": "TalTech (Tallinna Tehnikaülikool)",
-          "arv": 1
-        },
-        {
-          "nimi": "Kaitseressursside Amet",
-          "arv": 1
-        }
-      ],
-      "maakonnad": [
-        {
-          "nimi": "Harjumaa",
-          "arv": 11
-        },
-        {
-          "nimi": "Eesti (täpsustamata)",
-          "arv": 4
-        },
-        {
-          "nimi": "Tartumaa",
-          "arv": 2
-        }
-      ]
-    },
-    "andmeamet": {
-      "arv": 35,
-      "uusi": 0,
-      "tooandjad": [
-        {
-          "nimi": "Bolt",
-          "arv": 12
-        },
-        {
-          "nimi": "Luminor",
-          "arv": 4
-        },
-        {
-          "nimi": "LHV Bank AS",
-          "arv": 3
-        },
-        {
-          "nimi": "Eesti Pank",
-          "arv": 2
-        },
-        {
-          "nimi": "Playtech Estonia OÜ",
-          "arv": 2
-        },
-        {
-          "nimi": "SEB",
-          "arv": 2
-        },
-        {
-          "nimi": "Tartu Ülikool",
-          "arv": 2
-        },
-        {
-          "nimi": "Riverty",
-          "arv": 1
-        },
-        {
-          "nimi": "Tallinna Keskkonna- ja Kommunaalamet",
-          "arv": 1
-        },
-        {
-          "nimi": "Proact Estonia AS",
-          "arv": 1
-        },
-        {
-          "nimi": "Digmatix Estonia AS",
-          "arv": 1
-        },
-        {
-          "nimi": "Statistikaamet",
-          "arv": 1
-        },
-        {
-          "nimi": "ESTO AS",
-          "arv": 1
-        },
-        {
-          "nimi": "Sihtasutus Keskkonnainvesteeringute Keskus - DigiVesi",
-          "arv": 1
-        },
-        {
-          "nimi": "ROBERT BOSCH OÜ",
-          "arv": 1
-        }
-      ],
-      "maakonnad": [
-        {
-          "nimi": "Harjumaa",
-          "arv": 30
-        },
-        {
-          "nimi": "Tartumaa",
-          "arv": 3
-        },
-        {
-          "nimi": "Eesti (täpsustamata)",
-          "arv": 2
-        }
-      ]
-    },
-    "ai_oskus": {
-      "arv": 70,
-      "uusi": 0,
-      "tooandjad": [
-        {
-          "nimi": "Bolt",
-          "arv": 20
-        },
-        {
-          "nimi": "Töötukassa vahendatud pakkumised",
-          "arv": 12
-        },
-        {
-          "nimi": "Hurtigruten Estonia OÜ",
-          "arv": 3
-        },
-        {
-          "nimi": "Lendurai OÜ",
-          "arv": 2
-        },
-        {
-          "nimi": "MONEMON AS",
-          "arv": 2
-        },
-        {
-          "nimi": "Inbank",
-          "arv": 2
-        },
-        {
-          "nimi": "Ericsson Estonia AS",
-          "arv": 2
-        },
-        {
-          "nimi": "Playtech Estonia OÜ",
-          "arv": 2
-        },
-        {
-          "nimi": "Sisu Tech OÜ",
-          "arv": 2
-        },
-        {
-          "nimi": "Genius Sports",
-          "arv": 2
-        },
-        {
-          "nimi": "AS Mapon",
-          "arv": 1
-        },
-        {
-          "nimi": "Infomedia OÜ",
-          "arv": 1
-        },
-        {
-          "nimi": "pawaTech OÜ",
-          "arv": 1
-        },
-        {
-          "nimi": "NORDIC INVESTMENT BANK",
-          "arv": 1
-        },
-        {
-          "nimi": "Agentuur La Ecwador OÜ",
-          "arv": 1
-        }
-      ],
-      "maakonnad": [
-        {
-          "nimi": "Harjumaa",
-          "arv": 59
-        },
-        {
-          "nimi": "Tartumaa",
-          "arv": 5
-        },
-        {
-          "nimi": "Saaremaa",
-          "arv": 1
-        },
-        {
-          "nimi": "välismaa",
-          "arv": 1
-        },
-        {
-          "nimi": "Eesti (täpsustamata)",
-          "arv": 1
-        },
-        {
-          "nimi": "Lääne-Virumaa",
-          "arv": 1
-        },
-        {
-          "nimi": "Läänemaa",
-          "arv": 1
-        },
-        {
-          "nimi": "Ida-Virumaa",
-          "arv": 1
-        }
-      ]
-    },
-    "ai_firma_noue": {
-      "arv": 44,
-      "uusi": 0,
-      "tooandjad": [
-        {
-          "nimi": "Bolt",
-          "arv": 44
-        }
-      ],
-      "maakonnad": [
-        {
-          "nimi": "Harjumaa",
-          "arv": 44
-        }
-      ]
-    }
-  },
-  "kuulutused": [
-    {
-      "id": 1686251,
-      "ruhm": "andmeamet",
-      "pealkiri": "Data Steward",
-      "tooandja": "Luminor",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-27",
-      "url": "https://www.cv.ee/et/vacancy/1686251",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia",
-        "Pangandus / kindlustus"
-      ]
-    },
-    {
-      "id": 1686222,
-      "ruhm": "andmeamet",
-      "pealkiri": "Senior Data Engineer (Risk Data Service) (m/f/d)",
-      "tooandja": "Riverty",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-27",
-      "url": "https://www.cv.ee/et/vacancy/1686222",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1686202,
-      "ruhm": "andmeamet",
-      "pealkiri": "Andmehalduse arendusjuht",
-      "tooandja": "Tallinna Keskkonna- ja Kommunaalamet",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-27",
-      "url": "https://www.cv.ee/et/vacancy/1686202",
-      "uus": false,
-      "valdkonnad": [
-        "Avalik sektor",
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1686076,
-      "ruhm": "andmeamet",
-      "pealkiri": "Andmehalduse ja -modelleerimise spetsialist",
-      "tooandja": "Eesti Pank",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-27",
-      "url": "https://www.cv.ee/et/vacancy/1686076",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine",
-        "Infotehnoloogia",
-        "Pangandus / kindlustus"
-      ]
-    },
-    {
-      "id": 1685680,
-      "ruhm": "andmeamet",
-      "pealkiri": "Data and System Expert EE",
-      "tooandja": "Luminor",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-26",
-      "url": "https://www.cv.ee/et/vacancy/1685680",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine",
-        "Infotehnoloogia",
-        "Pangandus / kindlustus"
-      ]
-    },
-    {
-      "id": 1677185,
-      "ruhm": "andmeamet",
-      "pealkiri": "Andmebaasi- ja süsteemiadministraator",
-      "tooandja": "Proact Estonia AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-25",
-      "url": "https://www.cv.ee/et/vacancy/1677185",
-      "uus": false,
-      "valdkonnad": [
-        "Elektroonika / telekommunikatsioon",
-        "Infotehnoloogia",
-        "Tehnika"
-      ]
-    },
-    {
-      "id": 1685115,
-      "ruhm": "andmeamet",
-      "pealkiri": "Head of CX Insights & Analytics, Policy & Prevention",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-25",
-      "url": "https://www.cv.ee/et/vacancy/1685115",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1684851,
-      "ruhm": "andmeamet",
-      "pealkiri": "Data Engineer",
-      "tooandja": "Digmatix Estonia AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1684851",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia",
-        "Tehnika"
-      ]
-    },
-    {
-      "id": 1684800,
-      "ruhm": "andmeamet",
-      "pealkiri": "Juhtiv andmeanalüütik",
-      "tooandja": "Statistikaamet",
-      "maakond": "Eesti (täpsustamata)",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1684800",
-      "uus": false,
-      "valdkonnad": [
-        "Haridus / teadus",
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1678808,
-      "ruhm": "andmeamet",
-      "pealkiri": "Chief Data Officer",
-      "tooandja": "ESTO AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-23",
-      "url": "https://www.cv.ee/et/vacancy/1678808",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1676254,
-      "ruhm": "andmeamet",
-      "pealkiri": "Senior Database Administrator",
-      "tooandja": "Playtech Estonia OÜ",
-      "maakond": "Tartumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-23",
-      "url": "https://www.cv.ee/et/vacancy/1676254",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1676252,
-      "ruhm": "andmeamet",
-      "pealkiri": "Senior Database Administrator",
-      "tooandja": "Playtech Estonia OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-23",
-      "url": "https://www.cv.ee/et/vacancy/1676252",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1684126,
-      "ruhm": "andmeamet",
-      "pealkiri": "DigiVesi andmehalduse projektijuht",
-      "tooandja": "Sihtasutus Keskkonnainvesteeringute Keskus - DigiVesi",
-      "maakond": "Eesti (täpsustamata)",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-23",
-      "url": "https://www.cv.ee/et/vacancy/1684126",
-      "uus": false,
-      "valdkonnad": [
-        "Avalik sektor",
-        "Infotehnoloogia",
-        "Juhtimine"
-      ]
-    },
-    {
-      "id": 1682235,
-      "ruhm": "andmeamet",
-      "pealkiri": "Operations & Customer Data Coordinator (Baltics)",
-      "tooandja": "ROBERT BOSCH OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-23",
-      "url": "https://www.cv.ee/et/vacancy/1682235",
-      "uus": false,
-      "valdkonnad": [
-        "Tehnika"
-      ]
-    },
-    {
-      "id": 1683695,
-      "ruhm": "andmeamet",
-      "pealkiri": "Fondide statistika ja väärtpaberiandmete andmehaldur-analüütik",
-      "tooandja": "Eesti Pank",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-20",
-      "url": "https://www.cv.ee/et/vacancy/1683695",
-      "uus": false,
-      "valdkonnad": [
-        "Avalik sektor",
-        "Finants / raamatupidamine",
-        "Pangandus / kindlustus"
-      ]
-    },
-    {
-      "id": 1683250,
-      "ruhm": "andmeamet",
-      "pealkiri": "Data Privacy responsible | SEB, Tallinn",
-      "tooandja": "SEB",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-19",
-      "url": "https://www.cv.ee/et/vacancy/1683250",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine",
-        "Pangandus / kindlustus",
-        "Õigusabi / juura"
-      ]
-    },
-    {
-      "id": 1683143,
-      "ruhm": "andmeamet",
-      "pealkiri": "Data Analyst",
-      "tooandja": "LHV Bank AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-19",
-      "url": "https://www.cv.ee/et/vacancy/1683143",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine",
-        "Infotehnoloogia",
-        "Pangandus / kindlustus"
-      ]
-    },
-    {
-      "id": 1682739,
-      "ruhm": "andmeamet",
-      "pealkiri": "Bioinformaatik-andmehaldur",
-      "tooandja": "Tartu Ülikool",
-      "maakond": "Tartumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-18",
-      "url": "https://www.cv.ee/et/vacancy/1682739",
-      "uus": false,
-      "valdkonnad": [
-        "Avalik sektor",
-        "Haridus / teadus",
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1682738,
-      "ruhm": "andmeamet",
-      "pealkiri": "Bioinformatician and Data Manager",
-      "tooandja": "Tartu Ülikool",
-      "maakond": "Tartumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-18",
-      "url": "https://www.cv.ee/et/vacancy/1682738",
-      "uus": false,
-      "valdkonnad": [
-        "Avalik sektor",
-        "Haridus / teadus",
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1682502,
-      "ruhm": "andmeamet",
-      "pealkiri": "BI Product Owner/ Functional Lead of ESG Data Management (Temporary contract)",
-      "tooandja": "Luminor",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-17",
-      "url": "https://www.cv.ee/et/vacancy/1682502",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine",
-        "Muu",
-        "Pangandus / kindlustus"
-      ]
-    },
-    {
-      "id": 1682194,
-      "ruhm": "andmeamet",
-      "pealkiri": "Data Engineer",
-      "tooandja": "LHV Bank AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-17",
-      "url": "https://www.cv.ee/et/vacancy/1682194",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia",
-        "Pangandus / kindlustus",
-        "Tehnika"
-      ]
-    },
-    {
-      "id": 1681454,
-      "ruhm": "andmeamet",
-      "pealkiri": "Enterprise Data Governance Architect, Product Development & Technology | SEB, Tallinn",
-      "tooandja": "SEB",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-13",
-      "url": "https://www.cv.ee/et/vacancy/1681454",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia",
-        "Pangandus / kindlustus"
-      ]
-    },
-    {
-      "id": 1681340,
-      "ruhm": "andmeamet",
-      "pealkiri": "Senior Data Analyst, Rides Compliance",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-13",
-      "url": "https://www.cv.ee/et/vacancy/1681340",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1681339,
-      "ruhm": "andmeamet",
-      "pealkiri": "Senior Data Analyst, Rides Operational Excellence",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-13",
-      "url": "https://www.cv.ee/et/vacancy/1681339",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1681338,
-      "ruhm": "andmeamet",
-      "pealkiri": "Senior Data Analyst, Rides Finance",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-13",
-      "url": "https://www.cv.ee/et/vacancy/1681338",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1681337,
-      "ruhm": "andmeamet",
-      "pealkiri": "Senior Data Analyst, Rides Safety",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-13",
-      "url": "https://www.cv.ee/et/vacancy/1681337",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1679520,
-      "ruhm": "andmeamet",
-      "pealkiri": "Senior Data Analyst, Finance Technology",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-10",
-      "url": "https://www.cv.ee/et/vacancy/1679520",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine"
-      ]
-    },
-    {
-      "id": 1679162,
-      "ruhm": "andmeamet",
-      "pealkiri": "Data Warehouse Analyst",
-      "tooandja": "LHV Bank AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-10",
-      "url": "https://www.cv.ee/et/vacancy/1679162",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine",
-        "Infotehnoloogia",
-        "Pangandus / kindlustus"
-      ]
-    },
-    {
-      "id": 1678943,
-      "ruhm": "andmeamet",
-      "pealkiri": "Data Analytics Manager, Delivery Marketing",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-09",
-      "url": "https://www.cv.ee/et/vacancy/1678943",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1678939,
-      "ruhm": "andmeamet",
-      "pealkiri": "Strategy & Analytics Lead, CEO Office",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-09",
-      "url": "https://www.cv.ee/et/vacancy/1678939",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1678166,
-      "ruhm": "andmeamet",
-      "pealkiri": "Lead Data Analyst, Rides Marketplace",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-06",
-      "url": "https://www.cv.ee/et/vacancy/1678166",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1677276,
-      "ruhm": "andmeamet",
-      "pealkiri": "Data Analyst, Rides Finance",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677276",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1676758,
-      "ruhm": "andmeamet",
-      "pealkiri": "Senior Data Engineer (AFC area)",
-      "tooandja": "Luminor",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-03",
-      "url": "https://www.cv.ee/et/vacancy/1676758",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia",
-        "Pangandus / kindlustus"
-      ]
-    },
-    {
-      "id": 1675823,
-      "ruhm": "andmeamet",
-      "pealkiri": "Manager, Growth Analytics",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-10-30",
-      "url": "https://www.cv.ee/et/vacancy/1675823",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1615643,
-      "ruhm": "andmeamet",
-      "pealkiri": "Senior Analytics Engineer (Maternity Cover)",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-07-13",
-      "url": "https://www.cv.ee/et/vacancy/1615643",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1686420,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Administraator",
-      "tooandja": "Töötukassa vahendatud pakkumised",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-28",
-      "url": "https://www.cv.ee/et/vacancy/1686420",
-      "uus": false,
-      "valdkonnad": [
-        "Teenindus"
-      ]
-    },
-    {
-      "id": 1675840,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Senior Product Designer",
-      "tooandja": "AS Mapon",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-27",
-      "url": "https://www.cv.ee/et/vacancy/1675840",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia",
-        "Logistika / transport"
-      ]
-    },
-    {
-      "id": 1675713,
-      "ruhm": "ai_oskus",
-      "pealkiri": "IT Support Specialist",
-      "tooandja": "Infomedia OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-27",
-      "url": "https://www.cv.ee/et/vacancy/1675713",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1678170,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Network Engineer",
-      "tooandja": "pawaTech OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-27",
-      "url": "https://www.cv.ee/et/vacancy/1678170",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1685971,
-      "ruhm": "ai_oskus",
-      "pealkiri": "UX/UI Designer",
-      "tooandja": "Lendurai OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-27",
-      "url": "https://www.cv.ee/et/vacancy/1685971",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1685941,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Tootejuht - kaugseiretarkvara",
-      "tooandja": "Töötukassa vahendatud pakkumised",
-      "maakond": "Saaremaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-27",
-      "url": "https://www.cv.ee/et/vacancy/1685941",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1685840,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Executive Assistant and Corporate Events Coordinator",
-      "tooandja": "NORDIC INVESTMENT BANK",
-      "maakond": "välismaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-26",
-      "url": "https://www.cv.ee/et/vacancy/1685840",
-      "uus": false,
-      "valdkonnad": [
-        "Administratiivtöö",
-        "Pangandus / kindlustus",
-        "Turundus / reklaam"
-      ]
-    },
-    {
-      "id": 1683210,
-      "ruhm": "ai_oskus",
-      "pealkiri": "AML & Customer Operations Lead",
-      "tooandja": "MONEMON AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-26",
-      "url": "https://www.cv.ee/et/vacancy/1683210",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine",
-        "Juhtimine",
-        "Pangandus / kindlustus"
-      ]
-    },
-    {
-      "id": 1683205,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Corporate Development & Investor Relations Associate",
-      "tooandja": "Inbank",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-26",
-      "url": "https://www.cv.ee/et/vacancy/1683205",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine",
-        "Pangandus / kindlustus"
-      ]
-    },
-    {
-      "id": 1680792,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Projektijuht",
-      "tooandja": "Agentuur La Ecwador OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-26",
-      "url": "https://www.cv.ee/et/vacancy/1680792",
-      "uus": false,
-      "valdkonnad": [
-        "Juhtimine",
-        "Müük",
-        "Turundus / reklaam"
-      ]
-    },
-    {
-      "id": 1685607,
-      "ruhm": "ai_oskus",
-      "pealkiri": "IT äri- ja süsteemianalüütik",
-      "tooandja": "AS Terminal",
-      "maakond": "Tartumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-26",
-      "url": "https://www.cv.ee/et/vacancy/1685607",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1685632,
-      "ruhm": "ai_oskus",
-      "pealkiri": "People Development Specialist",
-      "tooandja": "GPV Estonia AS",
-      "maakond": "Tartumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-26",
-      "url": "https://www.cv.ee/et/vacancy/1685632",
-      "uus": false,
-      "valdkonnad": [
-        "Haridus / teadus",
-        "Infotehnoloogia",
-        "Personalijuhtimine"
-      ]
-    },
-    {
-      "id": 1685600,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Product Lead – Remote Monitoring Software Tallinn/Kuressaare",
-      "tooandja": "Nordic Marine Technologies OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-26",
-      "url": "https://www.cv.ee/et/vacancy/1685600",
-      "uus": false,
-      "valdkonnad": [
-        "Elektroonika / telekommunikatsioon",
-        "Infotehnoloogia",
-        "Tehnika"
-      ]
-    },
-    {
-      "id": 1683006,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Managing Partner in Estonia",
-      "tooandja": "WorkingDay Latvia SIA",
-      "maakond": "Eesti (täpsustamata)",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-26",
-      "url": "https://www.cv.ee/et/vacancy/1683006",
-      "uus": false,
-      "valdkonnad": [
-        "Juhtimine",
-        "Õigusabi / juura"
-      ]
-    },
-    {
-      "id": 1685573,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Projektiinsener (KVJ)",
-      "tooandja": "R8 TECHNOLOGIES OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-26",
-      "url": "https://www.cv.ee/et/vacancy/1685573",
-      "uus": false,
-      "valdkonnad": [
-        "Ehitus / kinnisvara",
-        "Energeetika / elekter",
-        "Tehnika"
-      ]
-    },
-    {
-      "id": 1685320,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Global Planning Owner",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-25",
-      "url": "https://www.cv.ee/et/vacancy/1685320",
-      "uus": false,
-      "valdkonnad": [
-        "Teenindus"
-      ]
-    },
-    {
-      "id": 1682809,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Buyer",
-      "tooandja": "Hitachi Energy Estonia AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-25",
-      "url": "https://www.cv.ee/et/vacancy/1682809",
-      "uus": false,
-      "valdkonnad": [
-        "Administratiivtöö",
-        "Logistika / transport",
-        "Muu"
-      ]
-    },
-    {
-      "id": 1685174,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Engineering Manager",
-      "tooandja": "Raintree Systems OÜ",
-      "maakond": "Tartumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-25",
-      "url": "https://www.cv.ee/et/vacancy/1685174",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1682731,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Process Control Specialist",
-      "tooandja": "Ericsson Estonia AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-25",
-      "url": "https://www.cv.ee/et/vacancy/1682731",
-      "uus": false,
-      "valdkonnad": [
-        "Elektroonika / telekommunikatsioon",
-        "Logistika / transport",
-        "Tootmine / töötlemine"
-      ]
-    },
-    {
-      "id": 1676502,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Technical Purchaser / Technical Buyer (Electronics)",
-      "tooandja": "Forecr",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-25",
-      "url": "https://www.cv.ee/et/vacancy/1676502",
-      "uus": false,
-      "valdkonnad": [
-        "Elektroonika / telekommunikatsioon",
-        "Kaubandus",
-        "Tootmine / töötlemine"
-      ]
-    },
-    {
-      "id": 1684922,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Forward Deployed Engineer",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1684922",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1684917,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Senior Finance Analyst",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1684917",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine"
-      ]
-    },
-    {
-      "id": 1684828,
-      "ruhm": "ai_oskus",
-      "pealkiri": "DevOps Engineer",
-      "tooandja": "MONEMON AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1684828",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1684708,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Senior Manager, Internal Communication",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1684708",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1683922,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Assistent-projektijuht",
-      "tooandja": "PLMF Arts Management",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1683922",
-      "uus": false,
-      "valdkonnad": [
-        "Administratiivtöö",
-        "Kultuur / kunst / meelelahutus / sport"
-      ]
-    },
-    {
-      "id": 1679380,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Group Head of Compliance",
-      "tooandja": "ESTO AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1679380",
-      "uus": false,
-      "valdkonnad": [
-        "Õigusabi / juura"
-      ]
-    },
-    {
-      "id": 1682242,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Cloud Security Engineer",
-      "tooandja": "Playtech Estonia OÜ",
-      "maakond": "Tartumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1682242",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1682240,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Cloud Security Engineer",
-      "tooandja": "Playtech Estonia OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1682240",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1684451,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Product Owner",
-      "tooandja": "Sisu Tech OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1684451",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia",
-        "Muu"
-      ]
-    },
-    {
-      "id": 1684444,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Local Process Manager | Early Career Program",
-      "tooandja": "Ericsson Estonia AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1684444",
-      "uus": false,
-      "valdkonnad": [
-        "Elektroonika / telekommunikatsioon",
-        "Infotehnoloogia",
-        "Tootmine / töötlemine"
-      ]
-    },
-    {
-      "id": 1684261,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Rights Infringement Lead",
-      "tooandja": "Genius Sports",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-23",
-      "url": "https://www.cv.ee/et/vacancy/1684261",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia",
-        "Kultuur / kunst / meelelahutus / sport"
-      ]
-    },
-    {
-      "id": 1684118,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Staff Software Engineer, Fintech",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-23",
-      "url": "https://www.cv.ee/et/vacancy/1684118",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1678562,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Digital Content & Channel Specialist",
-      "tooandja": "Inbank",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-23",
-      "url": "https://www.cv.ee/et/vacancy/1678562",
-      "uus": false,
-      "valdkonnad": [
-        "Meedia / avalikud suhted",
-        "Pangandus / kindlustus",
-        "Turundus / reklaam"
-      ]
-    },
-    {
-      "id": 1683877,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Sotsiaalmeedia- ja turundusspetsialist",
-      "tooandja": "Töötukassa vahendatud pakkumised",
-      "maakond": "Lääne-Virumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-21",
-      "url": "https://www.cv.ee/et/vacancy/1683877",
-      "uus": false,
-      "valdkonnad": [
-        "Turundus / reklaam"
-      ]
-    },
-    {
-      "id": 1683855,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Matemaatikaõpetaja,",
-      "tooandja": "Töötukassa vahendatud pakkumised",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-21",
-      "url": "https://www.cv.ee/et/vacancy/1683855",
-      "uus": false,
-      "valdkonnad": [
-        "Haridus / teadus"
-      ]
-    },
-    {
-      "id": 1683750,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Engineering Manager, Delivery Merchant Engagement",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-20",
-      "url": "https://www.cv.ee/et/vacancy/1683750",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1683654,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Senior Product Designer, Merchant",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-20",
-      "url": "https://www.cv.ee/et/vacancy/1683654",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1683615,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Copy Editor",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-20",
-      "url": "https://www.cv.ee/et/vacancy/1683615",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1683333,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Haldusjuht",
-      "tooandja": "Töötukassa vahendatud pakkumised",
-      "maakond": "Läänemaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-20",
-      "url": "https://www.cv.ee/et/vacancy/1683333",
-      "uus": false,
-      "valdkonnad": [
-        "Juhtimine"
-      ]
-    },
-    {
-      "id": 1683209,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Senior Product Analyst, Driver Experience",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-19",
-      "url": "https://www.cv.ee/et/vacancy/1683209",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1683148,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Backend Developer (Tallinn)",
-      "tooandja": "Hurtigruten Estonia OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-19",
-      "url": "https://www.cv.ee/et/vacancy/1683148",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1682671,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Customer Support Specialist (Estonian language)",
-      "tooandja": "NOVA POST Estonia OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-18",
-      "url": "https://www.cv.ee/et/vacancy/1682671",
-      "uus": false,
-      "valdkonnad": [
-        "Administratiivtöö",
-        "Logistika / transport",
-        "Teenindus"
-      ]
-    },
-    {
-      "id": 1682640,
-      "ruhm": "ai_oskus",
-      "pealkiri": "IT-juht",
-      "tooandja": "Töötukassa vahendatud pakkumised",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-18",
-      "url": "https://www.cv.ee/et/vacancy/1682640",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1682576,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Vanemteenindaja",
-      "tooandja": "Töötukassa vahendatud pakkumised",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-18",
-      "url": "https://www.cv.ee/et/vacancy/1682576",
-      "uus": false,
-      "valdkonnad": [
-        "Teenindus"
-      ]
-    },
-    {
-      "id": 1682381,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Digital workplace support specialist",
-      "tooandja": "Elcogen AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-17",
-      "url": "https://www.cv.ee/et/vacancy/1682381",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1682284,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Senior Backend Developer (Tallinn)",
-      "tooandja": "Hurtigruten Estonia OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-17",
-      "url": "https://www.cv.ee/et/vacancy/1682284",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1681557,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Brändijuht / B2B müügijuht",
-      "tooandja": "Töötukassa vahendatud pakkumised",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-14",
-      "url": "https://www.cv.ee/et/vacancy/1681557",
-      "uus": false,
-      "valdkonnad": [
-        "Turundus / reklaam"
-      ]
-    },
-    {
-      "id": 1681475,
-      "ruhm": "ai_oskus",
-      "pealkiri": "(Senior) Product Analyst, Rides Product (Parental Leave Cover)",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-13",
-      "url": "https://www.cv.ee/et/vacancy/1681475",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1681335,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Salesforce Developer",
-      "tooandja": "Hurtigruten Estonia OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-13",
-      "url": "https://www.cv.ee/et/vacancy/1681335",
-      "uus": false,
-      "valdkonnad": [
-        "Turism / hotellindus / toitlustus"
-      ]
-    },
-    {
-      "id": 1681036,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Büroojuht",
-      "tooandja": "Töötukassa vahendatud pakkumised",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-13",
-      "url": "https://www.cv.ee/et/vacancy/1681036",
-      "uus": false,
-      "valdkonnad": [
-        "Administratiivtöö"
-      ]
-    },
-    {
-      "id": 1680929,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Head of Customer Experience, Rides",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-13",
-      "url": "https://www.cv.ee/et/vacancy/1680929",
-      "uus": false,
-      "valdkonnad": [
-        "Teenindus"
-      ]
-    },
-    {
-      "id": 1680510,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Turundusjuht",
-      "tooandja": "Kodupaber AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-12",
-      "url": "https://www.cv.ee/et/vacancy/1680510",
-      "uus": false,
-      "valdkonnad": [
-        "Turundus / reklaam"
-      ]
-    },
-    {
-      "id": 1680463,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Haridustehnoloog",
-      "tooandja": "Töötukassa vahendatud pakkumised",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-12",
-      "url": "https://www.cv.ee/et/vacancy/1680463",
-      "uus": false,
-      "valdkonnad": [
-        "Haridus / teadus"
-      ]
-    },
-    {
-      "id": 1680400,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Full-stack arendaja",
-      "tooandja": "Töötukassa vahendatud pakkumised",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-12",
-      "url": "https://www.cv.ee/et/vacancy/1680400",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1680162,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Product Operations Specialist, Billing",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-11",
-      "url": "https://www.cv.ee/et/vacancy/1680162",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1680152,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Infrastruktuuri SRE",
-      "tooandja": "Eesti Raudtee AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-11",
-      "url": "https://www.cv.ee/et/vacancy/1680152",
-      "uus": false,
-      "valdkonnad": [
-        "Elektroonika / telekommunikatsioon",
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1679822,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Media Buying Executive",
-      "tooandja": "Genius Sports",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-11",
-      "url": "https://www.cv.ee/et/vacancy/1679822",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia",
-        "Kultuur / kunst / meelelahutus / sport"
-      ]
-    },
-    {
-      "id": 1679511,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Pearaamatupidaja",
-      "tooandja": "EFTA Accounting OÜ",
-      "maakond": "Tartumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-10",
-      "url": "https://www.cv.ee/et/vacancy/1679511",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine",
-        "Juhtimine"
-      ]
-    },
-    {
-      "id": 1679129,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Senior Software Engineer (Consumer Service) (m/f/d)",
-      "tooandja": "Riverty",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-10",
-      "url": "https://www.cv.ee/et/vacancy/1679129",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1679067,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Sekretär, assistent",
-      "tooandja": "Töötukassa vahendatud pakkumised",
-      "maakond": "Ida-Virumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-10",
-      "url": "https://www.cv.ee/et/vacancy/1679067",
-      "uus": false,
-      "valdkonnad": [
-        "Administratiivtöö"
-      ]
-    },
-    {
-      "id": 1678941,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Lead GTM Engineer, B4B",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-09",
-      "url": "https://www.cv.ee/et/vacancy/1678941",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1677317,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Staff Software Engineer",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677317",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1677199,
-      "ruhm": "ai_oskus",
-      "pealkiri": "General Manager",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677199",
-      "uus": false,
-      "valdkonnad": [
-        "Logistika / transport"
-      ]
-    },
-    {
-      "id": 1677173,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Global Strategy & Operations Manager, Bolt Food",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677173",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1677174,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Product Operations Specialist, Bolt for Business",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677174",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1677066,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Software Engineer, Platform (C++)",
-      "tooandja": "Lendurai OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677066",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1677019,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Finnish-speaking Payments Operations & Fraud Analyst",
-      "tooandja": "Sisu Tech OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677019",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine",
-        "Infotehnoloogia",
-        "Muu"
-      ]
-    },
-    {
-      "id": 1676191,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Quality and Evals Lead",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-02",
-      "url": "https://www.cv.ee/et/vacancy/1676191",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1668077,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Head of Customer Experience, Delivery",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-10-12",
-      "url": "https://www.cv.ee/et/vacancy/1668077",
-      "uus": false,
-      "valdkonnad": [
-        "Teenindus"
-      ]
-    },
-    {
-      "id": 1615575,
-      "ruhm": "ai_oskus",
-      "pealkiri": "Senior Product Manager, Supply Incentives",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-07-13",
-      "url": "https://www.cv.ee/et/vacancy/1615575",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1686308,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Engineering Manager, Wallet",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-27",
-      "url": "https://www.cv.ee/et/vacancy/1686308",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1685312,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Senior Cloud Security Engineer",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-25",
-      "url": "https://www.cv.ee/et/vacancy/1685312",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1684807,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Account Manager",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1684807",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1683801,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Global Senior Business Development Manager, Grocery & Retail",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-21",
-      "url": "https://www.cv.ee/et/vacancy/1683801",
-      "uus": false,
-      "valdkonnad": [
-        "Juhtimine"
-      ]
-    },
-    {
-      "id": 1682684,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Product Operations Specialist, Payments",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-18",
-      "url": "https://www.cv.ee/et/vacancy/1682684",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1681769,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Senior Accountant",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-16",
-      "url": "https://www.cv.ee/et/vacancy/1681769",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine"
-      ]
-    },
-    {
-      "id": 1681486,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Public Policy Manager, Baltics",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-14",
-      "url": "https://www.cv.ee/et/vacancy/1681486",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1681294,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Senior Accountant (maternity cover)",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-13",
-      "url": "https://www.cv.ee/et/vacancy/1681294",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine"
-      ]
-    },
-    {
-      "id": 1680541,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Group Product Manager, Bolt Drive",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-12",
-      "url": "https://www.cv.ee/et/vacancy/1680541",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1680302,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Enterprise Partnerships Manager",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-11",
-      "url": "https://www.cv.ee/et/vacancy/1680302",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1678946,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "People Business Partner",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-09",
-      "url": "https://www.cv.ee/et/vacancy/1678946",
-      "uus": false,
-      "valdkonnad": [
-        "Personalijuhtimine"
-      ]
-    },
-    {
-      "id": 1678945,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "FP&A Analyst (Group Payroll)",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-09",
-      "url": "https://www.cv.ee/et/vacancy/1678945",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine"
-      ]
-    },
-    {
-      "id": 1678944,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Senior Finance Program Manager",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-09",
-      "url": "https://www.cv.ee/et/vacancy/1678944",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine"
-      ]
-    },
-    {
-      "id": 1678942,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Finance Systems & Program Manager",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-09",
-      "url": "https://www.cv.ee/et/vacancy/1678942",
-      "uus": false,
-      "valdkonnad": [
-        "Finants / raamatupidamine"
-      ]
-    },
-    {
-      "id": 1678940,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Staff Product Designer, Incentives",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-09",
-      "url": "https://www.cv.ee/et/vacancy/1678940",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1678073,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Commercial Category Manager",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-06",
-      "url": "https://www.cv.ee/et/vacancy/1678073",
-      "uus": false,
-      "valdkonnad": [
-        "Müük"
-      ]
-    },
-    {
-      "id": 1677720,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Senior Electronics Engineer",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-05",
-      "url": "https://www.cv.ee/et/vacancy/1677720",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1677357,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Commercial Category Manager",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677357",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1677319,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Senior Global Operations Manager",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677319",
-      "uus": false,
-      "valdkonnad": [
-        "Müük"
-      ]
-    },
-    {
-      "id": 1677267,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Global Maintenance Manager",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677267",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1677269,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Senior Product Manager, Marketplace Balancing",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677269",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1677268,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Growth Analyst",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677268",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1677265,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Internal Audit Manager",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677265",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1677263,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Product Manager, Micromobility Growth and Pricing",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677263",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1677218,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Senior Business Analyst, Ads & Monetization",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677218",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1677205,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Senior Backend Engineer",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677205",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1677210,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Product Operations Specialist, Rides",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677210",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1677213,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Program Manager, Safety Processes & Enforcement",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677213",
-      "uus": false,
-      "valdkonnad": [
-        "Logistika / transport"
-      ]
-    },
-    {
-      "id": 1677212,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Senior Central Operations Specialist",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677212",
-      "uus": false,
-      "valdkonnad": [
-        "Logistika / transport"
-      ]
-    },
-    {
-      "id": 1677215,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Key Account Manager, Baltics",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677215",
-      "uus": false,
-      "valdkonnad": [
-        "Müük"
-      ]
-    },
-    {
-      "id": 1677196,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Finance Manager",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-04",
-      "url": "https://www.cv.ee/et/vacancy/1677196",
-      "uus": false,
-      "valdkonnad": [
-        "Õigusabi / juura"
-      ]
-    },
-    {
-      "id": 1676801,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Senior Performance Marketing Specialist, Delivery",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-03",
-      "url": "https://www.cv.ee/et/vacancy/1676801",
-      "uus": false,
-      "valdkonnad": [
-        "Turundus / reklaam"
-      ]
-    },
-    {
-      "id": 1676304,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Senior Performance Marketing Specialist, Drivers",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-02",
-      "url": "https://www.cv.ee/et/vacancy/1676304",
-      "uus": false,
-      "valdkonnad": [
-        "Turundus / reklaam"
-      ]
-    },
-    {
-      "id": 1675339,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Tax Technology Manager",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-10-29",
-      "url": "https://www.cv.ee/et/vacancy/1675339",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1673969,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Regional Manager, Stores",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-10-27",
-      "url": "https://www.cv.ee/et/vacancy/1673969",
-      "uus": false,
-      "valdkonnad": [
-        "Juhtimine"
-      ]
-    },
-    {
-      "id": 1667123,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Senior Manager, Employee Relations",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-10-08",
-      "url": "https://www.cv.ee/et/vacancy/1667123",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1666557,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Tax Manager, Micromobility",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-10-07",
-      "url": "https://www.cv.ee/et/vacancy/1666557",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1665389,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Senior Program Manager, Category & Segments Supply Operations",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-10-05",
-      "url": "https://www.cv.ee/et/vacancy/1665389",
-      "uus": false,
-      "valdkonnad": [
-        "Logistika / transport"
-      ]
-    },
-    {
-      "id": 1664340,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Marketing Manager, Bolt Drive",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-10-01",
-      "url": "https://www.cv.ee/et/vacancy/1664340",
-      "uus": false,
-      "valdkonnad": [
-        "Turundus / reklaam"
-      ]
-    },
-    {
-      "id": 1662521,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Commercial Excellence Manager",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-09-28",
-      "url": "https://www.cv.ee/et/vacancy/1662521",
-      "uus": false,
-      "valdkonnad": [
-        "Müük"
-      ]
-    },
-    {
-      "id": 1662514,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "FP&A Business Partner, Micromobility",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-09-28",
-      "url": "https://www.cv.ee/et/vacancy/1662514",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1642315,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Performance Marketing Specialist",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-08-19",
-      "url": "https://www.cv.ee/et/vacancy/1642315",
-      "uus": false,
-      "valdkonnad": [
-        "Turundus / reklaam"
-      ]
-    },
-    {
-      "id": 1615602,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Senior Program Manager - Driver & Marketplace Operations",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-07-13",
-      "url": "https://www.cv.ee/et/vacancy/1615602",
-      "uus": false,
-      "valdkonnad": [
-        "Logistika / transport"
-      ]
-    },
-    {
-      "id": 1615560,
-      "ruhm": "ai_firma_noue",
-      "pealkiri": "Senior Operations Specialist",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-07-13",
-      "url": "https://www.cv.ee/et/vacancy/1615560",
-      "uus": false,
-      "valdkonnad": [
-        "Logistika / transport"
-      ]
-    },
-    {
-      "id": 1678104,
-      "ruhm": "ai_amet",
-      "pealkiri": "System & AI Security Engineer",
-      "tooandja": "Playtech Estonia OÜ",
-      "maakond": "Tartumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-27",
-      "url": "https://www.cv.ee/et/vacancy/1678104",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1685734,
-      "ruhm": "ai_amet",
-      "pealkiri": "Senior Data Scientist, Delivery Consumer Discovery",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-26",
-      "url": "https://www.cv.ee/et/vacancy/1685734",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1685621,
-      "ruhm": "ai_amet",
-      "pealkiri": "Senior Data Scientist, Campaigns",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-26",
-      "url": "https://www.cv.ee/et/vacancy/1685621",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1682752,
-      "ruhm": "ai_amet",
-      "pealkiri": "Sales Executive / Full-Cycle AE (B2B SaaS, AI Visibility)",
-      "tooandja": "Snoika OÜ",
-      "maakond": "Eesti (täpsustamata)",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-25",
-      "url": "https://www.cv.ee/et/vacancy/1682752",
-      "uus": false,
-      "valdkonnad": [
-        "Juhtimine",
-        "Müük",
-        "Turundus / reklaam"
-      ]
-    },
-    {
-      "id": 1685068,
-      "ruhm": "ai_amet",
-      "pealkiri": "Lead / Senior AI Platform Engineer - Fighting Financial Crime",
-      "tooandja": "Nordea Estonia",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-25",
-      "url": "https://www.cv.ee/et/vacancy/1685068",
-      "uus": false,
-      "valdkonnad": [
-        "Tehnika"
-      ]
-    },
-    {
-      "id": 1679475,
-      "ruhm": "ai_amet",
-      "pealkiri": "System & AI Security Engineer",
-      "tooandja": "Playtech Estonia OÜ",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1679475",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1684680,
-      "ruhm": "ai_amet",
-      "pealkiri": "AI Engineer",
-      "tooandja": "Playtech Estonia OÜ",
-      "maakond": "Tartumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1684680",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1676700,
-      "ruhm": "ai_amet",
-      "pealkiri": "Senior Product Manager – Operations & AI",
-      "tooandja": "Inbank",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1676700",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia",
-        "Juhtimine",
-        "Pangandus / kindlustus"
-      ]
-    },
-    {
-      "id": 1679285,
-      "ruhm": "ai_amet",
-      "pealkiri": "AI tarkvaraarendaja",
-      "tooandja": "Tervise ja Heaolu Infosüsteemide Keskus",
-      "maakond": "Eesti (täpsustamata)",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-24",
-      "url": "https://www.cv.ee/et/vacancy/1679285",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1683188,
-      "ruhm": "ai_amet",
-      "pealkiri": "Head of AI Solutions Division",
-      "tooandja": "ERGO Insurance SE",
-      "maakond": "Harjumaa",
-      "kaugtoo": "HYBRID",
-      "avaldatud": "2026-11-19",
-      "url": "https://www.cv.ee/et/vacancy/1683188",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia",
-        "Juhtimine",
-        "Pangandus / kindlustus"
-      ]
-    },
-    {
-      "id": 1680176,
-      "ruhm": "ai_amet",
-      "pealkiri": "Senior Data Scientist, Campaigns",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "FULLY_REMOTE",
-      "avaldatud": "2026-11-11",
-      "url": "https://www.cv.ee/et/vacancy/1680176",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1680054,
-      "ruhm": "ai_amet",
-      "pealkiri": "Hands-on AI Solution Architect",
-      "tooandja": "Helmes AS",
-      "maakond": "Eesti (täpsustamata)",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-11",
-      "url": "https://www.cv.ee/et/vacancy/1680054",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia",
-        "Tehnika"
-      ]
-    },
-    {
-      "id": 1676171,
-      "ruhm": "ai_amet",
-      "pealkiri": "Platform Engineer (AI Infrastructure)",
-      "tooandja": "LHV Bank AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-11-02",
-      "url": "https://www.cv.ee/et/vacancy/1676171",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia",
-        "Pangandus / kindlustus",
-        "Tehnika"
-      ]
-    },
-    {
-      "id": 1675520,
-      "ruhm": "ai_amet",
-      "pealkiri": "Senior Forward Deployed AI Engineer",
-      "tooandja": "LHV Bank AS",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-10-30",
-      "url": "https://www.cv.ee/et/vacancy/1675520",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia",
-        "Pangandus / kindlustus",
-        "Tehnika"
-      ]
-    },
-    {
-      "id": 1674776,
-      "ruhm": "ai_amet",
-      "pealkiri": "Postdoctoral Researcher in RISC-V Hardware Design and AI Accelerators",
-      "tooandja": "TalTech (Tallinna Tehnikaülikool)",
-      "maakond": "Eesti (täpsustamata)",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-10-28",
-      "url": "https://www.cv.ee/et/vacancy/1674776",
-      "uus": false,
-      "valdkonnad": [
-        "Haridus / teadus",
-        "Infotehnoloogia",
-        "Tehnika"
-      ]
-    },
-    {
-      "id": 1670066,
-      "ruhm": "ai_amet",
-      "pealkiri": "Tehisintellekti kiirendi",
-      "tooandja": "Kaitseressursside Amet",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-10-16",
-      "url": "https://www.cv.ee/et/vacancy/1670066",
-      "uus": false,
-      "valdkonnad": [
-        "Avalik sektor",
-        "Infotehnoloogia"
-      ]
-    },
-    {
-      "id": 1662523,
-      "ruhm": "ai_amet",
-      "pealkiri": "Applied AI Engineer, Operations Automation",
-      "tooandja": "Bolt",
-      "maakond": "Harjumaa",
-      "kaugtoo": "ON_SITE",
-      "avaldatud": "2026-09-28",
-      "url": "https://www.cv.ee/et/vacancy/1662523",
-      "uus": false,
-      "valdkonnad": [
-        "Infotehnoloogia"
-      ]
-    }
-  ],
-  "ajalugu": [
-    {
-      "kuupaev": "2026-11-08",
-      "kuulutusi_kokku": 3371,
-      "ai_amet": 19,
-      "andmeamet": 22,
-      "ai_oskus": 51,
-      "ai_firma_noue": 42
-    },
-    {
-      "kuupaev": "2026-11-09",
-      "kuulutusi_kokku": 3179,
-      "ai_amet": 17,
-      "andmeamet": 22,
-      "ai_oskus": 47,
-      "ai_firma_noue": 41
-    },
-    {
-      "kuupaev": "2026-11-10",
-      "kuulutusi_kokku": 3298,
-      "ai_amet": 17,
-      "andmeamet": 24,
-      "ai_oskus": 45,
-      "ai_firma_noue": 46
-    },
-    {
-      "kuupaev": "2026-11-27",
-      "kuulutusi_kokku": 3416,
-      "ai_amet": 20,
-      "andmeamet": 34,
-      "ai_oskus": 74,
-      "ai_firma_noue": 43
-    },
-    {
-      "kuupaev": "2026-11-28",
-      "kuulutusi_kokku": 3347,
-      "ai_amet": 19,
-      "andmeamet": 35,
-      "ai_oskus": 70,
-      "ai_firma_noue": 44
-    },
-    {
-      "kuupaev": "2026-11-29",
-      "kuulutusi_kokku": 3308,
-      "ai_amet": 17,
-      "andmeamet": 35,
-      "ai_oskus": 70,
-      "ai_firma_noue": 44
-    }
-  ],
-  "valdkonniti_kuupaev": "2026-11-29",
-  "valdkonniti_markus": "CV.ee valdkonnad (sama nimestik mis toopakkumised.json ametivaldkond). kokku = kõik CV.ee kuulutused selles valdkonnas samal päeval; rühmade arvud on sama valdkonna kuulutused rühmas. Mitme valdkonnaga kuulutus on iga valdkonna all.",
-  "valdkonniti": [
-    {
-      "nimi": "Teenindus",
-      "kokku": 683,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 6,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Tootmine / töötlemine",
-      "kokku": 498,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 3,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Haridus / teadus",
-      "kokku": 363,
-      "ai_amet": 1,
-      "andmeamet": 3,
-      "ai_oskus": 3,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Tervishoid ja sotsiaaltöö",
-      "kokku": 302,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 0,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Ehitus / kinnisvara",
-      "kokku": 296,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 1,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Logistika / transport",
-      "kokku": 295,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 5,
-      "ai_firma_noue": 5
-    },
-    {
-      "nimi": "Müük",
-      "kokku": 233,
-      "ai_amet": 1,
-      "andmeamet": 0,
-      "ai_oskus": 1,
-      "ai_firma_noue": 4
-    },
-    {
-      "nimi": "Tehnika",
-      "kokku": 228,
-      "ai_amet": 5,
-      "andmeamet": 4,
-      "ai_oskus": 2,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Infotehnoloogia",
-      "kokku": 223,
-      "ai_amet": 15,
-      "andmeamet": 30,
-      "ai_oskus": 40,
-      "ai_firma_noue": 22
-    },
-    {
-      "nimi": "Avalik sektor",
-      "kokku": 220,
-      "ai_amet": 1,
-      "andmeamet": 5,
-      "ai_oskus": 0,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Turism / hotellindus / toitlustus",
-      "kokku": 213,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 1,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Kaubandus",
-      "kokku": 192,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 1,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Korrakaitse / päästeteenistus / julgeolek",
-      "kokku": 168,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 0,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Juhtimine",
-      "kokku": 136,
-      "ai_amet": 3,
-      "andmeamet": 1,
-      "ai_oskus": 5,
-      "ai_firma_noue": 2
-    },
-    {
-      "nimi": "Turundus / reklaam",
-      "kokku": 91,
-      "ai_amet": 1,
-      "andmeamet": 0,
-      "ai_oskus": 6,
-      "ai_firma_noue": 4
-    },
-    {
-      "nimi": "Administratiivtöö",
-      "kokku": 85,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 6,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Energeetika / elekter",
-      "kokku": 74,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 1,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Finants / raamatupidamine",
-      "kokku": 74,
-      "ai_amet": 0,
-      "andmeamet": 8,
-      "ai_oskus": 5,
-      "ai_firma_noue": 5
-    },
-    {
-      "nimi": "Põllumajandus / keskkonnakaitse",
-      "kokku": 70,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 0,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Pangandus / kindlustus",
-      "kokku": 60,
-      "ai_amet": 4,
-      "andmeamet": 11,
-      "ai_oskus": 4,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Elektroonika / telekommunikatsioon",
-      "kokku": 49,
-      "ai_amet": 0,
-      "andmeamet": 1,
-      "ai_oskus": 5,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Õigusabi / juura",
-      "kokku": 41,
-      "ai_amet": 0,
-      "andmeamet": 1,
-      "ai_oskus": 2,
-      "ai_firma_noue": 1
-    },
-    {
-      "nimi": "Kultuur / kunst / meelelahutus / sport",
-      "kokku": 27,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 3,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Personalijuhtimine",
-      "kokku": 15,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 1,
-      "ai_firma_noue": 1
-    },
-    {
-      "nimi": "Muu",
-      "kokku": 15,
-      "ai_amet": 0,
-      "andmeamet": 1,
-      "ai_oskus": 3,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Meedia / avalikud suhted",
-      "kokku": 14,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 1,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Kvaliteedikontroll",
-      "kokku": 8,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 0,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Farmaatsia",
-      "kokku": 7,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 0,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Tööampsud / hooajaline",
-      "kokku": 5,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 0,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Metsandus / puidutöötlemine",
-      "kokku": 4,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 0,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Praktika",
-      "kokku": 2,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 0,
-      "ai_firma_noue": 0
-    },
-    {
-      "nimi": "Kolmas sektor / MTÜ-d",
-      "kokku": 2,
-      "ai_amet": 0,
-      "andmeamet": 0,
-      "ai_oskus": 0,
-      "ai_firma_noue": 0
-    }
-  ],
-  "valdkonnata": 0,
-  "it_toovahendid": {
-    "kuulutused": [
-      {
-        "id": 1678104,
-        "tooandja": "Playtech Estonia OÜ",
-        "pealkiri": "System & AI Security Engineer",
-        "avaldatud": "2026-11-27",
-        "url": "https://www.cv.ee/et/vacancy/1678104",
-        "margid": [
-          "AI-agendid",
-          "LLM",
-          "MCP",
-          "vektorotsing"
-        ],
-        "palk": null
-      },
-      {
-        "id": 1675840,
-        "tooandja": "AS Mapon",
-        "pealkiri": "Senior Product Designer",
-        "avaldatud": "2026-11-27",
-        "url": "https://www.cv.ee/et/vacancy/1675840",
-        "margid": [
-          "Claude",
-          "ChatGPT/OpenAI",
-          "Gemini"
-        ],
-        "palk": {
-          "alates": 3500.0,
-          "kuni": 5500.0,
-          "tunnitasu": false
-        }
-      },
-      {
-        "id": 1685734,
-        "tooandja": "Bolt",
-        "pealkiri": "Senior Data Scientist, Delivery Consumer Discovery",
-        "avaldatud": "2026-11-26",
-        "url": "https://www.cv.ee/et/vacancy/1685734",
-        "margid": [
-          "Cursor",
-          "Claude",
-          "ChatGPT/OpenAI",
-          "vektorotsing"
-        ],
-        "palk": null
-      },
-      {
-        "id": 1685174,
-        "tooandja": "Raintree Systems OÜ",
-        "pealkiri": "Engineering Manager",
-        "avaldatud": "2026-11-25",
-        "url": "https://www.cv.ee/et/vacancy/1685174",
-        "margid": [
-          "AI-agendid"
-        ],
-        "palk": {
-          "alates": 3200.0,
-          "kuni": 3900.0,
-          "tunnitasu": false
-        }
-      },
-      {
-        "id": 1684828,
-        "tooandja": "MONEMON AS",
-        "pealkiri": "DevOps Engineer",
-        "avaldatud": "2026-11-24",
-        "url": "https://www.cv.ee/et/vacancy/1684828",
-        "margid": [
-          "LLM"
-        ],
-        "palk": null
-      },
-      {
-        "id": 1684680,
-        "tooandja": "Playtech Estonia OÜ",
-        "pealkiri": "AI Engineer",
-        "avaldatud": "2026-11-24",
-        "url": "https://www.cv.ee/et/vacancy/1684680",
-        "margid": [
-          "AI-agendid"
-        ],
-        "palk": null
-      },
-      {
-        "id": 1679475,
-        "tooandja": "Playtech Estonia OÜ",
-        "pealkiri": "System & AI Security Engineer",
-        "avaldatud": "2026-11-24",
-        "url": "https://www.cv.ee/et/vacancy/1679475",
-        "margid": [
-          "AI-agendid",
-          "LLM",
-          "MCP",
-          "vektorotsing"
-        ],
-        "palk": null
-      },
-      {
-        "id": 1684118,
-        "tooandja": "Bolt",
-        "pealkiri": "Staff Software Engineer, Fintech",
-        "avaldatud": "2026-11-23",
-        "url": "https://www.cv.ee/et/vacancy/1684118",
-        "margid": [
-          "AI-agendid"
-        ],
-        "palk": null
-      },
-      {
-        "id": 1678808,
-        "tooandja": "ESTO AS",
-        "pealkiri": "Chief Data Officer",
-        "avaldatud": "2026-11-23",
-        "url": "https://www.cv.ee/et/vacancy/1678808",
-        "margid": [
-          "Cursor",
-          "Claude",
-          "AI-agendid",
-          "LLM"
-        ],
-        "palk": null
-      },
-      {
-        "id": 1683148,
-        "tooandja": "Hurtigruten Estonia OÜ",
-        "pealkiri": "Backend Developer (Tallinn)",
-        "avaldatud": "2026-11-19",
-        "url": "https://www.cv.ee/et/vacancy/1683148",
-        "margid": [
-          "GitHub Copilot",
-          "Claude"
-        ],
-        "palk": null
-      },
-      {
-        "id": 1682284,
-        "tooandja": "Hurtigruten Estonia OÜ",
-        "pealkiri": "Senior Backend Developer (Tallinn)",
-        "avaldatud": "2026-11-17",
-        "url": "https://www.cv.ee/et/vacancy/1682284",
-        "margid": [
-          "Claude",
-          "AI-agendid"
-        ],
-        "palk": null
-      },
-      {
-        "id": 1681339,
-        "tooandja": "Bolt",
-        "pealkiri": "Senior Data Analyst, Rides Operational Excellence",
-        "avaldatud": "2026-11-13",
-        "url": "https://www.cv.ee/et/vacancy/1681339",
-        "margid": [
-          "Claude",
-          "ChatGPT/OpenAI",
-          "LLM"
-        ],
-        "palk": null
-      },
-      {
-        "id": 1681338,
-        "tooandja": "Bolt",
-        "pealkiri": "Senior Data Analyst, Rides Finance",
-        "avaldatud": "2026-11-13",
-        "url": "https://www.cv.ee/et/vacancy/1681338",
-        "margid": [
-          "Claude",
-          "ChatGPT/OpenAI"
-        ],
-        "palk": null
-      },
-      {
-        "id": 1680162,
-        "tooandja": "Bolt",
-        "pealkiri": "Product Operations Specialist, Billing",
-        "avaldatud": "2026-11-11",
-        "url": "https://www.cv.ee/et/vacancy/1680162",
-        "margid": [
-          "Cursor",
-          "Claude"
-        ],
-        "palk": null
-      },
-      {
-        "id": 1679129,
-        "tooandja": "Riverty",
-        "pealkiri": "Senior Software Engineer (Consumer Service) (m/f/d)",
-        "avaldatud": "2026-11-10",
-        "url": "https://www.cv.ee/et/vacancy/1679129",
-        "margid": [
-          "GitHub Copilot",
-          "Claude"
-        ],
-        "palk": null
-      },
-      {
-        "id": 1678941,
-        "tooandja": "Bolt",
-        "pealkiri": "Lead GTM Engineer, B4B",
-        "avaldatud": "2026-11-09",
-        "url": "https://www.cv.ee/et/vacancy/1678941",
-        "margid": [
-          "AI-agendid",
-          "LLM",
-          "RAG",
-          "evals"
-        ],
-        "palk": null
-      },
-      {
-        "id": 1677174,
-        "tooandja": "Bolt",
-        "pealkiri": "Product Operations Specialist, Bolt for Business",
-        "avaldatud": "2026-11-04",
-        "url": "https://www.cv.ee/et/vacancy/1677174",
-        "margid": [
-          "LLM"
-        ],
-        "palk": null
-      },
-      {
-        "id": 1676191,
-        "tooandja": "Bolt",
-        "pealkiri": "Quality and Evals Lead",
-        "avaldatud": "2026-11-02",
-        "url": "https://www.cv.ee/et/vacancy/1676191",
-        "margid": [
-          "LLM",
-          "evals"
-        ],
-        "palk": null
-      },
-      {
-        "id": 1662523,
-        "tooandja": "Bolt",
-        "pealkiri": "Applied AI Engineer, Operations Automation",
-        "avaldatud": "2026-09-28",
-        "url": "https://www.cv.ee/et/vacancy/1662523",
-        "margid": [
-          "LLM",
-          "evals",
-          "fine-tuning"
-        ],
-        "palk": null
-      }
-    ],
-    "susteemid": [
-      {
-        "nimi": "LLM",
-        "kuulutusi": 9,
-        "tooandjaid": 4
-      },
-      {
-        "nimi": "RAG",
-        "kuulutusi": 1,
-        "tooandjaid": 1
-      },
-      {
-        "nimi": "MCP",
-        "kuulutusi": 2,
-        "tooandjaid": 1
-      },
-      {
-        "nimi": "evals",
-        "kuulutusi": 3,
-        "tooandjaid": 1
-      },
-      {
-        "nimi": "vektorotsing",
-        "kuulutusi": 3,
-        "tooandjaid": 2
-      },
-      {
-        "nimi": "fine-tuning",
-        "kuulutusi": 1,
-        "tooandjaid": 1
-      }
-    ],
-    "it_palgaga": 63,
-    "kuupaev": "2026-11-29",
-    "it_kuulutusi": 223,
-    "it_tooandjaid": 84,
-    "ai_mainib": {
-      "kuulutusi": 77,
-      "tooandjaid": 26
-    },
-    "ai_toovahend_nimega": {
-      "kuulutusi": 9,
-      "tooandjaid": 5
-    },
-    "vahendid": [
-      {
-        "nimi": "VS Code",
-        "kuulutusi": 0,
-        "tooandjaid": 0
-      },
-      {
-        "nimi": "Visual Studio",
-        "kuulutusi": 0,
-        "tooandjaid": 0
-      },
-      {
-        "nimi": "JetBrainsi IDE-d",
-        "kuulutusi": 0,
-        "tooandjaid": 0
-      },
-      {
-        "nimi": "Vim/Neovim",
-        "kuulutusi": 0,
-        "tooandjaid": 0
-      },
-      {
-        "nimi": "Eclipse",
-        "kuulutusi": 0,
-        "tooandjaid": 0
-      },
-      {
-        "nimi": "GitHub Copilot",
-        "kuulutusi": 2,
-        "tooandjaid": 2
-      },
-      {
-        "nimi": "Cursor",
-        "kuulutusi": 3,
-        "tooandjaid": 2
-      },
-      {
-        "nimi": "Claude",
-        "kuulutusi": 9,
-        "tooandjaid": 5
-      },
-      {
-        "nimi": "ChatGPT/OpenAI",
-        "kuulutusi": 4,
-        "tooandjaid": 2
-      },
-      {
-        "nimi": "Gemini",
-        "kuulutusi": 1,
-        "tooandjaid": 1
-      },
-      {
-        "nimi": "AI-agendid",
-        "kuulutusi": 8,
-        "tooandjaid": 5
-      }
-    ],
-    "ajalugu": [
-      {
-        "kuupaev": "2026-11-28",
-        "it_kuulutusi": 226,
-        "it_tooandjaid": 85,
-        "ai_mainib_tooandjaid": 27,
-        "ai_nimega_tooandjaid": 5,
-        "VS Code": 0,
-        "Visual Studio": 0,
-        "JetBrainsi IDE-d": 0,
-        "Vim/Neovim": 0,
-        "Eclipse": 0,
-        "GitHub Copilot": 2,
-        "Cursor": 3,
-        "Claude": 9,
-        "ChatGPT/OpenAI": 4,
-        "Gemini": 1,
-        "AI-agendid": 8
-      },
-      {
-        "kuupaev": "2026-11-29",
-        "it_kuulutusi": 223,
-        "it_tooandjaid": 84,
-        "ai_mainib_tooandjaid": 26,
-        "ai_nimega_tooandjaid": 5,
-        "VS Code": 0,
-        "Visual Studio": 0,
-        "JetBrainsi IDE-d": 0,
-        "Vim/Neovim": 0,
-        "Eclipse": 0,
-        "GitHub Copilot": 2,
-        "Cursor": 3,
-        "Claude": 9,
-        "ChatGPT/OpenAI": 4,
-        "Gemini": 1,
-        "AI-agendid": 8
-      }
-    ],
-    "markus": "CV.ee valdkond Infotehnoloogia. Loetakse pealkirja ja kuulutuse teksti märksõnu; käsitsi ei kontrollitud. Näitab, mida tööandjad kuulutuses nimetavad, mitte mida arendajad kasutavad."
-  },
-  "piirangud": "Ainult üks portaal (CV.ee); CV Keskuse otsing ei andnud automaatsel lugemisel tulemusi ja Töötukassa robots.txt keelab otsingulehed. Sama ametikoht võib olla mitmes portaalis. Pealkiri 'analüütik' ilma andmesõnata ei lähe andmeametite alla (äri-, finants- ja turbeanalüütikud)."
+"kirjeldus": "Tehisaru- ja andmetööde kuulutused CV.ee-s. Kolm rühma: ai_amet = pealkirjas on tehisaru (AI, ML, LLM, tehisintellekt, masinõpe, andmeteadlane jne); andmeamet = pealkirjas on andmed, data, BI, analytics, statistik või andmebaas; ai_oskus = muu amet, mille kuulutuse tekst mainib tehisaru või tehisaru tööriistu; ai_firma_noue = muu amet, kus tehisaru on ainult tööandja ühises lauses (sama lõik vähemalt kolmes selle firma kuulutuses, nt firma üldnõue). Rühmad ei kattu. Märksõnapõhine liigitus, mitte käsitsi kontrollitud.",
+"allikas": "CV.ee avalik otsing (https://www.cv.ee/et/search), kõik kuulutused",
+"uuendatud": "2026-11-30T07:27+02:00",
+"kuulutusi_kokku": 3196,
+"portaali_kokku": 3196,
+"uus_tahendab": "kuulutus, mida eelmisel kontrollil polnud",
+"ruhmad": {
+"ai_amet": {
+"arv": 17,
+"uusi": 0,
+"tooandjad": [
+{
+"nimi": "Bolt",
+"arv": 4
+},
+{
+"nimi": "Playtech Estonia OÜ",
+"arv": 3
+},
+{
+"nimi": "LHV Bank AS",
+"arv": 2
+},
+{
+"nimi": "Snoika OÜ",
+"arv": 1
+},
+{
+"nimi": "Nordea Estonia",
+"arv": 1
+},
+{
+"nimi": "Inbank",
+"arv": 1
+},
+{
+"nimi": "Tervise ja Heaolu Infosüsteemide Keskus",
+"arv": 1
+},
+{
+"nimi": "ERGO Insurance SE",
+"arv": 1
+},
+{
+"nimi": "Helmes AS",
+"arv": 1
+},
+{
+"nimi": "TalTech (Tallinna Tehnikaülikool)",
+"arv": 1
+},
+{
+"nimi": "Kaitseressursside Amet",
+"arv": 1
+}
+],
+"maakonnad": [
+{
+"nimi": "Harjumaa",
+"arv": 11
+},
+{
+"nimi": "Eesti (täpsustamata)",
+"arv": 4
+},
+{
+"nimi": "Tartumaa",
+"arv": 2
+}
+]
+},
+"andmeamet": {
+"arv": 34,
+"uusi": 0,
+"tooandjad": [
+{
+"nimi": "Bolt",
+"arv": 12
+},
+{
+"nimi": "Luminor",
+"arv": 4
+},
+{
+"nimi": "LHV Bank AS",
+"arv": 3
+},
+{
+"nimi": "Eesti Pank",
+"arv": 2
+},
+{
+"nimi": "Playtech Estonia OÜ",
+"arv": 2
+},
+{
+"nimi": "Tartu Ülikool",
+"arv": 2
+},
+{
+"nimi": "Riverty",
+"arv": 1
+},
+{
+"nimi": "Tallinna Keskkonna- ja Kommunaalamet",
+"arv": 1
+},
+{
+"nimi": "Proact Estonia AS",
+"arv": 1
+},
+{
+"nimi": "Digmatix Estonia AS",
+"arv": 1
+},
+{
+"nimi": "Statistikaamet",
+"arv": 1
+},
+{
+"nimi": "ESTO AS",
+"arv": 1
+},
+{
+"nimi": "Sihtasutus Keskkonnainvesteeringute Keskus - DigiVesi",
+"arv": 1
+},
+{
+"nimi": "ROBERT BOSCH OÜ",
+"arv": 1
+},
+{
+"nimi": "SEB",
+"arv": 1
+}
+],
+"maakonnad": [
+{
+"nimi": "Harjumaa",
+"arv": 29
+},
+{
+"nimi": "Tartumaa",
+"arv": 3
+},
+{
+"nimi": "Eesti (täpsustamata)",
+"arv": 2
+}
+]
+},
+"ai_oskus": {
+"arv": 68,
+"uusi": 0,
+"tooandjad": [
+{
+"nimi": "Bolt",
+"arv": 20
+},
+{
+"nimi": "Töötukassa vahendatud pakkumised",
+"arv": 11
+},
+{
+"nimi": "Hurtigruten Estonia OÜ",
+"arv": 3
+},
+{
+"nimi": "Inbank",
+"arv": 2
+},
+{
+"nimi": "Lendurai OÜ",
+"arv": 2
+},
+{
+"nimi": "MONEMON AS",
+"arv": 2
+},
+{
+"nimi": "Ericsson Estonia AS",
+"arv": 2
+},
+{
+"nimi": "Playtech Estonia OÜ",
+"arv": 2
+},
+{
+"nimi": "Sisu Tech OÜ",
+"arv": 2
+},
+{
+"nimi": "Genius Sports",
+"arv": 2
+},
+{
+"nimi": "AS Mapon",
+"arv": 1
+},
+{
+"nimi": "Infomedia OÜ",
+"arv": 1
+},
+{
+"nimi": "pawaTech OÜ",
+"arv": 1
+},
+{
+"nimi": "NORDIC INVESTMENT BANK",
+"arv": 1
+},
+{
+"nimi": "Agentuur La Ecwador OÜ",
+"arv": 1
+}
+],
+"maakonnad": [
+{
+"nimi": "Harjumaa",
+"arv": 57
+},
+{
+"nimi": "Tartumaa",
+"arv": 5
+},
+{
+"nimi": "Saaremaa",
+"arv": 1
+},
+{
+"nimi": "välismaa",
+"arv": 1
+},
+{
+"nimi": "Eesti (täpsustamata)",
+"arv": 1
+},
+{
+"nimi": "Lääne-Virumaa",
+"arv": 1
+},
+{
+"nimi": "Läänemaa",
+"arv": 1
+},
+{
+"nimi": "Ida-Virumaa",
+"arv": 1
+}
+]
+},
+"ai_firma_noue": {
+"arv": 44,
+"uusi": 0,
+"tooandjad": [
+{
+"nimi": "Bolt",
+"arv": 44
+}
+],
+"maakonnad": [
+{
+"nimi": "Harjumaa",
+"arv": 44
+}
+]
+}
+},
+"kuulutused": [
+{
+"id": 1686251,
+"ruhm": "andmeamet",
+"pealkiri": "Data Steward",
+"tooandja": "Luminor",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-27",
+"url": "https://www.cv.ee/et/vacancy/1686251",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia",
+"Pangandus / kindlustus"
+]
+},
+{
+"id": 1686222,
+"ruhm": "andmeamet",
+"pealkiri": "Senior Data Engineer (Risk Data Service) (m/f/d)",
+"tooandja": "Riverty",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-27",
+"url": "https://www.cv.ee/et/vacancy/1686222",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1686202,
+"ruhm": "andmeamet",
+"pealkiri": "Andmehalduse arendusjuht",
+"tooandja": "Tallinna Keskkonna- ja Kommunaalamet",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-27",
+"url": "https://www.cv.ee/et/vacancy/1686202",
+"uus": false,
+"valdkonnad": [
+"Avalik sektor",
+"Infotehnoloogia"
+]
+},
+{
+"id": 1686076,
+"ruhm": "andmeamet",
+"pealkiri": "Andmehalduse ja -modelleerimise spetsialist",
+"tooandja": "Eesti Pank",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-27",
+"url": "https://www.cv.ee/et/vacancy/1686076",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine",
+"Infotehnoloogia",
+"Pangandus / kindlustus"
+]
+},
+{
+"id": 1685680,
+"ruhm": "andmeamet",
+"pealkiri": "Data and System Expert EE",
+"tooandja": "Luminor",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-26",
+"url": "https://www.cv.ee/et/vacancy/1685680",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine",
+"Infotehnoloogia",
+"Pangandus / kindlustus"
+]
+},
+{
+"id": 1677185,
+"ruhm": "andmeamet",
+"pealkiri": "Andmebaasi- ja süsteemiadministraator",
+"tooandja": "Proact Estonia AS",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-25",
+"url": "https://www.cv.ee/et/vacancy/1677185",
+"uus": false,
+"valdkonnad": [
+"Elektroonika / telekommunikatsioon",
+"Infotehnoloogia",
+"Tehnika"
+]
+},
+{
+"id": 1685115,
+"ruhm": "andmeamet",
+"pealkiri": "Head of CX Insights & Analytics, Policy & Prevention",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-25",
+"url": "https://www.cv.ee/et/vacancy/1685115",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1684851,
+"ruhm": "andmeamet",
+"pealkiri": "Data Engineer",
+"tooandja": "Digmatix Estonia AS",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1684851",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia",
+"Tehnika"
+]
+},
+{
+"id": 1684800,
+"ruhm": "andmeamet",
+"pealkiri": "Juhtiv andmeanalüütik",
+"tooandja": "Statistikaamet",
+"maakond": "Eesti (täpsustamata)",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1684800",
+"uus": false,
+"valdkonnad": [
+"Haridus / teadus",
+"Infotehnoloogia"
+]
+},
+{
+"id": 1678808,
+"ruhm": "andmeamet",
+"pealkiri": "Chief Data Officer",
+"tooandja": "ESTO AS",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-23",
+"url": "https://www.cv.ee/et/vacancy/1678808",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1676254,
+"ruhm": "andmeamet",
+"pealkiri": "Senior Database Administrator",
+"tooandja": "Playtech Estonia OÜ",
+"maakond": "Tartumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-23",
+"url": "https://www.cv.ee/et/vacancy/1676254",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1676252,
+"ruhm": "andmeamet",
+"pealkiri": "Senior Database Administrator",
+"tooandja": "Playtech Estonia OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-23",
+"url": "https://www.cv.ee/et/vacancy/1676252",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1684126,
+"ruhm": "andmeamet",
+"pealkiri": "DigiVesi andmehalduse projektijuht",
+"tooandja": "Sihtasutus Keskkonnainvesteeringute Keskus - DigiVesi",
+"maakond": "Eesti (täpsustamata)",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-23",
+"url": "https://www.cv.ee/et/vacancy/1684126",
+"uus": false,
+"valdkonnad": [
+"Avalik sektor",
+"Infotehnoloogia",
+"Juhtimine"
+]
+},
+{
+"id": 1682235,
+"ruhm": "andmeamet",
+"pealkiri": "Operations & Customer Data Coordinator (Baltics)",
+"tooandja": "ROBERT BOSCH OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-23",
+"url": "https://www.cv.ee/et/vacancy/1682235",
+"uus": false,
+"valdkonnad": [
+"Tehnika"
+]
+},
+{
+"id": 1683695,
+"ruhm": "andmeamet",
+"pealkiri": "Fondide statistika ja väärtpaberiandmete andmehaldur-analüütik",
+"tooandja": "Eesti Pank",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-20",
+"url": "https://www.cv.ee/et/vacancy/1683695",
+"uus": false,
+"valdkonnad": [
+"Avalik sektor",
+"Finants / raamatupidamine",
+"Pangandus / kindlustus"
+]
+},
+{
+"id": 1683250,
+"ruhm": "andmeamet",
+"pealkiri": "Data Privacy responsible | SEB, Tallinn",
+"tooandja": "SEB",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-19",
+"url": "https://www.cv.ee/et/vacancy/1683250",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine",
+"Pangandus / kindlustus",
+"Õigusabi / juura"
+]
+},
+{
+"id": 1683143,
+"ruhm": "andmeamet",
+"pealkiri": "Data Analyst",
+"tooandja": "LHV Bank AS",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-19",
+"url": "https://www.cv.ee/et/vacancy/1683143",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine",
+"Infotehnoloogia",
+"Pangandus / kindlustus"
+]
+},
+{
+"id": 1682739,
+"ruhm": "andmeamet",
+"pealkiri": "Bioinformaatik-andmehaldur",
+"tooandja": "Tartu Ülikool",
+"maakond": "Tartumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-18",
+"url": "https://www.cv.ee/et/vacancy/1682739",
+"uus": false,
+"valdkonnad": [
+"Avalik sektor",
+"Haridus / teadus",
+"Infotehnoloogia"
+]
+},
+{
+"id": 1682738,
+"ruhm": "andmeamet",
+"pealkiri": "Bioinformatician and Data Manager",
+"tooandja": "Tartu Ülikool",
+"maakond": "Tartumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-18",
+"url": "https://www.cv.ee/et/vacancy/1682738",
+"uus": false,
+"valdkonnad": [
+"Avalik sektor",
+"Haridus / teadus",
+"Infotehnoloogia"
+]
+},
+{
+"id": 1682502,
+"ruhm": "andmeamet",
+"pealkiri": "BI Product Owner/ Functional Lead of ESG Data Management (Temporary contract)",
+"tooandja": "Luminor",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-17",
+"url": "https://www.cv.ee/et/vacancy/1682502",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine",
+"Muu",
+"Pangandus / kindlustus"
+]
+},
+{
+"id": 1682194,
+"ruhm": "andmeamet",
+"pealkiri": "Data Engineer",
+"tooandja": "LHV Bank AS",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-17",
+"url": "https://www.cv.ee/et/vacancy/1682194",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia",
+"Pangandus / kindlustus",
+"Tehnika"
+]
+},
+{
+"id": 1681340,
+"ruhm": "andmeamet",
+"pealkiri": "Senior Data Analyst, Rides Compliance",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-13",
+"url": "https://www.cv.ee/et/vacancy/1681340",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1681339,
+"ruhm": "andmeamet",
+"pealkiri": "Senior Data Analyst, Rides Operational Excellence",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-13",
+"url": "https://www.cv.ee/et/vacancy/1681339",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1681338,
+"ruhm": "andmeamet",
+"pealkiri": "Senior Data Analyst, Rides Finance",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-13",
+"url": "https://www.cv.ee/et/vacancy/1681338",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1681337,
+"ruhm": "andmeamet",
+"pealkiri": "Senior Data Analyst, Rides Safety",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-13",
+"url": "https://www.cv.ee/et/vacancy/1681337",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1679520,
+"ruhm": "andmeamet",
+"pealkiri": "Senior Data Analyst, Finance Technology",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-10",
+"url": "https://www.cv.ee/et/vacancy/1679520",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine"
+]
+},
+{
+"id": 1679162,
+"ruhm": "andmeamet",
+"pealkiri": "Data Warehouse Analyst",
+"tooandja": "LHV Bank AS",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-10",
+"url": "https://www.cv.ee/et/vacancy/1679162",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine",
+"Infotehnoloogia",
+"Pangandus / kindlustus"
+]
+},
+{
+"id": 1678943,
+"ruhm": "andmeamet",
+"pealkiri": "Data Analytics Manager, Delivery Marketing",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-09",
+"url": "https://www.cv.ee/et/vacancy/1678943",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1678939,
+"ruhm": "andmeamet",
+"pealkiri": "Strategy & Analytics Lead, CEO Office",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-09",
+"url": "https://www.cv.ee/et/vacancy/1678939",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1678166,
+"ruhm": "andmeamet",
+"pealkiri": "Lead Data Analyst, Rides Marketplace",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-06",
+"url": "https://www.cv.ee/et/vacancy/1678166",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1677276,
+"ruhm": "andmeamet",
+"pealkiri": "Data Analyst, Rides Finance",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677276",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1676758,
+"ruhm": "andmeamet",
+"pealkiri": "Senior Data Engineer (AFC area)",
+"tooandja": "Luminor",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-03",
+"url": "https://www.cv.ee/et/vacancy/1676758",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia",
+"Pangandus / kindlustus"
+]
+},
+{
+"id": 1675823,
+"ruhm": "andmeamet",
+"pealkiri": "Manager, Growth Analytics",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-10-30",
+"url": "https://www.cv.ee/et/vacancy/1675823",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1615643,
+"ruhm": "andmeamet",
+"pealkiri": "Senior Analytics Engineer (Maternity Cover)",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-07-13",
+"url": "https://www.cv.ee/et/vacancy/1615643",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1678562,
+"ruhm": "ai_oskus",
+"pealkiri": "Digital Content & Channel Specialist",
+"tooandja": "Inbank",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-30",
+"url": "https://www.cv.ee/et/vacancy/1678562",
+"uus": false,
+"valdkonnad": [
+"Meedia / avalikud suhted",
+"Pangandus / kindlustus",
+"Turundus / reklaam"
+]
+},
+{
+"id": 1686420,
+"ruhm": "ai_oskus",
+"pealkiri": "Administraator",
+"tooandja": "Töötukassa vahendatud pakkumised",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-28",
+"url": "https://www.cv.ee/et/vacancy/1686420",
+"uus": false,
+"valdkonnad": [
+"Teenindus"
+]
+},
+{
+"id": 1675840,
+"ruhm": "ai_oskus",
+"pealkiri": "Senior Product Designer",
+"tooandja": "AS Mapon",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-27",
+"url": "https://www.cv.ee/et/vacancy/1675840",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia",
+"Logistika / transport"
+]
+},
+{
+"id": 1675713,
+"ruhm": "ai_oskus",
+"pealkiri": "IT Support Specialist",
+"tooandja": "Infomedia OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-27",
+"url": "https://www.cv.ee/et/vacancy/1675713",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1678170,
+"ruhm": "ai_oskus",
+"pealkiri": "Network Engineer",
+"tooandja": "pawaTech OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-27",
+"url": "https://www.cv.ee/et/vacancy/1678170",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1685971,
+"ruhm": "ai_oskus",
+"pealkiri": "UX/UI Designer",
+"tooandja": "Lendurai OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-27",
+"url": "https://www.cv.ee/et/vacancy/1685971",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1685941,
+"ruhm": "ai_oskus",
+"pealkiri": "Tootejuht - kaugseiretarkvara",
+"tooandja": "Töötukassa vahendatud pakkumised",
+"maakond": "Saaremaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-27",
+"url": "https://www.cv.ee/et/vacancy/1685941",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1685840,
+"ruhm": "ai_oskus",
+"pealkiri": "Executive Assistant and Corporate Events Coordinator",
+"tooandja": "NORDIC INVESTMENT BANK",
+"maakond": "välismaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-26",
+"url": "https://www.cv.ee/et/vacancy/1685840",
+"uus": false,
+"valdkonnad": [
+"Administratiivtöö",
+"Pangandus / kindlustus",
+"Turundus / reklaam"
+]
+},
+{
+"id": 1683210,
+"ruhm": "ai_oskus",
+"pealkiri": "AML & Customer Operations Lead",
+"tooandja": "MONEMON AS",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-26",
+"url": "https://www.cv.ee/et/vacancy/1683210",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine",
+"Juhtimine",
+"Pangandus / kindlustus"
+]
+},
+{
+"id": 1683205,
+"ruhm": "ai_oskus",
+"pealkiri": "Corporate Development & Investor Relations Associate",
+"tooandja": "Inbank",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-26",
+"url": "https://www.cv.ee/et/vacancy/1683205",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine",
+"Pangandus / kindlustus"
+]
+},
+{
+"id": 1680792,
+"ruhm": "ai_oskus",
+"pealkiri": "Projektijuht",
+"tooandja": "Agentuur La Ecwador OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-26",
+"url": "https://www.cv.ee/et/vacancy/1680792",
+"uus": false,
+"valdkonnad": [
+"Juhtimine",
+"Müük",
+"Turundus / reklaam"
+]
+},
+{
+"id": 1685607,
+"ruhm": "ai_oskus",
+"pealkiri": "IT äri- ja süsteemianalüütik",
+"tooandja": "AS Terminal",
+"maakond": "Tartumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-26",
+"url": "https://www.cv.ee/et/vacancy/1685607",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1685632,
+"ruhm": "ai_oskus",
+"pealkiri": "People Development Specialist",
+"tooandja": "GPV Estonia AS",
+"maakond": "Tartumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-26",
+"url": "https://www.cv.ee/et/vacancy/1685632",
+"uus": false,
+"valdkonnad": [
+"Haridus / teadus",
+"Infotehnoloogia",
+"Personalijuhtimine"
+]
+},
+{
+"id": 1685600,
+"ruhm": "ai_oskus",
+"pealkiri": "Product Lead – Remote Monitoring Software Tallinn/Kuressaare",
+"tooandja": "Nordic Marine Technologies OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-26",
+"url": "https://www.cv.ee/et/vacancy/1685600",
+"uus": false,
+"valdkonnad": [
+"Elektroonika / telekommunikatsioon",
+"Infotehnoloogia",
+"Tehnika"
+]
+},
+{
+"id": 1683006,
+"ruhm": "ai_oskus",
+"pealkiri": "Managing Partner in Estonia",
+"tooandja": "WorkingDay Latvia SIA",
+"maakond": "Eesti (täpsustamata)",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-26",
+"url": "https://www.cv.ee/et/vacancy/1683006",
+"uus": false,
+"valdkonnad": [
+"Juhtimine",
+"Õigusabi / juura"
+]
+},
+{
+"id": 1685573,
+"ruhm": "ai_oskus",
+"pealkiri": "Projektiinsener (KVJ)",
+"tooandja": "R8 TECHNOLOGIES OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-26",
+"url": "https://www.cv.ee/et/vacancy/1685573",
+"uus": false,
+"valdkonnad": [
+"Ehitus / kinnisvara",
+"Energeetika / elekter",
+"Tehnika"
+]
+},
+{
+"id": 1685320,
+"ruhm": "ai_oskus",
+"pealkiri": "Global Planning Owner",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-25",
+"url": "https://www.cv.ee/et/vacancy/1685320",
+"uus": false,
+"valdkonnad": [
+"Teenindus"
+]
+},
+{
+"id": 1682809,
+"ruhm": "ai_oskus",
+"pealkiri": "Buyer",
+"tooandja": "Hitachi Energy Estonia AS",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-25",
+"url": "https://www.cv.ee/et/vacancy/1682809",
+"uus": false,
+"valdkonnad": [
+"Administratiivtöö",
+"Logistika / transport",
+"Muu"
+]
+},
+{
+"id": 1685174,
+"ruhm": "ai_oskus",
+"pealkiri": "Engineering Manager",
+"tooandja": "Raintree Systems OÜ",
+"maakond": "Tartumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-25",
+"url": "https://www.cv.ee/et/vacancy/1685174",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1682731,
+"ruhm": "ai_oskus",
+"pealkiri": "Process Control Specialist",
+"tooandja": "Ericsson Estonia AS",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-25",
+"url": "https://www.cv.ee/et/vacancy/1682731",
+"uus": false,
+"valdkonnad": [
+"Elektroonika / telekommunikatsioon",
+"Logistika / transport",
+"Tootmine / töötlemine"
+]
+},
+{
+"id": 1676502,
+"ruhm": "ai_oskus",
+"pealkiri": "Technical Purchaser / Technical Buyer (Electronics)",
+"tooandja": "Forecr",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-25",
+"url": "https://www.cv.ee/et/vacancy/1676502",
+"uus": false,
+"valdkonnad": [
+"Elektroonika / telekommunikatsioon",
+"Kaubandus",
+"Tootmine / töötlemine"
+]
+},
+{
+"id": 1684922,
+"ruhm": "ai_oskus",
+"pealkiri": "Forward Deployed Engineer",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1684922",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1684917,
+"ruhm": "ai_oskus",
+"pealkiri": "Senior Finance Analyst",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1684917",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine"
+]
+},
+{
+"id": 1684828,
+"ruhm": "ai_oskus",
+"pealkiri": "DevOps Engineer",
+"tooandja": "MONEMON AS",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1684828",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1684708,
+"ruhm": "ai_oskus",
+"pealkiri": "Senior Manager, Internal Communication",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1684708",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1683922,
+"ruhm": "ai_oskus",
+"pealkiri": "Assistent-projektijuht",
+"tooandja": "PLMF Arts Management",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1683922",
+"uus": false,
+"valdkonnad": [
+"Administratiivtöö",
+"Kultuur / kunst / meelelahutus / sport"
+]
+},
+{
+"id": 1679380,
+"ruhm": "ai_oskus",
+"pealkiri": "Group Head of Compliance",
+"tooandja": "ESTO AS",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1679380",
+"uus": false,
+"valdkonnad": [
+"Õigusabi / juura"
+]
+},
+{
+"id": 1682242,
+"ruhm": "ai_oskus",
+"pealkiri": "Cloud Security Engineer",
+"tooandja": "Playtech Estonia OÜ",
+"maakond": "Tartumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1682242",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1682240,
+"ruhm": "ai_oskus",
+"pealkiri": "Cloud Security Engineer",
+"tooandja": "Playtech Estonia OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1682240",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1684451,
+"ruhm": "ai_oskus",
+"pealkiri": "Product Owner",
+"tooandja": "Sisu Tech OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1684451",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia",
+"Muu"
+]
+},
+{
+"id": 1684444,
+"ruhm": "ai_oskus",
+"pealkiri": "Local Process Manager | Early Career Program",
+"tooandja": "Ericsson Estonia AS",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1684444",
+"uus": false,
+"valdkonnad": [
+"Elektroonika / telekommunikatsioon",
+"Infotehnoloogia",
+"Tootmine / töötlemine"
+]
+},
+{
+"id": 1684261,
+"ruhm": "ai_oskus",
+"pealkiri": "Rights Infringement Lead",
+"tooandja": "Genius Sports",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-23",
+"url": "https://www.cv.ee/et/vacancy/1684261",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia",
+"Kultuur / kunst / meelelahutus / sport"
+]
+},
+{
+"id": 1684118,
+"ruhm": "ai_oskus",
+"pealkiri": "Staff Software Engineer, Fintech",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-23",
+"url": "https://www.cv.ee/et/vacancy/1684118",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1683877,
+"ruhm": "ai_oskus",
+"pealkiri": "Sotsiaalmeedia- ja turundusspetsialist",
+"tooandja": "Töötukassa vahendatud pakkumised",
+"maakond": "Lääne-Virumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-21",
+"url": "https://www.cv.ee/et/vacancy/1683877",
+"uus": false,
+"valdkonnad": [
+"Turundus / reklaam"
+]
+},
+{
+"id": 1683855,
+"ruhm": "ai_oskus",
+"pealkiri": "Matemaatikaõpetaja,",
+"tooandja": "Töötukassa vahendatud pakkumised",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-21",
+"url": "https://www.cv.ee/et/vacancy/1683855",
+"uus": false,
+"valdkonnad": [
+"Haridus / teadus"
+]
+},
+{
+"id": 1683750,
+"ruhm": "ai_oskus",
+"pealkiri": "Engineering Manager, Delivery Merchant Engagement",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-20",
+"url": "https://www.cv.ee/et/vacancy/1683750",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1683654,
+"ruhm": "ai_oskus",
+"pealkiri": "Senior Product Designer, Merchant",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-20",
+"url": "https://www.cv.ee/et/vacancy/1683654",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1683615,
+"ruhm": "ai_oskus",
+"pealkiri": "Copy Editor",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-20",
+"url": "https://www.cv.ee/et/vacancy/1683615",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1683333,
+"ruhm": "ai_oskus",
+"pealkiri": "Haldusjuht",
+"tooandja": "Töötukassa vahendatud pakkumised",
+"maakond": "Läänemaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-20",
+"url": "https://www.cv.ee/et/vacancy/1683333",
+"uus": false,
+"valdkonnad": [
+"Juhtimine"
+]
+},
+{
+"id": 1683209,
+"ruhm": "ai_oskus",
+"pealkiri": "Senior Product Analyst, Driver Experience",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-19",
+"url": "https://www.cv.ee/et/vacancy/1683209",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1683148,
+"ruhm": "ai_oskus",
+"pealkiri": "Backend Developer (Tallinn)",
+"tooandja": "Hurtigruten Estonia OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-19",
+"url": "https://www.cv.ee/et/vacancy/1683148",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1682671,
+"ruhm": "ai_oskus",
+"pealkiri": "Customer Support Specialist (Estonian language)",
+"tooandja": "NOVA POST Estonia OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-18",
+"url": "https://www.cv.ee/et/vacancy/1682671",
+"uus": false,
+"valdkonnad": [
+"Administratiivtöö",
+"Logistika / transport",
+"Teenindus"
+]
+},
+{
+"id": 1682640,
+"ruhm": "ai_oskus",
+"pealkiri": "IT-juht",
+"tooandja": "Töötukassa vahendatud pakkumised",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-18",
+"url": "https://www.cv.ee/et/vacancy/1682640",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1682576,
+"ruhm": "ai_oskus",
+"pealkiri": "Vanemteenindaja",
+"tooandja": "Töötukassa vahendatud pakkumised",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-18",
+"url": "https://www.cv.ee/et/vacancy/1682576",
+"uus": false,
+"valdkonnad": [
+"Teenindus"
+]
+},
+{
+"id": 1682381,
+"ruhm": "ai_oskus",
+"pealkiri": "Digital workplace support specialist",
+"tooandja": "Elcogen AS",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-17",
+"url": "https://www.cv.ee/et/vacancy/1682381",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1682284,
+"ruhm": "ai_oskus",
+"pealkiri": "Senior Backend Developer (Tallinn)",
+"tooandja": "Hurtigruten Estonia OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-17",
+"url": "https://www.cv.ee/et/vacancy/1682284",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1681557,
+"ruhm": "ai_oskus",
+"pealkiri": "Brändijuht / B2B müügijuht",
+"tooandja": "Töötukassa vahendatud pakkumised",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-14",
+"url": "https://www.cv.ee/et/vacancy/1681557",
+"uus": false,
+"valdkonnad": [
+"Turundus / reklaam"
+]
+},
+{
+"id": 1681475,
+"ruhm": "ai_oskus",
+"pealkiri": "(Senior) Product Analyst, Rides Product (Parental Leave Cover)",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-13",
+"url": "https://www.cv.ee/et/vacancy/1681475",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1681335,
+"ruhm": "ai_oskus",
+"pealkiri": "Salesforce Developer",
+"tooandja": "Hurtigruten Estonia OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-13",
+"url": "https://www.cv.ee/et/vacancy/1681335",
+"uus": false,
+"valdkonnad": [
+"Turism / hotellindus / toitlustus"
+]
+},
+{
+"id": 1680929,
+"ruhm": "ai_oskus",
+"pealkiri": "Head of Customer Experience, Rides",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-13",
+"url": "https://www.cv.ee/et/vacancy/1680929",
+"uus": false,
+"valdkonnad": [
+"Teenindus"
+]
+},
+{
+"id": 1680510,
+"ruhm": "ai_oskus",
+"pealkiri": "Turundusjuht",
+"tooandja": "Kodupaber AS",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-12",
+"url": "https://www.cv.ee/et/vacancy/1680510",
+"uus": false,
+"valdkonnad": [
+"Turundus / reklaam"
+]
+},
+{
+"id": 1680463,
+"ruhm": "ai_oskus",
+"pealkiri": "Haridustehnoloog",
+"tooandja": "Töötukassa vahendatud pakkumised",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-12",
+"url": "https://www.cv.ee/et/vacancy/1680463",
+"uus": false,
+"valdkonnad": [
+"Haridus / teadus"
+]
+},
+{
+"id": 1680400,
+"ruhm": "ai_oskus",
+"pealkiri": "Full-stack arendaja",
+"tooandja": "Töötukassa vahendatud pakkumised",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-12",
+"url": "https://www.cv.ee/et/vacancy/1680400",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1680162,
+"ruhm": "ai_oskus",
+"pealkiri": "Product Operations Specialist, Billing",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-11",
+"url": "https://www.cv.ee/et/vacancy/1680162",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1679822,
+"ruhm": "ai_oskus",
+"pealkiri": "Media Buying Executive",
+"tooandja": "Genius Sports",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-11",
+"url": "https://www.cv.ee/et/vacancy/1679822",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia",
+"Kultuur / kunst / meelelahutus / sport"
+]
+},
+{
+"id": 1679511,
+"ruhm": "ai_oskus",
+"pealkiri": "Pearaamatupidaja",
+"tooandja": "EFTA Accounting OÜ",
+"maakond": "Tartumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-10",
+"url": "https://www.cv.ee/et/vacancy/1679511",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine",
+"Juhtimine"
+]
+},
+{
+"id": 1679129,
+"ruhm": "ai_oskus",
+"pealkiri": "Senior Software Engineer (Consumer Service) (m/f/d)",
+"tooandja": "Riverty",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-10",
+"url": "https://www.cv.ee/et/vacancy/1679129",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1679067,
+"ruhm": "ai_oskus",
+"pealkiri": "Sekretär, assistent",
+"tooandja": "Töötukassa vahendatud pakkumised",
+"maakond": "Ida-Virumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-10",
+"url": "https://www.cv.ee/et/vacancy/1679067",
+"uus": false,
+"valdkonnad": [
+"Administratiivtöö"
+]
+},
+{
+"id": 1678941,
+"ruhm": "ai_oskus",
+"pealkiri": "Lead GTM Engineer, B4B",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-09",
+"url": "https://www.cv.ee/et/vacancy/1678941",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1677317,
+"ruhm": "ai_oskus",
+"pealkiri": "Staff Software Engineer",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677317",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1677199,
+"ruhm": "ai_oskus",
+"pealkiri": "General Manager",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677199",
+"uus": false,
+"valdkonnad": [
+"Logistika / transport"
+]
+},
+{
+"id": 1677173,
+"ruhm": "ai_oskus",
+"pealkiri": "Global Strategy & Operations Manager, Bolt Food",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677173",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1677174,
+"ruhm": "ai_oskus",
+"pealkiri": "Product Operations Specialist, Bolt for Business",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677174",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1677066,
+"ruhm": "ai_oskus",
+"pealkiri": "Software Engineer, Platform (C++)",
+"tooandja": "Lendurai OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677066",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1677019,
+"ruhm": "ai_oskus",
+"pealkiri": "Finnish-speaking Payments Operations & Fraud Analyst",
+"tooandja": "Sisu Tech OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677019",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine",
+"Infotehnoloogia",
+"Muu"
+]
+},
+{
+"id": 1676191,
+"ruhm": "ai_oskus",
+"pealkiri": "Quality and Evals Lead",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-02",
+"url": "https://www.cv.ee/et/vacancy/1676191",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1668077,
+"ruhm": "ai_oskus",
+"pealkiri": "Head of Customer Experience, Delivery",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-10-12",
+"url": "https://www.cv.ee/et/vacancy/1668077",
+"uus": false,
+"valdkonnad": [
+"Teenindus"
+]
+},
+{
+"id": 1615575,
+"ruhm": "ai_oskus",
+"pealkiri": "Senior Product Manager, Supply Incentives",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-07-13",
+"url": "https://www.cv.ee/et/vacancy/1615575",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1686308,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Engineering Manager, Wallet",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-27",
+"url": "https://www.cv.ee/et/vacancy/1686308",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1685312,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Senior Cloud Security Engineer",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-25",
+"url": "https://www.cv.ee/et/vacancy/1685312",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1684807,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Account Manager",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1684807",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1683801,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Global Senior Business Development Manager, Grocery & Retail",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-21",
+"url": "https://www.cv.ee/et/vacancy/1683801",
+"uus": false,
+"valdkonnad": [
+"Juhtimine"
+]
+},
+{
+"id": 1682684,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Product Operations Specialist, Payments",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-18",
+"url": "https://www.cv.ee/et/vacancy/1682684",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1681769,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Senior Accountant",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-16",
+"url": "https://www.cv.ee/et/vacancy/1681769",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine"
+]
+},
+{
+"id": 1681486,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Public Policy Manager, Baltics",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-14",
+"url": "https://www.cv.ee/et/vacancy/1681486",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1681294,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Senior Accountant (maternity cover)",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-13",
+"url": "https://www.cv.ee/et/vacancy/1681294",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine"
+]
+},
+{
+"id": 1680541,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Group Product Manager, Bolt Drive",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-12",
+"url": "https://www.cv.ee/et/vacancy/1680541",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1680302,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Enterprise Partnerships Manager",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-11",
+"url": "https://www.cv.ee/et/vacancy/1680302",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1678946,
+"ruhm": "ai_firma_noue",
+"pealkiri": "People Business Partner",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-09",
+"url": "https://www.cv.ee/et/vacancy/1678946",
+"uus": false,
+"valdkonnad": [
+"Personalijuhtimine"
+]
+},
+{
+"id": 1678945,
+"ruhm": "ai_firma_noue",
+"pealkiri": "FP&A Analyst (Group Payroll)",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-09",
+"url": "https://www.cv.ee/et/vacancy/1678945",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine"
+]
+},
+{
+"id": 1678944,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Senior Finance Program Manager",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-09",
+"url": "https://www.cv.ee/et/vacancy/1678944",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine"
+]
+},
+{
+"id": 1678942,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Finance Systems & Program Manager",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-09",
+"url": "https://www.cv.ee/et/vacancy/1678942",
+"uus": false,
+"valdkonnad": [
+"Finants / raamatupidamine"
+]
+},
+{
+"id": 1678940,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Staff Product Designer, Incentives",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-09",
+"url": "https://www.cv.ee/et/vacancy/1678940",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1678073,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Commercial Category Manager",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-06",
+"url": "https://www.cv.ee/et/vacancy/1678073",
+"uus": false,
+"valdkonnad": [
+"Müük"
+]
+},
+{
+"id": 1677720,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Senior Electronics Engineer",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-05",
+"url": "https://www.cv.ee/et/vacancy/1677720",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1677357,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Commercial Category Manager",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677357",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1677319,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Senior Global Operations Manager",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677319",
+"uus": false,
+"valdkonnad": [
+"Müük"
+]
+},
+{
+"id": 1677267,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Global Maintenance Manager",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677267",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1677269,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Senior Product Manager, Marketplace Balancing",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677269",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1677268,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Growth Analyst",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677268",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1677265,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Internal Audit Manager",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677265",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1677263,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Product Manager, Micromobility Growth and Pricing",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677263",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1677218,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Senior Business Analyst, Ads & Monetization",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677218",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1677205,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Senior Backend Engineer",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677205",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1677210,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Product Operations Specialist, Rides",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677210",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1677213,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Program Manager, Safety Processes & Enforcement",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677213",
+"uus": false,
+"valdkonnad": [
+"Logistika / transport"
+]
+},
+{
+"id": 1677212,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Senior Central Operations Specialist",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677212",
+"uus": false,
+"valdkonnad": [
+"Logistika / transport"
+]
+},
+{
+"id": 1677215,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Key Account Manager, Baltics",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677215",
+"uus": false,
+"valdkonnad": [
+"Müük"
+]
+},
+{
+"id": 1677196,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Finance Manager",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677196",
+"uus": false,
+"valdkonnad": [
+"Õigusabi / juura"
+]
+},
+{
+"id": 1676801,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Senior Performance Marketing Specialist, Delivery",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-03",
+"url": "https://www.cv.ee/et/vacancy/1676801",
+"uus": false,
+"valdkonnad": [
+"Turundus / reklaam"
+]
+},
+{
+"id": 1676304,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Senior Performance Marketing Specialist, Drivers",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-02",
+"url": "https://www.cv.ee/et/vacancy/1676304",
+"uus": false,
+"valdkonnad": [
+"Turundus / reklaam"
+]
+},
+{
+"id": 1675339,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Tax Technology Manager",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-10-29",
+"url": "https://www.cv.ee/et/vacancy/1675339",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1673969,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Regional Manager, Stores",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-10-27",
+"url": "https://www.cv.ee/et/vacancy/1673969",
+"uus": false,
+"valdkonnad": [
+"Juhtimine"
+]
+},
+{
+"id": 1667123,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Senior Manager, Employee Relations",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-10-08",
+"url": "https://www.cv.ee/et/vacancy/1667123",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1666557,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Tax Manager, Micromobility",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-10-07",
+"url": "https://www.cv.ee/et/vacancy/1666557",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1665389,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Senior Program Manager, Category & Segments Supply Operations",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-10-05",
+"url": "https://www.cv.ee/et/vacancy/1665389",
+"uus": false,
+"valdkonnad": [
+"Logistika / transport"
+]
+},
+{
+"id": 1664340,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Marketing Manager, Bolt Drive",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-10-01",
+"url": "https://www.cv.ee/et/vacancy/1664340",
+"uus": false,
+"valdkonnad": [
+"Turundus / reklaam"
+]
+},
+{
+"id": 1662521,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Commercial Excellence Manager",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-09-28",
+"url": "https://www.cv.ee/et/vacancy/1662521",
+"uus": false,
+"valdkonnad": [
+"Müük"
+]
+},
+{
+"id": 1662514,
+"ruhm": "ai_firma_noue",
+"pealkiri": "FP&A Business Partner, Micromobility",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-09-28",
+"url": "https://www.cv.ee/et/vacancy/1662514",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1642315,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Performance Marketing Specialist",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-08-19",
+"url": "https://www.cv.ee/et/vacancy/1642315",
+"uus": false,
+"valdkonnad": [
+"Turundus / reklaam"
+]
+},
+{
+"id": 1615602,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Senior Program Manager - Driver & Marketplace Operations",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-07-13",
+"url": "https://www.cv.ee/et/vacancy/1615602",
+"uus": false,
+"valdkonnad": [
+"Logistika / transport"
+]
+},
+{
+"id": 1615560,
+"ruhm": "ai_firma_noue",
+"pealkiri": "Senior Operations Specialist",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-07-13",
+"url": "https://www.cv.ee/et/vacancy/1615560",
+"uus": false,
+"valdkonnad": [
+"Logistika / transport"
+]
+},
+{
+"id": 1678104,
+"ruhm": "ai_amet",
+"pealkiri": "System & AI Security Engineer",
+"tooandja": "Playtech Estonia OÜ",
+"maakond": "Tartumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-27",
+"url": "https://www.cv.ee/et/vacancy/1678104",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1685734,
+"ruhm": "ai_amet",
+"pealkiri": "Senior Data Scientist, Delivery Consumer Discovery",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-26",
+"url": "https://www.cv.ee/et/vacancy/1685734",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1685621,
+"ruhm": "ai_amet",
+"pealkiri": "Senior Data Scientist, Campaigns",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-26",
+"url": "https://www.cv.ee/et/vacancy/1685621",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1682752,
+"ruhm": "ai_amet",
+"pealkiri": "Sales Executive / Full-Cycle AE (B2B SaaS, AI Visibility)",
+"tooandja": "Snoika OÜ",
+"maakond": "Eesti (täpsustamata)",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-25",
+"url": "https://www.cv.ee/et/vacancy/1682752",
+"uus": false,
+"valdkonnad": [
+"Juhtimine",
+"Müük",
+"Turundus / reklaam"
+]
+},
+{
+"id": 1685068,
+"ruhm": "ai_amet",
+"pealkiri": "Lead / Senior AI Platform Engineer - Fighting Financial Crime",
+"tooandja": "Nordea Estonia",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-25",
+"url": "https://www.cv.ee/et/vacancy/1685068",
+"uus": false,
+"valdkonnad": [
+"Tehnika"
+]
+},
+{
+"id": 1679475,
+"ruhm": "ai_amet",
+"pealkiri": "System & AI Security Engineer",
+"tooandja": "Playtech Estonia OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1679475",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1684680,
+"ruhm": "ai_amet",
+"pealkiri": "AI Engineer",
+"tooandja": "Playtech Estonia OÜ",
+"maakond": "Tartumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1684680",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1676700,
+"ruhm": "ai_amet",
+"pealkiri": "Senior Product Manager – Operations & AI",
+"tooandja": "Inbank",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1676700",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia",
+"Juhtimine",
+"Pangandus / kindlustus"
+]
+},
+{
+"id": 1679285,
+"ruhm": "ai_amet",
+"pealkiri": "AI tarkvaraarendaja",
+"tooandja": "Tervise ja Heaolu Infosüsteemide Keskus",
+"maakond": "Eesti (täpsustamata)",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1679285",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1683188,
+"ruhm": "ai_amet",
+"pealkiri": "Head of AI Solutions Division",
+"tooandja": "ERGO Insurance SE",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-11-19",
+"url": "https://www.cv.ee/et/vacancy/1683188",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia",
+"Juhtimine",
+"Pangandus / kindlustus"
+]
+},
+{
+"id": 1680176,
+"ruhm": "ai_amet",
+"pealkiri": "Senior Data Scientist, Campaigns",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "FULLY_REMOTE",
+"avaldatud": "2026-11-11",
+"url": "https://www.cv.ee/et/vacancy/1680176",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+},
+{
+"id": 1680054,
+"ruhm": "ai_amet",
+"pealkiri": "Hands-on AI Solution Architect",
+"tooandja": "Helmes AS",
+"maakond": "Eesti (täpsustamata)",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-11",
+"url": "https://www.cv.ee/et/vacancy/1680054",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia",
+"Tehnika"
+]
+},
+{
+"id": 1676171,
+"ruhm": "ai_amet",
+"pealkiri": "Platform Engineer (AI Infrastructure)",
+"tooandja": "LHV Bank AS",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-11-02",
+"url": "https://www.cv.ee/et/vacancy/1676171",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia",
+"Pangandus / kindlustus",
+"Tehnika"
+]
+},
+{
+"id": 1675520,
+"ruhm": "ai_amet",
+"pealkiri": "Senior Forward Deployed AI Engineer",
+"tooandja": "LHV Bank AS",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-10-30",
+"url": "https://www.cv.ee/et/vacancy/1675520",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia",
+"Pangandus / kindlustus",
+"Tehnika"
+]
+},
+{
+"id": 1674776,
+"ruhm": "ai_amet",
+"pealkiri": "Postdoctoral Researcher in RISC-V Hardware Design and AI Accelerators",
+"tooandja": "TalTech (Tallinna Tehnikaülikool)",
+"maakond": "Eesti (täpsustamata)",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-10-28",
+"url": "https://www.cv.ee/et/vacancy/1674776",
+"uus": false,
+"valdkonnad": [
+"Haridus / teadus",
+"Infotehnoloogia",
+"Tehnika"
+]
+},
+{
+"id": 1670066,
+"ruhm": "ai_amet",
+"pealkiri": "Tehisintellekti kiirendi",
+"tooandja": "Kaitseressursside Amet",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-10-16",
+"url": "https://www.cv.ee/et/vacancy/1670066",
+"uus": false,
+"valdkonnad": [
+"Avalik sektor",
+"Infotehnoloogia"
+]
+},
+{
+"id": 1662523,
+"ruhm": "ai_amet",
+"pealkiri": "Applied AI Engineer, Operations Automation",
+"tooandja": "Bolt",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-09-28",
+"url": "https://www.cv.ee/et/vacancy/1662523",
+"uus": false,
+"valdkonnad": [
+"Infotehnoloogia"
+]
+}
+],
+"ajalugu": [
+{
+"kuupaev": "2026-11-08",
+"kuulutusi_kokku": 3371,
+"ai_amet": 19,
+"andmeamet": 22,
+"ai_oskus": 51,
+"ai_firma_noue": 42
+},
+{
+"kuupaev": "2026-11-09",
+"kuulutusi_kokku": 3179,
+"ai_amet": 17,
+"andmeamet": 22,
+"ai_oskus": 47,
+"ai_firma_noue": 41
+},
+{
+"kuupaev": "2026-11-10",
+"kuulutusi_kokku": 3298,
+"ai_amet": 17,
+"andmeamet": 24,
+"ai_oskus": 45,
+"ai_firma_noue": 46
+},
+{
+"kuupaev": "2026-11-27",
+"kuulutusi_kokku": 3416,
+"ai_amet": 20,
+"andmeamet": 34,
+"ai_oskus": 74,
+"ai_firma_noue": 43
+},
+{
+"kuupaev": "2026-11-28",
+"kuulutusi_kokku": 3347,
+"ai_amet": 19,
+"andmeamet": 35,
+"ai_oskus": 70,
+"ai_firma_noue": 44
+},
+{
+"kuupaev": "2026-11-29",
+"kuulutusi_kokku": 3308,
+"ai_amet": 17,
+"andmeamet": 35,
+"ai_oskus": 70,
+"ai_firma_noue": 44
+},
+{
+"kuupaev": "2026-11-30",
+"kuulutusi_kokku": 3196,
+"ai_amet": 17,
+"andmeamet": 34,
+"ai_oskus": 68,
+"ai_firma_noue": 44
+}
+],
+"valdkonniti_kuupaev": "2026-11-30",
+"valdkonniti_markus": "CV.ee valdkonnad (sama nimestik mis toopakkumised.json ametivaldkond). kokku = kõik CV.ee kuulutused selles valdkonnas samal päeval; rühmade arvud on sama valdkonna kuulutused rühmas. Mitme valdkonnaga kuulutus on iga valdkonna all.",
+"valdkonniti": [
+{
+"nimi": "Teenindus",
+"kokku": 662,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 6,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Tootmine / töötlemine",
+"kokku": 486,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 3,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Haridus / teadus",
+"kokku": 349,
+"ai_amet": 1,
+"andmeamet": 3,
+"ai_oskus": 3,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Tervishoid ja sotsiaaltöö",
+"kokku": 297,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 0,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Logistika / transport",
+"kokku": 283,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 5,
+"ai_firma_noue": 5
+},
+{
+"nimi": "Ehitus / kinnisvara",
+"kokku": 277,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 1,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Müük",
+"kokku": 223,
+"ai_amet": 1,
+"andmeamet": 0,
+"ai_oskus": 1,
+"ai_firma_noue": 4
+},
+{
+"nimi": "Tehnika",
+"kokku": 221,
+"ai_amet": 5,
+"andmeamet": 4,
+"ai_oskus": 2,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Infotehnoloogia",
+"kokku": 213,
+"ai_amet": 15,
+"andmeamet": 29,
+"ai_oskus": 39,
+"ai_firma_noue": 22
+},
+{
+"nimi": "Turism / hotellindus / toitlustus",
+"kokku": 208,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 1,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Avalik sektor",
+"kokku": 206,
+"ai_amet": 1,
+"andmeamet": 5,
+"ai_oskus": 0,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Kaubandus",
+"kokku": 185,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 1,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Korrakaitse / päästeteenistus / julgeolek",
+"kokku": 160,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 0,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Juhtimine",
+"kokku": 129,
+"ai_amet": 3,
+"andmeamet": 1,
+"ai_oskus": 5,
+"ai_firma_noue": 2
+},
+{
+"nimi": "Turundus / reklaam",
+"kokku": 90,
+"ai_amet": 1,
+"andmeamet": 0,
+"ai_oskus": 6,
+"ai_firma_noue": 4
+},
+{
+"nimi": "Administratiivtöö",
+"kokku": 82,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 5,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Finants / raamatupidamine",
+"kokku": 72,
+"ai_amet": 0,
+"andmeamet": 8,
+"ai_oskus": 5,
+"ai_firma_noue": 5
+},
+{
+"nimi": "Energeetika / elekter",
+"kokku": 71,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 1,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Põllumajandus / keskkonnakaitse",
+"kokku": 68,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 0,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Pangandus / kindlustus",
+"kokku": 55,
+"ai_amet": 4,
+"andmeamet": 10,
+"ai_oskus": 4,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Elektroonika / telekommunikatsioon",
+"kokku": 45,
+"ai_amet": 0,
+"andmeamet": 1,
+"ai_oskus": 4,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Õigusabi / juura",
+"kokku": 36,
+"ai_amet": 0,
+"andmeamet": 1,
+"ai_oskus": 2,
+"ai_firma_noue": 1
+},
+{
+"nimi": "Kultuur / kunst / meelelahutus / sport",
+"kokku": 26,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 3,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Muu",
+"kokku": 15,
+"ai_amet": 0,
+"andmeamet": 1,
+"ai_oskus": 3,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Meedia / avalikud suhted",
+"kokku": 14,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 1,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Personalijuhtimine",
+"kokku": 13,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 1,
+"ai_firma_noue": 1
+},
+{
+"nimi": "Kvaliteedikontroll",
+"kokku": 8,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 0,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Farmaatsia",
+"kokku": 7,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 0,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Tööampsud / hooajaline",
+"kokku": 5,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 0,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Metsandus / puidutöötlemine",
+"kokku": 3,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 0,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Praktika",
+"kokku": 2,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 0,
+"ai_firma_noue": 0
+},
+{
+"nimi": "Kolmas sektor / MTÜ-d",
+"kokku": 2,
+"ai_amet": 0,
+"andmeamet": 0,
+"ai_oskus": 0,
+"ai_firma_noue": 0
+}
+],
+"valdkonnata": 0,
+"it_toovahendid": {
+"kuulutused": [
+{
+"id": 1678104,
+"tooandja": "Playtech Estonia OÜ",
+"pealkiri": "System & AI Security Engineer",
+"avaldatud": "2026-11-27",
+"url": "https://www.cv.ee/et/vacancy/1678104",
+"margid": [
+"AI-agendid",
+"LLM",
+"MCP",
+"vektorotsing"
+],
+"palk": null
+},
+{
+"id": 1675840,
+"tooandja": "AS Mapon",
+"pealkiri": "Senior Product Designer",
+"avaldatud": "2026-11-27",
+"url": "https://www.cv.ee/et/vacancy/1675840",
+"margid": [
+"Claude",
+"ChatGPT/OpenAI",
+"Gemini"
+],
+"palk": {
+"alates": 3500.0,
+"kuni": 5500.0,
+"tunnitasu": false
+}
+},
+{
+"id": 1685734,
+"tooandja": "Bolt",
+"pealkiri": "Senior Data Scientist, Delivery Consumer Discovery",
+"avaldatud": "2026-11-26",
+"url": "https://www.cv.ee/et/vacancy/1685734",
+"margid": [
+"Cursor",
+"Claude",
+"ChatGPT/OpenAI",
+"vektorotsing"
+],
+"palk": null
+},
+{
+"id": 1685174,
+"tooandja": "Raintree Systems OÜ",
+"pealkiri": "Engineering Manager",
+"avaldatud": "2026-11-25",
+"url": "https://www.cv.ee/et/vacancy/1685174",
+"margid": [
+"AI-agendid"
+],
+"palk": {
+"alates": 3200.0,
+"kuni": 3900.0,
+"tunnitasu": false
+}
+},
+{
+"id": 1684828,
+"tooandja": "MONEMON AS",
+"pealkiri": "DevOps Engineer",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1684828",
+"margid": [
+"LLM"
+],
+"palk": null
+},
+{
+"id": 1684680,
+"tooandja": "Playtech Estonia OÜ",
+"pealkiri": "AI Engineer",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1684680",
+"margid": [
+"AI-agendid"
+],
+"palk": null
+},
+{
+"id": 1679475,
+"tooandja": "Playtech Estonia OÜ",
+"pealkiri": "System & AI Security Engineer",
+"avaldatud": "2026-11-24",
+"url": "https://www.cv.ee/et/vacancy/1679475",
+"margid": [
+"AI-agendid",
+"LLM",
+"MCP",
+"vektorotsing"
+],
+"palk": null
+},
+{
+"id": 1684118,
+"tooandja": "Bolt",
+"pealkiri": "Staff Software Engineer, Fintech",
+"avaldatud": "2026-11-23",
+"url": "https://www.cv.ee/et/vacancy/1684118",
+"margid": [
+"AI-agendid"
+],
+"palk": null
+},
+{
+"id": 1678808,
+"tooandja": "ESTO AS",
+"pealkiri": "Chief Data Officer",
+"avaldatud": "2026-11-23",
+"url": "https://www.cv.ee/et/vacancy/1678808",
+"margid": [
+"Cursor",
+"Claude",
+"AI-agendid",
+"LLM"
+],
+"palk": null
+},
+{
+"id": 1683148,
+"tooandja": "Hurtigruten Estonia OÜ",
+"pealkiri": "Backend Developer (Tallinn)",
+"avaldatud": "2026-11-19",
+"url": "https://www.cv.ee/et/vacancy/1683148",
+"margid": [
+"GitHub Copilot",
+"Claude"
+],
+"palk": null
+},
+{
+"id": 1682284,
+"tooandja": "Hurtigruten Estonia OÜ",
+"pealkiri": "Senior Backend Developer (Tallinn)",
+"avaldatud": "2026-11-17",
+"url": "https://www.cv.ee/et/vacancy/1682284",
+"margid": [
+"Claude",
+"AI-agendid"
+],
+"palk": null
+},
+{
+"id": 1681339,
+"tooandja": "Bolt",
+"pealkiri": "Senior Data Analyst, Rides Operational Excellence",
+"avaldatud": "2026-11-13",
+"url": "https://www.cv.ee/et/vacancy/1681339",
+"margid": [
+"Claude",
+"ChatGPT/OpenAI",
+"LLM"
+],
+"palk": null
+},
+{
+"id": 1681338,
+"tooandja": "Bolt",
+"pealkiri": "Senior Data Analyst, Rides Finance",
+"avaldatud": "2026-11-13",
+"url": "https://www.cv.ee/et/vacancy/1681338",
+"margid": [
+"Claude",
+"ChatGPT/OpenAI"
+],
+"palk": null
+},
+{
+"id": 1680162,
+"tooandja": "Bolt",
+"pealkiri": "Product Operations Specialist, Billing",
+"avaldatud": "2026-11-11",
+"url": "https://www.cv.ee/et/vacancy/1680162",
+"margid": [
+"Cursor",
+"Claude"
+],
+"palk": null
+},
+{
+"id": 1679129,
+"tooandja": "Riverty",
+"pealkiri": "Senior Software Engineer (Consumer Service) (m/f/d)",
+"avaldatud": "2026-11-10",
+"url": "https://www.cv.ee/et/vacancy/1679129",
+"margid": [
+"GitHub Copilot",
+"Claude"
+],
+"palk": null
+},
+{
+"id": 1678941,
+"tooandja": "Bolt",
+"pealkiri": "Lead GTM Engineer, B4B",
+"avaldatud": "2026-11-09",
+"url": "https://www.cv.ee/et/vacancy/1678941",
+"margid": [
+"AI-agendid",
+"LLM",
+"RAG",
+"evals"
+],
+"palk": null
+},
+{
+"id": 1677174,
+"tooandja": "Bolt",
+"pealkiri": "Product Operations Specialist, Bolt for Business",
+"avaldatud": "2026-11-04",
+"url": "https://www.cv.ee/et/vacancy/1677174",
+"margid": [
+"LLM"
+],
+"palk": null
+},
+{
+"id": 1676191,
+"tooandja": "Bolt",
+"pealkiri": "Quality and Evals Lead",
+"avaldatud": "2026-11-02",
+"url": "https://www.cv.ee/et/vacancy/1676191",
+"margid": [
+"LLM",
+"evals"
+],
+"palk": null
+},
+{
+"id": 1662523,
+"tooandja": "Bolt",
+"pealkiri": "Applied AI Engineer, Operations Automation",
+"avaldatud": "2026-09-28",
+"url": "https://www.cv.ee/et/vacancy/1662523",
+"margid": [
+"LLM",
+"evals",
+"fine-tuning"
+],
+"palk": null
+}
+],
+"susteemid": [
+{
+"nimi": "LLM",
+"kuulutusi": 9,
+"tooandjaid": 4
+},
+{
+"nimi": "RAG",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "MCP",
+"kuulutusi": 2,
+"tooandjaid": 1
+},
+{
+"nimi": "evals",
+"kuulutusi": 3,
+"tooandjaid": 1
+},
+{
+"nimi": "vektorotsing",
+"kuulutusi": 3,
+"tooandjaid": 2
+},
+{
+"nimi": "fine-tuning",
+"kuulutusi": 1,
+"tooandjaid": 1
+}
+],
+"it_palgaga": 59,
+"kuupaev": "2026-11-30",
+"it_kuulutusi": 213,
+"it_tooandjaid": 80,
+"ai_mainib": {
+"kuulutusi": 76,
+"tooandjaid": 25
+},
+"ai_toovahend_nimega": {
+"kuulutusi": 9,
+"tooandjaid": 5
+},
+"vahendid": [
+{
+"nimi": "VS Code",
+"kuulutusi": 0,
+"tooandjaid": 0
+},
+{
+"nimi": "Visual Studio",
+"kuulutusi": 0,
+"tooandjaid": 0
+},
+{
+"nimi": "JetBrainsi IDE-d",
+"kuulutusi": 0,
+"tooandjaid": 0
+},
+{
+"nimi": "Vim/Neovim",
+"kuulutusi": 0,
+"tooandjaid": 0
+},
+{
+"nimi": "Eclipse",
+"kuulutusi": 0,
+"tooandjaid": 0
+},
+{
+"nimi": "GitHub Copilot",
+"kuulutusi": 2,
+"tooandjaid": 2
+},
+{
+"nimi": "Cursor",
+"kuulutusi": 3,
+"tooandjaid": 2
+},
+{
+"nimi": "Claude",
+"kuulutusi": 9,
+"tooandjaid": 5
+},
+{
+"nimi": "ChatGPT/OpenAI",
+"kuulutusi": 4,
+"tooandjaid": 2
+},
+{
+"nimi": "Gemini",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "AI-agendid",
+"kuulutusi": 8,
+"tooandjaid": 5
+}
+],
+"ajalugu": [
+{
+"kuupaev": "2026-11-28",
+"it_kuulutusi": 226,
+"it_tooandjaid": 85,
+"ai_mainib_tooandjaid": 27,
+"ai_nimega_tooandjaid": 5,
+"VS Code": 0,
+"Visual Studio": 0,
+"JetBrainsi IDE-d": 0,
+"Vim/Neovim": 0,
+"Eclipse": 0,
+"GitHub Copilot": 2,
+"Cursor": 3,
+"Claude": 9,
+"ChatGPT/OpenAI": 4,
+"Gemini": 1,
+"AI-agendid": 8
+},
+{
+"kuupaev": "2026-11-29",
+"it_kuulutusi": 223,
+"it_tooandjaid": 84,
+"ai_mainib_tooandjaid": 26,
+"ai_nimega_tooandjaid": 5,
+"VS Code": 0,
+"Visual Studio": 0,
+"JetBrainsi IDE-d": 0,
+"Vim/Neovim": 0,
+"Eclipse": 0,
+"GitHub Copilot": 2,
+"Cursor": 3,
+"Claude": 9,
+"ChatGPT/OpenAI": 4,
+"Gemini": 1,
+"AI-agendid": 8
+},
+{
+"kuupaev": "2026-11-30",
+"it_kuulutusi": 213,
+"it_tooandjaid": 80,
+"ai_mainib_tooandjaid": 25,
+"ai_nimega_tooandjaid": 5,
+"VS Code": 0,
+"Visual Studio": 0,
+"JetBrainsi IDE-d": 0,
+"Vim/Neovim": 0,
+"Eclipse": 0,
+"GitHub Copilot": 2,
+"Cursor": 3,
+"Claude": 9,
+"ChatGPT/OpenAI": 4,
+"Gemini": 1,
+"AI-agendid": 8
+}
+],
+"markus": "CV.ee valdkond Infotehnoloogia. Loetakse pealkirja ja kuulutuse teksti märksõnu; käsitsi ei kontrollitud. Näitab, mida tööandjad kuulutuses nimetavad, mitte mida arendajad kasutavad."
+},
+"piirangud": "Ainult üks portaal (CV.ee); CV Keskuse otsing ei andnud automaatsel lugemisel tulemusi ja Töötukassa robots.txt keelab otsingulehed. Sama ametikoht võib olla mitmes portaalis. Pealkiri 'analüütik' ilma andmesõnata ei lähe andmeametite alla (äri-, finants- ja turbeanalüütikud)."
 }
