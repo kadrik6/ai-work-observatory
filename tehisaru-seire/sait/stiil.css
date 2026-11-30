@@ -2255,3 +2255,19 @@ html[data-t] .tbl.tf:not(.koik) td .va-m, html[data-t] .tbl.tf:not(.koik) td .va
 /* Teise rea silt („Kes mida teeb?“) on telefonis peidus (30.11.2026, kaheksa alamlehte): sama nimi on kohe üleval rajas
    ja lingid saavad kogu laiuse. Ekraanilugejale jääb nav-elemendi nimi. */
 @media (max-width: 600px) { nav.alam .alam-silt { display: none; } }
+
+/* Ametirühmade muutuse graafik (sait/kasvavad.py, 30.11.2026): pikad rühmanimed vajavad laia veergu; telefonis on nimi
+   riba kohal, muidu murdub nimi viiele reale ja graafik ei mahu ekraanile. Teljel ühikut ei ole, see on pealkirjas. */
+.kv-m.muutus .rida, .kv-m.muutus .telg { grid-template-columns: 21em minmax(0, 1fr) 4.2em; }
+.kv-m.muutus .rida { padding: 2px 0; }
+.kv-m.muutus .rida .n small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kv-m.muutus .rida .v { white-space: nowrap; }
+@media (max-width: 680px) {
+  .kv-m.muutus .rida, .kv-m.muutus .telg { grid-template-columns: minmax(0, 1fr) 4.2em; }
+  .kv-m.muutus .rida .n { grid-column: 1 / -1; text-align: left; }
+  .kv-m.muutus .telg > span:first-child { display: none; }
+}
+/* Oskused kuulutustes: väärtuse veerus on protsent ja sulgudes kuulutuste arv ühel real. */
+.kv-o .lihtne .rida, .kv-o .lihtne .telg { grid-template-columns: 10em minmax(0, 1fr) 8.6em; }
+.kv-o .lihtne .rida .v { white-space: nowrap; }
+@media (max-width: 680px) { .kv-o .lihtne .rida, .kv-o .lihtne .telg { grid-template-columns: 7.4em minmax(0, 1fr) 6.6em; font-size: 14.5px; } }

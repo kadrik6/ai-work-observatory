@@ -144,7 +144,16 @@ def ee_kuulutused(A):
     n = T["it_tooandjaid"]
     if not (0 < T["ai_toovahend_nimega"]["tooandjaid"] <= T["ai_mainib"]["tooandjaid"] <= n):
         raise AndmeViga("ai-tookuulutused.json it_toovahendid: tööandjate arvud ei klapi (tööriist ≤ tehisaru ≤ kõik)")
-    return T
+    # Osakaalu jagaja (30.11.2026): tööandjad, kelle IT-kuulutuse teksti saab lugeda. Pildina kuulutusest märksõna ei leia,
+    # seega ei saa see olla ei lugejas ega jagajas. Vana andmefail (ilma nende väljadeta) kasutab kõiki IT-tööandjaid.
+    if T.get("it_loetavate_tooandjaid") and "ai_mainib_loetav" in T:
+        osa = {"n": T["it_loetavate_tooandjaid"], "ai": T["ai_mainib_loetav"]["tooandjaid"],
+               "nim": T["ai_toovahend_nimega_loetav"]["tooandjaid"], "loetav": True}
+        if not (0 < osa["nim"] <= osa["ai"] <= osa["n"] <= n and T["it_loetavaid"] <= T["it_kuulutusi"]):
+            raise AndmeViga("ai-tookuulutused.json it_toovahendid: loetava tekstiga kuulutuste arvud ei klapi")
+    else:
+        osa = {"n": n, "ai": T["ai_mainib"]["tooandjaid"], "nim": T["ai_toovahend_nimega"]["tooandjaid"], "loetav": False}
+    return {**T, "osa": osa}
 
 
 def tahvli_read(U):
@@ -244,16 +253,19 @@ def tahvel(U, A=None):
     read = tahvli_read(U)
     T = ee_kuulutused(A)
     if T:
-        n, ai_t, nim_t = T["it_tooandjaid"], T["ai_mainib"]["tooandjaid"], T["ai_toovahend_nimega"]["tooandjaid"]
+        n, ai_t, nim_t, loetav = T["osa"]["n"], T["osa"]["ai"], T["osa"]["nim"], T["osa"]["loetav"]
         toimetid = [v["nimi"] for v in T["vahendid"] if v["nimi"] in ("VS Code", "Visual Studio", "JetBrainsi IDE-d", "Vim/Neovim", "Eclipse")]
         red0 = all(v["tooandjaid"] == 0 for v in T["vahendid"] if v["nimi"] in toimetid)
         read.append(dict(
             kys="Kas Eesti IT-kuulutused mainivad tehisaru?", ank="d-tv-ee-kuulutused", ava="Vaata tööriistade kaupa",
             sona=tt.sona_osa(ai_t / n * 100), arv=f"{ai_t} tööandjat {n}-st",
-            all=f"mainib tehisaru IT-kuulutuses; tööriista nimetab {nim_t}",
+            all=(f"mainib tehisaru IT-kuulutuses, mille teksti saab lugeda; tööriista nimetab {nim_t}" if loetav
+                 else f"mainib tehisaru IT-kuulutuses; tööriista nimetab {nim_t}"),
             pilt=jaotusriba([("s", nim_t / n * 100), ("m", (ai_t - nim_t) / n * 100)],
                             f"Tehisaru tööriista nimetab {nim_t}, tehisaru mainib kokku {ai_t} tööandjat {n}-st"),
-            mrk=(f"CV.ee Infotehnoloogia kuulutused {kp(T['kuupaev'])}, märksõnad, käsitsi kontrollimata. Tume osa: nimetab tehisaru "
+            mrk=(f"CV.ee Infotehnoloogia kuulutused {kp(T['kuupaev'])}, märksõnad, käsitsi kontrollimata. "
+                 + (f"IT-kuulutusi oli {T['it_kuulutusi']}; teksti saab lugeda {T['it_loetavaid']} kuulutusel {n} nimega tööandjalt, ülejäänud on pildina. " if loetav else "")
+                 + "Tume osa: nimetab tehisaru "
                  f"tööriista; hele: mainib tehisaru muul moel. Näitab, mida tööandja kuulutuses nimetab, mitte mida arendajad kasutavad."
                  + (" Koodiredaktoreid ei nimetanud ükski kuulutus." if red0 else "")),
             liik="arvutatud", allikas="Seire arvutus CV.ee kuulutustest", kuup=kp(T["kuupaev"])))
@@ -514,8 +526,11 @@ def uksikasjad(U, L, A=None):
     ei_tea = ei_tea.replace("@EESTI@", " Eesti kohta on ainult CV.ee kuulutuste märksõnad (vt tahvel)." if T else "")
     ee = ""
     if T:
+        loetav_l = (f' Teksti saab lugeda {T["it_loetavaid"]} kuulutusel {T["osa"]["n"]} nimega tööandjalt; tahvli rida loeb ainult neid '
+                    f'({T["osa"]["ai"]} tööandjat {T["osa"]["n"]}-st). Tabelis on kõik IT-kuulutused, ka need, kus tehisaru on ainult pealkirjas.'
+                    if T["osa"]["loetav"] else "")
         ee = f"""
-<p class="ps">CV.ee valdkonna Infotehnoloogia kuulutused {kp(T["kuupaev"])}: {T["it_kuulutusi"]} kuulutust, {T["it_tooandjaid"]} tööandjat. Loeme tööandjaid, sest üks tööandja võib anda kümneid kuulutusi. Märksõnad pealkirjas ja tekstis, käsitsi kontrollimata. See näitab, mida tööandja kuulutuses nimetab, mitte mida arendajad tööl kasutavad. Andmeid kogutakse edaspidi iga päev.</p>
+<p class="ps">CV.ee valdkonna Infotehnoloogia kuulutused {kp(T["kuupaev"])}: {T["it_kuulutusi"]} kuulutust, {T["it_tooandjaid"]} tööandjat. Loeme tööandjaid, sest üks tööandja võib anda kümneid kuulutusi.{loetav_l} Märksõnad pealkirjas ja tekstis, käsitsi kontrollimata. See näitab, mida tööandja kuulutuses nimetab, mitte mida arendajad tööl kasutavad. Andmeid kogutakse edaspidi iga päev.</p>
 {tabel(["Mida kuulutus nimetab", "Tööandjaid", "Kuulutusi"],
        [["<b>Tehisaru, kokku</b>", str(T["ai_mainib"]["tooandjaid"]), str(T["ai_mainib"]["kuulutusi"])],
         ["<b>Tehisaru tööriist, kokku</b>", str(T["ai_toovahend_nimega"]["tooandjaid"]), str(T["ai_toovahend_nimega"]["kuulutusi"])]]

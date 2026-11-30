@@ -1337,6 +1337,10 @@ def ai_kuulutused(A):
                       for g in TK_NIMI if ruhmad_k.get(g))
     kus_k = collections.Counter(r.get("maakond") for r in K.get("kuulutused", []) if r.get("maakond"))
     kus_val = "".join(f'<option value="{e(m)}">{e(m)} ({c})</option>' for m, c in kus_k.most_common())
+    # 30.11.2026: tehisaru mainimist saab otsida ainult kuulutustest, mille tekst on otsingus olemas (osa on pildina)
+    tekstiga = K.get("tekstiga_kokku")
+    loetav_l = (f' Ametid on liigitatud pealkirja järgi kõigist kuulutustest. Tehisaru mainimist saab otsida ainult {_arvt(tekstiga)} kuulutusest, '
+                f'mille teksti saab lugeda; ülejäänud {_arvt(K["kuulutusi_kokku"] - tekstiga)} on enamasti pildina.' if tekstiga else "")
     fn = R.get("ai_firma_noue")
     fn_t = ""
     if fn:
@@ -1348,7 +1352,7 @@ def ai_kuulutused(A):
 <div class="g12">
 <section class="pn sp12" id="ai-kuulutused" aria-labelledby="h-ai-kuulutused">
   <div class="pn-h"><h2 id="h-ai-kuulutused">{_arvt(K["kuulutusi_kokku"])} kuulutusest {R["ai_amet"]["arv"] + R["andmeamet"]["arv"]} on tehisaru- või andmeametid; <b>lisaks mainib tehisaru {R["ai_oskus"]["arv"]} muu ameti kuulutust</b></h2></div>
-  <p class="ps">CV.ee, {kp(kp_)}. „Uus“ = avaldatud viimase 7 päeva jooksul.</p>
+  <p class="ps">CV.ee, {kp(kp_)}. „Uus“ = avaldatud viimase 7 päeva jooksul.{loetav_l}</p>
   <div class="plaadid kaks">{plaadid}</div>
   <div class="kaks tk-ribad">
     <div><p class="gt">Kes otsib: enim kuulutusi ({kokku3} kuulutust kolmes rühmas)</p>{ribad(tooandjad)}{f'<p class="ps">Lisaks {n_tk} kuulutust Töötukassa kaudu: CV.ee neis tööandjat ei nimeta, need on loendis allpool.</p>' if n_tk else ""}</div>
