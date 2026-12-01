@@ -83,3 +83,12 @@ def test_koondamiste_lause_ei_loe_ettevotte_enda_pohjust(A, sait):
     assert "nimetab põhjusena" not in t and "nimetab koondamise põhjusena" not in t
     # vana väidete lehe link on asendatud lahknevuste lehega
     assert 'href="lahknevused.html#muutused"' in _jaotis(sait["index.html"], "muutus")
+
+
+def test_samas_ametis_umberjaotus_esimene_ja_kuulutused_teine(sait):
+    """Kadri 2.12.2026 01:29: „Kuidas ülesanded tehisaruga ümber jagunevad?“ kõige üles, „Mitu kuulutust on tehisaru- ja
+    andmeametid?“ teiseks."""
+    h = sait["voimalus-samas-ametis.html"]
+    main = h[h.index("<main"):h.index("</main>")]
+    kohad = [main.index(x) for x in ('<section class="jaotis" id="umberjaotus"', 'id="ai-kuulutused"', 'id="h-oskused"')]
+    assert kohad == sorted(kohad) and 'id="d-v-umberjaotus"' not in main and 'id="d-too-ai-tood"' not in main

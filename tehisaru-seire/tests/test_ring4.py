@@ -125,9 +125,9 @@ def test_samas_ametis_on_lahti_ainult_oskuste_tabel(A, sait):
     h = sait[SAMAS]
     if kv.oskused(A) is None:
         pytest.skip("koguja ei ole veel oskusi lugenud")
-    assert lahti(h)[0] == "oskused" and set(lahti(h)) <= {"oskused", "tooriistad"}
-    # ring 7 (Kadri valik C1 1.12.2026): Anthropicu ülesannete ümberjagunemine on samuti klõpsu taga
-    assert kinni(h) == ["too-ai-tood", "too-kiirus", "v-umberjaotus"]
+    # Kadri 2.12.2026 01:29: ümberjagunemine kõige üles, tehisaru- ja andmeametite kuulutused teiseks (varem klõpsu taga)
+    assert lahti(h)[:3] == ["umberjaotus", "ai-kuulutused", "oskused"] and set(lahti(h)) <= {"umberjaotus", "ai-kuulutused", "oskused", "tooriistad"}
+    assert kinni(h) == ["too-kiirus"]
     # ankrud, millele teised lehed viitavad, on alles; sait.js avab ploki
     for a in ("oskused", "ulesanded"):
         assert f'id="{a}"' in h, a

@@ -38,24 +38,16 @@
           "nimi": "Samas ametis edasi",
           "h1": "Samas ametis edasi",
           "jaotised": [
-            "v-oskused",
-            "too:ai-tood",
-            "too:kiirus",
             "v-umberjaotus",
+            "too:ai-tood",
+            "v-oskused",
+            "too:kiirus",
             "v-tooriistad"
           ],
           "klopsu_taga": {
-            "too:ai-tood": [
-              "Mitu kuulutust on tehisaru- ja andmeametid?",
-              "kuulutuste loend, maakonnad ja tööandjad"
-            ],
             "too:kiirus": [
               "Kas tehisaru teeb töö kiiremaks?",
               "neli katset ja kes võidab"
-            ],
-            "v-umberjaotus": [
-              "Kuidas ülesanded tehisaruga ümber jagunevad?",
-              "Anthropicu intervjuuuuring, 58 ettevõtet"
             ]
           }
         },
