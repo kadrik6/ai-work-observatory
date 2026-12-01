@@ -1,0 +1,64 @@
+{
+ "pealkiri": "Working with AI",
+ "autorid": "Nathan Wilmers, Maxim Massenkoff, Peter McCrory (Anthropic)",
+ "url": "https://www.anthropic.com/research/working-with-ai",
+ "avaldatud": "2026-11-23",
+ "loetud": "2026-12-01",
+ "intervjuusid": 66,
+ "ettevotteid": 58,
+ "muutusi": 175,
+ "joonis": "Task reallocation across jobs",
+ "markus": "Arvud on joonise sõlmede siltidelt (loetud käsitsi 1.12.2026); mõlema poole summa on 175. Joonis näitab ainult summasid, mitte seda, kust kuhu ülesanne liikus. Esimene rida: enne = ülesanded, mida varem polnud (uus töö); nüüd = ülesanded, mida enam keegi ei tee (automatiseeritud).",
+ "read": [
+  {
+   "roll": "Keegi (uus töö / automatiseeritud)",
+   "enne": 68,
+   "nyyd": 37
+  },
+  {
+   "roll": "Ärifunktsioonid",
+   "enne": 25,
+   "nyyd": 32
+  },
+  {
+   "roll": "Insenerid",
+   "enne": 31,
+   "nyyd": 29
+  },
+  {
+   "roll": "Juhid",
+   "enne": 2,
+   "nyyd": 25
+  },
+  {
+   "roll": "Valdkonna spetsialistid",
+   "enne": 8,
+   "nyyd": 20
+  },
+  {
+   "roll": "IT ja turve",
+   "enne": 11,
+   "nyyd": 8
+  },
+  {
+   "roll": "Tootejuhid",
+   "enne": 6,
+   "nyyd": 9
+  },
+  {
+   "roll": "Andmeanalüütikud",
+   "enne": 8,
+   "nyyd": 7
+  },
+  {
+   "roll": "Disainerid",
+   "enne": 7,
+   "nyyd": 6
+  },
+  {
+   "roll": "Lepingupartnerid ja välisallhange",
+   "enne": 9,
+   "nyyd": 2
+  }
+ ]
+}

@@ -41,6 +41,7 @@
             "v-oskused",
             "too:ai-tood",
             "too:kiirus",
+            "v-umberjaotus",
             "v-tooriistad"
           ],
           "klopsu_taga": {
@@ -51,6 +52,10 @@
             "too:kiirus": [
               "Kas tehisaru teeb töö kiiremaks?",
               "neli katset ja kes võidab"
+            ],
+            "v-umberjaotus": [
+              "Kuidas ülesanded tehisaruga ümber jagunevad?",
+              "Anthropicu intervjuuuuring, 58 ettevõtet"
             ]
           }
         },
@@ -275,6 +280,7 @@
             "tv-kuulutused",
             "tv-ajastud",
             "tv-agendid",
+            "tv-maailm",
             "tv-too-sisu",
             "tv-uksikasjad"
           ]

@@ -12,6 +12,7 @@ sisu/cli-allalaadimised.csv (npm ja PyPI täis kuud). Eri allikaid ühte aegritt
 import csv
 from pathlib import Path
 
+import oskused_maailm
 from andmekiht import AndmeViga
 from komponendid import allikarida, e, kp, lihtribad, muutus, pr, tabel
 
@@ -497,15 +498,10 @@ def uksikasjad(U, L, A=None, ette=()):
 {lihtribad([(f"{y}", v, None) for y, v in ai], 100, 20, fookus=2, k=0)}
 {allikarida([(f"Stack Overflow {y}", _v(U, "Kasutab AI-tööriistu arendustöös", SO, y)[1]["url"], "") for y, _ in ai] + [("2026", r26["url"], "teine küsimus")])}
 """
-    pakkujad = [("Anthropic", "Anthropic (pakkuja)"), ("OpenAI", "OpenAI (pakkuja)"), ("Google", "Google (pakkuja)"),
-                ("DeepSeek", "DeepSeek (pakkuja)"), ("Alibaba Qwen", "Alibaba Qwen (pakkuja)"), ("Mistral", "Mistral AI (pakkuja)")]
-    _, r_p = _v(U, "Anthropic (pakkuja)", SO, "2026")
     p0, r_o = _v(U, "Programmeerimise osa kõigist tokenitest", OR, "2025", "alguses")
     p1, _ = _v(U, "Programmeerimise osa kõigist tokenitest", OR, "2025", "nov")
+    # Ring 7: Stack Overflow 2026 pakkujate joonis on nüüd jaotises „Mida arendajad maailmas kasutavad?“ (sama arv kaks korda ei ole)
     mudelid = f"""
-<p class="ps">Stack Overflow 2026: milliste pakkujate keelemudeleid arendajad kasutasid, % neist, kes küsimusele vastasid (n {_tuh(r_p["valim_kusimusele"])}). Üks inimene võib kasutada mitut.</p>
-{_ribad(U, [(s, n, SO, "2026") for s, n in pakkujad], 100)}
-{allikarida([("Stack Overflow 2026", r_p["url"], "")])}
 <p class="ps">Vahendusplatvormil OpenRouter kasvas programmeerimise osa kõigist töödeldud tokenitest 2025. aastal umbes {pr(p0, 0)}%-lt üle {pr(p1, 0)}%-ni. See on ühe platvormi liiklus, mitte kogu turg.</p>
 {allikarida([("OpenRouter, State of AI", r_o["url"], "nov 2024 – nov 2025")])}"""
     ollama, r_ol = _v(U, "Ollama agentide raamistikuna", SO, "2025")
@@ -542,7 +538,7 @@ def uksikasjad(U, L, A=None, ette=()):
         ("tv-ee-kuulutused", "Mida Eesti IT-kuulutused nimetavad?", "CV.ee, tööandjad ja kuulutused tööriistade kaupa", ee),
         ("tv-kasutus", "Kui paljud arendajad kasutavad tehisaru?", "Stack Overflow 2023–2026", kasutus),
         ("tv-kasurida", "Kui palju agente terminali laaditakse?", "npm allalaadimised kuus, see ei ole kasutajate arv", sec_kasurida(L)),
-        ("tv-mudelid", "Milliste ettevõtete mudeleid kasutatakse?", "Stack Overflow 2026, OpenRouter", mudelid),
+        ("tv-mudelid", "Kui suur osa mudelite liiklusest on programmeerimine?", "OpenRouter, üks vahendusplatvorm", mudelid),
         ("tv-lokaal", "Kas kasutatakse oma arvutis töötavaid mudeleid?", "esinduslikku numbrit pole", lokaal),
         ("tv-ei-tea", "Mida need numbrid ei näita?", "Eesti, kasutajate arv, valim", ei_tea),
     ]).replace('id="h-uksikasjad"', 'id="h-tv-uksikasjad"').replace('aria-labelledby="h-uksikasjad"', 'aria-labelledby="h-tv-uksikasjad"')
@@ -629,6 +625,8 @@ def plokid(A, vaade):
         ("tv-tahvel", [("tv-tahvel", "Kokkuvõte")], tahvel(U, A)),
         ("tv-ajastud", [("ajastud", "Enne ja nüüd")], ajastud(U)),
         ("tv-agendid", [("agendid", "Agendid")], sec_agendid(U)),
+        # Ring 7 (Kadri 1.12.2026, oskuste katselehe F2 ja D2): maailma pingerida ja Eesti tööandjad kõrval
+        ("tv-maailm", [("maailm-tooriistad", "Maailma pingerida")], oskused_maailm.sec_maailm(A)),
         ("tv-too-sisu", [("too-sisu", "Töö sisu")], too_sisu(U)),
         ("tv-uksikasjad", [("h-tv-uksikasjad", "Üksikasjad")], uksikasjad(U, L, A, ette=[
             ("tv-kogemus", "Kas kogenud arendajad kasutavad teisi tööriistu?", "Stack Overflow 2026, staaži järgi", sec_kogemus(kogemus(), U)),

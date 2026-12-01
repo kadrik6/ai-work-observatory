@@ -1,0 +1,29 @@
+{
+ "allikas": "Hacker News, „Ask HN: Who is hiring? (November 2026)“",
+ "url": "https://news.ycombinator.com/item?id=50338728",
+ "kuu": "2026-11",
+ "loetud": "2026-12-01",
+ "tooandjaid": 227,
+ "valja_jaetud": "235 põhipostitusest 8 on tööotsijate omad (algavad „Location:“); need ei ole tööandjad ja jäid välja.",
+ "uhik": "tööandja: igal firmal on lõimes üks põhipostitus",
+ "reeglid": "Samad märksõnareeglid mis CV.ee kuulutustel: tooelu-seire/uuendus/ai_tood.py (OSKUSED, SUSTEEMID, TOOVAHENDID[„AI-agendid“]), seisuga 1.12.2026.",
+ "korrata": "Postituste tekst: https://hn.algolia.com/api/v1/search?tags=comment,story_50338728&numericFilters=parent_id=50338728&hitsPerPage=1000. Postituste teksti repos ei hoita; siin on ainult loendus.",
+ "oskused": {
+  "Tehisaru": 132,
+  "Pilveteenused (AWS, Azure, GCP)": 36,
+  "SQL": 34,
+  "Python": 54,
+  "JavaScript/TypeScript": 59,
+  "Docker/Kubernetes": 28,
+  "Git": 25,
+  "Linux": 15,
+  "Jira": 2,
+  "Agile/Scrum": 1
+ },
+ "susteemid": {
+  "LLM": 22,
+  "RAG": 3,
+  "MCP": 9,
+  "AI-agendid": 39
+ }
+}

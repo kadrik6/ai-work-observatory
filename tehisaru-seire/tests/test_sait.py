@@ -3240,7 +3240,7 @@ def test_avaleht_tehnilisele_lugejale(A, sait):
     if not T:
         assert 'id="kuulutused"' not in h
         return
-    k = _jaotis(h, "kuulutused")
+    k = _jaotis(h, "kuulutused").split('<details class="ev-vrd om-vrd"')[0]  # ring 7: maailma võrdlus on loendist eraldi
     nahtav = k.split('<details class="ik-veel">')[0]
     assert nahtav.count("<li>") == min(at.NAHTAV, k.count("<li>"))
     paarid = {(r["tooandja"], r["pealkiri"]) for r in T["kuulutused"]}

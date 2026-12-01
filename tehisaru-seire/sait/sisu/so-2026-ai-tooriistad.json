@@ -1,0 +1,192 @@
+{
+ "allikas": "Stack Overflow Developer Survey 2026, https://survey.stackoverflow.co/2026/ai/data ja /technology/data",
+ "loetud": "2026-12-01",
+ "valim": "30 903 kehtivat vastust 169 riigist, küsitlus 23.06–5.08.2026; ise valitud",
+ "protsendi_alus": "rühma küsimusele vastanud (Used · n)",
+ "ryhmad": [
+  {
+   "ryhm": "Mudelipakkujad",
+   "n": 11895,
+   "top": [
+    [
+     "Anthropic",
+     74.6
+    ],
+    [
+     "OpenAI",
+     74.3
+    ],
+    [
+     "Google AI",
+     54.5
+    ],
+    [
+     "Microsoft",
+     26.4
+    ],
+    [
+     "DeepSeek",
+     18.9
+    ]
+   ]
+  },
+  {
+   "ryhm": "Koodiagendid",
+   "n": 12255,
+   "top": [
+    [
+     "Claude Code",
+     65.5
+    ],
+    [
+     "GitHub Copilot",
+     58.7
+    ],
+    [
+     "OpenAI Codex",
+     29.5
+    ],
+    [
+     "Cursor",
+     25.5
+    ],
+    [
+     "Google Antigravity",
+     16.0
+    ]
+   ]
+  },
+  {
+   "ryhm": "Agendiraamistikud",
+   "n": 4400,
+   "top": [
+    [
+     "LangChain",
+     30.2
+    ],
+    [
+     "OpenAI Agents SDK",
+     23.8
+    ],
+    [
+     "Terminal Use",
+     18.9
+    ],
+    [
+     "LangGraph",
+     18.8
+    ],
+    [
+     "Llama Stack",
+     17.4
+    ]
+   ]
+  },
+  {
+   "ryhm": "Töövoogude automatiseerimine",
+   "n": 4173,
+   "top": [
+    [
+     "Make",
+     38.9
+    ],
+    [
+     "n8n",
+     32.7
+    ],
+    [
+     "Zapier",
+     18.5
+    ],
+    [
+     "Temporal",
+     6.0
+    ],
+    [
+     "Prefect",
+     3.0
+    ]
+   ]
+  },
+  {
+   "ryhm": "Jälgimine ja hindamine",
+   "n": 2277,
+   "top": [
+    [
+     "Sentry",
+     26.0
+    ],
+    [
+     "LangSmith",
+     17.3
+    ],
+    [
+     "MLflow",
+     15.2
+    ],
+    [
+     "Langfuse",
+     15.2
+    ],
+    [
+     "Datadog LLM",
+     11.9
+    ]
+   ]
+  },
+  {
+   "ryhm": "No-code ja AI-ehitajad",
+   "n": 2219,
+   "top": [
+    [
+     "Lovable",
+     38.3
+    ],
+    [
+     "Replit",
+     28.3
+    ],
+    [
+     "v0",
+     27.5
+    ],
+    [
+     "Bolt.new",
+     17.2
+    ],
+    [
+     "Base44",
+     11.3
+    ]
+   ]
+  },
+  {
+   "ryhm": "Agendi mälu",
+   "n": 1392,
+   "top": [
+    [
+     "Mem0",
+     20.0
+    ],
+    [
+     "LangMem",
+     15.2
+    ],
+    [
+     "Memary",
+     12.6
+    ],
+    [
+     "Graphiti",
+     11.6
+    ],
+    [
+     "Supermemory",
+     11.6
+    ]
+   ]
+  }
+ ],
+ "puudub": "Vektorandmebaase 2026. aasta küsitlus ei küsinud.",
+ "url": "https://survey.stackoverflow.co/2026/ai/data"
+}

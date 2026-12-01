@@ -7,6 +7,7 @@ import datetime
 from pathlib import Path
 
 import andmekiht as andmed
+import oskused_maailm
 from abi import SEESTYTLEV, ARVSONAD, a, alam_h1, kontrolli, link, jaga, pea, seotud
 from andmekiht import EL, AndmeViga
 from komponendid import (aastatulbad, ajajoon, allikarida, e, ei_naita, faktid, hantlid, kaart, kp, lihtribad,
@@ -778,13 +779,23 @@ def too(A, vaade, vaated=None):
         ("portaalid", [("toopakkumised", "Tööpakkumised")], toopakkumised(A)),
         # Eesti IT-kuulutuste märksõnad (29.11.2026 avalehe plokk) on lehe „Arendajad ja IT“ osa
         ("tv-kuulutused", [("kuulutused", "Eesti kuulutused")],
-         (lambda T_: f'<div class="g12">{avaleht_tehniline.sec_kuulutused(T_)}</div>' if T_ else "")(avaleht_tehniline.kuulutused(A))),
+         (lambda T_: f'<div class="g12">{_lopu_ette(avaleht_tehniline.sec_kuulutused(T_), oskused_maailm.vordlus_hn(A))}</div>' if T_ else "")(avaleht_tehniline.kuulutused(A))),
         ("uuritakse", [("uuritakse", "Mida uuritakse"), ("publikatsioonid", "Publikatsioonid"), ("eesti-allikad", "Eesti allikad")], sec_uuritakse),
         # Minu amet (Kadri 27.11.2026, topelt-teemandi samm 2): ameti valik, ametirühmad, üksikasjad
         *minu_amet.plokid(A, vaade),
         # Arendajate tööriistad (Kadri 27.11.2026: eraldi lehel ja visualiseeritult, ka käsurea kasutus)
         *toovahendid.plokid(A, vaade),
     ])
+
+
+def _lopu_ette(html, lisa):
+    """Ring 7: võrdlusplokk läheb jaotise sisse, viimase </section> ette."""
+    if not lisa:
+        return html
+    i = html.rfind("</section>")
+    if i < 0:
+        raise AndmeViga("Võrdlusploki jaoks ei leitud jaotise lõppu")
+    return html[:i] + lisa + "\n" + html[i:]
 
 
 def _too_reeglid(A, vaated):
