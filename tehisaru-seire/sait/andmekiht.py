@@ -41,10 +41,28 @@ def jata_valja(A):
             del F[nimi]
 
 
+UHISTEATE_AKEN_PAEVI = 45  # sama aken, mille piires loetakse ettevõte nime järgi samaks
+
+
+def ilma_uhisteadeteta(juhtumid):
+    """Mitme ettevõtte ühisteade („A; B“) jääb välja, kui igal neist ettevõtetest on samal ajal oma teade: muidu on sama
+    koondamine loendis kaks korda. 1.12.2026: Töö leht luges 12 teadet ja avaleht 11, sest Äripäeva esimene lugu nimetas
+    kaks firmat koos ja järgmise päeva uudis tõi kummagi eraldi. Ühisteade, mille mõnel ettevõttel oma teadet pole, jääb."""
+    import datetime as _dt
+    paev = lambda j: _dt.date.fromisoformat(j["kuupaev"][:10])  # noqa: E731
+    yksi = [(j["ettevote"].strip().lower(), paev(j)) for j in juhtumid if ";" not in j["ettevote"]]
+
+    def kordus(j):
+        osad = [o.strip().lower() for o in j["ettevote"].split(";") if o.strip()]
+        return len(osad) > 1 and all(any(n == o and abs((paev(j) - k).days) <= UHISTEATE_AKEN_PAEVI for n, k in yksi) for o in osad)
+    return [j for j in juhtumid if not kordus(j)]
+
+
 def lisa_uudiste_koondamised(A):
     """Igapäevaste uudiste Eesti koondamised, mida käsitsi kontrollitud nimekirjas veel pole, lähevad Töö vaatesse
     kandidaadina (Kadri 6.11.2026: Eesti Energia puudus, sest nimekiri uuenes ainult käsitsi). Ettevõte loetakse samaks
-    nime järgi 45 päeva piires. Arvu võetakse ainult arvuväljast, mitte tekstist."""
+    nime järgi 45 päeva piires. Arvu võetakse ainult arvuväljast, mitte tekstist. Lõpus jäävad välja ühisteated, mille iga
+    ettevõte on loendis ka eraldi (ilma_uhisteadeteta)."""
     K = A.get("koondamised") or {}
     if not K or not A.get("uudised"):
         return
@@ -65,6 +83,7 @@ def lisa_uudiste_koondamised(A):
             "arv_eestis": arv, "arv_tekst": r.get("arv_tekst") or "", "roll": r["ai_roll"], "pohjus": r.get("pohjus", "")[:300],
             "pealkiri": r["pealkiri"], "url": r["url"], "allikas": r["allikas"], "kandidaat": True})
         olemas.append((r["ettevote"].lower(), kp_))
+    K["juhtumid"] = ilma_uhisteadeteta(K["juhtumid"])
     K["juhtumid"].sort(key=lambda j: j["kuupaev"], reverse=True)
 
 

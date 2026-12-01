@@ -385,8 +385,16 @@ def tana_h1(A):
     S = statistikast_valjas(Andmed(A))
     stat = (f"Ametite statistika ulatub {lopuni(S['U']['kvartal'][1])}, nii et {kuuvahemik(S['kuud'], ses=True)} teatatud koondamised pole selles veel sees."
             if S["valjas"] else "Ametite statistika jääb muutustest maha ega näita veel, kas tööd on vähem.")
-    return (f"Eestis kasutab tehisaru juba **{pr(ein['vaartus'])}% inimestest**, tööl pool hõivatutest ¦ "
-            f"Tööturul on esimesed märgid: {' ja '.join(margid)}. {stat}")
+    marg = f"Tööturul on esimesed märgid: {' ja '.join(margid)}. {stat}"
+    # Kadri 1.12.2026 (läbimõtlemine, otsus O1): lugeja otsus on, mis oskust arendada, seega algab avaleht oskustest.
+    # Kasutuse number jääb lead-i. Kuni koguja oskusi ei loe, jääb varasem pealkiri.
+    import kasvavad as kv
+    O = kv.oskused(A)
+    if O is None:
+        return f"Eestis kasutab tehisaru juba **{pr(ein['vaartus'])}% inimestest**, tööl pool hõivatutest ¦ {marg}"
+    return (f"{kv.oskuste_pealkiri(kv.oskuste_vastus(O), algus='Töökuulutustes on')} ¦ "
+            f"Loendus on CV.ee kuulutustest {kp(O['kuupaev'])}; {kv._eraldi(O)[0]} loeb seire eraldi. "
+            f"Eestis kasutab tehisaru {pr(ein['vaartus'])}% inimestest, tööl pool hõivatutest. {marg}")
 
 
 def tana_metoodika(A):
@@ -477,7 +485,7 @@ def avaleht(A, vaade, vaated):
             + '<div class="g12">' + ameti_otsing() + "</div>" + allikad + lisa)
 
 
-UKSED = ("uudised", "kes", "voimalus", "reeglid")
+UKSED = ("voimalus", "uudised", "kes", "reeglid")  # menüü järjekord; „Kus on võimalus?“ on esimene (otsus O1, 1.12.2026)
 
 
 def uksed(A, vaated):

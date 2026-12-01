@@ -280,6 +280,14 @@
           if (!g.hidden && !esim) esim = g;
         });
         pn.querySelectorAll('.u-paev').forEach(function (g) { g.classList.toggle('uusim', g === esim); });
+        // Varasemad uudised on nupu taga (1.12.2026): arv järgib filtrit; kui viimases nädalas filtriga midagi pole, avaneb plokk ise.
+        var varem = pn.querySelector('details.u-varem');
+        if (varem) {
+          var sees = varem.querySelectorAll('.u-voog li:not([hidden])').length;
+          varem.hidden = sees === 0;
+          var va = varem.querySelector('summary .arv'); if (va) va.textContent = sees;
+          if (sees > 0 && n === sees) varem.open = true;
+        }
       }
       [[vkf, 'data-u', 'u'], [f, 'data-f', 'f']].forEach(function (x) {
         if (!x[0]) return;
@@ -473,6 +481,17 @@
     window.addEventListener('hashchange', function () { avaAnkur(hashId(), true); });
     document.addEventListener('click', function (ev) {
       var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+      // Avalehe ajarajad (1.12.2026): täpp on link loendi reale; klõps näitab sündmuse joonise all ega keri lehte.
+      var ar = a && a.getAttribute('data-ar'), joonis = ar !== null && a && a.closest('.ar');
+      if (joonis) {
+        var rida = joonis.querySelector('#ar-' + ar), valik = joonis.querySelector('.ar-valik');
+        if (rida && valik) {
+          ev.preventDefault();
+          valik.innerHTML = rida.innerHTML;
+          joonis.querySelectorAll('a[data-ar]').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-ar') === ar); });
+          return;
+        }
+      }
       if (a) avaAnkur(a.getAttribute('href').slice(1), false);
     });
   });

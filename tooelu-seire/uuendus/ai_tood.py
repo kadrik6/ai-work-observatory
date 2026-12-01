@@ -245,17 +245,32 @@ OSKUSED = [
     ("Projektijuhtimine", "töökorraldus", re.compile(r"projektijuh|project manage", re.I)),
     ("Agile/Scrum", "töökorraldus", re.compile(r"\bagile\b|\bscrum\b|agiil", re.I)),
     ("Jira", "töökorraldus", re.compile(r"\bjira\b", re.I)),
+    ("Automatiseerimine", "töökorraldus", re.compile(r"automatiseeri|\bautomation\b|\bRPA\b|power automate", re.I)),
     ("SAP", "äritarkvara", re.compile(r"\bSAP\b")),
     ("Raamatupidamistarkvara", "äritarkvara", re.compile(r"\bMerit\b|[Dd]irecto\b|[Bb]usiness [Cc]entral|[Dd]ynamics (NAV|365)|[Nn]avision")),
     ("CRM", "äritarkvara", re.compile(r"\bcrm\b|salesforce|hubspot", re.I)),
+    ("ERP", "äritarkvara", re.compile(r"\bERP\b")),
+    ("MS Office", "äritarkvara", re.compile(r"\bms[- ]?office|microsoft office|office ?365|microsoft 365|\bm365\b|kontoritarkvara", re.I)),
     ("Figma", "disain ja turundus", re.compile(r"\bfigma\b", re.I)),
     ("Adobe", "disain ja turundus", re.compile(r"\badobe\b|photoshop|illustrator|indesign", re.I)),
     ("Canva", "disain ja turundus", re.compile(r"\bcanva\b", re.I)),
     ("Turundustööriistad (Google Ads, Analytics, SEO)", "disain ja turundus", re.compile(r"google ads|google analytics|\bga4\b|\bseo\b|meta ads|facebook ads", re.I)),
     ("CAD", "tehnika", re.compile(r"autocad|solidworks|\bcad\b|revit|archicad", re.I)),
-    ("Inglise keel", "keeled", re.compile(r"inglise kee|\benglish\b", re.I)),
-    ("Vene keel", "keeled", re.compile(r"vene kee|\brussian\b", re.I)),
-    ("Soome keel", "keeled", re.compile(r"soome kee|\bfinnish\b", re.I)),
+    ("Keevitus", "tehnika", re.compile(r"keevit|\bwelding\b|\bwelder", re.I)),
+    # Keeled. Töötukassa vahendatud kuulutus ütleb keelenõude koodiga („ET, kõne: B2, kiri: B2, kohustuslik“), mitte
+    # sõnaga; ilma koodita jäi suurem osa keelenõudeid lugemata (leitud 1.12.2026: 30.11 kuulutustes eesti keel
+    # sõnaga 533, koodiga 1 523 kuulutuses).
+    ("Eesti keel", "keeled", re.compile(r"(?i:eesti kee|\bestonian\b)|\bET, kõne")),
+    ("Inglise keel", "keeled", re.compile(r"(?i:inglise kee|\benglish\b)|\bEN, kõne")),
+    ("Vene keel", "keeled", re.compile(r"(?i:vene kee|\brussian\b)|\bRU, kõne")),
+    ("Soome keel", "keeled", re.compile(r"(?i:soome kee|\bfinnish\b)|\bFI, kõne")),
+    # Üldoskused (Kadri 1.12.2026 kaardil „Lisa kõik leitud“): eraldi rühm, sest need on peaaegu igas valdkonnas ega
+    # ole tööriist. Sait näitab neid keelte kõrval, mitte oskuste ja tööriistade järjestuses.
+    ("Suhtlemisoskus", "üldoskused", re.compile(r"suhtlemisosk|suhtlusosk|suhtleja|communication skills|communicator", re.I)),
+    ("Meeskonnatöö", "üldoskused", re.compile(r"meeskonnatöö|meeskonnamängija|team ?work|team ?player", re.I)),
+    ("Klienditeenindus", "üldoskused", re.compile(r"klienditeenind|customer service", re.I)),
+    ("Arvutioskus", "üldoskused", re.compile(r"arvutiosk|arvuti ?kasutamise|arvutikasutus|computer skills|computer literacy", re.I)),
+    ("Analüüsioskus", "üldoskused", re.compile(r"analüüsiosk|analüüsivõime|analüütili(ne|st|se) mõtlemi|analytical (skills|thinking|mindset)", re.I)),
     ("Juhiluba", "muu", re.compile(r"juhilu|b[- ]kategooria|driving licen|driver'?s licen", re.I)),
 ]
 
@@ -274,6 +289,11 @@ def _nimetab(v, nimi, rx):
 def _tooandjad(vv):
     """Nimega tööandjate arv. Töötukassa vahendatud kuulutustes CV.ee tööandjat ei nimeta, need jäävad välja."""
     return len({(v.get("employerName") or "").strip() for v in vv} - {"", TK_VAHENDAJA})
+
+
+# Nimestiku versioon läheb iga päeva reale kaasa: kui märksõnad muutuvad, ei ole arvud eelmise versiooniga võrreldavad.
+# 1 (võtit pole) = esimene nimestik 1.12.2026; 2 = eesti keel, keelekoodid, üldoskused ja neli uut oskust (Kadri 1.12.2026).
+NIMESTIK = 2
 
 
 def _oskuste_read(vv):
@@ -299,17 +319,20 @@ def oskused(koik, kaart, kuupaev, vana_ajalugu=()):
             valdkonniti.append({"nimi": n, "kuulutusi": a, "loetavaid": len(vv), "tooandjaid": _tooandjad(vv),
                                 "oskused": [r for r in _oskuste_read(vv) if r["kuulutusi"]]})
     ajalugu = [a for a in vana_ajalugu if a.get("kuupaev") != kuupaev]
-    ajalugu.append({"kuupaev": kuupaev, "kuulutusi": len(koik), "loetavaid": len(loetav),
+    ajalugu.append({"kuupaev": kuupaev, "nimestik": NIMESTIK, "kuulutusi": len(koik), "loetavaid": len(loetav),
                     **{r["nimi"]: r["kuulutusi"] for r in kokku}})
     return {
-        "kuupaev": kuupaev, "kuulutusi": len(koik), "loetavaid": len(loetav), "tooandjaid": _tooandjad(loetav),
+        "kuupaev": kuupaev, "nimestik": NIMESTIK, "kuulutusi": len(koik), "loetavaid": len(loetav),
+        "tooandjaid": _tooandjad(loetav),
         "loetav_tahendab": f"kuulutuse tekst otsingus on vähemalt {LOETAV_TEKST} märki; ülejäänud on enamasti pildina",
         "valdkonna_miinimum": VALDKONNA_MIINIMUM,
         "oskused": kokku, "valdkonniti": valdkonniti, "ajalugu": ajalugu[-400:],
         "markus": "Märksõnapõhine loendus pealkirjast ja kuulutuse tekstist, käsitsi kontrollimata. Nimestik on seire "
                   "koostatud ega ole täielik: oskus, mida nimestikus pole, jääb lugemata. Tööandjate arv on nimega "
                   "tööandjad; Töötukassa vahendatud kuulutustes CV.ee tööandjat ei nimeta. Inglise keeles kirjutatud "
-                  "kuulutus ei pruugi inglise keelt eraldi nimetada.",
+                  "kuulutus ei pruugi inglise keelt eraldi nimetada. Keelte real loeb ka Töötukassa vahendatud kuulutuse "
+                  "keelenõude kood (nt „ET, kõne: B2“). Rühm „üldoskused“ (suhtlemisoskus, meeskonnatöö jt) on eraldi: "
+                  "see on sageli töö kirjeldus, mitte nõue.",
     }
 
 

@@ -50,6 +50,12 @@ def h1(h):
     return tekst(re.sub(r"<[^>]+>", "", re.search(r"<h1>(.*?)</h1>", h, re.S).group(1))).strip()
 
 
+def juht(h):
+    """Pealkiri koos juhtlõiguga (lead): pikk pealkiri jaguneb „ ¦ “ kohalt kaheks."""
+    m = re.search(r'<h1>(.*?)</h1>\s*(?:<p class="lead">(.*?)</p>)?', h, re.S)
+    return tekst(re.sub(r"<[^>]+>", "", m.group(1) + " " + (m.group(2) or ""))).strip()
+
+
 # ------------------------------------------------------------------ plokkide laenamine
 
 def _vaade(vid, fail, jaotised):
@@ -126,8 +132,20 @@ def test_pealkirjade_numbrid_tulevad_andmetest(A, sait):
     K = voimalus.kuulutused(A)
     _, _, kasv = voimalus.alustajad()
     vabu = f"{int(round(D.v_n)):,}".replace(",", " ")
-    assert f"Vabu ametikohti on {vabu}" in h1(sait[YLD]) and f"{pr(kasv)}% rohkem" in h1(sait[YLD])
-    assert f"Tehisaru mainib {K['mainib']} kuulutust" in h1(sait[SAMAS])
+    # 1.12.2026 (otsus O1): kui koguja loeb oskusi, algab pealkiri oskustest; vabad ametikohad ja uued ettevõtted on
+    # samas pealkirjas või juhtlõigus. Numbrid tulevad ikka andmetest.
+    import kasvavad
+    O = kasvavad.oskused(A)
+    assert f"abu ametikohti on {vabu}" in juht(sait[YLD]) and f"{pr(kasv)}% rohkem" in juht(sait[YLD])
+    assert f"Tehisaru mainib {K['mainib']} kuulutust" in juht(sait[SAMAS])
+    if O is None:
+        assert h1(sait[YLD]).startswith("Vabu ametikohti on")
+    else:
+        V = kasvavad.oskuste_vastus(O)
+        assert h1(sait[YLD]).startswith(f"Jälgitud oskustest on kuulutustes ees {V['esimene']}")
+        assert f"seire loeb {V['n']} oskust ja tööriista ning eraldi {V['eraldi']}" in juht(sait[YLD])
+        assert h1(sait[SAMAS]) == kasvavad.oskuste_pealkiri(V).replace("**", "")
+        assert V["n"] == sum(r["ruhm"] not in kasvavad.YLDISED for r in O["oskused"]) and str(V["n"]) in h1(sait[SAMAS])
     # 30.11.2026: suuna „Teine amet“ pealkiri ütleb, mis ametirühm kasvas; vabad ametikohad on juhtlõigus
     import kasvavad
     AR = kasvavad.ametiryhmad()
@@ -199,16 +217,21 @@ def test_toetuste_seis_on_kasitsi_fail_kuupaevaga(sait, tmp_path, monkeypatch):
 
 # ------------------------------------------------------------------ avaleht
 
-def test_avalehe_neli_ust_on_menuu_kusimused(sait):
+def test_avalehe_neli_ust_on_menuu_kusimused(A, sait):
     """Otsus O9: avalehel on neli ust; iga ukse tekst on menüü küsimus ja vastus on sihtlehe pealkirja esimene pool."""
     u = sait["index.html"].split('id="uksed"')[1].split("</section>")[0]
     uksed = re.findall(r'<li><a href="([^"]+)"><span class="uks-k">(.*?)</span><span class="uks-v">(.*?)</span></a></li>', u)
-    assert [k for _, k, _ in uksed] == ["Mis muutub?", "Kes mida teeb?", "Kus on võimalus?", "Mida riik ja EL otsustavad?"]
+    # 1.12.2026 (otsus O1): „Kus on võimalus?“ on esimene uks, sest lugeja otsus on „mis oskust arendada“
+    assert [k for _, k, _ in uksed] == ["Kus on võimalus?", "Mis muutub?", "Kes mida teeb?", "Mida riik ja EL otsustavad?"]
     menuu = re.search(r'<ul class="menu">(.*?)</ul>', sait["index.html"], re.S).group(1)
     for fail, kys, vastus in uksed:
         assert f'<a href="{fail}">{kys}</a>' in menuu
         assert tekst(vastus).strip() and tekst(vastus).strip() == h1(sait[fail]), fail
     # avaleht on kõigile avatud ametite töötajatele: pealkiri ei ole ainult arendajate kohta
-    assert "arendaja" not in h1(sait["index.html"]).lower() and "hõivatutest" in h1(sait["index.html"])
+    assert "arendaja" not in h1(sait["index.html"]).lower() and "hõivatutest" in juht(sait["index.html"])
+    import kasvavad
+    if kasvavad.oskused(A) is not None:  # avalehe pealkiri ja esimene uks räägivad oskustest (O1)
+        assert h1(sait["index.html"]).startswith("Töökuulutustes on") and "jälgitud oskusest" in h1(sait["index.html"])
+        assert uksed[0][0] == YLD and "Jälgitud oskustest" in tekst(uksed[0][2])
     rida = sait["index.html"].split('class="tn-rida"')[1].split("</ul>")[0]
     assert "8 363.0" not in rida and not re.search(r"\d\.\d<", rida)  # täisarv ilma komakohata

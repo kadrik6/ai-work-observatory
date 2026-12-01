@@ -10,7 +10,7 @@ Iga leht vastab kolmele küsimusele: mida rühm teeb, mis on aastaga muutunud ja
   - mittekasutamise põhjuseid (IT72) ei liideta: üks inimene võib olla mitme põhjuse all. Neid ei võrrelda ka Eurostati
     tabeliga isoc_ai_iaiuxr (lahknevus C6 on selgitamata);
   - lahter, mida Statistikaamet ei avalda (väike rühm), jääb tühjaks ja leht ütleb seda; arvu ei tuletata.
-Kogu elanikkonna numbrid, digioskused ja Eesti koht ELis on lehel inimesed.html.
+Kogu elanikkonna numbrid, digioskused ja Eesti koht ELis on lehe kes-mida-teeb.html üksikasjades.
 """
 import teema_tahvel as tt
 import teemamall as tm

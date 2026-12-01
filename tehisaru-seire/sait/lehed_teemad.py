@@ -369,15 +369,25 @@ def inimesed(A, vaade, vaated=None):
         ("andmed", "Kus on Eesti ELis?", "kaart, järjestus, kasv aastaga, tööalane kasutus", sec_andmed),
         ("digi", "Kas digioskused paranevad?", "riigid 2023 → " + str(ds["aasta"]) + ", ELi siht", lisa_sihid(A, sec_digi, "digi", *SIHI_TEEMA["inimesed"])),
         ("ei-oska", "Kui paljusid takistab oskuste puudus?", "ELi riigid, Statistikaameti number ja muutus", sec_os),
-        ("lopp", "Uuringud, allikad ja viited", "1 uuring · 3 allikat · viide väidetele ja reeglitele",
-         tm.teema_lopp(t_uuringud, t_viited, t_allikad)),
+        ("lopp", "Kõigi inimeste numbrid: uuringud, allikad ja viited" if vaade.get("plokid_lehele") else "Uuringud, allikad ja viited",
+         "1 uuring · 3 allikat · viide väidetele ja reeglitele", tm.teema_lopp(t_uuringud, t_viited, t_allikad)),
     ])
     # Kadri 14.11.2026 („Jah, kõigil teemadel“): alamleht Oskused on selle lehe plokid; kokkupandud plokk avaneb ankrult (sait.js avaAnkur)
+    uks_lingid = [("andmed", "Kus ELis?"), ("digi", "Oskused"), ("ei-oska", "Oskuste puudus"), ("t-allikad", "Allikad")]
+    if vaade.get("plokid_lehele"):
+        # Otsus O3 (1.12.2026): plokid on lehe „Kes mida teeb?“ üksikasjades (vaated.json). Sellel lehel on oma allikate
+        # jaotis #t-allikad ja oma tahvel #tahvel, seepärast saavad siinne allikate plokk ja tahvel teise ankru.
+        for vana, uus in (('id="t-allikad"', 'id="i-allikad"'), ('"h-t-allikad"', '"h-i-allikad"'), ('href="#t-allikad"', 'href="#i-allikad"')):
+            uks = uks.replace(vana, uus)
+        if sec_tahvel.count('id="tahvel"') != 1 or sec_tahvel.count('"h-tahvel"') != 2:
+            raise AndmeViga("Inimeste tahvli ankrud (tahvel, h-tahvel) ei ole ootuspärased")
+        sec_tahvel = sec_tahvel.replace('id="tahvel"', 'id="i-tahvel"').replace('"h-tahvel"', '"h-i-tahvel"')
+        uks_lingid = [("h-uksikasjad", "Üksikasjad")]
     return jaga(A, vaade, lead, [], [
         ("tahvel", [("tahvel", "Ülevaade")], sec_tahvel),
         ("sada", [("sada", "Sada inimest")], sec_sada),
         ("kasutus-oskused", [("kasutus-oskused", "Kasutus ja oskused")], sec_sk),
-        ("uksikasjad", [("andmed", "Kus ELis?"), ("digi", "Oskused"), ("ei-oska", "Oskuste puudus"), ("t-allikad", "Allikad")], uks),
+        ("uksikasjad", uks_lingid, uks),
     ])
 
 

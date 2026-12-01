@@ -62,6 +62,7 @@ def link(vaated, vid, tekst, ankur=""):
     """Link teisele vaatele ainult siis, kui see on valmis; muidu tavaline tekst (ehitus ei luba katkist linki)."""
     v = next((x for x in (vaated or []) if x["id"] == vid), None)
     if v and v["olek"] == "valmis":
+        ankur = ankur or v.get("ankur", "")  # vaade, mille plokid on teise vaate lehel: link viib ploki, mitte lehe algusesse
         return f'<a href="{v["fail"]}{"#" + ankur if ankur else ""}">{e(tekst)}</a>'
     return e(tekst)
 
@@ -99,6 +100,9 @@ def jaga(A, vaade, lead, ree, plokid, aside=None):
 
     Laenamine: jaotis „teine-vaade:võti“ võtab ploki teise vaate ehitajalt. Laenatud plokk ei jää andja lehele.
     Andja peab olema ehitatud enne võtjat (ehita.py järjestab vaated); A["_laenatud"] ja A["_plokid"] täidab ehitus.
+
+    Klõpsu taga (Kadri 1.12.2026, otsus O2): alamlehe „klopsu_taga“: {võti: [küsimus, mis sees on]} paneb need plokid
+    lehe lõppu kokkupandud jaotisesse „Üksikasjad“. Ankrud jäävad tööle, sest sait.js avab ploki, kui link sinna viib.
     """
     vid = vaade["id"]
     laenatud = A.get("_laenatud", set())
@@ -131,8 +135,22 @@ def jaga(A, vaade, lead, ree, plokid, aside=None):
         raise AndmeViga(f"Vaate {vid} alamlehtedel on sama plokk kaks korda: {sorted(k for k in set(koik) if koik.count(k) > 1)}")
     lehed = {}
     for i, s in enumerate(alamad):
-        oma = [p for p in (vota(k) for k in s["jaotised"]) if p]
+        taga = s.get("klopsu_taga") or {}
+        if set(taga) - set(s["jaotised"]):
+            raise AndmeViga(f"Lehe {s['fail']} „klopsu_taga“ nimetab plokki, mida lehel pole: {sorted(set(taga) - set(s['jaotised']))}")
+        koik_p = [(k, p) for k, p in ((k, vota(k)) for k in s["jaotised"]) if p]
+        oma = [p for k, p in koik_p if k not in taga]
+        peidus = [(k, p) for k, p in koik_p if k in taga]
         lingid = [l for _, ll, _ in oma for l in ll]
+        if peidus:
+            import teema_tahvel as tt
+            uued = [(k.replace(":", "-"), taga[k][0], taga[k][1], p[2]) for k, p in peidus]
+            on = [i for i, p in enumerate(oma) if tt.UKS_PEA in p[2]]
+            if on:  # lehel on juba jaotis „Üksikasjad“: uued plokid lähevad selle algusesse, teist jaotist ei tehta
+                oma[on[0]] = (oma[on[0]][0], oma[on[0]][1], tt.uksikasjade_ette(oma[on[0]][2], uued))
+            else:
+                oma.append(("klopsu-taga", [("h-uksikasjad", "Üksikasjad")], tt.uksikasjad(uued)))
+                lingid.append(("h-uksikasjad", "Üksikasjad"))
         lingid = lingid if len(lingid) > 1 else []
         if i == 0:
             algus = pea(A, vaade, lead, lingid, ree, aside=aside)

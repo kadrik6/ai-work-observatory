@@ -88,11 +88,24 @@ def vastustahvel(hid, kysimus, hoiatus, read, ees="", lisa=""):
 </section>"""
 
 
+UKS_PEA = '<section class="tt-det" aria-labelledby="h-uksikasjad"><h2 id="h-uksikasjad" class="tt-h2s">Üksikasjad</h2>'
+
+
+def uksikasjade_plokid(plokid):
+    return "".join(f'<details class="tt-pl" id="d-{sid}"><summary><b>{e(k)}</b><span>{e(t)}</span></summary>{h}</details>'
+                   for sid, k, t, h in plokid if h.strip())
+
+
 def uksikasjad(plokid):
     """plokid: [(ploki id, küsimus, mis sees on, html)]. Kokkupandud plokid; ankur sees avab ploki (sait.js avaAnkur)."""
-    out = "".join(f'<details class="tt-pl" id="d-{sid}"><summary><b>{e(k)}</b><span>{e(t)}</span></summary>{h}</details>'
-                  for sid, k, t, h in plokid if h.strip())
-    return f'<section class="tt-det" aria-labelledby="h-uksikasjad"><h2 id="h-uksikasjad" class="tt-h2s">Üksikasjad</h2>{out}</section>'
+    return f'{UKS_PEA}{uksikasjade_plokid(plokid)}</section>'
+
+
+def uksikasjade_ette(html, plokid):
+    """Lisab plokid olemasoleva jaotise „Üksikasjad“ algusesse (abi.jaga: lehel on üks selline jaotis, mitte kaks)."""
+    if html.count(UKS_PEA) != 1:
+        raise AndmeViga("Üksikasjade jaotist ei leitud või neid on mitu; plokke ei saa ette lisada")
+    return html.replace(UKS_PEA, UKS_PEA + uksikasjade_plokid(plokid))
 
 
 # ---------------------------------------------------------------- Põhjamaade maatriks
