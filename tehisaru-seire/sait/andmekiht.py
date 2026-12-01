@@ -249,7 +249,8 @@ def lae(juur=JUUR, sisu=SIIN / "sisu"):
                        ("ai_kuulutused", "ai-tookuulutused.json"), ("ootel", "ootel.json"),
                        ("oecd_valvur", "oecd-valvur.json"), ("ettekanded", "ettekanded.json"),
                        ("ligipaas", "ligipaas.json"), ("ligipaas_kontekst", "ligipaas-kontekst.json"),
-                       ("strateegiad", "strateegiad.json")]:
+                       ("strateegiad", "strateegiad.json"), ("it_naitajad", "it-naitajad.json"),
+                       ("mudelite_voimekus", "mudelite-voimekus.json")]:
         A[voti] = loe_json(sisu / nimi) if (sisu / nimi).exists() else None
     # Rühmade kaupa kasutus lehele „Kes mida teeb?“ (sait/lae_ryhmad.py, iga päev); puuduv fail = leht ei ehitu
     A["ryhmad"] = loe_csv(sisu / "ryhmad.csv") if (sisu / "ryhmad.csv").exists() else []

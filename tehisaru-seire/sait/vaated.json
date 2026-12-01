@@ -120,6 +120,15 @@
           "nimi": "Kas see on tõsi?"
         },
         {
+          "fail": "mudelid.html",
+          "nimi": "Mudelid",
+          "h1": "Mudelite võimekus",
+          "lead": "Kaks avalikku testi näitavad, kui kiiresti tehisaru mudelid paranevad. Mõlemad mõõdavad, mida mudel katses suudab, mitte seda, mida see töökohal muudab.",
+          "jaotised": [
+            "mudelid"
+          ]
+        },
+        {
           "fail": "kuula-ja-vaata.html",
           "nimi": "Kuula ja vaata",
           "h1": "Kuula ja vaata",
@@ -298,7 +307,8 @@
           "fail": "kas-see-on-tosi.html",
           "nimi": "Väited",
           "jaotised": [
-            "vaited"
+            "vaited",
+            "stsenaarium"
           ]
         },
         {

@@ -528,7 +528,7 @@ def test_menuu_on_neli_lugeja_kusimust(sait):
         oma = {"hanked-naited.html": "hanked.html"}.get(f, f)
         assert alam.count('aria-current="page"') == 1 and f'href="{oma}" aria-current="page"' in alam, f
     assert '<ul class="sellel"></ul>' not in "".join(sait.values())
-    muutub = ["uudised.html", "too.html", "kas-see-on-tosi.html", KV]
+    muutub = ["uudised.html", "too.html", "kas-see-on-tosi.html", "mudelid.html", KV]  # ring 5 (1.12.2026): leht „Mudelid“
     for f in muutub:
         assert '<a href="uudised.html" aria-current="page">Mis muutub?</a>' in sait[f], f
         alam = re.search(r'<ul class="alamlehed">(.*?)</ul>', sait[f]).group(1)
@@ -1363,7 +1363,7 @@ def test_ettekanded_alamleht(A):
     from sait import lehed_uudised
     from andmekiht import AndmeViga
     vaade = copy.deepcopy(next(v for v in json.loads((ehita.SIIN / "vaated.json").read_text(encoding="utf-8"))["vaated"] if v["id"] == "uudised"))
-    assert [s["fail"] for s in vaade["alamlehed"] if "vaade" not in s] == ["uudised.html", KV]
+    assert [s["fail"] for s in vaade["alamlehed"] if "vaade" not in s] == ["uudised.html", "mudelid.html", KV]
     E = {"allikad": [{"id": "ut-dss", "nimi": "TÜ seminar", "url": "https://cs.ut.ee/", "liik": "seminar"}],
          "ettekanded": [{"id": "x", "esineja": "Mari Maasikas", "amet": "juht", "pealkiri": "Pealkiri", "allikas": "ut-dss",
                          "uritus": "Seminar", "kuupaev": "2025", "video": "https://youtu.be/abc?t=1", "kokkuvote": "Lühike.",
@@ -2328,29 +2328,36 @@ def test_ettevotted_on_tahvel_maatriks_ja_kokkupandud_plokid(A, sait):
     h = sait["ettevotted.html"]
     main = re.search(r"<main.*?</main>", h, re.S).group(0)
     # järjekord: h1, tahvel, maatriks, üksikasjad; päises pole numbriplaate ega tühja kõrvalkasti
-    assert main.index("</h1>") < main.index('id="tahvel"') < main.index('id="pohjamaad"') < main.index('id="h-uksikasjad"')
+    # Ring 5 (Kadri 30.11.2026 „Kasutab või saab ka kasu?“): Eesti enda seis on esimesel tahvlil, võrdlused teisel (Eesti ees)
+    assert (main.index("</h1>") < main.index('id="tahvel"') < main.index('id="vordlus"') < main.index('id="pohjamaad"')
+            < main.index('id="h-uksikasjad"'))
     assert 'data-kpi="ev-' not in h and '<aside class="vastus"' not in h
     tv = _jaotis(h, "tahvel")
     read = _vt_read(tv)
     # Kadri 26.11.2026 (nõrgad numbrid): uudistest kogutud välisfirmade otsuste arv ei ole Eesti ettevõtete seis; rida on
     # tahvlilt maas, plokk on üksikasjades. Katsete rida näitab katsete arvu, mitte „3 katses 4-st“.
-    assert [r[1] for r in read] == ["Kui paljud kasutavad?", "Kus on Eesti ELis?", "Kas vahe Põhjamaadega kahaneb?",
-                                    "Kas tehisaru tõstab tootlikkust?", "Kas võimekus on Põhjamaade tasemel?"]
+    assert [r[1] for r in read] == ["Kui paljud kasutavad?", "Kui paljud saavad kasu?", "Kas kasu on Eesti ettevõtetes näha?",
+                                    "Mida näitavad katsed?"]
+    vd = _jaotis(h, "vordlus")
+    vordlus = _vt_read(vd)
+    assert [r[1] for r in vordlus] == ["Kus on Eesti ELis?", "Kas vahe Põhjamaadega kahaneb?", "Kas võimekus on Põhjamaade tasemel?"]
+    assert all(f'id="{a}"' in h for a, _ in vordlus) and vd.count('class="tt-liik ') == len(vordlus)
+    assert "Soome" not in tekst(tv.split("</header>")[0]) and not any("Põhjamaa" in k or "ELis" in k for _, k in read)
     assert 'id="ligipaas"' in h and h.index('id="h-uksikasjad"') < h.index('id="ligipaas"')
     assert all(f'id="{a}"' in h for a, _ in read)
     # iga rida ütleb tõendi liigi; katsete numbreid ei liideta (iga katse oma ruut ja oma number märkuses)
     assert tv.count('class="tt-liik ') == len(read)
     K = lehed._ligipaasu_kontekst(A)["uuringud"]
-    katsed = tv.split("Kas tehisaru tõstab tootlikkust?")[1].split("</details>")[0]
+    katsed = tv.split("Mida näitavad katsed?")[1].split("</details>")[0]
     assert f'<span class="vt-n">{len(K)} katset</span>' in katsed and "katses" in katsed and not re.search(r"\d+ katses \d+-st", katsed)
-    assert "valis seire" in tv.split("Kas võimekus on Põhjamaade tasemel?")[1]
+    assert "valis seire" in vd.split("Kas võimekus on Põhjamaade tasemel?")[1]
     assert katsed.count('<rect class="tt-r9 ') == len(K) and all(k["uuring"] in html.unescape(katsed) for k in K)
     # maatriks: 9 näitajat × 7 riiki, Eesti veerg raamitud; Põhjamaade võrdlus ei ole enam Võimekuse sakk
     mx = _jaotis(h, "pohjamaad")
     P = lehed.pohjamaade_profiil(A)
     assert mx.count('<td class="ee"') == len(P) == 9 and mx.split("</thead>")[0].count('<th scope="col"') == 9
     tasemel = sum(p["hinnang"] in ("yle", "vahemik") for p in P)
-    assert mx.count('class="tt-h ok"') == tasemel and f"{tasemel} / {len(P)}" in tv
+    assert mx.count('class="tt-h ok"') == tasemel and f"{tasemel} / {len(P)}" in vd
     assert 'id="sakk-pm"' not in h
     # plokid on kokkupandult, ankur avab ploki (sait.js avaAnkur)
     for sid in ("andmed", "ligipaas", "kasu", "voimekus", "lopp"):
@@ -2744,7 +2751,8 @@ def test_teemalehtede_tahvel_vastab_sonaga(sait):
     for f in ("ettevotted.html", "avalik-sektor.html", "hanked.html", "too.html"):
         tv = _jaotis(sait[f], "tahvel")
         read = tv.split('<details class="vt-r">')[1:]
-        assert 5 <= len(read) <= 6, f
+        # Ettevõtete tahvlil on ringist 5 neli rida (kasutus, kasu statistikas, Eesti uuring, katsed); võrdlused on tahvlil „vordlus“
+        assert (4 if f == "ettevotted.html" else 5) <= len(read) <= 6, f
         assert "<table" not in tv and 'class="tt-us"' not in tv and "Rida viib oma plokki" not in tv, f
         for r in read:
             kokku, lahti = r.split("</summary>")

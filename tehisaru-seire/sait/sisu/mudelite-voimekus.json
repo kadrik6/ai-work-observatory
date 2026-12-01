@@ -1,0 +1,327 @@
+{
+ "metr": {
+  "allikas": "METR, Task-Completion Time Horizons of Frontier AI Models",
+  "url": "https://metr.org/time-horizons/",
+  "andmed": "https://metr.org/assets/benchmark_results_1_1.yaml",
+  "litsents": "CC BY 4.0",
+  "litsentsi_url": "https://creativecommons.org/licenses/by/4.0/",
+  "viimane_mootmine_lisatud": "2026-05-08",
+  "ei_uuene_alates": "2026-09-08",
+  "loetud": "2026-12-01",
+  "ebakindel_alates_min": 960,
+  "kahekordistub_paevi": {
+   "alates": 2023,
+   "hinnang": 128.744,
+   "alumine": 104.428,
+   "ulemine": 158.012
+  },
+  "markus": "Ainult mudelid, mis olid ilmumise ajal METR-i mõõdetutest pikima ajahorisondiga (is_sota), alates 2023. aastast. min = 50% ajahorisont minutites (p50_horizon_length), alumine ja ülemine = usaldusvahemik.",
+  "mudelid": [
+   {
+    "nimi": "GPT-4",
+    "ilmus": "2023-03-14",
+    "min": 4.0,
+    "alumine": 1.9,
+    "ulemine": 8.0
+   },
+   {
+    "nimi": "GPT-4 Turbo",
+    "ilmus": "2023-11-06",
+    "min": 4.0,
+    "alumine": 1.9,
+    "ulemine": 8.4
+   },
+   {
+    "nimi": "GPT-4o",
+    "ilmus": "2024-05-13",
+    "min": 7.0,
+    "alumine": 4.0,
+    "ulemine": 12.9
+   },
+   {
+    "nimi": "Claude 3.5 Sonnet",
+    "ilmus": "2024-06-20",
+    "min": 11.4,
+    "alumine": 5.5,
+    "ulemine": 22.4
+   },
+   {
+    "nimi": "o1-preview",
+    "ilmus": "2024-09-12",
+    "min": 20.3,
+    "alumine": 11.7,
+    "ulemine": 33.4
+   },
+   {
+    "nimi": "Claude 3.5 Sonnet (oktoober 2024)",
+    "ilmus": "2024-10-22",
+    "min": 20.5,
+    "alumine": 10.1,
+    "ulemine": 40.8
+   },
+   {
+    "nimi": "o1",
+    "ilmus": "2024-12-05",
+    "min": 38.8,
+    "alumine": 21.2,
+    "ulemine": 65.0
+   },
+   {
+    "nimi": "Claude 3.7 Sonnet",
+    "ilmus": "2025-02-24",
+    "min": 60.4,
+    "alumine": 33.0,
+    "ulemine": 104.2
+   },
+   {
+    "nimi": "o3",
+    "ilmus": "2025-04-16",
+    "min": 119.7,
+    "alumine": 74.6,
+    "ulemine": 190.9
+   },
+   {
+    "nimi": "GPT-5",
+    "ilmus": "2025-08-07",
+    "min": 203.0,
+    "alumine": 112.6,
+    "ulemine": 405.6
+   },
+   {
+    "nimi": "Gemini 3 Pro",
+    "ilmus": "2025-11-18",
+    "min": 224.3,
+    "alumine": 139.6,
+    "ulemine": 379.2
+   },
+   {
+    "nimi": "Claude Opus 4.5",
+    "ilmus": "2025-11-24",
+    "min": 293.0,
+    "alumine": 161.7,
+    "ulemine": 623.7
+   },
+   {
+    "nimi": "GPT-5.2",
+    "ilmus": "2025-12-11",
+    "min": 352.2,
+    "alumine": 198.1,
+    "ulemine": 815.2
+   },
+   {
+    "nimi": "Claude Opus 4.6",
+    "ilmus": "2026-02-05",
+    "min": 718.8,
+    "alumine": 316.7,
+    "ulemine": 3633.8
+   },
+   {
+    "nimi": "Claude Mythos Preview",
+    "ilmus": "2026-04-07",
+    "min": 1044.8,
+    "alumine": 508.9,
+    "ulemine": 3304.3
+   }
+  ]
+ },
+ "epoch": {
+  "allikas": "Epoch AI, Epoch Capabilities Index",
+  "url": "https://epoch.ai/eci",
+  "andmed": "https://epoch.ai/data/eci_scores.csv",
+  "litsents": "CC BY",
+  "litsentsi_url": "https://creativecommons.org/licenses/by/4.0/",
+  "loetud": "2026-12-01",
+  "rekordid": [
+   {
+    "nimi": "LLaMA-65B",
+    "ilmus": "2023-02-24",
+    "eci": 101.68,
+    "alumine": 93.11,
+    "ulemine": 109.03,
+    "arendaja": "Meta AI"
+   },
+   {
+    "nimi": "GPT-4 (Mar 2023)",
+    "ilmus": "2023-03-14",
+    "eci": 121.59,
+    "alumine": 117.75,
+    "ulemine": 125.11,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "GPT-4 Turbo (Nov 2023)",
+    "ilmus": "2024-01-25",
+    "eci": 124.74,
+    "alumine": 121.38,
+    "ulemine": 127.73,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "Claude 3 Opus",
+    "ilmus": "2024-02-29",
+    "eci": 125.58,
+    "alumine": 122.68,
+    "ulemine": 128.25,
+    "arendaja": "Anthropic"
+   },
+   {
+    "nimi": "GPT-4 Turbo (Apr 2024)",
+    "ilmus": "2024-04-09",
+    "eci": 125.83,
+    "alumine": 122.73,
+    "ulemine": 128.72,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "GPT-4o (May 2024)",
+    "ilmus": "2024-05-13",
+    "eci": 128.14,
+    "alumine": 125.37,
+    "ulemine": 130.69,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "Claude 3.5 Sonnet",
+    "ilmus": "2024-06-20",
+    "eci": 130.0,
+    "alumine": null,
+    "ulemine": null,
+    "arendaja": "Anthropic"
+   },
+   {
+    "nimi": "o1-mini",
+    "ilmus": "2024-09-12",
+    "eci": 135.27,
+    "alumine": 133.11,
+    "ulemine": 137.26,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "o1",
+    "ilmus": "2024-12-17",
+    "eci": 141.18,
+    "alumine": 139.53,
+    "ulemine": 142.77,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "Gemini 2.5 Pro (Mar 2025)",
+    "ilmus": "2025-03-31",
+    "eci": 143.97,
+    "alumine": 142.03,
+    "ulemine": 145.95,
+    "arendaja": "Google DeepMind"
+   },
+   {
+    "nimi": "o3",
+    "ilmus": "2025-04-16",
+    "eci": 147.06,
+    "alumine": 145.64,
+    "ulemine": 148.53,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "o3-pro",
+    "ilmus": "2025-06-10",
+    "eci": 147.46,
+    "alumine": 145.65,
+    "ulemine": 149.21,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "GPT-5",
+    "ilmus": "2025-08-07",
+    "eci": 150.0,
+    "alumine": null,
+    "ulemine": null,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "GPT-5 Pro",
+    "ilmus": "2025-10-07",
+    "eci": 151.29,
+    "alumine": 149.38,
+    "ulemine": 153.29,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "Gemini 3 Pro",
+    "ilmus": "2025-11-18",
+    "eci": 153.03,
+    "alumine": 151.46,
+    "ulemine": 154.65,
+    "arendaja": "Google DeepMind"
+   },
+   {
+    "nimi": "GPT-5.2 Pro",
+    "ilmus": "2025-12-11",
+    "eci": 157.36,
+    "alumine": 155.12,
+    "ulemine": 159.9,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "GPT-5.4 Pro",
+    "ilmus": "2026-03-05",
+    "eci": 160.3,
+    "alumine": 157.95,
+    "ulemine": 162.91,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "GPT-5.5 Pro",
+    "ilmus": "2026-04-23",
+    "eci": 162.78,
+    "alumine": 160.16,
+    "ulemine": 165.71,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "Claude Fable 5",
+    "ilmus": "2026-06-09",
+    "eci": 164.12,
+    "alumine": 161.77,
+    "ulemine": 166.72,
+    "arendaja": "Anthropic"
+   },
+   {
+    "nimi": "Claude Opus 5",
+    "ilmus": "2026-07-24",
+    "eci": 164.63,
+    "alumine": 162.16,
+    "ulemine": 167.33,
+    "arendaja": "Anthropic"
+   },
+   {
+    "nimi": "Claude Fable 5.1",
+    "ilmus": "2026-09-01",
+    "eci": 166.94,
+    "alumine": 164.28,
+    "ulemine": 169.86,
+    "arendaja": "Anthropic"
+   },
+   {
+    "nimi": "GPT-6 Astra",
+    "ilmus": "2026-09-03",
+    "eci": 169.09,
+    "alumine": 166.22,
+    "ulemine": 172.36,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "Claude Fable 5.2",
+    "ilmus": "2026-11-09",
+    "eci": 173.16,
+    "alumine": 169.73,
+    "ulemine": 176.88,
+    "arendaja": "Anthropic"
+   }
+  ],
+  "mudeleid": 263
+ },
+ "hinnavordlus": {
+  "nimi": "Artificial Analysis",
+  "url": "https://artificialanalysis.ai/",
+  "markus": "Ainult link: kasutustingimused (15.09.2026) ei luba numbreid kopeerida ega näidata."
+ }
+}
