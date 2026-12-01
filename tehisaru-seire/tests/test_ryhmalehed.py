@@ -96,13 +96,15 @@ def test_lehed_on_menuus_kes_mida_teeb_ja_pealkiri_tuleb_failist(A, sait):
     assert h1(sait[KONTOR]) == f"Kontori- ja teenindusametites kasutab tehisaru tööl {kmt.p0(v)}%"
     s1, u1 = R.eesti_vaja(kmt.KASUTAS, "STUD")[1], R.eesti_vaja(kmt.KASUTAS, "UNE")[1]
     assert h1(sait[OPPIJAD]) == f"Tehisaru kasutab {kmt.p0(s1)}% õppijatest ja {kmt.p0(u1)}% töötutest"
-    # ülevaatelt pääseb mõlemale lehele ja kõigi inimeste lehele, mis ei ole enam teises reas
+    # ülevaatelt pääseb mõlemale lehele. 1.12.2026 (otsus O3): kõigi inimeste plokid on ülevaate lehe üksikasjades,
+    # oma lehte neil ei ole; lingid viivad kokkupandud tahvli juurde, mille sait.js avab
     yle = sait["kes-mida-teeb.html"]
-    for f in (KONTOR, OPPIJAD, "inimesed.html"):
+    for f in (KONTOR, OPPIJAD, "kes-mida-teeb.html#i-tahvel"):
         assert f'href="{f}' in yle.split("<main")[1], f
-    assert "<title>Kõik inimesed · Tehisaru seire</title>" in sait["inimesed.html"]
+    assert "inimesed.html" not in sait and 'id="i-tahvel"' in yle and "inimesed.html" not in yle
     for f in (KONTOR, OPPIJAD):
-        assert 'href="inimesed.html' in sait[f].split("<main")[1], f
+        assert 'href="kes-mida-teeb.html#i-tahvel">kõik inimesed</a>' in sait[f].split("<main")[1], f
+        assert "inimesed.html" not in sait[f], f
 
 
 # ---------------------------------------------------------------- Eesti ees, teised riigid klõpsu taga

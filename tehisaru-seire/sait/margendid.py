@@ -12,10 +12,10 @@ from kest import SAIDI_AADRESS
 
 # Näitaja → (leht, ankur). Uus kataloogi näitaja vajab siia rida (test kontrollib).
 KOHAD = {
-    "inimeste-tehisaru-kasutus": ("inimesed.html", "kasutus"),
-    "tooalane-tehisaru-kasutus": ("inimesed.html", "tool"),
-    "tehisaru-oskuse-puudus": ("inimesed.html", "ei-oska"),
-    "inimeste-digioskused": ("inimesed.html", "digi"),
+    "inimeste-tehisaru-kasutus": ("kes-mida-teeb.html", "kasutus"),
+    "tooalane-tehisaru-kasutus": ("kes-mida-teeb.html", "tool"),
+    "tehisaru-oskuse-puudus": ("kes-mida-teeb.html", "ei-oska"),
+    "inimeste-digioskused": ("kes-mida-teeb.html", "digi"),
     "ettevotete-tehisaru-kasutus": ("ettevotted.html", "kasutus"),
     "ettevotete-digiintensiivsus": ("ettevotted.html", "digi"),
     "ta-kulud": ("ettevotted.html", "digi"),

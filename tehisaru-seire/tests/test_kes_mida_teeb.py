@@ -43,6 +43,21 @@ def jaotis(h, sid):
     return h.split(f'id="{sid}"')[1].split("</section>")[0]
 
 
+def ilma_kokkupandud(h):
+    """HTML ilma kokkupandud plokkideta (<details>), ka siis, kui plokk on teise sees. Lehe esimese taseme tahvli
+    read (class="vt-r") jäävad sisse koos sisuga, sest rea vastus on kokkuvõttes näha."""
+    out, sygavus, i = [], 0, 0
+    for m in re.finditer(r"<details([^>]*)>|</details>", h):
+        if sygavus == 0:
+            out.append(h[i:m.start()])
+        if m.group(0) == "</details>":
+            sygavus = max(0, sygavus - 1)
+        elif sygavus or 'class="vt-r"' not in m.group(1):
+            sygavus += 1
+        i = m.end()
+    return "".join(out) + (h[i:] if sygavus == 0 else "")
+
+
 # ---------------------------------------------------------------- laadija
 
 def eurostati_vastus():
@@ -145,7 +160,12 @@ def test_eesti_number_on_ees_ja_teised_riigid_ainult_eli_vordluses(A, sait):
     ELi keskmine ja Soome on ainult klõpsu taga plokis „Võrdlus ELiga“ (ja allikate loendis)."""
     h = sait["kes-mida-teeb.html"]
     peamine = h.split("<main", 1)[1].split('id="t-allikad"')[0]
-    nahtav = re.sub(r"<details(?! class=\"vt-r\")[^>]*>.*?</details>", "", peamine, flags=re.S)  # tahvli read jäävad sisse
+    # tahvli read jäävad sisse. 1.12.2026 (O3): kokkupandud plokkide sees on teisi kokkupandud plokke, seepärast
+    # võetakse plokid ära sügavust arvestades
+    nahtav = ilma_kokkupandud(peamine)
+    for sid in ("i-tahvel", "sada", "kasutus-oskused", "andmed", "digi", "ei-oska"):  # Inimeste plokid on klõpsu taga
+        assert f'id="{sid}"' in peamine and f'id="{sid}"' not in nahtav, sid
+    assert "vt-r" in nahtav and "Soome" in tekst(peamine)
     assert "Soome" not in tekst(nahtav) and 'class="tapp fi"' not in nahtav
     assert "Soome" not in tekst(re.search(r"<h1>(.*?)</h1>", h, re.S).group(1))
     assert "Kõik numbrid on Eesti kohta" in tekst(jaotis(h, "tahvel")) and "Soome" not in tekst(jaotis(h, "tahvel"))

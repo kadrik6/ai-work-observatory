@@ -141,7 +141,7 @@ def test_ai_tood_loeb_oskusi_ainult_loetava_tekstiga_kuulutustest(tmp_path):
     assert arv["SQL"] == (1, 1) and arv["Python"] == (1, 1) and arv["Tehisaru"] == (1, 1)
     assert arv["Inglise keel"][0] == 1 and arv["Juhiluba"][0] == 1
     assert all(x["kuulutusi"] <= O["loetavaid"] for x in O["oskused"])
-    assert {x["ruhm"] for x in O["oskused"]} >= {"keeled", "muu", "andmed", "tehisaru"}
+    assert {x["ruhm"] for x in O["oskused"]} >= {"keeled", "muu", "andmed", "tehisaru", "üldoskused"}
     assert O["ajalugu"][-1]["loetavaid"] == 4
     # rühma lugeja samast hulgast mis jagaja
     assert d["ruhmad"]["ai_oskus"]["arv"] == 1 and d["ruhmad"]["ai_oskus"]["tekstiga"] == 1
@@ -153,3 +153,32 @@ def test_ai_tood_loeb_oskusi_ainult_loetava_tekstiga_kuulutustest(tmp_path):
     assert all("loetav" in x for x in T["kuulutused"])
     # kuulutuse teksti ei salvestata
     assert "positionContent" not in json.dumps(d) and "sõbralikku meeskonda" not in json.dumps(d, ensure_ascii=False)
+
+
+
+def test_ai_tood_loeb_keelenoude_koodi_ja_uldoskused_eraldi_ruhmas(tmp_path):
+    """1.12.2026 (Kadri kaardil „Lisa kõik leitud“): nimestikus on eesti keel, viis üldoskust eraldi rühmas ning MS Office,
+    automatiseerimine, keevitus ja ERP. Töötukassa vahendatud kuulutuse keelenõue on kood („ET, kõne: B2“), mitte sõna."""
+    pikk = " Pakume huvitavat tööd, arenguvõimalusi, sõbralikku meeskonda ja paindlikku tööaega." * 3
+    tk = "Töötukassa vahendatud pakkumised"
+    k = [{"id": 1, "positionTitle": "Laotöötaja", "employerName": tk, "positionContent": "ET, kõne: B2, kiri: B2, kohustuslik RU, kõne: B1, kiri: B1" + pikk},
+         {"id": 2, "positionTitle": "Assistent", "employerName": "A", "positionContent": "Hea eesti keele oskus, suhtlemisoskus ja MS Office. Oled meeskonnamängija." + pikk},
+         {"id": 3, "positionTitle": "Keevitaja", "employerName": "B", "positionContent": "Keevitustööd. Arvuti kasutamise oskus tuleb kasuks." + pikk},
+         {"id": 4, "positionTitle": "Process Analyst", "employerName": "C", "positionContent": "Strong analytical skills, ERP systems, automation and customer service mindset. PET bottles, kõnekeskus." + pikk},
+         {"id": 5, "positionTitle": "Elektrik", "employerName": "D", "positionContent": "Tööstusautomaatika hooldus, perpetuum, serpentiin." + pikk}]
+    env = dict(os.environ, UUDISED=str(tmp_path))
+    r = subprocess.run([sys.executable, "-I", str(UUENDUS / "ai_tood.py"), str(_tulemus(tmp_path, k, 5))],
+                       env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    O = json.loads((tmp_path / "ai_tookuulutused.json").read_text())["oskused"]
+    arv = {x["nimi"]: x["kuulutusi"] for x in O["oskused"]}
+    ruhm = {x["nimi"]: x["ruhm"] for x in O["oskused"]}
+    assert arv["Eesti keel"] == 2 and arv["Vene keel"] == 1 and arv["Inglise keel"] == 0  # kood ja sõna; „PET“ ei ole keelekood
+    assert O["nimestik"] == 2 and O["ajalugu"][-1]["nimestik"] == 2  # aegrea murdekoht: vana nimestiku arvudega ei võrrelda
+    assert (arv["Suhtlemisoskus"], arv["Meeskonnatöö"], arv["Klienditeenindus"], arv["Arvutioskus"], arv["Analüüsioskus"]) == (1, 1, 1, 1, 1)
+    assert (arv["MS Office"], arv["ERP"], arv["Keevitus"]) == (1, 1, 1)
+    assert arv["Automatiseerimine"] == 1  # „tööstusautomaatika“ on teine eriala ega loe
+    assert {n for n, g in ruhm.items() if g == "üldoskused"} == {"Suhtlemisoskus", "Meeskonnatöö", "Klienditeenindus", "Arvutioskus", "Analüüsioskus"}
+    assert ruhm["Eesti keel"] == "keeled" and ruhm["MS Office"] == ruhm["ERP"] == "äritarkvara" and ruhm["Keevitus"] == "tehnika"
+    assert len(O["oskused"]) == 41 and len(arv) == 41  # 31 oskust ja tööriista, 4 keelt, 5 üldoskust, juhiluba
+    assert O["ajalugu"][-1]["Eesti keel"] == 2 and "üldoskused" in O["markus"]

@@ -140,6 +140,7 @@ def _uudis(r, peida="", kuup=None):
 # „Uus“-märki uudistel pole (Kadri 11.11.2026: „nobody does that“). Värskust näitab ajajoon: uusim päev on üleval ja
 # sinine, „täna“ ja „eile“ arvutab brauser lugeja kuupäeva järgi (sait.js), nii et silt ei vanane staatilisel lehel.
 PAEVI = 14  # nii mitu päeva näidatakse ajajoonel eraldi; vanemad uudised on kuu kaupa
+AVATUD_PAEVI = 7  # nii mitu päeva on kohe näha; varasemad on nupu taga (lehtede hindamine 1.12.2026: leht oli üle 9 000 sõna)
 
 
 def _seis(read, kontroll):
@@ -178,7 +179,7 @@ def _paevad(read, nahtav, kontroll):
         d = datetime.date.fromisoformat(r["kuupaev"][:10])
         k = r["kuupaev"][:10] if (alg - d).days < PAEVI else r["kuupaev"][:7]
         ruhmad.setdefault(k, []).append((r, n))
-    osad, esimene = [], True
+    osad, varem, varem_n, esimene = [], [], 0, True
     for k, rr in ruhmad.items():
         nahtaval = any(n for _, n in rr)
         if len(k) == 10:
@@ -193,7 +194,17 @@ def _paevad(read, nahtav, kontroll):
             kl, esimene = kl + " uusim", False
         # Kuu rühmas on kuu ja aasta päises, real ainult päev ja kuu: täiskuupäev ei mahu veergu (Kadri 12.11.2026)
         loend = "".join(_uudis(r, "" if n else " hidden", None if len(k) == 10 else kp(r["kuupaev"]).rsplit(".", 1)[0] + ".") for r, n in rr)
-        osad.append(f'<div class="{kl}"{data}{"" if nahtaval else " hidden"}>{pais}<ul class="u-voog">{loend}</ul></div>')
+        ryhm = f'<div class="{kl}"{data}{"" if nahtaval else " hidden"}>{pais}<ul class="u-voog">{loend}</ul></div>'
+        if len(k) == 10 and (alg - datetime.date.fromisoformat(k)).days < AVATUD_PAEVI:
+            osad.append(ryhm)
+        else:
+            varem.append(ryhm)
+            varem_n += sum(1 for _, n in rr if n)
+    # Varasemad päevad ja kuud on nupu taga. sait.js uuendab arvu filtri järgi ja avab ploki, kui filtriga jääb
+    # viimasesse nädalasse null uudist; uudise ankur avab ploki ise (avaAnkur).
+    if varem:
+        osad.append(f'<details class="kokku u-varem"><summary>Näita varasemaid uudiseid (<span class="arv">{varem_n}</span>)</summary>'
+                    f'{"".join(varem)}</details>')
     return f'<div class="u-paevad">{"".join(osad)}</div>'
 
 

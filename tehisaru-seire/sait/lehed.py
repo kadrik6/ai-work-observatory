@@ -791,6 +791,8 @@ def ettevotted(A, vaade, vaated=None):
 def saidikaart(A, vaade, vaated):
     read = []
     for v in vaated:
+        if v.get("plokid_lehele"):  # ei ole oma leht: plokid on teise vaate lehel ja see on kirjas selle vaate real
+            continue
         nimi = v["menuu"] or {"avaleht": "Avaleht", "saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart"}[v["id"]]
         link = f'<a href="{v["fail"]}">{e(nimi)}</a>' if v["olek"] == "valmis" else e(nimi)
         if v.get("alamlehed") and v["olek"] == "valmis":

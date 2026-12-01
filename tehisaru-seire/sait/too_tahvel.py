@@ -354,7 +354,7 @@ def read(D):
         # Kadri 26.11.2026 („Jah, vaheta“): kuulutuste arv ei näita, kas tehisaru tööl kasutatakse (jagaja on kõik kuulutused,
         # tööandja kirjutab oskust kuulutusse harva). Küsitlus mõõdab kasutamist otse; kuulutused jäävad üksikasjadesse.
         # Jagaja on hõivatud (Kadri 26.11.2026: jagaja peab sobima küsimusega); kõigi 16–74-aastaste number jääb märkusesse.
-        dict(kys="Kui paljud töötajad kasutavad tehisaru tööl?", ank="tool", leht="inimesed.html", ava="Ava tööalane kasutus lehel Inimesed",
+        dict(kys="Kui paljud töötajad kasutavad tehisaru tööl?", ank="tool", leht="kes-mida-teeb.html", ava="Ava tööalane kasutus lehel „Kes mida teeb?“",
              sona=tt.sona_osa(th["vaartus"]), arv=f'{pr(th["vaartus"])}%',
              all=f'{th["aasta"]}, hõivatutest' + (f'; aasta varem {pr(th0["vaartus"])}%' if th0 else ""),
              pilt=vahvel100(th["vaartus"], f'{pr(th["vaartus"])}% hõivatutest kasutab tehisaru tööl'),

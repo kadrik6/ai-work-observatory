@@ -487,7 +487,8 @@ def _ribad(U, read, lopp, fookus=0):
     return lihtribad([(silt, _v(U, n, a, y)[0], None) for silt, n, a, y in read], lopp, 20, fookus=fookus, k=0)
 
 
-def uksikasjad(U, L, A=None):
+def uksikasjad(U, L, A=None, ette=()):
+    """ette: [(id, küsimus, mis sees on, html)] – jaotised, mis on lehe põhiosast klõpsu taha viidud (1.12.2026)."""
     import teema_tahvel as tt
     ai = [(y, _v(U, "Kasutab AI-tööriistu arendustöös", SO, y)[0]) for y in ("2023", "2024", "2025")]
     v26, r26 = _v(U, "Kasutab mõnda AI-tööriista", SO, "2026")
@@ -537,7 +538,7 @@ def uksikasjad(U, L, A=None):
        + [[e(v["nimi"]), str(v["tooandjaid"]), str(v["kuulutusi"])] for v in sorted(T["vahendid"], key=lambda v: (-v["tooandjaid"], -v["kuulutusi"]))],
        pealdis="CV.ee IT-kuulutused, mis nimetavad tehisaru või tööriista", tel="1:40%")}
 {allikarida([("CV.ee, valdkond Infotehnoloogia", "https://www.cv.ee/et/search", f"loetud {kp(T['kuupaev'])}")])}"""
-    return tt.uksikasjad([
+    return tt.uksikasjad(list(ette) + [
         ("tv-ee-kuulutused", "Mida Eesti IT-kuulutused nimetavad?", "CV.ee, tööandjad ja kuulutused tööriistade kaupa", ee),
         ("tv-kasutus", "Kui paljud arendajad kasutavad tehisaru?", "Stack Overflow 2023–2026", kasutus),
         ("tv-kasurida", "Kui palju agente terminali laaditakse?", "npm allalaadimised kuus, see ei ole kasutajate arv", sec_kasurida(L)),
@@ -619,7 +620,8 @@ def sec_kogemus(K, U):
 
 
 def plokid(A, vaade):
-    """Töö vaate plokid alamlehele too-toovahendid.html (järjekord: Kadri 28.11.2026, ettepanekud O1–O5)."""
+    """Töö vaate plokid alamlehele too-toovahendid.html (järjekord: Kadri 28.11.2026, ettepanekud O1–O5).
+    1.12.2026 (lehtede hindamine: leht alla 1 000 nähtava sõna): staaži ja redaktorite jaotis on klõpsu taga."""
     from abi import alam_h1
     U, L = uuring(), allalaadimised()
     alam_h1(vaade, "too-toovahendid.html", h1(U))
@@ -628,9 +630,10 @@ def plokid(A, vaade):
         ("tv-ajastud", [("ajastud", "Enne ja nüüd")], ajastud(U)),
         ("tv-agendid", [("agendid", "Agendid")], sec_agendid(U)),
         ("tv-too-sisu", [("too-sisu", "Töö sisu")], too_sisu(U)),
-        ("tv-kogemus", [("kogemus", "Staaži järgi")], sec_kogemus(kogemus(), U)),
-        ("tv-ide", [("ide", "Redaktorid")], redaktorid(U)),
-        ("tv-uksikasjad", [("h-tv-uksikasjad", "Üksikasjad")], uksikasjad(U, L, A)),
+        ("tv-uksikasjad", [("h-tv-uksikasjad", "Üksikasjad")], uksikasjad(U, L, A, ette=[
+            ("tv-kogemus", "Kas kogenud arendajad kasutavad teisi tööriistu?", "Stack Overflow 2026, staaži järgi", sec_kogemus(kogemus(), U)),
+            ("tv-ide", "Millised redaktorid kasvasid ja millised kahanesid?", "Stack Overflow, muutus aastate vahel", redaktorid(U)),
+        ])),
     ]
 
 

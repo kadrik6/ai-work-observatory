@@ -121,3 +121,45 @@ def test_viimane_kuupaev_arvestab_arvu_tapsustust():
     (j,) = _uuenda([_juhtum()], [_uudis("2026-11-24", 236)])
     assert lehed_ulevaade.koondamiste_viimane({"juhtumid": [j]}) == "2026-11-24"
     assert lehed_ulevaade.koondamiste_viimane({"juhtumid": [_juhtum()]}) == "2026-10-29"
+
+
+def test_uhisteade_ei_loe_kaks_korda():
+    """1.12.2026 (Kadri „jah“): Töö leht luges 12 koondamisteadet ja avaleht 11. Äripäeva esimene lugu nimetas kaks firmat
+    koos („Barona Eesti; Finesta Baltic“), järgmise päeva uudis tõi kummagi eraldi ja sama koondamine oli loendis kaks korda."""
+    yhis = _juhtum("A; B", "2026-11-25", None)
+    # igal firmal on oma teade: ühisteade jääb välja, järjekord ei loe
+    for jj in ([yhis, _juhtum("A", "2026-11-25", 60), _juhtum("B", "2026-11-26", 140)],
+               [_juhtum("B", "2026-11-26", 140), _juhtum("A", "2026-11-25", 60), yhis]):
+        assert sorted(j["ettevote"] for j in andmekiht.ilma_uhisteadeteta(jj)) == ["A", "B"]
+    # ainult ühel firmal on oma teade: ühisteade jääb, muidu kaoks teine firma loendist
+    assert len(andmekiht.ilma_uhisteadeteta([yhis, _juhtum("A", "2026-11-25", 60)])) == 2
+    # sama nimega teade teisest ajast (üle 45 päeva) ei ole sama koondamine
+    assert len(andmekiht.ilma_uhisteadeteta([yhis, _juhtum("A", "2026-11-25", 60), _juhtum("B", "2026-01-09", 10)])) == 3
+
+    # uudistest lisamine: ühisteate uudis ja kaks eraldi uudist annavad kaks juhtumit, ka teisel käivitusel
+    A = {"koondamised": {"juhtumid": [], "rollid": {"ei_mainita": ""}},
+         "uudised": [_uudis("2026-11-25", None, "A; B"), _uudis("2026-11-25", 60, "A"), _uudis("2026-11-25", 140, "B")]}
+    for _ in range(2):
+        andmekiht.lisa_uudiste_koondamised(A)
+        assert sorted(j["ettevote"] for j in A["koondamised"]["juhtumid"]) == ["A", "B"]
+
+
+def test_saidi_andmetes_pole_kahekordset_uhisteadet_ja_lehed_utlevad_sama_arvu(tmp_path):
+    import datetime
+    import html as html_
+    A = andmekiht.lae()
+    jj = A["koondamised"]["juhtumid"]
+    assert andmekiht.ilma_uhisteadeteta(jj) == jj
+    ehita.ehita(tmp_path, A)
+    puhas = lambda f: re.sub(r"\s+", " ", html_.unescape(re.sub(r"<[^>]+>", " ", (tmp_path / f).read_text(encoding="utf-8"))))  # noqa: E731
+    too = puhas("too.html")
+    assert f"Kogutud on {len(jj)} koondamisteadet" in too
+    # avalehe ajaradade arv ja Töö lehe arv tulevad samast loendist
+    import ajarajad
+    tana = datetime.date.today()
+    t0, t1 = ajarajad.vahemik(tana)
+    teljel = [s for s in ajarajad.koik_sundmused(A, tana) if s["liik"] == "too" and t0 <= s["p"] <= t1]
+    ootus = [j for j in jj if t0 <= datetime.date.fromisoformat(j["kuupaev"][:10]) <= t1]
+    assert len(teljel) == len(ootus)
+    if teljel:
+        assert f"Koondamisteated ({len(teljel)})" in puhas("index.html")

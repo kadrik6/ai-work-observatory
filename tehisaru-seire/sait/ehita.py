@@ -60,6 +60,16 @@ def lae_vaated():
     failid = [x["fail"] for x in v]
     if len(set(failid)) != len(failid):
         raise EhitusViga("vaated.json: kaks vaadet sama failinimega")
+    # „plokid_lehele“: vaade ei ole enam oma leht, tema plokid on teise vaate lehel (otsus O3, 1.12.2026: „Inimesed“ on
+    # lehe „Kes mida teeb?“ osa). Lingid sellele vaatele viivad uuele lehele ja vana aadress suunab ümber.
+    for x in v:
+        if x.get("plokid_lehele"):
+            siht = next((y for y in v if y["id"] == x["plokid_lehele"]), None)
+            if siht is None or siht.get("plokid_lehele"):
+                raise EhitusViga(f"vaated.json: vaate {x['id']} „plokid_lehele“ viitab olematule vaatele {x['plokid_lehele']}")
+            if not x.get("ankur"):
+                raise EhitusViga(f"vaated.json: vaatel {x['id']} on „plokid_lehele“, aga puudub „ankur“ (kuhu lingid viivad)")
+            x["vana_fail"], x["fail"] = x["fail"], siht["fail"]
     return v
 
 
@@ -163,7 +173,7 @@ def kontrolli_ankrud(lehed):
 # Vana aadress jääb tööle ja viitab uuele (oskus andmesaidi-ulesehitus, samm 5; struktuuri kontroll 6.11.2026)
 VANAD_AADRESSID = {"reeglid-ja-sihid.html": "tehisaru-maarus.html", "uudised-vaited.html": "kas-see-on-tosi.html",
                    # Kadri 14.11.2026 („Jah, kõigil teemadel“): väikesed alamlehed on nüüd teemalehe plokid
-                   "inimesed-oskused.html": "inimesed.html#digi", "ettevotted-voimekus.html": "ettevotted.html#kasu",
+                   "inimesed-oskused.html": "kes-mida-teeb.html#digi", "ettevotted-voimekus.html": "ettevotted.html#kasu",
                    "too-uuringud.html": "too.html#maailm", "too-ametid.html": "too.html#kokkupuude",
                    "eesti-otsused.html": "tehisaru-maarus.html#eesti-otsused",
                    "riikide-strateegiad.html": "tehisaru-maarus.html#strateegiad", "varskus.html": "lahknevused.html#varskus",
@@ -181,7 +191,7 @@ KOLINUD_ANKRUD = {
 }
 # Teemalehtede väite- ja reegliplokid on 30.11.2026 üks viiteplokk; vana ankur viib samal lehel uue ploki juurde.
 # Siht kujul „leht.html#uus-ankur“ tähendab, et ankur sai ka uue nime.
-for _leht in ("inimesed.html", "ettevotted.html", "too.html", "avalik-sektor.html", "hanked.html"):
+for _leht in ("kes-mida-teeb.html", "ettevotted.html", "too.html", "avalik-sektor.html", "hanked.html"):
     KOLINUD_ANKRUD.setdefault(_leht, {}).update({"t-vaited": f"{_leht}#t-viited", "t-reeglid": f"{_leht}#t-viited"})
 
 
@@ -204,10 +214,16 @@ def kolinud_ankrud(lehed):
     return lehed
 
 
-def suunaja(uus):
-    kanoon = kest.aadress(uus.partition("#")[0])
+def suunaja(uus, kanna_ankur=None):
+    """Vana aadressi leht. „kanna_ankur“: kui vana leht kolis tervikuna teise lehe sisse, läheb jagatud lingi ankur kaasa
+    (inimesed.html#digi → kes-mida-teeb.html#digi); ilma ankruta link viib sihti „uus“."""
+    leht = uus.partition("#")[0]
+    kanoon = kest.aadress(leht)
+    if kanna_ankur is None:
+        kanna_ankur = "#" not in uus
+    ankruga = f'<script>if(location.hash)location.replace({json.dumps(leht)}+location.hash)</script>' if kanna_ankur else ""
     return (f'<!doctype html>\n<html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<meta http-equiv="refresh" content="0; url={uus}"><meta name="robots" content="noindex">'
+            f'{ankruga}<meta http-equiv="refresh" content="0; url={uus}"><meta name="robots" content="noindex">'
             f'<link rel="canonical" href="{kanoon}"><title>Leht on kolinud · Tehisaru seire</title></head>'
             f'<body style="font-family:system-ui,sans-serif;margin:2rem;background:#fff;color:#222"><p>Leht on kolinud: <a href="{uus}">{uus}</a>.</p></body></html>\n')
 
@@ -251,6 +267,8 @@ def ehita(valjund=VALJUND, A=None):
             sisu = lehed.EHITAJAD[v["id"]](A, v, vaated)
         else:
             raise EhitusViga(f"Vaade {v['id']} on „valmis“, aga sellel pole ehitajat (lehed.EHITAJAD)")
+        if v.get("plokid_lehele"):  # ehitaja täitis ploklao (abi.jaga); lehte ei kirjutata
+            continue
         nimi = v["menuu"] or {"avaleht": "Avaleht", "saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart"}[v["id"]]
         pealkiri_ = "SEIRE · Tehisaru seire" if v["id"] == "avaleht" else f"{nimi} · Tehisaru seire"  # artefakti nimi „ID · Nimi“
         if getattr(sisu, "lehed", None):  # teema on jagatud alamlehtedeks
@@ -272,11 +290,13 @@ def ehita(valjund=VALJUND, A=None):
     for leht, ankur in margendid.ankrud(A):
         if f'id="{ankur}"' not in kirjutatud.get(leht, ""):
             raise EhitusViga(f"Andmestiku märgend viitab olematule kohale {leht}#{ankur} (margendid.KOHAD)")
-    for vana, uus in VANAD_AADRESSID.items():
+    kolinud = {v["vana_fail"]: f'{v["fail"]}#{v["ankur"]}' for v in valmis if v.get("plokid_lehele")}
+    vanad = {**VANAD_AADRESSID, **kolinud}
+    for vana, uus in vanad.items():
         leht, _, ankur = uus.partition("#")
         if leht not in kirjutatud or (ankur and f'id="{ankur}"' not in kirjutatud[leht]):
             raise EhitusViga(f"Vana aadress {vana} suunab olematule lehele või ankrule {uus}")
-        (valjund / vana).write_text(suunaja(uus), encoding="utf-8")
+        (valjund / vana).write_text(suunaja(uus, vana in kolinud or None), encoding="utf-8")
     # Kadri 27.11.2026: saidil ei ole tema nime. Lähtekoodi märkmed („Kadri 8.11.2026 …“) jäävad repo, aga
     # avaldatud CSS-i ja JS-i lähevad ilma kommentaarideta.
     for nimi in ("stiil.css", "sait.js"):

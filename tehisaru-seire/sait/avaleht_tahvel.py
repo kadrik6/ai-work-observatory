@@ -354,6 +354,7 @@ def aja_jaotis(A, tulevad, tana, vaated, numbrilause):
         v_lause = f'Kahe kuu jooksul uusi kontrollitud väiteid pole. {link(vaated, "kas-tosi", "Kõik väited →")}'
     # Esmakülastaja teekonnad 28.11.2026, otsus T2: täpitelg kadus, sest täpi sisu nägi ainult hiirega ja sama info oli
     # all sõnades. „Mis viimati juhtus“ on viis tähtsamat sündmust sõnadega (avaleht_vastused.viimati).
+    import ajarajad
     from avaleht_vastused import VIIMATI_PAEVI, viimati, viimati_loend
     vj = viimati(A, tana)
     li1 = "".join(f'<li class="tv-lause"><b>{n}</b><span>{t}</span></li>' for n, t in (
@@ -375,7 +376,7 @@ def aja_jaotis(A, tulevad, tana, vaated, numbrilause):
                 if k_n else "Kahe kuuga uusi koondamisteateid pole")
     return f"""
 <section class="pn sp12 tv" id="muutus" aria-labelledby="h-muutus">
-  <div class="pn-h"><h2 id="h-muutus"><span class="kys">Mis viimati juhtus ja mis tuleb?</span> <b>{ARVSONAD.get(len(vj), str(len(vj))).capitalize()} tähtsamat sündmust kahe nädalaga</b> ¦ {pealkiri}</h2></div>
+  <div class="pn-h"><h2 id="h-muutus"><span class="kys">Mis viimati juhtus ja mis tuleb?</span> <b>{ARVSONAD.get(len(vj), str(len(vj))).capitalize()} tähtsamat sündmust kahe nädalaga</b> ¦ {pealkiri}</h2></div>{ajarajad.jaotis(A, tana)}
   <div class="tv-loendid"><div><h3>Mis viimati juhtus</h3>{viimati_loend(vj)}
   <p class="ps"><a href="uudised.html">Kõik uudised →</a></p></div>
   <div><h3>Mis tuleb</h3><ul>{li2 or "<li>Tulevaid tähtaegu pole.</li>"}</ul>

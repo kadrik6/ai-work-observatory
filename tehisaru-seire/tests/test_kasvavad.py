@@ -317,10 +317,15 @@ def test_oskuste_plokk_puudub_kuni_koguja_oskusi_ei_loe(A, sait):
 def test_oskuste_lause_jatab_keeled_ja_juhiloa_eraldi(A):
     O = kv.oskused(_oskustega(A))
     V = kv.oskuste_vastus(O)
-    assert V["lause"] == "Keelte ja juhiloa järel on sagedasemad tehisaru, Excel ja SQL; IT-kuulutustes tehisaru, SQL ja Python"
+    # 1.12.2026 (ring 4): lause ütleb, mitme jälgitud oskuse seast järjestus on. Varasem „keelte ja juhiloa järel on
+    # sagedasemad“ väitis rohkem, kui loendus näitab: oskus, mida nimestikus pole (nt eesti keel), jääb lugemata.
+    assert V["n"] == 5 and V["esimene"] == "tehisaru"  # viis oskust ja tööriista; keel ja juhiluba on eraldi
+    assert V["lause"] == "5 jälgitud oskusest on sagedasemad tehisaru, Excel ja SQL; IT-kuulutustes tehisaru, SQL ja Python"
+    assert V["kuulutustes"] == "Kuulutustes on 5 jälgitud oskusest sagedasemad"
+    assert "Inglise keel" not in [r["nimi"] for r in V["koik"]] and "Juhiluba" not in [r["nimi"] for r in V["koik"]]
     O2 = copy.deepcopy(O)
     O2["oskused"] = [r for r in O2["oskused"] if r["ruhm"] not in kv.YLDISED]
-    assert kv.oskuste_vastus(O2)["lause"].startswith("Sagedasemad on tehisaru, Excel ja SQL")
+    assert kv.oskuste_vastus(O2)["lause"] == V["lause"]  # keelte olemasolu lauset ei muuda
     O3 = copy.deepcopy(O)
     O3["oskused"][2]["kuulutusi"] = O3["loetavaid"] + 1
     with pytest.raises(AndmeViga):
@@ -340,7 +345,9 @@ def test_oskuste_plokk_ja_jagajad_uue_koguja_andmetel(A, sait_oskustega):
     assert "Loendus on märksõna järgi" in t and "Nimetamine ei ole nõue" in t and "Üks portaal, üks päev" in t
     assert "80 kuulutust, aga need tulevad 21 nimega tööandjalt" in t
     # pealkiri ja tahvli esimene rida räägivad oskustest
-    assert re.search(r"<h1>.*Kuulutustes on keelte ja juhiloa järel sagedasemad.*tehisaru, Excel ja SQL", h, re.S)
+    assert re.search(r"<h1>Kuulutustes on 5 jälgitud oskusest sagedasemad <b>tehisaru, Excel ja SQL</b></h1>", h)
+    assert "Seire loeb 5 oskust ja tööriista ning eraldi keeli ja juhiluba" in t and "ainult nimestiku piires" in t
+    assert re.search(r"<h1>Töökuulutustes on 5 jälgitud oskusest sagedasemad <b>tehisaru, Excel ja SQL</b></h1>", sait_oskustega["index.html"])
     y = sait_oskustega["kus-on-voimalus.html"]
     assert y.index("Mis oskusi kuulutused küsivad?") < y.index("Kui paljud kuulutused mainivad tehisaru?")
     ank, ids = set(re.findall(r'href="#([^"]+)"', h)), set(re.findall(r'id="([^"]+)"', h))

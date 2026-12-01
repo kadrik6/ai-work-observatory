@@ -121,16 +121,32 @@ def _vahem(muut):
 
 
 def h1(A):
+    """Ülevaate pealkiri hakkab oskustest (Kadri 1.12.2026, otsus O1: lugeja otsus on, mis oskust arendada).
+    Avalehe esimene uks näitab sama lauset. Kuni koguja oskusi ei loe, jääb varasem pealkiri."""
+    import kasvavad as kv
     D = _vabad(A)
     K = kuulutused(A)
     _, _, kasv = alustajad()
     if K is None:
         raise AndmeViga("„Kus on võimalus?“ pealkiri vajab CV.ee kuulutuste rühma ai_oskus")
-    # h1 on kuni 80 märki (test_pealkirjad_on_luhikesed): kuulutuste arv on lead-is ja esimese suuna tahvlil
-    return (f"Vabu ametikohti on **{_arvt(D.v_n)}**, uusi ettevõtteid registreeriti {pr(kasv)}% rohkem ¦ "
-            f"Tehisaru mainib {K['mainib']} kuulutust väljaspool tehisaru- ja andmeameteid. "
-            "Kolm suunda: samas ametis edasi, teine amet või valdkond, oma ettevõte. "
+    kolm = ("Kolm suunda: samas ametis edasi, teine amet või valdkond, oma ettevõte. "
             "Leht näitab, mida andmed iga suuna kohta ütlevad ja mida mitte. Nõu leht ei anna.")
+    O = kv.oskused(A)
+    if O is None:
+        # h1 on kuni 80 märki (test_pealkirjad_on_luhikesed): kuulutuste arv on lead-is ja esimese suuna tahvlil
+        return (f"Vabu ametikohti on **{_arvt(D.v_n)}**, uusi ettevõtteid registreeriti {pr(kasv)}% rohkem ¦ "
+                f"Tehisaru mainib {K['mainib']} kuulutust väljaspool tehisaru- ja andmeameteid. {kolm}")
+    V = kv.oskuste_vastus(O)
+    teised = kv._ja([kv._oskus(r["nimi"]) for r in V["koik"][1:]])
+    pea = f"Jälgitud oskustest on kuulutustes ees **{V['esimene']}**"
+    vabad = f"vabu ametikohti on {_arvt(D.v_n)}"
+    mahub = len(f"{pea}; {vabad}".replace("**", "")) <= 80
+    jargnevad = f"järgnevad {teised}; " if teised else ""
+    return (f"{pea}; {vabad}" if mahub else pea) + " ¦ " + (
+        f"CV.ee kuulutustes ({kp(O['kuupaev'])}) {jargnevad}seire loeb {V['n']} oskust ja tööriista ning eraldi {V['eraldi']}. "
+        + (f"Vabu ametikohti on {_vahem(D.v_muut)} ({D.v_kv}). " if mahub
+           else f"Vabu ametikohti on {_arvt(D.v_n)}, {_vahem(D.v_muut)} ({D.v_kv}). ")
+        + f"Uusi ettevõtteid registreeriti {pr(kasv)}% rohkem kui aasta varem. {kolm}")
 
 
 def voimalus(A, vaade, vaated):
@@ -246,7 +262,7 @@ def voimalus(A, vaade, vaated):
   <ul>
     <li>Leht ei anna nõu. Ta näitab, mida andmed iga suuna kohta ütlevad; otsus jääb lugejale.</li>
     <li>Kuulutused on ühest portaalist ja liigitatud märksõna järgi, käsitsi kontrollimata.</li>
-    <li>Ametirühma kasv ei näita põhjust ega seda, kas kasv jätkub. Aastaarvud lõpevad 2025. aastaga.</li>
+    <li>Ametirühma kasv ei näita põhjust ega seda, kas kasv jätkub. Aastaarvud lõpevad {AR["uusim"]}. aastaga.</li>
     <li>Oskuste loendus kuulutustest on märksõna järgi ja näitab, mida tööandjad praegu nimetavad, mitte seda, mis oskused aasta pärast loevad.</li>
     <li>Vabad ametikohad ja tehisaru kasutus tegevusalal ei näita, keda palgatakse.</li>
     <li>Katsed mõõdavad kitsaid ülesandeid. Kiirem ülesanne ei tähenda veel kiiremat tööd tervikuna.</li>
@@ -286,7 +302,7 @@ def voimalus(A, vaade, vaated):
       </ul></div>
     <div><h3>Mida see ei näita</h3>
       <ul>
-        <li>Eesti osanikega uusi ettevõtteid oli {E["tk1"]}. aastal {_arvt(E["tk"][E["tk1"]])}, aasta varem {_arvt(tk0)}. 2026. aasta kohta seda arvu veel ei ole.</li>
+        <li>Eesti osanikega uusi ettevõtteid oli {E["tk1"]}. aastal {_arvt(E["tk"][E["tk1"]])}, aasta varem {_arvt(tk0)}. Hilisema aja kohta seda arvu veel ei ole.</li>
         <li>Registreerimisel ei küsita põhjust. Kui suur osa alustajatest tuli tehisaru pärast, ei ole teada.</li>
         <li>Tegevusalade loendis ei ole tehisaru koodi ja registreerimine ei tähenda tegutsemist.</li>
       </ul></div>
@@ -324,7 +340,7 @@ def voimalus(A, vaade, vaated):
     kokku_l = (f"CV.ee-s oli {kp(K['kuup'])} kokku {_arvt(K['kokku'])} kuulutust"
                + (f", millest {_arvt(K['tekstiga'])} teksti saab lugeda" if K["tekstiga"] else "") + ".")
     if OV:
-        alam_h1(vaade, F_SAMAS, f"{OV['kuulutustes']} **{OV['pea']}** ¦ "
+        alam_h1(vaade, F_SAMAS, f"{kv.oskuste_pealkiri(OV)} ¦ "
                 f"{kokku_l} Tehisaru mainib {K['mainib']} kuulutust väljaspool tehisaru- ja andmeameteid. "
                 f"Katsetes tehti ülesanne tehisaruga kuni {pr(Z['max'], 0)}% kiiremini.{neg_l}")
     else:

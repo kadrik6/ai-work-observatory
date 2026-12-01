@@ -436,7 +436,7 @@ def kes(A, vaade, vaated):
         <ul class="kmt-piir">{maaratlused(SEISUND)}</ul></div></details>
     </figure>{fig_vanus}
   </div>
-  <p class="ps">Milleks õppijad ja töötud tehisaru kasutavad: {link(vaated, "oppijad", "Õppijad ja tööotsijad")}. Kõigi 16–74-aastaste numbrid, digioskused ja Eesti koht ELis: {link(vaated, "inimesed", "kõik inimesed")}.</p>
+  <p class="ps">Milleks õppijad ja töötud tehisaru kasutavad: {link(vaated, "oppijad", "Õppijad ja tööotsijad")}. Kõigi 16–74-aastaste numbrid, digioskused ja Eesti koht ELis on {link(vaated, "inimesed", "sama lehe üksikasjades")}.</p>
 </section>"""
 
     fi_lause = (f" Soome oli ees {sonaga(fi_ees, 'alaleytlev')} tegevusalal {SEESTYTLEV.get(len(fi_read), str(len(fi_read)))}, mille kohta Soome number on avaldatud."
