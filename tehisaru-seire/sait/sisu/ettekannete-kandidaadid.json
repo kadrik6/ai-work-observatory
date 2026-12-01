@@ -1,6 +1,1730 @@
 {
  "kandidaadid": [
   {
+   "id": "QYGSzdT8pEA",
+   "allikas": "ilo",
+   "pealkiri": "How are employers helping shape jobs and social protection policies in Cabo Verde?",
+   "avaldatud": "2026-12-01",
+   "url": "https://www.youtube.com/watch?v=QYGSzdT8pEA",
+   "leitud": "2026-12-01",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "1M72H471ZLY",
+   "allikas": "ilo",
+   "pealkiri": "Teaser: PROSPECTS Podcast - Economic Inclusion and Forced Displacement",
+   "avaldatud": "2026-12-01",
+   "url": "https://www.youtube.com/watch?v=1M72H471ZLY",
+   "leitud": "2026-12-01",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "ROzb1zMsX3M",
+   "allikas": "ilo",
+   "pealkiri": "Safety and health in the textile sector: Protecting workers from hazardous chemicals in Pakistan",
+   "avaldatud": "2026-12-01",
+   "url": "https://www.youtube.com/watch?v=ROzb1zMsX3M",
+   "leitud": "2026-12-01",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "-UFNkc72eUI",
+   "allikas": "ilo",
+   "pealkiri": "Safety and health in agriculture: Protecting workers, communities and the environment in Nepal",
+   "avaldatud": "2026-12-01",
+   "url": "https://www.youtube.com/watch?v=-UFNkc72eUI",
+   "leitud": "2026-12-01",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "gfclHexn8ds",
+   "allikas": "ilo",
+   "pealkiri": "The ILO brings social security closer to workers in Jordan",
+   "avaldatud": "2026-12-01",
+   "url": "https://www.youtube.com/watch?v=gfclHexn8ds",
+   "leitud": "2026-12-01",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "wbv7Zj818hY",
+   "allikas": "ilo",
+   "pealkiri": "The launch of Timor-Leste's Decent Work Country Programme (DWCP) 2026-2030",
+   "avaldatud": "2026-12-01",
+   "url": "https://www.youtube.com/watch?v=wbv7Zj818hY",
+   "leitud": "2026-12-01",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44262",
+   "allikas": "uttv",
+   "pealkiri": "107th anniversary of Estonian&#39;s national university",
+   "avaldatud": "2026-12-01",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44262",
+   "leitud": "2026-12-01",
+   "olek": "uus",
+   "subtiitrid": false,
+   "vajab_teksti": true
+  },
+  {
+   "id": "lex-fridman-daniel-kokotajlo",
+   "allikas": "lex-fridman",
+   "pealkiri": "#506 – Threat of Superintelligent AI and the Future of Human Civilization",
+   "avaldatud": "2026-12-01",
+   "url": "https://lexfridman.com/daniel-kokotajlo/",
+   "tekst_url": "https://lexfridman.com/daniel-kokotajlo-transcript",
+   "leitud": "2026-12-01",
+   "olek": "uus"
+  },
+  {
+   "id": "uttv-44242",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Ülikooli väärikate ülikooli loeng &bdquo;Sotsiaalne kapital - mis ja milleks?&ldquo; (Triin Vihalemm, TÜ kommunikatsiooniuuringute professor)",
+   "avaldatud": "2026-11-27",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44242",
+   "leitud": "2026-12-01",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "lex-fridman-michael-levin-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#486 – Michael Levin: Hidden Reality of Alien Intelligence & Biological Life",
+   "avaldatud": "2025-11-30",
+   "url": "https://lexfridman.com/michael-levin-2/",
+   "tekst_url": "https://lexfridman.com/michael-levin-2-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-david-kirtley",
+   "allikas": "lex-fridman",
+   "pealkiri": "#485 – David Kirtley: Nuclear Fusion, Plasma Physics, and the Future of Energy",
+   "avaldatud": "2025-11-17",
+   "url": "https://lexfridman.com/david-kirtley/",
+   "tekst_url": "https://lexfridman.com/david-kirtley-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dan-houser",
+   "allikas": "lex-fridman",
+   "pealkiri": "#484 – Dan Houser: GTA, Red Dead Redemption, Rockstar, Absurd & Future of Gaming",
+   "avaldatud": "2025-10-31",
+   "url": "https://lexfridman.com/dan-houser/",
+   "tekst_url": "https://lexfridman.com/dan-houser-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-julia-shaw",
+   "allikas": "lex-fridman",
+   "pealkiri": "#483 – Julia Shaw: Criminal Psychology of Murder, Serial Killers, Memory & Sex",
+   "avaldatud": "2025-10-14",
+   "url": "https://lexfridman.com/julia-shaw/",
+   "tekst_url": "https://lexfridman.com/julia-shaw-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-pavel-durov",
+   "allikas": "lex-fridman",
+   "pealkiri": "#482 – Pavel Durov: Telegram, Freedom, Censorship, Money, Power & Human Nature",
+   "avaldatud": "2025-10-01",
+   "url": "https://lexfridman.com/pavel-durov/",
+   "tekst_url": "https://lexfridman.com/pavel-durov-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-norman-ohler",
+   "allikas": "lex-fridman",
+   "pealkiri": "#481 – Norman Ohler: Hitler, Nazis, Drugs, WW2, Blitzkrieg, LSD, MKUltra & CIA",
+   "avaldatud": "2025-09-19",
+   "url": "https://lexfridman.com/norman-ohler/",
+   "tekst_url": "https://lexfridman.com/norman-ohler-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dave-hone",
+   "allikas": "lex-fridman",
+   "pealkiri": "#480 – Dave Hone: T-Rex, Dinosaurs, Extinction, Evolution, and Jurassic Park",
+   "avaldatud": "2025-09-04",
+   "url": "https://lexfridman.com/dave-hone/",
+   "tekst_url": "https://lexfridman.com/dave-hone-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dave-plummer",
+   "allikas": "lex-fridman",
+   "pealkiri": "#479 – Dave Plummer: Programming, Autism, and Old-School Microsoft Stories",
+   "avaldatud": "2025-08-29",
+   "url": "https://lexfridman.com/dave-plummer/",
+   "tekst_url": "https://lexfridman.com/dave-plummer-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-scott-horton",
+   "allikas": "lex-fridman",
+   "pealkiri": "#478 – Scott Horton: The Case Against War and the Military Industrial Complex",
+   "avaldatud": "2025-08-24",
+   "url": "https://lexfridman.com/scott-horton/",
+   "tekst_url": "https://lexfridman.com/scott-horton/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-keyu-jin",
+   "allikas": "lex-fridman",
+   "pealkiri": "#477 – Keyu Jin: China’s Economy, Tariffs, Trade, Trump, Communism & Capitalism",
+   "avaldatud": "2025-08-13",
+   "url": "https://lexfridman.com/keyu-jin/",
+   "tekst_url": "https://lexfridman.com/keyu-jin-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jack-weatherford",
+   "allikas": "lex-fridman",
+   "pealkiri": "#476 – Jack Weatherford: Genghis Khan and the Mongol Empire",
+   "avaldatud": "2025-08-01",
+   "url": "https://lexfridman.com/jack-weatherford/",
+   "tekst_url": "https://lexfridman.com/jack-weatherford-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dhh-david-heinemeier-hansson",
+   "allikas": "lex-fridman",
+   "pealkiri": "#474 – DHH: Future of Programming, AI, Ruby on Rails, Productivity & Parenting",
+   "avaldatud": "2025-07-12",
+   "url": "https://lexfridman.com/dhh-david-heinemeier-hansson/",
+   "tekst_url": "https://lexfridman.com/dhh-david-heinemeier-hansson-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-iran-war-debate",
+   "allikas": "lex-fridman",
+   "pealkiri": "#473 – Iran War Debate: Nuclear Weapons, Trump, Peace, Power & the Middle East",
+   "avaldatud": "2025-06-26",
+   "url": "https://lexfridman.com/iran-war-debate/",
+   "tekst_url": "https://lexfridman.com/iran-war-debate-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-terence-tao",
+   "allikas": "lex-fridman",
+   "pealkiri": "#472 – Terence Tao: Hardest Problems in Mathematics, Physics & the Future of AI",
+   "avaldatud": "2025-06-15",
+   "url": "https://lexfridman.com/terence-tao/",
+   "tekst_url": "https://lexfridman.com/terence-tao-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-sundar-pichai",
+   "allikas": "lex-fridman",
+   "pealkiri": "#471 – Sundar Pichai: CEO of Google and Alphabet",
+   "avaldatud": "2025-06-05",
+   "url": "https://lexfridman.com/sundar-pichai/",
+   "tekst_url": "https://lexfridman.com/sundar-pichai-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-james-holland",
+   "allikas": "lex-fridman",
+   "pealkiri": "#470 – James Holland: World War II, Hitler, Churchill, Stalin & Biggest Battles",
+   "avaldatud": "2025-05-24",
+   "url": "https://lexfridman.com/james-holland/",
+   "tekst_url": "https://lexfridman.com/james-holland-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-oliver-anthony",
+   "allikas": "lex-fridman",
+   "pealkiri": "#469 – Oliver Anthony: Country Music, Blue-Collar America, Fame, Money, and Pain",
+   "avaldatud": "2025-05-20",
+   "url": "https://lexfridman.com/oliver-anthony/",
+   "tekst_url": "https://lexfridman.com/oliver-anthony-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-janna-levin",
+   "allikas": "lex-fridman",
+   "pealkiri": "#468 – Janna Levin: Black Holes, Wormholes, Aliens, Paradoxes & Extra Dimensions",
+   "avaldatud": "2025-05-05",
+   "url": "https://lexfridman.com/janna-levin/",
+   "tekst_url": "https://lexfridman.com/janna-levin-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-tim-sweeney",
+   "allikas": "lex-fridman",
+   "pealkiri": "#467 – Tim Sweeney: Fortnite, Unreal Engine, and the Future of Gaming",
+   "avaldatud": "2025-04-30",
+   "url": "https://lexfridman.com/tim-sweeney/",
+   "tekst_url": "https://lexfridman.com/tim-sweeney-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jeffrey-wasserstrom",
+   "allikas": "lex-fridman",
+   "pealkiri": "#466 – Jeffrey Wasserstrom: China, Xi Jinping, Trade War, Taiwan, Hong Kong, Mao",
+   "avaldatud": "2025-04-24",
+   "url": "https://lexfridman.com/jeffrey-wasserstrom/",
+   "tekst_url": "https://lexfridman.com/jeffrey-wasserstrom-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-robert-rodriguez",
+   "allikas": "lex-fridman",
+   "pealkiri": "#465 – Robert Rodriguez: Sin City, Desperado, El Mariachi, Alita, and Filmmaking",
+   "avaldatud": "2025-04-17",
+   "url": "https://lexfridman.com/robert-rodriguez/",
+   "tekst_url": "https://lexfridman.com/robert-rodriguez-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dave-smith",
+   "allikas": "lex-fridman",
+   "pealkiri": "#464 – Dave Smith: Israel, Ukraine, Epstein, Mossad, Conspiracies & Antisemitism",
+   "avaldatud": "2025-04-09",
+   "url": "https://lexfridman.com/dave-smith/",
+   "tekst_url": "https://lexfridman.com/dave-smith-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-douglas-murray-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#463 – Douglas Murray: Putin, Zelenskyy, Trump, Israel, Netanyahu, Hamas & Gaza",
+   "avaldatud": "2025-03-30",
+   "url": "https://lexfridman.com/douglas-murray-2/",
+   "tekst_url": "https://lexfridman.com/douglas-murray-2-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ezra-klein-and-derek-thompson",
+   "allikas": "lex-fridman",
+   "pealkiri": "#462 – Ezra Klein and Derek Thompson: Politics, Trump, AOC, Elon & DOGE",
+   "avaldatud": "2025-03-26",
+   "url": "https://lexfridman.com/ezra-klein-and-derek-thompson/",
+   "tekst_url": "https://lexfridman.com/ezra-klein-and-derek-thompson-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-theprimeagen",
+   "allikas": "lex-fridman",
+   "pealkiri": "#461 – ThePrimeagen: Programming, AI, ADHD, Productivity, Addiction, and God",
+   "avaldatud": "2025-03-22",
+   "url": "https://lexfridman.com/theprimeagen/",
+   "tekst_url": "https://lexfridman.com/theprimeagen-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-narendra-modi",
+   "allikas": "lex-fridman",
+   "pealkiri": "#460 – Narendra Modi: Prime Minister of India – Power, Democracy, War & Peace",
+   "avaldatud": "2025-03-16",
+   "url": "https://lexfridman.com/narendra-modi/",
+   "tekst_url": "https://lexfridman.com/narendra-modi-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-deepseek-dylan-patel-nathan-lambert",
+   "allikas": "lex-fridman",
+   "pealkiri": "#459 – DeepSeek, China, OpenAI, NVIDIA, xAI, TSMC, Stargate, and AI Megaclusters",
+   "avaldatud": "2025-02-03",
+   "url": "https://lexfridman.com/deepseek-dylan-patel-nathan-lambert/",
+   "tekst_url": "https://lexfridman.com/deepseek-dylan-patel-nathan-lambert-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-marc-andreessen-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#458 – Marc Andreessen: Trump, Power, Tech, AI, Immigration & Future of America",
+   "avaldatud": "2025-01-26",
+   "url": "https://lexfridman.com/marc-andreessen-2/",
+   "tekst_url": "https://lexfridman.com/marc-andreessen-2-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jennifer-burns",
+   "allikas": "lex-fridman",
+   "pealkiri": "#457 – Jennifer Burns: Milton Friedman, Ayn Rand, Economics, Capitalism, Freedom",
+   "avaldatud": "2025-01-19",
+   "url": "https://lexfridman.com/jennifer-burns/",
+   "tekst_url": "https://lexfridman.com/jennifer-burns-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-volodymyr-zelenskyy",
+   "allikas": "lex-fridman",
+   "pealkiri": "#456 – Volodymyr Zelenskyy: Ukraine, War, Peace, Putin, Trump, NATO, and Freedom",
+   "avaldatud": "2025-01-06",
+   "url": "https://lexfridman.com/volodymyr-zelenskyy/",
+   "tekst_url": "https://lexfridman.com/volodymyr-zelenskyy-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-adam-frank",
+   "allikas": "lex-fridman",
+   "pealkiri": "#455 – Adam Frank: Alien Civilizations and the Search for Extraterrestrial Life",
+   "avaldatud": "2024-12-22",
+   "url": "https://lexfridman.com/adam-frank/",
+   "tekst_url": "https://lexfridman.com/adam-frank-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-saagar-enjeti-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#454 – Saagar Enjeti: Trump, MAGA, DOGE, Obama, FDR, JFK, History & Politics",
+   "avaldatud": "2024-12-08",
+   "url": "https://lexfridman.com/saagar-enjeti-2/",
+   "tekst_url": "https://lexfridman.com/saagar-enjeti-2-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-javier-milei",
+   "allikas": "lex-fridman",
+   "pealkiri": "#453 – Javier Milei: President of Argentina – Freedom, Economics, and Corruption",
+   "avaldatud": "2024-11-20",
+   "url": "https://lexfridman.com/javier-milei/",
+   "tekst_url": "https://lexfridman.com/javier-milei-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dario-amodei",
+   "allikas": "lex-fridman",
+   "pealkiri": "#452 – Dario Amodei: Anthropic CEO on Claude, AGI & the Future of AI & Humanity",
+   "avaldatud": "2024-11-11",
+   "url": "https://lexfridman.com/dario-amodei/",
+   "tekst_url": "https://lexfridman.com/dario-amodei-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-rick-spence",
+   "allikas": "lex-fridman",
+   "pealkiri": "#451 – Rick Spence: CIA, KGB, Illuminati, Secret Societies, Cults & Conspiracies",
+   "avaldatud": "2024-10-30",
+   "url": "https://lexfridman.com/rick-spence/",
+   "tekst_url": "https://lexfridman.com/rick-spence-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-bernie-sanders",
+   "allikas": "lex-fridman",
+   "pealkiri": "#450 – Bernie Sanders Interview",
+   "avaldatud": "2024-10-23",
+   "url": "https://lexfridman.com/bernie-sanders/",
+   "tekst_url": "https://lexfridman.com/bernie-sanders-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-graham-hancock",
+   "allikas": "lex-fridman",
+   "pealkiri": "#449 – Graham Hancock: Lost Civilization of the Ice Age & Ancient Human History",
+   "avaldatud": "2024-10-16",
+   "url": "https://lexfridman.com/graham-hancock/",
+   "tekst_url": "https://lexfridman.com/graham-hancock-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jordan-peterson-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#448 – Jordan Peterson: Nietzsche, Hitler, God, Psychopathy, Suffering & Meaning",
+   "avaldatud": "2024-10-11",
+   "url": "https://lexfridman.com/jordan-peterson-2/",
+   "tekst_url": "https://lexfridman.com/jordan-peterson-2-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-cursor-team",
+   "allikas": "lex-fridman",
+   "pealkiri": "#447 – Cursor Team: Future of Programming with AI",
+   "avaldatud": "2024-10-06",
+   "url": "https://lexfridman.com/cursor-team/",
+   "tekst_url": "https://lexfridman.com/cursor-team-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ed-barnhart",
+   "allikas": "lex-fridman",
+   "pealkiri": "#446 – Ed Barnhart: Maya, Aztec, Inca, and Lost Civilizations of South America",
+   "avaldatud": "2024-09-30",
+   "url": "https://lexfridman.com/ed-barnhart/",
+   "tekst_url": "https://lexfridman.com/ed-barnhart-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-vivek-ramaswamy",
+   "allikas": "lex-fridman",
+   "pealkiri": "#445 – Vivek Ramaswamy: Trump, Conservatism, Nationalism, Immigration, and War",
+   "avaldatud": "2024-09-25",
+   "url": "https://lexfridman.com/vivek-ramaswamy/",
+   "tekst_url": "https://lexfridman.com/vivek-ramaswamy-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-vejas-liulevicius",
+   "allikas": "lex-fridman",
+   "pealkiri": "#444 – Vejas Liulevicius: Communism, Marxism, Nazism, Stalin, Mao, and Hitler",
+   "avaldatud": "2024-09-20",
+   "url": "https://lexfridman.com/vejas-liulevicius/",
+   "tekst_url": "https://lexfridman.com/vejas-liulevicius-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-gregory-aldrete",
+   "allikas": "lex-fridman",
+   "pealkiri": "#443 – Gregory Aldrete: The Roman Empire – Rise and Fall of Ancient Rome",
+   "avaldatud": "2024-09-12",
+   "url": "https://lexfridman.com/gregory-aldrete/",
+   "tekst_url": "https://lexfridman.com/gregory-aldrete-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-donald-trump",
+   "allikas": "lex-fridman",
+   "pealkiri": "#442 – Donald Trump Interview",
+   "avaldatud": "2024-09-03",
+   "url": "https://lexfridman.com/donald-trump/",
+   "tekst_url": "https://lexfridman.com/donald-trump-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-cenk-uygur",
+   "allikas": "lex-fridman",
+   "pealkiri": "#441 – Cenk Uygur: Trump vs Harris, Progressive Politics, Communism & Capitalism",
+   "avaldatud": "2024-08-30",
+   "url": "https://lexfridman.com/cenk-uygur/",
+   "tekst_url": "https://lexfridman.com/cenk-uygur-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-pieter-levels",
+   "allikas": "lex-fridman",
+   "pealkiri": "#440 – Pieter Levels: Programming, Viral AI Startups, and Digital Nomad Life",
+   "avaldatud": "2024-08-20",
+   "url": "https://lexfridman.com/pieter-levels/",
+   "tekst_url": "https://lexfridman.com/pieter-levels-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-craig-jones-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#439 – Craig Jones: Jiu Jitsu, $2 Million Prize, CJI, ADCC, Ukraine & Trolling",
+   "avaldatud": "2024-08-14",
+   "url": "https://lexfridman.com/craig-jones-2/",
+   "tekst_url": "https://lexfridman.com/craig-jones-2-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-elon-musk-and-neuralink-team",
+   "allikas": "lex-fridman",
+   "pealkiri": "#438 – Elon Musk: Neuralink and the Future of Humanity",
+   "avaldatud": "2024-08-02",
+   "url": "https://lexfridman.com/elon-musk-and-neuralink-team/",
+   "tekst_url": "https://lexfridman.com/elon-musk-and-neuralink-team-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jordan-jonas",
+   "allikas": "lex-fridman",
+   "pealkiri": "#437 – Jordan Jonas: Survival, Hunting, Siberia, God, and Winning Alone Season 6",
+   "avaldatud": "2024-07-21",
+   "url": "https://lexfridman.com/jordan-jonas/",
+   "tekst_url": "https://lexfridman.com/jordan-jonas-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ivanka-trump",
+   "allikas": "lex-fridman",
+   "pealkiri": "#436 – Ivanka Trump: Politics, Family, Real Estate, Fashion, Music, and Life",
+   "avaldatud": "2024-07-02",
+   "url": "https://lexfridman.com/ivanka-trump/",
+   "tekst_url": "https://lexfridman.com/ivanka-trump-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-andrew-huberman-5",
+   "allikas": "lex-fridman",
+   "pealkiri": "#435 – Andrew Huberman: Focus, Controversy, Politics, and Relationships",
+   "avaldatud": "2024-06-28",
+   "url": "https://lexfridman.com/andrew-huberman-5/",
+   "tekst_url": "https://lexfridman.com/andrew-huberman-5-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-aravind-srinivas",
+   "allikas": "lex-fridman",
+   "pealkiri": "#434 – Aravind Srinivas: Perplexity CEO on Future of AI, Search & the Internet",
+   "avaldatud": "2024-06-19",
+   "url": "https://lexfridman.com/aravind-srinivas/",
+   "tekst_url": "https://lexfridman.com/aravind-srinivas-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-sara-walker-3",
+   "allikas": "lex-fridman",
+   "pealkiri": "#433 – Sara Walker: Physics of Life, Time, Complexity, and Aliens",
+   "avaldatud": "2024-06-13",
+   "url": "https://lexfridman.com/sara-walker-3/",
+   "tekst_url": "https://lexfridman.com/sara-walker-3-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-kevin-spacey",
+   "allikas": "lex-fridman",
+   "pealkiri": "#432 – Kevin Spacey: Power, Controversy, Betrayal, Truth & Love in Film and Life",
+   "avaldatud": "2024-06-05",
+   "url": "https://lexfridman.com/kevin-spacey/",
+   "tekst_url": "https://lexfridman.com/kevin-spacey-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-roman-yampolskiy",
+   "allikas": "lex-fridman",
+   "pealkiri": "#431 – Roman Yampolskiy: Dangers of Superintelligent AI",
+   "avaldatud": "2024-06-02",
+   "url": "https://lexfridman.com/roman-yampolskiy/",
+   "tekst_url": "https://lexfridman.com/roman-yampolskiy-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-charan-ranganath",
+   "allikas": "lex-fridman",
+   "pealkiri": "#430 – Charan Ranganath: Human Memory, Imagination, Deja Vu, and False Memories",
+   "avaldatud": "2024-05-25",
+   "url": "https://lexfridman.com/charan-ranganath/",
+   "tekst_url": "https://lexfridman.com/charan-ranganath-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-paul-rosolie-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#429 – Paul Rosolie: Jungle, Apex Predators, Aliens, Uncontacted Tribes, and God",
+   "avaldatud": "2024-05-15",
+   "url": "https://lexfridman.com/paul-rosolie-2/",
+   "tekst_url": "https://lexfridman.com/paul-rosolie-2-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-sean-carroll-3",
+   "allikas": "lex-fridman",
+   "pealkiri": "#428 – Sean Carroll: General Relativity, Quantum Mechanics, Black Holes & Aliens",
+   "avaldatud": "2024-04-22",
+   "url": "https://lexfridman.com/sean-carroll-3/",
+   "tekst_url": "https://lexfridman.com/sean-carroll-3-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-neil-adams",
+   "allikas": "lex-fridman",
+   "pealkiri": "#427 – Neil Adams: Judo, Olympics, Winning, Losing, and the Champion Mindset",
+   "avaldatud": "2024-04-20",
+   "url": "https://lexfridman.com/neil-adams/",
+   "tekst_url": "https://lexfridman.com/neil-adams-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-edward-gibson",
+   "allikas": "lex-fridman",
+   "pealkiri": "#426 – Edward Gibson: Human Language, Psycholinguistics, Syntax, Grammar & LLMs",
+   "avaldatud": "2024-04-17",
+   "url": "https://lexfridman.com/edward-gibson/",
+   "tekst_url": "https://lexfridman.com/edward-gibson-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-andrew-callaghan",
+   "allikas": "lex-fridman",
+   "pealkiri": "#425 – Andrew Callaghan: Channel 5, Gonzo, QAnon, O-Block, Politics & Alex Jones",
+   "avaldatud": "2024-04-13",
+   "url": "https://lexfridman.com/andrew-callaghan/",
+   "tekst_url": "https://lexfridman.com/andrew-callaghan-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-bassem-youssef",
+   "allikas": "lex-fridman",
+   "pealkiri": "#424 – Bassem Youssef: Israel-Palestine, Gaza, Hamas, Middle East, Satire & Fame",
+   "avaldatud": "2024-04-05",
+   "url": "https://lexfridman.com/bassem-youssef/",
+   "tekst_url": "https://lexfridman.com/bassem-youssef-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-tulsi-gabbard",
+   "allikas": "lex-fridman",
+   "pealkiri": "#423 – Tulsi Gabbard: War, Politics, and the Military Industrial Complex",
+   "avaldatud": "2024-04-02",
+   "url": "https://lexfridman.com/tulsi-gabbard/",
+   "tekst_url": "https://lexfridman.com/tulsi-gabbard-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-mark-cuban",
+   "allikas": "lex-fridman",
+   "pealkiri": "#422 – Mark Cuban: Shark Tank, DEI & Wokeism Debate, Elon Musk, Politics & Drugs",
+   "avaldatud": "2024-03-29",
+   "url": "https://lexfridman.com/mark-cuban/",
+   "tekst_url": "https://lexfridman.com/mark-cuban-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dana-white",
+   "allikas": "lex-fridman",
+   "pealkiri": "#421 – Dana White: UFC, Fighting, Khabib, Conor, Tyson, Ali, Rogan, Elon & Zuck",
+   "avaldatud": "2024-03-25",
+   "url": "https://lexfridman.com/dana-white/",
+   "tekst_url": "https://lexfridman.com/dana-white-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-annie-jacobsen",
+   "allikas": "lex-fridman",
+   "pealkiri": "#420 – Annie Jacobsen: Nuclear War, CIA, KGB, Aliens, Area 51, Roswell & Secrecy",
+   "avaldatud": "2024-03-22",
+   "url": "https://lexfridman.com/annie-jacobsen/",
+   "tekst_url": "https://lexfridman.com/annie-jacobsen-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-sam-altman-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#419 – Sam Altman: OpenAI, GPT-5, Sora, Board Saga, Elon Musk, Ilya, Power & AGI",
+   "avaldatud": "2024-03-18",
+   "url": "https://lexfridman.com/sam-altman-2/",
+   "tekst_url": "https://lexfridman.com/sam-altman-2-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-israel-palestine-debate",
+   "allikas": "lex-fridman",
+   "pealkiri": "#418 – Israel-Palestine Debate: Finkelstein, Destiny, M. Rabbani & Benny Morris",
+   "avaldatud": "2024-03-14",
+   "url": "https://lexfridman.com/israel-palestine-debate/",
+   "tekst_url": "https://lexfridman.com/israel-palestine-debate-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-kimbal-musk",
+   "allikas": "lex-fridman",
+   "pealkiri": "#417 – Kimbal Musk: The Art of Cooking, Tesla, SpaceX, Zip2, and Family",
+   "avaldatud": "2024-03-10",
+   "url": "https://lexfridman.com/kimbal-musk/",
+   "tekst_url": "https://lexfridman.com/kimbal-musk-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-yann-lecun-3",
+   "allikas": "lex-fridman",
+   "pealkiri": "#416 – Yann Lecun: Meta AI, Open Source, Limits of LLMs, AGI & the Future of AI",
+   "avaldatud": "2024-03-07",
+   "url": "https://lexfridman.com/yann-lecun-3/",
+   "tekst_url": "https://lexfridman.com/yann-lecun-3-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-serhii-plokhy",
+   "allikas": "lex-fridman",
+   "pealkiri": "#415 – Serhii Plokhy: History of Ukraine, Russia, Soviet Union, KGB, Nazis & War",
+   "avaldatud": "2024-03-04",
+   "url": "https://lexfridman.com/serhii-plokhy/",
+   "tekst_url": "https://lexfridman.com/serhii-plokhy-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-tucker-carlson",
+   "allikas": "lex-fridman",
+   "pealkiri": "#414 – Tucker Carlson: Putin, Navalny, Trump, CIA, NSA, War, Politics & Freedom",
+   "avaldatud": "2024-02-27",
+   "url": "https://lexfridman.com/tucker-carlson/",
+   "tekst_url": "https://lexfridman.com/tucker-carlson-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-bill-ackman",
+   "allikas": "lex-fridman",
+   "pealkiri": "#413 – Bill Ackman: Investing, Financial Battles, Harvard, DEI, X & Free Speech",
+   "avaldatud": "2024-02-20",
+   "url": "https://lexfridman.com/bill-ackman/",
+   "tekst_url": "https://lexfridman.com/bill-ackman-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-marc-raibert",
+   "allikas": "lex-fridman",
+   "pealkiri": "#412 – Marc Raibert: Boston Dynamics and the Future of Robotics",
+   "avaldatud": "2024-02-16",
+   "url": "https://lexfridman.com/marc-raibert/",
+   "tekst_url": "https://lexfridman.com/marc-raibert-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-omar-suleiman-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#411 – Omar Suleiman: Palestine, Gaza, Oct 7, Israel, Resistance, Faith & Islam",
+   "avaldatud": "2024-02-02",
+   "url": "https://lexfridman.com/omar-suleiman-2/",
+   "tekst_url": "https://lexfridman.com/omar-suleiman-2-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ben-shapiro-destiny-debate",
+   "allikas": "lex-fridman",
+   "pealkiri": "#410 – Ben Shapiro vs Destiny Debate: Politics, Jan 6, Israel, Ukraine & Wokeism",
+   "avaldatud": "2024-01-23",
+   "url": "https://lexfridman.com/ben-shapiro-destiny-debate/",
+   "tekst_url": "https://lexfridman.com/ben-shapiro-destiny-debate-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-matthew-cox",
+   "allikas": "lex-fridman",
+   "pealkiri": "#409 – Matthew Cox: FBI Most Wanted Con Man – $55 Million in Bank Fraud",
+   "avaldatud": "2024-01-17",
+   "url": "https://lexfridman.com/matthew-cox/",
+   "tekst_url": "https://lexfridman.com/matthew-cox-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-tal-wilkenfeld",
+   "allikas": "lex-fridman",
+   "pealkiri": "#408 – Tal Wilkenfeld: Music, Guitar, Bass, Jeff Beck, Prince, and Leonard Cohen",
+   "avaldatud": "2024-01-09",
+   "url": "https://lexfridman.com/tal-wilkenfeld/",
+   "tekst_url": "https://lexfridman.com/tal-wilkenfeld-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-guillaume-verdon",
+   "allikas": "lex-fridman",
+   "pealkiri": "#407 – Guillaume Verdon: Beff Jezos, E/acc Movement, Physics, Computation & AGI",
+   "avaldatud": "2023-12-29",
+   "url": "https://lexfridman.com/guillaume-verdon/",
+   "tekst_url": "https://lexfridman.com/guillaume-verdon-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-teddy-atlas",
+   "allikas": "lex-fridman",
+   "pealkiri": "#406 – Teddy Atlas: Mike Tyson, Cus D’Amato, Boxing, Loyalty, Fear & Greatness",
+   "avaldatud": "2023-12-24",
+   "url": "https://lexfridman.com/teddy-atlas/",
+   "tekst_url": "https://lexfridman.com/teddy-atlas-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jeff-bezos",
+   "allikas": "lex-fridman",
+   "pealkiri": "#405 – Jeff Bezos: Amazon and Blue Origin",
+   "avaldatud": "2023-12-14",
+   "url": "https://lexfridman.com/jeff-bezos/",
+   "tekst_url": "https://lexfridman.com/jeff-bezos-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-lee-cronin-3",
+   "allikas": "lex-fridman",
+   "pealkiri": "#404 – Lee Cronin: Controversial Nature Paper on Evolution of Life and Universe",
+   "avaldatud": "2023-12-09",
+   "url": "https://lexfridman.com/lee-cronin-3/",
+   "tekst_url": "https://lexfridman.com/lee-cronin-3-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-lisa-randall",
+   "allikas": "lex-fridman",
+   "pealkiri": "#403 – Lisa Randall: Dark Matter, Theoretical Physics, and Extinction Events",
+   "avaldatud": "2023-12-03",
+   "url": "https://lexfridman.com/lisa-randall/",
+   "tekst_url": "https://lexfridman.com/lisa-randall-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-michael-malice-7",
+   "allikas": "lex-fridman",
+   "pealkiri": "#402 – Michael Malice: Thanksgiving Pirate Special",
+   "avaldatud": "2023-11-25",
+   "url": "https://lexfridman.com/michael-malice-7/",
+   "tekst_url": "https://lexfridman.com/michael-malice-7-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-john-mearsheimer",
+   "allikas": "lex-fridman",
+   "pealkiri": "#401 – John Mearsheimer: Israel-Palestine, Russia-Ukraine, China, NATO, and WW3",
+   "avaldatud": "2023-11-18",
+   "url": "https://lexfridman.com/john-mearsheimer/",
+   "tekst_url": "https://lexfridman.com/john-mearsheimer-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-elon-musk-4",
+   "allikas": "lex-fridman",
+   "pealkiri": "#400 – Elon Musk: War, AI, Aliens, Politics, Physics, Video Games, and Humanity",
+   "avaldatud": "2023-11-09",
+   "url": "https://lexfridman.com/elon-musk-4/",
+   "tekst_url": "https://lexfridman.com/elon-musk-4-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jared-kushner",
+   "allikas": "lex-fridman",
+   "pealkiri": "#399 – Jared Kushner: Israel, Palestine, Hamas, Gaza, Iran, and the Middle East",
+   "avaldatud": "2023-10-11",
+   "url": "https://lexfridman.com/jared-kushner/",
+   "tekst_url": "https://lexfridman.com/jared-kushner-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-mark-zuckerberg-3",
+   "allikas": "lex-fridman",
+   "pealkiri": "#398 – Mark Zuckerberg: First Interview in the Metaverse",
+   "avaldatud": "2023-09-28",
+   "url": "https://lexfridman.com/mark-zuckerberg-3/",
+   "tekst_url": "https://lexfridman.com/mark-zuckerberg-3-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-greg-lukianoff",
+   "allikas": "lex-fridman",
+   "pealkiri": "#397 – Greg Lukianoff: Cancel Culture, Deplatforming, Censorship & Free Speech",
+   "avaldatud": "2023-09-25",
+   "url": "https://lexfridman.com/greg-lukianoff/",
+   "tekst_url": "https://lexfridman.com/greg-lukianoff-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-james-sexton",
+   "allikas": "lex-fridman",
+   "pealkiri": "#396 – James Sexton: Divorce Lawyer on Marriage, Relationships, Sex, Lies & Love",
+   "avaldatud": "2023-09-18",
+   "url": "https://lexfridman.com/james-sexton/",
+   "tekst_url": "https://lexfridman.com/james-sexton-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-walter-isaacson",
+   "allikas": "lex-fridman",
+   "pealkiri": "#395 – Walter Isaacson: Elon Musk, Steve Jobs, Einstein, Da Vinci & Ben Franklin",
+   "avaldatud": "2023-09-10",
+   "url": "https://lexfridman.com/walter-isaacson/",
+   "tekst_url": "https://lexfridman.com/walter-isaacson-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-neri-oxman",
+   "allikas": "lex-fridman",
+   "pealkiri": "#394 – Neri Oxman: Biology, Art, and Science of Design & Engineering with Nature",
+   "avaldatud": "2023-09-01",
+   "url": "https://lexfridman.com/neri-oxman/",
+   "tekst_url": "https://lexfridman.com/neri-oxman-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-andrew-huberman-4",
+   "allikas": "lex-fridman",
+   "pealkiri": "#393 – Andrew Huberman: Relationships, Drama, Betrayal, Sex, and Love",
+   "avaldatud": "2023-08-17",
+   "url": "https://lexfridman.com/andrew-huberman-4/",
+   "tekst_url": "https://lexfridman.com/andrew-huberman-4-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-joscha-bach-3",
+   "allikas": "lex-fridman",
+   "pealkiri": "#392 – Joscha Bach: Life, Intelligence, Consciousness, AI & the Future of Humans",
+   "avaldatud": "2023-08-01",
+   "url": "https://lexfridman.com/joscha-bach-3/",
+   "tekst_url": "https://lexfridman.com/joscha-bach-3-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-mohammed-el-kurd",
+   "allikas": "lex-fridman",
+   "pealkiri": "#391 – Mohammed El-Kurd: Palestine",
+   "avaldatud": "2023-07-24",
+   "url": "https://lexfridman.com/mohammed-el-kurd/",
+   "tekst_url": "https://lexfridman.com/mohammed-el-kurd-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-yuval-noah-harari",
+   "allikas": "lex-fridman",
+   "pealkiri": "#390 – Yuval Noah Harari: Human Nature, Intelligence, Power, and Conspiracies",
+   "avaldatud": "2023-07-17",
+   "url": "https://lexfridman.com/yuval-noah-harari/",
+   "tekst_url": "https://lexfridman.com/yuval-noah-harari-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-benjamin-netanyahu",
+   "allikas": "lex-fridman",
+   "pealkiri": "#389 – Benjamin Netanyahu: Israel, Palestine, Power, Corruption, Hate, and Peace",
+   "avaldatud": "2023-07-12",
+   "url": "https://lexfridman.com/benjamin-netanyahu/",
+   "tekst_url": "https://lexfridman.com/benjamin-netanyahu-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-robert-f-kennedy-jr",
+   "allikas": "lex-fridman",
+   "pealkiri": "#388 – Robert F. Kennedy Jr: CIA, Power, Corruption, War, Freedom, and Meaning",
+   "avaldatud": "2023-07-06",
+   "url": "https://lexfridman.com/robert-f-kennedy-jr/",
+   "tekst_url": "https://lexfridman.com/robert-f-kennedy-jr-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-george-hotz-3",
+   "allikas": "lex-fridman",
+   "pealkiri": "#387 – George Hotz: Tiny Corp, Twitter, AI Safety, Self-Driving, GPT, AGI & God",
+   "avaldatud": "2023-06-30",
+   "url": "https://lexfridman.com/george-hotz-3/",
+   "tekst_url": "https://lexfridman.com/george-hotz-3-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-marc-andreessen",
+   "allikas": "lex-fridman",
+   "pealkiri": "#386 – Marc Andreessen: Future of the Internet, Technology, and AI",
+   "avaldatud": "2023-06-22",
+   "url": "https://lexfridman.com/marc-andreessen/",
+   "tekst_url": "https://lexfridman.com/marc-andreessen/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jimmy-wales",
+   "allikas": "lex-fridman",
+   "pealkiri": "#385 – Jimmy Wales: Wikipedia",
+   "avaldatud": "2023-06-18",
+   "url": "https://lexfridman.com/jimmy-wales/",
+   "tekst_url": "https://lexfridman.com/jimmy-wales-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-matthew-mcconaughey",
+   "allikas": "lex-fridman",
+   "pealkiri": "#384 – Matthew McConaughey: Freedom, Truth, Family, Hardship, and Love",
+   "avaldatud": "2023-06-13",
+   "url": "https://lexfridman.com/matthew-mcconaughey/",
+   "tekst_url": "https://lexfridman.com/matthew-mcconaughey/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-mark-zuckerberg-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#383 – Mark Zuckerberg: Future of AI at Meta, Facebook, Instagram, and WhatsApp",
+   "avaldatud": "2023-06-08",
+   "url": "https://lexfridman.com/mark-zuckerberg-2/",
+   "tekst_url": "https://lexfridman.com/mark-zuckerberg-2/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-bert-kreischer",
+   "allikas": "lex-fridman",
+   "pealkiri": "#382 – Bert Kreischer: Comedy, Drinking, Rogan, Segura, Churchill & Kim Jong Un",
+   "avaldatud": "2023-06-05",
+   "url": "https://lexfridman.com/bert-kreischer/",
+   "tekst_url": "https://lexfridman.com/bert-kreischer/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-chris-lattner-3",
+   "allikas": "lex-fridman",
+   "pealkiri": "#381 – Chris Lattner: Future of Programming and AI",
+   "avaldatud": "2023-06-02",
+   "url": "https://lexfridman.com/chris-lattner-3/",
+   "tekst_url": "https://lexfridman.com/chris-lattner-3/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-neil-gershenfeld",
+   "allikas": "lex-fridman",
+   "pealkiri": "#380 – Neil Gershenfeld: Self-Replicating Robots and the Future of Fabrication",
+   "avaldatud": "2023-05-28",
+   "url": "https://lexfridman.com/neil-gershenfeld/",
+   "tekst_url": "https://lexfridman.com/neil-gershenfeld/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-randall-kennedy",
+   "allikas": "lex-fridman",
+   "pealkiri": "#379 – Randall Kennedy: The N-Word – History of Race, Law, Politics, and Power",
+   "avaldatud": "2023-05-24",
+   "url": "https://lexfridman.com/randall-kennedy/",
+   "tekst_url": "https://lexfridman.com/randall-kennedy/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-anna-frebel",
+   "allikas": "lex-fridman",
+   "pealkiri": "#378 – Anna Frebel: Origin and Evolution of the Universe, Galaxies, and Stars",
+   "avaldatud": "2023-05-18",
+   "url": "https://lexfridman.com/anna-frebel/",
+   "tekst_url": "https://lexfridman.com/anna-frebel/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-harvey-silverglate",
+   "allikas": "lex-fridman",
+   "pealkiri": "#377 – Harvey Silverglate: Freedom of Speech",
+   "avaldatud": "2023-05-16",
+   "url": "https://lexfridman.com/harvey-silverglate/",
+   "tekst_url": "https://lexfridman.com/harvey-silverglate/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-stephen-wolfram-4",
+   "allikas": "lex-fridman",
+   "pealkiri": "#376 – Stephen Wolfram: ChatGPT and the Nature of Truth, Reality & Computation",
+   "avaldatud": "2023-05-09",
+   "url": "https://lexfridman.com/stephen-wolfram-4/",
+   "tekst_url": "https://lexfridman.com/stephen-wolfram-4/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-david-pakman",
+   "allikas": "lex-fridman",
+   "pealkiri": "#375 – David Pakman: Politics of Trump, Biden, Bernie, AOC, Socialism & Wokeism",
+   "avaldatud": "2023-05-06",
+   "url": "https://lexfridman.com/david-pakman/",
+   "tekst_url": "https://lexfridman.com/david-pakman/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-robert-playter",
+   "allikas": "lex-fridman",
+   "pealkiri": "#374 – Robert Playter: Boston Dynamics CEO on Humanoid and Legged Robotics",
+   "avaldatud": "2023-04-28",
+   "url": "https://lexfridman.com/robert-playter/",
+   "tekst_url": "https://lexfridman.com/robert-playter/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-manolis-kellis-5",
+   "allikas": "lex-fridman",
+   "pealkiri": "#373 – Manolis Kellis: Evolution of Human Civilization and Superintelligent AI",
+   "avaldatud": "2023-04-21",
+   "url": "https://lexfridman.com/manolis-kellis-5/",
+   "tekst_url": "https://lexfridman.com/manolis-kellis-5/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-simone-giertz",
+   "allikas": "lex-fridman",
+   "pealkiri": "#372 – Simone Giertz: Queen of Sh*tty Robots, Innovative Engineering, and Design",
+   "avaldatud": "2023-04-16",
+   "url": "https://lexfridman.com/simone-giertz/",
+   "tekst_url": "https://lexfridman.com/simone-giertz/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-max-tegmark-3",
+   "allikas": "lex-fridman",
+   "pealkiri": "#371 – Max Tegmark: The Case for Halting AI Development",
+   "avaldatud": "2023-04-13",
+   "url": "https://lexfridman.com/max-tegmark-3/",
+   "tekst_url": "https://lexfridman.com/max-tegmark-3/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-edward-frenkel",
+   "allikas": "lex-fridman",
+   "pealkiri": "#370 – Edward Frenkel: Reality is a Paradox – Mathematics, Physics, Truth & Love",
+   "avaldatud": "2023-04-10",
+   "url": "https://lexfridman.com/edward-frenkel/",
+   "tekst_url": "https://lexfridman.com/edward-frenkel/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-paul-rosolie",
+   "allikas": "lex-fridman",
+   "pealkiri": "#369 – Paul Rosolie: Amazon Jungle, Uncontacted Tribes, Anacondas, and Ayahuasca",
+   "avaldatud": "2023-04-04",
+   "url": "https://lexfridman.com/paul-rosolie/",
+   "tekst_url": "https://lexfridman.com/paul-rosolie/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-eliezer-yudkowsky",
+   "allikas": "lex-fridman",
+   "pealkiri": "#368 – Eliezer Yudkowsky: Dangers of AI and the End of Human Civilization",
+   "avaldatud": "2023-03-30",
+   "url": "https://lexfridman.com/eliezer-yudkowsky/",
+   "tekst_url": "https://lexfridman.com/eliezer-yudkowsky/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-sam-altman",
+   "allikas": "lex-fridman",
+   "pealkiri": "#367 – Sam Altman: OpenAI CEO on GPT-4, ChatGPT, and the Future of AI",
+   "avaldatud": "2023-03-25",
+   "url": "https://lexfridman.com/sam-altman/",
+   "tekst_url": "https://lexfridman.com/sam-altman/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-shannon-curry",
+   "allikas": "lex-fridman",
+   "pealkiri": "#366 – Shannon Curry: Johnny Depp & Amber Heard Trial, Marriage, Dating & Love",
+   "avaldatud": "2023-03-21",
+   "url": "https://lexfridman.com/shannon-curry/",
+   "tekst_url": "https://lexfridman.com/shannon-curry/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-sam-harris-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#365 – Sam Harris: Trump, Pandemic, Twitter, Elon, Bret, IDW, Kanye, AI & UFOs",
+   "avaldatud": "2023-03-14",
+   "url": "https://lexfridman.com/sam-harris-2/",
+   "tekst_url": "https://lexfridman.com/sam-harris-2/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-chris-voss",
+   "allikas": "lex-fridman",
+   "pealkiri": "#364 – Chris Voss: FBI Hostage Negotiator",
+   "avaldatud": "2023-03-10",
+   "url": "https://lexfridman.com/chris-voss/",
+   "tekst_url": "https://lexfridman.com/chris-voss/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-b-team",
+   "allikas": "lex-fridman",
+   "pealkiri": "#363 – B-Team Jiu Jitsu: Craig Jones, Nicky Rod, and Nicky Ryan",
+   "avaldatud": "2023-03-06",
+   "url": "https://lexfridman.com/b-team/",
+   "tekst_url": "https://lexfridman.com/b-team/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ginni-rometty",
+   "allikas": "lex-fridman",
+   "pealkiri": "#362 – Ginni Rometty: IBM CEO on Leadership, Power, and Adversity",
+   "avaldatud": "2023-03-02",
+   "url": "https://lexfridman.com/ginni-rometty/",
+   "tekst_url": "https://lexfridman.com/ginni-rometty/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-aaron-smith-levin",
+   "allikas": "lex-fridman",
+   "pealkiri": "#361 – Aaron Smith-Levin: Scientology",
+   "avaldatud": "2023-02-25",
+   "url": "https://lexfridman.com/aaron-smith-levin/",
+   "tekst_url": "https://lexfridman.com/aaron-smith-levin/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-tim-urban-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#360 – Tim Urban: Tribalism, Marxism, Liberalism, Social Justice, and Politics",
+   "avaldatud": "2023-02-20",
+   "url": "https://lexfridman.com/tim-urban-2/",
+   "tekst_url": "https://lexfridman.com/tim-urban-2/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-andrew-strominger",
+   "allikas": "lex-fridman",
+   "pealkiri": "#359 – Andrew Strominger: Black Holes, Quantum Gravity, and Theoretical Physics",
+   "avaldatud": "2023-02-15",
+   "url": "https://lexfridman.com/andrew-strominger/",
+   "tekst_url": "https://lexfridman.com/andrew-strominger/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-aella",
+   "allikas": "lex-fridman",
+   "pealkiri": "#358 – Aella: Sex Work, OnlyFans, Porn, Escorting, Dating, and Human Sexuality",
+   "avaldatud": "2023-02-10",
+   "url": "https://lexfridman.com/aella/",
+   "tekst_url": "https://lexfridman.com/aella/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-paul-conti",
+   "allikas": "lex-fridman",
+   "pealkiri": "#357 – Paul Conti: Narcissism, Sociopathy, Envy, and the Nature of Good and Evil",
+   "avaldatud": "2023-02-07",
+   "url": "https://lexfridman.com/paul-conti/",
+   "tekst_url": "https://lexfridman.com/paul-conti/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-tim-dodd",
+   "allikas": "lex-fridman",
+   "pealkiri": "#356 – Tim Dodd: SpaceX, Starship, Rocket Engines, and Future of Space Travel",
+   "avaldatud": "2023-02-02",
+   "url": "https://lexfridman.com/tim-dodd/",
+   "tekst_url": "https://lexfridman.com/tim-dodd/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-david-kipping",
+   "allikas": "lex-fridman",
+   "pealkiri": "#355 – David Kipping: Alien Civilizations and Habitable Worlds",
+   "avaldatud": "2023-01-28",
+   "url": "https://lexfridman.com/david-kipping/",
+   "tekst_url": "https://lexfridman.com/david-kipping/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-jeremi-suri-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#354 – Jeremi Suri: American Civil War",
+   "avaldatud": "2023-01-25",
+   "url": "https://lexfridman.com/jeremi-suri-2/",
+   "tekst_url": "https://lexfridman.com/jeremi-suri-2/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-dennis-whyte",
+   "allikas": "lex-fridman",
+   "pealkiri": "#353 – Dennis Whyte: Nuclear Fusion and the Future of Energy",
+   "avaldatud": "2023-01-21",
+   "url": "https://lexfridman.com/dennis-whyte/",
+   "tekst_url": "https://lexfridman.com/dennis-whyte/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-omar-suleiman",
+   "allikas": "lex-fridman",
+   "pealkiri": "#352 – Omar Suleiman: Islam",
+   "avaldatud": "2023-01-17",
+   "url": "https://lexfridman.com/omar-suleiman/",
+   "tekst_url": "https://lexfridman.com/omar-suleiman/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-mrbeast",
+   "allikas": "lex-fridman",
+   "pealkiri": "#351 – MrBeast: Future of YouTube, Twitter, TikTok, and Instagram",
+   "avaldatud": "2023-01-11",
+   "url": "https://lexfridman.com/mrbeast/",
+   "tekst_url": "https://lexfridman.com/mrbeast/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-betul-kacar",
+   "allikas": "lex-fridman",
+   "pealkiri": "#350 – Betül Kaçar: Origin of Life, Ancient DNA, Panspermia, and Aliens",
+   "avaldatud": "2022-12-29",
+   "url": "https://lexfridman.com/betul-kacar/",
+   "tekst_url": "https://lexfridman.com/betul-kacar/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-bhaskar-sunkara",
+   "allikas": "lex-fridman",
+   "pealkiri": "#349 – Bhaskar Sunkara: The Case for Socialism",
+   "avaldatud": "2022-12-22",
+   "url": "https://lexfridman.com/bhaskar-sunkara/",
+   "tekst_url": "https://lexfridman.com/bhaskar-sunkara/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-nathalie-cabrol",
+   "allikas": "lex-fridman",
+   "pealkiri": "#348 – Nathalie Cabrol: Search for Alien Life",
+   "avaldatud": "2022-12-19",
+   "url": "https://lexfridman.com/nathalie-cabrol/",
+   "tekst_url": "https://lexfridman.com/nathalie-cabrol/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-michael-malice-6",
+   "allikas": "lex-fridman",
+   "pealkiri": "#347 – Michael Malice: Christmas Special",
+   "avaldatud": "2022-12-15",
+   "url": "https://lexfridman.com/michael-malice-6/",
+   "tekst_url": "https://lexfridman.com/michael-malice-6/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ed-calderon",
+   "allikas": "lex-fridman",
+   "pealkiri": "#346 – Ed Calderon: Mexican Drug Cartels",
+   "avaldatud": "2022-12-12",
+   "url": "https://lexfridman.com/ed-calderon/",
+   "tekst_url": "https://lexfridman.com/ed-calderon/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-coffeezilla",
+   "allikas": "lex-fridman",
+   "pealkiri": "#345 – Coffeezilla: SBF, FTX, Fraud, Scams, Fake Gurus, Money, Fame, and Power",
+   "avaldatud": "2022-12-09",
+   "url": "https://lexfridman.com/coffeezilla/",
+   "tekst_url": "https://lexfridman.com/coffeezilla/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-noam-brown",
+   "allikas": "lex-fridman",
+   "pealkiri": "#344 – Noam Brown: AI vs Humans in Poker and Games of Strategic Negotiation",
+   "avaldatud": "2022-12-06",
+   "url": "https://lexfridman.com/noam-brown/",
+   "tekst_url": "https://lexfridman.com/noam-brown/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-roger-gracie",
+   "allikas": "lex-fridman",
+   "pealkiri": "#343 – Roger Gracie: Greatest Jiu Jitsu Competitor of All Time",
+   "avaldatud": "2022-12-03",
+   "url": "https://lexfridman.com/roger-gracie/",
+   "tekst_url": "https://lexfridman.com/roger-gracie/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-todd-howard",
+   "allikas": "lex-fridman",
+   "pealkiri": "#342 – Todd Howard: Skyrim, Elder Scrolls 6, Fallout, and Starfield",
+   "avaldatud": "2022-11-29",
+   "url": "https://lexfridman.com/todd-howard/",
+   "tekst_url": "https://lexfridman.com/todd-howard/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-guido-van-rossum-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#341 – Guido van Rossum: Python and the Future of Programming",
+   "avaldatud": "2022-11-26",
+   "url": "https://lexfridman.com/guido-van-rossum-2/",
+   "tekst_url": "https://lexfridman.com/guido-van-rossum-2/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-chris-tarbell",
+   "allikas": "lex-fridman",
+   "pealkiri": "#340 – Chris Tarbell: FBI Agent Who Took Down Silk Road",
+   "avaldatud": "2022-11-22",
+   "url": "https://lexfridman.com/chris-tarbell/",
+   "tekst_url": "https://lexfridman.com/chris-tarbell/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-climate-change-debate",
+   "allikas": "lex-fridman",
+   "pealkiri": "#339 – Climate Change Debate: Bjørn Lomborg and Andrew Revkin",
+   "avaldatud": "2022-11-18",
+   "url": "https://lexfridman.com/climate-change-debate/",
+   "tekst_url": "https://lexfridman.com/climate-change-debate/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-chamath-palihapitiya",
+   "allikas": "lex-fridman",
+   "pealkiri": "#338 – Chamath Palihapitiya: Money, Success, Startups, Energy, Poker & Happiness",
+   "avaldatud": "2022-11-15",
+   "url": "https://lexfridman.com/chamath-palihapitiya/",
+   "tekst_url": "https://lexfridman.com/chamath-palihapitiya/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-destiny",
+   "allikas": "lex-fridman",
+   "pealkiri": "#337 – Destiny: Politics, Free Speech, Controversy, Sex, War, and Relationships",
+   "avaldatud": "2022-11-11",
+   "url": "https://lexfridman.com/destiny/",
+   "tekst_url": "https://lexfridman.com/destiny/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ben-shapiro",
+   "allikas": "lex-fridman",
+   "pealkiri": "#336 – Ben Shapiro: Politics, Kanye, Trump, Biden, Hitler, Extremism, and War",
+   "avaldatud": "2022-11-07",
+   "url": "https://lexfridman.com/ben-shapiro/",
+   "tekst_url": "https://lexfridman.com/ben-shapiro-transcript",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-fiona-hill",
+   "allikas": "lex-fridman",
+   "pealkiri": "#335 – Fiona Hill: Vladimir Putin and Donald Trump",
+   "avaldatud": "2022-11-04",
+   "url": "https://lexfridman.com/fiona-hill/",
+   "tekst_url": "https://lexfridman.com/fiona-hill/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-abbas-amanat",
+   "allikas": "lex-fridman",
+   "pealkiri": "#334 – Abbas Amanat: Iran Protests, Mahsa Amini, History, CIA & Nuclear Weapons",
+   "avaldatud": "2022-11-02",
+   "url": "https://lexfridman.com/abbas-amanat/",
+   "tekst_url": "https://lexfridman.com/abbas-amanat/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-andrej-karpathy",
+   "allikas": "lex-fridman",
+   "pealkiri": "#333 – Andrej Karpathy: Tesla AI, Self-Driving, Optimus, Aliens, and AGI",
+   "avaldatud": "2022-10-29",
+   "url": "https://lexfridman.com/andrej-karpathy/",
+   "tekst_url": "https://lexfridman.com/andrej-karpathy/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-ye-aka-kanye-west",
+   "allikas": "lex-fridman",
+   "pealkiri": "#332 – Kanye ‘Ye’ West Interview",
+   "avaldatud": "2022-10-24",
+   "url": "https://lexfridman.com/ye-aka-kanye-west/",
+   "tekst_url": "https://lexfridman.com/ye-aka-kanye-west/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-balaji-srinivasan",
+   "allikas": "lex-fridman",
+   "pealkiri": "#331 – Balaji Srinivasan: How to Fix Government, Twitter, Science, and the FDA",
+   "avaldatud": "2022-10-20",
+   "url": "https://lexfridman.com/balaji-srinivasan/",
+   "tekst_url": "https://lexfridman.com/balaji-srinivasan/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-hikaru-nakamura",
+   "allikas": "lex-fridman",
+   "pealkiri": "#330 – Hikaru Nakamura: Chess, Magnus, Kasparov, and the Psychology of Greatness",
+   "avaldatud": "2022-10-17",
+   "url": "https://lexfridman.com/hikaru-nakamura/",
+   "tekst_url": "https://lexfridman.com/hikaru-nakamura/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-kate-darling-2",
+   "allikas": "lex-fridman",
+   "pealkiri": "#329 – Kate Darling: Social Robots, Ethics, Privacy and the Future of MIT",
+   "avaldatud": "2022-10-15",
+   "url": "https://lexfridman.com/kate-darling-2/",
+   "tekst_url": "https://lexfridman.com/kate-darling-2/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-john-danaher-3",
+   "allikas": "lex-fridman",
+   "pealkiri": "#328 – John Danaher: Submission Grappling, ADCC, Animal Combat, and Knives",
+   "avaldatud": "2022-10-10",
+   "url": "https://lexfridman.com/john-danaher-3/",
+   "tekst_url": "https://lexfridman.com/john-danaher-3/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-gothamchess",
+   "allikas": "lex-fridman",
+   "pealkiri": "#327 – GothamChess: Hans Niemann, Magnus Carlsen, Cheating Scandal & Chess Bots",
+   "avaldatud": "2022-10-07",
+   "url": "https://lexfridman.com/gothamchess/",
+   "tekst_url": "https://lexfridman.com/gothamchess/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-annaka-harris",
+   "allikas": "lex-fridman",
+   "pealkiri": "#326 – Annaka Harris: Free Will, Consciousness, and the Nature of Reality",
+   "avaldatud": "2022-10-05",
+   "url": "https://lexfridman.com/annaka-harris/",
+   "tekst_url": "https://lexfridman.com/annaka-harris/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-michael-levin",
+   "allikas": "lex-fridman",
+   "pealkiri": "#325 – Michael Levin: Biology, Life, Aliens, Evolution, Embryogenesis & Xenobots",
+   "avaldatud": "2022-10-01",
+   "url": "https://lexfridman.com/michael-levin/",
+   "tekst_url": "https://lexfridman.com/michael-levin/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-daniel-negreanu",
+   "allikas": "lex-fridman",
+   "pealkiri": "#324 – Daniel Negreanu: Poker",
+   "avaldatud": "2022-09-27",
+   "url": "https://lexfridman.com/daniel-negreanu/",
+   "tekst_url": "https://lexfridman.com/daniel-negreanu/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-will-sasso",
+   "allikas": "lex-fridman",
+   "pealkiri": "#323 – Will Sasso: Comedy, MADtv, AI, Friendship, Madness, and Pro Wrestling",
+   "avaldatud": "2022-09-24",
+   "url": "https://lexfridman.com/will-sasso/",
+   "tekst_url": "https://lexfridman.com/will-sasso/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
+   "id": "lex-fridman-rana-el-kaliouby",
+   "allikas": "lex-fridman",
+   "pealkiri": "#322 – Rana el Kaliouby: Emotion AI, Social Robots, and Self-Driving Cars",
+   "avaldatud": "2022-09-21",
+   "url": "https://lexfridman.com/rana-el-kaliouby/",
+   "tekst_url": "https://lexfridman.com/rana-el-kaliouby/",
+   "leitud": "2026-12-01",
+   "olek": "vana"
+  },
+  {
    "id": "uttv-44223",
    "allikas": "uttv",
    "pealkiri": "MADE N&deg;30",
@@ -3257,1712 +4981,6 @@
    "url": "https://www.youtube.com/watch?v=v14ipGmRglI",
    "leitud": "2026-11-28",
    "olek": "teemaväline"
-  },
-  {
-   "id": "jBBMmVZyIo4",
-   "allikas": "ilo",
-   "pealkiri": "Roadmaps for more and better jobs through sustainable investment",
-   "avaldatud": "2026-11-24",
-   "url": "https://www.youtube.com/watch?v=jBBMmVZyIo4",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "-UgBo2gnyOc",
-   "allikas": "ilo",
-   "pealkiri": "Por um mundo do trabalho livre de violência e assédio: Convenção nº 190 da OIT",
-   "avaldatud": "2026-11-24",
-   "url": "https://www.youtube.com/watch?v=-UgBo2gnyOc",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "JyWJymgqLOE",
-   "allikas": "ilo",
-   "pealkiri": "For a world of work free from violence and harassment: ILO Convention No. 190",
-   "avaldatud": "2026-11-24",
-   "url": "https://www.youtube.com/watch?v=JyWJymgqLOE",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "zQub6qC-sFg",
-   "allikas": "ilo",
-   "pealkiri": "Por un mundo del trabajo libre de violencia y acoso: el Convenio 190 de la OIT",
-   "avaldatud": "2026-11-24",
-   "url": "https://www.youtube.com/watch?v=zQub6qC-sFg",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "B-Ul51vvZlw",
-   "allikas": "oecd",
-   "pealkiri": "100th Steel committee",
-   "avaldatud": "2026-11-23",
-   "url": "https://www.youtube.com/watch?v=B-Ul51vvZlw",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "Ze9O9GuZQ2c",
-   "allikas": "ilo",
-   "pealkiri": "Disability Hub Europe (D-Hub) at 15th United Nations Forum on Business and Human Rights",
-   "avaldatud": "2026-11-23",
-   "url": "https://www.youtube.com/watch?v=Ze9O9GuZQ2c",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "3CsVdKI3qgA",
-   "allikas": "ilo",
-   "pealkiri": "L'avenir du travail en Afrique commence dès maintenant",
-   "avaldatud": "2026-11-23",
-   "url": "https://www.youtube.com/watch?v=3CsVdKI3qgA",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "lgjPNqSTaao",
-   "allikas": "ilo",
-   "pealkiri": "The Future of Work in Africa Starts Now",
-   "avaldatud": "2026-11-23",
-   "url": "https://www.youtube.com/watch?v=lgjPNqSTaao",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "bhNMhd3ua-A",
-   "allikas": "ilo",
-   "pealkiri": "Geothermal Systems and Heat Pumps | 3-month adult training programme in Moldova",
-   "avaldatud": "2026-11-23",
-   "url": "https://www.youtube.com/watch?v=bhNMhd3ua-A",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "bZNuAI6w_cc",
-   "allikas": "oecd",
-   "pealkiri": "Strategic foresight in central banking: Priorities, risks and opportunities",
-   "avaldatud": "2026-11-19",
-   "url": "https://www.youtube.com/watch?v=bZNuAI6w_cc",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "4b034-_w5_w",
-   "allikas": "oecd",
-   "pealkiri": "Why make a megatrend report in 2026 (and how to use it in times of unrest)?",
-   "avaldatud": "2026-11-19",
-   "url": "https://www.youtube.com/watch?v=4b034-_w5_w",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "jq1iLusvr90",
-   "allikas": "oecd",
-   "pealkiri": "Maps of a fragmenting world: Inside the 10F Consortium",
-   "avaldatud": "2026-11-19",
-   "url": "https://www.youtube.com/watch?v=jq1iLusvr90",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "pTVLdEXYQUo",
-   "allikas": "oecd",
-   "pealkiri": "Beyond horizon scanning: From trends to action and anticipatory capacity",
-   "avaldatud": "2026-11-19",
-   "url": "https://www.youtube.com/watch?v=pTVLdEXYQUo",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "tZbBdAElvuA",
-   "allikas": "oecd",
-   "pealkiri": "Lessons from 25 years of crowd (and A.I.) forecasting",
-   "avaldatud": "2026-11-19",
-   "url": "https://www.youtube.com/watch?v=tZbBdAElvuA",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "WGjuvTvz90U",
-   "allikas": "stanford-hai",
-   "pealkiri": "AI Goes Mainstream: The Scaling Era and the Rise of Generative AI",
-   "avaldatud": "2026-11-19",
-   "url": "https://www.youtube.com/watch?v=WGjuvTvz90U",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "kaV9aHXHAfs",
-   "allikas": "oecd",
-   "pealkiri": "Why move? Talking through OECD Regions and Cities at a Glance 2026",
-   "avaldatud": "2026-11-18",
-   "url": "https://www.youtube.com/watch?v=kaV9aHXHAfs",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "kkXddWKEw1M",
-   "allikas": "oecd",
-   "pealkiri": "International Migration Outlook 2026, 50th Edition - Jean-Christophe Dumont",
-   "avaldatud": "2026-11-18",
-   "url": "https://www.youtube.com/watch?v=kkXddWKEw1M",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "bm_ph6-NFbE",
-   "allikas": "stanford-hai",
-   "pealkiri": "Gordon Wetzstein: Building World Models at Stanford with Marlowe",
-   "avaldatud": "2026-11-18",
-   "url": "https://www.youtube.com/watch?v=bm_ph6-NFbE",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "826j2aLRhUw",
-   "allikas": "oecd",
-   "pealkiri": "Pourquoi les langues sont-elles importantes à l’OCDE ?",
-   "avaldatud": "2026-11-17",
-   "url": "https://www.youtube.com/watch?v=826j2aLRhUw",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "afIBuvU_GOE",
-   "allikas": "stanford-hai",
-   "pealkiri": "Building an International AI Platform for Health Professions Education and the Learning Sciences",
-   "avaldatud": "2026-11-17",
-   "url": "https://www.youtube.com/watch?v=afIBuvU_GOE",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "-tpu_muap6Q",
-   "allikas": "tds",
-   "pealkiri": "Tallinn Digital Summit 2026 I Official Aftermovie",
-   "avaldatud": "2026-11-17",
-   "url": "https://www.youtube.com/watch?v=-tpu_muap6Q",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "UKFYbZo3nDA",
-   "allikas": "oecd",
-   "pealkiri": "Why do languages matter at the OECD?",
-   "avaldatud": "2026-11-16",
-   "url": "https://www.youtube.com/watch?v=UKFYbZo3nDA",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "2TAThYG8euc",
-   "allikas": "oecd",
-   "pealkiri": "Scoring more than goals: Football, men’s health and social impact",
-   "avaldatud": "2026-11-16",
-   "url": "https://www.youtube.com/watch?v=2TAThYG8euc",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "PpjjF6_CIJE",
-   "allikas": "oecd",
-   "pealkiri": "Who are valued principals, what do they do best and when do they thrive?",
-   "avaldatud": "2026-11-16",
-   "url": "https://www.youtube.com/watch?v=PpjjF6_CIJE",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "WbZVqid5O18",
-   "allikas": "oecd",
-   "pealkiri": "Perspectives des migrations internationales 2026 - Jean-Christophe Dumont",
-   "avaldatud": "2026-11-13",
-   "url": "https://www.youtube.com/watch?v=WbZVqid5O18",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "LOVROnbxcvw",
-   "allikas": "oecd-ai",
-   "pealkiri": "OECD.AI Index",
-   "avaldatud": "2026-11-13",
-   "url": "https://www.youtube.com/watch?v=LOVROnbxcvw",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "UggJMQskOj8",
-   "allikas": "stanford-hai",
-   "pealkiri": "A Conversation with Jacob Coxon & Rob Reich",
-   "avaldatud": "2026-11-13",
-   "url": "https://www.youtube.com/watch?v=UggJMQskOj8",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "gvzUhp0O0q4",
-   "allikas": "oecd",
-   "pealkiri": "Behind the scenes - Why languages matter at the OECD (Deutsch)",
-   "avaldatud": "2026-11-12",
-   "url": "https://www.youtube.com/watch?v=gvzUhp0O0q4",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "9eGQPeJTE6k",
-   "allikas": "oecd",
-   "pealkiri": "Behind the scenes - Why languages matter at the OECD (Italiano)",
-   "avaldatud": "2026-11-12",
-   "url": "https://www.youtube.com/watch?v=9eGQPeJTE6k",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "j7yShk0yD2s",
-   "allikas": "stanford-hai",
-   "pealkiri": "Confronting Our AI Future: Stanford HAI’s Next Chapter with James Landay",
-   "avaldatud": "2026-11-11",
-   "url": "https://www.youtube.com/watch?v=j7yShk0yD2s",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "akFQ_9xepJs",
-   "allikas": "stanford-hai",
-   "pealkiri": "Confronting Our AI Future: Why Universities Matter for AI with Stanford Provost Jenny Martinez",
-   "avaldatud": "2026-11-11",
-   "url": "https://www.youtube.com/watch?v=akFQ_9xepJs",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "rfqUQ_pSj8o",
-   "allikas": "stanford-hai",
-   "pealkiri": "Confronting Our AI Future: Welcome from Russell Wald",
-   "avaldatud": "2026-11-11",
-   "url": "https://www.youtube.com/watch?v=rfqUQ_pSj8o",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "JMw4WSis80k",
-   "allikas": "tds",
-   "pealkiri": "TDS2026 - Whose history will AI tell? Trust, truth and tomorrow's knowledge",
-   "avaldatud": "2026-11-10",
-   "url": "https://www.youtube.com/watch?v=JMw4WSis80k",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "lDdSNIL5YnM",
-   "allikas": "tds",
-   "pealkiri": "Best Bits from the Tallinn Digital Summit | TDS 2026",
-   "avaldatud": "2026-11-10",
-   "url": "https://www.youtube.com/watch?v=lDdSNIL5YnM",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "erD5HFFknPI",
-   "allikas": "tds",
-   "pealkiri": "TDS2026 - Building the agentic nation: what governments need to get right first",
-   "avaldatud": "2026-11-10",
-   "url": "https://www.youtube.com/watch?v=erD5HFFknPI",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "eHkrxi5S3Zw",
-   "allikas": "tds",
-   "pealkiri": "Fix the Process, Not Just the Chatbot | TDS 2026",
-   "avaldatud": "2026-11-09",
-   "url": "https://www.youtube.com/watch?v=eHkrxi5S3Zw",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "aIYR-76GYQ4",
-   "allikas": "tds",
-   "pealkiri": "Rules and innovation | TDS 2026",
-   "avaldatud": "2026-11-09",
-   "url": "https://www.youtube.com/watch?v=aIYR-76GYQ4",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "w5RpJJi4seM",
-   "allikas": "tds",
-   "pealkiri": "Teachers and technology | TDS 2026",
-   "avaldatud": "2026-11-09",
-   "url": "https://www.youtube.com/watch?v=w5RpJJi4seM",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "nIVw0bI_Mwg",
-   "allikas": "tds",
-   "pealkiri": "When AI Models Start Sharing Exploits: Fascinating or Frightening? | TDS 2026",
-   "avaldatud": "2026-11-08",
-   "url": "https://www.youtube.com/watch?v=nIVw0bI_Mwg",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "hbBR9obuIu4",
-   "allikas": "tds",
-   "pealkiri": "EU Strategic Autonomy: An Illusion Without Independence? | TDS 2026",
-   "avaldatud": "2026-11-08",
-   "url": "https://www.youtube.com/watch?v=hbBR9obuIu4",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "DRxvEK4VVfk",
-   "allikas": "tds",
-   "pealkiri": "Humans or AI overlords? | TDS 2026",
-   "avaldatud": "2026-11-08",
-   "url": "https://www.youtube.com/watch?v=DRxvEK4VVfk",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "Ubpd9nXa-GA",
-   "allikas": "tds",
-   "pealkiri": "Dependency and capital | TDS 2026",
-   "avaldatud": "2026-11-08",
-   "url": "https://www.youtube.com/watch?v=Ubpd9nXa-GA",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "QJTUdqMTojg",
-   "allikas": "tds",
-   "pealkiri": "TDS2026 - Closing Ceremony",
-   "avaldatud": "2026-11-07",
-   "url": "https://www.youtube.com/watch?v=QJTUdqMTojg",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "aVqd0K_M_SI",
-   "allikas": "tds",
-   "pealkiri": "TDS2026 - Mines, chips, and megawatts: critical resources for Europe’s tech resilience",
-   "avaldatud": "2026-11-07",
-   "url": "https://www.youtube.com/watch?v=aVqd0K_M_SI",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "Sr8NNJ2tJgI",
-   "allikas": "tds",
-   "pealkiri": "TDS2026 - Case studies from GovTech AI in action",
-   "avaldatud": "2026-11-07",
-   "url": "https://www.youtube.com/watch?v=Sr8NNJ2tJgI",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "Fxk_RRVupPA",
-   "allikas": "tds",
-   "pealkiri": "TDS2026 - How will Europe pay for its innovation during polycrisis?",
-   "avaldatud": "2026-11-07",
-   "url": "https://www.youtube.com/watch?v=Fxk_RRVupPA",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "KEDyOZui9L0",
-   "allikas": "stanford-hai",
-   "pealkiri": "Confronting Our AI Future: Humanity Sets the Pace of AI & Fireside Chat",
-   "avaldatud": "2026-11-04",
-   "url": "https://www.youtube.com/watch?v=KEDyOZui9L0",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "-yJ9onp6zjk",
-   "allikas": "stanford-hai",
-   "pealkiri": "Confronting Our AI Future: The Business of AI",
-   "avaldatud": "2026-11-04",
-   "url": "https://www.youtube.com/watch?v=-yJ9onp6zjk",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "1Lm6sBmsuVA",
-   "allikas": "stanford-hai",
-   "pealkiri": "Confronting Our AI Future: Art, Culture, and Narrative in the Age of AI",
-   "avaldatud": "2026-11-04",
-   "url": "https://www.youtube.com/watch?v=1Lm6sBmsuVA",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "4Mg0RMkM43I",
-   "allikas": "stanford-hai",
-   "pealkiri": "Confronting Our AI Future: The Speed of Intelligence",
-   "avaldatud": "2026-11-04",
-   "url": "https://www.youtube.com/watch?v=4Mg0RMkM43I",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "4qJMILXOAgQ",
-   "allikas": "stanford-hai",
-   "pealkiri": "Confronting Our AI Future: Agents, Building, Studying, and Living with Autonomous AI",
-   "avaldatud": "2026-11-04",
-   "url": "https://www.youtube.com/watch?v=4qJMILXOAgQ",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "IdkDF2bAYZ8",
-   "allikas": "stanford-hai",
-   "pealkiri": "Confronting Our AI Future: Closing Remarks",
-   "avaldatud": "2026-11-04",
-   "url": "https://www.youtube.com/watch?v=IdkDF2bAYZ8",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "XArj8U4_dZM",
-   "allikas": "stanford-hai",
-   "pealkiri": "Confronting Our AI Future: Designing Technology for Humans",
-   "avaldatud": "2026-11-04",
-   "url": "https://www.youtube.com/watch?v=XArj8U4_dZM",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "hA2-ydQ2j0o",
-   "allikas": "stanford-hai",
-   "pealkiri": "Confronting Our AI Future: Lightning Talks",
-   "avaldatud": "2026-11-04",
-   "url": "https://www.youtube.com/watch?v=hA2-ydQ2j0o",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "EvhuaBivP5E",
-   "allikas": "oecd-ai",
-   "pealkiri": "Sara Rendtorff-Smith Boston Consulting Group’s interview, September 2026",
-   "avaldatud": "2026-10-27",
-   "url": "https://www.youtube.com/watch?v=EvhuaBivP5E",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "tQSE3jf7Neo",
-   "allikas": "arenguseire",
-   "pealkiri": "Platvormitöö uuringu tulemuste tutvustus ja arutelu tulevikusuundade üle",
-   "avaldatud": "2026-10-19",
-   "url": "https://www.youtube.com/watch?v=tQSE3jf7Neo",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "wqXVDqtHwAE",
-   "allikas": "arenguseire",
-   "pealkiri": "Tauri Tuvikene, Liis Roosaar \"Platvormitöö tegija Eestis\"",
-   "avaldatud": "2026-10-19",
-   "url": "https://www.youtube.com/watch?v=wqXVDqtHwAE",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "G2wP8gIsUas",
-   "allikas": "arenguseire",
-   "pealkiri": "Kaire Holts, Merle Erikson \"Platvormitöö tegijate sotsiaalkaitse ja regulatsioonid\"",
-   "avaldatud": "2026-10-19",
-   "url": "https://www.youtube.com/watch?v=G2wP8gIsUas",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "iTLjO8v9BfA",
-   "allikas": "arenguseire",
-   "pealkiri": "Jaan Masso, Mari-Klara Stein \"Platvormide majanduslik perspektiiv\"",
-   "avaldatud": "2026-10-19",
-   "url": "https://www.youtube.com/watch?v=iTLjO8v9BfA",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "8At7jHZhxy4",
-   "allikas": "arenguseire",
-   "pealkiri": "Paneelarutelu \"Kuidas saab platvormitöö luua Eestile suurimat väärtust?\"",
-   "avaldatud": "2026-10-19",
-   "url": "https://www.youtube.com/watch?v=8At7jHZhxy4",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "-n_Mru7Wi74",
-   "allikas": "oecd-ai",
-   "pealkiri": "REPLAY | From automation to autonomy: the next frontier in robotics | OECD",
-   "avaldatud": "2026-10-16",
-   "url": "https://www.youtube.com/watch?v=-n_Mru7Wi74",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "JGNVxB-blN8",
-   "allikas": "arenguseire",
-   "pealkiri": "Tea Danilov, konverentsi \"Eesti majanduse järgmised valikud\" tervitussõnad",
-   "avaldatud": "2026-10-07",
-   "url": "https://www.youtube.com/watch?v=JGNVxB-blN8",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "o0uOse-_6T0",
-   "allikas": "arenguseire",
-   "pealkiri": "Marek Reinaas, konverentsi \"Eesti majanduse järgmised valikud\" avasõnad",
-   "avaldatud": "2026-10-07",
-   "url": "https://www.youtube.com/watch?v=o0uOse-_6T0",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "Ht53zGA6B58",
-   "allikas": "arenguseire",
-   "pealkiri": "Diane Coyle \"Arengu mõõtmine muutuvas majanduses\" (inglise keeles)",
-   "avaldatud": "2026-10-07",
-   "url": "https://www.youtube.com/watch?v=Ht53zGA6B58",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "w1Jbv06C6Ls",
-   "allikas": "arenguseire",
-   "pealkiri": "Priit Vahter \"Tehnoloogiliste uuenduste mõjud tootlikkusele: ettevõtete juhtimisliku võimekuse roll\"",
-   "avaldatud": "2026-10-07",
-   "url": "https://www.youtube.com/watch?v=w1Jbv06C6Ls",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "MjdB1Zgh9fE",
-   "allikas": "arenguseire",
-   "pealkiri": "Vestlusring \"Tootlikkus ja majanduspoliitika tehisaru ajastul\"",
-   "avaldatud": "2026-10-07",
-   "url": "https://www.youtube.com/watch?v=MjdB1Zgh9fE",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "45JTXfjqq9k",
-   "allikas": "arenguseire",
-   "pealkiri": "Mari Rell, Mari Pärnamäe \"Konkurentsivõime ja tootlikkuse viimase aja arengud\"",
-   "avaldatud": "2026-10-07",
-   "url": "https://www.youtube.com/watch?v=45JTXfjqq9k",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "tKHCbDIMO1g",
-   "allikas": "arenguseire",
-   "pealkiri": "Urmas Varblane \"Väikeriik, suured valikud: Eesti, Läti, Leedu ja Soome konkurentsivõime võrdluses\"",
-   "avaldatud": "2026-10-07",
-   "url": "https://www.youtube.com/watch?v=tKHCbDIMO1g",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "rlVHORAxSzc",
-   "allikas": "arenguseire",
-   "pealkiri": "Ivar Pae \"Riigi pakutavate finantseerimisinstrumentidega ettevõtete konkurentsivõimet tõstmas\"",
-   "avaldatud": "2026-10-07",
-   "url": "https://www.youtube.com/watch?v=rlVHORAxSzc",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "tKp_Pidcz48",
-   "allikas": "arenguseire",
-   "pealkiri": "Jaan Masso, Mari-Klara Stein \"Kas platvormimajandus teeb meid tootlikumaks?\"",
-   "avaldatud": "2026-10-07",
-   "url": "https://www.youtube.com/watch?v=tKp_Pidcz48",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "Tj8wqTOuL0s",
-   "allikas": "latitude59",
-   "pealkiri": "Latitude59 2026: Picking Your People Matters More Than Ever: The Starship Story",
-   "avaldatud": "2026-09-04",
-   "url": "https://www.youtube.com/watch?v=Tj8wqTOuL0s",
-   "leitud": "2026-11-28",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "71Bpnq8Xffk",
-   "allikas": "latitude59",
-   "pealkiri": "Latitude59 2026: Building Belief: The Project Europe Story Year 1",
-   "avaldatud": "2026-06-08",
-   "url": "https://www.youtube.com/watch?v=71Bpnq8Xffk",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "c1cWp3fH_30",
-   "allikas": "latitude59",
-   "pealkiri": "Latitude59 2026: The bits you Shouldn't vibe code",
-   "avaldatud": "2026-06-08",
-   "url": "https://www.youtube.com/watch?v=c1cWp3fH_30",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "iPbaQNdVzBQ",
-   "allikas": "latitude59",
-   "pealkiri": "Latitude59 2026: How to Build a Product Users Love Without a Single Customer Call",
-   "avaldatud": "2026-06-08",
-   "url": "https://www.youtube.com/watch?v=iPbaQNdVzBQ",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "CUPPzAE1JHU",
-   "allikas": "latitude59",
-   "pealkiri": "Latitude59 2026: Building in San Francisco Vs Tallinn",
-   "avaldatud": "2026-06-08",
-   "url": "https://www.youtube.com/watch?v=CUPPzAE1JHU",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "8tEHz5sCmIg",
-   "allikas": "latitude59",
-   "pealkiri": "Latitude59 2026: How Graffiti Made Me Join Google Cloud",
-   "avaldatud": "2026-06-08",
-   "url": "https://www.youtube.com/watch?v=8tEHz5sCmIg",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "HcdLmehwjHU",
-   "allikas": "latitude59",
-   "pealkiri": "Latitude59 2026: How our Most Valuable player is never seen in the office",
-   "avaldatud": "2026-06-08",
-   "url": "https://www.youtube.com/watch?v=HcdLmehwjHU",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "dHdoCZyiKRQ",
-   "allikas": "latitude59",
-   "pealkiri": "Latitude59 2026: How Wise turns complex infrastructure into better customer experience",
-   "avaldatud": "2026-06-08",
-   "url": "https://www.youtube.com/watch?v=dHdoCZyiKRQ",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "dkje6n4-Hj0",
-   "allikas": "latitude59",
-   "pealkiri": "Latitude59 2026: Not everyone should be a builder at your company",
-   "avaldatud": "2026-06-08",
-   "url": "https://www.youtube.com/watch?v=dkje6n4-Hj0",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "LmOAHFgRXpE",
-   "allikas": "latitude59",
-   "pealkiri": "Latitude59 2026: From Ship to Sale: A Technical Founder's Guide to Closing Deals",
-   "avaldatud": "2026-06-08",
-   "url": "https://www.youtube.com/watch?v=LmOAHFgRXpE",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "LjFHXXLpwMo",
-   "allikas": "latitude59",
-   "pealkiri": "Latitude59 2026: The Edge and the Forge",
-   "avaldatud": "2026-06-08",
-   "url": "https://www.youtube.com/watch?v=LjFHXXLpwMo",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "HDV2a-ulEHE",
-   "allikas": "latitude59",
-   "pealkiri": "Latitude59 Aftermovie 2026",
-   "avaldatud": "2026-06-04",
-   "url": "https://www.youtube.com/watch?v=HDV2a-ulEHE",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "jqEnXXyqULM",
-   "allikas": "latitude59",
-   "pealkiri": "Latitude59 2026: Pitch Confidential with Gleb Maltsev and Yrjo Ojasaar",
-   "avaldatud": "2026-06-03",
-   "url": "https://www.youtube.com/watch?v=jqEnXXyqULM",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "ysssW_EclB8",
-   "allikas": "latitude59",
-   "pealkiri": "Latitude59 2026: Designing a Utopian or Dystopian Future",
-   "avaldatud": "2026-06-03",
-   "url": "https://www.youtube.com/watch?v=ysssW_EclB8",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "vID80l_bY2M",
-   "allikas": "latitude59",
-   "pealkiri": "Latitude59 2026:  If AI Can Build Startups, How Do We Define The Role of Accelerators in the Future.",
-   "avaldatud": "2026-06-03",
-   "url": "https://www.youtube.com/watch?v=vID80l_bY2M",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "5CbYMKDB62Y",
-   "allikas": "oecd-ai",
-   "pealkiri": "Businesses and governments can benefit from voluntary reporting on AI systems, transparency and risk",
-   "avaldatud": "2025-10-30",
-   "url": "https://www.youtube.com/watch?v=5CbYMKDB62Y",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "kjwVOV5ZDbs",
-   "allikas": "oecd-ai",
-   "pealkiri": "How the HAIP Reporting Framework can evolve to play an important role in global AI governance",
-   "avaldatud": "2025-10-30",
-   "url": "https://www.youtube.com/watch?v=kjwVOV5ZDbs",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "AITX2GVVhN4",
-   "allikas": "oecd-ai",
-   "pealkiri": "The HAIP Transparency Framework explained: From the G7 in Hiroshima to the OECD",
-   "avaldatud": "2025-10-29",
-   "url": "https://www.youtube.com/watch?v=AITX2GVVhN4",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "ExHftmlOAu8",
-   "allikas": "oecd-ai",
-   "pealkiri": "Korea: National AI policy strategy direction",
-   "avaldatud": "2025-05-08",
-   "url": "https://www.youtube.com/watch?v=ExHftmlOAu8",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "Wf7UolOKEfw",
-   "allikas": "oecd-ai",
-   "pealkiri": "Uruguay: Artificial intelligence strategy",
-   "avaldatud": "2025-05-08",
-   "url": "https://www.youtube.com/watch?v=Wf7UolOKEfw",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "sB27viMbzlU",
-   "allikas": "oecd-ai",
-   "pealkiri": "Turkiye: National AI initiatives",
-   "avaldatud": "2025-05-08",
-   "url": "https://www.youtube.com/watch?v=sB27viMbzlU",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "X8h7x3fabaM",
-   "allikas": "oecd-ai",
-   "pealkiri": "Singapore: Approach to national AI governance open ai and global norms",
-   "avaldatud": "2025-05-08",
-   "url": "https://www.youtube.com/watch?v=X8h7x3fabaM",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "Llefh1eL7ls",
-   "allikas": "oecd-ai",
-   "pealkiri": "Netherlands: Fundamental Rights and AI Impact Assessments FRAIA",
-   "avaldatud": "2025-05-08",
-   "url": "https://www.youtube.com/watch?v=Llefh1eL7ls",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "91xerMKAWUo",
-   "allikas": "oecd-ai",
-   "pealkiri": "Israel: AI in finance challenges and regulation",
-   "avaldatud": "2025-05-08",
-   "url": "https://www.youtube.com/watch?v=91xerMKAWUo",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "zYjBZcrsic4",
-   "allikas": "oecd-ai",
-   "pealkiri": "Egypt: National AI strategy phase 2",
-   "avaldatud": "2025-05-08",
-   "url": "https://www.youtube.com/watch?v=zYjBZcrsic4",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "-1xJ1vQXH6M",
-   "allikas": "oecd-ai",
-   "pealkiri": "Czech Republic   National AI strategy 2030",
-   "avaldatud": "2025-05-08",
-   "url": "https://www.youtube.com/watch?v=-1xJ1vQXH6M",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "6zqW6xFlCfg",
-   "allikas": "oecd-ai",
-   "pealkiri": "Colombia: Artificial intelligence public policy",
-   "avaldatud": "2025-05-08",
-   "url": "https://www.youtube.com/watch?v=6zqW6xFlCfg",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "flCtUApUMAY",
-   "allikas": "startup-day",
-   "pealkiri": "sTARTUp Day 2025 Official Aftermovie",
-   "avaldatud": "2025-03-26",
-   "url": "https://www.youtube.com/watch?v=flCtUApUMAY",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "GroQueAZLwE",
-   "allikas": "startup-day",
-   "pealkiri": "Digit Conference 2024: The Official Aftermovie",
-   "avaldatud": "2024-10-09",
-   "url": "https://www.youtube.com/watch?v=GroQueAZLwE",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "9rtfmb8Nc5s",
-   "allikas": "startup-day",
-   "pealkiri": "Refresh 2024: Official Aftermovie",
-   "avaldatud": "2024-04-19",
-   "url": "https://www.youtube.com/watch?v=9rtfmb8Nc5s",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "qJTWd6zf0OI",
-   "allikas": "startup-day",
-   "pealkiri": "sTARTUp Day 2024 Aftermovie",
-   "avaldatud": "2024-02-23",
-   "url": "https://www.youtube.com/watch?v=qJTWd6zf0OI",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "yEgFPakFuVY",
-   "allikas": "startup-day",
-   "pealkiri": "sTARTUp Day 2024 Recap",
-   "avaldatud": "2024-01-29",
-   "url": "https://www.youtube.com/watch?v=yEgFPakFuVY",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "Y0QGntjMcZI",
-   "allikas": "startup-day",
-   "pealkiri": "See you at sTARTUp Day 2024!",
-   "avaldatud": "2023-11-06",
-   "url": "https://www.youtube.com/watch?v=Y0QGntjMcZI",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "QkThvbzk7No",
-   "allikas": "startup-day",
-   "pealkiri": "The Official Digit Conference 2023 After-Movie",
-   "avaldatud": "2023-10-09",
-   "url": "https://www.youtube.com/watch?v=QkThvbzk7No",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "HKVNWU0yz58",
-   "allikas": "startup-day",
-   "pealkiri": "Dylan Beattie – So Much More Than a Technology Strategist | Digit 2023 Interview",
-   "avaldatud": "2023-06-16",
-   "url": "https://www.youtube.com/watch?v=HKVNWU0yz58",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "7GQNysq7Yh8",
-   "allikas": "startup-day",
-   "pealkiri": "Leadership Lessons From WAR That Can Be Applied in Everyday Life  │ sTARTUp Day 2023",
-   "avaldatud": "2023-05-21",
-   "url": "https://www.youtube.com/watch?v=7GQNysq7Yh8",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "eBzhGGIJl6I",
-   "allikas": "startup-day",
-   "pealkiri": "Anastasia Georgievskaya Landing the “Big” Customer  │ sTARTUp Day 2023",
-   "avaldatud": "2023-05-19",
-   "url": "https://www.youtube.com/watch?v=eBzhGGIJl6I",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "bZTWq5XZ720",
-   "allikas": "startup-day",
-   "pealkiri": "Erki Mölder - Digitalization of Health Care  │ sTARTUp Day 2023",
-   "avaldatud": "2023-05-19",
-   "url": "https://www.youtube.com/watch?v=bZTWq5XZ720",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "eBeNYzH0cpY",
-   "allikas": "startup-day",
-   "pealkiri": "European Health Data Space – Opportunities Shared Dataspace Brings to Startups │ sTARTUp Day 2023",
-   "avaldatud": "2023-05-19",
-   "url": "https://www.youtube.com/watch?v=eBeNYzH0cpY",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "Rtu-5EKB1vk",
-   "allikas": "startup-day",
-   "pealkiri": "The State of Digital Fashion Today and Its Long Term Effect on the Industry  │ sTARTUp Day 2023",
-   "avaldatud": "2023-05-19",
-   "url": "https://www.youtube.com/watch?v=Rtu-5EKB1vk",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "OJn8knArd7s",
-   "allikas": "startup-day",
-   "pealkiri": "How To Turn the Promise of People-Centric Healthcare Into Reality?  │ sTARTUp Day 2023",
-   "avaldatud": "2023-05-19",
-   "url": "https://www.youtube.com/watch?v=OJn8knArd7s",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "Q6_WdHsPkSI",
-   "allikas": "startup-day",
-   "pealkiri": "Ketly Freirik & Kärri Brewster-Palts - The Power of Owning Our Digital Identities │ sTARTUp Day 2023",
-   "avaldatud": "2023-05-19",
-   "url": "https://www.youtube.com/watch?v=Q6_WdHsPkSI",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-juergen-schmidhuber",
-   "allikas": "lex-fridman",
-   "pealkiri": "Juergen Schmidhuber: Godel Machines, Meta-Learning, and LSTMs",
-   "avaldatud": "2018-12-23",
-   "url": "https://lexfridman.com/juergen-schmidhuber/",
-   "tekst_url": "https://lexfridman.com/juergen-schmidhuber/",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-pieter-abbeel",
-   "allikas": "lex-fridman",
-   "pealkiri": "Pieter Abbeel: Deep Reinforcement Learning",
-   "avaldatud": "2018-12-16",
-   "url": "https://lexfridman.com/pieter-abbeel/",
-   "tekst_url": "https://lexfridman.com/pieter-abbeel/",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-stuart-russell",
-   "allikas": "lex-fridman",
-   "pealkiri": "Stuart Russell: Long-Term Future of AI",
-   "avaldatud": "2018-12-09",
-   "url": "https://lexfridman.com/stuart-russell/",
-   "tekst_url": "https://lexfridman.com/stuart-russell/",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-eric-schmidt",
-   "allikas": "lex-fridman",
-   "pealkiri": "Eric Schmidt: Google",
-   "avaldatud": "2018-12-04",
-   "url": "https://lexfridman.com/eric-schmidt/",
-   "tekst_url": "https://lexfridman.com/eric-schmidt/",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jeff-atwood",
-   "allikas": "lex-fridman",
-   "pealkiri": "Jeff Atwood: Stack Overflow and Coding Horror",
-   "avaldatud": "2018-11-29",
-   "url": "https://lexfridman.com/jeff-atwood/",
-   "tekst_url": "https://lexfridman.com/jeff-atwood/",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-guido-van-rossum",
-   "allikas": "lex-fridman",
-   "pealkiri": "Guido van Rossum: Python",
-   "avaldatud": "2018-11-22",
-   "url": "https://lexfridman.com/guido-van-rossum/",
-   "tekst_url": "https://lexfridman.com/guido-van-rossum/",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-vladimir-vapnik",
-   "allikas": "lex-fridman",
-   "pealkiri": "Vladimir Vapnik: Statistical Learning",
-   "avaldatud": "2018-11-16",
-   "url": "https://lexfridman.com/vladimir-vapnik/",
-   "tekst_url": "https://lexfridman.com/vladimir-vapnik/",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-yoshua-bengio",
-   "allikas": "lex-fridman",
-   "pealkiri": "Yoshua Bengio: Deep Learning",
-   "avaldatud": "2018-10-20",
-   "url": "https://lexfridman.com/yoshua-bengio/",
-   "tekst_url": "https://lexfridman.com/yoshua-bengio/",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-steven-pinker",
-   "allikas": "lex-fridman",
-   "pealkiri": "Steven Pinker: AI in the Age of Reason",
-   "avaldatud": "2018-10-17",
-   "url": "https://lexfridman.com/steven-pinker/",
-   "tekst_url": "https://lexfridman.com/steven-pinker/",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-christof-koch",
-   "allikas": "lex-fridman",
-   "pealkiri": "Christof Koch: Consciousness",
-   "avaldatud": "2018-09-02",
-   "url": "https://lexfridman.com/christof-koch/",
-   "tekst_url": "https://lexfridman.com/christof-koch/",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-max-tegmark",
-   "allikas": "lex-fridman",
-   "pealkiri": "Max Tegmark: Life 3.0",
-   "avaldatud": "2018-08-26",
-   "url": "https://lexfridman.com/max-tegmark/",
-   "tekst_url": "https://lexfridman.com/max-tegmark/",
-   "leitud": "2026-11-28",
-   "olek": "vana"
-  },
-  {
-   "id": "eEFNiBHX6n4",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar: Data and AI – what, where and how?",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=eEFNiBHX6n4",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "81SlncNSq9o",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar \"Creating Impact from Real-World Health Data\"",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=81SlncNSq9o",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "N7EQLllI7UA",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar \"AI for SE: Do you have the right vibe?\"",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=N7EQLllI7UA",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "aK_DI7gJhxk",
-   "allikas": "ut-dss",
-   "pealkiri": "Tallinn Data Week 2025: Data Science & AI  research, practice, and education",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=aK_DI7gJhxk",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "iXkdXXav3PU",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar \"Decoding Humans: How Data Drives Human-Centric Solutions\"",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=iXkdXXav3PU",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "7etbt3Ouaew",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar \"Triple-Helix Collaboration on Data\"",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=7etbt3Ouaew",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "K8VpNQ0qP58",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar \"Driving Innovation with High-Performance Computing\"",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=K8VpNQ0qP58",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "K5ZfEiox3xk",
-   "allikas": "ut-dss",
-   "pealkiri": "Andmeteaduse seminar „Kultuur ja andmed“",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=K5ZfEiox3xk",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "op-mp2wh1IY",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar \"Secondary Use of Health Data in Estonia\"",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=op-mp2wh1IY",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "uqEVpezDkLs",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar \"Trustworthy and Responsible AI\"",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=uqEVpezDkLs",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "HCzClvXNHlo",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar - Sustainable Development",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=HCzClvXNHlo",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "iet7_xkwjHI",
-   "allikas": "ut-dss",
-   "pealkiri": "IT Academy Research Summit 2023 Day 1",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=iet7_xkwjHI",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "IaHU4lzTDgU",
-   "allikas": "ut-dss",
-   "pealkiri": "IT Academy Research Summit 2023 Day 2",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=IaHU4lzTDgU",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "G-oyvkZzD5A",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar: Technology behind the AI (r)evolution",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=G-oyvkZzD5A",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "88l2-VIAjBI",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar - Why, When and How? The Importance of Business Intelligence",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=88l2-VIAjBI",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "dgehjdIJbr4",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar - The Art of Handling Sensitive and Medical Data",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=dgehjdIJbr4",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "f8EKa64zEEE",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar: Semantic Segmentation in the Wild",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=f8EKa64zEEE",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "IQzuoW6vQv4",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar: Explainability and Governance of Artificial Intelligence",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=IQzuoW6vQv4",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "WwnRMLxG0gs",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar: Federated Learning: The future of Edge Intelligence is now!",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=WwnRMLxG0gs",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "RVvpQ4vU4zg",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar: Digital Humanities – art is not only for humans anymore",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=RVvpQ4vU4zg",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "dHN5Cu8NrFo",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar: Velocity 360: A tour on the 3rd dimension of Big Data",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=dHN5Cu8NrFo",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "1z_KLbPLwMw",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar: High-Performance Computing: Big Is Beautiful",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=1z_KLbPLwMw",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "GbLQxw-pJWM",
-   "allikas": "ut-dss",
-   "pealkiri": "Data Science Seminar: How to use data science to get ahead in business?",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=GbLQxw-pJWM",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "k48P5xtLEIk",
-   "allikas": "ut-dss",
-   "pealkiri": "DSS: Data engineering: The unglamorous reality behind data science",
-   "avaldatud": "",
-   "url": "https://www.youtube.com/watch?v=k48P5xtLEIk",
-   "leitud": "2026-11-28",
-   "olek": "uus",
-   "subtiitrid": false,
-   "vajab_teksti": true
-  },
-  {
-   "id": "uttv-44182",
-   "allikas": "uttv",
-   "pealkiri": "Kestliku arengu keskuse vahetuslaat ja arutelu &bdquo;Ületarbimise hind ja kestlikud alternatiivid&ldquo;",
-   "avaldatud": "2026-11-27",
-   "url": "https://uttv.ee/pls/uttv/naita?id=44182",
-   "leitud": "2026-11-27",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "uttv-44164",
-   "allikas": "uttv",
-   "pealkiri": "Tulevikumõtte professori Martin Heremi avalik loeng &bdquo;Elanikkonnakaitse &ndash; mida igaüks meist ära saab teha?&ldquo;",
-   "avaldatud": "2026-11-26",
-   "url": "https://uttv.ee/pls/uttv/naita?id=44164",
-   "leitud": "2026-11-27",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "mindscape-375-karen-lutfey-spencer-on-dying-and-how-to-prepare-for-it",
-   "allikas": "mindscape",
-   "pealkiri": "375 | Karen Lutfey Spencer on Dying and How to Prepare for It",
-   "avaldatud": "2026-11-23",
-   "url": "https://preposterousuniverse.com/podcast/2026/11/23/375-karen-lutfey-spencer-on-dying-and-how-to-prepare-for-it/",
-   "tekst_url": "https://preposterousuniverse.com/podcast/2026/11/23/375-karen-lutfey-spencer-on-dying-and-how-to-prepare-for-it/",
-   "leitud": "2026-11-27",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "lex-fridman-larry-lawton",
-   "allikas": "lex-fridman",
-   "pealkiri": "#505 – GTA 6, Crime, Jewel Heists, Prison, Corrupt Cops, Mafia, Miami & Money",
-   "avaldatud": "2026-11-19",
-   "url": "https://lexfridman.com/larry-lawton/",
-   "tekst_url": "https://lexfridman.com/larry-lawton-transcript",
-   "leitud": "2026-11-27",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "mindscape-374-lindsey-fitzharris-on-forensic-pathology-reconstructive-",
-   "allikas": "mindscape",
-   "pealkiri": "374 | Lindsey Fitzharris on Forensic Pathology, Reconstructive Surgery, and Sherlock Holmes",
-   "avaldatud": "2026-11-16",
-   "url": "https://preposterousuniverse.com/podcast/2026/11/16/374-lindsey-fitzharris-on-forensic-pathology-reconstructive-surgery-and-sherlock-holmes/",
-   "tekst_url": "https://preposterousuniverse.com/podcast/2026/11/16/374-lindsey-fitzharris-on-forensic-pathology-reconstructive-surgery-and-sherlock-holmes/",
-   "leitud": "2026-11-27",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "lex-fridman-ukraine-war-preston-stewart-michael-kofman",
-   "allikas": "lex-fridman",
-   "pealkiri": "#504 – Russia-Ukraine War: Putin, Zelenskyy, Drones and the Future of Warfare",
-   "avaldatud": "2026-11-10",
-   "url": "https://lexfridman.com/ukraine-war-preston-stewart-michael-kofman/",
-   "tekst_url": "https://lexfridman.com/preston-stewart-michael-kofman-transcript",
-   "leitud": "2026-11-27",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "mindscape-ama-november-2026",
-   "allikas": "mindscape",
-   "pealkiri": "AMA | November 2026",
-   "avaldatud": "2026-11-09",
-   "url": "https://preposterousuniverse.com/podcast/2026/11/09/ama-november-2026/",
-   "tekst_url": "https://preposterousuniverse.com/podcast/2026/11/09/ama-november-2026/",
-   "leitud": "2026-11-27",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "mindscape-373-colin-camerer-on-the-neuroscience-of-economic-thinking",
-   "allikas": "mindscape",
-   "pealkiri": "373 | Colin Camerer on the Neuroscience of Economic Thinking",
-   "avaldatud": "2026-11-02",
-   "url": "https://preposterousuniverse.com/podcast/2026/11/02/373-colin-camerer-on-the-neuroscience-of-economic-thinking/",
-   "tekst_url": "https://preposterousuniverse.com/podcast/2026/11/02/373-colin-camerer-on-the-neuroscience-of-economic-thinking/",
-   "leitud": "2026-11-27",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "mindscape-372-erik-winfree-on-dna-robots-and-computers",
-   "allikas": "mindscape",
-   "pealkiri": "372 | Erik Winfree on DNA Robots and Computers",
-   "avaldatud": "2026-10-26",
-   "url": "https://preposterousuniverse.com/podcast/2026/10/26/372-erik-winfree-on-dna-robots-and-computers/",
-   "tekst_url": "https://preposterousuniverse.com/podcast/2026/10/26/372-erik-winfree-on-dna-robots-and-computers/",
-   "leitud": "2026-11-27",
-   "olek": "uus"
-  },
-  {
-   "id": "mindscape-371-kyle-harper-on-how-humans-have-shaped-life-on-earth",
-   "allikas": "mindscape",
-   "pealkiri": "371 | Kyle Harper on How Humans Have Shaped Life on Earth",
-   "avaldatud": "2026-10-19",
-   "url": "https://preposterousuniverse.com/podcast/2026/10/19/371-kyle-harper-on-how-humans-have-shaped-life-on-earth/",
-   "tekst_url": "https://preposterousuniverse.com/podcast/2026/10/19/371-kyle-harper-on-how-humans-have-shaped-life-on-earth/",
-   "leitud": "2026-11-27",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "mindscape-ama-october-2026",
-   "allikas": "mindscape",
-   "pealkiri": "AMA | October 2026",
-   "avaldatud": "2026-10-12",
-   "url": "https://preposterousuniverse.com/podcast/2026/10/12/ama-october-2026/",
-   "tekst_url": "https://preposterousuniverse.com/podcast/2026/10/12/ama-october-2026/",
-   "leitud": "2026-11-27",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "mindscape-370-daniel-akerib-on-a-faint-hint-of-dark-matter",
-   "allikas": "mindscape",
-   "pealkiri": "370 | Daniel Akerib on a Faint Hint of Dark Matter",
-   "avaldatud": "2026-10-05",
-   "url": "https://preposterousuniverse.com/podcast/2026/10/05/370-daniel-akerib-on-a-faint-hint-of-dark-matter/",
-   "tekst_url": "https://preposterousuniverse.com/podcast/2026/10/05/370-daniel-akerib-on-a-faint-hint-of-dark-matter/",
-   "leitud": "2026-11-27",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "mindscape-369-gregg-caruso-on-living-well-without-free-will",
-   "allikas": "mindscape",
-   "pealkiri": "369 | Gregg Caruso on Living Well Without Free Will",
-   "avaldatud": "2026-09-28",
-   "url": "https://preposterousuniverse.com/podcast/2026/09/28/369-gregg-caruso-on-living-well-without-free-will/",
-   "tekst_url": "https://preposterousuniverse.com/podcast/2026/09/28/369-gregg-caruso-on-living-well-without-free-will/",
-   "leitud": "2026-11-27",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "mindscape-368-elizabeth-alexander-on-why-democracy-needs-imagination",
-   "allikas": "mindscape",
-   "pealkiri": "368 | Elizabeth Alexander on Why Democracy Needs Imagination",
-   "avaldatud": "2026-09-21",
-   "url": "https://preposterousuniverse.com/podcast/2026/09/21/368-elizabeth-alexander-on-why-democracy-needs-imagination/",
-   "tekst_url": "https://preposterousuniverse.com/podcast/2026/09/21/368-elizabeth-alexander-on-why-democracy-needs-imagination/",
-   "leitud": "2026-11-27",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "lex-fridman-andrew-scull",
-   "allikas": "lex-fridman",
-   "pealkiri": "#502 – Psychiatry, Insane Asylums, Mental Illness, ECT, Lobotomies, Freud & Jung",
-   "avaldatud": "2026-09-17",
-   "url": "https://lexfridman.com/andrew-scull/",
-   "tekst_url": "https://lexfridman.com/andrew-scull-transcript",
-   "leitud": "2026-11-27",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "lex-fridman-khabib-nurmagomedov",
-   "allikas": "lex-fridman",
-   "pealkiri": "#500 – Khabib Nurmagomedov: Dagestan, MMA, UFC, Islam, Conor, Fedor & Football",
-   "avaldatud": "2026-08-12",
-   "url": "https://lexfridman.com/khabib-nurmagomedov/",
-   "tekst_url": "https://lexfridman.com/khabib-nurmagomedov-transcript",
-   "leitud": "2026-11-27",
-   "olek": "teemaväline"
-  },
-  {
-   "id": "lex-fridman-gary-gallagher",
-   "allikas": "lex-fridman",
-   "pealkiri": "#499 – Gary Gallagher: American Civil War, Slavery, Lincoln, Grant & Lee",
-   "avaldatud": "2026-07-28",
-   "url": "https://lexfridman.com/gary-gallagher/",
-   "tekst_url": "https://lexfridman.com/gary-gallagher-transcript",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-anthony-kaldellis",
-   "allikas": "lex-fridman",
-   "pealkiri": "#498 – Anthony Kaldellis: Roman Empire, Byzantine Empire, Rise & Fall of Empires",
-   "avaldatud": "2026-06-30",
-   "url": "https://lexfridman.com/anthony-kaldellis/",
-   "tekst_url": "https://lexfridman.com/anthony-kaldellis-transcript",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-don-lincoln",
-   "allikas": "lex-fridman",
-   "pealkiri": "#497 – Biggest Mysteries in Physics: Antimatter, Dark Energy & ToE – Don Lincoln",
-   "avaldatud": "2026-05-29",
-   "url": "https://lexfridman.com/don-lincoln/",
-   "tekst_url": "https://lexfridman.com/don-lincoln-transcript",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-ffmpeg",
-   "allikas": "lex-fridman",
-   "pealkiri": "#496 – FFmpeg: The Incredible Technology Behind Video on the Internet",
-   "avaldatud": "2026-05-06",
-   "url": "https://lexfridman.com/ffmpeg/",
-   "tekst_url": "https://lexfridman.com/ffmpeg-transcript",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-lars-brownworth",
-   "allikas": "lex-fridman",
-   "pealkiri": "#495 – Vikings, Ragnar, Berserkers, Valhalla & the Warriors of the Viking Age",
-   "avaldatud": "2026-04-09",
-   "url": "https://lexfridman.com/lars-brownworth/",
-   "tekst_url": "https://lexfridman.com/lars-brownworth-transcript",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jeff-kaplan",
-   "allikas": "lex-fridman",
-   "pealkiri": "#493 – Jeff Kaplan: World of Warcraft, Overwatch, Blizzard, and Future of Gaming",
-   "avaldatud": "2026-03-11",
-   "url": "https://lexfridman.com/jeff-kaplan/",
-   "tekst_url": "https://lexfridman.com/jeff-kaplan-transcript",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-rick-beato",
-   "allikas": "lex-fridman",
-   "pealkiri": "#492 – Rick Beato: Greatest Guitarists of All Time, History & Future of Music",
-   "avaldatud": "2026-03-01",
-   "url": "https://lexfridman.com/rick-beato/",
-   "tekst_url": "https://lexfridman.com/rick-beato-transcript",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-paul-rosolie-3",
-   "allikas": "lex-fridman",
-   "pealkiri": "#489 – Paul Rosolie: Uncontacted Tribes in the Amazon Jungle",
-   "avaldatud": "2026-01-13",
-   "url": "https://lexfridman.com/paul-rosolie-3/",
-   "tekst_url": "https://lexfridman.com/paul-rosolie-3-transcript",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-joel-david-hamkins",
-   "allikas": "lex-fridman",
-   "pealkiri": "#488 – Infinity, Paradoxes that Broke Mathematics, Gödel Incompleteness & the Multiverse – Joel David Hamkins",
-   "avaldatud": "2025-12-31",
-   "url": "https://lexfridman.com/joel-david-hamkins/",
-   "tekst_url": "https://lexfridman.com/joel-david-hamkins-transcript",
-   "leitud": "2026-11-27",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-irving-finkel",
-   "allikas": "lex-fridman",
-   "pealkiri": "#487 – Irving Finkel: Deciphering Secrets of Ancient Civilizations & Flood Myths",
-   "avaldatud": "2025-12-12",
-   "url": "https://lexfridman.com/irving-finkel/",
-   "tekst_url": "https://lexfridman.com/irving-finkel-transcript",
-   "leitud": "2026-11-27",
-   "olek": "vana"
   }
  ],
  "kanalid": {
@@ -4972,9 +4990,9 @@
   "oecd-ai": "UCl4praikeBNNxiSVpAvxwkA",
   "ilo": "UCrlcu5KChYyHwXlIeD7oLUg",
   "stanford-hai": "UChugFTK0KyrES9terTid8vA",
-  "uttv": 44223,
+  "uttv": 44262,
   "tds": "UC9ptGynkOPe3vFRW6otoI3g"
  },
- "uuendatud": "2026-11-30",
+ "uuendatud": "2026-12-01",
  "vead": []
 }
