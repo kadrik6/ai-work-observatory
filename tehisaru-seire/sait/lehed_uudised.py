@@ -1076,155 +1076,11 @@ def palkamine(A):
 
 # ---------------------------------------------------------------- Töö: tööportaalide kuulutused
 
-LISASILDID = {"Sobib ka ukrainlastele", "Hooaja-/ajutine töö", "Praktika", "Vabatahtlik töö"}
-KAUGTOO = {"Osaline kaugtöö", "Kodukontor", "Kaugtöö", "Töö välismaal", "Välismaa"}
-
-
 def _arvt(n):
     return f"{n:,}".replace(",", " ")
 
 
-# Pikad tööandjanimed lühendina, täisnimi hõljutades (Kadri 11.11.2026: SMIT)
-TOOANDJA_LYHEND = {"Siseministeeriumi infotehnoloogia- ja arenduskeskus": "SMIT"}
-
-
-def lyhenda(html):
-    for nimi, l in TOOANDJA_LYHEND.items():
-        html = html.replace(f'<span class="n" title="{e(nimi)}">{e(nimi)}</span>',
-                            f'<span class="n" title="{e(nimi)}"><abbr title="{e(nimi)}">{e(l)}</abbr></span>')
-    return html
-
-
-def toopakkumised(A):
-    """Tööportaalide kuulutuste arv ning portaali enda jaotused ameti, asukoha ja tööandja järgi (Kadri 7.11.2026 09:38).
-    Iga portaal eraldi; arve ei liideta, sest sama kuulutus võib olla mitmes portaalis. Tühi, kui andmeid pole."""
-    T = A.get("toopakkumised")
-    if not T or not T.get("portaalid"):
-        return ""
-    from komponendid import lihtribad
-    P = sorted(T["portaalid"], key=lambda p: -p["kuulutusi_kokku"])
-    kp_ = max(p["kontrollitud"] for p in P)
-    def kus(p):
-        return {"CV.ee": "CV.ee-s", "CV Keskus": "CV Keskuses", "Töötukassa": "Töötukassas"}.get(p["portaal"], p["portaal"] + ": ")
-    osad_ = [f'{kus(p)} {_arvt(p["kuulutusi_kokku"])}' for p in P]
-    loendid = ", ".join(osad_[:-1]) + " ja " + osad_[-1] if len(osad_) > 1 else osad_[0]
-
-    def valdkonnad(p):
-        v = p.get("ametivaldkond")
-        return [r for r in v if r["nimi"] not in LISASILDID] if isinstance(v, list) else []
-    # Sama valdkond mitmes portaalis on üks kord (keeletoimetus 28.11.2026: „teenindus … teenindus“); detail ¦ järel
-    rühm = {}
-    for p in P:
-        if valdkonnad(p):
-            rühm.setdefault(valdkonnad(p)[0]["nimi"].lower(), []).append(e(p["portaal"]))
-    suurim = [f'{v} ({", ".join(pp)})' for v, pp in rühm.items()]
-    h2 = (f'{kp(kp_)} oli {loendid} <b>tööpakkumist</b> ¦ suurim valdkond: '
-          + (", ".join(suurim[:-1]) + " ja " + suurim[-1] if len(suurim) > 1 else "".join(suurim)))
-
-    def ribad(read, n=12):
-        read = read[:n]
-        lopp = max(r["arv"] for r in read)
-        samm = next(s for s in (50, 100, 200, 250, 500, 1000) if lopp / s <= 5)
-        lopp = -(-lopp // samm) * samm
-        return lihtribad([(r["nimi"], r["arv"], _arvt(r["arv"])) for r in read], lopp, samm=samm, uhik="", fookus=0)
-
-    nupud, osad = [], []
-    jaotusega = [p for p in P if valdkonnad(p)]
-    for i, p in enumerate(jaotusega):
-        pid = "tp-" + "".join(c for c in p["portaal"].lower() if c.isalnum())
-        mk = [r for r in p.get("asukoht_maakond") or [] if r["nimi"] not in KAUGTOO] if isinstance(p.get("asukoht_maakond"), list) else []
-        kaug = [r for r in p.get("asukoht_maakond") or [] if r["nimi"] in KAUGTOO] if isinstance(p.get("asukoht_maakond"), list) else []
-        linn = p.get("asukoht_linn") if isinstance(p.get("asukoht_linn"), list) else []
-        top = p.get("top_tooandjad") if isinstance(p.get("top_tooandjad"), list) else None
-        # Töötukassa jaotus tuleb CV.ee kaudu vahendatud kuulutustest (tööturu-uudiste kogumine 11.11.2026): link sinna
-        alus = p.get("jaotuse_allikas")
-        kat_l = a(p["ametivaldkond_url"], "portaali kategooriad") if p.get("ametivaldkond_url") else (a(alus.split(" ")[0], "CV.ee kaudu") if alus else "")
-        kus_l = a(p["asukoht_url"], "portaali asukohad") if p.get("asukoht_url") else (a(alus.split(" ")[0], "CV.ee kaudu") if alus else "")
-
-        def valdkonna_veerg(valitav=()):
-            """Valdkonna graafik. Valdkonna filtriga (valitav) on graafik lehel üks kord ja valitud tulba märgib sait.js;
-            enne oli sama graafik iga valdkonna vaates uuesti (läbivaatus 28.11.2026, ring 2, O4)."""
-            if valitav:
-                g = klikitav(lihtribad_v(valdkonnad(p), None), valitav, "")
-                vihje = ('klõpsa valdkonnal, et filtreerida <button type="button" class="tp-koik" data-vk="" hidden>kõik valdkonnad</button>')
-                return f'<div><p class="gt">Mis ametivaldkonnas</p><p class="ps">{kat_l}, 12 suuremat; {vihje}</p>{g}</div>'
-            return f'<div><p class="gt">Mis ametivaldkonnas</p><p class="ps">{kat_l}, 12 suuremat</p>{ribad(valdkonnad(p))}</div>'
-
-        def kolm(vk=None, valitav=()):
-            """Kolm veergu: valdkond, linnad, tööandjad. vk = valitud valdkond (Kadri 11.11.2026: linnad ja tööandjad
-            valdkonna järgi). Filtriga vaates (vk või valitav) tuleb ainult linnade ja tööandjate osa."""
-            linn_v = vk.get("linnad") if vk else (linn or mk)
-            top_v = vk.get("tooandjad") if vk else top
-            kelle = f', valdkonnas {e(vk["nimi"].lower())}' if vk else ""
-            veerud = [] if (vk or valitav) else [valdkonna_veerg()]
-            if linn_v:
-                kt = ("; " + ", ".join(f'{e(r["nimi"]).lower()} {_arvt(r["arv"])}' for r in kaug)) if kaug and not vk else ""
-                veerud.append(f'<div><p class="gt">Kus: linnad{kelle}</p><p class="ps">{kus_l}{kt}</p>{ribad(linn_v, 10)}</div>')
-            if top_v:
-                veerud.append(f'<div><p class="gt">Kes: enim kuulutusi avaldanud tööandjad{kelle}</p><p class="ps">{a(p["top_tooandjad_url"], "portaali tööandjad")}, 12 suuremat</p>{lyhenda(ribad(top_v))}</div>')
-            else:
-                veerud.append(f'<div><p class="gt">Kes: tööandjad</p><p class="ps">{e(p.get("top_tooandjad_pohjus") or "Tööandjate arve ei õnnestunud lugeda.")}</p></div>')
-            return "".join(veerud) if (vk or valitav) else f'<div class="tp-kolm">{"".join(veerud)}</div>'
-
-        def lihtribad_v(read, nimi):
-            read = read[:12]
-            lopp = max(r["arv"] for r in read)
-            samm = next(s for s in (50, 100, 200, 250, 500, 1000) if lopp / s <= 5)
-            lopp = -(-lopp // samm) * samm
-            return lihtribad([(r["nimi"], r["arv"], _arvt(r["arv"])) for r in read], lopp, samm=samm, uhik="", fookus=nimi)
-
-        def klikitav(html, nimed, valitud):
-            """Valdkonna tulp on ise filter (Kadri 11.11.2026: „valdkonna visuaalile klikkides saab filtreid muuta“;
-            eraldi nupurida raiskas ruumi). Valitud tulba uus klõps viib tagasi kõigi valdkondade juurde."""
-            html = html.replace('<div class="ribad lihtne" aria-hidden="true">',
-                                '<div class="ribad lihtne tp-vk" role="group" aria-label="Vali valdkond">', 1)
-            for n in nimed:
-                vana = f'"><span class="n" title="{e(n)}">'
-                uus = (f' tp-v" data-vk="{e(n)}" role="button" tabindex="0" aria-pressed="{"true" if n == valitud else "false"}"'
-                       f' title="{e(n)}: näita linnu ja tööandjaid"><span class="n">')
-                html = html.replace(vana, uus, 1)
-            return html
-
-        # Valdkonna filter (Kadri 11.11.2026): kui kogumine andis iga suurema valdkonna linnad ja tööandjad
-        # (`valdkonniti`), saab valdkonna valida ja kõik kolm veergu näitavad selle valdkonna jaotust.
-        VK = [v for v in (p.get("valdkonniti") or []) if v.get("linnad") or v.get("tooandjad")]
-        if VK:
-            nimed = {r["nimi"] for r in valdkonnad(p)[:12]}
-            VK = [v for v in VK if v["nimi"] in nimed]
-        if VK:
-            vn = [v["nimi"] for v in VK]
-            vk_kp = f' ({kp(p["valdkonniti_kuupaev"])})' if p.get("valdkonniti_kuupaev") else ""
-            sisu_ = (f'<div class="tp-kolm">{valdkonna_veerg(valitav=vn)}<div class="tp-osa" data-vk-sisu="">{kolm(valitav=vn)}</div>'
-                     + "".join(f'<div class="tp-osa" data-vk-sisu="{e(v["nimi"])}" hidden>{kolm(vk=v, valitav=vn)}</div>' for v in VK)
-                     + f'</div><p class="ps">Valdkonna linnad ja tööandjad on loetud kuulutustest{vk_kp}: üks kuulutus võib olla mitmes valdkonnas.</p>')
-        else:
-            sisu_ = kolm()
-        if p.get("jaotuse_kuulutusi"):
-            # Kogu arv ja jaotus mõõdavad eri asja; lugeja peab seda nägema enne graafikut
-            sisu_ = (f'<p class="ps tp-alus">Jaotused on {_arvt(p["jaotuse_kuulutusi"])} kuulutusest, mida {e(p["portaal"])} vahendas CV.ee kaudu'
-                     f'{" (" + kp(p["valdkonniti_kuupaev"]) + ")" if p.get("valdkonniti_kuupaev") else ""}; need on ka CV.ee arvudes. '
-                     f'{e(p["portaal"])} enda lehel oli {_arvt(p["kuulutusi_kokku"])} kuulutust. Need arvud mõõdavad eri asja ega pea klappima.</p>' + sisu_)
-        mk_t = ""
-        if mk:
-            mk_t = ('<details><summary>Maakonnad</summary><div>' + "".join(f'<span class="tp-m">{e(r["nimi"])} <b>{_arvt(r["arv"])}</b></span>' for r in mk) + '</div></details>')
-        nupud.append(f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" aria-controls="{pid}" id="tab-{pid}">{e(p["portaal"])} ({_arvt(p["kuulutusi_kokku"])})</button>')
-        osad.append(f'<div role="tabpanel" id="{pid}" aria-labelledby="tab-{pid}"{"" if i == 0 else " hidden"}>{sisu_}{mk_t}</div>')
-    ilma = [p for p in P if not valdkonnad(p)]
-    def _pohj(p):
-        t = (p.get("puudub_pohjus") or "jaotust pole").rstrip(".")
-        return t[:1].lower() + t[1:]
-    ilma_t = "".join(f' {e(p["portaal"])} näitab ainult kogu arvu: {e(_pohj(p))}.' for p in ilma)
-    pt = "".join(f'<tr><td>{a(p["url"], p["portaal"])}</td><td class="v">{_arvt(p["kuulutusi_kokku"])}</td><td>{kp(p["kontrollitud"])}</td><td><small>{e(p.get("allikas_text") or p.get("allikas_tekst") or "")}</small></td></tr>' for p in P)
-    return f"""
-<div class="g12">
-<section class="pn sp12" id="toopakkumised" aria-labelledby="h-toopakkumised">
-  <div class="pn-h"><h2 id="h-toopakkumised">{h2}</h2></div>
-  <p class="ps">Portaalide avalikud arvud, loetud iga päev. Portaale ei liideta, sest sama kuulutus võib olla mitmes.</p>
-  <div class="p-tabs" role="tablist" aria-label="Tööportaal">{"".join(nupud)}</div>
-  {"".join(osad)}
-  <details><summary>Kõik portaalid ja kuidas arv loeti</summary><div><p>Kategooriad on portaali omad; üks kuulutus võib olla mitmes kategoorias.{ilma_t}</p>{tbl_div("-3 1:26% 2:5.8em")}<table><thead><tr><th scope="col">Portaal</th><th scope="col" class="v">Kuulutusi</th><th scope="col">Loetud</th><th scope="col">Lehel oli</th></tr></thead><tbody>{pt}</tbody></table></div></div></details>
-</section>
-</div>"""
+# Tööportaalide plokk „Mitu tööpakkumist on portaalides täna?“ on ära (Kadri 2.12.2026).
 
 
 # ---------------------------------------------------------------- Töö: tehisaru- ja andmetööde kuulutused
@@ -1232,67 +1088,6 @@ def toopakkumised(A):
 TK_TOOANDJA = {"Töötukassa vahendatud pakkumised": "Töötukassa kaudu (eri tööandjad)"}
 TK_NIMI = {"ai_amet": "Tehisaru amet", "andmeamet": "Andmeamet", "ai_oskus": "Tehisaru muus ametis",
            "ai_firma_noue": "Firma üldnõue"}
-
-
-def _tk_leiud(A, K, R, kp_, url):
-    """Kaks leidu kuulutuste andmetest (Kadri 9.11.2026 kinnitas mustandi leiud 1 ja 2, artefakt Pp2Qxyqu5V1Fjh76rKnfHt).
-    Numbrid arvutatakse iga ehitusega samadest failidest, mitte käsitsi."""
-    from komponendid import allikarida, lihtribad
-    TP = A.get("toopakkumised") or {}
-    CV = next((p for p in TP.get("portaalid", []) if p["portaal"] == "CV.ee"), None)
-    kuul = K.get("kuulutused", [])
-    if not CV or not CV.get("asukoht_maakond") or not kuul:
-        return ""
-    pohi = ("ai_amet", "andmeamet", "ai_oskus")
-    pk = [r for r in kuul if r["ruhm"] in pohi]
-    if len(pk) != sum(R[g]["arv"] for g in pohi):
-        raise AndmeViga("ai-tookuulutused.json: kuulutuste loend ja rühmade arvud ei klapi")
-    n_pk, kokku = len(pk), CV["kuulutusi_kokku"]
-    mk_ai = collections.Counter(r.get("maakond") for r in pk)
-    mk_koik = sorted(CV["asukoht_maakond"], key=lambda r: -r["arv"])[:5]
-    suurim = mk_koik[0]["nimi"]
-    o_ai, o_koik = mk_ai[suurim] / n_pk * 100, mk_koik[0]["arv"] / kokku * 100
-    read_a = [(r["nimi"], mk_ai.get(r["nimi"], 0) / n_pk * 100,
-               f'{pr(mk_ai.get(r["nimi"], 0) / n_pk * 100, 0)}% ({mk_ai.get(r["nimi"], 0)})') for r in mk_koik]
-    read_k = [(r["nimi"], r["arv"] / kokku * 100, None) for r in mk_koik]
-    cvkp = (CV.get("kontrollitud") or kp_)[:10]
-    kus = f"""
-<section class="pn sp12" id="tk-kus" aria-labelledby="h-tk-kus">
-  <div class="pn-h"><h2 id="h-tk-kus">Tehisaru- ja andmetöödest <b>{pr(o_ai, 0)}% on {e(suurim)}l</b>, kõigist töökuulutustest {pr(o_koik, 0)}%</h2></div>
-  <p class="ps">CV.ee, {kp(kp_)}. Osa kuulutustest maakonna järgi, %. Väljaspool {e(suurim)}d on {n_pk - mk_ai[suurim]} tehisaru- ja andmetööd {n_pk}-st.</p>
-  <div class="kaks vordne">
-    <div><p class="gt">Tehisaru- ja andmetööd ({n_pk} kuulutust)</p>{lihtribad(read_a, 100, samm=25, fookus=0)}</div>
-    <div><p class="gt">Kõik kuulutused ({_arvt(kokku)})</p>{lihtribad(read_k, 100, samm=25, fookus=0)}</div>
-  </div>
-  <details><summary>Täpsustused</summary><div>
-    <p>Tehisaru- ja andmetööd on kolm rühma: pealkirjas tehisaru ({R["ai_amet"]["arv"]}), pealkirjas andmed ({R["andmeamet"]["arv"]}) ja muu amet, mille kuulutus mainib tehisaru ({R["ai_oskus"]["arv"]}). Rühm „Firma üldnõue“ ei ole sees. {mk_ai.get("Eesti (täpsustamata)", 0)} kuulutusel maakonda pole.</p>
-    <p>Kõigi kuulutuste maakonnad on CV.ee enda jaotus ({kp(cvkp)}). Üks kuulutus võib olla mitmes maakonnas, seega osad on ligikaudsed. Liigitus on märksõnapõhine ja inimene pole seda kontrollinud. See on ühe päeva seis, mitte trend.</p>
-  </div></details>
-  {allikarida([("CV.ee avalik otsing", url, "loetud " + kp(kp_))])}
-</section>"""
-    TN = {"ai_amet": "Pealkirjas tehisaru", "andmeamet": "Pealkirjas andmed", "ai_oskus": "Mainib tehisaru",
-          "ai_firma_noue": "Firma üldnõue"}
-    ta, n_k = collections.Counter(r.get("tooandja") for r in kuul), len(kuul)
-    top, n_top = ta.most_common(1)[0]
-    koik_r = collections.Counter(r["ruhm"] for r in kuul)
-    top_r = collections.Counter(r["ruhm"] for r in kuul if r.get("tooandja") == top)
-    read2 = sorted(((TN[g], top_r[g] / koik_r[g] * 100, f"{top_r[g]} / {koik_r[g]}") for g in TN if koik_r.get(g)),
-                   key=lambda x: -x[1])
-    read2.insert(0, ("Kõik neli rühma", n_top / n_k * 100, f"{n_top} / {n_k}"))
-    ilma = n_k - n_top
-    top_cv = next((r["arv"] for r in CV.get("top_tooandjad", []) if r["nimi"] == top), None)
-    top_koht = next((i for i, r in enumerate(CV.get("top_tooandjad", []), 1) if r["nimi"] == top), None)
-    lisa = (f" {e(top)} on ka kõigi CV.ee kuulutuste seas {top_koht}. suurim avaldaja ({top_cv} kuulutust)." if top_cv else "")
-    yks = f"""
-<section class="pn sp12" id="tk-yks" aria-labelledby="h-tk-yks">
-  <div class="pn-h"><h2 id="h-tk-yks">Tehisaru mainivatest kuulutustest <b>{pr(n_top / n_k * 100, 0)}% on ühelt tööandjalt</b> ({e(top)})</h2></div>
-  <p class="ps">CV.ee, {kp(kp_)}. {e(top)} kuulutuste osa igas rühmas, %.</p>
-  {lihtribad(read2, 100, samm=25, fookus=0)}
-  <p>Kui {e(top)} kuulutused välja jätta, jääb {ilma} kuulutust ehk {pr(ilma / kokku * 100)}% kõigist {_arvt(kokku)} kuulutusest. Kui {e(top)} kuulutusi lisab või eemaldab, muutub kogu arv palju, kuigi tööturul muud ei muutu.</p>
-  <details><summary>Täpsustused</summary><div><p>{e(top)} kuulutustest {top_r["ai_firma_noue"]} on rühmas „Firma üldnõue“: tehisaru on ainult firma ühises lauses, mis kordub kuulutusest kuulutusse.{lisa}</p></div></details>
-  {allikarida([("CV.ee avalik otsing", url, "loetud " + kp(kp_))])}
-</section>"""
-    return kus + yks
 
 
 def ai_kuulutused(A):
@@ -1382,5 +1177,4 @@ def ai_kuulutused(A):
   <tbody>{"".join(rows)}</tbody></table></div>
   <details><summary>Täpsustused: firma üldnõue ja mida see ei näita</summary><div>{fn_t}<p>{e(K.get("piirangud", ""))} Liigitus on märksõnapõhine, inimene pole seda kontrollinud.</p></div></details>
 </section>
-{_tk_leiud(A, K, R, kp_, url)}
 </div>"""

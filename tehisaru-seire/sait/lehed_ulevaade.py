@@ -16,7 +16,6 @@ import andmekiht as andmed
 from abi import ARVSONAD, a, kontrolli, link, sonaga
 from andmekiht import EL, AndmeViga
 from komponendid import KUUD, aastatulbad, allikarida, e, kaart, kp, pr, riik, sihiriba
-from lehed_usaldus import RASKUS, _raskus
 from lehed_uudised import KASITSI, _vaja
 from pealkiri import taida
 
@@ -121,7 +120,7 @@ KPI_VER1 = {  # avalehe kuus plaati läksid 14.11.2026 ära (avaleht on signaali
             # Ettevõtete plaadid ev-* läksid 14.11.2026 ära: leht algab tahvliga (Kadri valis „B koos C maatriksiga“)
             # Töö plaadid too-* läksid 17.11.2026 ära: leht algab tahvliga (Kadri valis „A ja C koos“)
             # Hangete plaadid hk-* läksid 19.11.2026 ära: leht algab tahvliga (Kadri valis „A ja C koos“)
-            "us-muud": ("tekst", "riba"), "us-lahk": ("tekst",), "us-uudis": ("tekst",),
+            # Usalduse plaadid us-* läksid 2.12.2026 ära koos lehega „Kas see on tõsi?“
             "kl-allikad": ("tekst",), "kl-klassid": ("tekst",), "kl-uuringud": ("tekst",),
             "ma-jargmine": ("muutus", "tekst"), "ma-korge": ("muutus", "tekst"), "ma-osad": ("muutus", "riba"),
             "tk-ai": ("muutus", "tekst"), "tk-andmed": ("muutus", "tekst"), "tk-oskus": ("muutus", "tekst")}
@@ -345,7 +344,7 @@ def uuenduste_loend(A, vaated, ein, ein25, eeb, ds, kuu, t_ee, t_koht, h_uus, h_
         R.append((U.get(("Eurostat", "une_rt_a"), ""), f"Töötuse koht ELis ({m.group(1)})",
                   'Eurostat <a href="https://ec.europa.eu/eurostat/databrowser/view/une_rt_a/default/table">une_rt_a</a>', [], ("too", "tootus-el")))
     if A.get("uudiste_olek"):
-        R.append((A["uudiste_olek"]["viimane_kontroll"][:10], "Uudised ja väited", "uudisteallikad", ["viimati kontrollitud"], ("uudised", "uudised-paevad")))
+        R.append((A["uudiste_olek"]["viimane_kontroll"][:10], "Uudised", "uudisteallikad", ["viimati kontrollitud"], ("uudised", "uudised-paevad")))
     R = [r for r in R if r[0]]
     R.sort(key=lambda r: r[1])
     R.sort(key=lambda r: r[0], reverse=True)
@@ -393,7 +392,7 @@ def tana_h1(A):
     if O is None:
         return f"Eestis kasutab tehisaru juba **{pr(ein['vaartus'])}% inimestest**, tööl pool hõivatutest ¦ {marg}"
     return (f"{kv.oskuste_pealkiri(kv.oskuste_vastus(O), algus='Töökuulutustes on')} ¦ "
-            f"Loendus on CV.ee kuulutustest {kp(O['kuupaev'])}; {kv._eraldi(O)[0]} loeb seire eraldi. "
+            f"Loendus on CV.ee kuulutustest {kp(O['kuupaev'])}" + (f"; {kv._eraldi(O)[0]} loeb seire eraldi" if kv._eraldi(O)[0] else "") + ". "
             f"Eestis kasutab tehisaru {pr(ein['vaartus'])}% inimestest, tööl pool hõivatutest. {marg}")
 
 
@@ -591,32 +590,15 @@ def too_eesti(A):
   {allikarida([("Statistikaamet TT065", REG_URL, f"avaldatud {kp(r_avaldatud)}")])}
 </section>"""
 
-    otsene = sum(r["roll"] == "otsene" for r in juhtumid)
-    mainib = sum(r["roll"] in ("otsene", "osaline") for r in juhtumid)
-    otse = "mitte ükski" if otsene == 0 else ARVSONAD.get(otsene, str(otsene))
     # USA statistikaameti firmauuring: otsene mõõt firmadelt (sisuloogika 6.11.2026)
     bon = (A.get("uuringud") or {}).get("bonney2026")
     bonney_rida = (f'<p class="ps">Võrdluseks USA: ametlikus ettevõtete uuringus teatas tehisaruga seotud töötajate vähendamisest '
                    f'<b>2% firmadest</b>, tehisaru kasutas 18% (<a href="{e(bon["url"])}">USA statistikaamet, Bonney jt {bon["aasta"]}</a>).</p>'
                    if bon and "2% firmadest" in bon["leid"] and "18% firmadest" in bon["leid"] else "")
-    # Kadri 26.11.2026: teated on uudistest kogutud valik, mitte kõigi koondamiste loend. Pealkiri ütleb arvu ilma jagajata
-    # („kaks ettevõtet“, mitte „kaks kümnest“) ja kogutud teadete arv on eraldi lauses.
-    if mainib == 0:
-        k_lause = "<b>Ükski ettevõte</b> ei nimetanud tehisaru koondamise põhjusena"
-    else:
-        # Läbivaatus 28.11.2026 (K10): „…, otsese põhjusena üks“ oli elliptiline
-        if mainib == 1:
-            otse_l = "otsese põhjusena" if otsene else "mitte otsese põhjusena"
-        else:
-            otse_l = ("mitte ükski neist" if otsene == 0 else "üks neist" if otsene == 1 else f"{otse} neist") + " otsese põhjusena"
-        k_lause = (f'<b>{ARVSONAD.get(mainib, str(mainib)).capitalize()} {"ettevõte" if mainib == 1 else "ettevõtet"}</b> nimetas koondamise põhjusena tehisaru, '
-                   f'{otse_l}')
-    k_pea = f'<div class="pn-h"><h2 id="h-koondamised">{k_lause}</h2></div>'
-    # Keskel: töökohad ettevõtte kaupa, värv näitab, mida ettevõte tehisaru kohta ütles (Kadri 5.11 23:06)
-    RYHM = {"otsene": ("s", "nimetas tehisaru põhjusena"), "osaline": ("s", "nimetas tehisaru põhjusena"),
-            "kaudne": ("m", "mainis tehisaru muul moel"), "tulevikus": ("m", "mainis tehisaru muul moel"),
-            "ei_pohjus": ("t", "tehisaru polnud põhjus"),
-            "ei_mainita": ("t", "tehisaru polnud põhjus")}  # ei_pohjus: ettevõte eitas (Kadri 8.11.2026)
+    # Kadri 2.12.2026: „Kas koondatakse tehisaru tõttu?“ on ära („nagunii seda ausalt ei öelda“) ja joonise värv näitab
+    # ettevõtte tegevusala, mitte seda, mida ettevõte tehisaru kohta ütles. Teated on endiselt ajajärjekorras.
+    F = (A.get("koondajad") or {}).get("firmad") or {}
+    sektor = lambda r: (F.get(r["ettevote"]) or {}).get("sektor", "")  # noqa: E731
     def _arv(r):
         return r["arv_eestis"] if r.get("arv_eestis") is not None else r.get("arv_ulem")
     # Kadri 26.11.2026: teated ajajärjekorras (uuemad üleval), mitte suuruse järgi; kuu on vahepealkiri.
@@ -625,18 +607,27 @@ def too_eesti(A):
     teada = [r for r in juhtumid if _arv(r)]
     suurim = max(_arv(r) for r in teada)
     kokku = sum(_arv(r) for r in teada)
-    pohjus = sum(_arv(r) for r in teada if RYHM[r["roll"]][0] == "s")
     ulem = any(r.get("arv_eestis") is None for r in teada)
     alam = any(r.get("arv_vahemalt") for r in teada)
     piir = "kuni " if ulem and not alam else ("vähemalt " if alam and not ulem else "umbes ")
+    ala = {r["id"]: tegevusala(sektor(r)) for r in juhtumid}
+    rühmi = {k: [r for r in juhtumid if ala[r["id"]] == k] for k, _ in TEGEVUSALAD}
+    toohid = {k: sum(_arv(r) or 0 for r in rr) for k, rr in rühmi.items()}
+    nimed = [k for k, _ in TEGEVUSALAD if k != "muu" and rühmi[k]]
+    enim = max(nimed, key=lambda k: toohid[k]) if nimed else None
+    k_pea = (f'<div class="pn-h"><h2 id="h-koondamised">Kogutud {len(juhtumid)} koondamisteatest on kõige rohkem töökohti '
+             f'<b>{TEGEVUSALA_KUS[enim]}</b> ({piir if any(r.get("arv_eestis") is None for r in rühmi[enim] if _arv(r)) else ""}{toohid[enim]})</h2></div>'
+             if enim else f'<div class="pn-h"><h2 id="h-koondamised">Kogutud on <b>{len(juhtumid)} koondamisteadet</b></h2></div>')
 
     def _rida(r):
-        nimi = f'<span class="kr-n" title="{e(r["ettevote"])}">{e(r["ettevote"])}<small>{kp(r["kuupaev"])}</small></span>'
+        lyh = re.split(r"[:;]", sektor(r))[0].strip()
+        nimi = (f'<span class="kr-n" title="{e(r["ettevote"])}">{e(r["ettevote"])}'
+                f'<small>{kp(r["kuupaev"])}{" · " + e(lyh) if lyh else ""}</small></span>')
         if not _arv(r):
             return (f'<div class="kr" data-k="{e(r["id"])}" role="listitem">{nimi}'
                     f'<span class="kr-rada"><span class="kr-pole">arv pole teada</span></span><span class="kr-a"></span></div>')
         return (f'<div class="kr" data-k="{e(r["id"])}" role="listitem">{nimi}'
-                f'<span class="kr-rada"><i class="kr-t {RYHM[r["roll"]][0]}{" ulem" if r.get("arv_eestis") is None else ""}" style="width:{_arv(r) / suurim * 100:.1f}%"></i></span>'
+                f'<span class="kr-rada"><i class="kr-t sk-{ala[r["id"]]}{" ulem" if r.get("arv_eestis") is None else ""}" style="width:{_arv(r) / suurim * 100:.1f}%"></i></span>'
                 f'<span class="kr-a">{"kuni " if r.get("arv_eestis") is None else ""}{_arv(r)}{"+" if r.get("arv_vahemalt") else ""}</span></div>')
 
     kuud = []
@@ -659,15 +650,16 @@ def too_eesti(A):
         f'{ST_MARK if valjas_kuu(k) else ""}</p>'
         f'<div class="kr-ribad" role="list" aria-label="Koondamisteated, {KUUD[int(k[5:]) - 1]} {k[:4]}">{"".join(_rida(r) for r in read)}</div>'
         for k, read in kuud)
-    legend = "".join(f'<span><i class="kr-t {k}"></i>{e(t)}</span>' for k, t in [("s", "nimetas tehisaru põhjusena"), ("m", "mainis tehisaru muul moel"), ("t", "tehisaru ei mainitud või eitati")])
+    legend = "".join(f'<span><i class="kr-t sk-{k}"></i>{e(t)} ({len(rühmi[k])})</span>' for k, t in TEGEVUSALAD if rühmi[k])
+    muud = sorted({re.split(r"[:;]", sektor(r))[0].strip() or "teadmata" for r in rühmi["muu"]})
     sec_v = f"""
 <div class="kk-vis" id="koondamised-visuaal">
-  <h3 class="kk-h3" id="h-koondamised-v"><b>{pohjus} töökoha</b> puhul nimetati ühe põhjusena tehisaru</h3>
-  <p class="ps">Kogutud on {len(juhtumid)} koondamisteadet, kokku {piir}{kokku} töökohta. See ei ole kõigi Eesti koondamiste loend, vaid uudistes ilmunud teated; seepärast osakaalu ei arvutata. Teated ajajärjekorras, uuemad üleval; tulp näitab teatatud töökohti (viimane teade {kp(juhtumid[0]["kuupaev"])}).{st_lause}</p>
+  <h3 class="kk-h3" id="h-koondamised-v">Koondamisteated ettevõtte tegevusala järgi</h3>
+  <p class="ps">Kogutud on {len(juhtumid)} koondamisteadet, kokku {piir}{kokku} töökohta. See ei ole kõigi Eesti koondamiste loend, vaid uudistes ilmunud teated; seepärast osakaalu ei arvutata. Teated ajajärjekorras, uuemad üleval; tulp näitab teatatud töökohti ja värv ettevõtte tegevusala (viimane teade {kp(juhtumid[0]["kuupaev"])}).{st_lause}</p>
   {avatus_rida(A, juhtumid)}
   <div class="kr-aeg">{ribad}</div>
   <p class="kr-leg">{legend}</p>
-  <p class="allikas">Allikas: uudised, lingid tabelis <a href="#palkamine">Keda koondajad otsivad</a>. Ettevõtte enda selgitus ei tõenda põhjust. Katkendäärega tulp on teatatud ülempiir{"; + tähendab, et lõplik arv pole veel teada" if alam else ""}.</p>
+  <p class="allikas">Allikas: uudised, lingid tabelis <a href="#palkamine">Keda koondajad otsivad</a>. Tegevusala on seire liigitus ettevõtte põhitegevuse järgi (EMTAK jagu), mitte äriregistri kanne{"; muu tegevusala: " + e(", ".join(muud)) if muud else ""}. Katkendäärega tulp on teatatud ülempiir{"; + tähendab, et lõplik arv pole veel teada" if alam else ""}.</p>
   {arvu_uuendused(juhtumid)}
   {bonney_rida}
 </div>"""
@@ -679,6 +671,22 @@ def too_eesti(A):
 </section>"""
     return f'<div class="g12">{sec_t}</div>', f'<div class="g12">{sec_kv}</div>'
 
+
+
+# Koondajate tegevusala (Kadri 2.12.2026: „värvieristus võiks siin olla ettevõtte valdkonna järgi“). Seire liigitus
+# koondajad.json vaba teksti „sektor“ järgi EMTAK jagude kaupa; rühm, kus on alla kahe ettevõtte, on „muu“ (sisuloogika:
+# igas rühmas vähemalt kaks kirjet). Uus koondaja, mille sektor ei sobi ühegi mustriga, läheb „muu“ alla ega peata ehitust.
+TEGEVUSALAD = [("j", "Info ja side"), ("t", "Tööstus ja energeetika"), ("n", "Tööjõurent"), ("muu", "Muu tegevusala")]
+TEGEVUSALA_KUS = {"j": "info- ja sideettevõtetes", "t": "tööstus- ja energeetikaettevõtetes", "n": "tööjõurendifirmades"}
+TEGEVUSALA_MUSTRID = [("j", r"tarkvara|telekom|\bIT\b"), ("t", r"energeetika|tööstus|masinaehitus|tootmine"),
+                      ("n", r"tööjõurent|personali")]
+
+
+def tegevusala(sektor):
+    for k, m in TEGEVUSALA_MUSTRID:
+        if re.search(m, sektor or "", re.I):
+            return k
+    return "muu"
 
 
 AVATUSE_TASE = ("kõrge", "keskmine", "madal", "teadmata")
@@ -843,15 +851,7 @@ def vabad_ametikohad():
     muut = (kokku - kokku0) / kokku0 * 100
     from komponendid import jarjestuse_muutus, lihtribad, tabel
     bump, bump_gt, bump_tbl = _vabad_jarjestus()
-    # maakonnad: osatähtsus kõigist vabadest ametikohtadest; Harju maakond on jagatud Tallinnaks ja ülejäänud Harjumaaks
-    kv14 = max((r["periood"] for r in R if r["tabel"] == "PAV014"), key=_kv)
-    osa = {r["nimi"]: r["vaartus"] for r in R if r["tabel"] == "PAV014" and r["periood"] == kv14 and r["naitaja"] == "Vabade ametikohtade osatähtsus, %"}
-    maak = sorted(((n, v) for n, v in osa.items() if n not in ("Eesti", "Harju maakond")), key=lambda x: -x[1])
-    read_m = [(LUHI.get(n, n), v, pr(v) + "%") for n, v in maak]
-    g_m = lihtribad(read_m, 80 if maak[0][1] <= 80 else 100, samm=20, uhik="%", fookus=0)
-    teadmata = 100 - osa.get("Eesti", 100)
-    koik_m = {r["nimi"] for r in R if r["tabel"] == "PAV014"} - {"Eesti", "Harju maakond"}
-    puudu = sorted(n.replace(" maakond", "") for n in koik_m - set(osa))
+    # Maakondade joonis „Kus: osa kõigist vabadest ametikohtadest“ on ära (Kadri 2.12.2026).
     uuendatud = R[0]["uuendatud"]
     kokku_v = voetud.get((KOKKU, viimane))
     yks, kaks = alad[0], alad[1]
@@ -871,11 +871,8 @@ def vabad_ametikohad():
   <div class="pn-h"><h2 id="h-vabad-kohad">{h2}</h2></div>
   <p class="ps">Vaba ametikoht on koht, mille täitmiseks tööandja otsib aktiivselt töötajat väljastpoolt (Statistikaameti tööandjate uuring, kvartali keskmine).{v_lause}</p>
   <div class="vk-bump">{bump_gt}{bump}</div>
-  <div class="vk-kus">
-    <div><p class="gt">Kus: osa kõigist vabadest ametikohtadest maakonna järgi, %, {kv14}</p><p class="ps">Harjumaa on jagatud Tallinnaks ja ülejäänud Harjumaaks.{f" {pr(teadmata)}% kohtadest asukohta ei määratud." if teadmata > 0.05 else ""}{" Statistikaamet ei avaldanud seda kvartalit: " + ", ".join(puudu) + "." if puudu else ""}</p>{g_m}</div>
-  </div>
   <details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>
-  {allikarida([("Statistikaamet PAV011 ja PAV014", PAV_URL, f"avaldatud {kp(uuendatud)}")])}
+  {allikarida([("Statistikaamet PAV011", PAV_URL, f"avaldatud {kp(uuendatud)}")])}
 </section>
 </div>"""
 

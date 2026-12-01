@@ -677,6 +677,16 @@ h3.veerg { font-size: 13.5px; }
 .kr-t.t { background: var(--context); }
 .kr-t.ulem { background: transparent; border: 1.5px dashed var(--mark-ctx); box-sizing: border-box; }
 .kr-t.ulem.t { border-color: var(--context-strong); }
+/* Koondajate tegevusala (Kadri 2.12.2026): kolm rühma ja „muu“; värv ei ole ainus tunnus, tegevusala on ka nime all.
+   Märgi kontrast paneeli suhtes vähemalt 3:1 mõlemas teemas. */
+:root { --sk-j: #0f39c2; --sk-t: #b4570a; --sk-n: #0f7a63; --sk-muu: #838ca6; }
+@media (prefers-color-scheme: dark) { :root:not([data-seire-teema]) { --sk-j: #9fb0f5; --sk-t: #f5a04a; --sk-n: #4cc3a5; --sk-muu: #8d8e96; } }
+:root[data-seire-teema="dark"] { --sk-j: #9fb0f5; --sk-t: #f5a04a; --sk-n: #4cc3a5; --sk-muu: #8d8e96; }
+.kr-t.sk-j { background: var(--sk-j); color: var(--sk-j); }
+.kr-t.sk-t { background: var(--sk-t); color: var(--sk-t); }
+.kr-t.sk-n { background: var(--sk-n); color: var(--sk-n); }
+.kr-t.sk-muu { background: var(--sk-muu); color: var(--sk-muu); }
+.kr-t.ulem[class*="sk-"] { background: transparent; border: 1.5px dashed currentColor; }
 .kr-a { font: 700 13.5px var(--font-display); color: var(--ink); white-space: nowrap; }
 .kr-pole { font-size: 12px; color: var(--ink-3); line-height: 14px; }
 .kr-leg { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: var(--ink-2); }
@@ -2342,6 +2352,20 @@ html[data-t] .tbl.tf:not(.koik) td .va-m, html[data-t] .tbl.tf:not(.koik) td .va
 .mv-ci { stroke: var(--mark-ctx); stroke-width: 1; }
 .mv-joon { fill: none; stroke: var(--mark-ctx); stroke-width: 1.5; }
 .mv-p { fill: var(--mark-ctx); } .mv-p.f { fill: var(--mark-signal); }
+/* Kümme kõrgeimat (Kadri 2.12.2026): rida tõstab mudeli joonisel esile; esikoht on alati nähtav */
+.mv-tp { opacity: 0; pointer-events: none; } .mv-tp.on { opacity: 1; }
+.mv-tp circle { fill: var(--surface); stroke: var(--mark-signal); stroke-width: 2.5; }
+.mv-tp text { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.mv-tx.f.on { text-decoration: underline; text-underline-offset: 3px; }
+.mv-top-k { margin-bottom: 20px; } .mv-top-k .gt { margin: 0 0 2px; font-weight: 600; } .mv-top-k .ps { margin: 0 0 8px; font-size: 13.5px; }
+table.mv-top { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.mv-top th, table.mv-top td { padding: 5px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: baseline; }
+table.mv-top thead th { font-size: 13px; color: var(--ink-3); font-weight: 600; }
+table.mv-top td:first-child, table.mv-top thead th:first-child { width: 3.2em; }
+table.mv-top .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.mv-top th[scope="row"] { font-weight: 600; } table.mv-top th small { display: block; font-weight: 400; color: var(--ink-3); font-size: 12.5px; }
+table.mv-top tbody tr { cursor: pointer; } table.mv-top tbody tr:hover, table.mv-top tbody tr.on { background: var(--brand-soft); }
+table.mv-top tbody tr:focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; }
 @media (max-width: 700px) { .mv-lai { display: none; } .mv-kitsas { display: block; } }
 
 /* Ring 7 (1.12.2026): oskuste võrdlus maailmaga, maailma pingerida ja ülesannete ümberjagunemine */

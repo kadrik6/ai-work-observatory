@@ -66,7 +66,6 @@
           "jaotised": [
             "v-kasvavad",
             "too:vabad",
-            "too:portaalid",
             "v-portaalid-muutus",
             "v-alad"
           ],
@@ -74,10 +73,6 @@
             "too:vabad": [
               "Kus on vabu ametikohti?",
               "tegevusalad ja maakonnad, Statistikaamet"
-            ],
-            "too:portaalid": [
-              "Mitu tööpakkumist on portaalides täna?",
-              "CV Keskus, CV.ee ja Töötukassa valdkonna ja asukoha järgi"
             ]
           }
         },
@@ -104,7 +99,7 @@
       "olek": "valmis",
       "kusimus": "Mida on tehisarust, andmetest ja tööst Eestis ja maailmas viimati teatatud ning kas see on tõend või arvamus?",
       "h1": "Tehisaru ja töö uudised Eestist ja maailmast ¦ uudis, uuring ja **arvamus** on eraldi märgitud.",
-      "osad": "Uudised Eestist ja maailmast koos allikatega; samas menüüpunktis tööturg, väidete kontroll ning leht „Kuula ja vaata“ (ettekanded, podcastid, üritused).",
+      "osad": "Uudised Eestist ja maailmast koos allikatega; samas menüüpunktis tööturg, mudelid ja leht „Kuula ja vaata“ (ettekanded, podcastid, üritused).",
       "alamlehed": [
         {
           "fail": "uudised.html",
@@ -118,11 +113,6 @@
           "vaade": "too",
           "fail": "too.html",
           "nimi": "Tööturg"
-        },
-        {
-          "vaade": "kas-tosi",
-          "fail": "kas-see-on-tosi.html",
-          "nimi": "Kas see on tõsi?"
         },
         {
           "fail": "mudelid.html",
@@ -298,38 +288,16 @@
       "teema": "uudised"
     },
     {
-      "id": "kas-tosi",
-      "fail": "kas-see-on-tosi.html",
-      "menuu": "Kas see on tõsi?",
-      "koht": "„Mis muutub?“ all",
+      "id": "lahknevused",
+      "fail": "lahknevused.html",
+      "menuu": null,
+      "koht": "jalus",
       "vanem": "avaleht",
-      "kusimused": "K12, K13",
+      "kusimused": "K13",
       "olek": "valmis",
-      "kusimus": "Kas see väide on tõsi ja kas allikad räägivad sama?",
-      "h1": "Kahes pealkirjas on **IMFi ja Goldman Sachsi „puudutab“ muutunud sõnaks „kaob“**; kaks Eurostati ja Statistikaameti lahknevust on selgitamata.",
-      "osad": "Kaks alamlehte: Väited; Lahknevused ja värskus (lahknevused, värskus ja muutuste logi).",
-      "alamlehed": [
-        {
-          "fail": "kas-see-on-tosi.html",
-          "nimi": "Väited",
-          "jaotised": [
-            "vaited",
-            "stsenaarium"
-          ]
-        },
-        {
-          "fail": "lahknevused.html",
-          "nimi": "Lahknevused ja värskus",
-          "h1": "Kus allikad lahknevad ja kui värsked on numbrid",
-          "lead": "Lahknevused jäävad nähtavale, kuni allikas need selgitab.",
-          "jaotised": [
-            "lahknevused",
-            "varskus"
-          ],
-          "jalus": true
-        }
-      ],
-      "teema": "uudised"
+      "kusimus": "Kas allikad räägivad sama ja kui värsked on numbrid?",
+      "h1": "**Kaks Eurostati ja Statistikaameti lahknevust** on selgitamata ¦ lahknevus jääb nähtavale, kuni allikas selle selgitab.",
+      "osad": "Lahknevused; värskus; mis allikates viimati muutus"
     },
     {
       "id": "kontoritoo",
@@ -367,7 +335,7 @@
       "olek": "valmis",
       "kusimus": "Kui paljud Eesti inimesed tehisaru kasutavad ja kas neil on oskusi?",
       "h1": "Eestis kasutab tehisaru **{inimeste-tehisaru-kasutus|EE|uusim|p1}% 16–74-aastastest**",
-      "osad": "Üks leht: kus on Eesti ELis (kasutus, tööl); kas oskused on olemas (digioskused, ELi siht 80%); kui paljusid takistab oskuste puudus; uuringud, väited, reeglid, allikad.",
+      "osad": "Üks leht: kus on Eesti ELis (kasutus, tööl); kas oskused on olemas (digioskused, ELi siht 80%); kui paljusid takistab oskuste puudus; uuringud, reeglid, allikad.",
       "teema": "kes",
       "plokid_lehele": "kes",
       "ankur": "i-tahvel"
@@ -439,7 +407,7 @@
       "kusimused": "–",
       "olek": "valmis",
       "kusimus": "Mis see sait on, kellele see on ja kust alustada?",
-      "h1": "Tehisaru seire koondab ühte kohta selle, mida **tehisarust teatakse** ¦ ametlikud numbrid, uuringud ja väidete kontroll Eestist ja maailmast.",
+      "h1": "Tehisaru seire koondab ühte kohta selle, mida **tehisarust teatakse** ¦ ametlikud numbrid ja uuringud Eestist ja maailmast.",
       "osad": "Neli lugejat ja kust alustada; teemad koos vastusega; kolm sisuliiki; kuidas sait uueneb; mida sait ei ole"
     },
     {

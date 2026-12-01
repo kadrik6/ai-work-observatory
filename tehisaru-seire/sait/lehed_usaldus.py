@@ -1,4 +1,4 @@
-"""Usalduse vaated ja sisenemine: Kas see on tõsi?, Avaleht, Kuidas lugeda (5.11.2026)."""
+"""Usalduse vaated ja sisenemine: Lahknevused ja värskus, Kuidas lugeda (5.11.2026; leht „Kas see on tõsi?“ on ära 2.12.2026)."""
 import re
 import andmekiht as andmed
 from abi import ARVSONAD, OMASTAV, SEESTYTLEV, a, jaga, kontrolli, link, pea, sonaga
@@ -36,60 +36,22 @@ def _raskus(v):
     return HINNANGUD[v["hinnang"]][0]
 
 
-# ---------------------------------------------------------------- Kas see on tõsi?
+# ---------------------------------------------------------------- Lahknevused ja värskus
 
-PEAMINE_LEID = ("worthynews-2024-imf-40", "247wallst-2025-goldman-300m")
-
-
-def kas_tosi_h1(A):
-    """Pealkiri on konkreetne leid, mitte suhe (Kadri otsus 6.11.2026): väited valis seire ise,
-    suhe „neli kaheksast“ kutsuks üldistama, et pool avalikest väidetest on vale."""
-    ids = {v["id"] for v in A["vaited"]}
-    if not all(i in ids for i in PEAMINE_LEID):
-        raise AndmeViga("Väidete pealkiri räägib IMFi ja Goldman Sachsi pealkirjadest, aga neid väiteid pole enam loendis")
+def lahknevused_h1(A):
+    """Jaluse leht „Lahknevused ja värskus“ (Kadri 2.12.2026: leht „Kas see on tõsi?“ on ära, väidete loend koos sellega)."""
     lahti = sum(1 for l in A["lahknevused"] if l["staatus"] == "selgitamata")
-    return (f"Kahes pealkirjas on **IMFi ja Goldman Sachsi „puudutab“ muutunud sõnaks „kaob“** ¦ "  # B6 28.11.2026: kaks näidet, mitte üldistus
-            f"{ARVSONAD[lahti]} Eurostati ja Statistikaameti lahknevust on selgitamata.")
+    if not lahti:
+        return "**Kõik leitud lahknevused on selgitatud** ¦ siin on ka see, kui värsked on saidi numbrid."
+    return (f"**{ARVSONAD[lahti].capitalize()} Eurostati ja Statistikaameti {'lahknevus' if lahti == 1 else 'lahknevust'}** "
+            f"on selgitamata ¦ lahknevus jääb nähtavale, kuni allikas selle selgitab.")
 
 
-def kas_tosi(A, vaade, vaated=None):
-    import stsenaarium  # siin, mitte faili päises: stsenaarium → teemamall → lehed_usaldus oleks ringimport
-    V = sorted(A["vaited"], key=lambda v: (_raskus(v), v["kuupaev"]))
-    n = len(V)
-    loend = {k: sum(1 for v in V if _raskus(v) == k) for k in RASKUS}
+def lahknevused(A, vaade, vaated=None):
     L = A["lahknevused"]
     lahti = [l for l in L if l["staatus"] == "selgitamata"]
-    kontrolli(vaade, "IMFi ja Goldman Sachsi", f"{ARVSONAD[len(lahti)]} Eurostati ja Statistikaameti lahknevust")
-
-    o_read = [(RASKUS[k][0], loend[k], RASKUS[k][1], e({0: "Lause ütleb midagi muud või rohkem, kui allikas ütles.",
-                                                       1: "Number on õige, aga lausest puudub, keda see kirjeldab, või suurus on ebakindel.",
-                                                       2: "Lause ütleb sama mida allikas."}[k])) for k in RASKUS if loend[k]]
-    kaardid, lisa = [], []
-    for v in V:
-        k = _raskus(v)
-        alg = (f'<p class="alg"><span>Algallikas:</span> {a(v["algallika_url"], v["algallikas"]) if v.get("algallika_url") else e(v["algallikas"])}'
-               f'{": " + e(v["algallikas_utleb"]) if v["algallikas_utleb"] else ""}</p>') if v["algallikas"] else ""
-        # Üks rida väite kohta: hinnang | väide ja kes ütles | õige lause ja „Miks“ klõpsu taga (kaarte ei ole)
-        (kaardid if k == 0 else lisa).append(f"""<li class="vaide {RASKUS[k][1]}">
-  <p class="hinnang"><span class="mark-l {"risk" if k == 0 else ""}">{e(v["hinnang"])}</span><small>{e(RASKUS[k][0].lower())}</small></p>
-  <div><blockquote>{e(v["vaide"])}</blockquote>
-  <p class="kes">{a(v["url"], v["valjaanne"])}, {kp(v["kuupaev"])}</p></div>
-  <div>{f'<p class="oige"><span>Õige lause:</span> {e(v["oige_lause"])}</p>' if v["oige_lause"] else ""}
-  <details><summary>Miks</summary><div>{alg}<p>{e(v["selgitus"])}</p></div></details></div>
-</li>""")
-    sec_v = f"""
-<section class="jaotis" id="vaited" aria-labelledby="h-vaited">
-  <header>
-    <h2 id="h-vaited"><span class="kys">Kas väited peavad paika?</span> Kontrollitud väidetest <b>{ARVSONAD[loend[0]]} ütleb muud kui allikas</b>, {ARVSONAD[loend[1]]} vajab täpsustust</h2>
-    <p class="alam">Seire kontrollis avalikke väiteid, mis tundusid kahtlased, ja võrdles neid algallikaga. See ei näita, kui täpne on meedia keskmiselt. Väide kuulub väljaandele, mitte üksikule ajakirjanikule.</p>
-  </header>
-  <figure aria-labelledby="g-vaited">
-    <figcaption><span class="gt" id="g-vaited">Kontrollitud väited hinnangu järgi, väidete arv</span></figcaption>
-    {osad(o_read, f"{n} väidet")}
-  </figure>
-  <ul class="vaited">{"".join(kaardid)}</ul>
-  {f'<details class="lisa"><summary>Näita veel {len(lisa)} väidet{", mis vajavad täpsustust" if not loend[2] else ""}</summary><ul class="vaited">{"".join(lisa)}</ul></details>' if lisa else ""}
-</section>"""
+    if lahti:
+        kontrolli(vaade, f"Eurostati ja Statistikaameti")
 
     # Lahknevused
     l_kaardid = []
@@ -122,34 +84,11 @@ def kas_tosi(A, vaade, vaated=None):
   <div class="kaks vordne">{"".join(l_kaardid)}</div>
 </section>"""
 
-    from lehed_ulevaade import kpi_pais, kpi_plaat, kpi_riba
-    LNIMI = {"ettevotete-tehisaru-kasutus": "ettevõtted", "tehisaru-oskuse-puudus": "„ei oska“"}
-    n_uud = sum(1 for v in V if v.get("uudisest"))
-    aside = kpi_pais(
-        kpi_plaat("us-muud", "Väide ütleb muud kui allikas", str(loend[0]), f"/ {n} väitest",
-                  {"tekst": f"<b>{loend[1]}</b> vajab täpsustust",
-                   "riba": kpi_riba(loend[0], n, fookus=True)},
-                  "Seire väidete kontroll", fookus=True),
-        kpi_plaat("us-lahk", "Selgitamata lahknevused", str(len(lahti)), "",
-                  {"tekst": "Eurostat vs Statistikaamet: <b>"
-                            + ", ".join(f'{l["kood"]} {LNIMI.get(l["naitaja"], l["naitaja"])}' for l in lahti) + "</b>"},
-                  "Seire allikate võrdlus"),
-        kpi_plaat("us-uudis", "Väited uudistest", str(n_uud), f"/ {n} väitest",
-                  {"tekst": "kontrollitud <b>algallika järgi</b>"},
-                  "Seire uudiste kontroll"),
-    )
-    # Kadri 11.11.2026 (ülesehituse kontroll E): menüüpunkt „Usaldus“ avab selle lehe, seega ütleb lead, mida osa tervikuna näitab
-    # Uus ülesehitus 30.11.2026: leht on „Mis muutub?“ all nimega „Kas see on tõsi?“; lahknevused ja värskus on jaluses
-    lead = (f"Siin on {sonaga(n)} meedias liikunud väidet, igaüks kontrollitud algallika järgi ühel skaalal. "
-            f"Kus Eurostat ja Statistikaamet annavad eri numbri ja kui värsked on numbrid, näitab leht „Lahknevused ja värskus“.")
-    # Usaldus (Kadri 6.11.2026 22:27): väited, lahknevused ja värskus on üks teema kolmel alamlehel
+    lead = "Kui kaks allikat annavad sama asja kohta eri numbri, jääb see siia nähtavale. Lehe lõpus on, kui värsked on saidi numbrid ja mis allikates viimati muutus."
     return jaga(A, vaade, lead, [], [
-        ("vaited", [("vaited", "Väited")], sec_v),
-        # Kadri 1.12.2026: AI 2027 peatükk „Late 2026“ Eesti andmete kõrval; oma jaotis, mitte väidete loendi rida (sait/stsenaarium.py)
-        ("stsenaarium", [("stsenaarium", "AI 2027")], stsenaarium.jaotis(A)),
         ("lahknevused", [("lahknevused", "Lahknevused")], sec_l),
         ("varskus", [("varskus", "Värskus"), ("muutused", "Mis muutus")], varskus_ja_muutused(A, vaated)),
-    ], aside=aside)
+    ])
 
 
 ALLIKA_NIMED = {"ec.europa.eu": "Eurostat", "stat.ee": "Statistikaamet", "scb.se": "SCB (Rootsi)", "statistikbanken.dk": "Danmarks Statistik",
@@ -390,16 +329,14 @@ def kuidas(A, vaade, vaated=None):
     tugevus = {"tugev": "Tugev tõend", "keskmine": "Keskmine tõend", "nork": "Nõrk tõend", "prognoos": "Prognoos"}
     tk = "".join(f'<li><b>{e(tugevus[t])}:</b> {e("; ".join(T["meetodid"][m].split(".")[0].lower() for m in mm))}.</li>'
                  for t, mm in T.get("kindlus", {}).items())
-    hn = "".join(f'<li><b>{e(h)}.</b> {e(t)}</li>' for h, (_, t) in HINNANGUD.items())
     sec_m = f"""
 <section class="jaotis" id="margid" aria-labelledby="h-margid">
   <header>
-    <h2 id="h-margid">Kolm märki näitavad, <b>kui palju numbrit usaldada</b> ¦ kas numbrid on võrreldavad, kui tugev on uuring ja kas väide vastab allikale</h2>
+    <h2 id="h-margid">Kaks märki näitavad, <b>kui palju numbrit usaldada</b> ¦ kas numbrid on võrreldavad ja kui tugev on uuring</h2>
   </header>
-  <div class="kolm">
+  <div class="kaks vordne">
     <div class="plokk"><h3>Võrreldavus</h3><ul class="loend">{kl}</ul></div>
     <div class="plokk"><h3>Uuringu tõend</h3><ul class="loend">{tk}</ul></div>
-    <div class="plokk"><h3>Väite hinnang</h3><ul class="loend">{hn}</ul></div>
   </div>
 </section>"""
 
@@ -473,7 +410,6 @@ def _uuenemine(A):
     from lehed_ulevaade import koondamiste_viimane
     Oo, Ov = A.get("ootel") or {}, A.get("oecd_valvur") or {}
     viim_uuring = max([T.get("kontrollitud", "")] + [u.get("seire_kinnitatud", "") for u in A.get("uuringud", {}).values() if u.get("lisa")])
-    viim_vaide = max([v.get("kuupaev", "") for v in A.get("uudiste_vaited") or []], default="")
     read = [
         ("Uudised Eestist ja maailmast", "ise, kaks korda päevas (7.23 ja 17.53), sh jätkulood; kell 12.53 suured uudised", d(O["viimane_kontroll"]) if O else "—",
          "Mitte midagi. Uudise liigi ja leviku märgib kogumine ise."),
@@ -488,8 +424,6 @@ def _uuenemine(A):
         ("Publikatsioonid (Töö)", "ise, esmaspäeviti (OpenAlex)", d((P or {}).get("meta", {}).get("aeg", "")), "Mitte midagi."),
         ("Uuringute leiud ja kokkuvõtted (Töö)", "otsing ja mustand ise, iga päev; saidile pärast kinnitust", d(viim_uuring),
          f"Mustandi kinnitamine (leid ja arvud allika kokkuvõttest). {_ootab(Oo.get('uuringud'))}"),
-        ("Väited (Mis muutub? › Kas see on tõsi?)", "uudistest ise, kontroll algallika vastu; saidile pärast kinnitust", d(viim_vaide),
-         f"Hinnangu kinnitamine. {_ootab(Oo.get('vaited'))}"),
         ("Lahknevused (jaluses: Lahknevused ja värskus)", "ise, kui allikad annavad sama asja kohta eri numbri", d(A.get("uuendatud", "")),
          "Põhjuse selgitamine allikaga."),
         ("OECD avaliku sektori raport", "uue väljaande otsing ise, iga päev", d(Ov.get("kontrollitud", "")),
@@ -516,8 +450,8 @@ SAIDIST_LUGEJAD = [  # (kes, mida otsib, [(vaate id, lingi tekst, ankur)])
      [("avaleht", "Avaleht", ""), ("uudised", "Uudised", "")]),
     ("Ametnik või otsustaja", "kus Eesti on ELi skaalal, mida riik hangib ja millal määruse nõuded kehtima hakkavad",
      [("avalik-sektor", "Avalik sektor", ""), ("hanked", "Hanked", ""), ("reeglid", "Tehisaru määrus", "")]),
-    ("Ajakirjanik", "kas meedias liikuv väide vastab allikale ja kas allikad räägivad sama",
-     [("kas-tosi", "Kas see on tõsi?", "")]),
+    ("Ajakirjanik", "mis on viimati juhtunud ja kas allikad räägivad sama",
+     [("uudised", "Uudised", ""), ("lahknevused", "Lahknevused ja värskus", "")]),
     ("Uurija või analüütik", "mida uuringud tööturu kohta tegelikult näitavad ja kuidas numbreid võrrelda",
      [("too", "Töö", ""), ("kuidas", "Kuidas lugeda", "")]),
 ]
@@ -537,7 +471,7 @@ def saidist(A, vaade, vaated):
 <div class="pea yks">
   <div class="pea-tekst">
     <h1>{taida(vaade["h1"], A)}</h1>
-    <p class="lead">Sait on mõeldud inimesele, kes tahab kiiresti teada, kui palju tehisaru Eestis kasutatakse, mida see tööle teeb ja kas meedias liikuvad väited peavad paika. Iga number on allika lingiga.</p>
+    <p class="lead">Sait on mõeldud inimesele, kes tahab kiiresti teada, kui palju tehisaru Eestis kasutatakse ja mida see tööle teeb. Iga number on allika lingiga.</p>
   </div>
 </div>
 <section class="jaotis" id="kellele" aria-labelledby="h-kellele">
@@ -552,19 +486,18 @@ def saidist(A, vaade, vaated):
   {tabel(["Teema", "Küsimus", "Vastus praegu"], t_read, numbrid=[], piir=True, pealdis="Saidi teemad")}
 </section>
 <section class="jaotis" id="sisuliigid" aria-labelledby="h-sisuliigid">
-  <header><h2 id="h-sisuliigid">Sisu on kolme liiki ja <b>neid ei segata ühele graafikule</b></h2></header>
-  <div class="kolm">
+  <header><h2 id="h-sisuliigid">Sisu on kahte liiki ja <b>neid ei segata ühele graafikule</b></h2></header>
+  <div class="kaks vordne">
     <div class="plokk"><h3>Mõõdetud</h3><p>Ametlik statistika {n_allikad} allikast: Statistikaamet, Eurostat, OECD, ILO ja teiste riikide statistikaametid. Need numbrid korduvad igal aastal sama küsimustikuga.</p></div>
     <div class="plokk"><h3>Uuring</h3><p>Üksikud uuringud ja raportid. Iga uuringu juures on kirjas, kui tugev on tõend: katse ja registriandmed on tugevamad kui küsitlus või prognoos.</p></div>
-    <div class="plokk"><h3>Väide</h3><p>Meedias ja organisatsioonide tekstides esitatud väited, mis on võrreldud algallikaga. Väide kuulub väljaandele, mitte üksikule ajakirjanikule.</p></div>
   </div>
   <p class="vaikne">Mõõdetud number ja uuringu tulemus kohtuvad sama küsimuse juures, aga mitte samal teljel. Võrreldavuse reeglid: {link(vaated, "kuidas", "Kuidas lugeda", "vorreldavus")}.</p>
 </section>
 <section class="jaotis" id="kuidas-tootab" aria-labelledby="h-kuidas-tootab">
-  <header><h2 id="h-kuidas-tootab">Sait <b>uueneb ise</b> ¦ uued uuringud ja väited lähevad lehele alles pärast inimese kinnitust</h2></header>
+  <header><h2 id="h-kuidas-tootab">Sait <b>uueneb ise</b> ¦ uued uuringud ja ettekanded lähevad lehele alles pärast inimese kinnitust</h2></header>
   <ul class="loend">
     <li>Statistika, uudised, koondamised, tööpakkumised ja hanked tulevad allikatest automaatselt. Mis ja kui tihti uueneb: {link(vaated, "kuidas", "Mis uueneb ise", "uuendused")}.</li>
-    <li>Kui kaks allikat annavad sama asja kohta eri numbri, jääb lahknevus nähtavale ja seda ei peideta: {link(vaated, "kas-tosi", "Lahknevused ja värskus", "lahknevused")}.</li>
+    <li>Kui kaks allikat annavad sama asja kohta eri numbri, jääb lahknevus nähtavale ja seda ei peideta: {link(vaated, "lahknevused", "Lahknevused ja värskus", "lahknevused")}.</li>
     <li>Tehisaru- ja andmehanked märgistab keelemudel; märgistust on võrreldud käsitsi pimeülevaatusega ja tulemus on hangete lehel.</li>
   </ul>
 </section>

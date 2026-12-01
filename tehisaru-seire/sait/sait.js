@@ -916,3 +916,30 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 })();
+
+/* Mudelid: kümne kõrgeima tabel tõstab mudeli joonisel esile (Kadri 2.12.2026). Hiir, klaviatuur ja puudutus; klõps
+   jätab valiku alles, et telefonis saaks seda vaadata. */
+(function () {
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('table.mv-top').forEach(function (t) {
+      var sec = t.closest('section') || document, kinni = null;
+      function nayta(k, on) {
+        sec.querySelectorAll('[data-mv="' + k + '"]').forEach(function (el) { el.classList.toggle('on', on); });
+      }
+      t.querySelectorAll('tbody tr[data-mv]').forEach(function (r) {
+        var k = r.getAttribute('data-mv');
+        r.addEventListener('mouseenter', function () { nayta(k, true); });
+        r.addEventListener('mouseleave', function () { if (kinni !== k) nayta(k, false); });
+        r.addEventListener('focus', function () { nayta(k, true); });
+        r.addEventListener('blur', function () { if (kinni !== k) nayta(k, false); });
+        function vali() {
+          if (kinni !== null && kinni !== k) nayta(kinni, false);
+          kinni = kinni === k ? null : k;
+          nayta(k, kinni === k || r.matches(':hover'));
+        }
+        r.addEventListener('click', vali);
+        r.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); vali(); } });
+      });
+    });
+  });
+})();

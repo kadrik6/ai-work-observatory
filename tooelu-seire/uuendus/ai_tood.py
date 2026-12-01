@@ -257,21 +257,15 @@ OSKUSED = [
     ("Turundustööriistad (Google Ads, Analytics, SEO)", "disain ja turundus", re.compile(r"google ads|google analytics|\bga4\b|\bseo\b|meta ads|facebook ads", re.I)),
     ("CAD", "tehnika", re.compile(r"autocad|solidworks|\bcad\b|revit|archicad", re.I)),
     ("Keevitus", "tehnika", re.compile(r"keevit|\bwelding\b|\bwelder", re.I)),
-    # Keeled. Töötukassa vahendatud kuulutus ütleb keelenõude koodiga („ET, kõne: B2, kiri: B2, kohustuslik“), mitte
-    # sõnaga; ilma koodita jäi suurem osa keelenõudeid lugemata (leitud 1.12.2026: 30.11 kuulutustes eesti keel
-    # sõnaga 533, koodiga 1 523 kuulutuses).
-    ("Eesti keel", "keeled", re.compile(r"(?i:eesti kee|\bestonian\b)|\bET, kõne")),
-    ("Inglise keel", "keeled", re.compile(r"(?i:inglise kee|\benglish\b)|\bEN, kõne")),
-    ("Vene keel", "keeled", re.compile(r"(?i:vene kee|\brussian\b)|\bRU, kõne")),
-    ("Soome keel", "keeled", re.compile(r"(?i:soome kee|\bfinnish\b)|\bFI, kõne")),
+    # Keeled ja juhiluba ei ole nimestikus (Kadri 2.12.2026: „Eemalda igalt poolt keelele ja juhilubadele viitavad
+    # andmed, need on täiesti ebarelevantsed“). Ülejäänud ridade arvud ei muutu, seega nimestiku versioon jääb samaks.
     # Üldoskused (Kadri 1.12.2026 kaardil „Lisa kõik leitud“): eraldi rühm, sest need on peaaegu igas valdkonnas ega
-    # ole tööriist. Sait näitab neid keelte kõrval, mitte oskuste ja tööriistade järjestuses.
+    # ole tööriist. Sait näitab neid eraldi, mitte oskuste ja tööriistade järjestuses.
     ("Suhtlemisoskus", "üldoskused", re.compile(r"suhtlemisosk|suhtlusosk|suhtleja|communication skills|communicator", re.I)),
     ("Meeskonnatöö", "üldoskused", re.compile(r"meeskonnatöö|meeskonnamängija|team ?work|team ?player", re.I)),
     ("Klienditeenindus", "üldoskused", re.compile(r"klienditeenind|customer service", re.I)),
     ("Arvutioskus", "üldoskused", re.compile(r"arvutiosk|arvuti ?kasutamise|arvutikasutus|computer skills|computer literacy", re.I)),
     ("Analüüsioskus", "üldoskused", re.compile(r"analüüsiosk|analüüsivõime|analüütili(ne|st|se) mõtlemi|analytical (skills|thinking|mindset)", re.I)),
-    ("Juhiluba", "muu", re.compile(r"juhilu|b[- ]kategooria|driving licen|driver'?s licen", re.I)),
 ]
 
 
@@ -292,8 +286,10 @@ def _tooandjad(vv):
 
 
 # Nimestiku versioon läheb iga päeva reale kaasa: kui märksõnad muutuvad, ei ole arvud eelmise versiooniga võrreldavad.
-# 1 (võtit pole) = esimene nimestik 1.12.2026; 2 = eesti keel, keelekoodid, üldoskused ja neli uut oskust (Kadri 1.12.2026).
+# 1 (võtit pole) = esimene nimestik 1.12.2026; 2 = üldoskused ja neli uut oskust (Kadri 1.12.2026). Keeled ja juhiluba
+# võeti 2.12.2026 välja; see ei muuda teiste ridade arve, seega versioon jääb 2.
 NIMESTIK = 2
+EEMALDATUD = ("Eesti keel", "Inglise keel", "Vene keel", "Soome keel", "Juhiluba")
 
 
 def _oskuste_read(vv):
@@ -318,7 +314,8 @@ def oskused(koik, kaart, kuupaev, vana_ajalugu=()):
                 continue
             valdkonniti.append({"nimi": n, "kuulutusi": a, "loetavaid": len(vv), "tooandjaid": _tooandjad(vv),
                                 "oskused": [r for r in _oskuste_read(vv) if r["kuulutusi"]]})
-    ajalugu = [a for a in vana_ajalugu if a.get("kuupaev") != kuupaev]
+    # Varasemate päevade keelte ja juhiloa arvud võetakse ka ajaloost välja (Kadri 2.12.2026).
+    ajalugu = [{k: v for k, v in a.items() if k not in EEMALDATUD} for a in vana_ajalugu if a.get("kuupaev") != kuupaev]
     ajalugu.append({"kuupaev": kuupaev, "nimestik": NIMESTIK, "kuulutusi": len(koik), "loetavaid": len(loetav),
                     **{r["nimi"]: r["kuulutusi"] for r in kokku}})
     return {
@@ -329,9 +326,7 @@ def oskused(koik, kaart, kuupaev, vana_ajalugu=()):
         "oskused": kokku, "valdkonniti": valdkonniti, "ajalugu": ajalugu[-400:],
         "markus": "Märksõnapõhine loendus pealkirjast ja kuulutuse tekstist, käsitsi kontrollimata. Nimestik on seire "
                   "koostatud ega ole täielik: oskus, mida nimestikus pole, jääb lugemata. Tööandjate arv on nimega "
-                  "tööandjad; Töötukassa vahendatud kuulutustes CV.ee tööandjat ei nimeta. Inglise keeles kirjutatud "
-                  "kuulutus ei pruugi inglise keelt eraldi nimetada. Keelte real loeb ka Töötukassa vahendatud kuulutuse "
-                  "keelenõude kood (nt „ET, kõne: B2“). Rühm „üldoskused“ (suhtlemisoskus, meeskonnatöö jt) on eraldi: "
+                  "tööandjad; Töötukassa vahendatud kuulutustes CV.ee tööandjat ei nimeta. Rühm „üldoskused“ (suhtlemisoskus, meeskonnatöö jt) on eraldi: "
                   "see on sageli töö kirjeldus, mitte nõue.",
     }
 

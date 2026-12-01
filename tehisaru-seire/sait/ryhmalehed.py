@@ -236,7 +236,7 @@ def kontoritoo(A, vaade, vaated):
     <details><summary>Näita andmetabelit ja selgitust</summary><div>
       {_pohjuste_tabel(yn, pohj, f"Tehisaru mittekasutamise põhjused, hõivatud, {yn - 1} ja {yn}, % kõigist hõivatutest")}
       <p class="alam">Küsiti internetikasutajatelt, kes tehisaru ei kasutanud.{kattub} Eurostati tabeli arvud on teised ja
-        lahknevus on selgitamata, seepärast neid kahte allikat ei võrrelda ({link(vaated, "kas-tosi", "lahknevused", "lahknevused")}).</p></div></details>
+        lahknevus on selgitamata, seepärast neid kahte allikat ei võrrelda ({link(vaated, "lahknevused", "lahknevused", "lahknevused")}).</p></div></details>
   </figure>
   <p class="ps">Tööandja pool: {link(vaated, "ettevotted", "milleks ettevõtted tehisaru kasutavad ja mis neid takistab", "milleks")} ning
     {link(vaated, "ettevotted", "mida firmad töötajatele lubavad", "ligipaas")}. Tehisaru töökuulutustes ja tööriistad: <a href="voimalus-samas-ametis.html">Samas ametis edasi</a>.</p>

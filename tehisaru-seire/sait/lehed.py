@@ -56,7 +56,7 @@ def _kasutus(A, pais=True):
          f'(<a href="{e(piirang["url"])}">Eurostat, {e(kp(piirang["kuupaev"]))}</a>). Suund on kindel, aga osa tõusust tuleb sellest.'),
         ("Lahknevus", "risk",
          f'Sama {y}. aasta küsitluse kohta annab Statistikaamet {pr(sa25["vaartus"])}% '
-         f'(<a href="{e(sa25["url"])}">IT149</a>) ja Eurostat {pr(ee["vaartus"])}%. Põhjus on {e(lahk["staatus"])}. <a href="kas-see-on-tosi.html#lahknevused">Kõik lahknevused</a>.'),
+         f'(<a href="{e(sa25["url"])}">IT149</a>) ja Eurostat {pr(ee["vaartus"])}%. Põhjus on {e(lahk["staatus"])}. <a href="lahknevused.html#lahknevused">Kõik lahknevused</a>.'),
         ("Väide", "risk",
          f'Statistikaameti uudis ütles, et kasutus kasvas aastaga 1,5 korda. Suurus on ebakindel, sest 2025 ja 2026 '
          f'on eri klassifikaatoriga (<a href="{e(vaide["url"])}">Statistikaamet, {e(kp(vaide["kuupaev"]))}</a>).'),
@@ -778,7 +778,7 @@ def ettevotted(A, vaade, vaated=None):
         ("ligipaas", "Mida firmad töötajatele lubavad?", f"{len(S)} otsust ja põhjused", _ligipaas(A)),
         ("kasu", "Kas tehisaru tõstab tootlikkust?", "katsed, Eesti ja OECD uuringud", sec_kasu),
         ("voimekus", "Kas ettevõtetel on võimekust kasvada?", "digi, teadus- ja arendustöö, soovitused", voimekus),
-        ("lopp", "Allikad ja viited", f"{len(allikad)} allikat · viide väidetele ja reeglitele",
+        ("lopp", "Allikad ja viited", f"{len(allikad)} allikat · viide reeglitele",
          tm.teema_lopp("", t_viited, t_allikad)),
     ])
     # Kleepuvas reas on üks link küsimuse kohta; kokkupandud plokk avaneb, kui ankur on selle sees (sait.js avaAnkur).
@@ -803,7 +803,7 @@ def saidikaart(A, vaade, vaated):
     for v in vaated:
         if v.get("plokid_lehele"):  # ei ole oma leht: plokid on teise vaate lehel ja see on kirjas selle vaate real
             continue
-        nimi = v["menuu"] or {"avaleht": "Avaleht", "saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart"}[v["id"]]
+        nimi = v["menuu"] or {"avaleht": "Avaleht", "saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart", "lahknevused": "Lahknevused ja värskus"}[v["id"]]
         link = f'<a href="{v["fail"]}">{e(nimi)}</a>' if v["olek"] == "valmis" else e(nimi)
         if v.get("alamlehed") and v["olek"] == "valmis":
             link += "<small>alamlehed: " + ", ".join(f'<a href="{s["fail"]}">{e(s["nimi"])}</a>' for s in v["alamlehed"]) + "</small>"
@@ -832,6 +832,6 @@ import voimalus as _v  # noqa: E402
 import ryhmalehed as _r  # noqa: E402
 
 EHITAJAD = {"avaleht": _o.avaleht, "inimesed": _t.inimesed, "ettevotted": ettevotted, "too": _t.too,
-            "avalik-sektor": _t.avalik_sektor, "reeglid": _t.reeglid, "kas-tosi": _u.kas_tosi, "kuidas": _u.kuidas, "saidist": _u.saidist,
+            "avalik-sektor": _t.avalik_sektor, "reeglid": _t.reeglid, "lahknevused": _u.lahknevused, "kuidas": _u.kuidas, "saidist": _u.saidist,
             "hanked": _n.hanked, "uudised": _n.uudised, "kes": _k.kes, "voimalus": _v.voimalus,
             "kontoritoo": _r.kontoritoo, "oppijad": _r.oppijad}

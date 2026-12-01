@@ -3,7 +3,7 @@
 1. Ettevõtete tahvel „Kasutab või saab ka kasu?“: kasutus on mõõdetud, kasu kohta Statistikaameti tabelis näitajat ei ole.
 2. Leht „Mudelid“: METR-i ajahorisont (CC BY 4.0, ei uuene alates 8.09.2026) ja Epoch AI koondindeks (CC BY, laetakse iga päev);
    Artificial Analysisele ainult link, ühtki numbrit.
-3. Lehe „Kas see on tõsi?“ jaotis „AI 2027“: stsenaariumi laused Eesti andmete kõrval, hinnanguta ja uute numbriteta.
+3. AI 2027 jaotis oli lehel „Kas see on tõsi?“; Kadri 2.12.2026 võttis lehe ära ja jaotise koos sellega.
 """
 import copy
 import datetime
@@ -23,7 +23,6 @@ import kasu_rida  # noqa: E402
 import lae_it_naitajad  # noqa: E402
 import lae_mudelid  # noqa: E402
 import mudelid  # noqa: E402
-import stsenaarium  # noqa: E402
 import too_tahvel  # noqa: E402
 from komponendid import AndmeViga  # noqa: E402
 
@@ -234,7 +233,7 @@ def test_mudelite_leht_utleb_allika_litsentsi_ja_et_metr_enam_ei_uuene(A, sait):
     # iga joonis on kahes laiuses ja mõlema juures on andmetabel; lai tabel ütleb, kuidas ta telefonis ära mahub
     for osa, n in ((m, len(K["mud"])), (k, len(K["rek"]))):
         assert osa.count('class="mv-lai"') == 1 and osa.count('class="mv-kitsas"') == 1 and osa.count("<svg") == 2
-        assert osa.count("<tr>") - 1 == n and 'class="tbl tf ' in osa
+        assert osa.split("Näita andmetabelit")[1].count("<tr>") - 1 == n and 'class="tbl tf ' in osa
     # mõlemad mõõdavad katset, mitte töökohta
     assert tekst(m).count("Mida see ei näita") == 1 and tekst(k).count("Mida see ei näita") == 1
     # Artificial Analysis: ainult link, ühtki numbrit (kasutustingimused ei luba kopeerida)
@@ -258,57 +257,8 @@ def test_andmete_toovoog_laeb_ja_salvestab_uued_failid():
 
 # ------------------------------------------------------------------ 3. AI 2027 Eesti andmete kõrval
 
-def test_stsenaarium_on_oma_jaotis_mitte_vaidete_loendi_rida(A, sait):
-    h = sait["kas-see-on-tosi.html"]
-    assert h.index('id="vaited"') < h.index('id="stsenaarium"') and 'id="stsenaarium"' not in sait["lahknevused.html"]
-    assert not any("2027" in json.dumps(v, ensure_ascii=False) and "AI 2027" in json.dumps(v, ensure_ascii=False) for v in A["vaited"])
-    s = jaotis(h, "stsenaarium")
-    pea = tekst(s.split("</header>")[0])
-    assert "on stsenaarium, mitte mõõtmine" in pea and "Ükski rida ei näita, et põhjus on tehisaru" in pea and "USA-s" in pea
-    assert lingib(s, stsenaarium.URL, "AI 2027") and stsenaarium.PEATYKK in pea
-    R = read(s)
-    assert len(R) == 4 and all(k.startswith("„") and k.endswith("“") for k, _, _, _ in R)
-    for k, sona, arv, r in R:
-        # iga rida ütleb stsenaariumi lause algkeeles ja lingib lehele, kust number tuleb; hinnangut „tõsi“ või „vale“ ei ole
-        assert 'Stsenaariumis: <span lang="en">„' in r, k
-        leht, ank = re.search(r'class="vt-ava"><a href="([a-z0-9-]+\.html)#([a-z0-9-]+)"', r).groups()
-        assert f'id="{ank}"' in sait[leht], (k, leht, ank)
-        assert not re.search(r"\b(tõsi|vale|õige)\b", tekst(sona).lower()), sona
-    assert "pole mõju näha" not in tekst(s) and "tasub " not in tekst(s).lower()
 
-
-def test_stsenaariumi_numbrid_on_samad_mis_oma_lehel(A, sait):
-    R = {k: (s, a, r) for k, s, a, r in read(jaotis(sait["kas-see-on-tosi.html"], "stsenaarium"))}
-    too = {k: (s, a) for k, s, a, _ in read(jaotis(sait["too.html"], "tahvel"))}
-    assert R["„Tehisaru on hakanud töökohti võtma“"][:2] == too["Kas koondatakse tehisaru tõttu?"]
-    K = A["ai_kuulutused"]
-    assert R["„…aga on loonud ka uusi“"][1] == str(K["ruhmad"]["ai_amet"]["arv"])
-    assert "Kuulutus ei ole loodud töökoht" in R["„…aga on loonud ka uusi“"][2]
-    alg = R["„Algajate tarkvaraarendajate tööturg on segaduses“"]
-    assert alg[0] == "Algajaid Eesti statistika eraldi ei näita" and "vanust ega tööstaaži seal ei ole" in alg[2]
-    assert "Eesti kohta need midagi ei ütle" in alg[2] and alg[2].count("retsenseerimata") == 2
-    O = K["oskused"]
-    ai = next(r for r in O["oskused"] if r["nimi"] == "Tehisaru")
-    osk = R["„Tehisaruoskus on CV-s kõige tähtsam oskus“"]
-    assert f'{ai["kuulutusi"]} kuulutust' in tekst(osk[2]) and "ainult seire nimestiku piires" in osk[2]
-
-
-def test_stsenaariumi_read_muutuvad_andmetega_voi_peatavad_ehituse(A):
-    D = too_tahvel.Andmed(A)
-    B = copy.deepcopy(A)
-    for r in B["ai_kuulutused"]["oskused"]["oskused"]:
-        if r["nimi"] == "SQL":
-            r["kuulutusi"] = B["ai_kuulutused"]["oskused"]["loetavaid"] - 1
-    assert stsenaarium._oskus(B)["sona"].startswith("Ei ole ") and stsenaarium._oskus(A)["sona"].startswith("Esimene ")
-    B = copy.deepcopy(A)
-    B["ai_kuulutused"]["ruhmad"]["ai_amet"]["arv"] = 0
-    with pytest.raises(AndmeViga, match="kuulutusi on 0"):
-        stsenaarium._uued(B)
-    B = copy.deepcopy(A)
-    B["uuringud"]["canaries2026"]["leid"] = "Uus versioon ei leia vahet."
-    with pytest.raises(AndmeViga, match="canaries2026"):
-        stsenaarium._algajad(B, D)
-    B = copy.deepcopy(A)
-    B["ai_kuulutused"].pop("oskused")
-    with pytest.raises(AndmeViga, match="oskuste loendust"):
-        stsenaarium._oskus(B)
+def test_ai_2027_jaotis_on_lehega_koos_ara(sait):
+    """Kadri 2.12.2026: leht „Kas see on tõsi?“ on ära ja AI 2027 jaotis koos sellega."""
+    assert "kas-see-on-tosi.html" not in sait or "Leht on kolinud" in sait["kas-see-on-tosi.html"]
+    assert not any('id="stsenaarium"' in h for h in sait.values())
