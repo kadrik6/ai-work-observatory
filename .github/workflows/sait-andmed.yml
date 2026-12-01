@@ -39,6 +39,7 @@ jobs:
           python sait/lae_ee_kvartal.py || echo "HOIATUS ametirühmade hõive jäi eelmise seisuga"
           python sait/lae_reg_tootud.py || echo "HOIATUS registreeritud töötud jäid eelmise seisuga"
           python sait/lae_ettevotlus.py || echo "HOIATUS ettevõtluse andmed jäid eelmise seisuga"
+          python sait/lae_e_residentsus.py || echo "HOIATUS e-residentsuse andmelaud jäi eelmise seisuga"
           python sait/lae_ryhmad.py || echo "HOIATUS rühmade kaupa kasutus jäi eelmise seisuga"
           python sait/lae_ametid.py || echo "HOIATUS ametirühmade aastaread jäid eelmise seisuga"
           python sait/lae_valdkonnad.py || echo "HOIATUS tööportaalide valdkondade päevarida jäi lisamata"
@@ -67,7 +68,7 @@ jobs:
                   tehisaru-seire/sait/sisu/ee-hoive-ametid-aastad.csv \
                   tehisaru-seire/sait/sisu/toopakkumised-valdkonnad.csv \
                   tehisaru-seire/sait/sisu/reg-tootud-kuud.csv tehisaru-seire/sait/sisu/tabelite-uuendused.csv \
-                  tehisaru-seire/sait/sisu/ettevotlus.json \
+                  tehisaru-seire/sait/sisu/ettevotlus.json tehisaru-seire/sait/sisu/e-residentsus.json \
                   tehisaru-seire/sait/sisu/it-naitajad.json tehisaru-seire/sait/sisu/mudelite-voimekus.json
           if git diff --cached --quiet; then echo "Uusi numbreid pole"; exit 0; fi
           python turvakontroll/kontrolli.py

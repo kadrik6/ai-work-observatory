@@ -156,6 +156,64 @@ def test_ai_tood_loeb_oskusi_ainult_loetava_tekstiga_kuulutustest(tmp_path):
 
 
 
+def test_ai_tood_loeb_maailma_tooriistade_nimesid_ja_peab_tooandjaid_meeles(tmp_path):
+    """Kadri 1.12.2026 21:44 „jah“: kuulutustest loetakse ka maailma pingerea tööriistanimesid. Tööandja nimi „Bolt“ ei ole
+    tööriist Bolt.new, „Codex Alimentarius“ ei ole OpenAI Codex ja „Llama Index“ ei ole Meta mudel. Tööandjad kogunevad:
+    kes on tööriista kord nimetanud, jääb loendisse esimese nägemise kuupäevaga; nimestiku muutus alustab uuesti."""
+    pikk = " Pakume huvitavat tööd, arenguvõimalusi, sõbralikku meeskonda ja paindlikku tööaega." * 3
+    tk = "Töötukassa vahendatud pakkumised"
+    k = [{"id": 1, "positionTitle": "Arendaja", "employerName": "Bolt", "categories": [10],
+          "positionContent": "Kasutame iga päev Claude Code'i, Cursor, n8n ja LangChain. We also build on Llama Index." + pikk},
+         {"id": 2, "positionTitle": "Kvaliteedijuht", "employerName": "Toidutööstus", "categories": [3],
+          "positionContent": "Järgime HACCP ja Codex Alimentarius nõudeid. Lovable team ootab sind." + pikk},
+         {"id": 3, "positionTitle": "Assistent", "employerName": tk, "categories": [3], "positionContent": "Abiks on ChatGPT kasutamise oskus." + pikk},
+         {"id": 4, "positionTitle": "Arendaja", "employerName": "Pildifirma", "categories": [10], "positionContent": "Claude ja Cursor, vaata pilti."},
+         {"id": 5, "positionTitle": "Turundaja", "employerName": "Agentuur", "categories": [3], "positionContent": "Automatiseerime Zapier ja make.com abil; ChatGPT on igapäevane." + pikk}]
+    env = dict(os.environ, UUDISED=str(tmp_path))
+    kaivita = lambda kk: subprocess.run([sys.executable, "-I", str(UUENDUS / "ai_tood.py"), str(_tulemus(tmp_path, kk, len(kk)))],  # noqa: E731
+                                        env=env, capture_output=True, text=True)
+    r = kaivita(k)
+    assert r.returncode == 0, r.stderr
+    valjund = tmp_path / "ai_tookuulutused.json"
+    d = json.loads(valjund.read_text())
+    M = d["maailma_tooriistad"]
+    rida = {t["nimi"]: t for g in M["ryhmad"] for t in g["tooriistad"]}
+    assert len(rida) == 54 and len(M["ryhmad"]) == 8 and M["nimestik"] == 1
+    assert (M["loetavaid"], M["loetavate_tooandjaid"], M["it_loetavaid"]) == (4, 3, 1)  # pildina kuulutus ei ole jagajas
+    for nimi in ("Claude Code", "Anthropic (Claude)", "Cursor", "n8n", "LangChain", "LlamaIndex"):
+        assert (rida[nimi]["kuulutusi"], rida[nimi]["tooandjaid"], rida[nimi]["it_tooandjaid"]) == (1, 1, 1), nimi
+        assert M["nahtud"][nimi] == {"Bolt": M["kuupaev"]}
+    for nimi in ("Bolt.new", "OpenAI Codex", "Meta (Llama)", "Lovable"):
+        assert rida[nimi]["kuulutusi"] == 0 and M["nahtud"][nimi] == {}, nimi
+    assert (rida["OpenAI (ChatGPT)"]["kuulutusi"], rida["OpenAI (ChatGPT)"]["tooandjaid"]) == (2, 1)  # Töötukassa ei ole tööandja
+    assert M["nahtud"]["OpenAI (ChatGPT)"] == {"Agentuur": M["kuupaev"]}
+    assert rida["Zapier"]["it_tooandjaid"] == 0 and rida["Make"]["tooandjaid"] == 1  # loetakse ka väljaspool IT-valdkonda
+    assert M["algus"] == M["kuupaev"] and M["ajalugu"][-1]["tooandjaid"]["Cursor"] == 1
+    assert "positionContent" not in json.dumps(d) and "sõbralikku meeskonda" not in json.dumps(d, ensure_ascii=False)  # teksti ei salvestata
+
+    # varasem päev on failis: varem nähtud tööandja jääb alles oma kuupäevaga ja täna nähtu kuupäeva üle ei kirjutata
+    M["algus"] = "2026-11-01"
+    M["nahtud"]["Cursor"] = {"Bolt": "2026-11-01", "Vana Firma": "2026-11-01"}
+    M["ajalugu"] = [{"kuupaev": "2026-11-01", "loetavaid": 9, "tooandjaid": {"Cursor": 2}}]
+    d["maailma_tooriistad"] = M
+    valjund.write_text(json.dumps(d, ensure_ascii=False))
+    assert kaivita(k).returncode == 0
+    M2 = json.loads(valjund.read_text())["maailma_tooriistad"]
+    rida2 = {t["nimi"]: t for g in M2["ryhmad"] for t in g["tooriistad"]}
+    assert M2["algus"] == "2026-11-01" and M2["nahtud"]["Cursor"] == {"Bolt": "2026-11-01", "Vana Firma": "2026-11-01"}
+    assert (rida2["Cursor"]["tooandjaid"], rida2["Cursor"]["tooandjaid_kokku"]) == (1, 2)
+    assert [a["kuupaev"] for a in M2["ajalugu"]] == ["2026-11-01", M2["kuupaev"]]  # sama päeva rida ei kordu
+    assert all(t["tooandjaid"] <= t["tooandjaid_kokku"] for t in rida2.values())
+
+    # nimestiku muutus: kogunenud arvud ei ole võrreldavad, loendus algab uuesti
+    d2 = json.loads(valjund.read_text())
+    d2["maailma_tooriistad"]["nimestik"] = 0
+    valjund.write_text(json.dumps(d2, ensure_ascii=False))
+    assert kaivita(k).returncode == 0
+    M3 = json.loads(valjund.read_text())["maailma_tooriistad"]
+    assert M3["algus"] == M3["kuupaev"] and M3["nahtud"]["Cursor"] == {"Bolt": M3["kuupaev"]} and len(M3["ajalugu"]) == 1
+
+
 def test_ai_tood_loeb_keelenoude_koodi_ja_uldoskused_eraldi_ruhmas(tmp_path):
     """1.12.2026 (Kadri kaardil „Lisa kõik leitud“): nimestikus on eesti keel, viis üldoskust eraldi rühmas ning MS Office,
     automatiseerimine, keevitus ja ERP. Töötukassa vahendatud kuulutuse keelenõue on kood („ET, kõne: B2“), mitte sõna."""

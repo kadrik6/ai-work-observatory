@@ -3,6 +3,8 @@
 
 Kirjutab sisu/ettevotlus.json:
   tt217   Statistikaamet TT217 (tööjõu-uuring, aasta): ettevõtjad palgatöötajateta ja palgatöötajatega, tuhat ja % hõivatutest
+  tt2170  Statistikaamet TT2170 (tööjõu-uuring, kvartal): üksikettevõtjad ja hõivatud, tuhat. Värske signaal aasta sees
+          (ring 6, 1.12.2026): aastatabel TT217 näitab viimasena lõppenud aastat
   sbs     Eurostat sbs_sc_ovw: hõivatud ettevõtte suurusklassi järgi (EE, EL, FI, LV, LT)
   teine   Eurostat lfsa_e2gps ja lfsa_egaps: palgatöötajad, kelle teine töö on ettevõtja, tuhat, ja kõik hõivatud
   er033   Statistikaamet ER033: registreeritud uued ettevõtted kvartalis (kokku, info ja side, programmeerimine)
@@ -71,6 +73,15 @@ def lae():
     T["tt217"] = {"uuendatud": u, "url": "https://andmed.stat.ee/et/stat/sotsiaalelu__tooturg__heivatud__aastastatistika/TT217.PX",
                   "aastad": {k: a[k] for k in sorted(a) if "SELF_NS_pc" in a[k]}}
 
+    r, u = sa("sotsiaalelu/tooturg/heivatud/luhiajastatistika/TT2170.px",
+              {"Näitaja": ["EMP_NR"], "Tööalane seisund": ["SELF_NS", "EMP"], "Vaatlusperiood": "*"})
+    k = {}
+    for x in r:
+        if x["Vaatlusperiood"] >= "2023Q1":
+            k.setdefault(x["Vaatlusperiood"], {})[x["Tööalane seisund"]] = x["v"]
+    T["tt2170"] = {"uuendatud": u, "url": "https://andmed.stat.ee/et/stat/sotsiaalelu__tooturg__heivatud__luhiajastatistika/TT2170.px",
+                   "kvartalid": {q: k[q] for q in sorted(k) if "SELF_NS" in k[q] and "EMP" in k[q]}}
+
     r, u = es("sbs_sc_ovw?geo=EE&geo=EU27_2020&geo=FI&geo=LV&geo=LT&indic_sbs=EMP_NR&nace_r2=B-S_X_O_S94&format=JSON&lang=EN")
     s = {}
     for x in r:
@@ -114,6 +125,8 @@ def kontroll(T):
         raise ValueError("TT217: ettevõtjate aastarida on lühike")
     if len([k for k in T["er033"]["kvartalid"] if k[:4] == max(T["er033"]["kvartalid"])[:4]]) < 1:
         raise ValueError("ER033: kvartaleid pole")
+    if len(T["tt2170"]["kvartalid"]) < 8:
+        raise ValueError("TT2170: kvartalirida on lühike")
     if "EE" not in T["sbs"]["riigid"] or "EU27_2020" not in T["sbs"]["riigid"]:
         raise ValueError("sbs_sc_ovw: Eesti või EL puudub")
 

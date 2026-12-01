@@ -336,6 +336,118 @@ def oskused(koik, kaart, kuupaev, vana_ajalugu=()):
     }
 
 
+# Maailma tööriistade pingerea nimed Eesti kuulutustes (Kadri 1.12.2026 21:44 „jah“: seire oskuste katselehe paneel F,
+# rühmad ja nimed Stack Overflow Developer Survey 2026 järgi; lisaks vektorandmebaasid, mida see küsitlus ei küsinud).
+# Loeb kõiki loetava tekstiga kuulutusi (mitte ainult IT), sest automatiseerimise ja no-code tööriistu küsitakse ka
+# turunduses ja kontoritöös. Tööriista nimi on kuulutuses harv, seega peetakse ka kogunevat tööandjate nimekirja:
+# tööandja ja kuupäev, millal ta tööriista esimest korda nimetas (ainult avalik info).
+MAAILMA_NIMESTIK = 1  # 1 = esimene nimekiri 2.12.2026
+I = re.I
+MAAILMA_TOORIISTAD = [
+    ("Mudelipakkujad", [
+        ("Anthropic (Claude)", re.compile(r"\bclaude\b|\banthropic\b", I)),
+        ("OpenAI (ChatGPT)", re.compile(r"chatgpt|\bopenai\b|\bgpt-?(3|4|5|4o)\b", I)),
+        ("Google (Gemini)", re.compile(r"\bgemini\b|vertex ai", I)),
+        ("DeepSeek", re.compile(r"\bdeepseek\b", I)),
+        ("Mistral", re.compile(r"\bmistral\b", I)),
+        ("Meta (Llama)", re.compile(r"\bllama ?[234]?\b(?!\s*index)", I)),
+        ("Qwen", re.compile(r"\bqwen\b", I))]),
+    ("Koodiagendid", [
+        ("Claude Code", re.compile(r"claude code", I)),
+        ("GitHub Copilot", re.compile(r"github copilot", I)),
+        ("OpenAI Codex", re.compile(r"\bcodex\b(?! alimentarius)", I)),  # Codex Alimentarius on toiduohutuse standard
+        ("Cursor", re.compile(r"\bcursor (ai|ide|editor)\b|\bcursor\b(?= *[,/)]| +(and|or|ja|või|ning)\b)", I)),
+        ("Windsurf", re.compile(r"\bwindsurf (ide|editor)\b|\bwindsurf\b(?= *[,/)])", I)),
+        ("Google Antigravity", re.compile(r"\bantigravity\b", I))]),
+    ("Agendiraamistikud", [
+        ("LangChain", re.compile(r"\blangchain\b", I)),
+        ("LangGraph", re.compile(r"\blanggraph\b", I)),
+        ("LlamaIndex", re.compile(r"\bllama ?index\b", I)),
+        ("OpenAI Agents SDK", re.compile(r"agents sdk", I)),
+        ("Google ADK", re.compile(r"google adk|agent development kit", I)),
+        ("CrewAI", re.compile(r"\bcrew ?ai\b", I)),
+        ("AutoGen", re.compile(r"\bautogen\b", I)),
+        ("Semantic Kernel", re.compile(r"semantic kernel", I)),
+        ("Pydantic AI", re.compile(r"pydantic ?ai\b", I)),
+        ("DSPy", re.compile(r"\bdspy\b", I)),
+        ("Vercel AI SDK", re.compile(r"vercel ai sdk", I))]),
+    ("Töövoogude automatiseerimine", [
+        ("Make", re.compile(r"\bmake\.com\b|\bMake \(Integromat\)|integromat", I)),
+        ("n8n", re.compile(r"\bn8n\b", I)),
+        ("Zapier", re.compile(r"\bzapier\b", I)),
+        ("Power Automate", re.compile(r"power automate", I)),
+        ("Temporal", re.compile(r"temporal\.io|temporal workflow", I))]),
+    ("Jälgimine ja hindamine", [
+        ("Sentry", re.compile(r"\bsentry\b", I)),
+        ("LangSmith", re.compile(r"\blangsmith\b", I)),
+        ("MLflow", re.compile(r"\bmlflow\b", I)),
+        ("Langfuse", re.compile(r"\blangfuse\b", I)),
+        ("Datadog", re.compile(r"\bdatadog\b", I)),
+        ("Weights & Biases", re.compile(r"weights ?(&|and) ?biases|\bwandb\b", I)),
+        ("Promptfoo", re.compile(r"\bpromptfoo\b", I)),
+        ("Ragas", re.compile(r"\bragas\b", I))]),
+    ("No-code ja AI-ehitajad", [
+        ("Lovable", re.compile(r"lovable\.(dev|app)|(?<![.!?] )(?<!^)\bLovable\b(?! (team|people|colleagues|kollektiiv))")),
+        ("Replit", re.compile(r"\breplit\b", I)),
+        ("v0", re.compile(r"\bv0\.dev\b|\bv0\b(?= by vercel)", I)),
+        ("Bolt.new", re.compile(r"\bbolt\.new\b", I)),
+        ("Base44", re.compile(r"\bbase44\b", I)),
+        ("Langflow", re.compile(r"\blangflow\b", I)),
+        ("Flowise", re.compile(r"\bflowise\b", I))]),
+    ("Agendi mälu", [
+        ("Mem0", re.compile(r"\bmem0\b", I)),
+        ("Letta", re.compile(r"\bletta\b", I)),
+        ("LangMem", re.compile(r"\blangmem\b", I))]),
+    ("Vektorandmebaasid", [
+        ("pgvector", re.compile(r"\bpgvector\b", I)),
+        ("Pinecone", re.compile(r"\bpinecone\b", I)),
+        ("Qdrant", re.compile(r"\bqdrant\b", I)),
+        ("Weaviate", re.compile(r"\bweaviate\b", I)),
+        ("Milvus", re.compile(r"\bmilvus\b", I)),
+        ("Chroma", re.compile(r"\bchroma ?db\b|\bchroma\b(?= *[,/)])", I)),
+        ("FAISS", re.compile(r"\bfaiss\b", I))]),
+]
+
+
+def maailma_tooriistad(koik, kuupaev, vana=None):
+    """Mitu tööandjat nimetab paneeli F tööriista: täna ja kokku alates loenduse algusest. Ainult loetava tekstiga
+    kuulutused; tööandja on nimega tööandja (Töötukassa vahendatud kuulutustes tööandjat ei nimetata)."""
+    vana = vana or {}
+    if vana.get("nimestik") != MAAILMA_NIMESTIK:
+        vana = {}  # nimekiri muutus: kogunenud arvud pole võrreldavad, alustatakse uuesti
+    nahtud = {k: dict(v) for k, v in (vana.get("nahtud") or {}).items()}
+    loetav = [v for v in koik if _loetav(v)]
+    it = [v for v in loetav if IT_ID in (v.get("categories") or [])]
+    ryhmad, paev = [], {}
+    for ryhm, nimed in MAAILMA_TOORIISTAD:
+        read = []
+        for nimi, rx in nimed:
+            leitud = [v for v in loetav if rx.search(_kuulutuse_tekst(v))]
+            firmad = {(v.get("employerName") or "").strip() for v in leitud} - {"", TK_VAHENDAJA}
+            n = nahtud.setdefault(nimi, {})
+            for fi in firmad:
+                n.setdefault(fi, kuupaev)
+            read.append({"nimi": nimi, "kuulutusi": len(leitud), "tooandjaid": len(firmad),
+                         "it_tooandjaid": _tooandjad([v for v in leitud if v in it]),
+                         "tooandjaid_kokku": len(n)})
+            paev[nimi] = len(firmad)
+        ryhmad.append({"ryhm": ryhm, "tooriistad": read})
+    ajalugu = [a for a in vana.get("ajalugu", []) if a.get("kuupaev") != kuupaev]
+    ajalugu.append({"kuupaev": kuupaev, "loetavaid": len(loetav), "tooandjaid": paev})
+    return {
+        "nimestik": MAAILMA_NIMESTIK, "kuupaev": kuupaev,
+        "algus": vana.get("algus") or kuupaev,
+        "loetavaid": len(loetav), "loetavate_tooandjaid": _tooandjad(loetav),
+        "it_loetavaid": len(it), "it_loetavate_tooandjaid": _tooandjad(it),
+        "ryhmad": ryhmad, "nahtud": {k: dict(sorted(v.items())) for k, v in sorted(nahtud.items())},
+        "ajalugu": ajalugu[-400:],
+        "markus": "Rühmad ja nimed: Stack Overflow Developer Survey 2026 (seire oskuste katselehe paneel F) ning "
+                  "vektorandmebaasid. Loetakse kõiki loetava tekstiga CV.ee kuulutusi märksõnade järgi; käsitsi ei "
+                  "kontrollitud. Näitab, mida tööandjad kuulutuses nimetavad, mitte mida arendajad kasutavad. "
+                  "tooandjaid_kokku = nimega tööandjad, kes on tööriista nimetanud loenduse algusest saadik.",
+    }
+
+
 def main(failid):
     koik, kokku = loe(failid)
     vana = json.load(open(VALJUND, encoding="utf-8")) if VALJUND.exists() else {}
@@ -415,6 +527,10 @@ def main(failid):
         out["oskused"] = oskused(koik, kaart, tana.isoformat(), vana.get("oskused", {}).get("ajalugu", []))
     except Exception as e:  # noqa: BLE001
         print(f"AI_TOOD: oskuste loendus ebaõnnestus ({e}); võti oskused jääb välja")
+    try:
+        out["maailma_tooriistad"] = maailma_tooriistad(koik, tana.isoformat(), vana.get("maailma_tooriistad"))
+    except Exception as e:  # noqa: BLE001
+        print(f"AI_TOOD: maailma tööriistade loendus ebaõnnestus ({e}); võti maailma_tooriistad jääb välja")
     VALJUND.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     print(len(koik), kokku, {g: out["ruhmad"][g]["arv"] for g in out["ruhmad"]})
 
