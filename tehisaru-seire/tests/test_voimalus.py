@@ -87,8 +87,8 @@ def test_laenamise_vead_peatavad_ehituse():
 def test_iga_laenatud_plokk_on_saidil_uhes_kohas(sait):
     vaated = ehita.lae_vaated()
     laenud = abi.laenud([v for v in vaated if v["olek"] == "valmis"])
-    assert {"too:ai-tood", "too:kiirus", "too:vabad", "too:portaalid", "too:ettevotlus"} <= laenud
-    for ankur, leht in (("ai-kuulutused", SAMAS), ("ulesanded", SAMAS), ("vabad-kohad", TEINE), ("toopakkumised", TEINE), ("ettevotlus", OMA)):
+    assert {"too:ai-tood", "too:kiirus", "too:vabad", "too:ettevotlus"} <= laenud and "too:portaalid" not in laenud
+    for ankur, leht in (("ai-kuulutused", SAMAS), ("ulesanded", SAMAS), ("vabad-kohad", TEINE), ("ettevotlus", OMA)):
         kus = [f for f, h in sait.items() if f.endswith(".html") and f'id="{ankur}"' in h]
         assert kus == [leht], (ankur, kus)
 
@@ -143,7 +143,7 @@ def test_pealkirjade_numbrid_tulevad_andmetest(A, sait):
     else:
         V = kasvavad.oskuste_vastus(O)
         assert h1(sait[YLD]).startswith(f"Jälgitud oskustest on kuulutustes ees {V['esimene']}")
-        assert f"seire loeb {V['n']} oskust ja tööriista ning eraldi {V['eraldi']}" in juht(sait[YLD])
+        assert f"seire loeb {V['n']} oskust ja tööriista" + (f" ning eraldi {V['eraldi']}" if V['eraldi'] else ".") in juht(sait[YLD])
         assert h1(sait[SAMAS]) == kasvavad.oskuste_pealkiri(V).replace("**", "")
         assert V["n"] == sum(r["ruhm"] not in kasvavad.YLDISED for r in O["oskused"]) and str(V["n"]) in h1(sait[SAMAS])
     # 30.11.2026: suuna „Teine amet“ pealkiri ütleb, mis ametirühm kasvas; vabad ametikohad on juhtlõigus

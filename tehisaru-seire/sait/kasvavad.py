@@ -70,7 +70,7 @@ def _vaike(s):
     return s[:1].lower() + s[1:]
 
 
-VAIKE_OSKUS = ("Eesti keel", "Inglise keel", "Vene keel", "Soome keel", "Juhiluba", "Tehisaru", "Projektijuhtimine",
+VAIKE_OSKUS = ("Tehisaru", "Projektijuhtimine",
                "Andmeanalüüs", "Raamatupidamistarkvara", "Pilveteenused", "Turundustööriistad", "Automatiseerimine",
                "Keevitus", "Suhtlemisoskus", "Meeskonnatöö", "Klienditeenindus", "Arvutioskus", "Analüüsioskus")
 
@@ -400,19 +400,25 @@ def oskused(A):
     for r in O["oskused"]:
         if r["kuulutusi"] > O["loetavaid"]:
             raise AndmeViga(f"Oskused kuulutustes: oskust „{r['nimi']}“ nimetab rohkem kuulutusi, kui on loetavaid")
-    return O
+    ilma = lambda rr: [r for r in rr if r.get("ruhm") not in VALJA and r["nimi"] not in VALJA_NIMED]  # noqa: E731
+    return {**O, "oskused": ilma(O["oskused"]),
+            "valdkonniti": [{**f, "oskused": ilma(f["oskused"])} for f in O.get("valdkonniti", [])]}
 
 
-# Keeled, juhiluba ja üldoskused on peaaegu igas valdkonnas ees; vastuse lause räägib oskustest ja tööriistadest.
-# Rühm „üldoskused“ (suhtlemisoskus, meeskonnatöö jt) lisandus 1.12.2026 (Kadri kaardil „Lisa kõik leitud“); sait töötab
-# ka koguja varasema väljundiga, kus seda rühma ei ole.
-YLDISED = ("keeled", "muu", "üldoskused")
+# Keeled ja juhiluba ei ole saidil (Kadri 2.12.2026: „Eemalda igalt poolt keelele ja juhilubadele viitavad andmed, need on
+# täiesti ebarelevantsed“). Sait jätab need read välja ka siis, kui koguja vanem väljund neid veel sisaldab.
+VALJA = ("keeled", "muu")
+VALJA_NIMED = ("Eesti keel", "Inglise keel", "Vene keel", "Soome keel", "Juhiluba")
+# Üldoskused on peaaegu igas valdkonnas ees; vastuse lause räägib oskustest ja tööriistadest. Rühm „üldoskused“
+# (suhtlemisoskus, meeskonnatöö jt) lisandus 1.12.2026 (Kadri kaardil „Lisa kõik leitud“); sait töötab ka koguja varasema
+# väljundiga, kus seda rühma ei ole.
+YLDISED = ("üldoskused",)
 
 
 def _eraldi(O):
-    """Mida seire loeb oskustest ja tööriistadest eraldi: (osastav, nimetav), nt („keeli ja juhiluba“, „keeled ja juhiluba“)."""
+    """Mida seire loeb oskustest ja tööriistadest eraldi: (osastav, nimetav) või ("", ""), kui koguja üldoskusi veel ei loe."""
     on = any(r.get("ruhm") == "üldoskused" for r in O["oskused"])
-    return ("keeli, üldoskusi ja juhiluba", "keeled, üldoskused ja juhiluba") if on else ("keeli ja juhiluba", "keeled ja juhiluba")
+    return ("üldoskusi", "üldoskused") if on else ("", "")
 
 
 def _tipp(read, n, ilma=()):
@@ -424,24 +430,23 @@ def _ja(nimed):
 
 
 def oskuste_vastus(O):
-    """Vastuse lause: keeled ja juhiluba eraldi, sest need on ees peaaegu igas valdkonnas ega ütle, mida juurde õppida.
+    """Vastuse lause: üldoskused eraldi, sest need on ees peaaegu igas valdkonnas ega ütle, mida juurde õppida.
 
-    Lause ütleb, mitme jälgitud oskuse seast järjestus on (1.12.2026). Nimestik ei ole täielik: eesti keelt ja üldoskusi
-    (suhtlemisoskus, meeskonnatöö) seire ei loe, seega „sagedasemad“ kehtib ainult nimestiku piires, mitte kõigi oskuste kohta."""
+    Lause ütleb, mitme jälgitud oskuse seast järjestus on (1.12.2026). Nimestik ei ole täielik: kõiki oskusi seire ei loe, seega „sagedasemad“ kehtib ainult nimestiku piires, mitte kõigi oskuste kohta."""
     koik = _tipp(O["oskused"], 3, YLDISED)
     if len(koik) < 3:
-        raise AndmeViga("Oskused kuulutustes: alla kolme oskuse peale keelte ja juhiloa; kirjuta vastuse lause ümber")
+        raise AndmeViga("Oskused kuulutustes: alla kolme oskuse peale üldoskuste; kirjuta vastuse lause ümber")
     uld = _tipp([r for r in O["oskused"] if r.get("ruhm") in YLDISED], 1)
     it = next((f for f in O.get("valdkonniti", []) if f["nimi"] == "Infotehnoloogia"), None)
     it_tipp = _tipp(it["oskused"], 3, YLDISED) if it else []
-    n = sum(r.get("ruhm") not in YLDISED for r in O["oskused"])  # nimestiku oskused ja tööriistad ilma keelte ja juhiloata
+    n = sum(r.get("ruhm") not in YLDISED for r in O["oskused"])  # nimestiku oskused ja tööriistad ilma üldoskusteta
     pea = _ja([_oskus(r["nimi"]) for r in koik])
     lause = f"{n} jälgitud oskusest on sagedasemad {pea}"
     if len(it_tipp) == 3:
         lause += f"; IT-kuulutustes {_ja([_oskus(r['nimi']) for r in it_tipp])}"
     eraldi, eraldi_nim = _eraldi(O)
     return {"koik": koik, "it": it, "it_tipp": it_tipp, "uld": uld, "lause": lause, "pea": pea, "n": n,
-            "eraldi": eraldi, "eraldi_nim": eraldi_nim, "uldoskused": eraldi != "keeli ja juhiluba",
+            "eraldi": eraldi, "eraldi_nim": eraldi_nim, "uldoskused": bool(eraldi),
             "esimene": _oskus(koik[0]["nimi"]), "kuulutustes": f"Kuulutustes on {n} jälgitud oskusest sagedasemad"}
 
 
@@ -462,7 +467,7 @@ def sec_oskused(A):
         return ""
     V = oskuste_vastus(O)
     n = O["loetavaid"]
-    # Kaks joonist (1.12.2026): oskused ja tööriistad on vastus küsimusele „mida õppida“; keeled, üldoskused ja juhiluba
+    # Kaks joonist (1.12.2026): oskused ja tööriistad on vastus küsimusele „mida õppida“; üldoskused
     # on eraldi, sest need on ees peaaegu igas valdkonnas ja ühel skaalal jääksid tööriistade tulbad nähtamatuks.
     tipud = _tipp(O["oskused"], 10, YLDISED)
     yldised = _tipp([r for r in O["oskused"] if r.get("ruhm") in YLDISED], 10)
@@ -487,7 +492,7 @@ def sec_oskused(A):
   </figure>""" if yldised else ""
 
     def osa(f):
-        """Kui suur osa valdkonna loetavatest kuulutustest nimetab selle valdkonna sagedasemat oskust (peale keelte ja juhiloa)."""
+        """Kui suur osa valdkonna loetavatest kuulutustest nimetab selle valdkonna sagedasemat oskust (peale üldoskuste)."""
         t = _tipp(f["oskused"], 1, YLDISED)
         return t[0]["kuulutusi"] / f["loetavaid"] if t and f["loetavaid"] else 0
 
@@ -499,12 +504,14 @@ def sec_oskused(A):
         t = _tipp(mitu, OSKUSI_REAS, YLDISED)
         uld = _tipp([r for r in mitu if r.get("ruhm") in YLDISED], 4 if V["uldoskused"] else 3)
         return (f'<tr><th scope="row">{e(f["nimi"])}<br><small>{_arvt(f["loetavaid"])} loetavat kuulutust {_arvt(f["kuulutusi"])}-st</small></th>'
-                f'<td>{loend(t) if t else "nimestiku oskusi ei nimetata"}</td><td>{loend(uld) if uld else "–"}</td></tr>')
+                f'<td>{loend(t) if t else "nimestiku oskusi ei nimetata"}</td>'
+                + (f'<td>{loend(uld) if uld else "–"}</td>' if V["uldoskused"] else "") + "</tr>")
 
     ees, taga = vald[:12], vald[12:]
-    tabel_ = lambda rr, cap: (f'{tbl_div("1:9em -3")}<table class="tabel"><caption class="peidus">{cap}</caption>'  # noqa: E731
+    veerg3 = f'<th scope="col">{e(V["eraldi_nim"][:1].upper() + V["eraldi_nim"][1:])}</th>' if V["uldoskused"] else ""
+    tabel_ = lambda rr, cap: (f'{tbl_div("1:9em -3" if veerg3 else "1:9em")}<table class="tabel"><caption class="peidus">{cap}</caption>'  # noqa: E731
                               f'<thead><tr><th scope="col">Valdkond</th><th scope="col">Oskused ja tööriistad (kuulutuste arv)</th>'
-                              f'<th scope="col">{e(V["eraldi_nim"][0].upper() + V["eraldi_nim"][1:])}</th></tr></thead>'
+                              f'{veerg3}</tr></thead>'
                               f'<tbody>{"".join(rida(f) for f in rr)}</tbody></table></div>')
     yks = ""
     if V["it_tipp"] and V["it_tipp"][0].get("tooandjaid"):
@@ -516,7 +523,7 @@ def sec_oskused(A):
     return f"""
 <section class="jaotis" id="oskused" aria-labelledby="h-oskused">
   <header><h2 id="h-oskused">{tm.kys("Mis oskusi kuulutused küsivad?", e(V["lause"]))}</h2>
-  <p class="alam">CV.ee, {kp(O["kuupaev"])}. Jagaja on {_arvt(n)} kuulutust, mille teksti saab lugeda; ülejäänud {_arvt(O["kuulutusi"] - n)} on enamasti pildina ja nende nõudeid seire ei näe. Üks kuulutus võib nimetada mitut oskust, seega ridu ei liideta. Seire loeb {V["n"]} oskust ja tööriista ning eraldi {V["eraldi"]}{"" if V["uldoskused"] else "; eesti keelt ja üldoskusi, nagu suhtlemisoskus ja meeskonnatöö, nende seas ei ole"}.</p></header>
+  <p class="alam">CV.ee, {kp(O["kuupaev"])}. Jagaja on {_arvt(n)} kuulutust, mille teksti saab lugeda; ülejäänud {_arvt(O["kuulutusi"] - n)} on enamasti pildina ja nende nõudeid seire ei näe. Üks kuulutus võib nimetada mitut oskust, seega ridu ei liideta. Seire loeb {V["n"]} oskust ja tööriista{" ning eraldi " + V["eraldi"] if V["uldoskused"] else "; üldoskusi, nagu suhtlemisoskus ja meeskonnatöö, nende seas ei ole"}.</p></header>
   <figure aria-labelledby="g-oskused">
     <figcaption><span class="gt" id="g-oskused">Oskused ja tööriistad: {len(tipud)} enim nimetatut {V["n"]} jälgitu seast, % loetava tekstiga kuulutustest, CV.ee, {kp(O["kuupaev"])}</span>
       <span class="gs">Sulgudes kuulutuste arv. Jagaja: {_arvt(n)} kuulutust.</span></figcaption>
@@ -524,12 +531,12 @@ def sec_oskused(A):
     <p class="peidus">{kirjeldus(tipud)}.</p>
   </figure>{joonis_yld}
   <h3>Mis oskusi nimetab iga valdkond?</h3>
-  <p class="alam">Iga valdkonna kuni viis sagedasemat oskust, mida nimetab vähemalt {MITMES_KUULUTUSES[OSKUS_VALDKONNAS]} kuulutust; {V["eraldi_nim"]} on eraldi veerus, sest need on ees peaaegu igal pool. Üleval on valdkonnad, kus kõige suurem osa kuulutustest nimetab valdkonna sagedasemat oskust. Valdkond on CV.ee enda liigitus; mitme valdkonnaga kuulutus on iga valdkonna all. Näidatud on valdkonnad, kus loetavaid kuulutusi on vähemalt {O.get("valdkonna_miinimum", 25)}.</p>
+  <p class="alam">Iga valdkonna kuni viis sagedasemat oskust, mida nimetab vähemalt {MITMES_KUULUTUSES[OSKUS_VALDKONNAS]} kuulutust{"; " + V["eraldi_nim"] + " on eraldi veerus, sest need on ees peaaegu igal pool" if V["uldoskused"] else ""}. Üleval on valdkonnad, kus kõige suurem osa kuulutustest nimetab valdkonna sagedasemat oskust. Valdkond on CV.ee enda liigitus; mitme valdkonnaga kuulutus on iga valdkonna all. Näidatud on valdkonnad, kus loetavaid kuulutusi on vähemalt {O.get("valdkonna_miinimum", 25)}.</p>
   {tabel_(ees, "Oskused kuulutustes valdkonna järgi")}
   {veel}
   <ul class="kmt-piir">
-    <li><b>Loendus on märksõna järgi.</b> Seire nimestikus on {V["n"]} oskust ja tööriista, lisaks {V["eraldi_nim"]}. Oskus, mida nimestikus pole, jääb lugemata, seega kehtib järjestus ainult nimestiku piires. Käsitsi ei ole kuulutusi kontrollitud.</li>
-    <li><b>Nimetamine ei ole nõue.</b> Kuulutus võib oskust nimetada kohustusena, soovina või ettevõtte tutvustuses. Tehisaru real on sees ka kuulutused, kus tehisaru on ainult tööandja üldises lauses. Inglise keeles kirjutatud kuulutus ei pruugi inglise keelt eraldi nimetada.{" Üldoskus, näiteks klienditeenindus, on kuulutuses sageli töö kirjeldus, mitte nõue. Keelte real on sees ka Töötukassa vahendatud kuulutuste keelenõue, mis on kirjas koodina (näiteks „ET, kõne: B2“)." if V["uldoskused"] else ""}</li>{yks}
+    <li><b>Loendus on märksõna järgi.</b> Seire nimestikus on {V["n"]} oskust ja tööriista{", lisaks " + V["eraldi_nim"] if V["uldoskused"] else ""}. Oskus, mida nimestikus pole, jääb lugemata, seega kehtib järjestus ainult nimestiku piires. Käsitsi ei ole kuulutusi kontrollitud.</li>
+    <li><b>Nimetamine ei ole nõue.</b> Kuulutus võib oskust nimetada kohustusena, soovina või ettevõtte tutvustuses. Tehisaru real on sees ka kuulutused, kus tehisaru on ainult tööandja üldises lauses.{" Üldoskus, näiteks klienditeenindus, on kuulutuses sageli töö kirjeldus, mitte nõue." if V["uldoskused"] else ""}</li>{yks}
     <li><b>Üks portaal, üks päev.</b> Kuulutused näitavad, mida tööandjad praegu otsivad, mitte seda, mis oskused aasta pärast loevad. Loendus algas {kp(loenduse_algus(O))}; muutust saab näidata, kui rida on pikem.</li>
   </ul>
   {allikarida([("CV.ee avalik otsing", "https://www.cv.ee/et/search", "kõik kuulutused, " + kp(O["kuupaev"]))])}
@@ -545,7 +552,7 @@ def oskuste_rida(A, leht=""):
     return dict(kys="Mis oskusi kuulutused küsivad?", ank="oskused", leht=leht, ava="Ava oskused valdkonna järgi",
                 sona=_ja([x["nimi"] if i == 0 else _oskus(x["nimi"]) for i, x in enumerate(V["koik"])]),
                 arv=f'{pr(r["kuulutusi"] / O["loetavaid"] * 100)}%',
-                all=f'{_oskus(r["nimi"])}: {r["kuulutusi"]} kuulutust {_arvt(O["loetavaid"])}-st, mille teksti saab lugeda; {V["eraldi_nim"]} on eraldi',
+                all=f'{_oskus(r["nimi"])}: {r["kuulutusi"]} kuulutust {_arvt(O["loetavaid"])}-st, mille teksti saab lugeda' + (f'; {V["eraldi_nim"]} on eraldi' if V["uldoskused"] else ""),
                 pilt="",
                 mrk=(f"{V['lause']}. Loendus on märksõna järgi seire koostatud nimestikust ja käsitsi kontrollimata; "
                      "nimetamine ei tähenda alati nõuet."),

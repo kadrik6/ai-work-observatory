@@ -139,9 +139,9 @@ def test_ai_tood_loeb_oskusi_ainult_loetava_tekstiga_kuulutustest(tmp_path):
     arv = {x["nimi"]: (x["kuulutusi"], x["tooandjaid"]) for x in O["oskused"]}
     assert arv["Excel"] == (2, 1)  # kuulutused 1 ja 3; „excellent“ ei loe ja Töötukassa ei ole tööandja
     assert arv["SQL"] == (1, 1) and arv["Python"] == (1, 1) and arv["Tehisaru"] == (1, 1)
-    assert arv["Inglise keel"][0] == 1 and arv["Juhiluba"][0] == 1
+    assert not {"Inglise keel", "Eesti keel", "Vene keel", "Soome keel", "Juhiluba"} & set(arv)  # Kadri 2.12.2026: ei loeta
     assert all(x["kuulutusi"] <= O["loetavaid"] for x in O["oskused"])
-    assert {x["ruhm"] for x in O["oskused"]} >= {"keeled", "muu", "andmed", "tehisaru", "üldoskused"}
+    assert {x["ruhm"] for x in O["oskused"]} >= {"andmed", "tehisaru", "üldoskused"}
     assert O["ajalugu"][-1]["loetavaid"] == 4
     # rühma lugeja samast hulgast mis jagaja
     assert d["ruhmad"]["ai_oskus"]["arv"] == 1 and d["ruhmad"]["ai_oskus"]["tekstiga"] == 1
@@ -231,12 +231,25 @@ def test_ai_tood_loeb_keelenoude_koodi_ja_uldoskused_eraldi_ruhmas(tmp_path):
     O = json.loads((tmp_path / "ai_tookuulutused.json").read_text())["oskused"]
     arv = {x["nimi"]: x["kuulutusi"] for x in O["oskused"]}
     ruhm = {x["nimi"]: x["ruhm"] for x in O["oskused"]}
-    assert arv["Eesti keel"] == 2 and arv["Vene keel"] == 1 and arv["Inglise keel"] == 0  # kood ja sõna; „PET“ ei ole keelekood
+    assert not {"keeled", "muu"} & set(ruhm.values())  # keeli ja juhiluba ei loeta (Kadri 2.12.2026)
     assert O["nimestik"] == 2 and O["ajalugu"][-1]["nimestik"] == 2  # aegrea murdekoht: vana nimestiku arvudega ei võrrelda
     assert (arv["Suhtlemisoskus"], arv["Meeskonnatöö"], arv["Klienditeenindus"], arv["Arvutioskus"], arv["Analüüsioskus"]) == (1, 1, 1, 1, 1)
     assert (arv["MS Office"], arv["ERP"], arv["Keevitus"]) == (1, 1, 1)
     assert arv["Automatiseerimine"] == 1  # „tööstusautomaatika“ on teine eriala ega loe
     assert {n for n, g in ruhm.items() if g == "üldoskused"} == {"Suhtlemisoskus", "Meeskonnatöö", "Klienditeenindus", "Arvutioskus", "Analüüsioskus"}
-    assert ruhm["Eesti keel"] == "keeled" and ruhm["MS Office"] == ruhm["ERP"] == "äritarkvara" and ruhm["Keevitus"] == "tehnika"
-    assert len(O["oskused"]) == 41 and len(arv) == 41  # 31 oskust ja tööriista, 4 keelt, 5 üldoskust, juhiluba
-    assert O["ajalugu"][-1]["Eesti keel"] == 2 and "üldoskused" in O["markus"]
+    assert ruhm["MS Office"] == ruhm["ERP"] == "äritarkvara" and ruhm["Keevitus"] == "tehnika"
+    assert len(O["oskused"]) == 36 and len(arv) == 36  # 31 oskust ja tööriista, 5 üldoskust
+    assert "Eesti keel" not in O["ajalugu"][-1] and "üldoskused" in O["markus"] and "keel" not in O["markus"]
+
+
+def test_oskuste_ajaloost_kaovad_keeled_ja_juhiluba():
+    """Kadri 2.12.2026: keeli ja juhiluba ei loeta; ka varasemate päevade arvud võetakse ajaloost välja."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("ai_tood_ajalugu", UUENDUS / "ai_tood.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    vana = [{"kuupaev": "2026-12-01", "nimestik": 2, "loetavaid": 10, "Eesti keel": 7, "Juhiluba": 2, "Tehisaru": 1}]
+    O = m.oskused([{"id": 1, "positionTitle": "Analüütik", "employerName": "A", "positionContent": "SQL " + "x" * 400}],
+                  {}, "2026-12-02", vana)
+    assert O["ajalugu"][0] == {"kuupaev": "2026-12-01", "nimestik": 2, "loetavaid": 10, "Tehisaru": 1}
+    assert not set(m.EEMALDATUD) & {r["nimi"] for r in O["oskused"]}

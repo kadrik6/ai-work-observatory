@@ -11,7 +11,7 @@ import datetime
 import math
 
 from andmekiht import AndmeViga
-from komponendid import e, faktid, kp, pr, tabel
+from komponendid import e, faktid, kp, pr, tabel, tbl_div
 
 KUU_PAEVI = 365.25 / 12
 X_ALGUS = datetime.date(2023, 1, 1)
@@ -19,6 +19,9 @@ PIIRID_MIN = [(1, "1 min"), (10, "10 min"), (60, "1 tund"), (480, "8 tundi")]   
 Y_MIN, Y_MAX = 1.5, 9000   # ülemine piir jätab viimase mudeli sildile ruumi
 KUUD_SEES = ["jaanuaris", "veebruaris", "märtsis", "aprillis", "mais", "juunis", "juulis", "augustis", "septembris",
              "oktoobris", "novembris", "detsembris"]
+
+
+TOP_N = 10
 
 
 def paev(iso):
@@ -70,6 +73,9 @@ def kokkuvote(D):
         kuid=k["hinnang"] / KUU_PAEVI, kuid_alumine=k["alumine"] / KUU_PAEVI, kuid_ulemine=k["ulemine"] / KUU_PAEVI, alates=k["alates"],
         ebakindel=M["ebakindel_alates_min"], yle_piiri=viimane["min"] > M["ebakindel_alates_min"],
         parast=parast, nyyd=nyyd, kasv=nyyd["eci"] - a1["eci"], kasv_enne=a1["eci"] - a2["eci"],
+        # Kadri 2.12.2026: kümme kõrgeimat joonise kõrval. Kõigi mudelite kümme tuleb laadijast (lae_mudelid.korgeimad);
+        # kuni seda failis pole, on tabelis kümme kõrgeimat rekordit ja pealdis ütleb seda.
+        top=(E.get("korgeimad") or sorted(rek, key=lambda r: (-r["eci"], r["ilmus"]))[:TOP_N]), top_koik=bool(E.get("korgeimad")),
         esimene_yle=lambda piir: next((m for m in mud if m["min"] >= piir), None))
 
 
@@ -156,8 +162,19 @@ def eci_svg(K, W, kitsas):
         out.append(f'<circle class="mv-p{" f" if f else ""}" cx="{X(paev(r["ilmus"])):.1f}" cy="{Y(r["eci"]):.1f}" r="{5 if f else 3}">'
                    f'<title>{e(r["nimi"])}, {kp(r["ilmus"])}: {pr(r["eci"], 0)}</title></circle>')
     n = K["nyyd"]
-    out.append(f'<text class="mv-tx f" x="{X(paev(n["ilmus"])) - 9:.1f}" y="{Y(n["eci"]) - 9:.1f}" text-anchor="end">'
+    sama = lambda a, b: a["nimi"] == b["nimi"] and a["ilmus"] == b["ilmus"]  # noqa: E731
+    juht = next((i for i, t in enumerate(K["top"]) if sama(t, n)), None)
+    dmv = f' data-mv="{juht}"' if juht is not None else ""
+    out.append(f'<text class="mv-tx f"{dmv} x="{X(paev(n["ilmus"])) - 9:.1f}" y="{Y(n["eci"]) - 9:.1f}" text-anchor="end">'
                f'{e(n["nimi"])}, {pr(n["eci"], 0)}</text>')
+    # Tabeli rida tõstab mudeli esile (Kadri 2.12.2026): punkt ja nimi on peidus, kuni lugeja viib hiire reale, liigub sinna
+    # klaviatuuriga või puudutab seda. Nimi on punkti all, et see ei läheks alati nähtava esikoha nime peale.
+    for i, t in enumerate(K["top"]):
+        if i == juht or paev(t["ilmus"]) < X_ALGUS:
+            continue
+        x, y = X(paev(t["ilmus"])), Y(t["eci"])
+        out.append(f'<g class="mv-tp" data-mv="{i}"><circle cx="{x:.1f}" cy="{y:.1f}" r="5"/>'
+                   f'<text class="mv-tx f" x="{x - 9:.1f}" y="{y + 20:.1f}" text-anchor="end">{i + 1}. {e(t["nimi"])}, {pr(t["eci"], 0)}</text></g>')
     silt = f'Epoch AI koondindeksi rekord {rek[0]["ilmus"][:4]}–{n["ilmus"][:4]}: viimane rekord {pr(n["eci"], 0)}, {n["nimi"]}, {kp(n["ilmus"])}'
     return f'<svg class="mv-svg" viewBox="0 0 {W} {H}" role="img" aria-label="{e(silt)}" style="max-width:{W}px">{"".join(out)}</svg>'
 
@@ -222,6 +239,15 @@ def jaotis(A):
                     [[e(r["nimi"]), e(r["arendaja"]), kp(r["ilmus"]), pr(r["eci"]),
                       f'{pr(r["alumine"])}–{pr(r["ulemine"])}' if r["alumine"] is not None else "kinnitatud võrdluspunkt"] for r in K["rek"]],
                     pealdis="Epoch AI koondindeksi rekordid ilmumise järjekorras", numbrid=[], tel="-2 -5")
+    top_read = "".join(
+        f'<tr data-mv="{i}" tabindex="0"><td class="n">{i + 1}.</td><th scope="row">{e(t["nimi"])}<small>{e(t["arendaja"])}</small></th>'
+        f'<td class="n">{pr(t["eci"], 0)}</td><td>{kp(t["ilmus"])}</td></tr>' for i, t in enumerate(K["top"]))
+    top_pealdis = (f'Kümme kõrgeima koondindeksiga mudelit {E["mudeleid"]} mudeli seast' if K["top_koik"]
+                   else "Kümme kõrgeima koondindeksiga mudelit nende seas, mis ilmudes ületasid kõik varasemad")
+    top_tabel = f"""<div class="mv-top-k"><p class="gt" id="g-mv-top">{top_pealdis}</p>
+    <p class="ps">Vii hiir reale, liigu sinna klaviatuuriga või puuduta seda: mudel tuleb joonisel esile.</p>
+    {tbl_div("1:2.6em -4")}<table class="mv-top" aria-labelledby="g-mv-top"><thead><tr><th scope="col">Koht</th><th scope="col">Mudel</th>
+    <th scope="col" class="n">Indeks</th><th scope="col">Ilmus</th></tr></thead><tbody>{top_read}</tbody></table></div></div>"""
     sec_e = f"""
 <section class="jaotis" id="koondindeks" aria-labelledby="h-koondindeks">
   <header>
@@ -235,7 +261,7 @@ def jaotis(A):
     {_kaks(eci_svg(K, 660, False), eci_svg(K, 330, True))}
     {_viide(E, f'{E["mudeleid"]} mudelit, loetud {kp(E["loetud"])}')}
   </figure>
-  <div class="kulg">{faktid([
+  <div class="kulg">{top_tabel}{faktid([
       ("Mida see ei näita", "risk", "Indeks näitab, kui hästi mudelid teste lahendavad, mitte seda, mida need töökohal muudavad. "
        "Seda ei saa ümber arvutada tundideks ega töökohtadeks."),
       ("Arv muutub", "", "Epoch AI arvutab kõik väärtused iga uue tulemusega uuesti, seepärast võivad arvud veidi nihkuda. "

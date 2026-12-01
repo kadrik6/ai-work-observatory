@@ -171,7 +171,7 @@ def kontrolli_ankrud(lehed):
 
 
 # Vana aadress jääb tööle ja viitab uuele (oskus andmesaidi-ulesehitus, samm 5; struktuuri kontroll 6.11.2026)
-VANAD_AADRESSID = {"reeglid-ja-sihid.html": "tehisaru-maarus.html", "uudised-vaited.html": "kas-see-on-tosi.html",
+VANAD_AADRESSID = {"reeglid-ja-sihid.html": "tehisaru-maarus.html", "uudised-vaited.html": "uudised.html", "kas-see-on-tosi.html": "uudised.html",
                    # Kadri 14.11.2026 („Jah, kõigil teemadel“): väikesed alamlehed on nüüd teemalehe plokid
                    "inimesed-oskused.html": "kes-mida-teeb.html#digi", "ettevotted-voimekus.html": "ettevotted.html#kasu",
                    "too-uuringud.html": "too.html#maailm", "too-ametid.html": "too.html#kokkupuude",
@@ -185,7 +185,9 @@ VANAD_AADRESSID = {"reeglid-ja-sihid.html": "tehisaru-maarus.html", "uudised-vai
 # server ankrut ei näe, seepärast viib sait.js lugeja õigele lehele. {leht: {ankur: uus leht}}; ehitus kontrollib sihti.
 KOLINUD_ANKRUD = {
     "too.html": {"ai-kuulutused": "voimalus-samas-ametis.html", "ulesanded": "voimalus-samas-ametis.html",
-                 "vabad-kohad": "voimalus-teine-amet.html", "toopakkumised": "voimalus-teine-amet.html",
+                 "vabad-kohad": "voimalus-teine-amet.html",
+                 # tööpakkumiste plokk on ära (Kadri 2.12.2026); vana link viib portaalide muutuse juurde
+                 "toopakkumised": "voimalus-teine-amet.html#portaalid-muutus",
                  "ettevotlus": "voimalus-oma-ettevote.html"},
     "index.html": {"kuulutused": "too-toovahendid.html", "tooriistad": "voimalus-samas-ametis.html", "koondajad": "too.html"},
 }
@@ -232,9 +234,9 @@ def ehita(valjund=VALJUND, A=None):
     A = A or andmed.lae()
     vaated = lae_vaated()
     for v in vaated:
-        if v["id"] == "kas-tosi":  # väidete arv muutub iga päev (uudiste väited): pealkiri arvutatakse andmetest
-            from lehed_usaldus import kas_tosi_h1
-            v["h1"] = kas_tosi_h1(A)
+        if v["id"] == "lahknevused":  # selgitamata lahknevuste arv tuleb andmetest (Kadri 2.12.2026: väidete leht on ära)
+            from lehed_usaldus import lahknevused_h1
+            v["h1"] = lahknevused_h1(A)
         if v["id"] == "avaleht":  # „Täna“ (Kadri 27.11.2026): pealkiri arvutatakse andmetest ja kontrollitakse
             from lehed_ulevaade import tana_h1  # uus ülesehitus 30.11.2026: avaleht ütleb tänase seisu, arendajate tahvel on oma lehel
             v["h1"] = tana_h1(A)
@@ -269,7 +271,7 @@ def ehita(valjund=VALJUND, A=None):
             raise EhitusViga(f"Vaade {v['id']} on „valmis“, aga sellel pole ehitajat (lehed.EHITAJAD)")
         if v.get("plokid_lehele"):  # ehitaja täitis ploklao (abi.jaga); lehte ei kirjutata
             continue
-        nimi = v["menuu"] or {"avaleht": "Avaleht", "saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart"}[v["id"]]
+        nimi = v["menuu"] or {"avaleht": "Avaleht", "saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart", "lahknevused": "Lahknevused ja värskus"}[v["id"]]
         pealkiri_ = "SEIRE · Tehisaru seire" if v["id"] == "avaleht" else f"{nimi} · Tehisaru seire"  # artefakti nimi „ID · Nimi“
         if getattr(sisu, "lehed", None):  # teema on jagatud alamlehtedeks
             nimed = {s["fail"]: s["nimi"] for s in v["alamlehed"]}

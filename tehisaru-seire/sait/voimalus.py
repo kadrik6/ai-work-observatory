@@ -62,14 +62,6 @@ def kiirus(A):
             "min_pos": min(r["kiiremini"] for r in pos) if pos else None}
 
 
-def portaalid(A):
-    P = (A.get("toopakkumised") or {}).get("portaalid") or []
-    if not P:
-        return None
-    suurim = max(P, key=lambda p: p["kuulutusi_kokku"])
-    return {"suurim": suurim, "n": len(P)}
-
-
 def kiireim_ala(A):
     """Tegevusala, kus ettevõtete tehisaru kasutus kasvas kõige rohkem (IT149, kaks viimast aastat sama liigitusega)."""
     import kes_mida_teeb as k
@@ -152,7 +144,7 @@ def h1(A):
     mahub = len(f"{pea}; {vabad}".replace("**", "")) <= 80
     jargnevad = f"järgnevad {teised}; " if teised else ""
     return (f"{pea}; {vabad}" if mahub else pea) + " ¦ " + (
-        f"CV.ee kuulutustes ({kp(O['kuupaev'])}) {jargnevad}seire loeb {V['n']} oskust ja tööriista ning eraldi {V['eraldi']}. "
+        f"CV.ee kuulutustes ({kp(O['kuupaev'])}) {jargnevad}seire loeb {V['n']} oskust ja tööriista{' ning eraldi ' + V['eraldi'] if V['uldoskused'] else ''}. "
         + (f"Vabu ametikohti on {_vahem(D.v_muut)} ({D.v_kv}). " if mahub
            else f"Vabu ametikohti on {_arvt(D.v_n)}, {_vahem(D.v_muut)} ({D.v_kv}). ")
         + f"Uusi ettevõtteid registreeriti {pr(kasv)}% rohkem kui aasta varem. {kolm}")
@@ -167,7 +159,7 @@ def voimalus(A, vaade, vaated):
     import kes_mida_teeb as kmt
     import kasvavad as kv
     D = _vabad(A)
-    K, Z, P, ALA, H = kuulutused(A), kiirus(A), portaalid(A), kiireim_ala(A), hanked(A)
+    K, Z, ALA, H = kuulutused(A), kiirus(A), kiireim_ala(A), hanked(A)
     T, E, kasv = alustajad()
     TOE = toetused()
     if K is None:
@@ -219,12 +211,7 @@ def voimalus(A, vaade, vaated):
     AR = kv.ametiryhmad()
     AV = kv.kasvavad_vastus(AR)
     read2 = [kv.kasvavad_rida(AR, leht=F_TEINE), {**vrida, "kys": "Kui palju on vabu ametikohti?", "sona": v_sona, "leht": F_TEINE}]
-    if P:
-        s = P["suurim"]
-        read2.append(dict(kys="Kui palju tööpakkumisi on portaalis?", ank="toopakkumised", leht=F_TEINE, ava="Ava tööpakkumised valdkonna ja maakonna järgi",
-                          sona="Suurimas portaalis", arv=_arvt(s["kuulutusi_kokku"]), all=f"{s['portaal']}, {kp(s['kontrollitud'])}",
-                          pilt="", mrk=f"Jälgime {P['n']} portaali. Arve ei liideta, sest sama kuulutus võib olla mitmes portaalis.",
-                          liik="mõõdetud", allikas=s["portaal"], kuup=kp(s["kontrollitud"])))
+    # Portaalide tänase kuulutuste arvu rida ja plokk on ära (Kadri 2.12.2026: eemalda „Mitu tööpakkumist on portaalides täna?“)
     if ALA:
         read2.append(dict(kys="Kus kasvab ettevõtete tehisaru kasutus kõige kiiremini?", ank="muutus", leht="ettevotted.html", ava="Ava tegevusalade muutus",
                           sona=ALA["nimi"], arv=f"+{pr(ALA['v1'] - ALA['v0'])} punkti",

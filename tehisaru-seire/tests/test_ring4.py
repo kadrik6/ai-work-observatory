@@ -136,7 +136,7 @@ def test_samas_ametis_on_lahti_ainult_oskuste_tabel(A, sait):
 
 
 def test_teine_amet_ja_arendajad_on_luhemad(sait):
-    assert kinni(sait[TEINE]) == ["too-vabad", "too-portaalid"]
+    assert kinni(sait[TEINE]) == ["too-vabad"]  # tööpakkumiste plokk on ära (Kadri 2.12.2026)
     assert lahti(sait[TEINE])[:2] == ["kasvavad", "portaalid-muutus"]
     assert 'href="#vabad-kohad"' in sait[TEINE] and 'id="vabad-kohad"' in sait[TEINE]
     k = kinni(sait[ARENDAJAD])
@@ -232,9 +232,10 @@ def test_oskuste_plokk_utleb_et_jarjestus_kehtib_nimestiku_piires(A, sait):
     n = sum(r["ruhm"] not in kv.YLDISED for r in O["oskused"])
     assert V["n"] == n and V["lause"].startswith(f"{n} jälgitud oskusest on sagedasemad ")
     k = tekst(sait[SAMAS].split('id="oskused"')[1].split("</section>")[0])
-    assert f"Seire loeb {n} oskust ja tööriista ning eraldi {V['eraldi']}" in k
-    # kuni koguja üldoskusi ei loe, ütleb plokk, mida nimestikus ei ole
-    assert ("eesti keelt ja üldoskusi, nagu suhtlemisoskus ja meeskonnatöö, nende seas ei ole" in k) == (not V["uldoskused"])
+    if V["uldoskused"]:
+        assert f"Seire loeb {n} oskust ja tööriista ning eraldi {V['eraldi']}" in k
+    else:  # kuni koguja üldoskusi ei loe, ütleb plokk, mida nimestikus ei ole
+        assert f"Seire loeb {n} oskust ja tööriista; üldoskusi, nagu suhtlemisoskus ja meeskonnatöö, nende seas ei ole" in k
     assert "kehtib järjestus ainult nimestiku piires" in k
     # pealkirjad ei väida järjestust kõigi oskuste seas
     for f in ("index.html", "kus-on-voimalus.html", SAMAS):
@@ -258,17 +259,19 @@ def _laiendatud(A):
     return B
 
 
-def test_uldoskused_ja_keeled_on_eraldi_joonisel_ega_ole_pealkirjas(A, tmp_path):
+def test_uldoskused_on_eraldi_joonisel_ja_keeli_ei_ole(A, tmp_path):
+    """Üldoskused on eraldi joonisel. Keeli ja juhiluba saidil ei ole (Kadri 2.12.2026), ka kui andmetes on."""
     if kv.oskused(A) is None:
         pytest.skip("koguja ei ole veel oskusi lugenud")
     B = _laiendatud(A)
     O = kv.oskused(B)
     V = kv.oskuste_vastus(O)
-    assert V["uldoskused"] and V["eraldi"] == "keeli, üldoskusi ja juhiluba" and V["eraldi_nim"] == "keeled, üldoskused ja juhiluba"
-    assert kv._eraldi(kv.oskused(_ilma_uldoskusteta(A))) == ("keeli ja juhiluba", "keeled ja juhiluba")
+    assert V["uldoskused"] and V["eraldi"] == "üldoskusi" and V["eraldi_nim"] == "üldoskused"
+    assert kv._eraldi(kv.oskused(_ilma_uldoskusteta(A))) == ("", "")
+    assert "Eesti keel" not in {r["nimi"] for r in O["oskused"]}
     nimed = [r["nimi"] for r in V["koik"]]
     assert not {"Eesti keel", "Suhtlemisoskus", "Meeskonnatöö", "Inglise keel", "Juhiluba"} & set(nimed)
-    assert V["n"] == sum(r["ruhm"] not in ("keeled", "muu", "üldoskused") for r in O["oskused"])
+    assert V["n"] == sum(r["ruhm"] != "üldoskused" for r in O["oskused"])
     ehita.ehita(tmp_path, B)
     h = (tmp_path / SAMAS).read_text(encoding="utf-8")
     plokk = h.split('id="oskused"')[1].split("</section>")[0]
@@ -276,14 +279,14 @@ def test_uldoskused_ja_keeled_on_eraldi_joonisel_ega_ole_pealkirjas(A, tmp_path)
     j2 = plokk.split('aria-labelledby="g-yldised"')[1].split("</figure>")[0]
     assert "Eesti keel" not in j1 and "Suhtlemisoskus" not in j1 and "Tehisaru" in j1
     assert "Oskused ja tööriistad:" in tekst(j1) and f"{V['n']} jälgitu seast" in tekst(j1)
-    assert j2.index("Eesti keel") < j2.index("Suhtlemisoskus") < j2.index("Meeskonnatöö") and "Tehisaru" not in j2
-    assert "Keeled, üldoskused ja juhiluba" in tekst(j2) and "oma skaala" in tekst(j2)
+    assert j2.index("Suhtlemisoskus") < j2.index("Meeskonnatöö") and "Tehisaru" not in j2 and "Eesti keel" not in j2
+    assert "Üldoskused" in tekst(j2) and "oma skaala" in tekst(j2)
     t = tekst(plokk)
-    assert f"Seire loeb {V['n']} oskust ja tööriista ning eraldi keeli, üldoskusi ja juhiluba." in t
-    assert "nende seas ei ole" not in t and "sageli töö kirjeldus, mitte nõue" in t and "„ET, kõne: B2“" in t
-    assert '<th scope="col">Keeled, üldoskused ja juhiluba</th>' in plokk
+    assert f"Seire loeb {V['n']} oskust ja tööriista ning eraldi üldoskusi." in t
+    assert "nende seas ei ole" not in t and "sageli töö kirjeldus, mitte nõue" in t and "ET, kõne" not in t
+    assert '<th scope="col">Üldoskused</th>' in plokk and not re.search(r"juhilu|eesti keel", t, re.I)
     ava = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert "keeli, üldoskusi ja juhiluba loeb seire eraldi" in tekst(ava)
+    assert "üldoskusi loeb seire eraldi" in tekst(ava)
     for f in ("index.html", "kus-on-voimalus.html", SAMAS):
         h1 = tekst(re.search(r"<h1>(.*?)</h1>", (tmp_path / f).read_text(encoding="utf-8"), re.S).group(1))
         assert "eesti keel" not in h1.lower() and "suhtlemisoskus" not in h1.lower() and len(h1.strip()) <= 80, f

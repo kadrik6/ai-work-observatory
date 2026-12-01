@@ -264,13 +264,6 @@ def tootus_valjas(D):
     return (f' Töötuse andmed ulatuvad {lopuni(lopp)}; {kuuvahemik(hiljem, ses=True)} tulnud {n} koondamisteadet pole neis veel sees.' if n else "")
 
 
-def sona_koondamised(D):
-    """Vastus ütleb, mida ettevõtted ise teatasid; ettevõtte selgitus ei tõenda põhjust."""
-    n = len(D.k_pohjusena)
-    # Sõna ei ütle „enamik“ ega „vähesed“: teated on uudistest kogutud, mitte kõigi koondamiste loend (Kadri 26.11.2026)
-    return "Ükski ettevõte ei öelnud nii" if n == 0 else ("Üks ettevõte ütleb nii" if n == 1 else "Mõni ettevõte ütleb nii")
-
-
 def selge_muutus(v):
     return abs(v) >= PIIR_HOIVE_PR
 
@@ -297,26 +290,10 @@ def hoive_vahe_lause(D):
             f'vahe jääb valimivea piiri sisse')
 
 
-def teate_ruudud(kj, r=11):
-    """Üks ruut teate kohta, vanemast uuemani; värv näitab, mida ettevõte tehisaru kohta ütles. Ei ole osakaal: teated on valik."""
-    read = sorted(kj, key=lambda x: x["kuupaev"])
-    out = "".join(f'<rect class="tt-jr {ROLL[x["roll"]]}" x="{i * (r + 3)}" y="1" width="{r}" height="{r}" rx="2"><title>{e(x["ettevote"])}, {kp(x["kuupaev"])}</title></rect>'
-                  for i, x in enumerate(read))
-    n = sum(ROLL[x["roll"]] == "s" for x in read)
-    return (f'<svg class="tt-svg" viewBox="0 0 {len(read) * (r + 3)} {r + 2}" width="{len(read) * (r + 3)}" height="{r + 2}" role="img" '
-            f'aria-label="Kogutud {len(read)} koondamisteadet ajajärjekorras; {n} puhul nimetas ettevõte tehisaru põhjusena">{out}</svg>')
-
-
 def read(D):
     TM, K = D.tm, D.K
     kuu = D.kuu
     ee_kuud = dict(TM["EE"])
-    pohjus = D.k_pohjusena
-    if not pohjus:
-        k_lause = "Ükski ettevõte ei nimetanud tehisaru koondamise põhjusena"
-    else:
-        k_lause = (f'{len(pohjus)} {"ettevõte" if len(pohjus) == 1 else "ettevõtet"} '
-                   f'({", ".join(e(r["ettevote"]) for r in pohjus)}) nimetas põhjusena tehisaru, otsese põhjusena {D.k_otsene if D.k_otsene else "mitte ükski"}')
     too, th, th0 = D.too, D.too_h, D.too_h0
     # Läbivaatus 28.11.2026 (B3): küsitluse kuuhinnang ja Töötukassa register võivad näidata eri suunda; vastus ütleb,
     # millest „jah“ tuleb, ja register on samas märkuses. Neid kahte numbrit ei võrrelda ega liideta.
@@ -343,14 +320,8 @@ def read(D):
              pilt=kv_tulbad(D.vab),
              mrk=f'Enim vabu kohti: {e(D.v_enim[0])} ja {e(D.v_enim[1])}.',
              liik="mõõdetud", allikas="Statistikaamet PAV011", kuup=kp(D.v_uuend)),
-        dict(kys="Kas koondatakse tehisaru tõttu?", ank="koondamised", ava="Vaata koondamisi ettevõtte kaupa", sona=sona_koondamised(D),
-             # Kadri 26.11.2026: uudistest kogutud teated ei ole kõigi koondamiste loend, seepärast arv ilma jagajata
-             arv=f'{len(pohjus)} {"ettevõte" if len(pohjus) == 1 else "ettevõtet"}',
-             all=f'nimetas tehisaru põhjusena; kokku {D.k_osa["s"]} töökohta',
-             pilt=teate_ruudud(D.kj),
-             mrk=(f"{k_lause}. Ettevõtte enda selgitus ei tõenda põhjust. Kogutud on {len(D.kj)} teadet uudistest; "
-                  "see ei ole kõigi koondamiste loend, seepärast osakaalu ei arvutata."),
-             liik="uudised", allikas="Eesti uudised", kuup=f'viimane teade {kp(max(r["kuupaev"] for r in D.kj))}'),
+        # Kadri 2.12.2026: rida „Kas koondatakse tehisaru tõttu?“ on ära („nagunii seda ausalt ei öelda“): ettevõtte enda
+        # põhjendus ei ole tõend. Koondamised on alles joonisel #koondamised ja rea „Kas avatud ametites on tööd vähem?“ all.
         # Kadri 26.11.2026 („Jah, vaheta“): kuulutuste arv ei näita, kas tehisaru tööl kasutatakse (jagaja on kõik kuulutused,
         # tööandja kirjutab oskust kuulutusse harva). Küsitlus mõõdab kasutamist otse; kuulutused jäävad üksikasjadesse.
         # Jagaja on hõivatud (Kadri 26.11.2026: jagaja peab sobima küsimusega); kõigi 16–74-aastaste number jääb märkusesse.
@@ -436,8 +407,6 @@ def sec_toendid(D):
     T, U = D.T, D.U
     can = next(r for r in T["tookohad"] if r["uuring"] == "canaries2026")
     vabak = [r for r in T["tookohad"] if r["uuring"] in ("demirci2025", "teutloff2025")]
-    ch = T["tulevik"]["koondamise_pohjused"]
-    ai_t = next(r for r in ch["read"] if r["nimi"] == "Tehisaru")["teateid"]
     kz = T["kiirus"]
     kmax, kmin = max(r["kiiremini"] for r in kz), min(r["kiiremini"] for r in kz)
     ced = U["cedefop2026"]
@@ -449,7 +418,6 @@ def sec_toendid(D):
         raise AndmeViga("Tõendikaart: Brynjolfsson jt leius pole enam 15%")
     vahter = U["vahter2026"]
     L = lambda d, tulemus: lahter(d["liik"], tulemus, d["allikas"], d["url"])  # noqa: E731
-    yks = len(D.k_pohjusena)
     # (küsimus, ankur, kas töökohtade küsimus, [Eesti, Euroopa, USA, Mujal])
     R = [
         ("Kas tööd kaob kogu tööturul?", "maailm", True,
@@ -462,9 +430,6 @@ def sec_toendid(D):
         ("Kas vabakutselistel on tööd vähem?", "maailm", True,
          [lahter(), lahter(), lahter(),
           lahter("registriandmed", " ja ".join(e(r["muutus"]) for r in vabak), f"platvormid, {max(U[r['uuring']]['aasta'] for r in vabak)}")]),
-        ("Kas koondamise põhjus on tehisaru?", "koondamised", True,
-         [lahter("uudised", "ükski ettevõte ei ütle nii" if yks == 0 else "üks ettevõte ütleb nii" if yks == 1 else f"{yks} ettevõtet ütleb nii", f"Eesti uudised, {len(D.kj)} teadet"), lahter(),
-          L(_uu(U, "challenger2026"), f"{pr(ai_t / ch['kokku'] * 100, 0)}% teatatud koondamistest"), lahter()]),
         ("Kas töö läheb kiiremaks?", "ulesanded", True,
          [lahter(), lahter(), L(_uu(U, "brynjolfsson2023"), "klienditoes +15%"),
           lahter("katse", f"{'+' if kmin >= 0 else '−'}{pr(abs(kmin), 0)}% … +{pr(kmax, 0)}%", f"{len(kz)} katset")]),

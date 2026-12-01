@@ -10,7 +10,6 @@ import re
 from abi import link, sonaga
 from andmekiht import AndmeViga
 from komponendid import e, kp
-from lehed_usaldus import RASKUS, _raskus
 
 VARSKE_PAEVI = 92
 
@@ -64,20 +63,15 @@ def uuringute_plokk(vaated, read, lingid, vastus=None):
 
 def viidete_plokk(A, vaated, tid, teema_jargi, reegli_ids, tana=None):
     """Uus ülesehitus 30.11.2026 (plaani tabel „Praegu → uues ülesehituses“): teemalehel ei korrata väiteid ega reegleid.
-    Väited on ühes kohas lehel „Kas see on tõsi?“ ja reeglid lehel „Mida riik ja EL otsustavad?“; siin on kummagi kohta
-    üks rida: mitu väidet on kontrollitud ja mis reegel seda teemat puudutab. Tühja rida ei näidata (Kadri 11.11.2026)."""
+    Reeglid on lehel „Mida riik ja EL otsustavad?“; siin on nende kohta
+    üks rida: mis reegel seda teemat puudutab. Tühja rida ei näidata (Kadri 11.11.2026)."""
     tana = tana or datetime.date.today().isoformat()
     O = {o["id"]: o for o in A["otsused"]}
     puudu = [i for i in reegli_ids if i not in O]
     if puudu:
         raise AndmeViga(f"Teemaploki reeglid puuduvad: {puudu}")
     read = []
-    vv = [v for v in A["vaited"] if teema_jargi(v) == tid]
-    if vv:
-        muud = sum(_raskus(v) == 0 for v in vv)
-        read.append(("Väited", f"Selle teema kohta on kontrollitud meediaväiteid {len(vv)}, "
-                     + (f"neist {muud} ütleb muud kui allikas" if muud else "ükski neist ei ütle muud kui allikas")
-                     + f". {link(vaated, 'kas-tosi', 'Kõik väited ja hinnangud: Kas see on tõsi?')}"))
+    # Kadri 2.12.2026: leht „Kas see on tõsi?“ on ära, seepärast väidete rida ka.
     if reegli_ids:
         osad = []
         for i in reegli_ids:

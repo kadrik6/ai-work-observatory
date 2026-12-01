@@ -65,7 +65,7 @@ TEEMA_JS = ("<script>(function(){var t=null;try{t=localStorage.getItem('seire-te
             "document.documentElement.setAttribute('data-t','1')})()</script>")
 
 
-NIMED = {"saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart"}
+NIMED = {"saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart", "lahknevused": "Lahknevused ja värskus"}
 # Jaluse lehtede järjekord (uus ülesehitus 30.11.2026): lugemisjuhis enne, saidi enda kirjeldus viimasena
 JALUSE_JARJEKORD = ["kuidas-lugeda.html", "lahknevused.html", "too-kirjandus.html", "saidikaart.html", "saidist.html"]
 

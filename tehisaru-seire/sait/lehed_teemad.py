@@ -242,7 +242,7 @@ def inimesed(A, vaade, vaated=None):
     <div class="kulg">
       {vastavus("osaliselt", f"Sama küsitluse kohta annab Statistikaamet {y}. aastaks {pr(it72['vaartus'])}%, peaaegu kolm korda rohkem kui Eurostat. Tõenäoline põhjus: Statistikaameti tabelis võib üks inimene olla mitme põhjuse all (põhjuste osakaalud annavad kokku rohkem, kui on mittekasutajaid), Eurostatis ühe all. Statistikaamet pole seda veel kinnitanud.")}
       {faktid([
-          ("Kaks allikat", "risk", f'Riikide võrdluseks kasuta Eurostati, Eesti muutuse jaoks ainult Statistikaameti numbreid ({a(it72["url"], "IT72")}). ' + link(vaated, "kas-tosi", "Kõik lahknevused", "lahknevused") + "."),
+          ("Kaks allikat", "risk", f'Riikide võrdluseks kasuta Eurostati, Eesti muutuse jaoks ainult Statistikaameti numbreid ({a(it72["url"], "IT72")}). ' + link(vaated, "lahknevused", "Kõik lahknevused", "lahknevused") + "."),
           ("Muutus", "", f'Statistikaameti järgi langes „puudus oskus“ {pr(it72["vaartus"])}%-lt {pr(it72_uus["vaartus"])}%-le ({y} → {y + 1}). {e(p_langus["reegel"].split(". ", 1)[1] if ". " in p_langus["reegel"] else "")}'),
           ("Väide", "risk", f'Statistikaameti uudis ütles, et tehisarust mitteteadlikke oli mittekasutajate seas 1,4%. Tegelikult on see 1,4% kõigist 16–74-aastastest, mittekasutajatest umbes 5% ({a(vaide["url"], "Statistikaamet, " + kp(vaide["kuupaev"]))}).'),
       ])}
@@ -371,7 +371,7 @@ def inimesed(A, vaade, vaated=None):
         ("digi", "Kas digioskused paranevad?", "riigid 2023 → " + str(ds["aasta"]) + ", ELi siht", lisa_sihid(A, sec_digi, "digi", *SIHI_TEEMA["inimesed"])),
         ("ei-oska", "Kui paljusid takistab oskuste puudus?", "ELi riigid, Statistikaameti number ja muutus", sec_os),
         ("lopp", "Kõigi inimeste numbrid: uuringud, allikad ja viited" if vaade.get("plokid_lehele") else "Uuringud, allikad ja viited",
-         "1 uuring · 3 allikat · viide väidetele ja reeglitele", tm.teema_lopp(t_uuringud, t_viited, t_allikad)),
+         "1 uuring · 3 allikat · viide reeglitele", tm.teema_lopp(t_uuringud, t_viited, t_allikad)),
     ])
     # Kadri 14.11.2026 („Jah, kõigil teemadel“): alamleht Oskused on selle lehe plokid; kokkupandud plokk avaneb ankrult (sait.js avaAnkur)
     uks_lingid = [("andmed", "Kus ELis?"), ("digi", "Oskused"), ("ei-oska", "Oskuste puudus"), ("t-allikad", "Allikad")]
@@ -693,7 +693,7 @@ def too(A, vaade, vaated=None):
     lead = ("Maailma uuringute järgi on mõnes ametis vabakutselistel vähem tööd; "
             "Eesti kohta selliseid mõõtmisi pole.")
     from lehed_ulevaade import too_eesti, tootus_el, vabad_ametikohad
-    from lehed_uudised import _arv, ai_kuulutused, palkamine, toopakkumised, uuringud_too
+    from lehed_uudised import _arv, ai_kuulutused, palkamine, uuringud_too
     sec_uuritakse = uuringud_too(A)
     sec_palk = palkamine(A)
     # Teemamall A (Kadri 8.11.2026): number → graafik sakkides → uuringud → väited → reeglid → allikad.
@@ -754,12 +754,12 @@ def too(A, vaade, vaated=None):
     import avaleht_tehniline
     D = too_tahvel.Andmed(A)
     uks = tt.uksikasjad([
-        ("toendid", "Kus on tõendeid?", "8 küsimust ja 4 kohta: milline uuring on olemas ja milline puudub", too_tahvel.sec_toendid(D)),
+        ("toendid", "Kus on tõendeid?", "7 küsimust ja 4 kohta: milline uuring on olemas ja milline puudub", too_tahvel.sec_toendid(D)),
         ("andmed", "Mida näitavad teised tööturu andmed?", "töötus kuu kaupa, töötus ELis, prognoos", sec_andmed),
         ("maailm", "Mida uuringud mujal leidsid?", "töökohad USA-s, Taanis ja vabakutseliste platvormidel", sec_maailm),
         ("eesti", "Mida Eesti uuringud mõõdavad?", "tootlikkus ja takistused", sec_eesti),
         ("ametid", "Kui avatud on Eesti ametid?", "ILO astmed, ametid, hõive muutus", sec_kokkupuude + sec_hoive),
-        ("lopp", "Allikad ja viited", f"{len(allikad)} allikat · viide väidetele ja reeglitele",
+        ("lopp", "Allikad ja viited", f"{len(allikad)} allikat · viide reeglitele",
          tm.teema_lopp(t_uuringud, t_viited, t_allikad)),
     ])
     return jaga(A, vaade, lead, [], [
@@ -776,7 +776,6 @@ def too(A, vaade, vaated=None):
         ("kiirus", [("ulesanded", "Mis on toiminud")], sec_kiirus),
         ("ai-tood", [("ai-kuulutused", "Tehisaru kuulutustes")], ai_kuulutused(A)),
         ("vabad", [("vabad-kohad", "Vabad ametikohad")], vabad_ametikohad()),
-        ("portaalid", [("toopakkumised", "Tööpakkumised")], toopakkumised(A)),
         # Eesti IT-kuulutuste märksõnad (29.11.2026 avalehe plokk) on lehe „Arendajad ja IT“ osa
         ("tv-kuulutused", [("kuulutused", "Eesti kuulutused")],
          (lambda T_: f'<div class="g12">{_lopu_ette(avaleht_tehniline.sec_kuulutused(T_), oskused_maailm.vordlus_hn(A))}</div>' if T_ else "")(avaleht_tehniline.kuulutused(A))),
