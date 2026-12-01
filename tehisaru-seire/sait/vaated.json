@@ -11,7 +11,7 @@
       "olek": "valmis",
       "kusimus": "Mis on tehisaru ja töö seis Eestis täna ja kust edasi vaadata?",
       "h1": "Tehisaru kasutuses on Eesti inimesed ELis {inimeste-tehisaru-kasutus|EE|uusim:alus|koht}. ja **ettevõtted {ettevotete-tehisaru-kasutus|EE|uusim:alus|koht}. kohal** ({inimeste-tehisaru-kasutus|EE|uusim:alus|a})",
-      "osad": "Tänane seis ühe lausega ja kolm numbrit; mis viimati juhtus ja mis tuleb; neli ust (menüü neli küsimust sihtlehe vastusega); ameti otsing; klõpsu taga teemade tahvel ja ajatelg."
+      "osad": "Kui paljud kasutavad tehisaru; mis harjumused muutuvad (vanus ja eesmärk); mida õpitakse ja mida küsitakse; mis viimati juhtus ja mis tuleb; neli ust (menüü neli küsimust sihtlehe vastusega); ameti otsing; klõpsu taga teemade tahvel ja ajatelg."
     },
     {
       "id": "voimalus",

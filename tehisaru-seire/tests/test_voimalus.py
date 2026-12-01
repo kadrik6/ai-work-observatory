@@ -228,10 +228,11 @@ def test_avalehe_neli_ust_on_menuu_kusimused(A, sait):
         assert f'<a href="{fail}">{kys}</a>' in menuu
         assert tekst(vastus).strip() and tekst(vastus).strip() == h1(sait[fail]), fail
     # avaleht on kõigile avatud ametite töötajatele: pealkiri ei ole ainult arendajate kohta
-    assert "arendaja" not in h1(sait["index.html"]).lower() and "hõivatutest" in juht(sait["index.html"])
+    # ring 9 (Kadri 2.12.2026, „A: harjumused ees“): pealkiri ütleb, kui paljud Eesti inimesed tehisaru kasutavad;
+    # oskuste lause on ploki „Mida õpitakse ja mida küsitakse?“ pealkiri. Kolme numbri rida kadus.
+    assert "arendaja" not in h1(sait["index.html"]).lower() and "Eesti inimestest kasutab tehisaru" in h1(sait["index.html"])
+    assert 'class="tn-rida"' not in sait["index.html"]
     import kasvavad
-    if kasvavad.oskused(A) is not None:  # avalehe pealkiri ja esimene uks räägivad oskustest (O1)
-        assert h1(sait["index.html"]).startswith("Töökuulutustes on") and "jälgitud oskusest" in h1(sait["index.html"])
+    if kasvavad.oskused(A) is not None:
+        assert "jälgitud oskusest" in tekst(sait["index.html"].split('id="h-oppimine"')[1].split("</h2>")[0])
         assert uksed[0][0] == YLD and "Jälgitud oskustest" in tekst(uksed[0][2])
-    rida = sait["index.html"].split('class="tn-rida"')[1].split("</ul>")[0]
-    assert "8 363.0" not in rida and not re.search(r"\d\.\d<", rida)  # täisarv ilma komakohata
