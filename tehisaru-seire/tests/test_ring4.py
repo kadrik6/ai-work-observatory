@@ -125,9 +125,9 @@ def test_samas_ametis_on_lahti_ainult_oskuste_tabel(A, sait):
     h = sait[SAMAS]
     if kv.oskused(A) is None:
         pytest.skip("koguja ei ole veel oskusi lugenud")
-    assert lahti(h)[0] == "oskused" and set(lahti(h)) <= {"oskused", "tooriistad"}
-    # ring 7 (Kadri valik C1 1.12.2026): Anthropicu ülesannete ümberjagunemine on samuti klõpsu taga
-    assert kinni(h) == ["too-ai-tood", "too-kiirus", "v-umberjaotus"]
+    # Kadri 2.12.2026 01:29: ümberjagunemine kõige üles, tehisaru- ja andmeametite kuulutused teiseks (varem klõpsu taga)
+    assert lahti(h)[:3] == ["umberjaotus", "ai-kuulutused", "oskused"] and set(lahti(h)) <= {"umberjaotus", "ai-kuulutused", "oskused", "tooriistad"}
+    assert kinni(h) == ["too-kiirus"]
     # ankrud, millele teised lehed viitavad, on alles; sait.js avab ploki
     for a in ("oskused", "ulesanded"):
         assert f'id="{a}"' in h, a
@@ -238,9 +238,12 @@ def test_oskuste_plokk_utleb_et_jarjestus_kehtib_nimestiku_piires(A, sait):
         assert f"Seire loeb {n} oskust ja tööriista; üldoskusi, nagu suhtlemisoskus ja meeskonnatöö, nende seas ei ole" in k
     assert "kehtib järjestus ainult nimestiku piires" in k
     # pealkirjad ei väida järjestust kõigi oskuste seas
-    for f in ("index.html", "kus-on-voimalus.html", SAMAS):
+    for f in ("kus-on-voimalus.html", SAMAS):
         h1 = tekst(re.search(r"<h1>(.*?)</h1>", sait[f], re.S).group(1))
         assert "älgitud oskus" in h1 and "keelte ja juhiloa järel" not in h1, f
+    # ring 9 (Kadri 2.12.2026, „A: harjumused ees“): avalehel on oskuste lause ploki „Mida õpitakse ja mida küsitakse?“ pealkiri
+    h2 = tekst(re.search(r'<h2 id="h-oppimine">(.*?)</h2>', sait["index.html"], re.S).group(1))
+    assert "älgitud oskus" in h2 and "keelte ja juhiloa järel" not in h2
 
 
 # ------------------------------------------------------------------ laiendatud nimestik: keeled ja üldoskused eraldi
@@ -286,7 +289,7 @@ def test_uldoskused_on_eraldi_joonisel_ja_keeli_ei_ole(A, tmp_path):
     assert "nende seas ei ole" not in t and "sageli töö kirjeldus, mitte nõue" in t and "ET, kõne" not in t
     assert '<th scope="col">Üldoskused</th>' in plokk and not re.search(r"juhilu|eesti keel", t, re.I)
     ava = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert "üldoskusi loeb seire eraldi" in tekst(ava)
+    assert "üldoskused on eraldi" in tekst(ava)  # ring 9: avalehe oskuste joonise alapealkiri
     for f in ("index.html", "kus-on-voimalus.html", SAMAS):
         h1 = tekst(re.search(r"<h1>(.*?)</h1>", (tmp_path / f).read_text(encoding="utf-8"), re.S).group(1))
         assert "eesti keel" not in h1.lower() and "suhtlemisoskus" not in h1.lower() and len(h1.strip()) <= 80, f

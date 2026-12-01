@@ -169,10 +169,10 @@ def test_e1_eesti_rida_on_esimene(sait):
     assert nimed[0].startswith("Eesti") and len(nimed) == 10
 
 
-def test_umberjaotus_on_klopsu_taga(sait):
+def test_umberjaotus_on_lehe_alguses(sait):
+    # Kadri 2.12.2026 01:29: „liiguta see kõige üles“ (varem C1 1.12.2026: klõpsu taga)
     s = sait[SAMAS]
-    assert 'id="d-v-umberjaotus"' in s and 'id="umberjaotus"' in s
-    assert s.index('id="d-v-umberjaotus"') < s.index('id="umberjaotus"')
+    assert 'id="d-v-umberjaotus"' not in s and 'id="umberjaotus"' in s
     assert "Claude, mis on Anthropicu mudel" in sait[IT]
 
 

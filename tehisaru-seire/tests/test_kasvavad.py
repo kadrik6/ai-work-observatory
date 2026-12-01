@@ -350,7 +350,8 @@ def test_oskuste_plokk_ja_jagajad_uue_koguja_andmetel(A, sait_oskustega):
     assert "Seire loeb 5 oskust ja tööriista; üldoskusi" in t and "ainult nimestiku piires" in t
     # Kadri 2.12.2026: keeli ja juhiluba saidil ei ole, ka siis, kui koguja vanem väljund neid sisaldab
     assert not re.search(r"juhilu|keel(?:t|i|ed|te)\b|Inglise keel|Vene keel", t)
-    assert re.search(r"<h1>Töökuulutustes on 5 jälgitud oskusest sagedasemad <b>tehisaru, Excel ja SQL</b></h1>", sait_oskustega["index.html"])
+    # ring 9 (Kadri 2.12.2026): avalehel on oskuste lause ploki „Mida õpitakse ja mida küsitakse?“ pealkiri, h1 on kasutuse kohta
+    assert "<b>Töökuulutustes on 5 jälgitud oskusest sagedasemad tehisaru, Excel ja SQL</b></h2>" in sait_oskustega["index.html"]
     y = sait_oskustega["kus-on-voimalus.html"]
     assert y.index("Mis oskusi kuulutused küsivad?") < y.index("Kui paljud kuulutused mainivad tehisaru?")
     ank, ids = set(re.findall(r'href="#([^"]+)"', h)), set(re.findall(r'id="([^"]+)"', h))

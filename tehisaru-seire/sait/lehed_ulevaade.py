@@ -354,46 +354,26 @@ def uuenduste_loend(A, vaated, ein, ein25, eeb, ds, kuu, t_ee, t_koht, h_uus, h_
 
 
 def tana_h1(A):
-    """Avalehe „Täna“ pealkiri. Läbivaatus 28.11.2026, otsus O1 (Kadri valis „kõik soovitused“): avaleht ütleb tehisaru
-    tänase seisu tervikuna (kasutus ja töö), Töö leht ütleb töö seisu. Pealkirjad ei räägi teineteisele vastu (Kadri
-    28.11.2026: „need 2 pealkirja räägivad üksteisele vastu“): mõlemad ütlevad, et tööalane kasutus on mõõdetud ja
-    töökohtades on esimesed märgid. Hõive lause on sama mis Töö lehe plokis #astmed (too_tahvel.hoive_vahe_lause, O3).
-    Lugemisjuhis ja hõive lause on klõpsu taga (tana_metoodika)."""
-    eel, uus = andmed.tooalane_hoivatutest(A)
+    """Avalehe pealkiri. Ring 9 (Kadri 2.12.2026 01:12, kaart „A: harjumused ees“): avaleht algab sellest, kui paljud
+    Eesti inimesed tehisaru kasutavad ja kuidas harjumus aastaga muutus (avaleht_harjumused.h1). Varem (1.12.2026, O1) algas
+    avaleht kuulutuste oskustest; see lause on nüüd ploki „Mida õpitakse ja mida küsitakse?“ pealkiri.
+    Koondamiste lause ei ole enam pealkirjas (Kadri 2.12.2026 00:54: tehisaru kui koondamise põhjust „nagunii ausalt ei
+    öelda“); statistika ulatus koondamiste suhtes on ploki „Mis viimati juhtus“ alapealkirjas (Kadri 29.11.2026)."""
+    import avaleht_harjumused as ah
+    from kes_mida_teeb import KASUTAS, Ryhmad
     ein = andmed.leia(A, IN, "EE", "uusim")
-    if int(ein["aasta"]) != int(uus["aasta"]):
-        raise AndmeViga(f"Avalehe pealkiri paneb kõrvuti inimeste ({ein['aasta']}) ja hõivatute ({uus['aasta']}) numbri; aastad peavad olema samad")
-    if not 45 <= uus["vaartus"] <= 55:
-        raise AndmeViga(f"Avalehe pealkiri ütleb „pool hõivatutest“, aga number on {pr(uus['vaartus'])}%")
-    jj = (A.get("koondamised") or {}).get("juhtumid", [])
-    mainib = sum(r["roll"] in ("otsene", "osaline") for r in jj)
-    F = (A.get("koondajad") or {}).get("firmad") or {}
-    firmad = list(dict.fromkeys(j["ettevote"] for j in jj if j["ettevote"] in F and F[j["ettevote"]].get("avatus")))
-    korge = [f for f in firmad if F[f]["avatus"]["tase"] == "kõrge"]
-    margid = []
-    if mainib:
-        margid.append("mõni ettevõte nimetab koondamise põhjusena tehisaru")
-    if korge:
-        margid.append(f"{'mitu' if len(korge) > 1 else 'üks'} koondab tehisarule väga avatud ametikohti" if mainib
-                      else f"{'mitu ettevõtet koondab' if len(korge) > 1 else 'üks ettevõte koondab'} tehisarule väga avatud ametikohti")
-    if not margid:
-        raise AndmeViga("Avalehe lead ütleb, et töökohtades on esimesed märgid, aga koondamiste andmed seda ei näita")
-    # T1 (28.11.2026): lead on üks lihtne lause; numbrid on all kolmes kastis, metoodika klõpsu taga (tana_metoodika)
-    # Kadri 29.11.2026: lugeja peab nägema, kas sügise suured koondamised on statistikas sees või väljas
+    v1 = Ryhmad(A).eesti_vaja(KASUTAS, "IND_TOTAL")[1]
+    if abs(ein["vaartus"] - v1) > 0.05:
+        raise AndmeViga(f"Avalehe pealkiri: inimeste kasutus on andmekihis {pr(ein['vaartus'])}%, failis ryhmad.csv {pr(v1)}%")
+    return ah.h1(A)
+
+
+def statistika_lause(A):
+    """Kas hiljuti teatatud koondamised on ametite statistikas sees (Kadri 29.11.2026: lugeja peab seda nägema)."""
     from too_tahvel import Andmed, kuuvahemik, lopuni, statistikast_valjas
     S = statistikast_valjas(Andmed(A))
-    stat = (f"Ametite statistika ulatub {lopuni(S['U']['kvartal'][1])}, nii et {kuuvahemik(S['kuud'], ses=True)} teatatud koondamised pole selles veel sees."
+    return (f"Ametite statistika ulatub {lopuni(S['U']['kvartal'][1])}, nii et {kuuvahemik(S['kuud'], ses=True)} teatatud koondamised pole selles veel sees."
             if S["valjas"] else "Ametite statistika jääb muutustest maha ega näita veel, kas tööd on vähem.")
-    marg = f"Tööturul on esimesed märgid: {' ja '.join(margid)}. {stat}"
-    # Kadri 1.12.2026 (läbimõtlemine, otsus O1): lugeja otsus on, mis oskust arendada, seega algab avaleht oskustest.
-    # Kasutuse number jääb lead-i. Kuni koguja oskusi ei loe, jääb varasem pealkiri.
-    import kasvavad as kv
-    O = kv.oskused(A)
-    if O is None:
-        return f"Eestis kasutab tehisaru juba **{pr(ein['vaartus'])}% inimestest**, tööl pool hõivatutest ¦ {marg}"
-    return (f"{kv.oskuste_pealkiri(kv.oskuste_vastus(O), algus='Töökuulutustes on')} ¦ "
-            f"Loendus on CV.ee kuulutustest {kp(O['kuupaev'])}" + (f"; {kv._eraldi(O)[0]} loeb seire eraldi" if kv._eraldi(O)[0] else "") + ". "
-            f"Eestis kasutab tehisaru {pr(ein['vaartus'])}% inimestest, tööl pool hõivatutest. {marg}")
 
 
 def tana_metoodika(A):
@@ -413,7 +393,7 @@ def avaleht(A, vaade, vaated):
     Varasemad plokid (KPI-plaadid, ELi kaart, töötuse prognoos, ettevõtete trend, sihid, hanked, väited) on teemalehtedel."""
     from datetime import date
     from avaleht_tahvel import aja_jaotis, tahvel, tulevad_tahtajad
-    from avaleht_vastused import ajaloo_jaotis, ameti_otsing, numbririda
+    from avaleht_vastused import ajaloo_jaotis, ameti_otsing
     ein, eeb = andmed.leia(A, IN, "EE", "uusim"), andmed.leia(A, EB, "EE", "uusim")
     ein25 = andmed.leia(A, IN, "EE", "uusim:alus")
     if ein25["aasta"] != ein["aasta"] - 1 or ein["klass"] not in andmed.VORRELDAVAD:
@@ -449,27 +429,18 @@ def avaleht(A, vaade, vaated):
     numbrilause = (f'Viimati uuenes töötus: {kuu_seesytlev(kuu)} {pr(t_ee)}%, aasta varem {pr(t_aasta_eest)}% '
                    f'({"+" if muut > 0 else "−" if muut < 0 else "±"}{pr(abs(muut))} protsendipunkti). Number ei näita, kas muutuse põhjus on tehisaru. '
                    f'{menuu("too", "Töö teema →")}')
-    sec_aeg = aja_jaotis(A, tulevad_tahtajad(A, tana), tana, vaated, numbrilause)
+    sec_aeg = aja_jaotis(A, tulevad_tahtajad(A, tana), tana, vaated, numbrilause, statistika_lause(A))
 
     # Uus ülesehitus (Kadri 30.11.2026, otsus O9): avalehel on tänane seis, viimased muutused, neli ust ja ameti otsing.
     # Arendajate tahvel (29.11.2026) on lehe „Arendajad ja IT“ algus; teemade tahvel ja ajalugu on klõpsu taga.
     from teema_tahvel import uksikasjad
-    from too_tahvel import Andmed
-    from abi import a
-    eel, uus = andmed.tooalane_hoivatutest(A)
-    D = Andmed(A)
-    it71 = "https://andmed.stat.ee/et/stat/majandus__infotehnoloogia__infotehnoloogia-leibkonnas/IT71"
-    numbrid = numbririda([
-        ("Tehisaru tööl", f"{pr(uus['vaartus'])}%", f"hõivatutest, {uus['aasta']}", f"aasta varem {pr(eel['vaartus'])}%", a(it71, "Statistikaamet IT71")),
-        ("Töötus", f"{pr(t_ee)}%", kuu_nimetav(kuu), f"aasta varem {pr(t_aasta_eest)}%; ELis {pr(t_el)}%", a(UNE_URL, "Eurostat une_rt_m")),
-        ("Vabad ametikohad", f"{int(round(D.v_n)):,}".replace(",", " "), D.v_kv, f'{abs(D.v_muut):.0f}% {"vähem" if D.v_muut < 0 else "rohkem"} kui aasta varem',
-         a(PAV_URL, "Statistikaamet PAV011")),
-    ])
+    import avaleht_harjumused as ah
+    # Ring 9 (Kadri 2.12.2026, „A: harjumused ees“): kolme numbri rida (tööl, töötus, vabad ametikohad) kadus. Tööl
+    # kasutamine on lehel „Kes mida teeb?“, töötus ploki „Mis viimati juhtus“ kokkuvõttes, vabad ametikohad Töö lehel.
     pea = f"""
 <div class="pea-t pea-rahu pilt">
   <h1>{taida(vaade["h1"], A)}</h1>
   <div class="alla">
-    {numbrid}
     <p class="tutvus">{TUTVUS} {menuu("saidist", "Mis see sait on?")}</p>
   </div>
 </div>"""
@@ -480,7 +451,7 @@ def avaleht(A, vaade, vaated):
         ("ajalugu", "Kuidas siia jõudsime?", "ajatelg 2021–2026", ajaloo_jaotis(A, tana, vaated)),
     ])
     allikad = f'<details class="allikad-l"><summary>Kuidas neid numbreid lugeda</summary><div>{metoodika}</div></details>'
-    return (pea + '<div class="g12">' + sec_aeg + "</div>" + uksed(A, vaated)
+    return (pea + ah.harjumused(A, vaated) + ah.oppimine(A, vaated) + '<div class="g12">' + sec_aeg + "</div>" + uksed(A, vaated)
             + '<div class="g12">' + ameti_otsing() + "</div>" + allikad + lisa)
 
 

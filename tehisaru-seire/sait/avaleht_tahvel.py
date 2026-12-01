@@ -275,7 +275,6 @@ def tabeli_uuendus(r):
 
 OMASTAV = {1: "ühe", 2: "kahe", 3: "kolme", 4: "nelja", 5: "viie", 6: "kuue", 7: "seitsme", 8: "kaheksa", 9: "üheksa", 10: "kümne"}
 AJA_PAEVI = 60  # ajajoone mineviku osa; pealkiri ja ridade laused räägivad samast ajast
-SEOTUD_ROLL = ("otsene", "osaline")
 
 
 def _nimed(ff):
@@ -283,52 +282,43 @@ def _nimed(ff):
 
 
 def koondamiste_rida(A, tana, t0):
-    """Koondamisteated ajajoonel ja nende lause. Seos tehisaruga = ettevõte nimetab tehisaru põhjusena (otsene või
-    üks põhjus) või kaotatud ametid on ILO 2025 järgi tehisarule kõrgelt avatud (koondajad.json). Seos, mitte põhjus."""
-    from lehed_ulevaade import ROLL_NIMI, koondamise_arv
+    """Koondamisteated ajajoonel ja nende lause. Seos tehisaruga = kaotatud ametid on ILO 2025 järgi tehisarule kõrgelt
+    avatud (koondajad.json). Seos, mitte põhjus. Ettevõtte enda öeldud põhjust ei loeta (Kadri 2.12.2026 00:54:
+    „nagunii seda ausalt ei öelda“)."""
+    from lehed_ulevaade import koondamise_arv
     F = (A.get("koondajad") or {}).get("firmad") or {}
     jj = [j for j in (A.get("koondamised") or {}).get("juhtumid", [])
           if t0 <= datetime.date.fromisoformat(j["kuupaev"][:10]) <= tana]
     yksik = {j["ettevote"] for j in jj if "; " not in j["ettevote"]}
     # mitme firma ühisteade („A; B“) jääb ära, kui igal firmal on oma teade (muidu oleks sama koondamine kaks korda)
     jj = [j for j in jj if "; " not in j["ettevote"] or not set(j["ettevote"].split("; ")) <= yksik]
-    nimetab, avatud, tapid = [], [], []
+    avatud, tapid = [], []
     for j in sorted(jj, key=lambda j: j["kuupaev"]):
-        firma, roll = j["ettevote"], j["roll"]
+        firma = j["ettevote"]
         tase = ((F.get(firma) or {}).get("avatus") or {}).get("tase")
-        if roll in SEOTUD_ROLL and firma not in nimetab:
-            nimetab.append(firma)
-        elif tase == "kõrge" and firma not in avatud:
+        if tase == "kõrge" and firma not in avatud:
             avatud.append(firma)
-        seos = roll in SEOTUD_ROLL or tase == "kõrge"
         arv = j.get("arv_eestis") or j.get("arv_ulem")
-        kirjeldus = (f'{kp(j["kuupaev"])}: {firma}, {koondamise_arv(j)}{" töökohta" if arv else ""}; tehisaru: {ROLL_NIMI[roll]}'
+        kirjeldus = (f'{kp(j["kuupaev"])}: {firma}, {koondamise_arv(j)}{" töökohta" if arv else ""}'
                      + ("; koondab tehisarule väga avatud ametikohti" if tase == "kõrge" else ""))
-        tapid.append((datetime.date.fromisoformat(j["kuupaev"][:10]), None, seos, arv, kirjeldus, firma))
-    avatud = [f for f in avatud if f not in nimetab]
+        tapid.append((datetime.date.fromisoformat(j["kuupaev"][:10]), None, tase == "kõrge", arv, kirjeldus, firma))
     firmad = list(dict.fromkeys(f for j in jj for f in j["ettevote"].split("; ")))
-    seotud = len(nimetab) + len(avatud)
     if not firmad:
         lause = "Kahe kuu jooksul uusi koondamisteateid pole."
     else:
-        osad = []
-        if nimetab:
-            osad.append(f'põhjusena {"nimetab" if len(nimetab) == 1 else "nimetavad"} tehisaru <b class="aj-sig">{_nimed(nimetab)}</b>')
-        if avatud:
-            osad.append(f'tehisarule väga avatud ametikohti {"koondab" if len(avatud) == 1 else "koondavad"} <b class="aj-sig">{_nimed(avatud)}</b>')
         lause = (f'{ARVSONAD.get(len(firmad), str(len(firmad))).capitalize()} ettevõtet teatas koondamisest. '
-                 + (("; ".join(osad) + ".")[0].upper() + ("; ".join(osad) + ".")[1:] if osad
-                    else "Ükski ei nimeta tehisaru põhjusena ega koonda tehisarule väga avatud ametikohti."))
-    return tapid, lause, len(firmad), (len(nimetab), len(avatud))
+                 + (f'Tehisarule väga avatud ametikohti {"koondab" if len(avatud) == 1 else "koondavad"} <b class="aj-sig">{_nimed(avatud)}</b>.'
+                    if avatud else "Ükski ei koonda tehisarule väga avatud ametikohti."))
+    return tapid, lause, len(firmad), len(avatud)
 
 
-def aja_jaotis(A, tulevad, tana, vaated, numbrilause):
+def aja_jaotis(A, tulevad, tana, vaated, numbrilause, statlause=""):
     """„Mis viimati juhtus ja mis tuleb“ (Kadri 28.11.2026; esmakülastaja teekonnad T1–T2): kaks veergu sõnadega,
     kahe kuu kokkuvõte (koondamised, numbrid, väited) klõpsu taga. Täpitelg kadus (T2): selle sisu nägi ainult hiirega.
     """
     d = lambda iso: datetime.date.fromisoformat(iso[:10])  # noqa: E731
     t0 = tana - datetime.timedelta(days=AJA_PAEVI)
-    _, k_lause, k_n, k_seos = koondamiste_rida(A, tana, t0)
+    _, k_lause, k_n, n_av = koondamiste_rida(A, tana, t0)
     # Esmakülastaja teekonnad 28.11.2026, otsus T2: täpitelg kadus, sest täpi sisu nägi ainult hiirega ja sama info oli
     # all sõnades. „Mis viimati juhtus“ on viis tähtsamat sündmust sõnadega (avaleht_vastused.viimati).
     import ajarajad
@@ -342,15 +332,11 @@ def aja_jaotis(A, tulevad, tana, vaated, numbrilause):
                   for iso, t, k, kd, naita in tulevad[:3])
     # Läbivaatus 28.11.2026, otsus O2: „seos tehisaruga“ pani lugeja arvama, et põhjus on tehisaru (Eesti Energia juht
     # ütles, et ei ole). Pealkiri hoiab kaks asja lahus: mida ettevõte ise ütleb ja kui avatud on kaotatud ametid.
-    n_nim, n_av = k_seos
-    osad = []
-    if n_nim:
-        osad.append(f'{ARVSONAD.get(n_nim, str(n_nim))} nimetab põhjusena tehisaru')
-    if n_av:
-        osad.append(f'{ARVSONAD.get(n_av, str(n_av))} koondab tehisarule väga avatud ametikohti')
     pealkiri = (f'Kahe kuuga teatas koondamisest {ARVSONAD.get(k_n, str(k_n))} ettevõtet'
-                + (f'; {" ja ".join(osad)}' if osad else "; ükski ei nimeta põhjusena tehisaru")
+                + (f'; {ARVSONAD.get(n_av, str(n_av))} koondab tehisarule väga avatud ametikohti' if n_av else "")
                 if k_n else "Kahe kuuga uusi koondamisteateid pole")
+    if statlause:
+        pealkiri += ". " + statlause.rstrip(".")
     return f"""
 <section class="pn sp12 tv" id="muutus" aria-labelledby="h-muutus">
   <div class="pn-h"><h2 id="h-muutus"><span class="kys">Mis viimati juhtus ja mis tuleb?</span> <b>{ARVSONAD.get(len(vj), str(len(vj))).capitalize()} tähtsamat sündmust kahe nädalaga</b> ¦ {pealkiri}</h2></div>{ajarajad.jaotis(A, tana)}
@@ -360,7 +346,7 @@ def aja_jaotis(A, tulevad, tana, vaated, numbrilause):
   <p class="ps">{link(vaated, "reeglid", "Kõik tähtajad ja reeglid →", "tahtajad")}</p></div></div>
   <details class="tv-kokku"><summary>Kahe kuu kokkuvõte: koondamised ja numbrid</summary>
   <ul class="tv-kl">{li1}</ul>
-  <p class="allikas">Koondamise seos tehisaruga: ettevõte nimetab põhjusena tehisaru või koondab ametikohti, mis on ILO 2025 hinnangul tehisarule kõige avatumad. Avatud ametid ei tõenda, et tehisaru oli põhjus. Koondamisteated on uudistest kogutud, nimekiri pole täielik. Kogu loend: {link(vaated, "kas-tosi", "Lahknevused ja värskus", "muutused")}.</p>
+  <p class="allikas">Tehisarule väga avatud ametikohad on ILO 2025 hinnangul kõige avatumad ametid. Avatud ametid ei tõenda, et tehisaru oli koondamise põhjus. Koondamisteated on uudistest kogutud, nimekiri pole täielik. Kogu loend: {link(vaated, "lahknevused", "Lahknevused ja värskus", "muutused")}.</p>
   </details>
   <p class="allikas">„Mis viimati juhtus“ näitab viimase {VIIMATI_PAEVI} päeva suuri uudiseid ja uusi numbreid, igast rühmast (uus number, töö, riik, maailm) kuni kaks. Sama lugu on loendis üks kord.</p>
 </section>"""
