@@ -8,6 +8,8 @@ import collections
 import datetime
 import re
 
+import mudelid
+
 from abi import ARVSONAD, SEESTYTLEV, a, kontrolli, link, jaga, pea, seotud, sonaga
 from andmekiht import AndmeViga
 from komponendid import e, faktid, kp, pr, tbl_div
@@ -322,6 +324,8 @@ def uudised(A, vaade, vaated=None):
         ("uudised", [("nadala-tahtsamad", "Nädala tähtsamad"), ("uudised-paevad", "Uudised")], sec_u),
         ("allikad", [("uudiste-allikad", "Allikad")], sec_k),
         ("kuula", [], kuula_ja_vaata(A, vaade)),
+        # Kadri 1.12.2026: mudelite võimekus avatud allikatest (METR, Epoch AI) on oma leht samas menüüs
+        ("mudelid", [("horisont", "Ülesande pikkus"), ("koondindeks", "Koondindeks"), ("hind", "Hind ja kiirus")], mudelid.jaotis(A)),
     ])
 
 

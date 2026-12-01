@@ -2309,3 +2309,15 @@ html[data-t] .tbl.tf:not(.koik) td .va-m, html[data-t] .tbl.tf:not(.koik) td .va
 .kv-o .lihtne .rida, .kv-o .lihtne .telg { grid-template-columns: 10em minmax(0, 1fr) 8.6em; }
 .kv-o .lihtne .rida .v { white-space: nowrap; }
 @media (max-width: 680px) { .kv-o .lihtne .rida, .kv-o .lihtne .telg { grid-template-columns: 7.4em minmax(0, 1fr) 6.6em; font-size: 14.5px; } }
+
+/* Leht „Mudelid“ (1.12.2026): kaks ajajoonist, lai arvutis ja kitsas telefonis, et kiri ei läheks pisikeseks */
+.mv-kitsas { display: none; }
+.mv-svg { width: 100%; height: auto; display: block; overflow: visible; margin-top: 24px; }
+.mv-gr { stroke: var(--grid); stroke-width: 1; }
+.mv-tx { font: 400 13px var(--font-sans); fill: var(--ink-3); } .mv-tx.t { fill: var(--ink); font-weight: 600; } .mv-tx.f { fill: var(--signal); font-weight: 700; }
+.mv-vahe { fill: var(--surface-2); }
+.mv-piir { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 4 3; }
+.mv-ci { stroke: var(--mark-ctx); stroke-width: 1; }
+.mv-joon { fill: none; stroke: var(--mark-ctx); stroke-width: 1.5; }
+.mv-p { fill: var(--mark-ctx); } .mv-p.f { fill: var(--mark-signal); }
+@media (max-width: 700px) { .mv-lai { display: none; } .mv-kitsas { display: block; } }

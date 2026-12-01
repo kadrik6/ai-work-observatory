@@ -12,7 +12,8 @@ from andmekiht import AndmeViga
 from komponendid import e, pr
 
 # Tõendi liik: sõna lugejale ja CSS klass
-LIIK = {"mõõdetud": "m", "arvutatud": "a", "katse": "k", "uudised": "u"}
+# „näitajate loend“ = mida allikas üldse küsib; „registriandmed“ = uuring ettevõtete registriandmetest (1.12.2026)
+LIIK = {"mõõdetud": "m", "arvutatud": "a", "katse": "k", "uudised": "u", "näitajate loend": "l", "registriandmed": "r"}
 
 
 # ---------------------------------------------------------------- tahvel

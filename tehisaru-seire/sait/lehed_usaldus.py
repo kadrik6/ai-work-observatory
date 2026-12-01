@@ -53,6 +53,7 @@ def kas_tosi_h1(A):
 
 
 def kas_tosi(A, vaade, vaated=None):
+    import stsenaarium  # siin, mitte faili päises: stsenaarium → teemamall → lehed_usaldus oleks ringimport
     V = sorted(A["vaited"], key=lambda v: (_raskus(v), v["kuupaev"]))
     n = len(V)
     loend = {k: sum(1 for v in V if _raskus(v) == k) for k in RASKUS}
@@ -144,6 +145,8 @@ def kas_tosi(A, vaade, vaated=None):
     # Usaldus (Kadri 6.11.2026 22:27): väited, lahknevused ja värskus on üks teema kolmel alamlehel
     return jaga(A, vaade, lead, [], [
         ("vaited", [("vaited", "Väited")], sec_v),
+        # Kadri 1.12.2026: AI 2027 peatükk „Late 2026“ Eesti andmete kõrval; oma jaotis, mitte väidete loendi rida (sait/stsenaarium.py)
+        ("stsenaarium", [("stsenaarium", "AI 2027")], stsenaarium.jaotis(A)),
         ("lahknevused", [("lahknevused", "Lahknevused")], sec_l),
         ("varskus", [("varskus", "Värskus"), ("muutused", "Mis muutus")], varskus_ja_muutused(A, vaated)),
     ], aside=aside)

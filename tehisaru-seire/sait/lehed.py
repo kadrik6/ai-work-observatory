@@ -728,12 +728,19 @@ def ettevotted(A, vaade, vaated=None):
     eb_url = "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table"
     # Vastus sõnaga (Kadri 25.11.2026): sõna tuleb numbrist; piirid on teema_tahvel.sona_* ja siin
     PIIR_VAHE_P = 1                        # protsendipunkti: alla selle loetakse vahe Põhjamaadega samaks
+    # Kaks tahvlit (1.12.2026): „Kasutab või saab ka kasu?“ on Eesti enda seis, võrdlus teiste riikidega on omaette tahvel
+    # Põhjamaade maatriksi ees (Kadri 30.11.2026: Eesti ees, teised riigid ainult võrdluse plokis).
+    import kasu_rida
     read = [
         dict(kys="Kui paljud kasutavad?", ank="andmed", ava="Ava kasutus Eestis ja ELis", sona=tt.sona_osa(ee["vaartus"]),
              arv=f'{pr(ee["vaartus"])}%', all=f'{ee["aasta"]}, vähemalt 10 hõivatuga ettevõtted; siht {pr(sv, 0)}% ({siht["aasta"]})',
              pilt=osariba(ee["vaartus"], 100, sv, silt=f'{pr(ee["vaartus"])}%, siht {pr(sv, 0)}%'),
              mrk=f'<span class="tv-lg siht"></span>joon = siht. {ee["aasta"] - 1}. aastaga ei võrrelda (uus tegevusalade klassifikaator EMTAK 2025).',
              liik="mõõdetud", allikas="Statistikaamet " + ee["allikas"].split("tabel ")[-1], kuup=kp(ee["avaldatud"])),
+        kasu_rida.statistika_rida(A, ee),
+        kasu_rida.eesti_rida(A),
+    ]
+    vordlus = [
         dict(kys="Kus on Eesti ELis?", ank="andmed", ava="Ava kaart ja riikide järjestus", sona=tt.sona_koht(koht, J["n"]),
              arv=f"{koht}. koht", all=f'{J["n"]} riigist, {y}', pilt=ribarida(J),
              mrk=f'{y0}: {k_ee[y0]}. koht. Eesti {pr(ee_el["vaartus"])}%, <span class="tv-lg eu"></span>EL {pr(eu["vaartus"])}%.',
@@ -750,20 +757,22 @@ def ettevotted(A, vaade, vaated=None):
     if KU:
         n_hea = sum(tt.katse_number(r["leid"])[1] for r in KU)
         sona_katsed = "Jah, katsetes" if n_hea == len(KU) else "Katsetes mitte" if n_hea == 0 else "Mitte igas ülesandes"
-        read.append(dict(kys="Kas tehisaru tõstab tootlikkust?", ank="kasu", ava="Ava katsed ja uuringud", sona=sona_katsed,
+        read.append(dict(kys="Mida näitavad katsed?", ank="kasu", ava="Ava katsed ja uuringud", sona=sona_katsed,
                          arv=f"{len(KU)} katset", all=f"{n_hea} katses tootlikkus kasvas; igaüks eri ülesandes",
                          pilt=tt.katse_ruudud(KU), mrk=tt.katse_loend(KU) + " Katsed on seire valik, mitte kõigi uuringute ülevaade; numbreid ei liideta.",
                          liik="katse", allikas=f"{len(KU)} uuringut", kuup="avaldatud " + "–".join(sorted({min(map(tt.aasta, KU)), max(map(tt.aasta, KU))}))))
     sona_voimekus = ("Jah" if not maas else "Enamikus näitajates" if len(tasemel) * 2 > len(P) else
                      "Pooltes näitajates" if len(tasemel) * 2 == len(P) else "Vähestes näitajates" if tasemel else "Veel mitte")
-    read.append(dict(kys="Kas võimekus on Põhjamaade tasemel?", ank="pohjamaad", ava="Vaata üheksat näitajat", sona=sona_voimekus,
+    vordlus.append(dict(kys="Kas võimekus on Põhjamaade tasemel?", ank="pohjamaad", ava="Vaata üheksat näitajat", sona=sona_voimekus,
                      arv=f"{len(tasemel)} / {len(P)}", all="näitajat Põhjamaade (Soome, Rootsi, Taani, Norra) vahemikus",
                      pilt=tt.ruudud(P), mrk=("Maas: " + e(", ".join(p["nimi"][:1].lower() + p["nimi"][1:] if not p["nimi"][1:2].isupper() else p["nimi"] for p in maas)) + "."
                                              if maas else "Üheski näitajas pole maas.") + " Näitajad ja taseme piiri valis seire; teise valikuga oleks arv teine.",
                      liik="mõõdetud", allikas="Eurostat, UNESCO UIS", kuup=f'andmeaastad {min(p["a"] for p in P)}–{max(p["a"] for p in P)}'))
     allikad = [ee["avaldatud"], ee_el.get("avaldatud"), A["leiud"]["gem-ai-teadlikkus"]["avaldatud"], siht["kontrollitud"]]
     allikad = [d + "-01" if d and len(d) == 7 else d for d in allikad]
-    sec_tahvel = tt.vastustahvel("tahvel", "Mis on ettevõtete seis?", "Iga rida on oma skaalal; eri ridade numbreid ei võrrelda.", read)
+    sec_tahvel = tt.vastustahvel("tahvel", "Kasutab või saab ka kasu?",
+                                 "Kasutus on statistikas mõõdetud, kasu mitte. Iga rida on eri liiki tõend; ridade numbreid ei võrrelda.", read)
+    sec_vordlus = tt.vastustahvel("vordlus", "Võrdlus ELi ja Põhjamaadega", "Iga rida on oma skaalal; eri ridade numbreid ei võrrelda.", vordlus)
     uks = tt.uksikasjad([
         ("andmed", "Kus on Eesti ELis?", "kaart, järjestus, riikide 2026. aasta numbrid, ekspertide hinnang", sec_andmed),
         ("ligipaas", "Mida firmad töötajatele lubavad?", f"{len(S)} otsust ja põhjused", _ligipaas(A)),
@@ -780,6 +789,7 @@ def ettevotted(A, vaade, vaated=None):
     return jaga(A, vaade, lead, [], [
         ("tahvel", [("tahvel", "Ülevaade")], sec_tahvel),
         *ryhmaplokid,
+        ("vordlus", [("vordlus", "Võrdlus ELiga")], sec_vordlus),
         ("pohjamaad", [("pohjamaad", "Põhjamaad")], _pohjamaad(A)),
         ("uksikasjad", [("andmed", "Kus ELis?"), ("ligipaas", "Mida firmad lubavad?"), ("kasu", "Kas tasub?"), ("voimekus", "Võimekus"),
                         ("t-allikad", "Allikad")], uks),
