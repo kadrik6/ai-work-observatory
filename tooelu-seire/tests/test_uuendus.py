@@ -110,9 +110,46 @@ def test_ai_tood_liigitab_ja_eraldab_firma_uldlause(tmp_path):
     # 3 = "data communication", 5 = firmanimi: ei ole AI- ega andmetöö.
     assert ruhm == {1: "ai_amet", 2: "andmeamet", 4: "ai_oskus", 6: "ai_firma_noue", 7: "ai_firma_noue", 8: "ai_oskus"}
     assert d["kuulutusi_kokku"] == 8 and d["portaali_kokku"] == 8
-    assert d["kuulutused"][0].keys() == {"id", "ruhm", "pealkiri", "tooandja", "maakond", "kaugtoo", "avaldatud", "url", "uus"}
+    assert d["kuulutused"][0].keys() == {"id", "ruhm", "pealkiri", "tooandja", "maakond", "kaugtoo", "avaldatud", "url", "uus", "valdkonnad"}
     assert "positionContent" not in json.dumps(d)
     # Teisel käivitusel on kõik juba nähtud.
     subprocess.run([sys.executable, "-I", str(UUENDUS / "ai_tood.py"), str(_tulemus(tmp_path, k, 8))], env=env, check=True)
     d = json.loads((tmp_path / "ai_tookuulutused.json").read_text())
     assert all(g["uusi"] == 0 for g in d["ruhmad"].values())
+
+
+def test_ai_tood_loeb_oskusi_ainult_loetava_tekstiga_kuulutustest(tmp_path):
+    """30.11.2026: oskuste loendus ja osakaalude jagaja. Pildina kuulutus (lühike tekst) ei ole ei lugejas ega jagajas,
+    Töötukassa vahendatud kuulutus ei ole tööandja ja „excellent“ ei ole Excel."""
+    pikk = " Pakume huvitavat tööd, arenguvõimalusi, sõbralikku meeskonda ja paindlikku tööaega." * 3
+    tk = "Töötukassa vahendatud pakkumised"
+    k = [{"id": 1, "positionTitle": "Raamatupidaja", "employerName": "A", "categories": [10], "positionContent": "Vajalik Exceli ja SQL oskus." + pikk},
+         {"id": 2, "positionTitle": "Müügijuht", "employerName": "B", "categories": [10], "positionContent": "We offer excellent conditions. Python is a plus." + pikk},
+         {"id": 3, "positionTitle": "Analüütik", "employerName": tk, "categories": [10], "positionContent": "Excel, inglise keel ja B-kategooria juhiluba." + pikk},
+         {"id": 4, "positionTitle": "Arendaja", "employerName": "C", "categories": [10], "positionContent": "Vaata pilti."},
+         {"id": 5, "positionTitle": "Tugiisik", "employerName": "A", "categories": [10], "positionContent": "Kasutame tehisintellekti tööriistu, nt Claude." + pikk}]
+    env = dict(os.environ, UUDISED=str(tmp_path))
+    r = subprocess.run([sys.executable, "-I", str(UUENDUS / "ai_tood.py"), str(_tulemus(tmp_path, k, 5))],
+                       env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    d = json.loads((tmp_path / "ai_tookuulutused.json").read_text())
+    O = d["oskused"]
+    assert (O["kuulutusi"], O["loetavaid"], d["tekstiga_kokku"]) == (5, 4, 4)
+    assert O["tooandjaid"] == 2  # A ja B; C kuulutus on pildina, Töötukassa ei ole tööandja
+    arv = {x["nimi"]: (x["kuulutusi"], x["tooandjaid"]) for x in O["oskused"]}
+    assert arv["Excel"] == (2, 1)  # kuulutused 1 ja 3; „excellent“ ei loe ja Töötukassa ei ole tööandja
+    assert arv["SQL"] == (1, 1) and arv["Python"] == (1, 1) and arv["Tehisaru"] == (1, 1)
+    assert arv["Inglise keel"][0] == 1 and arv["Juhiluba"][0] == 1
+    assert all(x["kuulutusi"] <= O["loetavaid"] for x in O["oskused"])
+    assert {x["ruhm"] for x in O["oskused"]} >= {"keeled", "muu", "andmed", "tehisaru"}
+    assert O["ajalugu"][-1]["loetavaid"] == 4
+    # rühma lugeja samast hulgast mis jagaja
+    assert d["ruhmad"]["ai_oskus"]["arv"] == 1 and d["ruhmad"]["ai_oskus"]["tekstiga"] == 1
+    # IT-kuulutuste jagajad: nimega tööandjad ja loetava tekstiga kuulutused
+    T = d["it_toovahendid"]
+    assert (T["it_kuulutusi"], T["it_tooandjaid"], T["it_loetavaid"], T["it_loetavate_tooandjaid"]) == (5, 3, 4, 2)
+    assert T["ai_mainib_loetav"] == {"kuulutusi": 1, "tooandjaid": 1}
+    assert T["ai_mainib_loetav"]["tooandjaid"] <= T["it_loetavate_tooandjaid"] <= T["it_tooandjaid"]
+    assert all("loetav" in x for x in T["kuulutused"])
+    # kuulutuse teksti ei salvestata
+    assert "positionContent" not in json.dumps(d) and "sõbralikku meeskonda" not in json.dumps(d, ensure_ascii=False)

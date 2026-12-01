@@ -1,0 +1,497 @@
+"""Mis tööd kasvavad ja mis oskusi kuulutused küsivad (Kadri 30.11.2026: „how does it help me to pick what I have to
+learn … what are the different works that are becoming more important, and what does the data show about it,
+especially the ones that are coming from job sites“).
+
+Kes loeb: tehisarule avatud ameti töötaja, kes valib, mida õppida või kuhu liikuda.
+Küsimus: mis ametirühmades on tööd juurde tulnud ja mis oskusi tööandjad kuulutuses nimetavad?
+Pärast teab lugeja, mis rühmad on 2022. aastast selgelt kasvanud või kahanenud, kui avatud need on tehisarule,
+mida kaks suurt tööportaali samal ajal näitavad ja mis oskusi tema valdkonna kuulutused nimetavad.
+Põhiline: vastuse lause ja üks graafik. Toetav: kõigi rühmade tabel. Valikuline: reeglid ja piirangud.
+
+Kolm plokki lehtedele „Kus on võimalus?“ (sait/voimalus.py paneb need alamlehtedele):
+- ametirühmade hõive muutus: Statistikaamet TT2109 (sisu/ee-hoive-ametid-aastad.csv, sait/lae_ametid.py) ja ILO
+  avatus rühma kaupa (sama arvutus mis lehel „Minu amet“, kaal: PA633 töötajad 2022);
+- kuulutuste arvu muutus valdkonniti kahes portaalis (sisu/toopakkumised-valdkonnad.csv, sait/lae_valdkonnad.py);
+- oskused kuulutustes (sisu/ai-tookuulutused.json võti „oskused“, tooelu-seire/uuendus/ai_tood.py).
+Leht ei anna nõu: ta näitab, mida andmed ütlevad ja kus on nende piir. Kõik laused arvutatakse andmetest.
+"""
+import csv
+import datetime
+from pathlib import Path
+
+import teemamall as tm
+from andmekiht import AndmeViga
+from komponendid import allikarida, e, kp, lihtribad, pr, tbl_div
+
+SISU = Path(__file__).resolve().parent / "sisu"
+TT2109_URL = "https://andmed.stat.ee/et/stat/sotsiaalelu__tooturg__heivatud__aastastatistika/TT2109"
+ILO_URL = "https://webapps.ilo.org/static/english/intserv/working-papers/wp140/index.html"
+KATKESTUS_URL = "https://www.stat.ee/et/eesti-toojou-uuringu-metoodika-muudatused"
+ALUS = 2022  # tööjõu-uuringu aegrea katkestus on 2021; sama algusaasta mis lehtedel „Tööturg“ ja „Minu amet“
+# Selge muutus: vähemalt 2000 inimest ja vähemalt 10%. Statistikaamet selles tabelis usalduspiire ei avalda;
+# piir on seire enda ettevaatlik valik, sest ametirühmad on väikesed ja valikuuringu hinnang kõigub.
+PIIR_TUHAT, PIIR_PROTSENT = 2.0, 10.0
+HYPE_OSA = 0.8  # kui üle 80% muutusest tuli viimase aastaga, on see ühe aasta hüpe, mitte püsiv suund
+AVATUD_PIIR = 50.0  # rühm on „tehisarule avatud“, kui vähemalt pool töötajatest on ILO astmega 1–4 ametites
+AVATUD = ("1", "2", "3", "4")
+
+# Sama valdkond kahes portaalis. Portaalid liigitavad kuulutusi ise, seepärast on sees ainult selgelt sama sisuga
+# valdkonnad; arve ei liideta ega võrrelda omavahel, võrreldakse ainult muutuse suunda.
+PAARID = [
+    ("Infotehnoloogia", "Infotehnoloogia", "Infotehnoloogia"),
+    ("Tervishoid ja sotsiaaltöö", "Tervishoid ja sotsiaaltöö", "Tervishoid / Sotsiaaltöö"),
+    ("Haridus ja teadus", "Haridus / teadus", "Haridus / Teadus"),
+    ("Ehitus ja kinnisvara", "Ehitus / kinnisvara", "Ehitus / Kinnisvara"),
+    ("Logistika ja transport", "Logistika / transport", "Transport / Logistika"),
+    ("Tootmine", "Tootmine / töötlemine", "Tööstus / Tootmine"),
+    ("Müük", "Müük", "Müük"),
+    ("Turundus ja reklaam", "Turundus / reklaam", "Turundus / Reklaam / PR"),
+    ("Juhtimine", "Juhtimine", "Juhtimine"),
+    ("Avalik sektor", "Avalik sektor", "Riigi- ja avalik haldus"),
+]
+PORTAALID = ("CV.ee", "CV Keskus")
+AKEN = 7  # päeva keskmine silub nädalapäeva mõju
+VAHE_PAEVI = 28  # võrdlus sama pikkusega aknaga neli nädalat varem; kui rida on lühem, siis rea esimese aknaga
+PIIR_PORTAAL = 5.0  # alla 5% muutus loetakse samaks
+OSKUSI_REAS = 5
+OSKUS_VALDKONNAS = 2  # valdkonna tabelis on oskus, mida nimetab vähemalt kaks kuulutust; üks kuulutus on juhus
+
+
+def _arvt(n):
+    return f"{int(round(n)):,}".replace(",", " ")
+
+
+def _csv(nimi):
+    with open(SISU / nimi, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def _vaike(s):
+    return s[:1].lower() + s[1:]
+
+
+VAIKE_OSKUS = ("Inglise keel", "Vene keel", "Soome keel", "Juhiluba", "Tehisaru", "Projektijuhtimine", "Andmeanalüüs",
+               "Raamatupidamistarkvara", "Pilveteenused", "Turundustööriistad")
+
+
+def _oskus(nimi):
+    """Oskuse nimi lause sees: üldnimi väikese tähega, pärisnimi (Excel, SQL, Python) nagu on."""
+    return _vaike(nimi) if nimi.startswith(VAIKE_OSKUS) else nimi
+
+
+def _nimi(r):
+    """Rühma nimi lause sees: väike algustäht (lühend jääb suureks) ja „, v.a …“ sulgudes, et loetelu ei läheks segi."""
+    n = r["nimi"] if r["nimi"][:2].isupper() else _vaike(r["nimi"])
+    pea, sep, erand = n.partition(", v.a ")
+    return f"{pea} (v.a {erand})" if sep else n
+
+
+def _lyhi(r):
+    """Rühma nimi vastuse lauses ilma erandita („v.a elektrikud“); täisnimi on graafikul ja tabelis."""
+    return _nimi(r).split(" (")[0]
+
+
+# ---------------------------------------------------------------- ametirühmad
+
+def avatus():
+    """ISCO kahekohaline rühm → % töötajatest (PA633, 2022), kes on ILO astmega 1–4 ametites."""
+    import minu_amet
+    g = {}
+    for a in minu_amet.ametid():
+        x = g.setdefault(a["kood"][:2], [0, 0])
+        x[1] += a["fte"]
+        if a["aste"] in AVATUD:
+            x[0] += a["fte"]
+    return g
+
+
+def ametiryhmad(alus=ALUS):
+    """Hõivatud ametirühma järgi: muutus alusaastast uusima aastani. Rühm, millel üks kahest aastast on avaldamata,
+    jääb välja ja loetakse eraldi (avaldamata lahtrit ei tuletata)."""
+    read = _csv("ee-hoive-ametid-aastad.csv")
+    aastad = sorted({int(r["aasta"]) for r in read})
+    uusim = aastad[-1]
+    if alus not in aastad or uusim - alus < 2:
+        raise AndmeViga(f"Ametirühmade aegrida: vaja on aastaid {alus} ja vähemalt {alus + 2}, failis on {aastad[0]}–{uusim}")
+    av = avatus()
+    nimi, v = {}, {}
+    for r in read:
+        nimi[r["isco"]] = r["nimi"]
+        v.setdefault(r["isco"], {})[int(r["aasta"])] = float(r["tuhat"]) if r["tuhat"] else None
+    out, puudu = [], []
+    for k in nimi:
+        v0, v1, eel = v[k].get(alus), v[k].get(uusim), v[k].get(uusim - 1)
+        if v0 is None or v1 is None:
+            puudu.append(nimi[k])
+            continue
+        koodid = k[2:].split("_")
+        a = sum(av.get(x, [0, 0])[0] for x in koodid)
+        b = sum(av.get(x, [0, 0])[1] for x in koodid)
+        d = v1 - v0
+        selge = abs(d) >= PIIR_TUHAT and abs(d / v0 * 100) >= PIIR_PROTSENT
+        hype = bool(selge and eel is not None and (v1 - eel) * d > 0 and abs(v1 - eel) > HYPE_OSA * abs(d))
+        out.append({"isco": k, "nimi": nimi[k], "v0": v0, "v1": v1, "d": d, "p": d / v0 * 100,
+                    "avatud": a / b * 100 if b else None, "selge": selge, "hype": hype,
+                    "rida": [(y, v[k].get(y)) for y in range(alus, uusim + 1)]})
+    if len(out) < 30:
+        raise AndmeViga(f"Ametirühmade aegrida: võrreldavaid rühmi on ainult {len(out)}")
+    out.sort(key=lambda r: (-round(r["d"], 1), -r["v1"]))  # sama näidatud muutusega rühmadest on suurem ees
+    return {"read": out, "puudu": puudu, "alus": alus, "uusim": uusim, "uuendatud": read[0]["uuendatud"]}
+
+
+def _hinnang(r):
+    if not r["selge"]:
+        return "väike muutus"
+    return ("kasv" if r["d"] > 0 else "langus") + (", ühe aastaga" if r["hype"] else "")
+
+
+def _tuh(d):
+    return f'{"+" if d > 0 else "−" if d < 0 else ""}{pr(abs(d))} tuhat'
+
+
+def kasvavad_vastus(R):
+    """Ploki vastuse lause ja selle osad andmetest."""
+    kasv = [r for r in R["read"] if r["selge"] and r["d"] > 0 and not r["hype"]]
+    langus = [r for r in R["read"] if r["selge"] and r["d"] < 0]
+    if len(kasv) < 3:
+        raise AndmeViga("Ametirühmade plokk: püsiva selge kasvuga rühmi on alla kolme; kirjuta vastuse lause ümber")
+    avatud = [r for r in R["read"] if r["avatud"] is not None and r["avatud"] >= AVATUD_PIIR]
+    av_kasv = [r for r in avatud if r["selge"] and r["d"] > 0]
+    av_pysiv = [r for r in av_kasv if not r["hype"]]
+    if av_pysiv:
+        teine = "Tehisarule avatud rühmadest on selge kasv: " + ", ".join(_lyhi(r) for r in av_pysiv[:2])
+    elif len(av_kasv) == 1:
+        teine = f"Tehisarule avatud rühmadest kasvas selgelt ainult „{_lyhi(av_kasv[0])}“, ja seda ühe aastaga"
+    elif av_kasv:
+        teine = "Tehisarule avatud rühmades tuli selge kasv ühe aastaga"
+    else:
+        teine = "Tehisarule avatud rühmades selget kasvu ei ole"
+    return {"kasv": kasv, "langus": langus, "avatud": avatud, "av_kasv": av_kasv, "teine": teine,
+            "lause": f"Suurim kasv: {_lyhi(kasv[0])}, {_lyhi(kasv[1])} ning {_lyhi(kasv[2])}. {teine}"}
+
+
+def _rea_alam(r, R):
+    av = "avatust ei saa arvutada" if r["avatud"] is None else f'avatud ametites {pr(r["avatud"], 0)}%'
+    return f'{pr(r["v0"])} → {pr(r["v1"])} tuhat · {av}'
+
+
+def _on_avatud(r):
+    return r["avatud"] is not None and r["avatud"] >= AVATUD_PIIR
+
+
+def _ribad(read, R, lopp, samm=2, fookus=_on_avatud):
+    """Muutus nullist mõlemale poole, sama märgistus mis komponendid.muutus. Erinevus: nimele on lai veerg (pikad
+    rühmanimed), fookusvärvis võib olla mitu rida (tehisarule avatud rühmad) ja telefonis on nimi riba kohal."""
+    pos = lambda x: (x + lopp) / (2 * lopp) * 100  # noqa: E731
+    null = pos(0)
+    out = ['<div class="ribad muutus kv-m" aria-hidden="true">']
+    for r in read:
+        d = round(r["d"], 1)
+        if d == 0:
+            riba = f'<span class="nullmark" style="left:{null:.2f}%"></span>'
+        else:
+            a, b = sorted((null, pos(d)))
+            riba = f'<span class="tulp {"neg" if d < 0 else "pos"}" style="left:{a:.2f}%;width:{b - a:.2f}%"></span>'
+        out.append(f'<div class="rida{" fookus" if fookus(r) else ""}"><span class="n">{e(r["nimi"])}<small>{e(_rea_alam(r, R))}</small></span>'
+                   f'<span class="rada"><i class="null" style="left:{null:.2f}%"></i>{riba}</span>'
+                   f'<span class="v">{_tuh(r["d"]).replace(" tuhat", "")}{" *" if r["hype"] else ""}</span></div>')
+    tick, x = [], -lopp
+    while x <= lopp + 1e-9:
+        tick.append(f'<span style="left:{pos(x):.2f}%">{"+" if x > 0 else "−" if x < 0 else ""}{pr(abs(x), 0)}</span>')
+        x += samm
+    out.append(f'<div class="telg"><span></span><span class="rada">{"".join(tick)}</span><span></span></div></div>')
+    return "".join(out)
+
+
+def sec_kasvavad(R=None):
+    R = R or ametiryhmad()
+    V = kasvavad_vastus(R)
+    y0, y1 = R["alus"], R["uusim"]
+    selged = [r for r in R["read"] if r["selge"]]
+    lopp = -(-max(abs(r["d"]) for r in selged) // 2) * 2
+    graafik = _ribad(selged, R, lopp)
+    hype = [r for r in selged if r["hype"]]
+    tarn = (f'<p class="margis">* Ühe aasta hüpe: üle {pr(HYPE_OSA * 100, 0)}% muutusest tuli aastaga {y1 - 1} → {y1} '
+            f'({", ".join(_nimi(r) for r in hype)}). Üks aasta ei näita veel püsivat suunda.</p>') if hype else ""
+    av = V["avatud"]
+    av_read = sorted(av, key=lambda r: -r["v1"])
+    av_graafik = _ribad(av_read, R, lopp, fookus=lambda r: r["selge"])
+    tr = "".join(
+        f'<tr><th scope="row">{e(r["nimi"])}</th><td class="v">{pr(r["v0"])}</td><td class="v">{pr(r["v1"])}</td>'
+        f'<td class="v">{_tuh(r["d"]).replace(" tuhat", "")}</td><td class="v">{"+" if r["p"] > 0 else "−" if r["p"] < 0 else ""}{pr(abs(r["p"]), 0)}%</td>'
+        f'<td class="v">{"–" if r["avatud"] is None else pr(r["avatud"], 0) + "%"}</td><td>{e(_hinnang(r))}</td></tr>' for r in R["read"])
+    puudu = (f' Avaldamata lahtri tõttu jääb võrdlusest välja: {", ".join(_vaike(n) for n in R["puudu"])}.' if R["puudu"] else "")
+    kokku0 = sum(r["v0"] for r in R["read"])
+    kokku1 = sum(r["v1"] for r in R["read"])
+    return f"""
+<section class="jaotis" id="kasvavad" aria-labelledby="h-kasvavad">
+  <header><h2 id="h-kasvavad">{tm.kys("Mis ametirühmad kasvavad?", e(V["lause"]))}</h2>
+  <p class="alam">Hõivatud Eestis ametirühma järgi, {y0} → {y1}, tuhat inimest. Graafikul on rühmad, kus muutus on selge: vähemalt {_arvt(PIIR_TUHAT * 1000)} inimest ja vähemalt {pr(PIIR_PROTSENT, 0)}%. „Avatud ametites“ näitab, kui suur osa rühma töötajatest on ametites, mille ülesandeid saab generatiivne tehisaru ILO hinnangul teha.</p></header>
+  <figure aria-labelledby="g-kasvavad">
+    <figcaption><span class="gt" id="g-kasvavad">Selge muutusega ametirühmad Eestis, hõivatute arvu muutus {y0} → {y1}, tuhat</span>
+      <span class="gs">Sinine: rühm, kus vähemalt pool töötajatest on tehisarule avatud ametites. Rea all: hõivatud {y0} → {y1} ja avatud ametite osa.</span></figcaption>
+    {graafik}
+    {tarn}
+    <p class="peidus">{"; ".join(f'{e(r["nimi"])} {_tuh(r["d"])}' for r in selged)}.</p>
+  </figure>
+  <figure aria-labelledby="g-avatud-ryhmad">
+    <figcaption><span class="gt" id="g-avatud-ryhmad">Tehisarule avatud ametirühmad: selge kasv on {len(V["av_kasv"])} rühmas {len(av)}-st</span>
+      <span class="gs">Hõivatute arvu muutus {y0} → {y1}, tuhat; suurim rühm üleval, sama telg mis ülal. Sinine: muutus on selge.</span></figcaption>
+    {av_graafik}
+    <p class="peidus">{"; ".join(f'{e(r["nimi"])} {_tuh(r["d"])}' for r in av_read)}.</p>
+  </figure>
+  <details class="tt-pl v-ava"><summary>Näita kõiki {len(R["read"])} ametirühma</summary>
+    {tbl_div("1:11em -3 -6")}<table class="tabel"><caption class="peidus">Hõivatud ametirühma järgi, {y0} ja {y1}, tuhat</caption>
+    <thead><tr><th scope="col">Ametirühm</th><th scope="col" class="v">{y0}</th><th scope="col" class="v">{y1}</th><th scope="col" class="v">Muutus, tuhat</th><th scope="col" class="v">Muutus, %</th><th scope="col" class="v">Avatud ametites</th><th scope="col">Hinnang</th></tr></thead>
+    <tbody>{tr}</tbody></table></div>
+    <p class="margis">Tabelis on {len(R["read"])} kahekohalise koodiga ametirühma, kokku {pr(kokku0)} → {pr(kokku1)} tuhat hõivatut.{puudu}</p>
+  </details>
+  <ul class="kmt-piir">
+    <li><b>Muutus ei näita põhjust.</b> Ehituses, tervishoius ja tööstuses on oma põhjused ning majandus oli 2023–2024 languses. Number ei ütle, et tehisaru on rühma kasvatanud või kahandanud.</li>
+    <li><b>Aastaarvud lõpevad {y1}. aastaga.</b> 2026. aasta sügisel teatatud koondamised ei ole neis sees. Uuemat seisu näitavad pearühmade kvartaliandmed lehel <a href="too-minu-amet.html#ametiryhmad">Minu amet</a> ja tööportaalid allpool.</li>
+    <li><b>See on valikuuring.</b> Väikese rühma hinnang kõigub aastast aastasse; seepärast loeb leht selgeks ainult suure muutuse. Piir on seire enda valik, Statistikaamet selles tabelis usalduspiire ei avalda. {y0}. aastast varasemaid aastaid ei võrrelda, sest tööjõu-uuringu <a href="{KATKESTUS_URL}">metoodika muutus 2021. aastal</a>.</li>
+    <li><b>Rühm ei ole amet.</b> Oma ameti avatust ja töötajate arvu näitab leht <a href="too-minu-amet.html">Minu amet</a>.</li>
+  </ul>
+  {allikarida([("Statistikaamet, TT2109", TT2109_URL, "hõivatud ametiala järgi, uuendatud " + kp(R["uuendatud"])), ("ILO 2025, kokkupuute indeks", ILO_URL, "avatus ametite kaupa; kaal Statistikaamet PA633, 2022")])}
+</section>"""
+
+
+def kasvavad_rida(R=None, leht=""):
+    """Tahvli rida lehele „Kus on võimalus?“."""
+    R = R or ametiryhmad()
+    V = kasvavad_vastus(R)
+    r = V["kasv"][0]
+    return dict(kys="Mis ametirühm on kõige rohkem kasvanud?", ank="kasvavad", leht=leht, ava="Ava kõik ametirühmad",
+                sona=r["nimi"].split(",")[0], arv=_tuh(r["d"]).replace(" tuhat", " tuhat"),
+                all=f'{R["alus"]} → {R["uusim"]}: {pr(r["v0"])} → {pr(r["v1"])} tuhat hõivatut', pilt="",
+                mrk=(f"{V['lause']}. Selge muutus on vähemalt {_arvt(PIIR_TUHAT * 1000)} inimest ja vähemalt {pr(PIIR_PROTSENT, 0)}%. "
+                     "Muutus ei näita põhjust ja aastaarvud lõpevad 2025. aastaga."),
+                liik="mõõdetud", allikas="Statistikaamet TT2109", kuup="uuendatud " + kp(R["uuendatud"]))
+
+
+# ---------------------------------------------------------------- tööportaalid
+
+def portaalide_muutus():
+    """Kuulutuste arv valdkonnas: viimase 7 päeva keskmine ja sama pikk aken varem, kummaski portaalis eraldi.
+    None, kui aegrida on võrdluseks liiga lühike (alla kolme nädala)."""
+    f = SISU / "toopakkumised-valdkonnad.csv"
+    if not f.exists():
+        return None
+    arv = {}
+    for r in _csv(f.name):
+        arv.setdefault((r["portaal"], r["valdkond"]), {})[r["kuupaev"]] = int(r["arv"])
+    paevad = sorted({d for (p, _), x in arv.items() if p in PORTAALID for d in x})
+    if len(paevad) < 3 * AKEN:
+        return None
+    uus = paevad[-AKEN:]
+    siht = (datetime.date.fromisoformat(uus[-1]) - datetime.timedelta(days=VAHE_PAEVI)).isoformat()
+    vanad = [d for d in paevad if d <= siht][-AKEN:]
+    if len(vanad) < AKEN:
+        vanad = paevad[:AKEN]
+
+    def kesk(p, v, dd):
+        x = arv.get((p, v), {})
+        return sum(x[d] for d in dd) / len(dd) if all(d in x for d in dd) else None
+
+    read = []
+    for nimi, a, b in PAARID:
+        osad = []
+        for p, v in zip(PORTAALID, (a, b)):
+            k0, k1 = kesk(p, v, vanad), kesk(p, v, uus)
+            osad.append(None if k0 is None or k1 is None or not k0 else {"k0": k0, "k1": k1, "p": (k1 / k0 - 1) * 100})
+        if None in osad:
+            continue
+        m = [round(o["p"]) for o in osad]  # hinnang samast täisprotsendist, mida lugeja tabelis näeb
+        suund = ("kasv" if all(x >= PIIR_PORTAAL for x in m) else "langus" if all(x <= -PIIR_PORTAAL for x in m)
+                 else "eri suunas" if (max(m) >= PIIR_PORTAAL and min(m) <= -PIIR_PORTAAL)
+                 else "ainult ühes" if any(abs(x) >= PIIR_PORTAAL for x in m) else "selget muutust pole")
+        read.append({"nimi": nimi, "osad": osad, "suund": suund})
+    kokku = [{"k0": kesk(p, "KOKKU", vanad), "k1": kesk(p, "KOKKU", uus)} for p in PORTAALID]
+    if len(read) < 5 or any(k["k0"] is None or k["k1"] is None for k in kokku):
+        return None
+    paevi = (datetime.date.fromisoformat(uus[-1]) - datetime.date.fromisoformat(vanad[-1])).days
+    return {"read": read, "kokku": kokku, "vanad": (vanad[0], vanad[-1]), "uus": (uus[0], uus[-1]), "paevi": paevi,
+            "algus": paevad[0], "paevad": len(paevad)}
+
+
+def _ajaga(paevi):
+    """„nelja nädalaga“ ainult siis, kui vahe on täisnädalates; muidu päevades, et lause ei ümardaks aega."""
+    if paevi % 7 == 0 and 2 <= paevi // 7 <= 4:
+        return {2: "kahe", 3: "kolme", 4: "nelja"}[paevi // 7] + " nädalaga"
+    return f"{paevi} päevaga"
+
+
+MITMES = {1: "ühes", 2: "kahes", 3: "kolmes", 4: "neljas", 5: "viies", 6: "kuues", 7: "seitsmes", 8: "kaheksas", 9: "üheksas", 10: "kümnes"}
+SUUND_SILT = {"kasv": "Mõlemas kasvas", "langus": "Mõlemas kahanes", "eri suunas": "Eri suunas",
+              "ainult ühes": "Ainult ühes portaalis", "selget muutust pole": "Selget muutust pole"}
+
+
+MITMES_KUULUTUSES = {2: "kaks", 3: "kolm"}
+
+
+def _pm(p):
+    p = round(p)  # märk ümardatud arvu järgi, et ei tekiks „−0%“
+    return f'{"+" if p > 0 else "−" if p < 0 else ""}{pr(abs(p), 0)}%'
+
+
+def sec_portaalid_muutus(P=None):
+    P = P or portaalide_muutus()
+    if P is None:
+        return ""
+    kasv = [r for r in P["read"] if r["suund"] == "kasv"]
+    langus = [r for r in P["read"] if r["suund"] == "langus"]
+    aeg = _ajaga(P["paevi"])
+    loend = lambda rr: f"{MITMES.get(len(rr), len(rr))} valdkonnas: {', '.join(_vaike(r['nimi']) for r in rr)}"  # noqa: E731
+    if kasv:
+        vastus = f"Kuulutuste arv kasvas {aeg} mõlemas portaalis {loend(kasv)}"
+        if langus:
+            vastus += f". Mõlemas kahanes see {loend(langus)}"
+    elif langus:
+        vastus = f"Kuulutuste arv kahanes {aeg} mõlemas portaalis {loend(langus)}"
+    else:
+        vastus = f"Kuulutuste arv ei muutunud {aeg} üheski valdkonnas mõlemas portaalis samas suunas"
+    jarj = {k: i for i, k in enumerate(SUUND_SILT)}
+    read = sorted(P["read"], key=lambda r: (jarj[r["suund"]], -sum(o["p"] for o in r["osad"])))
+    tr = "".join(
+        f'<tr><th scope="row">{e(r["nimi"])}</th>'
+        + "".join(f'<td class="v">{_arvt(o["k0"])} → {_arvt(o["k1"])}<br><small>{_pm(o["p"])}</small></td>' for o in r["osad"])
+        + f'<td>{e(SUUND_SILT[r["suund"]])}</td></tr>'
+        for r in read)
+    k = P["kokku"]
+    kokku_l = "; ".join(f'{p}: {_arvt(x["k0"])} → {_arvt(x["k1"])}' for p, x in zip(PORTAALID, k))
+    return f"""
+<section class="jaotis" id="portaalid-muutus" aria-labelledby="h-portaalid-muutus">
+  <header><h2 id="h-portaalid-muutus">{tm.kys("Mida näitavad tööportaalid praegu?", e(vastus))}</h2>
+  <p class="alam">Kuulutuste arv valdkonnas kahes suurimas portaalis: seitsme päeva keskmine {kp(P["vanad"][0])[:-5]}–{kp(P["vanad"][1])} ja {kp(P["uus"][0])[:-5]}–{kp(P["uus"][1])}. See on värske märk, mitte statistika: seire loeb portaale alates {kp(P["algus"])} ja nii lühike aeg ei tõenda suunda, sest aastaaja mõju ei ole teada.</p></header>
+  {tbl_div("1:8em")}<table class="tabel"><caption class="peidus">Kuulutuste arv valdkonnas kahes portaalis, seitsme päeva keskmine</caption>
+  <thead><tr><th scope="col">Valdkond</th><th scope="col" class="v">{PORTAALID[0]}</th><th scope="col" class="v">{PORTAALID[1]}</th><th scope="col">Suund</th></tr></thead>
+  <tbody>{tr}</tbody></table></div>
+  <ul class="kmt-piir">
+    <li><b>Portaale ei liideta.</b> Sama kuulutus võib olla mõlemas ja kumbki portaal liigitab valdkondi ise. Seepärast võrdleb leht ainult suunda: muutus loeb, kui see on mõlemas portaalis vähemalt {pr(PIIR_PORTAAL, 0)}%. „Ainult ühes portaalis“ tähendab, et teises jäi muutus alla selle piiri.</li>
+    <li><b>Kuulutus ei ole töökoht.</b> Üks kuulutus võib otsida mitut inimest ja osa kohti täidetakse kuulutuseta. Kõigi kuulutuste arv samal ajal: {kokku_l}.</li>
+    <li><b>Aasta pärast saab võrrelda sama kuuga.</b> Seni näitab ametlik statistika pikemat suunda: vabad ametikohad tegevusala järgi on samal lehel ülal.</li>
+  </ul>
+  {allikarida([("CV.ee", "https://www.cv.ee/et/categories", "portaali valdkonnad, loetud iga päev"), ("CV Keskus", "https://www.cvkeskus.ee/", "portaali valdkonnad, loetud iga päev")])}
+</section>"""
+
+
+# ---------------------------------------------------------------- oskused kuulutustes
+
+def oskused(A):
+    """Kontrollitud vaade võtmele „oskused“ (CV.ee kuulutused). None, kui koguja pole seda veel kirjutanud."""
+    O = (A.get("ai_kuulutused") or {}).get("oskused")
+    if not O or not O.get("loetavaid") or not O.get("oskused"):
+        return None
+    if O["loetavaid"] > O["kuulutusi"]:
+        raise AndmeViga("Oskused kuulutustes: loetavaid kuulutusi on rohkem kui kuulutusi kokku")
+    for r in O["oskused"]:
+        if r["kuulutusi"] > O["loetavaid"]:
+            raise AndmeViga(f"Oskused kuulutustes: oskust „{r['nimi']}“ nimetab rohkem kuulutusi, kui on loetavaid")
+    return O
+
+
+YLDISED = ("keeled", "muu")  # keeled ja juhiluba on peaaegu igas valdkonnas ees; vastuse lause räägib ülejäänud oskustest
+
+
+def _tipp(read, n, ilma=()):
+    return [r for r in sorted(read, key=lambda r: (-r["kuulutusi"], r["nimi"])) if r["kuulutusi"] and r.get("ruhm") not in ilma][:n]
+
+
+def _ja(nimed):
+    return ", ".join(nimed[:-1]) + " ja " + nimed[-1] if len(nimed) > 1 else nimed[0]
+
+
+def oskuste_vastus(O):
+    """Vastuse lause: keeled ja juhiluba eraldi, sest need on ees peaaegu igas valdkonnas ega ütle, mida juurde õppida."""
+    koik = _tipp(O["oskused"], 3, YLDISED)
+    if len(koik) < 3:
+        raise AndmeViga("Oskused kuulutustes: alla kolme oskuse peale keelte ja juhiloa; kirjuta vastuse lause ümber")
+    uld = _tipp([r for r in O["oskused"] if r.get("ruhm") in YLDISED], 1)
+    it = next((f for f in O.get("valdkonniti", []) if f["nimi"] == "Infotehnoloogia"), None)
+    it_tipp = _tipp(it["oskused"], 3, YLDISED) if it else []
+    jarel = bool(uld and uld[0]["kuulutusi"] > koik[0]["kuulutusi"])
+    pea = _ja([_oskus(r["nimi"]) for r in koik])
+    lause = f"{'Keelte ja juhiloa järel on sagedasemad' if jarel else 'Sagedasemad on'} {pea}"
+    if len(it_tipp) == 3:
+        lause += f"; IT-kuulutustes {_ja([_oskus(r['nimi']) for r in it_tipp])}"
+    return {"koik": koik, "it": it, "it_tipp": it_tipp, "uld": uld, "lause": lause, "pea": pea,
+            "kuulutustes": f"Kuulutustes on {'keelte ja juhiloa järel ' if jarel else ''}sagedasemad"}
+
+
+def sec_oskused(A):
+    O = oskused(A)
+    if O is None:
+        return ""
+    V = oskuste_vastus(O)
+    n = O["loetavaid"]
+    tipud = _tipp(O["oskused"], 12)
+    lopp = -(-max(r["kuulutusi"] / n * 100 for r in tipud) // 5) * 5
+    luhike = lambda nimi: nimi.split(" (")[0]  # noqa: E731  graafikul ilma sulgudeta („Pilveteenused“)
+    graafik = ('<div class="kv-o">'
+               + lihtribad([(luhike(r["nimi"]), r["kuulutusi"] / n * 100, f'{pr(r["kuulutusi"] / n * 100)}% ({r["kuulutusi"]})') for r in tipud],
+                           lopp, samm=5, k=1, fookus="Tehisaru") + "</div>")
+
+    def osa(f):
+        """Kui suur osa valdkonna loetavatest kuulutustest nimetab selle valdkonna sagedasemat oskust (peale keelte ja juhiloa)."""
+        t = _tipp(f["oskused"], 1, YLDISED)
+        return t[0]["kuulutusi"] / f["loetavaid"] if t and f["loetavaid"] else 0
+
+    vald = sorted(O.get("valdkonniti", []), key=lambda f: (-osa(f), -f["loetavaid"]))
+    loend = lambda t: ", ".join(f'{e(r["nimi"])} <b>{r["kuulutusi"]}</b>' for r in t)  # noqa: E731
+
+    def rida(f):
+        mitu = [r for r in f["oskused"] if r["kuulutusi"] >= OSKUS_VALDKONNAS]
+        t = _tipp(mitu, OSKUSI_REAS, YLDISED)
+        uld = _tipp([r for r in mitu if r.get("ruhm") in YLDISED], 3)
+        return (f'<tr><th scope="row">{e(f["nimi"])}<br><small>{_arvt(f["loetavaid"])} loetavat kuulutust {_arvt(f["kuulutusi"])}-st</small></th>'
+                f'<td>{loend(t) if t else "nimestiku oskusi ei nimetata"}</td><td>{loend(uld) if uld else "–"}</td></tr>')
+
+    ees, taga = vald[:12], vald[12:]
+    tabel_ = lambda rr, cap: (f'{tbl_div("1:9em -3")}<table class="tabel"><caption class="peidus">{cap}</caption>'  # noqa: E731
+                              f'<thead><tr><th scope="col">Valdkond</th><th scope="col">Oskused ja tööriistad (kuulutuste arv)</th>'
+                              f'<th scope="col">Keeled ja juhiluba</th></tr></thead>'
+                              f'<tbody>{"".join(rida(f) for f in rr)}</tbody></table></div>')
+    yks = ""
+    if V["it_tipp"] and V["it_tipp"][0].get("tooandjaid"):
+        t = V["it_tipp"][0]
+        yks = (f'\n    <li><b>Üks tööandja võib anda kümneid kuulutusi.</b> IT-kuulutustes nimetab oskust „{e(_oskus(t["nimi"]))}“ {t["kuulutusi"]} kuulutust, '
+               f'aga need tulevad {t["tooandjaid"]} nimega tööandjalt. Töötukassa vahendatud kuulutustes CV.ee tööandjat ei nimeta.</li>')
+    veel = (f'<details class="tt-pl v-ava"><summary>Näita ülejäänud {len(taga)} valdkonda</summary>{tabel_(taga, "Oskused kuulutustes, väiksemad valdkonnad")}</details>'
+            if taga else "")
+    return f"""
+<section class="jaotis" id="oskused" aria-labelledby="h-oskused">
+  <header><h2 id="h-oskused">{tm.kys("Mis oskusi kuulutused küsivad?", e(V["lause"]))}</h2>
+  <p class="alam">CV.ee, {kp(O["kuupaev"])}. Jagaja on {_arvt(n)} kuulutust, mille teksti saab lugeda; ülejäänud {_arvt(O["kuulutusi"] - n)} on enamasti pildina ja nende nõudeid seire ei näe. Üks kuulutus võib nimetada mitut oskust, seega ridu ei liideta.</p></header>
+  <figure aria-labelledby="g-oskused">
+    <figcaption><span class="gt" id="g-oskused">Kaksteist enim nimetatud oskust, % loetava tekstiga kuulutustest, CV.ee, {kp(O["kuupaev"])}</span>
+      <span class="gs">Sulgudes kuulutuste arv. Jagaja: {_arvt(n)} kuulutust.</span></figcaption>
+    {graafik}
+    <p class="peidus">{"; ".join(f'{e(r["nimi"])} {pr(r["kuulutusi"] / n * 100)}%' for r in tipud)}.</p>
+  </figure>
+  <h3>Mis oskusi nimetab iga valdkond?</h3>
+  <p class="alam">Iga valdkonna kuni viis sagedasemat oskust, mida nimetab vähemalt {MITMES_KUULUTUSES[OSKUS_VALDKONNAS]} kuulutust; keeled ja juhiluba on eraldi veerus, sest need on ees peaaegu igal pool. Üleval on valdkonnad, kus kõige suurem osa kuulutustest nimetab valdkonna sagedasemat oskust. Valdkond on CV.ee enda liigitus; mitme valdkonnaga kuulutus on iga valdkonna all. Näidatud on valdkonnad, kus loetavaid kuulutusi on vähemalt {O.get("valdkonna_miinimum", 25)}.</p>
+  {tabel_(ees, "Oskused kuulutustes valdkonna järgi")}
+  {veel}
+  <ul class="kmt-piir">
+    <li><b>Loendus on märksõna järgi.</b> Seire koostas {len(O["oskused"])} oskuse ja tööriista nimestiku; oskus, mida nimestikus pole, jääb lugemata. Käsitsi ei ole kuulutusi kontrollitud.</li>
+    <li><b>Nimetamine ei ole nõue.</b> Kuulutus võib oskust nimetada kohustusena, soovina või ettevõtte tutvustuses. Tehisaru real on sees ka kuulutused, kus tehisaru on ainult tööandja üldises lauses. Inglise keeles kirjutatud kuulutus ei pruugi inglise keelt eraldi nimetada.</li>{yks}
+    <li><b>Üks portaal, üks päev.</b> Kuulutused näitavad, mida tööandjad praegu otsivad, mitte seda, mis oskused aasta pärast loevad. Loendus algas {kp(O["ajalugu"][0]["kuupaev"]) if O.get("ajalugu") else kp(O["kuupaev"])}; muutust saab näidata, kui rida on pikem.</li>
+  </ul>
+  {allikarida([("CV.ee avalik otsing", "https://www.cv.ee/et/search", "kõik kuulutused, " + kp(O["kuupaev"]))])}
+</section>"""
+
+
+def oskuste_rida(A, leht=""):
+    O = oskused(A)
+    if O is None:
+        return None
+    V = oskuste_vastus(O)
+    r = V["koik"][0]
+    return dict(kys="Mis oskusi kuulutused küsivad?", ank="oskused", leht=leht, ava="Ava oskused valdkonna järgi",
+                sona=_ja([x["nimi"] if i == 0 else _oskus(x["nimi"]) for i, x in enumerate(V["koik"])]),
+                arv=f'{pr(r["kuulutusi"] / O["loetavaid"] * 100)}%',
+                all=f'{_oskus(r["nimi"])}: {r["kuulutusi"]} kuulutust {_arvt(O["loetavaid"])}-st, mille teksti saab lugeda; keeled ja juhiluba on eraldi',
+                pilt="",
+                mrk=(f"{V['lause']}. Loendus on märksõna järgi seire koostatud nimestikust ja käsitsi kontrollimata; "
+                     "nimetamine ei tähenda alati nõuet."),
+                liik="arvutatud", allikas="CV.ee avalik otsing", kuup=kp(O["kuupaev"]))

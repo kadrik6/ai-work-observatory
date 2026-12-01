@@ -38,7 +38,14 @@ def kuulutused(A):
     for k in K:
         for m in k["margid"]:
             margid.setdefault(m, set()).add(k["tooandja"])
-    return {**T, "tooandjaid_nimega": len(nimega), "margid_tooandjaid": {m: len(f) for m, f in margid.items()}}
+    # Osakaalu lause (30.11.2026): lugeja ja jagaja ainult kuulutustest, mille teksti saab lugeda; vana andmefail kasutab kõiki
+    if T.get("it_loetavate_tooandjaid") and all("loetav" in k for k in K):
+        osa = (len({k["tooandja"] for k in K if k["loetav"]}), T["it_loetavate_tooandjaid"], True)
+    else:
+        osa = (len(nimega), T["it_tooandjaid"], False)
+    if not 0 < osa[0] <= osa[1]:
+        raise AndmeViga("ai-tookuulutused.json: loetava tekstiga IT-kuulutuste tööandjate arvud ei klapi")
+    return {**T, "tooandjaid_nimega": len(nimega), "osa": osa, "margid_tooandjaid": {m: len(f) for m, f in margid.items()}}
 
 
 def margi_nimi(m):
@@ -60,8 +67,8 @@ def h1(A):
     if nadal < 50:
         raise AndmeViga(f"Avalehe pealkiri ütleb, et agendid on arendaja tavaline tööriist, aga iganädalasi kasutajaid on {pr(nadal, 0)}%")
     T = kuulutused(A)
-    ee = (f" Eesti IT-kuulutustes nimetab tehisaru tööriistu, agente või LLM-süsteeme {T['tooandjaid_nimega']} tööandjat {T['it_tooandjaid']}-st."
-          if T else "")
+    ee = (f" Eesti IT-kuulutustes{', mille teksti saab lugeda,' if T['osa'][2] else ''} nimetab tehisaru tööriistu, agente või LLM-süsteeme "
+          f"{T['osa'][0]} tööandjat {T['osa'][1]}-st." if T else "")
     return (f"Agendid on arendaja **tavaline tööriist** ¦ {pr(nadal, 0)}% arendajatest kasutab agente vähemalt kord nädalas "
             f"ja GitHubis alustas agent 2026. aasta septembris üle {pr(p1, 0)}% koodimuudatustest (märtsis {pr(p0, 0)}%).{ee}")
 
@@ -138,7 +145,7 @@ def sec_kuulutused(T):
 <section class="pn sp12" id="kuulutused" aria-labelledby="h-kuulutused">
   <header>
     <h2 id="h-kuulutused"><span class="kys">Mida Eesti kuulutused küsivad?</span> <b>{e(vastus)}</b></h2>
-    <p class="alam">CV.ee Infotehnoloogia, {kp(T["kuupaev"])}: {T["it_kuulutusi"]} kuulutust, {T["it_tooandjaid"]} tööandjat. Tööriistu, agente või LLM-süsteeme nimetab {len(T["kuulutused"])} kuulutust {T["tooandjaid_nimega"]} tööandjalt. Tulp näitab tööandjate arvu, sest üks tööandja võib anda kümneid kuulutusi.</p>
+    <p class="alam">CV.ee Infotehnoloogia, {kp(T["kuupaev"])}: {T["it_kuulutusi"]} kuulutust, {T["it_tooandjaid"]} tööandjat. Tööriistu, agente või LLM-süsteeme nimetab {len(T["kuulutused"])} kuulutust {T["tooandjaid_nimega"]} tööandjalt.{f' Teksti saab lugeda {T["it_loetavaid"]} IT-kuulutusel {T["osa"][1]} nimega tööandjalt; ülejäänud on pildina.' if T["osa"][2] else ""} Tulp näitab tööandjate arvu, sest üks tööandja võib anda kümneid kuulutusi.</p>
   </header>
   <div class="ik">
     <div class="ik-rb">{ribad}<p class="ps">Loendis on tööriista märk tumedam, süsteemi või tööviisi märk heledam.</p></div>

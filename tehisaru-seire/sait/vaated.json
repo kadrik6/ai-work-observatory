@@ -124,7 +124,7 @@
       "olek": "valmis",
       "kusimus": "Mis suunda võtta, kui tehisaru muudab minu tööd: samas ametis edasi, teine amet või oma ettevõte?",
       "h1": "Kolm suunda: samas ametis edasi, teine amet või valdkond, oma ettevõte (pealkiri arvutatakse andmetest: sait/voimalus.py)",
-      "osad": "Ülevaade kolme suuna tahvliga ja kolm suuna lehte: samas ametis edasi (tehisaru kuulutustes, katsed, tööriistad), teine amet või valdkond (vabad ametikohad, tööpakkumised, kasutuselevõtt tegevusalal), oma ettevõte (väite kontroll, toetuste seis, alustajate andmed, riigihanked).",
+      "osad": "Ülevaade kolme suuna tahvliga ja kolm suuna lehte: samas ametis edasi (oskused kuulutustes, tehisaru kuulutustes, katsed, tööriistad), teine amet või valdkond (ametirühmade hõive muutus, vabad ametikohad, tööpakkumised ja nende muutus, kasutuselevõtt tegevusalal), oma ettevõte (väite kontroll, toetuste seis, alustajate andmed, riigihanked).",
       "alamlehed": [
         {
           "fail": "kus-on-voimalus.html",
@@ -139,6 +139,7 @@
           "nimi": "Samas ametis edasi",
           "h1": "Samas ametis edasi",
           "jaotised": [
+            "v-oskused",
             "too:ai-tood",
             "too:kiirus",
             "v-tooriistad"
@@ -149,8 +150,10 @@
           "nimi": "Teine amet või valdkond",
           "h1": "Teine amet või valdkond",
           "jaotised": [
+            "v-kasvavad",
             "too:vabad",
             "too:portaalid",
+            "v-portaalid-muutus",
             "v-alad"
           ]
         },

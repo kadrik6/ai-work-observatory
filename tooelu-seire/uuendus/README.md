@@ -17,7 +17,8 @@ Uuenduse käivitab ajastatud töö (iga päev 7.23 ja andmete jaoks 17.53 Tallin
 | `lisalehed.py` | osa „Mis toimub“ (`toimub.html`): Eurostati töötus, koondamised, koondajate taust, tehisaru- ja andmehanked, uudised, väited |
 | `hanked_logist.py` | `hanked.yml` logi `LEHT` ridadest `hanked/leht.json` |
 | `ehita_leht.py`, `uudised-mall.html` | uudisteleht (uudised, Eesti koondamised, väited) |
-| `ai_tood.py` | AI- ja andmetööde kuulutused CV.ee avalikust otsingust (Kadri 8.11.2026): `$UUDISED/ai_tookuulutused.json`. Neli rühma pealkirja ja teksti märksõnade järgi; tööandja ühine lause (sama lõik vähemalt 3 kuulutuses) eraldi. Salvestab ainult pealkirja, tööandja, maakonna, kuupäeva ja lingi. |
+| `ai_tood.py` | AI- ja andmetööde kuulutused CV.ee avalikust otsingust (Kadri 8.11.2026): `$UUDISED/ai_tookuulutused.json`. Neli rühma pealkirja ja teksti märksõnade järgi; tööandja ühine lause (sama lõik vähemalt 3 kuulutuses) eraldi. Salvestab ainult pealkirja, tööandja, maakonna, kuupäeva ja lingi. Alates 30.11.2026 ka võti `oskused`: mitu kuulutust nimetab oskust või tööriista (31 märksõna nimestik, kokku ja valdkonniti; ainult arvud). Osakaalude jagaja on kuulutused, mille teksti saab lugeda (`tekstiga_kokku`, `it_loetavaid`), sest osa kuulutusi on pildina; tööandjate arv on nimega tööandjad (Töötukassa vahendatud kuulutustes tööandjat ei nimetata). |
+| `valdkonnad.py` | Tööpakkumised valdkonna kaupa (Kadri 11.11.2026): `$UUDISED/toopakkumised.json`. `ai_tood.py` kutsub selle ise välja samade tulemusfailidega. Ainult arvud valdkonna, asukoha ja tööandja kaupa. |
 
 ## Andmekaustad (keskkonnamuutujad)
 

@@ -35,7 +35,12 @@ def kuulutused(A):
     R = K.get("ruhmad") or {}
     if "ai_oskus" not in R or not K.get("kuulutusi_kokku"):
         return None
-    return {"mainib": R["ai_oskus"]["arv"], "kokku": K["kuulutusi_kokku"], "kuup": K["uuendatud"][:10],
+    # tekstiga = kuulutused, mille teksti koguja lugeda saab (ülejäänud on pildina); None, kui koguja seda veel ei kirjuta
+    tekstiga = K.get("tekstiga_kokku")
+    mainib = R["ai_oskus"].get("tekstiga", R["ai_oskus"]["arv"]) if tekstiga else R["ai_oskus"]["arv"]  # lugeja samast hulgast mis jagaja
+    if tekstiga and not 0 < mainib <= tekstiga <= K["kuulutusi_kokku"]:
+        raise AndmeViga("ai-tookuulutused.json: loetava tekstiga kuulutuste arvud ei klapi (mainib ≤ loetavad ≤ kõik)")
+    return {"mainib": mainib, "kokku": K["kuulutusi_kokku"], "kuup": K["uuendatud"][:10], "tekstiga": tekstiga,
             "ametid": R["ai_amet"]["arv"] + R["andmeamet"]["arv"], "yldnoue": (R.get("ai_firma_noue") or {}).get("arv", 0)}
 
 
@@ -134,6 +139,7 @@ def voimalus(A, vaade, vaated):
     import too_tahvel
     import ettevotlus
     import kes_mida_teeb as kmt
+    import kasvavad as kv
     D = _vabad(A)
     K, Z, P, ALA, H = kuulutused(A), kiirus(A), portaalid(A), kiireim_ala(A), hanked(A)
     T, E, kasv = alustajad()
@@ -144,13 +150,17 @@ def voimalus(A, vaade, vaated):
     # ------------------------------------------------ suund 1: samas ametis edasi
     neg = Z["neg"][0] if Z["neg"] else None
     k_sona = "Katsetes enamasti jah" if neg and len(Z["pos"]) >= Z["n"] - 1 else "Katsetes jah" if not neg else "Tulemused erinevad"
+    # Jagaja on kuulutused, mille teksti saab lugeda (30.11.2026): pildina kuulutuse tekstist tehisaru leida ei saa
+    jagaja = K["tekstiga"] or K["kokku"]
     read1 = [
         dict(kys="Kui paljud kuulutused mainivad tehisaru?", ank="ai-kuulutused", leht=F_SAMAS, ava="Ava kuulutuste jaotus",
-             sona=f"Umbes iga {round(K['kokku'] / K['mainib'])}. kuulutus", arv=str(K["mainib"]),
-             all=f"muu ameti kuulutust {_arvt(K['kokku'])}-st, CV.ee {kp(K['kuup'])}",
-             pilt=too_tahvel.jaotusriba([("s", K["mainib"] / K["kokku"] * 100), ("m", 100 - K["mainib"] / K["kokku"] * 100)],
-                                        f"{K['mainib']} kuulutust {K['kokku']}-st"),
-             mrk=(f"Loetud on kuulutused väljaspool tehisaru- ja andmeameteid ({K['ametid']} kuulutust), mille tekst mainib tehisaru või selle tööriistu. "
+             sona=f"Umbes iga {round(jagaja / K['mainib'])}. {'loetav ' if K['tekstiga'] else ''}kuulutus", arv=str(K["mainib"]),
+             all=(f"muu ameti kuulutust {_arvt(jagaja)}-st, mille teksti saab lugeda; CV.ee {kp(K['kuup'])}" if K["tekstiga"]
+                  else f"muu ameti kuulutust {_arvt(K['kokku'])}-st, CV.ee {kp(K['kuup'])}"),
+             pilt=too_tahvel.jaotusriba([("s", K["mainib"] / jagaja * 100), ("m", 100 - K["mainib"] / jagaja * 100)],
+                                        f"{K['mainib']} kuulutust {jagaja}-st"),
+             mrk=((f"CV.ee-s oli {_arvt(K['kokku'])} kuulutust; {_arvt(K['kokku'] - K['tekstiga'])} on pildina ja nende teksti seire ei näe. " if K["tekstiga"] else "")
+                  + f"Loetud on kuulutused väljaspool tehisaru- ja andmeameteid ({K['ametid']} kuulutust), mille tekst mainib tehisaru või selle tööriistu. "
                   + (f"Lisaks on {K['yldnoue']} kuulutust, kus tehisaru on ainult tööandja ühises lauses. " if K["yldnoue"] else "")
                   + "Liigitus on märksõna järgi ja käsitsi kontrollimata; sees on üks portaal."),
              liik="arvutatud", allikas="CV.ee avalik otsing", kuup=kp(K["kuup"])),
@@ -161,6 +171,10 @@ def voimalus(A, vaade, vaated):
              mrk="Katse näitab põhjust, aga ülesanded on kitsad. Kiirem ülesanne ei tähenda veel kiiremat tööd tervikuna ega kõrgemat palka.",
              liik="katse", allikas="Neli avaldatud katset", kuup="2023–2025"),
     ]
+    o_rida = kv.oskuste_rida(A, leht=F_SAMAS)
+    OV = kv.oskuste_vastus(kv.oskused(A)) if o_rida else None  # None, kuni koguja oskusi ei loe; siis jääb vana pealkiri
+    if o_rida:
+        read1.insert(0, o_rida)
     U = tv.uuring()
     levinuim = next((r for r in tv.tahvli_read(U) if r["kys"] == "Milline tööriist on tööl kõige levinum?"), None)
     if levinuim is None:
@@ -168,13 +182,17 @@ def voimalus(A, vaade, vaated):
     levinuim = {**levinuim, "kys": "Mis tööriist on arendajate seas kõige levinum?", "leht": "too-toovahendid.html"}
     read1.append(levinuim)
     sec1 = tt.vastustahvel(
-        "samas-ametis", tm.kys("Samas ametis edasi", e(f"Tehisaru mainib {K['mainib']} muu ameti kuulutust; katsetes tehti ülesanne kuni {pr(Z['max'], 0)}% kiiremini")),
+        "samas-ametis", tm.kys("Samas ametis edasi", e(
+            (f"{OV['kuulutustes']} {OV['pea']}" if OV
+             else f"Tehisaru mainib {K['mainib']} muu ameti kuulutust") + f"; katsetes tehti ülesanne kuni {pr(Z['max'], 0)}% kiiremini")),
         f'Mis oskusi kuulutused küsivad, mis on katsetes toiminud ja mis tööriistad levivad. <a href="{F_SAMAS}">Ava suuna leht →</a>', read1)
 
     # ------------------------------------------------ suund 2: teine amet või valdkond
     vrida = next(r for r in too_tahvel.read(D) if r["kys"] == "Kas tööandjad otsivad vähem?")
     v_sona = {"Jah": "Vähem kui aasta varem", "Ei, rohkem": "Rohkem kui aasta varem"}.get(vrida["sona"], "Umbes sama palju kui aasta varem")
-    read2 = [{**vrida, "kys": "Kui palju on vabu ametikohti?", "sona": v_sona, "leht": F_TEINE}]
+    AR = kv.ametiryhmad()
+    AV = kv.kasvavad_vastus(AR)
+    read2 = [kv.kasvavad_rida(AR, leht=F_TEINE), {**vrida, "kys": "Kui palju on vabu ametikohti?", "sona": v_sona, "leht": F_TEINE}]
     if P:
         s = P["suurim"]
         read2.append(dict(kys="Kui palju tööpakkumisi on portaalis?", ank="toopakkumised", leht=F_TEINE, ava="Ava tööpakkumised valdkonna ja maakonna järgi",
@@ -189,8 +207,9 @@ def voimalus(A, vaade, vaated):
                           mrk="Näitab, kus ettevõtted tehisaru kasutusele võtavad. See ei näita, kus nad inimesi palkavad: seda näitavad vabad ametikohad ja kuulutused.",
                           liik="mõõdetud", allikas="Statistikaamet IT149", kuup=kp(ALA["kuup"])))
     sec2 = tt.vastustahvel(
-        "teine-amet", tm.kys("Teine amet või valdkond", e(f"Vabu ametikohti on {_arvt(D.v_n)}, {_vahem(D.v_muut)}")),
-        f'Kus on vabu ametikohti, mida portaalid pakuvad ja kus ettevõtted tehisaru kõige kiiremini kasutusele võtavad. <a href="{F_TEINE}">Ava suuna leht →</a>', read2)
+        "teine-amet", tm.kys("Teine amet või valdkond", e(
+            f"Kõige rohkem kasvas rühm „{kv._lyhi(AV['kasv'][0])}“; vabu ametikohti on {_arvt(D.v_n)}, {_vahem(D.v_muut)}")),
+        f'Mis ametirühmad kasvavad, kus on vabu ametikohti ja mida portaalid pakuvad. <a href="{F_TEINE}">Ava suuna leht →</a>', read2)
 
     # ------------------------------------------------ suund 3: oma ettevõte
     kv_sona = ettevotlus.KV_SONA[len(E["kv"])]
@@ -227,7 +246,9 @@ def voimalus(A, vaade, vaated):
   <ul>
     <li>Leht ei anna nõu. Ta näitab, mida andmed iga suuna kohta ütlevad; otsus jääb lugejale.</li>
     <li>Kuulutused on ühest portaalist ja liigitatud märksõna järgi, käsitsi kontrollimata.</li>
-    <li>Vabad ametikohad ja tehisaru kasutus tegevusalal ei näita, keda palgatakse ega mis oskusi küsitakse.</li>
+    <li>Ametirühma kasv ei näita põhjust ega seda, kas kasv jätkub. Aastaarvud lõpevad 2025. aastaga.</li>
+    <li>Oskuste loendus kuulutustest on märksõna järgi ja näitab, mida tööandjad praegu nimetavad, mitte seda, mis oskused aasta pärast loevad.</li>
+    <li>Vabad ametikohad ja tehisaru kasutus tegevusalal ei näita, keda palgatakse.</li>
     <li>Katsed mõõdavad kitsaid ülesandeid. Kiirem ülesanne ei tähenda veel kiiremat tööd tervikuna.</li>
     <li>Ettevõtte registreerimine ei tähenda tegutsemist ja registreerimisel ei küsita põhjust.</li>
     <li>Üksiku ameti kohta tehisaru kasutuse numbrit ei ole. Ameti avatust näitab leht <a href="too-minu-amet.html">Minu amet</a>, rühmade kasutust leht <a href="kes-mida-teeb.html">Kes mida teeb?</a></li>
@@ -300,10 +321,18 @@ def voimalus(A, vaade, vaated):
 
     # ------------------------------------------------ alamlehtede pealkirjad
     neg_l = (f" {neg['nimi']} tegid tööd aga {pr(abs(neg['kiiremini']), 0)}% aeglasemalt." if neg else "")
-    alam_h1(vaade, F_SAMAS, f"Tehisaru mainib **{K['mainib']} kuulutust** väljaspool tehisaru- ja andmeameteid ¦ "
-            f"CV.ee-s oli {kp(K['kuup'])} kokku {_arvt(K['kokku'])} kuulutust. Katsetes tehti ülesanne tehisaruga kuni {pr(Z['max'], 0)}% kiiremini.{neg_l}")
-    alam_h1(vaade, F_TEINE, f"Vabu ametikohti on **{_arvt(D.v_n)}**, {_vahem(D.v_muut)} ¦ "
-            f"Seis: {D.v_kv}. Enim vabu kohti on tegevusaladel {D.v_enim[0]} ning {D.v_enim[1]}."
+    kokku_l = (f"CV.ee-s oli {kp(K['kuup'])} kokku {_arvt(K['kokku'])} kuulutust"
+               + (f", millest {_arvt(K['tekstiga'])} teksti saab lugeda" if K["tekstiga"] else "") + ".")
+    if OV:
+        alam_h1(vaade, F_SAMAS, f"{OV['kuulutustes']} **{OV['pea']}** ¦ "
+                f"{kokku_l} Tehisaru mainib {K['mainib']} kuulutust väljaspool tehisaru- ja andmeameteid. "
+                f"Katsetes tehti ülesanne tehisaruga kuni {pr(Z['max'], 0)}% kiiremini.{neg_l}")
+    else:
+        alam_h1(vaade, F_SAMAS, f"Tehisaru mainib **{K['mainib']} kuulutust** väljaspool tehisaru- ja andmeameteid ¦ "
+                f"{kokku_l} Katsetes tehti ülesanne tehisaruga kuni {pr(Z['max'], 0)}% kiiremini.{neg_l}")
+    suurim = AV["kasv"][0]
+    alam_h1(vaade, F_TEINE, f"Kõige rohkem kasvas rühm „{kv._lyhi(suurim)}“: **{kv._tuh(suurim['d'])}** hõivatut ¦ "
+            f"Hõivatud {AR['alus']} → {AR['uusim']}. {AV['teine']}. Vabu ametikohti on {_arvt(D.v_n)}, {_vahem(D.v_muut)} ({D.v_kv})."
             + (f" Ettevõtete tehisaru kasutus kasvas kõige kiiremini tegevusalal {ALA['nimi'][0].lower() + ALA['nimi'][1:]}." if ALA else ""))
     toe_l = ""
     if TOE:
@@ -314,6 +343,9 @@ def voimalus(A, vaade, vaated):
     return jaga(A, vaade, "", [], [
         ("suunad", [("samas-ametis", "Samas ametis edasi"), ("teine-amet", "Teine amet või valdkond"), ("oma-ettevote", "Oma ettevõte")], sec1 + sec2 + sec3),
         ("ei-naita", [("ei-naita", "Mida ei näita")], sec_ei),
+        ("v-oskused", [("oskused", "Oskused kuulutustes")], kv.sec_oskused(A)),
+        ("v-kasvavad", [("kasvavad", "Mis kasvab")], kv.sec_kasvavad(AR)),
+        ("v-portaalid-muutus", [("portaalid-muutus", "Portaalid praegu")], kv.sec_portaalid_muutus()),
         ("v-tooriistad", [("tooriistad", "Tööriistad")], sec_samas_lingid),
         ("v-alad", [("kasutuselevott", "Kasutuselevõtt")], sec_alad),
         ("v-vaide", [("vaide", "Kas tehisaru elavdab ettevõtlust?")], sec_vaide),

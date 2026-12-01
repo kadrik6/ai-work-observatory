@@ -128,7 +128,13 @@ def test_pealkirjade_numbrid_tulevad_andmetest(A, sait):
     vabu = f"{int(round(D.v_n)):,}".replace(",", " ")
     assert f"Vabu ametikohti on {vabu}" in h1(sait[YLD]) and f"{pr(kasv)}% rohkem" in h1(sait[YLD])
     assert f"Tehisaru mainib {K['mainib']} kuulutust" in h1(sait[SAMAS])
-    assert f"Vabu ametikohti on {vabu}" in h1(sait[TEINE]) and ("vähem" if D.v_muut < 0 else "rohkem") in h1(sait[TEINE])
+    # 30.11.2026: suuna „Teine amet“ pealkiri ütleb, mis ametirühm kasvas; vabad ametikohad on juhtlõigus
+    import kasvavad
+    AR = kasvavad.ametiryhmad()
+    suurim = kasvavad.kasvavad_vastus(AR)["kasv"][0]
+    assert kasvavad._tuh(suurim["d"]) in h1(sait[TEINE]) and kasvavad._vaike(suurim["nimi"]).split(",")[0] in h1(sait[TEINE])
+    teine = tekst(pealeht(sait[TEINE]))
+    assert f"Vabu ametikohti on {vabu}" in teine and ("vähem" if D.v_muut < 0 else "rohkem") in teine
     assert f"{pr(kasv)}% rohkem" in h1(sait[OMA])
     # vastus küsimusele „kui palju“ on arv ja suund, mitte „Jah“
     rida = next(r for r in sait[YLD].split('<details class="vt-r">')[1:] if "Kui palju on vabu ametikohti?" in r)
