@@ -571,6 +571,55 @@
     "allikas": "ai_tookuulutused.json (2026-12-01) ja koondajad.json otsib",
     "arvutatud": "2026-12-01"
    }
+  },
+  "Registrite ja Infosüsteemide Keskus (RIK)": {
+   "sektor": "avalik sektor: kohtute infosüsteemid, äriregister, e-toimik",
+   "firma_liik": "riigiasutus (Justiits- ja Digiministeeriumi haldusala)",
+   "omand": "riigiasutus",
+   "kaotatud": [
+    "IT ja andmed",
+    "risk ja vastavus"
+   ],
+   "kaotatud_tekst": "Kärped puudutavad kohtute infosüsteemide, äriregistri, e-toimiku ja tehisintellekti valdkonna meeskondi; kvaliteedijuhtimise tiim lõpetab senisel kujul.",
+   "kaotatud_allikas": "https://majandus.postimees.ee/8592429/kohtutest-ariregistrini-riki-suur-umberkorraldus-viib-19-ametikoha-kadumiseni",
+   "koondab_ee": {
+    "arv": 19,
+    "tekst": "19 ametikohta kaob detsembris 2026 (struktuurimuudatus)"
+   },
+   "otsib": {
+    "kontrollitud": "2026-12-01",
+    "ametid": [],
+    "tekst": "Kontroll ebaõnnestus: rik.ee karjäärileht blokeerib automaatse lugemise (1.12); CV.ee AI- ja andmekuulutustes RIK-i 1.12 polnud.",
+    "url": "https://www.rik.ee/et/karjaar"
+   },
+   "avatus": {
+    "tase": "kõrge",
+    "skoor_max": 0.5,
+    "liigid": [
+     {
+      "liik": "IT ja andmed",
+      "skoor": 0.5,
+      "tase": "kõrge"
+     },
+     {
+      "liik": "risk ja vastavus",
+      "skoor": 0.46,
+      "tase": "keskmine"
+     }
+    ],
+    "markus": "Kaotatud ametiliikide kõrgeim ILO 2025 tehisarule avatuse skoor (0–1).",
+    "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
+    "arvutatud": "2026-12-01"
+   },
+   "koondab_ja_palkab": {
+    "signaal": false,
+    "ai_ja_andmekuulutusi_cv": 0,
+    "naited": [],
+    "otsib_it_voi_analuutikat": 0,
+    "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
+    "allikas": "ai_tookuulutused.json (2026-12-01) ja koondajad.json otsib",
+    "arvutatud": "2026-12-01"
+   }
   }
  }
 }
