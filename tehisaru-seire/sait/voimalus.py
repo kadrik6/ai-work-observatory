@@ -17,12 +17,21 @@ from pathlib import Path
 
 import teema_tahvel as tt
 import teemamall as tm
+import oskused_maailm
 from andmekiht import AndmeViga
 from komponendid import allikarida, e, kp, pr, tbl_div
 
 SISU = Path(__file__).resolve().parent / "sisu"
 F_SAMAS, F_TEINE, F_OMA = "voimalus-samas-ametis.html", "voimalus-teine-amet.html", "voimalus-oma-ettevote.html"
 TOETUS_VANA_PAEVI = 14
+
+
+def _lopu_ette(html, lisa):
+    """Ring 7: võrdlusplokk läheb jaotise sisse, viimase </section> ette."""
+    if not html or not lisa:
+        return html
+    i = html.rfind("</section>")
+    return html[:i] + lisa + "\n" + html[i:]
 
 
 def _arvt(n):
@@ -366,7 +375,9 @@ def voimalus(A, vaade, vaated):
     return jaga(A, vaade, "", [], [
         ("suunad", [("samas-ametis", "Samas ametis edasi"), ("teine-amet", "Teine amet või valdkond"), ("oma-ettevote", "Oma ettevõte")], sec1 + sec2 + sec3),
         ("ei-naita", [("ei-naita", "Mida ei näita")], sec_ei),
-        ("v-oskused", [("oskused", "Oskused kuulutustes")], kv.sec_oskused(A)),
+        ("v-oskused", [("oskused", "Oskused kuulutustes")], _lopu_ette(kv.sec_oskused(A), oskused_maailm.vordlus_riigid(A))),
+        # Ring 7 (Kadri 1.12.2026, oskuste katselehe C1): uuring ülesannete ümberjagunemisest, klõpsu taga
+        ("v-umberjaotus", [("umberjaotus", "Ülesannete ümberjagunemine")], oskused_maailm.sec_umberjaotus()),
         ("v-kasvavad", [("kasvavad", "Mis kasvab")], kv.sec_kasvavad(AR)),
         ("v-portaalid-muutus", [("portaalid-muutus", "Portaalid praegu")], kv.sec_portaalid_muutus()),
         ("v-tooriistad", [("tooriistad", "Tööriistad")], sec_samas_lingid),

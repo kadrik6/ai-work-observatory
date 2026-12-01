@@ -2343,3 +2343,65 @@ html[data-t] .tbl.tf:not(.koik) td .va-m, html[data-t] .tbl.tf:not(.koik) td .va
 .mv-joon { fill: none; stroke: var(--mark-ctx); stroke-width: 1.5; }
 .mv-p { fill: var(--mark-ctx); } .mv-p.f { fill: var(--mark-signal); }
 @media (max-width: 700px) { .mv-lai { display: none; } .mv-kitsas { display: block; } }
+
+/* Ring 7 (1.12.2026): oskuste võrdlus maailmaga, maailma pingerida ja ülesannete ümberjagunemine */
+.om-vrd > h3.gt { font: 700 16px/1.35 var(--font-sans); margin: 20px 0 4px; }
+.om-vrd > .gs, #maailm-tooriistad .gs, #umberjaotus .gs { font-size: 14px; color: var(--ink-2); margin: 0 0 8px; }
+.om-vrd .ribad.muutus { max-width: 760px; }
+.om-vrd .ribad.muutus .rida .n small { display: block; font-size: 13px; color: var(--ink-3); }
+.om-vrd .ribad.muutus .rida, .om-vrd .ribad.muutus .telg { grid-template-columns: 14em minmax(0, 1fr) 3.6em; }
+.om-vrd .ribad.muutus .rida .n { overflow-wrap: anywhere; }
+.om-vrd .ribad.muutus .telg .rada span:last-child { transform: translateX(-100%); }
+.om-p .tapp.om-a { background: var(--mark-signal); }
+.om-p .tapp.om-b { background: var(--surface); border: 2px solid var(--mark-ctx); }
+.om-p .rida.fookus .n { font-weight: 700; }
+.om-p { max-width: 760px; }
+.om-p .rida, .om-p .telg { grid-template-columns: 9em minmax(0, 1fr) 7.6em; }
+.om-leg { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--ink-2); margin: 8px 0; }
+.om-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.om-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.om-leg i.om-a { background: var(--mark-signal); } .om-leg i.om-b { background: var(--surface); border: 2px solid var(--mark-ctx); }
+.om-leg i.om-enne, .om-leg i.om-nyyd { border-radius: 2px; width: 16px; }
+.om-leg i.om-enne { background: var(--mark-ctx); } .om-leg i.om-nyyd { background: var(--mark-signal); }
+.om-sona ul { padding-left: 20px; } .om-sona li { margin: 6px 0; line-height: 1.5; }
+.om-src { display: block; font-size: 13px; color: var(--ink-3); }
+.om-paar { max-width: 860px; }
+.om-paar .rida, .om-paar .telg { grid-template-columns: 14em minmax(0, 1fr) 5.6em; }
+.om-paar .rida { padding: 3px 0; }
+.om-paar .rida .rada { height: 22px; }
+.om-paar .tulp { display: block; position: absolute; left: 0; height: 9px; border-radius: 2px; }
+.om-paar .tulp.om-enne { top: 1px; background: var(--mark-ctx); }
+.om-paar .tulp.om-nyyd { top: 12px; background: var(--mark-signal); }
+.om-paar .rida .n { white-space: normal; line-height: 1.25; }
+.om-ryhmad { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 8px 32px; margin-top: 12px; }
+.om-ryhm h3 { font: 700 16px/1.3 var(--font-display); margin: 12px 0 4px; }
+.om-ryhm h3 span { font: 400 13px var(--font-sans); color: var(--ink-3); margin-left: 6px; }
+.om-loend { list-style: none; margin: 0; padding: 0; }
+.om-loend li { display: grid; grid-template-columns: 1.8em minmax(0, 1fr) 3.6em 7.4em; gap: 4px 10px; align-items: center; padding: 5px 0; border-top: 1px solid var(--border); font-size: 15px; }
+.om-loend.om-ilma li { grid-template-columns: 1.8em minmax(0, 1fr) 3.6em; }
+.om-nr { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.om-t { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.om-t > span:last-child { overflow-wrap: anywhere; }
+.om-pc { font-weight: 700; color: var(--signal); font-variant-numeric: tabular-nums; text-align: right; }
+.om-ee { font-size: 13px; color: var(--ink-2); } .om-ee.om-null, .om-ee.om-ei { color: var(--ink-3); }
+.om-logo { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; flex: none; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .25); }
+.om-logo svg { width: 14px; height: 14px; display: block; }
+.om-veel { margin-top: 12px; }
+.om-h3 { font: 700 16px/1.35 var(--font-sans); margin: 28px 0 4px; }
+.om-kesloend { max-width: 860px; }
+.om-kes { display: grid; grid-template-columns: minmax(0, 12em) 2em minmax(0, 1fr); gap: 6px 12px; align-items: center; padding: 6px 0; border-top: 1px solid var(--border); font-size: 15px; }
+.om-kes .om-pc { text-align: left; }
+.om-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.om-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; padding: 2px 8px 2px 2px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--border); }
+.om-chip:not(:has(.om-logo)) { padding-left: 8px; }
+@media (max-width: 700px) {
+  .om-vrd .ribad.muutus .rida, .om-vrd .ribad.muutus .telg { grid-template-columns: 9.6em minmax(0, 1fr) 2.6em; }
+  .om-p .rida, .om-p .telg { grid-template-columns: 8.2em minmax(0, 1fr) 6.9em; font-size: 14.5px; }
+  .om-p .rida .v { white-space: nowrap; }
+  .om-p .telg .rada span:nth-child(even) { display: none; }
+  .om-paar .rida, .om-paar .telg { grid-template-columns: 9.6em minmax(0, 1fr) 4.4em; font-size: 14.5px; }
+  .om-loend li { grid-template-columns: 1.4em minmax(0, 1fr) 3.4em; }
+  .om-loend li .om-ee { grid-column: 2 / 4; }
+  .om-kes { grid-template-columns: minmax(0, 1fr) 2em; }
+  .om-kes .om-chips { grid-column: 1 / 3; }
+}
