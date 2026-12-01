@@ -3144,19 +3144,22 @@ def test_tooportaalide_valdkonna_graafik_uks_kord(sait):
 
 
 def test_too_ettevotlus_plokk(sait):
-    """Kadri 28.11.2026 (ettevõtlusega alustajad, valik „Jah, lisa Töö lehele“): neli joonist ühe lausega, e-residentide
-    hoiatus uute firmade juures, üksikasjad klõpsu taga; laused tulevad andmetest (sisu/ettevotlus.json)."""
+    """Kadri 28.11.2026 (ettevõtlusega alustajad, valik „Jah, lisa Töö lehele“): joonised ühe lausega, üksikasjad klõpsu
+    taga; laused tulevad andmetest (sisu/ettevotlus.json). Ring 6 (1.12.2026): jooniseid on kolm, sest registreerimiste
+    joonis koos e-residentide hinnanguga on jaotises „vaide“ (sama arv ei ole lehel kaks korda)."""
     import ettevotlus
     h = sait[OMA]  # 30.11.2026 (2. samm): plokk on lehel „Oma ettevõte“
     j = _jaotis(h, "ettevotlus")
     assert h.index('id="vaide"') < h.index('id="toetused"') < h.index('id="ettevotlus"') and 'id="ettevotlus"' not in sait["too.html"]
-    assert j.count('<figure class="pn sp6">') == 4 and j.count('<h3 class="gt">') == 4
-    assert "e-residendid" in j.lower() and 'class="ev-hoiatus"' in j and "seire hinnang" in j
+    assert j.count('<figure class="pn sp4">') == 3 and j.count('<h3 class="gt">') == 3
+    v = _jaotis(h, "vaide")
+    assert "e-residentide" in v.lower() and 'class="ev-hoiatus"' in v and "Seire hinnang" in v and 'class="ev-hoiatus"' not in j
     T = ettevotlus.lae()
     D = ettevotlus.andmed(T)
     assert ettevotlus._arvt(T["tt217"]["aastad"][D["a1"]]["SELF_NS_nr"] * 1000).replace("\u202f", " ") in tekst(j).replace("\u202f", " ")
     # iga joonise all on allikas koos uuendamise kuupäevaga
-    assert j.count('class="allikas"') >= 5 and all(t in j for t in ("TT217", "sbs_sc_ovw", "lfsa_e2gps", "ER033", "TKS05", "lfsa_esgan2"))
+    assert j.count('class="allikas"') >= 4 and all(t in j for t in ("TT217", "TT2170", "sbs_sc_ovw", "lfsa_e2gps", "lfsa_esgan2"))
+    assert "ER033" in v and "TKS05" in v
     uks = j.split('<details class="ev-uks">')[1]
     assert "Kes alustab töötuna?" in uks and "Tüüpjuhud" in uks and "Mida need numbrid ei näita" in uks
     assert "ER034" not in j and "ER061U" not in j  # 2021. aasta metoodika murrang

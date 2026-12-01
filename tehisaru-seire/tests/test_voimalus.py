@@ -187,8 +187,8 @@ def test_vaide_ettevotluse_kohta_naitab_piiri(sait):
     """Kadri 29.11.2026: „see elavdab rohkem ettevõtlust“. Väide on lehel kontrollitavana: mis on teada ja mida see ei näita."""
     v = sait[OMA].split('id="vaide"')[1].split("</section>")[0]
     t = tekst(v)
-    assert "Mis on teada" in t and "Mida see ei näita" in t
-    assert "e-residendid" in t.lower() and "Registreerimisel ei küsita põhjust" in t
+    assert "Mis on veel teada" in t and "Mida see ei näita" in t  # ring 6: peamine on joonisel, loend lisab ülejäänu
+    assert "e-residentide" in t.lower() and "Registreerimisel ei küsita põhjust" in t
     assert "ER033" in v and "TKS05" in v and 'href="https://' in v
     assert "seega" not in t.lower()  # järeldust, mida andmed ei kanna, ei tehta
 

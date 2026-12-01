@@ -2197,6 +2197,28 @@ html[data-t] main[data-teema="uudised"] > .pea + .lehel-rida { margin-top: 6px; 
 .ev-uks summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
 .ev-uks h3 { font: 600 17px var(--font-display); margin: 20px 0 6px; }
 .ev-uks ul { padding-left: 20px; } .ev-uks li { margin: 4px 0; line-height: 1.5; }
+/* Oma ettevõte, ring 6: e-residentide ettevõtted kõigi registreerimiste kõrval (eresidendid.py) ja plokk „Võrdlus ELiga“ */
+.er-a { margin: 24px 0 0; }
+.er-a .gt, .er-b .gt, .er-d .gt { font: 700 16px/1.35 var(--font-sans); margin: 0 0 4px; }
+.er-a .ribad, .er-d .ribad { margin-top: 12px; } .er-a .ribad { max-width: 860px; }
+.ev-ruut .ribad.lihtne .rida, .ev-ruut .ribad.lihtne .telg { grid-template-columns: 6.2em minmax(0, 1fr) 3.6em; }
+.ev-ruut .ev-vrd .ribad.lihtne .rida, .ev-ruut .ev-vrd .ribad.lihtne .telg { grid-template-columns: 3.6em minmax(0, 1fr) 7.6em; }
+.er-r .rida, .er-r .telg { grid-template-columns: 8.4em minmax(0, 1fr) 4.4em; }
+.er-r .rida.er-alg { margin-top: 10px; } .er-r .rida.er-alg:first-child { margin-top: 0; }
+.er-r.er-ala .rida, .er-r.er-ala .telg { grid-template-columns: 15.5em minmax(0, 1fr) 4.4em; }
+.er-r.er-ala .rida { padding: 2px 0; } .er-r.er-ala .rida .n { white-space: normal; line-height: 1.2; }
+.er-j { fill: none; stroke: var(--mark-ctx); stroke-width: 1.5; } .er-j.f { stroke: var(--mark-signal); stroke-width: 2.5; }
+.er-b .mv-svg { max-width: 760px; margin-top: 12px; } .er-b .mv-kitsas + .ps { margin-top: 12px; }
+.er-b, .er-d { margin-top: 8px; } .er-d figure { margin: 0; min-width: 0; } .er-d > p { max-width: 75ch; }
+.er-loendid { margin-top: 24px; } .er-loendid h3 { font: 600 17px var(--font-display); margin: 0 0 6px; }
+.ev-vrd { margin: 4px 0; } .ev-vrd summary { cursor: pointer; font-size: 14px; color: var(--ink-2); min-height: 44px; display: flex; align-items: center; }
+.ev-uks summary::before, .ev-vrd summary::before { content: "+"; display: inline-block; width: 1em; font-weight: 600; }
+.ev-uks[open] > summary::before, .ev-vrd[open] > summary::before { content: "−"; }
+@media (max-width: 700px) {
+  .er-r .rida, .er-r .telg { grid-template-columns: 6.6em minmax(0, 1fr) 3.8em; }
+  .er-r.er-ala .rida, .er-r.er-ala .telg { grid-template-columns: 9.6em minmax(0, 1fr) 3.8em; }
+  .er-r .telg .rada span:nth-child(even) { display: none; }  /* kitsal ekraanil iga teine teljesilt, muidu need kattuvad */
+}
 .too-reegel { margin: 12px 0 0; max-width: 80ch; }
 
 /* Avaleht tehnilisele lugejale (29.11.2026): Eesti kuulutused, märgid ja üldnäitajate rida.

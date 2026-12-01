@@ -4,10 +4,10 @@ panevad“, ka päevatöö kõrvalt ja töötuna alustajad; ploki valik „Jah, 
 Uurimus, allikad ja piirangud: projekti kaust seire-leiud/uued-ettevotted (LOE-MIND.md).
 Andmed: sisu/ettevotlus.json (lae_ettevotlus.py, otse Statistikaameti ja Eurostati API-st).
 
-Neli väikest joonist, igaühel üks lause; üksikasjad klõpsu taga. Laused arvutatakse andmetest ja AndmeViga peatab
-ehituse, kui andmed lauset enam ei toeta. Uute firmade joonise juures on alati e-residentide hoiatus: 2026. aasta
-hüpe tuleb tõenäoliselt suures osas e-residentidest, Eesti osanikega uusi firmasid oli 2025. aastal sama palju
-kui 2024. aastal. Ettevõtete sünde (ER034, ER061U) ei kasutata: 2021. aastal muutus metoodika.
+Kolm väikest joonist (ring 6, 1.12.2026; enne neli), igaühel üks lause; üksikasjad klõpsu taga. Laused arvutatakse andmetest
+ja AndmeViga peatab ehituse, kui andmed lauset enam ei toeta. Uute ettevõtete registreerimised ja e-residentide ettevõtted
+on jaotises „Kas tehisaru elavdab ettevõtlust?“ (eresidendid.py), et sama arv ei oleks lehel kaks korda. Teised riigid on
+ainult plokis „Võrdlus ELiga“. Ettevõtete sünde (ER034, ER061U) ei kasutata: 2021. aastal muutus metoodika.
 """
 import json
 from pathlib import Path
@@ -18,9 +18,7 @@ from komponendid import allikarida, e, kp, lihtribad, pr, tbl_div
 SISU = Path(__file__).resolve().parent / "sisu"
 NB = " "
 
-# Pressiteadetest ja meediast pärit arvud: ei uuene ise, kuupäev on juures (uurimislõim 28.11.2026)
-E_RESIDENDID = {"arv": "üle 4200", "muutus": "umbes 36%", "kuni": "15. septembriks", "aasta": 2026,
-                "url": "https://news.err.ee/1610138350/e-residents-founded-over-4-200-companies-in-estonia-this-year", "allikas": "ERR News"}
+# Pressiteatest pärit arv: ei uuene ise, kuupäev on juures (uurimislõim 28.11.2026)
 ETTEVOTLUSKONTO = {"arv": 23236, "noori": "ligi 11 000", "seis": "1.11.2025",
                    "url": "https://emta.ee/uudised/ettevotluskontode-kaudu-tanavu-teenitud-ligi-46-miljonit-eurot"}
 
@@ -104,71 +102,113 @@ def andmed(T):
     (k_eel, j_eel), (k_uus, j_uus) = reg[str(int(q_aasta) - 1)], reg[q_aasta]
     if k_uus <= k_eel:
         raise AndmeViga("Ettevõtluse plokk räägib uute firmade kasvust, aga ER033 seda ei näita")
+    if not te[t1]["EE_sal_self"] > te[a0]["EE_sal_self"]:
+        raise AndmeViga("Ettevõtluse plokk ütleb, et palgatöö kõrvalt ettevõtjaid on rohkem kui 2010. aastal; lfsa_e2gps seda ei näita")
+    nyyd = kvartalid(T)
     tk = T["tks05"]["aastad"]
     tk1 = max(tk, key=int)
     tk_muutus = (tk[tk1] / tk[str(int(tk1) - 1)] - 1) * 100
     return {"tt": tt, "a0": a0, "a1": a1, "yksi": yksi, "palk": palk, "p_min": min(p_vahemik), "p_max": max(p_vahemik),
             "S": S, "s0": s0, "s1": s1, "d_koik": d_koik, "d_mikro": d_mikro, "osa": osa, "el_kasv": el_kasv,
             "te": te, "t1": t1, "ee_osa": ee_osa, "el_osa": el_osa, "q_aasta": q_aasta, "kv": kv, "reg": reg,
-            "k_eel": k_eel, "k_uus": k_uus, "j_eel": j_eel, "j_uus": j_uus, "tk": tk, "tk1": tk1, "tk_muutus": tk_muutus}
+            "k_eel": k_eel, "k_uus": k_uus, "j_eel": j_eel, "j_uus": j_uus, "tk": tk, "tk1": tk1, "tk_muutus": tk_muutus, "nyyd": nyyd}
+
+
+def kvartalid(T):
+    """Värske signaal (reegel „praegu, mitte ainult eelmine aasta“): käimasoleva aasta kvartalite keskmine tabelist TT2170
+    ja sama ajavahemik aasta varem. Aasta keskmisega seda ei võrrelda: IV kvartalis on üksi töötavaid ettevõtjaid vähem,
+    seega oleks osa aastast alati suurem kui terve aasta. None, kui uusim kvartal kuulub aastasse, mis on aastatabelis juba olemas."""
+    Q = T["tt2170"]["kvartalid"]
+    aasta = max(Q)[:4]
+    if aasta <= max(T["tt217"]["aastad"], key=int):
+        return None
+    kv = [q for q in range(1, 5) if f"{aasta}Q{q}" in Q]
+    eel = str(int(aasta) - 1)
+    if kv != list(range(1, len(kv) + 1)) or any(f"{eel}Q{q}" not in Q for q in range(1, 5)):
+        raise AndmeViga("TT2170: kvartalid ei ole järjest või eelmine aasta ei ole täielik")
+    osa = lambda a, kvd: sum(Q[f"{a}Q{q}"]["SELF_NS"] for q in kvd) / sum(Q[f"{a}Q{q}"]["EMP"] for q in kvd) * 100  # noqa: E731
+    arv = lambda a, kvd: sum(Q[f"{a}Q{q}"]["SELF_NS"] for q in kvd) / len(kvd) * 1000  # noqa: E731
+    return {"aasta": aasta, "kv": kv, "osa": osa(aasta, kv), "arv": arv(aasta, kv), "osa_eel": osa(eel, kv), "arv_eel": arv(eel, kv),
+            "iv_vaiksem": Q[f"{eel}Q4"]["SELF_NS"] < min(Q[f"{eel}Q{q}"]["SELF_NS"] for q in (1, 2, 3))}
 
 
 KV_SONA = {1: "esimese kvartaliga", 2: "poole aastaga", 3: "üheksa kuuga", 4: "aastaga"}
 
 
+KV_ARV = {1: "esimese kvartali", 2: "kahe esimese kvartali", 3: "kolme esimese kvartali", 4: "nelja kvartali"}
+RIIK = {"EU27_2020": "EL", "FI": "Soome", "LV": "Läti", "LT": "Leedu"}
+
+
+def _vordlus(sisu):
+    """Teised riigid on ainult selles plokis (Kadri 30.11.2026: nähtavas osas on Eesti enda number)."""
+    return f'<details class="ev-vrd"><summary>Võrdlus ELiga</summary>{sisu}</details>'
+
+
 def plokk(A=None):
+    """Kolm joonist (katselehe variant C, ring 6): üksi töötavad ettevõtjad, mikroettevõtted, palgatöö kõrvalt ettevõtjad.
+    Registreerimiste joonis on jaotises „vaide“ (eresidendid.py), et sama arv ei oleks lehel kaks korda."""
     T = lae()
     D = andmed(T)
     tt, a0, a1 = D["tt"], D["a0"], D["a1"]
     n0, n1 = tt[a0]["SELF_NS_nr"] * 1000, tt[a1]["SELF_NS_nr"] * 1000
-    osa = D["osa"]
-    kasv = (D["k_uus"] / D["k_eel"] - 1) * 100
-    j_osa = (D["j_uus"] - D["j_eel"]) / (D["k_uus"] - D["k_eel"]) * 100
-    sama_tk = abs(D["tk_muutus"]) < 3
+    osa, S, s0, s1 = D["osa"], D["S"], D["s0"], D["s1"]
+    t1, te = D["t1"], D["te"]
+    tv = te[t1]
 
+    # 1) üksi töötavad ettevõtjad: aastarida joonisel, värske kvartalite keskmine pealkirjas
     g1 = joon([("üksi", D["yksi"], True), ("palkab teisi", D["palk"], False)])
-    g2 = lihtribad([(f"Eesti {D['s0']}", osa("EE", D["s0"]), None), (f"Eesti {D['s1']}", osa("EE", D["s1"]), None),
-                    (f"EL {D['s0']}", osa("EU27_2020", D["s0"]), None), (f"EL {D['s1']}", osa("EU27_2020", D["s1"]), None)],
-                   50, samm=10, fookus=1)
-    g3 = joon([("Eesti", D["ee_osa"], True), ("EL", D["el_osa"], False)])
-    g4 = lihtribad([(a, k, _arvt(k)) for a, (k, j) in sorted(D["reg"].items())],
-                   max(k for k, _ in D["reg"].values()) * 1.1, samm=10000, uhik="", fookus=len(D["reg"]) - 1)
-    t1 = D["t1"]
-    tv = D["te"][t1]
-    el_ka = "ei kasvanud" if D["el_kasv"] <= 0.5 else f"kasvas {pr(D['el_kasv'])} punkti"
-    h2 = (f'<span class="kys">Kes alustab oma ettevõtlusega?</span> <b>Üksi töötavaid ettevõtjaid on {_arvt(n1)}; '
-          f'{a0}. aastal oli neid {_arvt(n0)}</b> ¦ Hõive kasvab kuni üheksa töötajaga ettevõtetes ja palgatöö kõrvalt tegutseb ettevõtjana '
-          f'{_arvt(tv["EE_sal_self"] * 1000)} inimest. Uute ettevõtete hüpe {D["q_aasta"]}. aastal tuleb aga suures osas e-residentidelt.')
-    hoiatus = (f'<p class="ev-hoiatus"><b>Hüpe ei tule ainult Eesti inimestelt.</b> E-residendid asutasid {E_RESIDENDID["aasta"]}. aastal '
-               f'{E_RESIDENDID["kuni"]} {E_RESIDENDID["arv"]} Eesti ettevõtte, {E_RESIDENDID["muutus"]} rohkem kui aasta varem '
-               f'(<a href="{E_RESIDENDID["url"]}">{E_RESIDENDID["allikas"]}</a>). Eesti osanikega uusi ettevõtteid asutati '
-               f'{D["tk1"]}. aastal {_arvt(D["tk"][D["tk1"]])}, aasta varem {_arvt(D["tk"][str(int(D["tk1"]) - 1)])}'
-               + (" ehk peaaegu sama palju" if sama_tk else "") + f' (<a href="{T["tks05"]["url"]}">Statistikaamet TKS05</a>). '
-               f'Allikad loevad ettevõtteid eri moodi, seega täpset jaotust ei saa arvutada. Et hüpe tuleb suures osas e-residentidelt, on seire hinnang.</p>')
+    N = D["nyyd"]
+    if N:
+        sama = abs(N["osa"] - N["osa_eel"]) < 0.05
+        gt1 = (f'{N["aasta"]}. aasta {KV_ARV[len(N["kv"])]} keskmine on {pr(N["osa"])}% hõivatutest ehk {_arvt(round(N["arv"], -2))} inimest; '
+               + ("aasta varem samal ajal oli osa sama" if sama else f'aasta varem samal ajal {pr(N["osa_eel"])}%'))
+        m1 = (f'Joonisel on aasta keskmised {a0}–{a1}. '
+              + ("Osa aastast ei ole terve aastaga võrreldav: IV kvartalis on üksi töötavaid ettevõtjaid vähem. " if N["iv_vaiksem"] else "")
+              + f'Teisi palkavate ettevõtjate osa on 2017. aastast olnud {pr(D["p_min"])}–{pr(D["p_max"])}%.')
+        a1_allikas = [("Statistikaamet TT217", T["tt217"]["url"], f"tööjõu-uuring, põhitöö, aasta keskmine, uuendatud {kp(T['tt217']['uuendatud'])}"),
+                      ("TT2170", T["tt2170"]["url"], f"kvartalid, uuendatud {kp(T['tt2170']['uuendatud'])}")]
+    else:
+        gt1 = f'Palgatöötajateta ettevõtjate osa oli {a0}. aastal {pr(D["yksi"][a0])}% hõivatutest'
+        m1 = f'Teisi palkavate ettevõtjate osa on 2017. aastast olnud {pr(D["p_min"])}–{pr(D["p_max"])}%.'
+        a1_allikas = [("Statistikaamet TT217", T["tt217"]["url"], f"tööjõu-uuring, põhitöö, uuendatud {kp(T['tt217']['uuendatud'])}")]
+
+    # 2) mikroettevõtted: Eesti kaks aastat; EL ja naabrid võrdlusplokis
+    g2 = lihtribad([(f"Eesti {s0}", osa("EE", s0), None), (f"Eesti {s1}", osa("EE", s1), None)], 50, samm=10, fookus=1, k=1)
+    naabrid = sorted(((RIIK[g], osa(g, s0), osa(g, s1)) for g in RIIK if s0 in S.get(g, {}) and s1 in S.get(g, {})
+                      and all(v in S[g][a] for a in (s0, s1) for v in ("0-9", "TOTAL"))), key=lambda r: -r[2])
+    v2 = _vordlus(f'<p class="ps">Kuni 9 töötajaga ettevõtetes töötavate inimeste osa hõivatutest, {s1} (sulgudes {s0}), %</p>'
+                  + lihtribad([(n, u, f"{pr(u)}% ({pr(v)}%)") for n, v, u in naabrid], 50, samm=10, fookus="EL")) if naabrid else ""
+
+    # 3) palgatöö kõrvalt ettevõtjad: Eesti joon; EL võrdlusplokis
+    g3 = joon([("Eesti", D["ee_osa"], True)])
+    v3 = _vordlus(f'<p class="ps">Palgatöötajad, kelle teine töö on ettevõtja, % hõivatutest: ELis {pr(D["el_osa"][t1])}% ({t1}), '
+                  f'{a0}. aastal {pr(D["el_osa"][a0])}%.</p>' + joon([("Eesti", D["ee_osa"], True), ("EL", D["el_osa"], False)])) if a0 in D["el_osa"] else ""
+
+    h2 = (f'<span class="kys">Kes alustab oma ettevõtlusega?</span> <b>Üksi töötavaid ettevõtjaid on {_arvt(n1)} ehk {pr(D["yksi"][a1])}% hõivatutest; '
+          f'{a0}. aastal oli neid {_arvt(n0)} ({pr(D["yksi"][a0])}%)</b> ¦ {a1}. aasta keskmine. Hõive kasvab kuni üheksa töötajaga ettevõtetes '
+          f'ja palgatöö kõrvalt tegutseb ettevõtjana rohkem inimesi kui {a0}. aastal.')
     return f"""
 <section class="pn sp12 ev" id="ettevotlus" aria-labelledby="h-ettevotlus">
   <div class="pn-h"><h2 id="h-ettevotlus">{h2}</h2></div>
   <div class="g12 ev-ruut">
-    <figure class="pn sp6"><h3 class="gt">Palgatöötajateta ettevõtjate osa tõusis {a0}. aastast {pr(D["yksi"][a0])}%-lt {pr(D["yksi"][a1])}%-le hõivatutest; teisi palkavate ettevõtjate osa on 2017. aastast olnud {pr(D["p_min"])}–{pr(D["p_max"])}%</h3>
+    <figure class="pn sp4"><h3 class="gt">{gt1}</h3>
+      <p class="ps">Palgatöötajateta ettevõtjad ja teisi palkavad ettevõtjad, % hõivatutest</p>
       {g1}
-      {allikarida([("Statistikaamet TT217", T["tt217"]["url"], f"tööjõu-uuring, põhitöö, uuendatud {kp(T['tt217']['uuendatud'])}")])}
+      <p class="ps">{m1}</p>
+      {allikarida(a1_allikas)}
     </figure>
-    <figure class="pn sp6"><h3 class="gt">Hõive kasv {D["s0"]}–{D["s1"]} tuli peaaegu täielikult mikroettevõtetest ({_arvt(D["d_mikro"])} inimest {_arvt(D["d_koik"])}-st); ELis nende osa {el_ka}</h3>
+    <figure class="pn sp4"><h3 class="gt">Kuni 9 töötajaga ettevõtetes töötab {pr(osa("EE", s1))}% hõivatutest ({s1}); hõive kasv {s0}–{s1} tuli peaaegu täielikult neist ({_arvt(D["d_mikro"])} inimest {_arvt(D["d_koik"])}-st)</h3>
       <p class="ps">Kui suur osa hõivatutest töötab kuni 9 inimesega ettevõttes, %</p>
       {g2}
+      {v2}
       {allikarida([("Eurostat sbs_sc_ovw", T["sbs"]["url"], f"tööstus, ehitus ja teenused, v.a avalik haldus; uuendatud {kp(T['sbs']['uuendatud'])}")])}
     </figure>
-    <figure class="pn sp6"><h3 class="gt">Palgatöö kõrvalt on ettevõtja {_arvt(tv["EE_sal_self"] * 1000)} inimest, {pr(D["ee_osa"][t1])}% hõivatutest (ELis {pr(D["el_osa"][t1])}%)</h3>
+    <figure class="pn sp4"><h3 class="gt">Palgatöö kõrvalt on ettevõtja {_arvt(tv["EE_sal_self"] * 1000)} inimest ehk {pr(D["ee_osa"][t1])}% hõivatutest ({t1}); {a0}. aastal {_arvt(te[a0]["EE_sal_self"] * 1000)}</h3>
+      <p class="ps">Palgatöötajad, kelle teine töö on ettevõtja, % hõivatutest</p>
       {g3}
+      {v3}
       <p class="ps">Lisaks kasutas ettevõtluskontot {ETTEVOTLUSKONTO["seis"]} seisuga {_arvt(ETTEVOTLUSKONTO["arv"])} inimest, neist {ETTEVOTLUSKONTO["noori"]} olid 21–30-aastased (<a href="{ETTEVOTLUSKONTO["url"]}">Maksu- ja Tolliamet</a>). Need kaks arvu kattuvad osaliselt.</p>
       {allikarida([("Eurostat lfsa_e2gps", T["teine"]["url"], f"palgatöötajad, kelle teine töö on ettevõtja; uuendatud {kp(T['teine']['uuendatud'])}")])}
-    </figure>
-    <figure class="pn sp6"><h3 class="gt">{D["q_aasta"]}. aasta {KV_SONA[len(D["kv"])]} registreeriti {pr(kasv)}% rohkem ettevõtteid kui aasta varem; kasvust {pr(j_osa, 0)}% tuli tegevusalalt info ja side</h3>
-      <p class="ps">Registreeritud uued ettevõtted koos FIE-dega, {KV_SONA[len(D["kv"])]} ({", ".join(f"{q}." for q in D["kv"])} kvartal)</p>
-      {g4}
-      <p class="ps">Neist info ja side: {" → ".join(f"{_arvt(j)} ({a})" for a, (_, j) in sorted(D["reg"].items()))}.</p>
-      {hoiatus}
-      {allikarida([("Statistikaamet ER033", T["er033"]["url"], f"uuendatud {kp(T['er033']['uuendatud'])}")])}
     </figure>
   </div>
   {uksikasjad(T, D)}

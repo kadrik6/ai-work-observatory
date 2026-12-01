@@ -153,6 +153,7 @@ def voimalus(A, vaade, vaated):
     from abi import alam_h1, jaga
     import toovahendid as tv
     import too_tahvel
+    import eresidendid
     import ettevotlus
     import kes_mida_teeb as kmt
     import kasvavad as kv
@@ -230,12 +231,14 @@ def voimalus(A, vaade, vaated):
     # ------------------------------------------------ suund 3: oma ettevõte
     kv_sona = ettevotlus.KV_SONA[len(E["kv"])]
     tk0 = E["tk"][str(int(E["tk1"]) - 1)]
-    read3 = [dict(kys="Kas alustajaid on rohkem?", ank="ettevotlus", leht=F_OMA, ava="Ava alustajate andmed",
+    ER = eresidendid.andmed(eresidendid.lae(), T)
+    er_eel, er_uus = ER["read"][-2], ER["read"][-1]
+    read3 = [dict(kys="Kas alustajaid on rohkem?", ank="vaide", leht=F_OMA, ava="Ava registreerimiste andmed",
                   sona="Registreerimisi on rohkem", arv=f"+{pr(kasv)}%",
                   all=f"{E['q_aasta']}. aasta {kv_sona}: {_arvt(E['k_uus'])}, aasta varem {_arvt(E['k_eel'])}",
                   pilt="",
-                  mrk=(f"Kasv tuli peamiselt tegevusalalt info ja side ({_arvt(E['j_uus'])}, aasta varem {_arvt(E['j_eel'])}) ja suures osas e-residentidelt. "
-                       f"Eesti osanikega uusi ettevõtteid oli {E['tk1']}. aastal {_arvt(E['tk'][E['tk1']])}, aasta varem {_arvt(tk0)}. "
+                  mrk=(f"Kasv tuli peamiselt tegevusalalt info ja side ja suures osas e-residentidelt: nende ettevõtteid lisandus "
+                       f"{er_uus['a']}. aasta {ettevotlus.KV_SONA[ER['n']]} {_arvt(er_uus['eres'])}, aasta varem {_arvt(er_eel['eres'])} (e-residentsuse programmi andmelaud). "
                        "Registreerimisel ei küsita põhjust, seega ei näita number, kui paljud alustasid tehisaru pärast."),
                   liik="mõõdetud", allikas="Statistikaamet ER033", kuup=f"uuendatud {kp(T['er033']['uuendatud'])}")]
     if TOE:
@@ -288,26 +291,30 @@ def voimalus(A, vaade, vaated):
 </section>"""
 
     j_osa = (E["j_uus"] - E["j_eel"]) / (E["k_uus"] - E["k_eel"]) * 100
-    er = ettevotlus.E_RESIDENDID
+    arv = ettevotlus._arvt
+    ala0 = eresidendid._nimi(eresidendid.ALA, ER["alad"][0]["nimi"])
     sec_vaide = f"""
 <section class="jaotis" id="vaide" aria-labelledby="h-vaide">
   <header><h2 id="h-vaide">{tm.kys("Kas tehisaru elavdab ettevõtlust?", "Registreerimisi on rohkem, aga põhjust andmed ei näita")}</h2>
   <p class="alam">Seda väidet kuuleb sageli. Leht näitab, mida numbrid selle kohta ütlevad ja kus nende piir on.</p></header>
-  <div class="kaks vordne">
-    <div><h3>Mis on teada</h3>
+  {eresidendid.joonis_a(ER, T)}
+  {eresidendid.joonis_b(ER, T)}
+  <div class="kaks vordne er-loendid">
+    <div><h3>Mis on veel teada</h3>
       <ul>
-        <li>{E["q_aasta"]}. aasta {kv_sona} registreeriti {_arvt(E["k_uus"])} ettevõtet, aasta varem {_arvt(E["k_eel"])} (+{pr(kasv)}%).</li>
-        <li>Kasvust {pr(j_osa, 0)}% tuli tegevusalalt info ja side: {_arvt(E["j_uus"])}, aasta varem {_arvt(E["j_eel"])}.</li>
-        <li>E-residendid asutasid {er["aasta"]}. aastal {er["kuni"]} {er["arv"]} Eesti ettevõtte, {er["muutus"]} rohkem kui aasta varem (<a href="{er["url"]}">{er["allikas"]}</a>).</li>
+        <li>{E["q_aasta"]}. aasta {eresidendid.KV_OM[len(E["kv"])]} kasvust {pr(j_osa, 0)}% tuli tegevusalalt info ja side: {arv(E["j_uus"])} registreerimist, aasta varem {arv(E["j_eel"])}.</li>
+        <li>Ka e-residentide ettevõtete seas on suurim tegevusala {ala0[0].lower() + ala0[1:]}; jaotus on selle jaotise lõpus.</li>
+        <li>Eesti osanikega uusi ettevõtteid oli {E["tk1"]}. aastal {arv(E["tk"][E["tk1"]])}, aasta varem {arv(tk0)}. Hilisema aja kohta seda arvu veel ei ole.</li>
       </ul></div>
     <div><h3>Mida see ei näita</h3>
       <ul>
-        <li>Eesti osanikega uusi ettevõtteid oli {E["tk1"]}. aastal {_arvt(E["tk"][E["tk1"]])}, aasta varem {_arvt(tk0)}. Hilisema aja kohta seda arvu veel ei ole.</li>
         <li>Registreerimisel ei küsita põhjust. Kui suur osa alustajatest tuli tehisaru pärast, ei ole teada.</li>
         <li>Tegevusalade loendis ei ole tehisaru koodi ja registreerimine ei tähenda tegutsemist.</li>
+        <li>E-residentsus on mõeldud inimestele, kes ei ela Eestis. Nende ettevõtete lisandumine ei näita, mida teevad Eesti töötajad.</li>
       </ul></div>
   </div>
-  {allikarida([("Statistikaamet ER033", T["er033"]["url"], f"uuendatud {kp(T['er033']['uuendatud'])}"), ("Statistikaamet TKS05", T["tks05"]["url"], "Eesti osanikega ettevõtted")])}
+  {allikarida([("Statistikaamet TKS05", T["tks05"]["url"], "Eesti osanikega ettevõtted")])}
+  {eresidendid.plokk_d(ER)}
 </section>"""
 
     sec_toetused = ""
@@ -354,7 +361,7 @@ def voimalus(A, vaade, vaated):
     if TOE:
         toe_l = " Alustaja toetused on praegu suletud." if not TOE[1] else " Osa alustaja toetusi on avatud."
     alam_h1(vaade, F_OMA, f"Ettevõtteid registreeriti **{pr(kasv)}% rohkem** kui aasta varem ¦ "
-            f"{E['q_aasta']}. aasta {kv_sona}; kasv tuleb suures osas e-residentidelt.{toe_l}")
+            f"{E['q_aasta']}. aasta {kv_sona}; kasv tuleb suures osas e-residentide ettevõtetest.{toe_l}")
 
     return jaga(A, vaade, "", [], [
         ("suunad", [("samas-ametis", "Samas ametis edasi"), ("teine-amet", "Teine amet või valdkond"), ("oma-ettevote", "Oma ettevõte")], sec1 + sec2 + sec3),
