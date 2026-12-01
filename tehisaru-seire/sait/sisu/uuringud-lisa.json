@@ -203,5 +203,21 @@
 "leid": "Tehisarule enam avatud ametites langes tööandjate nõudlus ligi 10% võrreldes vähem avatud ametitega. Langus tekkis 2024–2025 ega ole süvenenud, kuigi tehisaru võimekus kasvas. Uusi tehisaruoskusi (nt RAG, agentide ehitamine) küsitakse kõige rohkem just enam avatud ametites ja neid oskusi küsivates firmades kasvab kuulutuste arv kiiremini.",
 "lisatud": "2026-11-29",
 "seire_kinnitatud": "2026-11-29"
+},
+{
+"id": "oecdais2026",
+"autorid": "OECD (M. Lane)",
+"aasta": 2026,
+"pealkiri": "The employment impact of AI: Evidence from the 2026 OECD AI Surveys of Employers and Workers",
+"kanal": "OECD poliitikaülevaade",
+"retsenseeritud": false,
+"url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+"avaldatud": "2026-12-01",
+"meetod": "kusitlus",
+"kus": "13 OECD riiki (sh Saksamaa, Iirimaa, Itaalia, Hispaania, Ühendkuningriik, USA) + Jaapan",
+"valim": "üle 8000 tööandja ja üle 22 000 töötaja esinduslik küsitlus 2026",
+"leid": "Tehisaru kasutavatest tööandjatest 11% vähendas viimase aasta jooksul töötajate arvu, kuid ainult umbes 1% kõigist ütleb, et tehisaru oli selle peamine põhjus; töötajaid lisas 39%. Kui tehisaru oli vähendamises osaline, said rohkem pihta karjääri alguses olevad (47% vs 9%) ja madalama oskustasemega töötajad, kuid see puudutab vaid 1,7% tehisaru kasutavatest tööandjatest. Töötajatest 16% on väga mures töökoha kaotuse pärast järgmisel aastal. Tegu on enda öeldu põhjal küsitlusega ja suletud firmad ei ole valimis.",
+"lisatud": "2026-12-01",
+"seire_kinnitatud": "2026-12-01"
 }
 ]
