@@ -189,7 +189,7 @@ def sec_naited(D):
                    f'<small>{ei_n} {ei} · teadmata {tea}</small></div>')
     return f"""
 <section class="jaotis" id="naited-kokku" aria-labelledby="h-naited-kokku">
-  <header><h2 id="h-naited-kokku"><span class="kys">Kust leida hea näide?</span> <b>{D.hea} hanget {n}-st vastab kõigile kolmele tingimusele</b> ¦ pakkumuste arv on teadmata {n - D.pk2 - D.pk1} hankel</h2>
+  <header><h2 id="h-naited-kokku"><span class="kys">Kust leida hea näide?</span> <b>{D.hea} hanget {n}-st</b>: hinnati kvaliteeti, pakkumusi oli vähemalt kaks ja hange ei katkenud ¦ pakkumuste arv on teadmata {n - D.pk2 - D.pk1} hankel</h2>
   <p class="alam">Kõik klassifikaatori leitud hanked {D.a0}–{D.a1}. Hea näide: kvaliteeti hinnati, pakkumusi oli vähemalt kaks ja hange ei katkenud. Kui väärtus on teadmata, loetakse tingimus täitmata.</p></header>
   <div class="av-kaks">
     <div><ul class="hk-leg"><li><i class="av-q b hk-l"></i>täidetud</li><li><i class="av-q hk-m hk-l"></i>täitmata</li><li><i class="av-q c hk-l"></i>teadmata</li></ul>

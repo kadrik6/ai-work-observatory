@@ -498,11 +498,12 @@ def ettekannete_osad(A, vaade, tana=None):
     ootel = (A.get("ootel") or {}).get("ettekanded", 0)
     from abi import alam_h1
     n, m = len(tk), len(pod)
-    # Üks leht „Kuula ja vaata“ (30.11.2026): h1 ütleb kokkuvõtete arvu, lähim üritus on saki nimes ja lead-is
+    # Üks leht „Kuula ja vaata“ (30.11.2026); lähim üritus on saki nimes ja lead-is. Kadri 2.12.2026 11:44: kogutud
+    # kirjete arv ei ole pealkirja väide („selliseid kasutuid väiteid ei tohiks lehele lasta“), see on juhtlõigus.
     kokku = n + m
     alam_h1(vaade, KUULA_FAIL,
-            (f"Kuula ja vaata: **{kokku} {'kokkuvõte' if kokku == 1 else 'kokkuvõtet'}** ettekannetest ja podcastidest"
-             " ¦ kokkuvõte on meie sõnadega; esineja kogemus ja külalise arvamus ei ole mõõtmistulemus") if kokku
+            ("Kuula ja vaata: **ettekanded ja podcastid tehisarust ja tööst**"
+             f" ¦ {kokku} {'kokkuvõte' if kokku == 1 else 'kokkuvõtet'}, meie sõnadega; esineja kogemus ja külalise arvamus ei ole mõõtmistulemus") if kokku
             else "Kuula ja vaata: **kokkuvõtted ootavad kinnitust**")
     oot = f", <b>{ootel} ootab kinnitust</b>" if ootel and read else ""
     pod_al = [a for a in allikad.values() if a.get("liik") == "podcast"]
@@ -853,8 +854,9 @@ def hanked(A, vaade, vaated=None):
     # Kadri 11.11.2026 (ülesehituse kontroll F): head näited (pikk loend) on oma lehel „Riik › Hangete näited“.
     # „Seotud“ rida jäi ära (D): Riigi alamlehtede rida viib samadele lehtedele.
     from abi import alam_h1
-    alam_h1(vaade, "hanked-naited.html", f"**{n_hea} hanget {len(loend)}-st vastab kolmele tingimusele** ¦ "
-            "kvaliteeti hinnati, pakkumusi oli vähemalt kaks ja hange ei katkenud; see kirjeldab hankeprotsessi, mitte hanke tulemust")  # B10 28.11.2026
+    # Kadri 2.12.2026 11:44: „vastab kolmele tingimusele“ ei ütle pealkirjana midagi; tingimused on pealkirjas endas
+    alam_h1(vaade, "hanked-naited.html", f"**{n_hea} hanget {len(loend)}-st**: hinnati kvaliteeti, pakkumusi oli vähemalt kaks, ei katkenud ¦ "
+            "see kirjeldab hankeprotsessi, mitte hanke tulemust")  # B10 28.11.2026
     # Töölaud (Kadri 19.11.2026 valis näidistest „A ja C koos“): tahvel, kuidas hangitakse, head näited, siis plokid kokkupandult.
     import datetime
     import hanked_tahvel as ht

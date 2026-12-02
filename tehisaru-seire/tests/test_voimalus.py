@@ -135,11 +135,13 @@ def test_pealkirjade_numbrid_tulevad_andmetest(A, sait):
     # samas pealkirjas või juhtlõigus. Numbrid tulevad ikka andmetest.
     import kasvavad
     O = kasvavad.oskused(A)
-    assert f"Tehisaru mainib {K['mainib']} kuulutust" in juht(sait[SAMAS])
-    if O is not None:
-        V = kasvavad.oskuste_vastus(O)
-        assert h1(sait[SAMAS]) == kasvavad.oskuste_pealkiri(V).replace("**", "")
-        assert V["n"] == sum(r["ruhm"] not in kasvavad.YLDISED for r in O["oskused"]) and str(V["n"]) in h1(sait[SAMAS])
+    AV = kasvavad.ai_valdkonniti(O) if O is not None else None
+    if AV is None:
+        assert f"Tehisaru mainib {K['mainib']} kuulutust" in juht(sait[SAMAS])
+    else:  # Kadri 2.12.2026 11:44: osakaal valdkonna kaupa, mitte järjestus seire nimestikus
+        assert h1(sait[SAMAS]) == kasvavad.ai_valdkonniti_lause(AV)
+        it_k, it_n = AV["it"]
+        assert f"IT-s {it_k} kuulutust {it_n}-st" in juht(sait[SAMAS]) and "tehisaru- ja andmeametite kuulutused" in juht(sait[SAMAS])
     # 30.11.2026: suuna „Teine amet“ pealkiri ütleb, mis ametirühm kasvas; vabad ametikohad on juhtlõigus
     import kasvavad
     AR = kasvavad.ametiryhmad()
@@ -225,4 +227,4 @@ def test_avalehe_neli_ust_on_menuu_kusimused(A, sait):
     assert 'class="tn-rida"' not in sait["index.html"]
     import kasvavad
     if kasvavad.oskused(A) is not None:
-        assert uksed[0][0] == YLD and "jälgitud oskusest" in tekst(uksed[0][2])
+        assert uksed[0][0] == YLD and "IT-kuulutustest" in tekst(uksed[0][2]) and "jälgitud" not in tekst(uksed[0][2])

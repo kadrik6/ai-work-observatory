@@ -50,7 +50,10 @@ def kuulutused(A):
     if tekstiga and not 0 < mainib <= tekstiga <= K["kuulutusi_kokku"]:
         raise AndmeViga("ai-tookuulutused.json: loetava tekstiga kuulutuste arvud ei klapi (mainib ≤ loetavad ≤ kõik)")
     return {"mainib": mainib, "kokku": K["kuulutusi_kokku"], "kuup": K["uuendatud"][:10], "tekstiga": tekstiga,
-            "ametid": R["ai_amet"]["arv"] + R["andmeamet"]["arv"], "yldnoue": (R.get("ai_firma_noue") or {}).get("arv", 0)}
+            "ametid": R["ai_amet"]["arv"] + R["andmeamet"]["arv"],
+            "ametid_tekstiga": (R["ai_amet"]["tekstiga"] + R["andmeamet"]["tekstiga"]
+                                if tekstiga and "tekstiga" in R["ai_amet"] and "tekstiga" in R["andmeamet"] else None),
+            "yldnoue": (R.get("ai_firma_noue") or {}).get("arv", 0)}
 
 
 def kiirus(A):
@@ -133,9 +136,15 @@ def samas_h1(A):
     kokku_l = (f"CV.ee-s oli {kp(K['kuup'])} kokku {_arvt(K['kokku'])} kuulutust"
                + (f", millest {_arvt(K['tekstiga'])} teksti saab lugeda" if K["tekstiga"] else "") + ".")
     O = kv.oskused(A)
-    if O is not None:
-        return (f"{kv.oskuste_pealkiri(kv.oskuste_vastus(O))} ¦ "
-                f"{kokku_l} Tehisaru mainib {K['mainib']} kuulutust väljaspool tehisaru- ja andmeameteid. "
+    AV = kv.ai_valdkonniti(O) if O is not None else None
+    if AV:  # Kadri 2.12.2026 11:44: pealkiri ütleb osakaalu valdkonna kaupa, mitte järjestust seire nimestikus
+        it_k, it_n = AV["it"]
+        s_n, s_k, s_l = AV["suurim"]
+        ametid = K["ametid_tekstiga"] if K["ametid_tekstiga"] is not None else K["ametid"]
+        return (f"{kv.ai_valdkonniti_lause(AV, paks=True)} ¦ "
+                f"CV.ee {kp(O['kuupaev'])}, kuulutused, mille teksti saab lugeda. IT-s {it_k} kuulutust {it_n}-st; "
+                f"teistest valdkondadest, kus on vähemalt {AV['min_n']} loetavat kuulutust, kõige rohkem {s_n[0].lower() + s_n[1:]} ({s_k} / {s_l}). "
+                f"IT arvus võivad olla ka tehisaru- ja andmeametite kuulutused ({ametid} loetavat kõigis valdkondades), nii et teiste IT-ametite osa võib olla väiksem. "
                 f"Katsetes tehti ülesanne tehisaruga kuni {pr(Z['max'], 0)}% kiiremini.{neg_l}")
     return (f"Tehisaru mainib **{K['mainib']} kuulutust** väljaspool tehisaru- ja andmeameteid ¦ "
             f"{kokku_l} Katsetes tehti ülesanne tehisaruga kuni {pr(Z['max'], 0)}% kiiremini.{neg_l}")
@@ -184,7 +193,7 @@ def voimalus(A, vaade, vaated):
              liik="katse", allikas="Neli avaldatud katset", kuup="2023–2025"),
     ]
     o_rida = kv.oskuste_rida(A, leht=F_SAMAS)
-    OV = kv.oskuste_vastus(kv.oskused(A)) if o_rida else None  # None, kuni koguja oskusi ei loe; siis jääb vana pealkiri
+    AV1 = kv.ai_valdkonniti(kv.oskused(A)) if o_rida else None  # None, kuni koguja oskusi valdkonniti ei loe; siis jääb vana pealkiri
     if o_rida:
         read1.insert(0, o_rida)
     U = tv.uuring()
@@ -195,7 +204,7 @@ def voimalus(A, vaade, vaated):
     read1.append(levinuim)
     sec1 = tt.vastustahvel(
         "samas-ametis", tm.kys("Samas ametis edasi", e(
-            (f"{OV['kuulutustes']} {OV['pea']}" if OV
+            (kv.ai_valdkonniti_lause(AV1) if AV1
              else f"Tehisaru mainib {K['mainib']} muu ameti kuulutust") + f"; katsetes tehti ülesanne kuni {pr(Z['max'], 0)}% kiiremini")),
         f'Mis oskusi kuulutused küsivad, mis on katsetes toiminud ja mis tööriistad levivad. <a href="{F_SAMAS}">Ava suuna leht →</a>', read1)
 

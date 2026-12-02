@@ -206,22 +206,23 @@ def test_plokid_lehele_vajab_sihti_ja_ankrut(monkeypatch, tmp_path):
     assert next(x for x in proovi(lambda v: None) if x["id"] == "inimesed")["fail"] == KES
 
 
-# ------------------------------------------------------------------ oskuste pealkiri: ainult jälgitud oskuste piires
+# ------------------------------------------------------------------ oskuste pealkiri: osakaal valdkonna kaupa
 
-def _V(nimed, n=27):
-    return {"n": n, "koik": [{"nimi": x} for x in nimed]}
-
-
-def test_oskuste_pealkiri_mahub_alati_ja_utleb_mitme_seast():
-    t = kv.oskuste_pealkiri(_V(["Tehisaru", "Excel", "SQL"]))
-    assert t == "Kuulutustes on 27 jälgitud oskusest sagedasemad **tehisaru, Excel ja SQL**"
-    pikk = ["Projektijuhtimine", "Kliendisuhete haldus (CRM)", "Raamatupidamistarkvara"]
-    for V in (_V(pikk), _V(pikk[1:] + ["Tehisaru"]), _V([pikk[1], pikk[2], pikk[0]])):
-        assert len(kv.oskuste_pealkiri(V).replace("**", "")) <= 80
-    assert "kõige sagedasem **" in kv.oskuste_pealkiri(_V(["Kliendisuhete haldus (CRM)", "Raamatupidamistarkvara ja palgaarvestus", "SQL"]))
-    assert kv.oskuste_pealkiri(_V(["Tehisaru", "Excel", "SQL"]), algus="Töökuulutustes on").startswith("Töökuulutustes on 27 jälgitud")
+def test_oskuste_pealkiri_on_osakaal_valdkonna_kaupa():
+    """Kadri 2.12.2026 11:44: „Kuulutustes on 31 jälgitud oskusest sagedasemad tehisaru ja automatiseerimine“ ei andnud infot
+    (järjestus seire enda nimestikus). Pealkiri ütleb osakaalu, kus jagaja on sama valdkonna loetavad kuulutused."""
+    osk = lambda k: [{"nimi": "Tehisaru", "kuulutusi": k}]  # noqa: E731
+    O = {"valdkonniti": [{"nimi": "Infotehnoloogia", "loetavaid": 120, "oskused": osk(80)},
+                         {"nimi": "Teenindus", "loetavaid": 400, "oskused": osk(4)},
+                         {"nimi": "Müük", "loetavaid": 100, "oskused": osk(5)},
+                         {"nimi": "Pangandus", "loetavaid": 20, "oskused": osk(9)}]}  # väike valdkond jääb välja
+    AV = kv.ai_valdkonniti(O)
+    assert kv.ai_valdkonniti_lause(AV) == "Tehisaru nimetab 67% IT-kuulutustest, teistes suurtes valdkondades 1–5%"
+    assert AV["suurim"] == ("Müük", 5, 100) and len(kv.ai_valdkonniti_lause(AV)) <= 80
+    assert kv.ai_valdkonniti({"valdkonniti": O["valdkonniti"][:1]}) is None  # ainult IT: võrdlust pole
+    assert kv.ai_valdkonniti({"valdkonniti": [{**O["valdkonniti"][0], "loetavaid": 50}] + O["valdkonniti"][1:]}) is None
     with pytest.raises(AndmeViga):
-        kv.oskuste_pealkiri(_V(["x" * 90]))
+        kv.ai_valdkonniti({"valdkonniti": [{**O["valdkonniti"][0], "loetavaid": 100, "oskused": osk(101)}] + O["valdkonniti"][1:]})
 
 
 def test_oskuste_plokk_utleb_et_jarjestus_kehtib_nimestiku_piires(A, sait):
@@ -230,7 +231,7 @@ def test_oskuste_plokk_utleb_et_jarjestus_kehtib_nimestiku_piires(A, sait):
         pytest.skip("koguja ei ole veel oskusi lugenud")
     V = kv.oskuste_vastus(O)
     n = sum(r["ruhm"] not in kv.YLDISED for r in O["oskused"])
-    assert V["n"] == n and V["lause"].startswith(f"{n} jälgitud oskusest on sagedasemad ")
+    assert V["n"] == n and "loetavatest kuulutustest" in V["lause"] and "jälgitud" not in V["lause"]
     k = tekst(sait[SAMAS].split('id="oskused"')[1].split("</section>")[0])
     if V["uldoskused"]:
         assert f"Seire loeb {n} oskust ja tööriista ning eraldi {V['eraldi']}" in k
@@ -240,10 +241,10 @@ def test_oskuste_plokk_utleb_et_jarjestus_kehtib_nimestiku_piires(A, sait):
     # pealkirjad ei väida järjestust kõigi oskuste seas
     for f in (SAMAS,):  # 2.12.2026: ülevaateleht kadus
         h1 = tekst(re.search(r"<h1>(.*?)</h1>", sait[f], re.S).group(1))
-        assert "älgitud oskus" in h1 and "keelte ja juhiloa järel" not in h1, f
-    # ring 10: avalehel on oskuste lause esimesel uksel („Kus on võimalus?“)
+        assert "älgitud oskus" not in h1 and "IT-kuulutustest" in h1, f
+    # ring 10: avalehel on suuna pealkiri esimesel uksel („Kus on võimalus?“)
     uks = tekst(sait["index.html"].split('id="uksed"')[1].split("</li>")[0])
-    assert "älgitud oskus" in uks and "keelte ja juhiloa järel" not in uks
+    assert "älgitud oskus" not in uks and "IT-kuulutustest" in uks
 
 
 # ------------------------------------------------------------------ laiendatud nimestik: keeled ja üldoskused eraldi

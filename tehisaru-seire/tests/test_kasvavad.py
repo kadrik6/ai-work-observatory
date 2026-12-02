@@ -320,8 +320,11 @@ def test_oskuste_lause_jatab_keeled_ja_juhiloa_eraldi(A):
     # 1.12.2026 (ring 4): lause ütleb, mitme jälgitud oskuse seast järjestus on. Varasem „keelte ja juhiloa järel on
     # sagedasemad“ väitis rohkem, kui loendus näitab: oskus, mida nimestikus pole (nt eesti keel), jääb lugemata.
     assert V["n"] == 5 and V["esimene"] == "tehisaru"  # viis oskust ja tööriista; keeli ja juhiluba ei loeta
-    assert V["lause"] == "5 jälgitud oskusest on sagedasemad tehisaru, Excel ja SQL; IT-kuulutustes tehisaru, SQL ja Python"
-    assert V["kuulutustes"] == "Kuulutustes on 5 jälgitud oskusest sagedasemad"
+    # Kadri 2.12.2026 11:44: järjestus seire nimestikus ei anna infot; lause ütleb osakaalu loetavatest kuulutustest
+    n = O["loetavaid"]
+    assert V["lause"] == (f"Tehisaru {pr(120 / n * 100, 0)}%, Excel {pr(60 / n * 100, 0)}% ja SQL {pr(50 / n * 100, 0)}% loetavatest "
+                          f"kuulutustest; IT-kuulutustes tehisaru {pr(80 / 130 * 100, 0)}%, SQL {pr(40 / 130 * 100, 0)}% ja Python {pr(35 / 130 * 100, 0)}%")
+    assert "jälgitud" not in V["lause"]
     assert not {"Inglise keel", "Vene keel", "Juhiluba"} & {r["nimi"] for r in O["oskused"]}  # Kadri 2.12.2026: välja
     assert not {"Inglise keel", "Vene keel"} & {r["nimi"] for f in O["valdkonniti"] for r in f["oskused"]}
     O2 = copy.deepcopy(O)
@@ -346,12 +349,12 @@ def test_oskuste_plokk_ja_jagajad_uue_koguja_andmetel(A, sait_oskustega):
     assert "Loendus on märksõna järgi" in t and "Nimetamine ei ole nõue" in t and "Üks portaal, üks päev" in t
     assert "80 kuulutust, aga need tulevad 21 nimega tööandjalt" in t
     # pealkiri ja tahvli esimene rida räägivad oskustest
-    assert re.search(r"<h1>Kuulutustes on 5 jälgitud oskusest sagedasemad <b>tehisaru, Excel ja SQL</b></h1>", h)
+    assert re.search(r"<h1>Tehisaru nimetab <b>62% IT-kuulutustest</b>, teistes suurtes valdkondades 0%</h1>", h)
     assert "Seire loeb 5 oskust ja tööriista; üldoskusi" in t and "ainult nimestiku piires" in t
     # Kadri 2.12.2026: keeli ja juhiluba saidil ei ole, ka siis, kui koguja vanem väljund neid sisaldab
     assert not re.search(r"juhilu|keel(?:t|i|ed|te)\b|Inglise keel|Vene keel", t)
     # ring 10: avalehel on oskuste lause esimesel uksel („Kus on võimalus?“), sest samas ametis lehe pealkiri on see lause
-    assert "Kuulutustes on 5 jälgitud oskusest sagedasemad tehisaru, Excel ja SQL" in tekst(sait_oskustega["index.html"].split('id="uksed"')[1])
+    assert "Tehisaru nimetab 62% IT-kuulutustest, teistes suurtes valdkondades 0%" in tekst(sait_oskustega["index.html"].split('id="uksed"')[1])
     ank, ids = set(re.findall(r'href="#([^"]+)"', h)), set(re.findall(r'id="([^"]+)"', h))
     assert ank <= ids, ank - ids
     # „Kui paljud kuulutused mainivad tehisaru?“: lugeja ja jagaja on loetava tekstiga kuulutused
