@@ -47,6 +47,7 @@ jobs:
           python sait/lae_it_naitajad.py || echo "HOIATUS Statistikaameti ettevõtete tabeli näitajate loend jäi eelmise seisuga"
           python sait/lae_mudelid.py || echo "HOIATUS Epoch AI koondindeks jäi eelmise seisuga"
           python sait/lae_indeed.py || echo "HOIATUS Indeedi AI-jälgija jäi eelmise seisuga"
+          python sait/lae_indeed_tarkvara.py || echo "HOIATUS Indeedi tarkvaraarenduse kuulutuste indeks jäi eelmise seisuga"
           python sait/oecd_valvur.py || echo "HOIATUS OECD valvur jäi eelmise seisuga"
       - name: Sait ehitub ja testid läbivad
         working-directory: tehisaru-seire
@@ -71,7 +72,7 @@ jobs:
                   tehisaru-seire/sait/sisu/reg-tootud-kuud.csv tehisaru-seire/sait/sisu/tabelite-uuendused.csv \
                   tehisaru-seire/sait/sisu/ettevotlus.json tehisaru-seire/sait/sisu/e-residentsus.json \
                   tehisaru-seire/sait/sisu/it-naitajad.json tehisaru-seire/sait/sisu/mudelite-voimekus.json \
-                  tehisaru-seire/sait/sisu/indeed-ai-osakaal.csv
+                  tehisaru-seire/sait/sisu/indeed-ai-osakaal.csv tehisaru-seire/sait/sisu/indeed-tarkvara.csv
           if git diff --cached --quiet; then echo "Uusi numbreid pole"; exit 0; fi
           python turvakontroll/kontrolli.py
           git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,16 @@
+{
+  "allikas": "PwC, 2026 Global AI Jobs Barometer",
+  "url": "https://www.pwc.com/gx/en/issues/artificial-intelligence/job-barometer/2026/2026-global-ai-jobs-barometer-global-findings.pdf",
+  "pressiteade": "https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html",
+  "avaldatud": "2026-06-15",
+  "loetud": "2026-12-02",
+  "aasta": 2025,
+  "koik_sektorid": 62,
+  "eelmine_raport": 57,
+  "tehnoloogia_meedia_telekom": 84,
+  "riike": 27,
+  "meetod": "Lightcast'i töökuulutused. Igas sektoris jagatakse kuulutused kahte rühma: need, mis nõuavad vähemalt ühte tehisaruoskust, ja ülejäänud. Palgalisa on kuulutustes pakutud keskmise palga erinevus nende rühmade vahel. Keskmine on 16 sektori keskmine.",
+  "piirang": "Hinnang ei arvesta haridust, kogemust ega asukohta, mis võivad palgavahet seletada. Eesti raportis eraldi ei ole.",
+  "tsitaat": "Wage premiums for workers with AI skills have risen to 62% (from 57% in last year's Barometer)",
+  "tsitaat_piirang": "These estimates do not control for other factors that may drive wage differences, such as education, experience, or location."
+}

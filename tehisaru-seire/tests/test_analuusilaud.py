@@ -5,6 +5,8 @@ valida nii eesti kui ka maailma vaadet ja ka neid võrrelda“. Võrdlus näitab
 Ring 13 (Kadri 2.12.2026 10:44): „analüüsilaual näita statistikat ainult infotehnoloogia valdkonna kohta“.
 Ring 14 (Kadri 11:15): „kasutab tehisaru on plönn … tahan tööriistu näha ja kui maailmas selle kohta info olemas siis näita kohe,
 eestit ja maailma pole siis eraldi vaja hoida“. 11:22: ELi pingeread aastate joontega.
+Ring 17 (Kadri 10:16–10:19 maailma vaade ja „kui info ei anna suurt midagi juurde, võta see maha“; kaart „Jah, kõik koos“):
+tarkvaratööd suurtel turgudel (Indeed), tööriistade tõus ja langus, PwC palgalisa; kordused ja ühe aasta kasutuse % maas.
 """
 import importlib.util
 import re
@@ -87,10 +89,12 @@ def test_tooriistade_vaade_maailm_ja_eesti_kohe_korvuti(sait):
     eri veerus; neid ei liideta. Kasutuse protsente (% inimestest, kes kasutavad tehisaru) laual ei ole."""
     import oskused_maailm as om
     tr = _ala(sait["analuusilaud.html"], "tooriistad")
-    assert set(re.findall(r'<section class="lp[^"]*" id="([^"]+)"', tr)) == {
-        "l-ryhmad", "l-nimetavad", "l-cli", "l-tooriistad", "l-metr", "l-kuulutused"}
+    assert re.findall(r'<section class="lp[^"]*" id="([^"]+)"', tr) == [
+        "l-ryhmad", "l-muutus", "l-turud", "l-nimetavad", "l-metr"]
     kpi = re.search(r'<div class="lkpi">(.*?)</div></div><div class="lgrid">', tr, re.S).group(1)
-    assert kpi.count('<p class="n">') == 4 and kpi.count("class=fk") == 1
+    assert kpi.count('<p class="n">') == 3 and kpi.count("class=fk") == 1
+    # PwC palgalisa: üks number koos piiranguga (ring 17)
+    assert "PwC AI Jobs Barometer 2026" in kpi and "Haridust, kogemust ega asukohta ei arvesta" in kpi
     ry = tr.split('id="l-ryhmad"')[1].split("</section>")[0]
     S = om.so()
     for g in S["ryhmad"]:
@@ -107,6 +111,8 @@ def test_tooriistade_vaade_maailm_ja_eesti_kohe_korvuti(sait):
     t = _tekst(_main(sait["analuusilaud.html"]))
     assert "kasutab tehisaru" not in t.lower()
     assert "METR" in tr and "Hacker News" in tr and "tarkvaraarenduse" in tr
+    # maha võetud (ring 17): uusimate kuulutuste loend ja agentide number, mis kordas paneeli „Mida tööandjad nimetavad“
+    assert "Tehnoloogiafirmad, kes nimetavad värbamisel agente" not in tr and 'id="l-kuulutused"' not in tr
     assert "Artificial Analysis" not in _tekst(tr).replace("artificialanalysis", "")  # kasutustingimused: numbreid ei näita
 
 
@@ -126,16 +132,12 @@ def test_vordlus_on_ainult_sama_kusimus_ja_sama_aasta(sait):
     for pid in ("l-ikt-el", "l-ettevotted-el", "l-tootus-el"):
         p = v.split(f'id="{pid}"')[1].split("</section>")[0]
         assert 'class="el-bump yksi"' in p and "koht aastate kaupa" in p, pid
-    for pid in ("l-tool", "l-inimesed-el"):  # ainult üks aasta: ütleb, miks joont pole
-        assert "eelmiste aastate joont veel pole" in v.split(f'id="{pid}"')[1].split("</section>")[0], pid
-    tool = v.split('id="l-tool"')[1].split("</section>")[0]
-    riigid = re.findall(r'<div class="jrj-r( fookus)?" role="listitem" data-n="[^"]+"><span class="n">(\d+)\. ([^<]+)', tool)
-    assert len(riigid) == 27 and [int(n) for _, n, _ in riigid] == list(range(1, 28))
-    ee = next(int(n) for f, n, _ in riigid if f)
-    assert f"Eesti {ee}. kohal ELis" in tool and "isoc_ai_iaiu" in tool
+    # ring 17 (kaart „Jah, kõik koos“): ainult aastate joontega pingeread; ühe aasta kasutuse % ja kohariba on maas
+    assert paneelid == ["l-ikt-el", "l-ettevotted-el", "l-tootus-el"]
+    assert "eelmiste aastate joont veel pole" not in v and 'class="koht-rida' not in v
     ikt = v.split('id="l-ikt-el"')[1].split("</section>")[0]
     assert 'class="el-bump yksi"' in ikt and "isoc_sks_itspt" in ikt and "Näita andmetabelit" in ikt
-    assert "IT-spetsialistid" in v and "Teised töötajad" not in v
+    assert "IKT-spetsialistid" in v and "Teised töötajad" not in v
 
 
 def test_eli_pingeread_tulevad_otse_eurostatist():
@@ -158,10 +160,10 @@ def test_laual_on_ainult_it_valdkond(sait):
     h = sait["analuusilaud.html"]
     # Kadri 10:59 kaart „IT ees, üldised all“: Võrdluse lõpus on eraldi plokk kõigi inimeste ja ettevõtete pingeridadega
     m, uld = _main(h).split('id="l-uldised"')
-    assert "Kõik inimesed ja ettevõtted." in uld.split("</p>")[0]
-    assert set(re.findall(r'<section class="lp[^"]*" id="([^"]+)"', uld)) == {"l-kohad", "l-inimesed-el", "l-ettevotted-el", "l-tootus-el"}
+    assert "Kogu Eesti: ettevõtted ja töötus." in uld.split("</p>")[0]
+    assert set(re.findall(r'<section class="lp[^"]*" id="([^"]+)"', uld)) == {"l-ettevotted-el", "l-tootus-el"}
     paneelid = re.findall(r'<section class="lp[^"]*" id="([^"]+)"', m)
-    assert set(paneelid) == {"l-ryhmad", "l-nimetavad", "l-cli", "l-tooriistad", "l-metr", "l-kuulutused", "l-tool", "l-ikt-el"}
+    assert set(paneelid) == {"l-ryhmad", "l-muutus", "l-turud", "l-nimetavad", "l-metr", "l-ikt-el"}
     for vana in ("l-vanused", "l-tooturg", "l-hanked", "l-kohad", "l-tootus", "l-epoch", "koondajad", "muutus", "teemad",
                  "ajalugu", "puudutab", "l-lisa", "l-mainib", "l-koond", "l-hn"):
         assert f'id="{vana}"' not in m, vana
@@ -169,7 +171,7 @@ def test_laual_on_ainult_it_valdkond(sait):
     assert "16–74" not in t and "Töötus" not in t and "riigihank" not in t.lower()
     # Eesti CV.ee numbrid on valdkonna „Infotehnoloogia“ omad
     tr = _ala(h, "tooriistad")
-    for pid in ("l-ryhmad", "l-nimetavad", "l-kuulutused"):
+    for pid in ("l-ryhmad", "l-nimetavad"):
         assert "Infotehnoloogia" in tr.split(f'id="{pid}"')[1].split("</section>")[0], pid
     # üldised plokid on uudiste lehel, ameti otsing ainult lehel „Minu amet“
     u = sait["uudised.html"]
@@ -188,3 +190,63 @@ def test_avalehe_taana_rida_iga_number_uks_kord(sait):
         assert n not in h1
     numbrid = re.findall(r"\d+(?:,\d+)?%", _tekst(m))
     assert len(numbrid) == len(set(numbrid)), numbrid
+
+
+def test_tooriistade_muutus_igas_ruhmas_uks_allikas(sait):
+    """Ring 17: „Mis tõuseb, mis langeb“. Iga rühm on ühest allikast ja oma skaalal; Stack Overflow 2026 jääb välja,
+    sest küsimus muutus. Pealkiri ütleb, mis tõusis ja mis langes, ja arvutatakse andmetest."""
+    tr = _ala(sait["analuusilaud.html"], "tooriistad")
+    p = tr.split('id="l-muutus"')[1].split("</section>")[0]
+    pais = re.findall(r'<p class="mt-h">.*?<small>([^<]+)</small></p>', p)
+    assert pais == ["JetBrains", "GitHub", "npm", "Stack Overflow"]
+    h3 = _tekst(re.search(r"<h3[^>]*>(.*?)</h3>", p, re.S).group(1))
+    assert re.match(r"\S.* tõusis tööl \d+%-lt \d+%-le, .* langes \d+%-lt \d+%-le", h3), h3
+    assert "2018 → 2025" in _tekst(p) and "2026 jääb välja" in p
+    # iga rida: algus ja lõpp, lõpp on tõusu korral fookusvärvis
+    for r in re.findall(r'<div class="mt-r">(.*?)</div>', p):
+        assert r.count('class="mt-a"') == 1 and r.count('class="mt-b ') == 1, r
+
+
+def test_tarkvaratood_turgudel_indeedist(sait):
+    """Ring 17: Indeed Hiring Lab Job Postings Index (CC BY 4.0), kuus turgu, ühine telg, pealkiri arvutatakse andmetest."""
+    import analuusilaud as al
+    D, _ = al.indeed_tarkvara()
+    tr = _ala(sait["analuusilaud.html"], "tooriistad")
+    p = tr.split('id="l-turud"')[1].split("</section>")[0]
+    assert p.count('<figure class="it-m">') == 6 and "CC BY 4.0" in p and "Indeed Hiring Lab" in p
+    alla = [g for g in al.INDEED_RIIK if D[g]["tarkvara"][-1][1] < 100]
+    h3 = _tekst(re.search(r"<h3[^>]*>(.*?)</h3>", p, re.S).group(1))
+    assert h3.startswith("Tarkvaraarenduse kuulutusi on")
+    assert ("välja arvatud" in h3) == (len(alla) < 6)
+    # järjestus: madalaim tarkvaraarenduse indeks ees
+    nimed = re.findall(r"<figcaption>([^<]+)</figcaption>", p)
+    assert nimed == [al.INDEED_RIIK[g] for g in sorted(al.INDEED_RIIK, key=lambda g: D[g]["tarkvara"][-1][1])]
+    assert "Näita andmetabelit" in p
+
+
+def test_lae_indeed_tarkvara_kontrollib_sisendit(tmp_path):
+    import datetime
+    import lae_indeed_tarkvara as lit
+
+    def agg(g, lopp="2026-11-13"):
+        return ("date,jobcountry,indeed_job_postings_index_SA,indeed_job_postings_index_NSA,variable\n"
+                f"2025-11-13,{g},100,100,total postings\n2026-11-01,{g},101,100,total postings\n{lopp},{g},104.5,100,total postings\n"
+                f"{lopp},{g},90,90,new postings\n")
+
+    def sek(g):
+        return ("date,jobcountry,indeed_job_postings_index,variable,display_name\n"
+                f"2025-11-13,{g},60,total postings,Software Development\n2026-11-01,{g},50,total postings,Software Development\n"
+                f"2026-11-13,{g},48.1,total postings,Software Development\n2026-11-13,{g},150,total postings,Nursing\n")
+    T = {(g, s): (agg(g) if s == "koik" else sek(g)) for g in lit.RIIGID for s in lit.SARJAD}
+    S = lit.seis(T)
+    de = [r for r in S if r["riik"] == "DE"]
+    assert [(r["kuupaev"], r["sari"], r["indeks"]) for r in de] == [
+        ("2025-11-13", "koik", 100.0), ("2026-11-01", "koik", 101.0), ("2026-11-13", "koik", 104.5),
+        ("2025-11-13", "tarkvara", 60.0), ("2026-11-01", "tarkvara", 50.0), ("2026-11-13", "tarkvara", 48.1)]
+    with pytest.raises(ValueError):
+        lit.seis({k: v for k, v in T.items() if k != ("FR", "tarkvara")})
+    with pytest.raises(ValueError):  # sarjad lõpevad eri päeval
+        lit.seis({**T, ("US", "koik"): agg("US", "2026-11-14")})
+    f = tmp_path / "x.csv"
+    assert lit.uuenda(T, f, datetime.date(2026, 12, 2)) is True
+    assert lit.uuenda(T, f, datetime.date(2026, 12, 3)) is False

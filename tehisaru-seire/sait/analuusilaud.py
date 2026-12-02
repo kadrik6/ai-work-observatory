@@ -9,6 +9,11 @@ tööriistu näha ja kui maailmas selle kohta info olemas siis näita kohe, eest
 - ELi pingeread (10:54 „euroopa riikide võrdluse visuaalid ranking osas … tahaks neid tagasi“, 10:59 kaart „IT ees, üldised
   all“): kõik 27 riiki sama Eurostati küsimuse ja sama aasta järgi.
 
+Ring 17 (Kadri 10:16–10:19 „Mis veel annaks lugejale teiste ees eelise võttes infot maailm vaates“, „Vaata kriitilise pilguga
+senine info üle, kui info ei anna suurt midagi juurde, võta see maha“; kaart „Jah, kõik koos“): juurde tulid tarkvaraarenduse
+kuulutused suurtel turgudel (Indeed), tööriistade tõus ja langus (JetBrains, GitHub, npm, Stack Overflow) ja PwC palgalisa;
+maha läksid uusimate kuulutuste loend, korduvad numbrid, kohariba ja ühe aasta kasutuse protsendid.
+
 Iga number on lehel üks kord. Ilma skriptita on mõlemad vaated üksteise all."""
 import datetime
 import re
@@ -31,6 +36,13 @@ def _kuu_nimi(kuu):
     if not m:
         raise AndmeViga(f"Tundmatu kuu: {kuu}")
     return f"{KUU_NIMED[int(m.group(2)) - 1]} {m.group(1)}"
+
+
+def koha_lause(k, aastad, silt="Eesti koht"):
+    """Eesti koht pingerea esimesel aastal, telefonivaate esimesel aastal (viimased 6) ja viimasel aastal.
+    Kadri 2.12.2026 12:40: lause „2015. aastal oli Eesti 8. kohal“ ei klappinud telefoni joonisega, mis algab 2020."""
+    yy = sorted({aastad[0], aastad[-6] if len(aastad) >= 6 else aastad[0], aastad[-1]})
+    return f"{silt}: " + ", ".join(f"{y} <b>{k[y]}.</b>" if y == aastad[-1] else f"{y} {k[y]}." for y in yy if y in k)
 
 
 def paneel(pid, laius, pealkiri, allikas_lyhike, sisu, vastus="", allikas=""):
@@ -123,16 +135,13 @@ def tooriistad(A, vaated):
     U = tv.uuring()
     read = list(tv.tahvli_read(U))
     rk = {r["kys"]: r for r in read}
-    r_cc, r_pr = rk["Milline tööriist on tööl kõige levinum?"], rk["Kui suure osa koodimuudatustest alustab agent?"]
+    r_pr = rk["Kui suure osa koodimuudatustest alustab agent?"]
     n, N, _ = T["osa"]
-    ag = H["susteemid"]["AI-agendid"]
     k = kpi([
-        ("Tööl kõige levinum koodiagent", f'{e(r_cc["sona"])} {e(r_cc["arv"])}', e(r_cc["all"]), e(r_cc["allikas"]), True),
-        ("Koodimuudatused, mida alustab agent", e(r_pr["arv"]), e(r_pr["all"]), e(r_pr["allikas"]), False),
+        ("Koodimuudatused, mida alustab agent", e(r_pr["arv"]), e(r_pr["all"]), e(r_pr["allikas"]), True),
         ("Eesti IT-tööandjad, kes nimetavad tööriista, agenti või LLM-süsteemi", f"{n} <small>/ {N}</small>",
          f"loetava tekstiga kuulutused, {kp(T['kuupaev'])}", f'<a href="{CV_IT}">CV.ee</a>', False),
-        ("Tehnoloogiafirmad, kes nimetavad värbamisel agente", f"{pr(ag / N_hn * 100, 0)}%", f"{ag} / {N_hn} tööandjat, {_kuu_nimi(H['kuu'])}",
-         f'<a href="{e(H["url"])}">Hacker News</a>', False),
+        palgalisa_kpi(),
     ])
     # 1. Tööriistad rühmade kaupa: maailma kasutus (SO 2026) ja Eesti IT-tööandjad (CV.ee) kõrvuti
     EE = {t["nimi"]: t for g in MT["ryhmad"] for t in g["tooriistad"]}
@@ -178,40 +187,12 @@ def tooriistad(A, vaated):
         rid.append(f'<div class="lv"><p class="lv-n">{e(nimi.replace(" (AWS, Azure, GCP)", ""))}</p>'
                    f'<div class="lv-r"><span>Eesti</span>{ee_r}</div>'
                    f'<div class="lv-r"><span>Maailm</span><span class="rada"><span class="tulp" style="width:{mm:.1f}%"></span></span><span>{pr(mm, 0)}%</span></div></div>')
-    nimetavad = paneel("l-nimetavad", 7, "Mida tööandjad kuulutustes nimetavad", f"% tööandjatest; Eesti {O['tooandjaid']}, maailm {N_hn}",
+    nimetavad = paneel("l-nimetavad", 12, "Mida tööandjad kuulutustes nimetavad", f"% tööandjatest; Eesti {O['tooandjaid']}, maailm {N_hn}",
                        f'<div class="lvrd">{"".join(rid)}</div>',
                        vastus=f"Sama märksõnaloend mõlemal. Eesti: CV.ee IT-kuulutused, {kp(K['oskused']['kuupaev'])}. Maailm: Hacker Newsi värbamislõim, "
                               f"{_kuu_nimi(H['kuu'])}, peamiselt USA ja Euroopa idufirmad. Eesti valim on väike: üks tööandja on {pr(100 / O['tooandjaid'], 0)} protsendipunkti.",
                        allikas=f'Allikad: <a href="{CV_IT}">CV.ee</a> Infotehnoloogia (nimega tööandjad, kelle kuulutust saab lugeda); '
                                f'<a href="{e(H["url"])}">{e(H["allikas"])}</a>, loetud {kp(H["loetud"])}. Märksõnad, käsitsi kontrollimata.')
-    # 3. Käsurea agentide allalaadimised (npm, maailm)
-    L = tv.allalaadimised()
-    cr = []
-    kuu = None
-    for nimi in CLI:
-        t = L.get(nimi)
-        if not t or len(t["read"]) < 13:
-            raise AndmeViga(f"sisu/cli-allalaadimised.csv: tööriistal {nimi} on vähem kui 13 kuud")
-        kk, v = t["read"][-1]
-        kuu = kuu or kk
-        if kk != kuu:
-            raise AndmeViga(f"sisu/cli-allalaadimised.csv: tööriistade viimane kuu erineb ({nimi} {kk})")
-        v0 = dict(t["read"]).get(f"{int(kk[:4]) - 1}{kk[4:]}")
-        cr.append([e(nimi), f"<b>{pr(v / 1e6, 1)}</b>", pr(v0 / 1e6, 1) if v0 else "–"])
-    cr.sort(key=lambda r: -float(re.sub(r"<[^>]+>", "", r[1]).replace(",", ".")))
-    cli = paneel("l-cli", 5, "Käsurea agentide allalaadimised", f"npm, miljonit kuus",
-                 tabel(["Tööriist", _kuu_nimi(kuu), "aasta varem"], cr, pealdis="Käsurea agentide allalaadimised kuus, miljonites"),
-                 vastus="Allalaadimine ei ole kasutaja: arvu kasvatavad automaatsed uuendused ja testserverid ning tööriistu paigaldatakse ka ilma npm-ita. "
-                        "Vaata iga rea muutust, mitte ridade vahet.",
-                 allikas=f'Allikas: npm registri allalaadimised, laaditud {kp(L["Claude Code"]["laaditud"])}. '
-                         '<a href="too-toovahendid.html#kasurida">Kõik kuud →</a>')
-    # 4. Arendajate tööriistad tööl (maailm): ülejäänud read, mis pole numbrireas
-    tr = [[e(r["kys"]), f'<b>{e(r["sona"])}</b>', f'{e(r["arv"])} <small>{r["all"]}</small>', r.get("pilt", "")]
-          for r in read + [tv.kogemuse_rida(tv.kogemus(), U)] if r is not r_cc and r is not r_pr]
-    toolaud = paneel("l-tooriistad", 12, "Kuidas arendajad tööd teevad", "maailm",
-                     tabel(["Küsimus", "Vastus", "Number", ""], tr, numbrid=set(), pealdis="Arendajate tööriistad", tel="1:34% 2:28% -4"),
-                     vastus="Iga rida on ühest uuringust ja oma skaalal; ridu omavahel ei liideta.",
-                     allikas=f'Allikad: {tv.JB}, {tv.SO}, {tv.GH}. Kõik andmed: <a href="too-toovahendid.html#maailm-tooriistad">Arendajad ja IT →</a>')
     # 5. Mudelid tarkvaraülesannetes (METR)
     D = A.get("mudelite_voimekus")
     if not D:
@@ -223,19 +204,194 @@ def tooriistad(A, vaated):
                          "Ülesanded on tarkvaraarenduse, masinõppe ja küberturbe tööd. Logaritmiline telg.",
                   allikas=md._viide(D["metr"], f'loetud {kp(D["metr"]["loetud"])}').removeprefix('<p class="allikas">').removesuffix("</p>")
                   + ' Test ei ütle, et mudel teeb ära tööpäeva jagu tööd. <a href="mudelid.html">Mudelid →</a>')
-    # 6. Uusimad Eesti IT-kuulutused tööriistade märkidega
-    kk_ = sorted(T["kuulutused"], key=lambda k: k["avaldatud"], reverse=True)[:8]
-    kr = [[kp(k["avaldatud"]), e(k["tooandja"]), f'<a href="{e(k["url"])}">{e(k["pealkiri"])}</a>',
-           "".join(f'<span class="chip{" t" if m in atn.TOORIISTAD else ""}">{e(atn.margi_nimi(m))}</span>' for m in k["margid"])]
-          for k in kk_]
-    uusimad = paneel("l-kuulutused", 12, "Uusimad Eesti IT-kuulutused tööriistade ja agentidega", "CV.ee",
-                     tabel(["Kuup.", "Tööandja", "Ametikoht", "Märgid"], kr, numbrid=set(), pealdis="Uusimad IT-kuulutused", tel="2:40%"),
-                     allikas=f'Allikas: <a href="{CV_IT}">CV.ee</a> Infotehnoloogia, {kp(T["kuupaev"])}; teised portaalid ja LinkedIn pole sees. '
-                             'Kõik: <a href="too-toovahendid.html#kuulutused">Arendajad ja IT →</a>')
-    sisu = k + '<div class="lgrid">' + ryhmad + nimetavad + cli + toolaud + metr + uusimad + "</div>"
-    nav = [("l-ryhmad", "Tööriistad rühmiti"), ("l-nimetavad", "Mida nimetatakse"), ("l-cli", "Allalaadimised"),
-           ("l-tooriistad", "Arendajate töö"), ("l-metr", "Mudelid"), ("l-kuulutused", "Kuulutused")]
+    sisu = k + '<div class="lgrid">' + ryhmad + muutus_tooriistad() + turud() + nimetavad + metr + "</div>"
+    nav = [("l-ryhmad", "Tööriistad rühmiti"), ("l-muutus", "Mis tõuseb, mis langeb"), ("l-turud", "Tarkvaratööd turgudel"),
+           ("l-nimetavad", "Mida nimetatakse"), ("l-metr", "Mudelid")]
     return sisu, nav
+
+
+# ---------------------------------------------------------------- Maailma turg ja tööriistade muutus (ring 17)
+
+INDEED_RIIK = {"US": "USA", "GB": "Ühendkuningriik", "DE": "Saksamaa", "FR": "Prantsusmaa", "CA": "Kanada", "AU": "Austraalia"}
+
+
+def indeed_tarkvara():
+    """sisu/indeed-tarkvara.csv (lae_indeed_tarkvara.py) → {riik: {"koik": [(päev, indeks)], "tarkvara": [...]}, "_loetud": iso}."""
+    import csv
+    from pathlib import Path
+    f = Path(__file__).resolve().parent / "sisu" / "indeed-tarkvara.csv"
+    if not f.exists():
+        raise AndmeViga("sisu/indeed-tarkvara.csv puudub; käivita python3 sait/lae_indeed_tarkvara.py")
+    out, loetud = {}, ""
+    for r in csv.DictReader(f.open(encoding="utf-8")):
+        out.setdefault(r["riik"], {}).setdefault(r["sari"], []).append((datetime.date.fromisoformat(r["kuupaev"]), float(r["indeks"])))
+        loetud = max(loetud, r["loetud"])
+    puudu = set(INDEED_RIIK) - set(out)
+    if puudu:
+        raise AndmeViga(f"sisu/indeed-tarkvara.csv: riigid puuduvad {sorted(puudu)}")
+    for g in out.values():
+        for v in g.values():
+            v.sort()
+    return out, loetud
+
+
+def _aasta_tagasi(rida):
+    """Sama päev aasta enne viimast päeva (lae_indeed_tarkvara jätab selle alles); None, kui puudub."""
+    p1 = rida[-1][0]
+    try:
+        p0 = p1.replace(year=p1.year - 1)
+    except ValueError:
+        p0 = p1.replace(year=p1.year - 1, day=28)
+    return dict(rida).get(p0)
+
+
+def _minijoon(g, koik, tark, y1, w=320, h=150):
+    """Üks riik: kõik kuulutused hallina, tarkvaraarendus fookusvärvis; 100 = 1.2.2020. Ühine y-telg kõigil riikidel."""
+    p0, p1 = koik[0][0], koik[-1][0]
+    L, R, T, B = 28, 78, 8, 20
+    x = lambda p: L + (p - p0).days / max(1, (p1 - p0).days) * (w - L - R)  # noqa: E731
+    y = lambda v: T + (1 - v / y1) * (h - T - B)  # noqa: E731
+    jooned = []
+    for v in range(0, int(y1) + 1, 50):
+        jooned.append(f'<line class="it-v{" s" if v == 100 else ""}" x1="{L}" x2="{w - R}" y1="{y(v):.1f}" y2="{y(v):.1f}"/>'
+                      f'<text class="it-t" x="{L - 4}" y="{y(v) + 3.5:.1f}" text-anchor="end">{v}</text>')
+    for aasta in range(p0.year + 1, p1.year + 1, 2):
+        xx = x(datetime.date(aasta, 1, 1))
+        jooned.append(f'<text class="it-t" x="{xx:.1f}" y="{h - 5}" text-anchor="middle">{aasta}</text>')
+    tee = lambda rr: " ".join(f"{'M' if i == 0 else 'L'}{x(p):.1f},{y(v):.1f}" for i, (p, v) in enumerate(rr))  # noqa: E731
+    a, b = koik[-1][1], tark[-1][1]
+    ya, yb = y(a) + 4, y(b) + 4
+    if abs(ya - yb) < 12:  # sildid ei kattu
+        ya, yb = (ya - 6, yb + 6) if a > b else (ya + 6, yb - 6)
+    silt = f"{INDEED_RIIK[g]}: tarkvaraarenduse kuulutused {pr(b, 0)}, kõik kuulutused {pr(a, 0)} (1.2.2020 = 100)"
+    return (f'<figure class="it-m"><figcaption>{INDEED_RIIK[g]}</figcaption>'
+            f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{e(silt)}">{"".join(jooned)}'
+            f'<path class="it-k" d="{tee(koik)}"/><path class="it-s" d="{tee(tark)}"/>'
+            f'<text class="it-l" x="{w - R + 4}" y="{ya:.1f}">kõik {pr(a, 0)}</text>'
+            f'<text class="it-l f" x="{w - R + 4}" y="{yb:.1f}">tarkvara {pr(b, 0)}</text></svg></figure>')
+
+
+def turud():
+    """Kadri 2.12.2026 10:16–10:19 ja kaart „Jah, kõik koos“: kas tarkvaraarenduse töid suurtel turgudel otsitakse.
+    Indeed Hiring Lab Job Postings Index (CC BY 4.0): valdkond Software Development ja kõik kuulutused samas riigis.
+    Kaks joont samal teljel on sama mõõdik (indeks, 1.2.2020 = 100) samast allikast, aga neid ei liideta."""
+    import lae_indeed_tarkvara as lit
+    D, loetud = indeed_tarkvara()
+    paev = max(D[g]["koik"][-1][0] for g in INDEED_RIIK)
+    if any(D[g]["koik"][-1][0] != paev or D[g]["tarkvara"][-1][0] != paev for g in INDEED_RIIK):
+        raise AndmeViga("sisu/indeed-tarkvara.csv: riikide viimane päev erineb")
+    y1 = 50 * -(-max(v for g in INDEED_RIIK for s in ("koik", "tarkvara") for _, v in D[g][s]) // 50)
+    jarj = sorted(INDEED_RIIK, key=lambda g: D[g]["tarkvara"][-1][1])
+    alla = [g for g in jarj if D[g]["tarkvara"][-1][1] < 100]
+    ules = [g for g in jarj if g not in alla]
+    if not alla:
+        raise AndmeViga("Analüüsilaud: pealkiri eeldab, et mõnel turul on tarkvaraarenduse kuulutusi alla 2020. aasta taseme")
+    if not ules:
+        pealk = f"Tarkvaraarenduse kuulutusi on kõigil {len(jarj)} turul vähem kui 2020. aasta alguses"
+    else:
+        pealk = ("Tarkvaraarenduse kuulutusi on vähem kui 2020. aasta alguses, välja arvatud "
+                 + " ja ".join(INDEED_RIIK[g].replace("Austraalia", "Austraalias").replace("USA", "USA-s").replace("Kanada", "Kanadas")
+                               .replace("Saksamaa", "Saksamaal").replace("Prantsusmaa", "Prantsusmaal").replace("Ühendkuningriik", "Ühendkuningriigis")
+                               for g in ules))
+    madal = jarj[0]
+    m_t, m_k = D[madal]["tarkvara"][-1][1], D[madal]["koik"][-1][1]
+    muut = {g: (_aasta_tagasi(D[g]["tarkvara"]), D[g]["tarkvara"][-1][1]) for g in jarj}
+    muut = {g: v for g, v in muut.items() if v[0] is not None}
+    tous = max(muut, key=lambda g: muut[g][1] - muut[g][0])
+    lang = min(muut, key=lambda g: muut[g][1] - muut[g][0])
+    lause = (f"{INDEED_RIIK[madal]}: tarkvaraarenduse kuulutusi on <b>{pr(m_t, 0)}%</b> 2020. aasta veebruari tasemest, kõiki kuulutusi {pr(m_k, 0)}%. "
+             f"Aastaga tõusis enim {INDEED_RIIK[tous]} ({pr(muut[tous][0], 0)} → {pr(muut[tous][1], 0)}) ja langes enim "
+             f"{INDEED_RIIK[lang]} ({pr(muut[lang][0], 0)} → {pr(muut[lang][1], 0)}).")
+    if muut[tous][1] <= muut[tous][0] or muut[lang][1] >= muut[lang][0]:
+        lause = f"{INDEED_RIIK[madal]}: tarkvaraarenduse kuulutusi on <b>{pr(m_t, 0)}%</b> 2020. aasta veebruari tasemest, kõiki kuulutusi {pr(m_k, 0)}%."
+    mm = "".join(_minijoon(g, D[g]["koik"], D[g]["tarkvara"], y1) for g in jarj)
+    tbl = tabel(["Riik", "Tarkvaraarendus", "aasta varem", "Kõik kuulutused"],
+                [[INDEED_RIIK[g], f'<b>{pr(D[g]["tarkvara"][-1][1], 0)}</b>',
+                  pr(_aasta_tagasi(D[g]["tarkvara"]), 0) if _aasta_tagasi(D[g]["tarkvara"]) else "–", pr(D[g]["koik"][-1][1], 0)] for g in jarj],
+                pealdis=f"Indeed Job Postings Index, {kp(paev.isoformat())}, 1.2.2020 = 100", tel="1:34%")
+    return paneel("l-turud", 12, pealk, f"Indeed, 1.2.2020 = 100, {kp(paev.isoformat())}",
+                  f'<div class="it-mm">{mm}</div><details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>',
+                  vastus=lause + " Värviline joon: tarkvaraarenduse kuulutused; hall: kõik kuulutused samas riigis. Kõigil riikidel on sama telg.",
+                  allikas=f'Allikas: <a href="{lit.LEHT}">Indeed Hiring Lab, Job Postings Index</a> (CC BY 4.0), valdkond „Software Development“ ja kõik '
+                          f'kuulutused, hooajaliselt kohandatud, 7 päeva keskmine; loetud {kp(loetud)}. Indeed näitab ainult oma portaali kuulutusi. '
+                          'Valdkond tuleb ametinimetusest. Eesti kohta Indeed seda ei avalda.')
+
+
+def palgalisa_kpi():
+    """PwC 2026 Global AI Jobs Barometer (sisu/pwc-palgalisa.json): üks number koos piiranguga."""
+    import json
+    from pathlib import Path
+    P = json.loads((Path(__file__).resolve().parent / "sisu" / "pwc-palgalisa.json").read_text(encoding="utf-8"))
+    return ("Palgalisa kuulutuses, mis nõuab tehisaruoskust", f'{P["koik_sektorid"]}%',
+            f'{P["riike"]} riiki, {P["aasta"]}; tehnoloogia ja telekom {P["tehnoloogia_meedia_telekom"]}%; eelmises raportis {P["eelmine_raport"]}%. '
+            "Haridust, kogemust ega asukohta ei arvesta.",
+            f'<a href="{e(P["url"])}">PwC AI Jobs Barometer 2026</a>', False)
+
+
+def _hantel(nimi, a, b, lopp, a_silt, b_silt, uhik="%", k=0):
+    """Üks rida: algus hall täpp, lõpp fookusvärvis (tõus) või tume (langus), tekst „a → b“."""
+    xa, xb = a / lopp * 100, b / lopp * 100
+    lo, hi = min(xa, xb), max(xa, xb)
+    klass = "t" if b >= a else "l"
+    return (f'<div class="mt-r"><span class="n">{e(nimi)}</span>'
+            f'<span class="rada"><span class="mt-j {klass}" style="left:{lo:.1f}%;width:{hi - lo:.1f}%"></span>'
+            f'<span class="mt-a" style="left:{xa:.1f}%"></span><span class="mt-b {klass}" style="left:{xb:.1f}%"></span></span>'
+            f'<span class="v">{pr(a, k)}{uhik} → <b>{pr(b, k)}{uhik}</b> <small>{e(a_silt)} → {e(b_silt)}</small></span></div>')
+
+
+def muutus_tooriistad():
+    """Mis tõuseb, mis langeb (ring 17): asendab tabeli „Kuidas arendajad tööd teevad“ ja npm-i paneeli.
+    Iga rühm on ühest allikast ja oma skaalal; rühmi ei liideta ega võrrelda. Stack Overflow 2026 jääb välja, sest küsimus
+    muutus ja vastajaid oli umbes poole vähem (toovahendid.redaktorid)."""
+    import toovahendid as tv
+    U = tv.uuring()
+    v = lambda n, a, y, kg="": tv._v(U, n, a, y, kg)[0]  # noqa: E731
+    jb = [("Claude Code", v("Claude Code kasutus tööl", tv.JB, "2025"), v("Claude Code kasutus tööl", tv.JB, "2026"), "kevad 2025", "suvi 2026"),
+          ("OpenAI Codex", v("OpenAI Codex kasutus tööl", tv.JBP, "2026"), v("OpenAI Codex kasutus tööl", tv.JB, "2026"), "jaan 2026", "suvi 2026"),
+          ("Cursor", v("Cursor kasutus tööl", tv.JBP, "2026"), v("Cursor kasutus tööl", tv.JB, "2026"), "jaan 2026", "suvi 2026"),
+          ("GitHub Copilot", v("GitHub Copilot kasutus tööl", tv.JB, "2025"), v("GitHub Copilot kasutus tööl", tv.JB, "2026"), "2025", "suvi 2026")]
+    jb.sort(key=lambda r: -(r[2] - r[1]))
+    tous, lang = jb[0], jb[-1]
+    if tous[2] <= tous[1] or lang[2] >= lang[1]:
+        raise AndmeViga("Analüüsilaud: pealkiri eeldab, et JetBrainsi andmetes üks tööriist tõusis ja üks langes")
+    so = [(silt, v(n, tv.SO, "2018"), v(n, tv.SO, "2025"), "2018", "2025") for silt, n in
+          (("VS Code", "VS Code kasutajad"), ("IntelliJ IDEA", "IntelliJ IDEA kasutajad"), ("Vim", "Vim kasutajad"),
+           ("Visual Studio", "Visual Studio kasutajad"), ("Notepad++", "Notepad++ kasutajad"), ("Eclipse", "Eclipse kasutajad"),
+           ("Sublime Text", "Sublime Text kasutajad"))]
+    so.sort(key=lambda r: -(r[2] - r[1]))
+    gh0, gh1 = v("Copilot kuukasutajatest agendifunktsioone kasutav osa", tv.GH, "2025"), v("Copilot kuukasutajatest agendifunktsioone kasutav osa", tv.GH, "2026")
+    L = tv.allalaadimised()
+    npm = []
+    kuu = None
+    for nimi in CLI:
+        t = L.get(nimi)
+        if not t or len(t["read"]) < 13:
+            raise AndmeViga(f"sisu/cli-allalaadimised.csv: tööriistal {nimi} on vähem kui 13 kuud")
+        kk, b = t["read"][-1]
+        kuu = kuu or kk
+        if kk != kuu:
+            raise AndmeViga(f"sisu/cli-allalaadimised.csv: tööriistade viimane kuu erineb ({nimi} {kk})")
+        a0 = dict(t["read"]).get(f"{int(kk[:4]) - 1}{kk[4:]}") or 0
+        npm.append((nimi, a0 / 1e6, b / 1e6))
+    npm.sort(key=lambda r: -(r[2] - r[1]))
+    n_lopp = 10 * -(-max(max(a, b) for _, a, b in npm) // 10)
+    kv = lambda k: f"{_kuu_nimi(k)[:3]} {k[:4]}"  # noqa: E731
+    ryhm = lambda pk, read: f'<div class="mt-g"><p class="mt-h">{pk}</p>{"".join(read)}</div>'  # noqa: E731
+    sisu = (ryhm("Kasutab tööl, % professionaalsetest arendajatest <small>JetBrains</small>",
+                 [_hantel(n, a, b, 100, sa, sb) for n, a, b, sa, sb in jb])
+            + ryhm("Kasutab agendifunktsioone, % Copiloti kuukasutajatest <small>GitHub</small>",
+                   [_hantel("GitHub Copilot", gh0, gh1, 100, "2025", "2026")])
+            + ryhm(f"Allalaadimised kuus, miljonit <small>npm</small>",
+                   [_hantel(n, a, b, n_lopp, kv(f"{int(kuu[:4]) - 1}{kuu[4:]}"), kv(kuu), uhik="", k=1) for n, a, b in npm])
+            + ryhm("Redaktori kasutajad, % vastajatest <small>Stack Overflow</small>",
+                   [_hantel(n, a, b, 100, sa, sb) for n, a, b, sa, sb in so]))
+    return paneel("l-muutus", 12, f"{tous[0]} tõusis tööl {pr(tous[1], 0)}%-lt {pr(tous[2], 0)}%-le, {lang[0]} langes {pr(lang[1], 0)}%-lt {pr(lang[2], 0)}%-le",
+                  "JetBrains, GitHub, npm, Stack Overflow; maailm", f'<div class="mt">{sisu}</div>',
+                  vastus="Iga rühm on ühest allikast ja oma skaalal; rühmi omavahel ei võrrelda. Rõngas: varem; värviline täpp: tõusis, must täpp: langes. "
+                         "Allalaadimine ei ole kasutaja: arvu kasvatavad automaatsed uuendused ja testserverid.",
+                  allikas=f'Allikad: {tv.JB} 2025 ja 2026 (mai–juuli, 15 000+ vastajat, kaalutud) ja JetBrains AI Pulse (jaanuar 2026); {tv.GH} 2025 ja 2026; '
+                          f'npm registri allalaadimised, laaditud {kp(L["Claude Code"]["laaditud"])}; {tv.SO} 2018 ja 2025 (2026 jääb välja, sest küsimus muutus '
+                          'ja vastajaid oli umbes poole vähem). Kõik andmed: <a href="too-toovahendid.html">Arendajad ja IT →</a>')
 
 
 # ---------------------------------------------------------------- Võrdlus
@@ -243,32 +399,11 @@ def tooriistad(A, vaated):
 def vordlus(A, vaated):
     """ELi riikide pingeread IT valdkonnas (Kadri 2.12.2026 10:54: „mulle meeldisid paljud euroopa riikide võrdluse visuaalid
     ranking osas … tahaks neid tagasi“). Andmed: sisu/el-jarjestus.csv (lae_el_jarjestus.py, Eurostat, kõik ELi riigid).
-    Kadri 11:22: „see kus on need jooned näha eelmiste aastate tulemustega“: aastate joontega pingeread (bump) on ees ja täislaiuses;
-    ühe aasta näitajad (Eurostat küsis esimest korda) on punktiloendina allpool ja ütlevad, miks joont pole."""
-    import csv
-    from lehed_ulevaade import SISU, el_jarjestus, jarjestus
-    el27 = set(A["el_riigid"])
-    R = [r for r in csv.DictReader((SISU / "el-jarjestus.csv").open(encoding="utf-8"))]
-    # 1. IT-spetsialistid, kes kasutavad tööl tehisaru: kõik ELi riigid, uusim aasta
-    T = [r for r in R if r["naitaja"] == "it-spetsialistid-tool"]
-    if not T:
-        raise AndmeViga("el-jarjestus.csv: it-spetsialistid-tool puudub; käivita python3 sait/lae_el_jarjestus.py")
-    ya = max(int(r["aasta"]) for r in T)
-    vv = [{"geo": r["geo"], "vaartus": float(r["vaartus"]), "margis": r.get("margis", "")} for r in T if int(r["aasta"]) == ya and r["geo"] in el27]
-    from kes_mida_teeb import EUROSTAT, TOOL, Ryhmad
-    Rg = Ryhmad(A)
-    ee, el = Rg.inimene(TOOL, "ISCO_ICT"), Rg.inimene(TOOL, "ISCO_ICT", geo=EL)
-    ee_j = next(v["vaartus"] for v in vv if v["geo"] == "EE")
-    if el is None or round(ee_j, 1) != round(ee, 1):
-        raise AndmeViga(f"IT-spetsialistide tööl kasutus: el-jarjestus.csv {ee_j}, ryhmad.csv {ee}")
-    koht = sorted(vv, key=lambda v: -v["vaartus"]).index(next(v for v in vv if v["geo"] == "EE")) + 1
-    tool = paneel("l-tool", 12, f"IT-spetsialistid tööl: Eesti {koht}. kohal ELis", f"{len(vv)} riiki, {ya}",
-                  jarjestus(vv, 100, el, f"EL {pr(el, 0)}%"),
-                  vastus=f"Tööl generatiivset tehisaru kasutanud IT-spetsialistid, % IT-spetsialistidest. Eesti <b>{pr(ee, 0)}%</b>, ELi keskmine {pr(el, 0)}%. "
-                         f"Eurostat küsis seda esimest korda {ya}. aastal, seega eelmiste aastate joont veel pole.",
-                  allikas=f'Allikas: {a(EUROSTAT.format("isoc_ai_iaiu"), "Eurostat isoc_ai_iaiu")}, {ya}; sama küsimus kõigis riikides. '
-                          "Märge u: väike valim, number on ebakindel. Uuemat ametirühmade numbrit pole.")
-    # 2. IKT-spetsialistide osakaal hõivatutest: koha muutus aastate kaupa
+    Kadri 11:22: „see kus on need jooned näha eelmiste aastate tulemustega“: ainult aastate joontega pingeread (bump), täislaiuses.
+    Ring 17 (kaart „Jah, kõik koos“ 2.12.2026): ühe aasta kasutuse protsendid (IT-spetsialistid tööl, inimesed) ja kohariba,
+    mis kordas samas vaates olevaid kohti, on maas."""
+    from lehed_ulevaade import el_jarjestus
+    # IKT-spetsialistide osakaal hõivatutest: koha muutus aastate kaupa
     j = el_jarjestus("ikt-spetsialistid", lai=(1040, 150, 160), min_aastaid=2)
     if not j:
         raise AndmeViga("el-jarjestus.csv: ikt-spetsialistid puudub; käivita python3 sait/lae_el_jarjestus.py")
@@ -278,48 +413,20 @@ def vordlus(A, vaated):
     ikt = paneel("l-ikt-el", 12, f"IKT-spetsialistid: Eesti {k[y1]}. kohal ELis", f"koht aastate kaupa, {y0}–{y1}",
                  f'<div class="el-bump yksi">{g}</div><details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>',
                  vastus=f"IKT-spetsialistid, % hõivatutest; 1. koht on suurim osakaal. {y1}: Eesti <b>{pr(SE[y1][0])}%</b>, EL {pr(SL[y1][0])}%; "
-                        f"{y0}. aastal oli Eesti {k[y0]}. kohal. Klõpsa real, et see esile tõsta.",
+                        f"{koha_lause(k, aastad)} Klõpsa real, et see esile tõsta.",
                  allikas=f'Allikas: {a(IKT_URL, "Eurostat isoc_sks_itspt")}, uuendatud {kp(uuendatud)}. Sama tööjõu-uuring ja ametite loetelu kõigis riikides; '
                          "mitu riiki on märkinud aegrea katkestuse või hinnangu, seega väike kohamuutus ei ole kindel.")
     uld, uld_nav = _uldised_pingeread(A)
     sisu = ('<p class="ala-mrk">Kõrvuti on ainult sama küsimuse ja sama aasta numbrid kõigist ELi riikidest. Eesti kuulutusi ja maailma '
             'arendajate küsitlusi ei võrrelda, sest need mõõdavad eri asja.</p>'
-            '<div class="lgrid">' + ikt + tool + "</div>" + uld)
-    return sisu, [("l-ikt-el", "IKT-spetsialistid"), ("l-tool", "IT-spetsialistid tööl")] + uld_nav
+            '<div class="lgrid">' + ikt + "</div>" + uld)
+    return sisu, [("l-ikt-el", "IKT-spetsialistid")] + uld_nav
 
 
 def _uldised_pingeread(A):
-    """Kadri 2.12.2026 10:59 (kaart „IT ees, üldised all“): IT pingeridade all on eraldi plokina kõigi inimeste, ettevõtete ja
-    töötuse ELi pingeread. Need on samad Eurostati andmed mis lehtedel „Kes mida teeb?“, „Ettevõtted“ ja „Tööturg“."""
-    from komponendid import kohariba
-    from lehed_ulevaade import EB, IN, el_jarjestus, jarjestus
-    from lehed_usaldus import KOHA_NAITAJAD
-    el27 = set(A["el_riigid"])
-    k_read = []
-    for nid, nimi, vaiksem in KOHA_NAITAJAD:
-        y = andmed.leia(A, nid, "EE", "uusim:alus")["aasta"]
-        k = andmed.koht(A, nid, "EE", y)
-        if vaiksem:
-            k = len(A["el_riigid"]) + 1 - k
-        ee, eu = andmed.leia(A, nid, "EE", y), andmed.leia(A, nid, EL, y)
-        k_read.append((nimi, k, f'{y}: Eesti {pr(ee["vaartus"])}%, EL {pr(eu["vaartus"])}%', ""))
-    kohad = paneel("l-kohad", 6, "Eesti koht ELi 27 riigi seas", "Eurostat",
-                   kohariba(k_read),
-                   vastus="1 on suurim osakaal; „ei oska“ puhul väikseim. Koht ei näita vahe suurust.",
-                   allikas='Allikas: <a href="https://ec.europa.eu/eurostat/databrowser/">Eurostat</a>, iga näitaja uusim võrreldav aasta.')
-    # inimesed: kõik riigid uusimal aastal
-    y = andmed.leia(A, IN, "EE", "uusim:alus")["aasta"]
-    vv = [{"geo": v["geo"], "vaartus": v["vaartus"]} for v in A["vaatlused"]
-          if v["naitaja"] == IN and v["klass"] == "alus" and v["aasta"] == y and v["geo"] in el27]
-    eu = andmed.leia(A, IN, EL, y)["vaartus"]
-    koht = andmed.koht(A, IN, "EE", y)
-    lopp = max(10 * -(-max(v["vaartus"] for v in vv) // 10), 50)
-    inim = paneel("l-inimesed-el", 6, f"Inimesed: Eesti {koht}. kohal ELis", f"{len(vv)} riiki, {y}",
-                  jarjestus(vv, lopp, eu, f"EL {pr(eu, 0)}%"),
-                  vastus=f"Generatiivset tehisaru kasutanud inimesed, % 16–74-aastastest. Eesti <b>{pr(andmed.leia(A, IN, 'EE', y)['vaartus'])}%</b>, ELi keskmine {pr(eu)}%. "
-                         f"Eurostat küsis seda esimest korda {y}. aastal, seega eelmiste aastate joont veel pole.",
-                  allikas=f'Allikas: {a("https://ec.europa.eu/eurostat/databrowser/view/isoc_ai_iaiu/default/table", "Eurostat isoc_ai_iaiu")}, {y}. '
-                          + '<a href="kes-mida-teeb.html">Kes mida teeb? →</a>')
+    """Kadri 2.12.2026 10:59 (kaart „IT ees, üldised all“): IT pingeridade all on eraldi plokina ettevõtete ja töötuse ELi
+    pingeread. Need on samad Eurostati andmed mis lehtedel „Ettevõtted“ ja „Tööturg“."""
+    from lehed_ulevaade import EB, el_jarjestus
     # ettevõtted ja töötus: koht aastate kaupa
     joonega = []
     for pid, nid, pealk, mis, all, link_ in (
@@ -335,11 +442,11 @@ def _uldised_pingeread(A):
         pealkiri = f"{pealk}: Eesti ELis {k[y1]}. kõrgeim" if nid == "tootuse-maar" else f"{pealk}: Eesti {k[y1]}. kohal ELis"
         joonega.append(paneel(pid, 12, pealkiri, f"koht aastate kaupa, {y0}–{y1}",
                                f'<div class="el-bump yksi">{g}</div><details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>',
-                               vastus=f"{mis} {y0}. aastal oli Eesti {k[y0]}. {'kõrgeim' if nid == 'tootuse-maar' else 'kohal'}. Klõpsa real, et see esile tõsta.",
+                               vastus=f"{mis} {koha_lause(k, aastad, 'Eesti koht kõrgeima töötuse järgi' if nid == 'tootuse-maar' else 'Eesti koht')} Klõpsa real, et see esile tõsta.",
                                allikas=f"Allikas: {a(all[1], 'Eurostat ' + all[0])}, uuendatud {kp(uuendatud)}. {link_}"))
-    html = ('<p class="ala-mrk" id="l-uldised"><b>Kõik inimesed ja ettevõtted.</b> Samad ELi pingeread kogu Eesti kohta, mitte ainult IT; '
-            'need on ka teemalehtedel.</p><div class="lgrid">' + "".join(joonega) + inim + kohad + "</div>")
-    return html, [("l-uldised", "Kõik inimesed ja ettevõtted")]
+    html = ('<p class="ala-mrk" id="l-uldised"><b>Kogu Eesti: ettevõtted ja töötus.</b> Samad ELi pingeread kogu Eesti kohta, mitte ainult IT; '
+            'need on ka teemalehtedel.</p><div class="lgrid">' + "".join(joonega) + "</div>")
+    return html, [("l-uldised", "Ettevõtted ja töötus")]
 
 
 # ---------------------------------------------------------------- leht
