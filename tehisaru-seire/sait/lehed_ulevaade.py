@@ -231,7 +231,8 @@ def jarjestus(vaatlused, lopp, viide, viite_nimi, fookus="EE", uhik="%", piir=10
            f'<div class="jrj-r pais" aria-hidden="true"><span></span><span class="rada"><span class="viit-s" style="left:{pos(viide):.2f}%">{e(viite_nimi)}</span></span><span></span></div>']
     for i, v in enumerate(jarjest, 1):
         f = " fookus" if v["geo"] == fookus else ""
-        out.append(f'<div class="jrj-r{f}" role="listitem" data-n="{e(riik(v["geo"]))}"><span class="n">{i}. {e(riik(v["geo"]))}</span>'
+        mrk = f' <small title="Eurostati märge: väike valim, number on ebakindel">{e(v["margis"])}</small>' if v.get("margis") else ""
+        out.append(f'<div class="jrj-r{f}" role="listitem" data-n="{e(riik(v["geo"]))}"><span class="n">{i}. {e(riik(v["geo"]))}{mrk}</span>'
                    f'<span class="rada"><i class="kesk" style="left:{pos(viide):.2f}%"></i><i class="joon" style="width:{pos(v["vaartus"]):.2f}%"></i>'
                    f'<i class="tapp" style="left:{pos(v["vaartus"]):.2f}%"></i>'
                    f'<span class="v" style="left:{pos(v["vaartus"]):.2f}%">{pr(v["vaartus"])}</span></span><span></span></div>')  # number punkti kõrval (Kadri 6.11)
@@ -402,16 +403,17 @@ def avaleht(A, vaade, vaated):
     # Uus kujundus „Seire labor“ (Kadri 2.12.2026 09:45 „rakenda nüüd uus kujundus ja ülesehitus“; labori avaleht A):
     # suur pealkiri vasakul, lühike lõik ja üks tume nupp paremal, siis foto, „Täna“ (neli numbrit, Eesti esimesena) ja
     # neli küsimust. Varasemad avalehe plokid (kuulutused, tööriistad, mudelid, kes kasutab, mis viimati juhtus) on
-    # analüüsilaual (analuusilaud.py); ameti otsing on lehel „Minu amet“.
+    # lehel „Uudised“ (ring 13); ameti otsing on lehel „Minu amet“.
     return hero(A, vaade, vaated) + tana(A) + uksed(A, vaated, kys_ainult=("kes",))
 
 
 def ulevaate_plokid(A, vaated):
-    """Endise avalehe plokid, mis on nüüd analüüsilaual (Kadri 2.12.2026, uus kujundus): mis viimati juhtus ja mis tuleb,
-    Eesti tehisaru kasutus teemade kaupa, ajalugu, ameti otsing ja numbrite lugemisjuhis. Andmekontrollid jäävad samaks."""
+    """Endise avalehe plokid: mis viimati juhtus ja mis tuleb, Eesti tehisaru kasutus teemade kaupa, ajalugu ja numbrite
+    lugemisjuhis. Ring 11 viis need analüüsilauale, ring 13 (Kadri 2.12.2026: analüüsilaual ainult IT valdkond) lehele
+    „Uudised“. Ameti otsing („Mis sind puudutab?“) kadus 2.12.2026 10:47 Kadri palvel; see on lehel „Minu amet“."""
     from datetime import date
     from avaleht_tahvel import aja_jaotis, tahvel, tulevad_tahtajad
-    from avaleht_vastused import ajaloo_jaotis, ameti_otsing
+    from avaleht_vastused import ajaloo_jaotis
     ein, eeb = andmed.leia(A, IN, "EE", "uusim"), andmed.leia(A, EB, "EE", "uusim")
     ein25 = andmed.leia(A, IN, "EE", "uusim:alus")
     if ein25["aasta"] != ein["aasta"] - 1 or ein["klass"] not in andmed.VORRELDAVAD:
@@ -460,7 +462,7 @@ def ulevaate_plokid(A, vaated):
         ("ajalugu", "Kuidas siia jõudsime?", "ajatelg 2021–2026", ajaloo_jaotis(A, tana, vaated)),
     ])
     allikad = f'<details class="allikad-l"><summary>Kuidas neid numbreid lugeda</summary><div>{metoodika}</div></details>'
-    return {"aeg": sec_aeg, "allikad": allikad, "lisa": lisa, "ameti": '<div class="g12">' + ameti_otsing() + "</div>"}
+    return {"aeg": sec_aeg, "allikad": allikad, "lisa": lisa}
 
 
 def hero(A, vaade, vaated):

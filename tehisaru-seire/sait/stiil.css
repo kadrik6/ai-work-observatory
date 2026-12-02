@@ -2518,6 +2518,7 @@ html[data-t] .laud-p h1 { font-size: 26px; margin-top: 6px; }
 .ala + .ala { margin-top: 40px; }
 html[data-t] .ala-h { font-size: 20px; margin: 0 0 12px; }
 .ala-mrk { font-size: 13px; color: var(--ink-2); margin: -4px 0 14px !important; max-width: 90ch; }
+.lgrid + .ala-mrk { margin-top: 32px !important; }
 .lkpi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--grid-gap); margin-bottom: var(--grid-gap); }
 .lkpi > div { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; min-width: 0; }
 .lkpi .s { font-size: 12px; color: var(--ink-3); line-height: 1.35; }

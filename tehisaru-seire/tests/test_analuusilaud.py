@@ -2,6 +2,7 @@
 
 09:45 „rakenda nüüd uus kujundus ja ülesehitus“ (laborivariant A ja analüüsilaud) ja 09:46 „seal peaks saama analüüsilaual
 valida nii eesti kui ka maailma vaadet ja ka neid võrrelda“. Võrdlus näitab ainult sama küsimuse ja sama aasta numbreid.
+Ring 13 (Kadri 2.12.2026 10:44): „analüüsilaual näita statistikat ainult infotehnoloogia valdkonna kohta“.
 """
 import importlib.util
 import re
@@ -85,8 +86,8 @@ def test_eesti_vaade_on_eesti_numbrid(sait):
 
 def test_maailma_vaade_utleb_et_on_maailm(sait):
     mm = _ala(sait["analuusilaud.html"], "maailm")
-    assert {"l-tooriistad", "l-metr", "l-epoch"} <= set(re.findall(r'<section class="lp[^"]*" id="([^"]+)"', mm))
-    assert "METR" in mm and "Epoch AI" in mm
+    assert {"l-tooriistad", "l-metr", "l-hn"} == set(re.findall(r'<section class="lp[^"]*" id="([^"]+)"', mm))
+    assert "METR" in mm and "Hacker News" in mm and "tarkvaraarenduse" in mm
     assert "Artificial Analysis" not in _tekst(mm).replace("artificialanalysis", "")  # kasutustingimused: numbreid ei näita
 
 
@@ -97,10 +98,63 @@ def test_vordlus_on_ainult_sama_kusimus_ja_sama_aasta(sait):
     assert "CV.ee" not in v and "Stack Overflow" not in v and "JetBrains" not in v and "GitHub" not in v
     for rida in re.findall(r'<small>(\d{4}): Eesti [^<]*, EL [^<]*</small>', v):
         assert rida.isdigit()
-    # töötuse kuud: Eesti ja EL samadel kuudel
-    tootus = v.split('id="l-tootus"')[1].split("</section>")[0]
-    kuud = re.findall(r"<tr><td>([^<]+)</td>", tootus)
-    assert kuud and len(kuud) == len(set(kuud))
+    assert "Hacker News" not in v
+    # ELi pingeread (Kadri 2.12.2026 10:54 „euroopa riikide võrdluse visuaalid ranking osas … tahaks neid tagasi“):
+    # kõik 27 riiki samast Eurostati tabelist ja samast aastast, Eesti koht pealkirjas klapib järjestusega
+    tool = v.split('id="l-tool"')[1].split("</section>")[0]
+    riigid = re.findall(r'<div class="jrj-r( fookus)?" role="listitem" data-n="[^"]+"><span class="n">(\d+)\. ([^<]+)', tool)
+    assert len(riigid) == 27 and [int(n) for _, n, _ in riigid] == list(range(1, 28))
+    ee = next(int(n) for f, n, _ in riigid if f)
+    assert f"Eesti {ee}. kohal ELis" in tool and "isoc_ai_iaiu" in tool
+    ikt = v.split('id="l-ikt-el"')[1].split("</section>")[0]
+    assert 'class="el-bump yksi"' in ikt and "isoc_sks_itspt" in ikt and "Näita andmetabelit" in ikt
+    assert "IT-spetsialistid" in v and "Teised töötajad" not in v
+
+
+def test_eli_pingeread_tulevad_otse_eurostatist():
+    """lae_el_jarjestus.py laeb IT pingeread kõigi riikide kohta ja hoiab Eurostati märke (u, e, b) alles."""
+    import csv
+    R = list(csv.DictReader((JUUR / "sait" / "sisu" / "el-jarjestus.csv").open(encoding="utf-8")))
+    assert "margis" in R[0]
+    el = set(andmekiht.lae()["el_riigid"])
+    for nid in ("it-spetsialistid-tool", "ikt-spetsialistid"):
+        rr = [r for r in R if r["naitaja"] == nid]
+        y = max(r["aasta"] for r in rr)
+        assert {r["geo"] for r in rr if r["aasta"] == y} == el, nid
+    src = (JUUR / "sait" / "lae_el_jarjestus.py").read_text(encoding="utf-8")
+    assert "ind_type=ISCO_ICT" in src and "isoc_sks_itspt" in src
+
+
+def test_laual_on_ainult_it_valdkond(sait):
+    """Ring 13: igal paneelil on IT valdkonna number. Üldised plokid (vanused, töötus, hanked, kõigi valdkondade kuulutused,
+    teemade tabel, sündmused, ameti otsing) on teistel lehtedel."""
+    h = sait["analuusilaud.html"]
+    # Kadri 10:59 kaart „IT ees, üldised all“: Võrdluse lõpus on eraldi plokk kõigi inimeste ja ettevõtete pingeridadega
+    m, uld = _main(h).split('id="l-uldised"')
+    assert "Kõik inimesed ja ettevõtted." in uld.split("</p>")[0]
+    assert set(re.findall(r'<section class="lp[^"]*" id="([^"]+)"', uld)) == {"l-kohad", "l-inimesed-el", "l-ettevotted-el", "l-tootus-el"}
+    paneelid = re.findall(r'<section class="lp[^"]*" id="([^"]+)"', m)
+    assert set(paneelid) == {"l-mainib", "l-oskused", "l-kuulutused", "l-margid", "l-ruhmad", "l-ikt", "l-koond",
+                             "l-tooriistad", "l-metr", "l-hn", "l-tool", "l-ikt-el"}
+    for vana in ("l-vanused", "l-tooturg", "l-hanked", "l-kohad", "l-tootus", "l-epoch", "koondajad", "muutus", "teemad",
+                 "ajalugu", "puudutab", "l-lisa"):
+        assert f'id="{vana}"' not in m, vana
+    t = _tekst(m)
+    assert "16–74" not in t and "Töötus" not in t and "riigihank" not in t.lower()
+    # Eesti vaate CV.ee numbrid on valdkonna „Infotehnoloogia“ omad
+    ee = _ala(h, "eesti")
+    for pid in ("l-mainib", "l-oskused", "l-kuulutused", "l-ruhmad"):
+        assert "Infotehnoloogia" in ee.split(f'id="{pid}"')[1].split("</section>")[0], pid
+    # koondamisteated: ainult info ja side (EMTAK J)
+    import analuusilaud as L
+    KJ = L.it_koondamised(andmekiht.lae())
+    koond = ee.split('id="l-koond"')[1].split("</section>")[0]
+    assert koond.count("<tr>") == len(KJ) + 1
+    for j in KJ:
+        assert j["ettevote"].split(" (")[0] in _tekst(koond)
+    # üldised plokid on uudiste lehel, ameti otsing ainult lehel „Minu amet“
+    u = sait["uudised.html"]
+    assert all(f'id="{x}"' in u for x in ("muutus", "teemad", "ajalugu"))
 
 
 def test_avalehe_taana_rida_iga_number_uks_kord(sait):
