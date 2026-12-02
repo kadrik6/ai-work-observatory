@@ -1161,7 +1161,7 @@ def riikide_strateegiad(A, vaade):
     return f"""
 <section class="jaotis" id="strateegiad" aria-labelledby="h-strateegiad">
   <header>
-    <h2 id="h-strateegiad"><span class="kys">Mida teised riigid sihivad?</span> <b>{sihte} arvulist sihti</b> ¦ {e(riike)}</h2>
+    <h2 id="h-strateegiad"><span class="kys">Mida teised riigid sihivad?</span> Riikide strateegiate arvulised sihid, uusim dokument eespool ¦ {sihte} arvulist sihti: {e(riike)}</h2>
     <p class="alam">Iga rida on riigi ametlik strateegia. Sihid on võetud algdokumendist koos leheküljega. Uusim dokument on eespool.</p>
     {vastavus("osaliselt", "Riigid mõõdavad sarnaseid sihte erinevalt (riigi statistika, küsitlus või määramata). Seepärast ei ole siin ühist graafikut ega järjestust ning sihte ei võrrelda omavahel.")}
   </header>
@@ -1192,10 +1192,13 @@ def eesti_otsused(A, vaade, vaated, tana):
         liigid[r.get("riigi_liik") or "muu"] = liigid.get(r.get("riigi_liik") or "muu", 0) + 1
     kokku = ", ".join(f'{n} {RIIGI_LIIK.get(k, k)}' for k, n in sorted(liigid.items(), key=lambda x: -x[1]))
     ees_html = (f'<h3 class="veerg">Ees olevad tähtajad ({len(ees)})</h3>' + loend(ees)) if ees else ""
+    # Kadri 2.12.2026 11:44: kirjete arv ei ole vastus; pealkiri ütleb lähima tähtaja või uusima kirje
+    viimane = (f"Lähim tähtaeg {kp(ees[0]['tahtaeg'])}: {ees[0]['pealkiri']}" if ees
+               else f"Viimati {kp(U[0]['kuupaev'])}: {U[0]['pealkiri']}")
     return f"""
 <section class="jaotis" id="eesti-otsused" aria-labelledby="h-eesti-otsused">
   <header>
-    <h2 id="h-eesti-otsused"><span class="kys">Mida Eesti on otsustanud?</span> Riigi otsused, eelnõud ja tähtajad: <b>{len(U)} kirjet</b> ¦ {e(kokku)}</h2>
+    <h2 id="h-eesti-otsused"><span class="kys">Mida Eesti on otsustanud?</span> {e(viimane)} ¦ {len(U)} kirjet: {e(kokku)}</h2>
     <p class="alam">Kirjed tulevad igapäevasest uudistekogumisest (riigi asutuste lehed ja uudisteotsing), mitte käsitsi. Iga kirje juures on algallika link.</p>
     {vastavus("osaliselt", "Kogumine leiab avalikult teatatud otsuseid. Eelnõude infosüsteemi kogumine ei loe, nii et kõik eelnõud ei pruugi siia jõuda.")}
   </header>

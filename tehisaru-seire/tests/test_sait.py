@@ -660,7 +660,7 @@ def test_hangete_loend_on_taielik_ja_head_naited_tulevad_andmetest(A, sait):
     tabel = h.split('class="h-tabel"')[1].split("</table>")[0]
     assert tabel.count("<tr data-hea") == len(L)
     assert tabel.count('data-hea="1"') == sum(r.get("hea") == 3 for r in L)
-    assert f'<b>{sum(r.get("hea") == 3 for r in L)} hanget {len(L)}-st vastab kolmele tingimusele</b>' in h  # h1 (Kadri 11.11.2026, F; B10 28.11)
+    assert f'<b>{sum(r.get("hea") == 3 for r in L)} hanget {len(L)}-st</b>: hinnati kvaliteeti, pakkumusi oli vähemalt kaks, ei katkenud' in h  # h1 (Kadri 11.11.2026, F; B10 28.11)
     assert tabel.count("viitenumber") == sum(1 for r in L if not r.get("url"))
 
 
@@ -777,7 +777,8 @@ def test_kuula_ja_vaata_on_uks_leht_kolme_sakiga(sait, tmp_path):
     assert (int(sakid[0][3]), int(sakid[1][3])) == (n_ek, n_pod)  # saki arv = kirjete arv failis
     paneelid = re.findall(r'<div role="tabpanel" class="kv-paneel" id="(kv-[a-z]+)" aria-labelledby="tab-\1"( hidden)?>', h)
     assert paneelid == [("kv-ettekanded", ""), ("kv-podcastid", " hidden"), ("kv-uritused", " hidden")]
-    assert h.count("<h1>") == 1 and f"{n_ek + n_pod} kokkuvõtet" in tekst(re.search(r"<h1>(.*?)</h1>", h, re.S).group(1))
+    assert h.count("<h1>") == 1 and "kokkuvõtet" not in tekst(re.search(r"<h1>(.*?)</h1>", h, re.S).group(1))
+    assert f"{n_ek + n_pod} kokkuvõtet" in tekst(h.split("</h1>")[1][:600])  # arv on juhtlõigus, mitte pealkirjas
     idd = re.findall(r'\sid="([^"]+)"', h)
     assert len(idd) == len(set(idd)), [i for i in set(idd) if idd.count(i) > 1]
     # Vanad aadressid viivad ankrule, mis on õige saki sees (sait.js avaAnkur avab peidetud saki)
@@ -1423,7 +1424,7 @@ def test_eesti_otsused_tulevad_kogumisest(A):
     h = lehed_teemad.eesti_otsused({**A, "uudised": U}, vaade, None, "2026-11-09")
     assert "Gigatehaste ühishange" in h and "Valitsuse otsus" in h and "Muu uudis" not in h
     assert "tähtaeg 12.11.2026" in h and "Ees olevad tähtajad (1)" in h
-    assert "<b>2 kirjet</b>" in h and "Näita kõiki 2 kirjet" in h
+    assert "2 kirjet:" in h and "Näita kõiki 2 kirjet" in h and "<b>2 kirjet</b>" not in h
     U[0]["riigi_liik"] = "tundmatu"
     with pytest.raises(AndmeViga):
         lehed_teemad.eesti_otsused({**A, "uudised": U}, vaade, None, "2026-11-09")
@@ -2481,7 +2482,7 @@ def test_hanked_on_tahvel_kuidas_ja_head_naited(A, sait):
     L = H["loend"]
     na = _jaotis(h, "naited-kokku")
     hea = sum(1 for r in L if r.get("hea") == 3)
-    assert f"{hea} hanget {len(L)}-st vastab kõigile kolmele tingimusele" in tekst(na) and 'href="hanked-naited.html"' in na
+    assert f"{hea} hanget {len(L)}-st: hinnati kvaliteeti" in tekst(na) and 'href="hanked-naited.html"' in na
     for jah, ei, tea in re.findall(r'<p><span>[^<]+</span><b>(\d+)</b></p>.*?<small>[^<]*? (\d+) · teadmata (\d+)</small>', na, re.S):
         assert int(jah) + int(ei) + int(tea) == len(L)
     # hankijate arv on kogu loendi pealt, nii ka periood (enne oli silt hankimise viisi perioodist)

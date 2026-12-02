@@ -429,6 +429,41 @@ def _ja(nimed):
     return ", ".join(nimed[:-1]) + " ja " + nimed[-1] if len(nimed) > 1 else nimed[0]
 
 
+# Kadri 2.12.2026 11:44: „Selline pealkiri ei anna tegelikult mingit olulist infot. Selliseid kasutuid väiteid ei tohiks
+# lehele lasta“ (h1 „Kuulutustes on 31 jälgitud oskusest sagedasemad tehisaru ja automatiseerimine“). Järjestus seire enda
+# koostatud nimestikus on ring: tehisaru on ees, sest nimestik on tehisaru ümber tehtud. Pealkiri ütleb nüüd osakaalu
+# valdkonna kaupa, kus jagaja on sama valdkonna loetavad kuulutused (lugeja küsimus: kas minu valdkonnas küsitakse tehisaru?).
+SUUR_VALDKOND = 100  # loetavat kuulutust; väiksemas valdkonnas muudab üks kuulutus osakaalu üle ühe protsendipunkti
+
+
+def ai_valdkonniti(O, min_n=SUUR_VALDKOND):
+    """Tehisaru nimetavate kuulutuste osa valdkonna kaupa: IT ja teised valdkonnad, kus on vähemalt min_n loetavat kuulutust.
+    None, kui koguja valdkondi ei loe või IT-s või mujal on liiga vähe loetavaid kuulutusi."""
+    V = O.get("valdkonniti") or []
+    it = next((f for f in V if f["nimi"] == "Infotehnoloogia"), None)
+    k = lambda f: next((r["kuulutusi"] for r in f["oskused"] if r["nimi"] == "Tehisaru"), 0)  # noqa: E731
+    if it is None or it.get("loetavaid", 0) < min_n:
+        return None
+    muud = [(f["nimi"], k(f), f["loetavaid"]) for f in V if f is not it and f.get("loetavaid", 0) >= min_n]
+    if not muud:
+        return None
+    for nimi, a, n in [(it["nimi"], k(it), it["loetavaid"])] + muud:
+        if a > n:
+            raise AndmeViga(f"Oskused valdkonniti: {nimi} tehisaru {a} > loetavaid {n}")
+    osa = lambda x: x[1] / x[2] * 100  # noqa: E731
+    return {"it": (k(it), it["loetavaid"]), "it_pr": k(it) / it["loetavaid"] * 100, "muud": muud,
+            "min_pr": min(map(osa, muud)), "max_pr": max(map(osa, muud)), "suurim": max(muud, key=lambda x: (osa(x), x[2])),
+            "min_n": min_n}
+
+
+def ai_valdkonniti_lause(AV, paks=False):
+    """„Tehisaru nimetab 67% IT-kuulutustest, teistes suurtes valdkondades 0–5%“ (h1, alla 80 märgi)."""
+    a, b = pr(AV["min_pr"], 0), pr(AV["max_pr"], 0)
+    vahemik = f"{a}%" if a == b else f"{a}–{b}%"
+    it = f"{pr(AV['it_pr'], 0)}% IT-kuulutustest"
+    return f"Tehisaru nimetab {'**' + it + '**' if paks else it}, teistes suurtes valdkondades {vahemik}"
+
+
 def oskuste_vastus(O):
     """Vastuse lause: üldoskused eraldi, sest need on ees peaaegu igas valdkonnas ega ütle, mida juurde õppida.
 
@@ -441,24 +476,16 @@ def oskuste_vastus(O):
     it_tipp = _tipp(it["oskused"], 3, YLDISED) if it else []
     n = sum(r.get("ruhm") not in YLDISED for r in O["oskused"])  # nimestiku oskused ja tööriistad ilma üldoskusteta
     pea = _ja([_oskus(r["nimi"]) for r in koik])
-    lause = f"{n} jälgitud oskusest on sagedasemad {pea}"
-    if len(it_tipp) == 3:
-        lause += f"; IT-kuulutustes {_ja([_oskus(r['nimi']) for r in it_tipp])}"
+    # Kadri 2.12.2026 11:44: järjestus seire nimestikus ei ütle midagi; lause ütleb, kui suur osa kuulutustest oskust nimetab
+    osad = lambda rr, n, suur: _ja([f"{r['nimi'] if suur and i == 0 else _oskus(r['nimi'])} "  # noqa: E731
+                                    f"{pr(r['kuulutusi'] / n * 100, 0)}%" for i, r in enumerate(rr)])
+    lause = f"{osad(koik, O['loetavaid'], True)} loetavatest kuulutustest"
+    if len(it_tipp) == 3 and it.get("loetavaid"):
+        lause += f"; IT-kuulutustes {osad(it_tipp, it['loetavaid'], False)}"
     eraldi, eraldi_nim = _eraldi(O)
     return {"koik": koik, "it": it, "it_tipp": it_tipp, "uld": uld, "lause": lause, "pea": pea, "n": n,
             "eraldi": eraldi, "eraldi_nim": eraldi_nim, "uldoskused": bool(eraldi),
-            "esimene": _oskus(koik[0]["nimi"]), "kuulutustes": f"Kuulutustes on {n} jälgitud oskusest sagedasemad"}
-
-
-def oskuste_pealkiri(V, algus="Kuulutustes on", piir=80):
-    """Lehe pealkiri oskustest. h1 on kuni 80 märki (test_pealkirjad_on_luhikesed) ja oskuste nimed tulevad andmetest:
-    kui kolm nime ei mahu, jääb kaks, siis üks. Nii ei kuku testid päeval, mil esikolmikusse tõuseb pika nimega oskus."""
-    nimed = [_oskus(r["nimi"]) for r in V["koik"]]
-    for k in (3, 2, 1):
-        t = f"{algus} {V['n']} jälgitud oskusest {'sagedasemad' if k > 1 else 'kõige sagedasem'} **{_ja(nimed[:k])}**"
-        if len(t.replace("**", "")) <= piir:
-            return t
-    raise AndmeViga(f"Oskuste pealkiri ei mahu {piir} märgi sisse isegi ühe oskusega: {nimed[0]}")
+            "esimene": _oskus(koik[0]["nimi"])}
 
 
 def sec_oskused(A):
