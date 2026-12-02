@@ -944,8 +944,8 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 
-// Analüüsilaud (2.12.2026): vaade Eesti, Maailm või Võrdlus. Ilma skriptita on kõik vaated üksteise all.
-// Vaate nimi on aadressi lõpus (#eesti, #maailm, #vordlus); külgmenüü link paneelile avab selle vaate, kus paneel on.
+// Analüüsilaud (2.12.2026): vaade Tööriistad või ELi pingeread (ring 14). Ilma skriptita on kõik vaated üksteise all.
+// Vaate nimi on aadressi lõpus (#tooriistad, #vordlus); külgmenüü link paneelile avab selle vaate, kus paneel on.
 document.addEventListener('DOMContentLoaded', function () {
   var laud = document.querySelector('.laud');
   if (!laud) return;
@@ -976,5 +976,5 @@ document.addEventListener('DOMContentLoaded', function () {
     try { history.replaceState(null, '', '#' + aid); } catch (e) {}
   });
   window.addEventListener('hashchange', function () { var aid = ala_id(location.hash); if (aid) naita(aid); });
-  naita(ala_id(location.hash) || 'eesti');
+  naita(ala_id(location.hash) || alad[0].getAttribute('data-ala'));
 });

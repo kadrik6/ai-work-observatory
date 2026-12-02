@@ -2566,6 +2566,22 @@ html[data-t] .lp-plokk .pn-h h3, html[data-t] .lp-plokk > header h3 { font-size:
 .lv-r .tulp.fk { background: var(--signal); }
 .lv-r b { color: var(--signal); }
 @media (max-width: 760px) { .lvrd { grid-template-columns: minmax(0, 1fr); } }
+/* Ring 14 (Kadri 2.12.2026 11:15): tööriistad rühmade kaupa, maailma tulp ja Eesti number kõrvuti */
+.tr-gg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 40px; }
+.tr-g { min-width: 0; }
+.tr-r.tr-h { margin: 0 0 4px !important; padding-bottom: 4px; border-bottom: 1px solid var(--line); color: var(--ink-3); font-size: 12px; }
+.tr-h .n { grid-column: 1 / 4; font-size: 13px; font-weight: 600; white-space: normal; }
+.tr-h .n small { font-size: 12px; font-weight: 400; color: var(--ink-3); margin-left: 6px; }
+.tr-r { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 3.6em 3em; gap: 8px; align-items: center; font-size: 12.5px;
+  color: var(--ink-2); font-variant-numeric: tabular-nums; padding: 2px 0; }
+.tr-r .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+.tr-r .rada { position: relative; height: 10px; background: var(--line); border-radius: 2px; }
+.tr-r .rada.tyhi { background: transparent; border-bottom: 1px dashed var(--line); height: 0; }
+.tr-r .tulp { position: absolute; inset: 0 auto 0 0; background: var(--mark-strong); border-radius: 2px; }
+.tr-r .tulp.fk { background: var(--signal); }
+.tr-r .v, .tr-r .ee { text-align: right; }
+.tr-r .ee b { color: var(--ink); }
+@media (max-width: 760px) { .tr-gg { grid-template-columns: minmax(0, 1fr); } .tr-r { grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr) 3.4em 2.4em; } }
 @media (max-width: 1100px) { .lp, .lp.s4, .lp.s5, .lp.s7 { grid-column: span 6; } .lp.s8, .lp.s12 { grid-column: span 12; } .lkpi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .laud { grid-template-columns: minmax(0, 1fr); background: var(--page); }
@@ -2575,8 +2591,11 @@ html[data-t] .lp-plokk .pn-h h3, html[data-t] .lp-plokk > header h3 { font-size:
   .kylg a { white-space: nowrap; }
   .kylg-alt { display: none; }
   /* valitud vaade (skript): rida näitab ainult selle vaate paneele */
-  .laud[data-vaade="eesti"] .kylg [data-ala]:not([data-ala="eesti"]), .laud[data-vaade="maailm"] .kylg [data-ala]:not([data-ala="maailm"]),
+  .laud[data-vaade="tooriistad"] .kylg [data-ala]:not([data-ala="tooriistad"]),
   .laud[data-vaade="vordlus"] .kylg [data-ala]:not([data-ala="vordlus"]) { display: none; }
   .laud-p { padding: 0 max(14px, env(safe-area-inset-left, 0px)) 32px; }
   .lp, .lp.s4, .lp.s5, .lp.s6, .lp.s7, .lp.s8, .lp.s12 { grid-column: span 12; }
 }
+
+/* Kadri 2.12.2026 11:22: laual on punktiloend täislaiuses paneelis; rada ei veni üle kogu laiuse */
+.laud .jrj-k { max-width: 760px; }

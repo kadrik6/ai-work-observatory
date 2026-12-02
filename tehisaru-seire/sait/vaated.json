@@ -396,9 +396,9 @@
       "vanem": "avaleht",
       "kusimused": "K1, K4, K11",
       "olek": "valmis",
-      "kusimus": "Mis on infotehnoloogia valdkonna tehisaru numbrite seis Eestis ja maailmas ning kuidas Eesti IT võrdleb ELiga?",
+      "kusimus": "Milliseid tehisaru tööriistu arendajad maailmas kasutavad ja Eesti IT-tööandjad nimetavad ning kus on Eesti IT ELi pingeridades?",
       "h1": "Analüüsilaud",
-      "osad": "Ainult IT valdkond. Eesti: IT-kuulutused, oskused, tehisaru ametid, IKT-spetsialistid, info- ja sideettevõtete koondamised; Maailm: arendajate tööriistad, mudelid tarkvaraülesannetes, tehnoloogiafirmade värbamine; Võrdlus: Eesti ja EL sama mõõdikuga"
+      "osad": "Tööriistad: iga tööriista juures maailma kasutus (Stack Overflow 2026) ja Eesti IT-tööandjate arv (CV.ee), märksõnad Eesti ja maailma kuulutustes, käsurea agentide allalaadimised, arendajate töö, METR, uusimad kuulutused; ELi pingeread: aastate joontega pingeread ees (IKT-spetsialistid, ettevõtted, töötus), ühe aasta näitajad punktiloendina"
     },
     {
       "id": "saidist",
