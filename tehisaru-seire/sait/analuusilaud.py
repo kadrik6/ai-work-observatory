@@ -1,32 +1,25 @@
-"""Analüüsilaud (Kadri 2.12.2026): infotehnoloogia valdkonna numbrid ühes tihedas vaates, kolm valikut.
+"""Analüüsilaud (Kadri 2.12.2026): tehnilised numbrid ühes tihedas vaates, kaks valikut.
 
-Ring 13 (Kadri 2.12.2026 10:44 „analüüsilaual näita statistikat ainult infotehnoloogia valdkonna kohta“): laual on ainult IT
-valdkonna numbrid. Üldised plokid (mis viimati juhtus, teemade tabel, ajalugu, lugemisjuhis) on lehel „Uudised“; vanuserühmad
-on lehel „Kes mida teeb?“, töötus ja koondajad lehel „Tööturg“, hanked lehel „Riigihanked“. 10:47 „võta see osa maha: Mis sind
-puudutab? Vaata oma ametit“: ameti otsing on ainult lehel „Minu amet“.
+Ring 13 (10:44 „analüüsilaual näita statistikat ainult infotehnoloogia valdkonna kohta“): ainult IT valdkond; üldised plokid
+on lehel „Uudised“. Ring 14 (11:15 „peab keskenduma tehnilisemale infole, kasutab tehisaru on plönn ja ei anna midagi, tahan
+tööriistu näha ja kui maailmas selle kohta info olemas siis näita kohe, eestit ja maailma pole siis eraldi vaja hoida“):
 
-- Eesti: IT-kuulutused (CV.ee), oskused, tehisarutöö liigid, IKT-spetsialistid hõivatutest, info- ja sideettevõtete koondamised.
-- Maailm: arendajate tööriistad, tehnoloogiafirmade värbamine (Hacker News) ja mudelite võimekus tarkvaraülesannetes (METR).
-- Võrdlus: Eesti ja ELi sama mõõdiku numbrid kõrvuti (Kadri 2.12.2026 09:46: „valida nii eesti kui ka maailma vaadet ja ka
-  neid võrrelda“). Kõrvuti on ainult sama küsimustiku ja sama aasta numbrid (Eurostat): IT-spetsialistide tööalane
-  kasutus ja IKT-spetsialistide osakaal. Eesti kuulutusi ja maailma arendajate küsitlusi ei võrrelda.
+- Tööriistad: iga tööriista juures on maailma number (Stack Overflow 2026, JetBrains, GitHub, Hacker News, npm) ja Eesti
+  CV.ee IT-kuulutuste number kõrvuti, eri veergudes ja oma ühikuga; neid ei liideta. Mudelid tarkvaraülesannetes (METR).
+- ELi pingeread (10:54 „euroopa riikide võrdluse visuaalid ranking osas … tahaks neid tagasi“, 10:59 kaart „IT ees, üldised
+  all“): kõik 27 riiki sama Eurostati küsimuse ja sama aasta järgi.
 
-Iga number on lehel üks kord. Ilma skriptita on kõik kolm vaadet üksteise all."""
+Iga number on lehel üks kord. Ilma skriptita on mõlemad vaated üksteise all."""
 import datetime
 import re
 
 import andmekiht as andmed
 from abi import a, link
 from andmekiht import AndmeViga
-from komponendid import e, kp, lihtribad, pr, tabel
+from komponendid import e, kp, pr, tabel
 
 EL = "EU27_2020"
-ALAD = (("eesti", "Eesti"), ("maailm", "Maailm"), ("vordlus", "Võrdlus"))
-
-
-def _kuu(kuu):
-    from lehed_ulevaade import kuu_seesytlev
-    return kuu_seesytlev(kuu)
+ALAD = (("tooriistad", "Tööriistad"), ("vordlus", "ELi pingeread"))
 
 
 KUU_NIMED = ("jaanuar", "veebruar", "märts", "aprill", "mai", "juuni", "juuli", "august", "september", "oktoober", "november", "detsember")
@@ -56,67 +49,12 @@ def kpi(read):
     return f'<div class="lkpi">{"".join(out)}</div>'
 
 
-def _paneeliks(html, pid, laius):
-    """Teise lehe plokk paneeliks: välimine <section> saab paneeli klassi, h2 → h3, id-d jäävad. Pealkirja detail („ ¦ “
-    järel) läheb pealkirja alla eraldi reale nagu teistel lehtedel (kest.lyhenda_pealkirjad)."""
-    import kest
-    html = re.sub(r'^\s*<section class="[^"]*"', f'<section class="lp s{laius} lp-plokk"', html, count=1)
-    return kest.lyhenda_pealkirjad(html).replace("<h2", "<h3").replace("</h2>", "</h3>")
-
-
-# ---------------------------------------------------------------- joonis: aegrida päevade kaupa
-
-def joon(punktid, w=640, h=170, silt=""):
-    """punktid: [(iso, arv)]. Puuduvad päevad (vahe üle 3 päeva) on kriipsjoon. Telg algab nullist."""
-    if len(punktid) < 2:
-        return ""
-    d0 = datetime.date.fromisoformat(punktid[0][0])
-    d1 = datetime.date.fromisoformat(punktid[-1][0])
-    paevi = max((d1 - d0).days, 1)
-    ymax = max(v for _, v in punktid)
-    samm = 20 if ymax > 60 else 10
-    ylae = (int(ymax / samm) + 1) * samm
-    L, R, T, B = 34, 54, 10, 22
-    X = lambda iso: L + (datetime.date.fromisoformat(iso) - d0).days / paevi * (w - L - R)  # noqa: E731
-    Y = lambda v: T + (1 - v / ylae) * (h - T - B)  # noqa: E731
-    out = [f'<svg class="ljoon" viewBox="0 0 {w} {h}" role="img" aria-label="{e(silt)}">']
-    for y in range(0, ylae + 1, samm):
-        out.append(f'<line class="grid-l" x1="{L}" x2="{w - R}" y1="{Y(y):.1f}" y2="{Y(y):.1f}"/>'
-                   f'<text x="{L - 6}" y="{Y(y) + 4:.1f}" text-anchor="end">{y}</text>')
-    tukid, praegu = [], [punktid[0]]
-    for p, q in zip(punktid, punktid[1:]):
-        if (datetime.date.fromisoformat(q[0]) - datetime.date.fromisoformat(p[0])).days > 3:
-            tukid.append(praegu)
-            out.append(f'<line class="l-gap" x1="{X(p[0]):.1f}" y1="{Y(p[1]):.1f}" x2="{X(q[0]):.1f}" y2="{Y(q[1]):.1f}"/>')
-            praegu = []
-        praegu.append(q)
-    tukid.append(praegu)
-    for t in tukid:
-        if len(t) > 1:
-            out.append('<polyline class="l-sig" points="' + " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in t) + '"/>')
-    for i, v in punktid:
-        out.append(f'<circle class="d-sig" cx="{X(i):.1f}" cy="{Y(v):.1f}" r="2.5"/>')
-    i, v = punktid[-1]
-    out.append(f'<text class="t-sig" x="{X(i) + 6:.1f}" y="{Y(v) + 4:.1f}">{v}</text>')
-    for i, _ in (punktid[0], punktid[-1]):
-        out.append(f'<text x="{X(i):.1f}" y="{h - 4}" text-anchor="middle">{kp(i)}</text>')
-    out.append("</svg>")
-    return "".join(out)
-
-
-def _kaks_joont(punktid, silt):
-    """Lai joonis arvutis, kitsas telefonis (sama andmestik), et sildid jääksid loetavaks."""
-    import mudelid as md
-    return md._kaks(joon(punktid, silt=silt), joon(punktid, w=340, h=170, silt=silt))
-
-
 # ---------------------------------------------------------------- IT-andmed
 
 IKT = "eurostat-isoc-sks-itspt"
 IKT_URL = "https://ec.europa.eu/eurostat/databrowser/view/isoc_sks_itspt/default/table"
 CV_IT = "https://www.cv.ee/et/search?categories%5B0%5D=INFORMATION_TECHNOLOGY"
 IT_VALDKOND = "Infotehnoloogia"  # CV.ee valdkond
-IT_TEGEVUSALA = "j"  # EMTAK J: info ja side (lehed_ulevaade.tegevusala)
 MARGE = {"e": "hinnang", "b": "aegrea katkestus", "be": "aegrea katkestus, hinnang"}
 
 
@@ -143,163 +81,170 @@ def it_valdkond(A, voti):
     return r
 
 
-def it_koondamised(A):
-    """Info- ja sideettevõtete (EMTAK J) koondamisteated uudistest, uuem üleval."""
-    from lehed_ulevaade import tegevusala
-    jj = (A.get("koondamised") or {}).get("juhtumid", [])
-    return sorted((j for j in jj if tegevusala(j.get("sektor", "")) == IT_TEGEVUSALA), key=lambda j: j["kuupaev"], reverse=True)
+# ---------------------------------------------------------------- Tööriistad (Eesti ja maailm koos)
+
+# Stack Overflow 2026 tööriista nimi → seire CV.ee nimestiku nimi (ai-tookuulutused.json, maailma_tooriistad).
+# None: seire nimestik seda tööriista kuulutustest ei otsi.
+SO_EE = {"Anthropic": "Anthropic (Claude)", "OpenAI": "OpenAI (ChatGPT)", "Google AI": "Google (Gemini)", "Microsoft": None,
+         "Datadog LLM": "Datadog", "Terminal Use": None, "Llama Stack": None, "Prefect": None, "Memary": None,
+         "Graphiti": None, "Supermemory": None}
+# Sama märksõnaloend CV.ee IT-kuulutustel ja Hacker Newsi värbamislõimel (oskused_maailm.hn)
+NIMETAVAD = ("Tehisaru", "AI-agendid", "LLM", "MCP", "RAG", "Python", "JavaScript/TypeScript", "SQL",
+             "Pilveteenused (AWS, Azure, GCP)", "Docker/Kubernetes", "Git", "Linux")
+CLI = ("Claude Code", "OpenAI Codex CLI", "GitHub Copilot CLI", "Gemini CLI")
 
 
-# ---------------------------------------------------------------- Eesti
+def _rida(nimi, pr_maailm, ee, fk=False):
+    """Üks tööriista rida: maailma osakaal tulbana, Eesti tööandjate arv numbrina (eri ühik, eri veerg)."""
+    tulp = (f'<span class="rada"><span class="tulp{" fk" if fk else ""}" style="width:{pr_maailm:.1f}%"></span></span>'
+            f'<span class="v">{pr(pr_maailm)}%</span>') if pr_maailm is not None else '<span class="rada tyhi"></span><span class="v">–</span>'
+    ee_t = "–" if ee is None else (f"<b>{ee}</b>" if ee else "0")
+    return f'<div class="tr-r"><span class="n">{e(nimi)}</span>{tulp}<span class="ee">{ee_t}</span></div>'
 
-def eesti(A, vaated):
+
+def tooriistad(A, vaated):
+    """Kadri 2.12.2026 11:15: „peab keskenduma tehnilisemale infole, kasutab tehisaru on plönn ja ei anna midagi, tahan
+    tööriistu näha ja kui maailmas selle kohta info olemas siis näita kohe, eestit ja maailma pole siis eraldi vaja hoida“.
+    Üks vaade: iga tööriista juures on kohe maailma number (kui see on olemas) ja Eesti kuulutuste number."""
     import avaleht_tehniline as atn
-    from kes_mida_teeb import EUROSTAT, TOOL, Ryhmad
-    T = atn.kuulutused(A)
-    if T is None:
-        raise AndmeViga("Analüüsilaud vajab IT-kuulutuste loendit (ai-tookuulutused.json)")
-    R = Ryhmad(A)
-    ict, muud = R.inimene(TOOL, "ISCO_ICT"), R.inimene(TOOL, "ISCO_ICTX")
-    ya = R.aasta["isoc_ai_iaiu"]
-    n, N, _ = T["osa"]
-    V = it_valdkond(A, "valdkonniti")
-    vk = A["ai_kuulutused"]["valdkonniti_kuupaev"]
-    S = ikt_rida(A, "EE")
-    y1 = max(S)
-    ikt1, m1 = S[y1]
-    k = kpi([
-        ("Tööl kasutab tehisaru, IT-spetsialistid", f"{pr(ict, 0)}%", f"teised töötajad {pr(muud, 0)}%, {ya}", a(EUROSTAT.format("isoc_ai_iaiu"), "Eurostat isoc_ai_iaiu"), True),
-        ("IT-tööandjad, kes nimetavad tööriistu, agente või LLM-süsteeme", f"{n} <small>/ {N}</small>", f"loetava tekstiga kuulutused, {kp(T['kuupaev'])}",
-         f'<a href="{CV_IT}">CV.ee</a>', False),
-        ("IT-kuulutused, mille pealkirjas on tehisaru", f"{V['ai_amet']} <small>/ {V['kokku']}</small>", f"AI, ML, LLM jt, {kp(vk)}",
-         f'<a href="{CV_IT}">CV.ee</a>', False),
-        ("IKT-spetsialistid hõivatutest", f"{pr(ikt1)}%", f"{y1}{f'; aasta varem {pr(S[y1 - 1][0])}%' if y1 - 1 in S else ''}" + (f" ({MARGE.get(m1, m1)})" if m1 else ""),
-         a(IKT_URL, "Eurostat isoc_sks_itspt"), False),
-    ])
-    # IT-tööandjad, kes mainivad tehisaru, päevade kaupa
-    AJ = (A.get("ai_kuulutused") or {}).get("it_toovahendid", {}).get("ajalugu") or []
-    punktid = [(r["kuupaev"], r["ai_mainib_tooandjaid"]) for r in AJ if r.get("ai_mainib_tooandjaid") is not None]
-    viim = AJ[-1] if AJ else {}
-    p_ajalugu = paneel(
-        "l-mainib", 7, "IT-tööandjad, kes mainivad tehisaru", "CV.ee, Eesti",
-        _kaks_joont(punktid, "Tehisaru mainivate IT-tööandjate arv päevade kaupa"),
-        vastus=f"Arv päevade kaupa, {kp(punktid[0][0])}–{kp(punktid[-1][0])}. Viimati <b>{punktid[-1][1]} tööandjat</b> {viim.get('it_tooandjaid', '')}-st nimega IT-tööandjast.",
-        allikas=f'Allikas: <a href="{CV_IT}">CV.ee</a> Infotehnoloogia. Kuulutuse tekst või pealkiri mainib tehisaru; märksõnad, käsitsi kontrollimata. '
-                "Kriipsjoon: nende päevade andmeid ei ole.") if len(punktid) >= 2 else ""
-    # Oskused IT-kuulutustes
-    O = it_valdkond(A, "oskused")
-    oskused = ""
-    if O.get("oskused") and O.get("loetavaid"):
-        top = sorted(O["oskused"], key=lambda r: (-r["kuulutusi"], r["nimi"]))[:10]
-        lopp = max(10, ((max(r["kuulutusi"] for r in top) / O["loetavaid"] * 100) // 10 + 1) * 10)
-        read = [(r["nimi"], r["kuulutusi"] / O["loetavaid"] * 100, f'{pr(r["kuulutusi"] / O["loetavaid"] * 100, 0)}%') for r in top]
-        fk = next((i for i, r in enumerate(top) if r["nimi"] == "Tehisaru"), None)
-        oskused = paneel(
-            "l-oskused", 5, "Mida IT-kuulutused nimetavad", f"% loetavatest, {O['loetavaid']}",
-            lihtribad(read, lopp, samm=20 if lopp > 40 else 10, fookus=fk),
-            vastus=f"Seire nimestiku oskused, kümme sagedamat, {kp(A['ai_kuulutused']['oskused']['kuupaev'])}.",
-            allikas=f'Allikas: <a href="{CV_IT}">CV.ee</a> Infotehnoloogia, kuulutused, mille teksti saab lugeda; märksõnad, käsitsi kontrollimata.')
-    # IT-kuulutuste märgid ja uusimad kuulutused
-    M = T["margid_tooandjaid"]
-    jarj = sorted(M, key=lambda m: (-M[m], m))[:10]
-    mm = max(M.values())
-    margid = paneel("l-margid", 5, "IT-kuulutuste märgid", "tööandjaid",
-                    lihtribad([(atn.margi_nimi(m), M[m], str(M[m])) for m in jarj], max(mm, 5), samm=1 if mm <= 6 else 2, uhik=""),
-                    vastus="Mitu tööandjat nimetab tööriista, agente või LLM-süsteemi. Tööandjat loetakse üks kord.")
-    kk = sorted(T["kuulutused"], key=lambda k: k["avaldatud"], reverse=True)[:8]
-    read = [[kp(k["avaldatud"]), e(k["tooandja"]), f'<a href="{e(k["url"])}">{e(k["pealkiri"])}</a>',
-             "".join(f'<span class="chip{" t" if m in atn.TOORIISTAD else ""}">{e(atn.margi_nimi(m))}</span>' for m in k["margid"])]
-            for k in kk]
-    uusimad = paneel("l-kuulutused", 7, "Uusimad IT-kuulutused tehisaru märkidega", "CV.ee",
-                     tabel(["Kuup.", "Tööandja", "Ametikoht", "Märgid"], read, numbrid=set(), pealdis="Uusimad IT-kuulutused", tel="2:40%"),
-                     allikas=f'Allikas: <a href="{CV_IT}">CV.ee</a> Infotehnoloogia, '
-                             f'{kp(T["kuupaev"])}; teised portaalid ja LinkedIn pole sees. Kõik: <a href="too-toovahendid.html#kuulutused">Arendajad ja IT →</a>')
-    # Tehisarutöö liigid IT-kuulutustes (rühmad ei kattu)
-    RN = (("ai_amet", "Tehisaru amet"), ("andmeamet", "Andmeamet"), ("ai_oskus", "Tekst mainib"), ("ai_firma_noue", "Firma üldnõue"))
-    rl = [(nimi, V[kk_] / V["kokku"] * 100, f"{V[kk_]}") for kk_, nimi in RN]
-    ruhmad = paneel("l-ruhmad", 5, "Tehisaru IT-kuulutustes", f"kuulutusi, kokku {V['kokku']}",
-                    lihtribad(rl, max(10, (max(v for _, v, _ in rl) // 10 + 1) * 10), samm=10, fookus=0),
-                    vastus=f"Tehisaru amet: pealkirjas AI, ML või LLM. Andmeamet: pealkirjas andmed või BI. Tekst mainib: muu amet, mille "
-                           f"kuulutus mainib tehisaru. Firma üldnõue: sama lõik on firma mitmes kuulutuses. Rühmad ei kattu; number on kuulutuste arv, "
-                           f"tulp osakaal kõigist {V['kokku']}-st, {kp(vk)}.",
-                    allikas=f'Allikas: <a href="{CV_IT}">CV.ee</a> Infotehnoloogia; mitme valdkonnaga kuulutus on iga valdkonna all. Märksõnad, käsitsi kontrollimata.')
-    # IKT-spetsialistid hõivatutest, Eesti aastate kaupa
-    ir = [[str(y), f"<b>{pr(v)}%</b>" if y == y1 else f"{pr(v)}%", _marge(m).strip() or "–"] for y, (v, m) in sorted(S.items(), reverse=True)]
-    ikt = paneel("l-ikt", 7, "IKT-spetsialistid hõivatutest", "Eesti, %",
-                 tabel(["Aasta", "Osakaal", "Märge"], ir, numbrid={1}, pealdis="IKT-spetsialistide osakaal hõivatutest aastate kaupa"),
-                 vastus="IKT-spetsialistid ISCO-08 ametite järgi (arendajad, süsteemi- ja võrguspetsialistid, IKT-juhid ja -tehnikud), % kõigist hõivatutest.",
-                 allikas=f'Allikas: {a(IKT_URL, "Eurostat isoc_sks_itspt")} (tööjõu-uuring). Märge e: Eurostati hinnang; b: aegrea katkestus. '
-                         "Väike muutus võib jääda valimivea piiresse.")
-    # Info- ja sideettevõtete koondamisteated
-    KJ = it_koondamised(A)
-    F = (A.get("koondajad") or {}).get("firmad") or {}
-    koond = ""
-    if KJ:
-        def otsib(f):
-            aa = [x["nimi"] for x in (F.get(f, {}).get("otsib") or {}).get("ametid", []) if x.get("liik") == "IT ja andmed"]
-            return e(", ".join(aa)) if aa else "–"
-        # „Otsib praegu“ on tänane tööpakkumiste leht, seega ainult firma uusima teate real
-        nahtud, kr = set(), []
-        for j in KJ:
-            f = j["ettevote"]
-            kr.append([kp(j["kuupaev"]), f'<a href="{e(j["url"])}">{e(f)}</a>', str(j["arv_eestis"]) if j.get("arv_eestis") else "teadmata",
-                       "" if f in nahtud else otsib(f)])
-            nahtud.add(f)
-        koond = paneel("l-koond", 12, "Info- ja sideettevõtete koondamisteated", "Eesti",
-                       tabel(["Kuup.", "Ettevõte", "Eestis", "Otsib praegu (IT ja andmed)"], kr, numbrid={2},
-                             pealdis="Info- ja sideettevõtete koondamisteated", tel="2:30%"),
-                       vastus="Tarkvara-, side- ja riigi IT-asutuste teated, uuem üleval; „Eestis“ on koondatavate arv. Teade ei ütle, kas põhjus on tehisaru.",
-                       allikas="Allikas: uudised ja ettevõtete tööpakkumiste lehed; loend on uudistest kogutud ega ole täielik. "
-                               + link(vaated, "too", "Kõik koondamisteated →", "koondamised"))
-    sisu = k + '<div class="lgrid">' + p_ajalugu + oskused + uusimad + margid + ruhmad + ikt + koond + "</div>"
-    nav = [("l-mainib", "Tööandjad"), ("l-oskused", "Oskused"), ("l-kuulutused", "Kuulutused"), ("l-ruhmad", "Tehisaru ametid"),
-           ("l-ikt", "IKT-spetsialistid"), ("l-koond", "Koondamised")]
-    return sisu, [(i, t) for i, t in nav if f'id="{i}"' in sisu]
-
-
-# ---------------------------------------------------------------- Maailm
-
-def maailm(A, vaated):
     import mudelid as md
     import oskused_maailm as om
     import toovahendid as tv
+    T = atn.kuulutused(A)
+    if T is None:
+        raise AndmeViga("Analüüsilaud vajab IT-kuulutuste loendit (ai-tookuulutused.json)")
+    K = A["ai_kuulutused"]
+    MT = K.get("maailma_tooriistad") or {}
+    if not MT.get("ryhmad"):
+        raise AndmeViga("ai-tookuulutused.json: maailma_tooriistad puudub")
+    n_it = MT["it_loetavate_tooandjaid"]
+    S, H = om.so(), om.hn()
+    N_hn = int(H["tooandjaid"])
     U = tv.uuring()
-    read = [r for r in tv.tahvli_read(U)]
-    read.append(tv.kogemuse_rida(tv.kogemus(), U))
-    tr = [[e(r["kys"]), f'<b>{e(r["sona"])}</b>', f'{e(r["arv"])} <small>{r["all"]}</small>', r.get("pilt", "")] for r in read]
-    tooriistad = paneel("l-tooriistad", 12, "Arendajate tööriistad tööl", "maailm",
-                        tabel(["Küsimus", "Vastus", "Number", ""], tr, numbrid=set(), pealdis="Arendajate tööriistad", tel="1:30%"),
-                        vastus="Iga rida on ühest uuringust ja oma skaalal; ridu omavahel ei liideta.",
-                        allikas=f'Allikad: {tv.JB}, {tv.SO}, {tv.GH}. Kõik andmed: <a href="too-toovahendid.html#maailm-tooriistad">Arendajad ja IT →</a>')
-    H = om.hn()
-    N = int(H["tooandjaid"])
-    hk = {**H["oskused"], **{k_: v for k_, v in H["susteemid"].items() if k_ in ("AI-agendid", "LLM", "MCP")}}
-    top = sorted(hk.items(), key=lambda x: (-x[1], x[0]))[:10]
-    hl = [(nimi, v / N * 100, f"{pr(v / N * 100, 0)}%") for nimi, v in top]
-    hn = paneel("l-hn", 5, "Mida tehnoloogiafirmad värbamisel nimetavad", f"% tööandjatest, {N}",
-                lihtribad(hl, (lopp_hn := max(10, (max(v for _, v, _ in hl) // 10 + 1) * 10)), samm=lopp_hn // 2 if lopp_hn > 40 else 10, fookus="Tehisaru"),
-                vastus=f"Hacker Newsi värbamislõim, {_kuu_nimi(H['kuu'])}: iga firma üks postitus.",
-                allikas=f'Allikas: <a href="{e(H["url"])}">{e(H["allikas"])}</a>, loetud {kp(H["loetud"])}. Peamiselt USA ja Euroopa idufirmad; '
-                        "sama märksõnaloend mis CV.ee kuulutustel, käsitsi kontrollimata.")
+    read = list(tv.tahvli_read(U))
+    rk = {r["kys"]: r for r in read}
+    r_cc, r_pr = rk["Milline tööriist on tööl kõige levinum?"], rk["Kui suure osa koodimuudatustest alustab agent?"]
+    n, N, _ = T["osa"]
+    ag = H["susteemid"]["AI-agendid"]
+    k = kpi([
+        ("Tööl kõige levinum koodiagent", f'{e(r_cc["sona"])} {e(r_cc["arv"])}', e(r_cc["all"]), e(r_cc["allikas"]), True),
+        ("Koodimuudatused, mida alustab agent", e(r_pr["arv"]), e(r_pr["all"]), e(r_pr["allikas"]), False),
+        ("Eesti IT-tööandjad, kes nimetavad tööriista, agenti või LLM-süsteemi", f"{n} <small>/ {N}</small>",
+         f"loetava tekstiga kuulutused, {kp(T['kuupaev'])}", f'<a href="{CV_IT}">CV.ee</a>', False),
+        ("Tehnoloogiafirmad, kes nimetavad värbamisel agente", f"{pr(ag / N_hn * 100, 0)}%", f"{ag} / {N_hn} tööandjat, {_kuu_nimi(H['kuu'])}",
+         f'<a href="{e(H["url"])}">Hacker News</a>', False),
+    ])
+    # 1. Tööriistad rühmade kaupa: maailma kasutus (SO 2026) ja Eesti IT-tööandjad (CV.ee) kõrvuti
+    EE = {t["nimi"]: t for g in MT["ryhmad"] for t in g["tooriistad"]}
+    ee_g = {g["ryhm"]: g["tooriistad"] for g in MT["ryhmad"]}
+    plokid = []
+    for g in S["ryhmad"]:
+        rr = []
+        nahtud = set()
+        for nimi, osa in g["top"]:
+            en = SO_EE.get(nimi, nimi)
+            if en is not None and en not in EE:
+                raise AndmeViga(f"Analüüsilaud: SO tööriist {nimi} → {en} puudub seire nimestikus")
+            rr.append(_rida(nimi, osa, None if en is None else EE[en]["it_tooandjaid"], fk=(nimi == "Claude Code")))
+            nahtud.add(en)
+        # Eesti kuulutustes nimetatud, aga SO top-5-s pole: maailma numbrit siin ei ole
+        for t in ee_g.get(g["ryhm"], []):
+            if t["it_tooandjaid"] and t["nimi"] not in nahtud:
+                rr.append(_rida(t["nimi"], None, t["it_tooandjaid"]))
+        nn = f'{g["n"]:,}'.replace(",", " ")
+        plokid.append(f'<div class="tr-g"><p class="tr-r tr-h"><span class="n">{e(g["ryhm"])} <small>maailm, n {nn}</small></span>'
+                      f'<span class="ee">Eesti</span></p>' + "".join(rr) + "</div>")
+    pais = ""
+    ryhmad = paneel("l-ryhmad", 12, "Tööriistad rühmade kaupa: maailm ja Eesti", f"Stack Overflow 2026 ja CV.ee, {kp(MT['kuupaev'])}",
+                    f'<div class="tr">{pais}<div class="tr-gg">{"".join(plokid)}</div></div>',
+                    vastus=f"Tulp: mitu protsenti selle rühma kasutajatest kasutab tööriista (Stack Overflow 2026, maailm, viis sagedamat). "
+                           f"Number paremal: mitu Eesti IT-tööandjat {n_it}-st nimetab seda CV.ee kuulutuses. „–“: seda ei mõõdetud. Ridu ega veerge ei liideta.",
+                    allikas=f'Allikad: <a href="{e(S["url"])}">Stack Overflow Developer Survey 2026</a> ({e(S["valim"])}; protsendi alus on rühma küsimusele vastanud); '
+                            f'<a href="{CV_IT}">CV.ee</a> Infotehnoloogia, loetava tekstiga kuulutused, märksõnad käsitsi kontrollimata. {e(S["puudub"])}')
+    # 2. Mida tööandjad nimetavad: Eesti IT-tööandjad ja maailma tehnoloogiafirmad, sama märksõnaloend
+    O = it_valdkond(A, "oskused")
+    eo = {o["nimi"]: o["tooandjaid"] for o in O["oskused"]}
+    eo.update({x["nimi"]: x["tooandjaid"] for x in T["susteemid"]})
+    eo["AI-agendid"] = next(x["tooandjaid"] for x in T["vahendid"] if x["nimi"] == "AI-agendid")
+    hk = {**H["oskused"], **H["susteemid"]}
+    rid = []
+    for nimi in sorted(NIMETAVAD, key=lambda x: (-hk[x], x)):
+        mm = hk[nimi] / N_hn * 100
+        if nimi in eo:
+            ee = eo[nimi] / O["tooandjaid"] * 100
+            ee_r = f'<span class="rada"><span class="tulp fk" style="width:{ee:.1f}%"></span></span><b>{pr(ee, 0)}%</b>'
+        else:  # koguja ei loe seda märksõna (nt vanem väljund): ei mõõdetud, mitte null
+            ee_r = '<span class="rada"></span><span>–</span>'
+        rid.append(f'<div class="lv"><p class="lv-n">{e(nimi.replace(" (AWS, Azure, GCP)", ""))}</p>'
+                   f'<div class="lv-r"><span>Eesti</span>{ee_r}</div>'
+                   f'<div class="lv-r"><span>Maailm</span><span class="rada"><span class="tulp" style="width:{mm:.1f}%"></span></span><span>{pr(mm, 0)}%</span></div></div>')
+    nimetavad = paneel("l-nimetavad", 7, "Mida tööandjad kuulutustes nimetavad", f"% tööandjatest; Eesti {O['tooandjaid']}, maailm {N_hn}",
+                       f'<div class="lvrd">{"".join(rid)}</div>',
+                       vastus=f"Sama märksõnaloend mõlemal. Eesti: CV.ee IT-kuulutused, {kp(K['oskused']['kuupaev'])}. Maailm: Hacker Newsi värbamislõim, "
+                              f"{_kuu_nimi(H['kuu'])}, peamiselt USA ja Euroopa idufirmad. Eesti valim on väike: üks tööandja on {pr(100 / O['tooandjaid'], 0)} protsendipunkti.",
+                       allikas=f'Allikad: <a href="{CV_IT}">CV.ee</a> Infotehnoloogia (nimega tööandjad, kelle kuulutust saab lugeda); '
+                               f'<a href="{e(H["url"])}">{e(H["allikas"])}</a>, loetud {kp(H["loetud"])}. Märksõnad, käsitsi kontrollimata.')
+    # 3. Käsurea agentide allalaadimised (npm, maailm)
+    L = tv.allalaadimised()
+    cr = []
+    kuu = None
+    for nimi in CLI:
+        t = L.get(nimi)
+        if not t or len(t["read"]) < 13:
+            raise AndmeViga(f"sisu/cli-allalaadimised.csv: tööriistal {nimi} on vähem kui 13 kuud")
+        kk, v = t["read"][-1]
+        kuu = kuu or kk
+        if kk != kuu:
+            raise AndmeViga(f"sisu/cli-allalaadimised.csv: tööriistade viimane kuu erineb ({nimi} {kk})")
+        v0 = dict(t["read"]).get(f"{int(kk[:4]) - 1}{kk[4:]}")
+        cr.append([e(nimi), f"<b>{pr(v / 1e6, 1)}</b>", pr(v0 / 1e6, 1) if v0 else "–"])
+    cr.sort(key=lambda r: -float(re.sub(r"<[^>]+>", "", r[1]).replace(",", ".")))
+    cli = paneel("l-cli", 5, "Käsurea agentide allalaadimised", f"npm, miljonit kuus",
+                 tabel(["Tööriist", _kuu_nimi(kuu), "aasta varem"], cr, pealdis="Käsurea agentide allalaadimised kuus, miljonites"),
+                 vastus="Allalaadimine ei ole kasutaja: arvu kasvatavad automaatsed uuendused ja testserverid ning tööriistu paigaldatakse ka ilma npm-ita. "
+                        "Vaata iga rea muutust, mitte ridade vahet.",
+                 allikas=f'Allikas: npm registri allalaadimised, laaditud {kp(L["Claude Code"]["laaditud"])}. '
+                         '<a href="too-toovahendid.html#kasurida">Kõik kuud →</a>')
+    # 4. Arendajate tööriistad tööl (maailm): ülejäänud read, mis pole numbrireas
+    tr = [[e(r["kys"]), f'<b>{e(r["sona"])}</b>', f'{e(r["arv"])} <small>{r["all"]}</small>', r.get("pilt", "")]
+          for r in read + [tv.kogemuse_rida(tv.kogemus(), U)] if r is not r_cc and r is not r_pr]
+    toolaud = paneel("l-tooriistad", 12, "Kuidas arendajad tööd teevad", "maailm",
+                     tabel(["Küsimus", "Vastus", "Number", ""], tr, numbrid=set(), pealdis="Arendajate tööriistad", tel="1:30%"),
+                     vastus="Iga rida on ühest uuringust ja oma skaalal; ridu omavahel ei liideta.",
+                     allikas=f'Allikad: {tv.JB}, {tv.SO}, {tv.GH}. Kõik andmed: <a href="too-toovahendid.html#maailm-tooriistad">Arendajad ja IT →</a>')
+    # 5. Mudelid tarkvaraülesannetes (METR)
     D = A.get("mudelite_voimekus")
     if not D:
         raise AndmeViga("Analüüsilaud vajab faili sisu/mudelite-voimekus.json")
-    K = md.kokkuvote(D)
-    (lai, _), (kits, _) = md.horisont_svg(K, 580, False), md.horisont_svg(K, 330, True)
-    metr = paneel("l-metr", 7, "Tarkvaraülesande pikkus, mida mudel lahendab", "METR, maailm", md._kaks(lai, kits),
-                  vastus=f"Ülesande pikkus, mille mudel lahendab pooltel kordadel, <b>kahekordistub umbes iga {pr(K['kuid'], 0)} kuu järel</b>. "
+    Km = md.kokkuvote(D)
+    (lai, _), (kits, _) = md.horisont_svg(Km, 1040, False), md.horisont_svg(Km, 330, True)
+    metr = paneel("l-metr", 12, "Tarkvaraülesande pikkus, mida mudel lahendab", "METR, maailm", md._kaks(lai, kits),
+                  vastus=f"Ülesande pikkus, mille mudel lahendab pooltel kordadel, <b>kahekordistub umbes iga {pr(Km['kuid'], 0)} kuu järel</b>. "
                          "Ülesanded on tarkvaraarenduse, masinõppe ja küberturbe tööd. Logaritmiline telg.",
                   allikas=md._viide(D["metr"], f'loetud {kp(D["metr"]["loetud"])}').removeprefix('<p class="allikas">').removesuffix("</p>")
                   + ' Test ei ütle, et mudel teeb ära tööpäeva jagu tööd. <a href="mudelid.html">Mudelid →</a>')
-    sisu = '<div class="lgrid">' + tooriistad + metr + hn + "</div>"
-    return sisu, [("l-tooriistad", "Tööriistad"), ("l-metr", "Mudelid"), ("l-hn", "Värbamine")]
+    # 6. Uusimad Eesti IT-kuulutused tööriistade märkidega
+    kk_ = sorted(T["kuulutused"], key=lambda k: k["avaldatud"], reverse=True)[:8]
+    kr = [[kp(k["avaldatud"]), e(k["tooandja"]), f'<a href="{e(k["url"])}">{e(k["pealkiri"])}</a>',
+           "".join(f'<span class="chip{" t" if m in atn.TOORIISTAD else ""}">{e(atn.margi_nimi(m))}</span>' for m in k["margid"])]
+          for k in kk_]
+    uusimad = paneel("l-kuulutused", 12, "Uusimad Eesti IT-kuulutused tööriistade ja agentidega", "CV.ee",
+                     tabel(["Kuup.", "Tööandja", "Ametikoht", "Märgid"], kr, numbrid=set(), pealdis="Uusimad IT-kuulutused", tel="2:40%"),
+                     allikas=f'Allikas: <a href="{CV_IT}">CV.ee</a> Infotehnoloogia, {kp(T["kuupaev"])}; teised portaalid ja LinkedIn pole sees. '
+                             'Kõik: <a href="too-toovahendid.html#kuulutused">Arendajad ja IT →</a>')
+    sisu = k + '<div class="lgrid">' + ryhmad + nimetavad + cli + toolaud + metr + uusimad + "</div>"
+    nav = [("l-ryhmad", "Tööriistad rühmiti"), ("l-nimetavad", "Mida nimetatakse"), ("l-cli", "Allalaadimised"),
+           ("l-tooriistad", "Arendajate töö"), ("l-metr", "Mudelid"), ("l-kuulutused", "Kuulutused")]
+    return sisu, nav
 
 
 # ---------------------------------------------------------------- Võrdlus
 
 def vordlus(A, vaated):
     """ELi riikide pingeread IT valdkonnas (Kadri 2.12.2026 10:54: „mulle meeldisid paljud euroopa riikide võrdluse visuaalid
-    ranking osas … tahaks neid tagasi“). Andmed: sisu/el-jarjestus.csv (lae_el_jarjestus.py, Eurostat, kõik ELi riigid)."""
+    ranking osas … tahaks neid tagasi“). Andmed: sisu/el-jarjestus.csv (lae_el_jarjestus.py, Eurostat, kõik ELi riigid).
+    Kadri 11:22: „see kus on need jooned näha eelmiste aastate tulemustega“: aastate joontega pingeread (bump) on ees ja täislaiuses;
+    ühe aasta näitajad (Eurostat küsis esimest korda) on punktiloendina allpool ja ütlevad, miks joont pole."""
     import csv
     from lehed_ulevaade import SISU, el_jarjestus, jarjestus
     el27 = set(A["el_riigid"])
@@ -317,19 +262,20 @@ def vordlus(A, vaated):
     if el is None or round(ee_j, 1) != round(ee, 1):
         raise AndmeViga(f"IT-spetsialistide tööl kasutus: el-jarjestus.csv {ee_j}, ryhmad.csv {ee}")
     koht = sorted(vv, key=lambda v: -v["vaartus"]).index(next(v for v in vv if v["geo"] == "EE")) + 1
-    tool = paneel("l-tool", 6, f"IT-spetsialistid tööl: Eesti {koht}. kohal ELis", f"{len(vv)} riiki, {ya}",
+    tool = paneel("l-tool", 12, f"IT-spetsialistid tööl: Eesti {koht}. kohal ELis", f"{len(vv)} riiki, {ya}",
                   jarjestus(vv, 100, el, f"EL {pr(el, 0)}%"),
-                  vastus=f"Tööl generatiivset tehisaru kasutanud IT-spetsialistid, % IT-spetsialistidest. Eesti <b>{pr(ee, 0)}%</b>, ELi keskmine {pr(el, 0)}%.",
+                  vastus=f"Tööl generatiivset tehisaru kasutanud IT-spetsialistid, % IT-spetsialistidest. Eesti <b>{pr(ee, 0)}%</b>, ELi keskmine {pr(el, 0)}%. "
+                         f"Eurostat küsis seda esimest korda {ya}. aastal, seega eelmiste aastate joont veel pole.",
                   allikas=f'Allikas: {a(EUROSTAT.format("isoc_ai_iaiu"), "Eurostat isoc_ai_iaiu")}, {ya}; sama küsimus kõigis riikides. '
                           "Märge u: väike valim, number on ebakindel. Uuemat ametirühmade numbrit pole.")
     # 2. IKT-spetsialistide osakaal hõivatutest: koha muutus aastate kaupa
-    j = el_jarjestus("ikt-spetsialistid", lai=(640, 130, 140), min_aastaid=2)
+    j = el_jarjestus("ikt-spetsialistid", lai=(1040, 150, 160), min_aastaid=2)
     if not j:
         raise AndmeViga("el-jarjestus.csv: ikt-spetsialistid puudub; käivita python3 sait/lae_el_jarjestus.py")
     g, k, aastad, tbl, uuendatud = j
     SE, SL = ikt_rida(A, "EE"), ikt_rida(A, EL)
     y1, y0 = aastad[-1], aastad[0]
-    ikt = paneel("l-ikt-el", 6, f"IKT-spetsialistid: Eesti {k[y1]}. kohal ELis", f"koht aastate kaupa, {y0}–{y1}",
+    ikt = paneel("l-ikt-el", 12, f"IKT-spetsialistid: Eesti {k[y1]}. kohal ELis", f"koht aastate kaupa, {y0}–{y1}",
                  f'<div class="el-bump yksi">{g}</div><details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>',
                  vastus=f"IKT-spetsialistid, % hõivatutest; 1. koht on suurim osakaal. {y1}: Eesti <b>{pr(SE[y1][0])}%</b>, EL {pr(SL[y1][0])}%; "
                         f"{y0}. aastal oli Eesti {k[y0]}. kohal. Klõpsa real, et see esile tõsta.",
@@ -338,8 +284,8 @@ def vordlus(A, vaated):
     uld, uld_nav = _uldised_pingeread(A)
     sisu = ('<p class="ala-mrk">Kõrvuti on ainult sama küsimuse ja sama aasta numbrid kõigist ELi riikidest. Eesti kuulutusi ja maailma '
             'arendajate küsitlusi ei võrrelda, sest need mõõdavad eri asja.</p>'
-            '<div class="lgrid">' + tool + ikt + "</div>" + uld)
-    return sisu, [("l-tool", "IT-spetsialistid tööl"), ("l-ikt-el", "IKT-spetsialistid")] + uld_nav
+            '<div class="lgrid">' + ikt + tool + "</div>" + uld)
+    return sisu, [("l-ikt-el", "IKT-spetsialistid"), ("l-tool", "IT-spetsialistid tööl")] + uld_nav
 
 
 def _uldised_pingeread(A):
@@ -370,28 +316,29 @@ def _uldised_pingeread(A):
     lopp = max(10 * -(-max(v["vaartus"] for v in vv) // 10), 50)
     inim = paneel("l-inimesed-el", 6, f"Inimesed: Eesti {koht}. kohal ELis", f"{len(vv)} riiki, {y}",
                   jarjestus(vv, lopp, eu, f"EL {pr(eu, 0)}%"),
-                  vastus=f"Generatiivset tehisaru kasutanud inimesed, % 16–74-aastastest. Eesti <b>{pr(andmed.leia(A, IN, 'EE', y)['vaartus'])}%</b>, ELi keskmine {pr(eu)}%.",
+                  vastus=f"Generatiivset tehisaru kasutanud inimesed, % 16–74-aastastest. Eesti <b>{pr(andmed.leia(A, IN, 'EE', y)['vaartus'])}%</b>, ELi keskmine {pr(eu)}%. "
+                         f"Eurostat küsis seda esimest korda {y}. aastal, seega eelmiste aastate joont veel pole.",
                   allikas=f'Allikas: {a("https://ec.europa.eu/eurostat/databrowser/view/isoc_ai_iaiu/default/table", "Eurostat isoc_ai_iaiu")}, {y}. '
                           + '<a href="kes-mida-teeb.html">Kes mida teeb? →</a>')
     # ettevõtted ja töötus: koht aastate kaupa
-    paneelid = [kohad, inim]
+    joonega = []
     for pid, nid, pealk, mis, all, link_ in (
             ("l-ettevotted-el", EB, "Ettevõtted", "Tehisaru kasutavad ettevõtted, % vähemalt 10 hõivatuga ettevõtetest; 1. koht on suurim osakaal.",
              ("isoc_eb_ai", "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table"), '<a href="ettevotted.html">Ettevõtted →</a>'),
             ("l-tootus-el", "tootuse-maar", "Töötus", "Töötuse määr, % tööjõust, 15–74-aastased; 1. koht on kõrgeim töötus. Järjestus ei ütle, kas põhjus on tehisaru.",
              ("une_rt_a", "https://ec.europa.eu/eurostat/databrowser/view/une_rt_a/default/table"), '<a href="too.html">Tööturg →</a>')):
-        j = el_jarjestus(nid, lai=(640, 130, 140), min_aastaid=2)
+        j = el_jarjestus(nid, lai=(1040, 150, 160), min_aastaid=2)
         if not j:
             raise AndmeViga(f"el-jarjestus.csv: {nid} puudub; käivita python3 sait/lae_el_jarjestus.py")
         g, k, aastad, tbl, uuendatud = j
         y0, y1 = aastad[0], aastad[-1]
         pealkiri = f"{pealk}: Eesti ELis {k[y1]}. kõrgeim" if nid == "tootuse-maar" else f"{pealk}: Eesti {k[y1]}. kohal ELis"
-        paneelid.append(paneel(pid, 6, pealkiri, f"koht aastate kaupa, {y0}–{y1}",
+        joonega.append(paneel(pid, 12, pealkiri, f"koht aastate kaupa, {y0}–{y1}",
                                f'<div class="el-bump yksi">{g}</div><details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>',
                                vastus=f"{mis} {y0}. aastal oli Eesti {k[y0]}. {'kõrgeim' if nid == 'tootuse-maar' else 'kohal'}. Klõpsa real, et see esile tõsta.",
                                allikas=f"Allikas: {a(all[1], 'Eurostat ' + all[0])}, uuendatud {kp(uuendatud)}. {link_}"))
     html = ('<p class="ala-mrk" id="l-uldised"><b>Kõik inimesed ja ettevõtted.</b> Samad ELi pingeread kogu Eesti kohta, mitte ainult IT; '
-            'need on ka teemalehtedel.</p><div class="lgrid">' + "".join(paneelid) + "</div>")
+            'need on ka teemalehtedel.</p><div class="lgrid">' + "".join(joonega) + inim + kohad + "</div>")
     return html, [("l-uldised", "Kõik inimesed ja ettevõtted")]
 
 
@@ -399,13 +346,13 @@ def _uldised_pingeread(A):
 
 def laud(A, vaade, vaated):
     from abi import taida
-    osad = {"eesti": eesti(A, vaated), "maailm": maailm(A, vaated), "vordlus": vordlus(A, vaated)}
+    osad = {"tooriistad": tooriistad(A, vaated), "vordlus": vordlus(A, vaated)}
     kyl = []
     for aid, nimi in ALAD:
         _, nav = osad[aid]
         kyl.append(f'<p class="kylg-ala" data-ala="{aid}"><a href="#{aid}">{nimi}</a></p>'
                    + "".join(f'<a href="#{i}" data-ala="{aid}">{e(t)}</a>' for i, t in nav))
-    nupud = "".join(f'<button type="button" data-ala="{aid}" aria-pressed="{"true" if aid == "eesti" else "false"}">{nimi}</button>'
+    nupud = "".join(f'<button type="button" data-ala="{aid}" aria-pressed="{"true" if aid == ALAD[0][0] else "false"}">{nimi}</button>'
                     for aid, nimi in ALAD)
     alad = "".join(f'<section class="ala" id="{aid}" data-ala="{aid}" aria-labelledby="h-{aid}"><h2 id="h-{aid}" class="ala-h">{nimi}</h2>{osad[aid][0]}</section>'
                    for aid, nimi in ALAD)
@@ -416,7 +363,7 @@ def laud(A, vaade, vaated):
     <p class="kylg-alt">Andmed uuenevad iga päev. {link(vaated, "kuidas", "Kuidas lugeda")}</p></nav>
   <div class="laud-p">
     <h1>{taida(vaade["h1"], A)}</h1>
-    <div class="laud-top"><p class="alam">Seis {kp(seis)}. Infotehnoloogia valdkonna numbrid: Eesti on ees, maailm ja võrdlus ELiga on eraldi vaates.</p>
+    <div class="laud-top"><p class="alam">Seis {kp(seis)}. Tööriistad: maailma number ja Eesti kuulutused on kõrvuti. ELi riikide pingeread on eraldi vaates.</p>
       <div class="lseg" role="group" aria-label="Vaade" hidden>{nupud}</div></div>
     {alad}
   </div>

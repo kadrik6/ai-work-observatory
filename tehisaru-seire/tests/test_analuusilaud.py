@@ -3,6 +3,8 @@
 09:45 „rakenda nüüd uus kujundus ja ülesehitus“ (laborivariant A ja analüüsilaud) ja 09:46 „seal peaks saama analüüsilaual
 valida nii eesti kui ka maailma vaadet ja ka neid võrrelda“. Võrdlus näitab ainult sama küsimuse ja sama aasta numbreid.
 Ring 13 (Kadri 2.12.2026 10:44): „analüüsilaual näita statistikat ainult infotehnoloogia valdkonna kohta“.
+Ring 14 (Kadri 11:15): „kasutab tehisaru on plönn … tahan tööriistu näha ja kui maailmas selle kohta info olemas siis näita kohe,
+eestit ja maailma pole siis eraldi vaja hoida“. 11:22: ELi pingeread aastate joontega.
 """
 import importlib.util
 import re
@@ -15,12 +17,17 @@ JUUR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(JUUR / "sait"))
 
 import andmekiht  # noqa: E402
+from html import escape as _esc  # noqa: E402
+
+
+def e_(x):
+    return _esc(x, quote=True)
 
 _spec = importlib.util.spec_from_file_location("sait_ehita_laud", JUUR / "sait" / "ehita.py")
 ehita = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ehita)
 
-ALAD = ("eesti", "maailm", "vordlus")
+ALAD = ("tooriistad", "vordlus")
 
 
 @pytest.fixture(scope="module")
@@ -46,15 +53,15 @@ def _tekst(h):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h))
 
 
-def test_kolm_vaadet_ja_valik_tootab_ka_ilma_skriptita(sait):
+def test_kaks_vaadet_ja_valik_tootab_ka_ilma_skriptita(sait):
     h = sait["analuusilaud.html"]
     m = _main(h)
     assert [x for x in re.findall(r'<section class="ala" id="([^"]+)"', m)] == list(ALAD)
-    # nupud on peidus, kuni skript need avab; ilma skriptita on kõik kolm vaadet üksteise all ja külgmenüü viib nendeni
+    # nupud on peidus, kuni skript need avab; ilma skriptita on mõlemad vaated üksteise all ja külgmenüü viib nendeni
     seg = re.search(r'<div class="lseg"[^>]*>', m).group(0)
     assert "hidden" in seg and 'role="group"' in seg
     assert re.findall(r'<button type="button" data-ala="(\w+)" aria-pressed="(true|false)"', m) == [
-        ("eesti", "true"), ("maailm", "false"), ("vordlus", "false")]
+        ("tooriistad", "true"), ("vordlus", "false")]
     kylg = re.search(r'<nav class="kylg".*?</nav>', m, re.S).group(0)
     for aid in ALAD:
         assert f'<a href="#{aid}">' in kylg
@@ -75,20 +82,32 @@ def test_paises_on_nupp_ja_jaluses_link(sait):
     assert '<a class="nupp" href="analuusilaud.html">Ava analüüsilaud</a>' in sait["index.html"]
 
 
-def test_eesti_vaade_on_eesti_numbrid(sait):
-    """Eesti ees (Kadri 30.11.2026): Eesti vaate nähtavates ridades ja pealkirjades ei ole teise riigi numbrit."""
-    ee = _ala(sait["analuusilaud.html"], "eesti")
-    kpi = re.search(r'<div class="lkpi">(.*?)</div></div><div class="lgrid">', ee, re.S).group(1)
+def test_tooriistade_vaade_maailm_ja_eesti_kohe_korvuti(sait):
+    """Ring 14: üks vaade. Iga tööriista real on maailma osakaal (Stack Overflow 2026) ja Eesti IT-tööandjate arv (CV.ee)
+    eri veerus; neid ei liideta. Kasutuse protsente (% inimestest, kes kasutavad tehisaru) laual ei ole."""
+    import oskused_maailm as om
+    tr = _ala(sait["analuusilaud.html"], "tooriistad")
+    assert set(re.findall(r'<section class="lp[^"]*" id="([^"]+)"', tr)) == {
+        "l-ryhmad", "l-nimetavad", "l-cli", "l-tooriistad", "l-metr", "l-kuulutused"}
+    kpi = re.search(r'<div class="lkpi">(.*?)</div></div><div class="lgrid">', tr, re.S).group(1)
     assert kpi.count('<p class="n">') == 4 and kpi.count("class=fk") == 1
-    for h3 in re.findall(r"<h3[^>]*>(.*?)</h3>", ee, re.S):
-        assert not re.search(r"\b(EL|Soome|Läti|Leedu|Saksamaa|USA)\b", _tekst(h3)), h3
-
-
-def test_maailma_vaade_utleb_et_on_maailm(sait):
-    mm = _ala(sait["analuusilaud.html"], "maailm")
-    assert {"l-tooriistad", "l-metr", "l-hn"} == set(re.findall(r'<section class="lp[^"]*" id="([^"]+)"', mm))
-    assert "METR" in mm and "Hacker News" in mm and "tarkvaraarenduse" in mm
-    assert "Artificial Analysis" not in _tekst(mm).replace("artificialanalysis", "")  # kasutustingimused: numbreid ei näita
+    ry = tr.split('id="l-ryhmad"')[1].split("</section>")[0]
+    S = om.so()
+    for g in S["ryhmad"]:
+        assert e_(g["ryhm"]) in ry, g["ryhm"]
+        for nimi, _ in g["top"]:
+            assert f'<span class="n">{e_(nimi)}</span>' in ry, nimi
+    # iga rida: nimi, maailma tulp või kriipsjoon, maailma %, Eesti arv
+    for r in re.findall(r'<div class="tr-r">(.*?)</div>', ry):
+        assert r.count('class="rada') == 1 and '<span class="v">' in r and '<span class="ee">' in r, r
+    assert ry.count('class="tulp fk"') == 1  # üks fookus
+    assert "Ridu ega veerge ei liideta" in ry
+    nm = tr.split('id="l-nimetavad"')[1].split("</section>")[0]
+    assert nm.count("<span>Eesti</span>") == nm.count("<span>Maailm</span>") > 5
+    t = _tekst(_main(sait["analuusilaud.html"]))
+    assert "kasutab tehisaru" not in t.lower()
+    assert "METR" in tr and "Hacker News" in tr and "tarkvaraarenduse" in tr
+    assert "Artificial Analysis" not in _tekst(tr).replace("artificialanalysis", "")  # kasutustingimused: numbreid ei näita
 
 
 def test_vordlus_on_ainult_sama_kusimus_ja_sama_aasta(sait):
@@ -101,6 +120,14 @@ def test_vordlus_on_ainult_sama_kusimus_ja_sama_aasta(sait):
     assert "Hacker News" not in v
     # ELi pingeread (Kadri 2.12.2026 10:54 „euroopa riikide võrdluse visuaalid ranking osas … tahaks neid tagasi“):
     # kõik 27 riiki samast Eurostati tabelist ja samast aastast, Eesti koht pealkirjas klapib järjestusega
+    # Kadri 11:22 „see kus on need jooned näha eelmiste aastate tulemustega“: aastate joontega pingeread on ees
+    paneelid = re.findall(r'<section class="lp[^"]*" id="([^"]+)"', v)
+    assert paneelid[0] == "l-ikt-el"
+    for pid in ("l-ikt-el", "l-ettevotted-el", "l-tootus-el"):
+        p = v.split(f'id="{pid}"')[1].split("</section>")[0]
+        assert 'class="el-bump yksi"' in p and "koht aastate kaupa" in p, pid
+    for pid in ("l-tool", "l-inimesed-el"):  # ainult üks aasta: ütleb, miks joont pole
+        assert "eelmiste aastate joont veel pole" in v.split(f'id="{pid}"')[1].split("</section>")[0], pid
     tool = v.split('id="l-tool"')[1].split("</section>")[0]
     riigid = re.findall(r'<div class="jrj-r( fookus)?" role="listitem" data-n="[^"]+"><span class="n">(\d+)\. ([^<]+)', tool)
     assert len(riigid) == 27 and [int(n) for _, n, _ in riigid] == list(range(1, 28))
@@ -134,24 +161,16 @@ def test_laual_on_ainult_it_valdkond(sait):
     assert "Kõik inimesed ja ettevõtted." in uld.split("</p>")[0]
     assert set(re.findall(r'<section class="lp[^"]*" id="([^"]+)"', uld)) == {"l-kohad", "l-inimesed-el", "l-ettevotted-el", "l-tootus-el"}
     paneelid = re.findall(r'<section class="lp[^"]*" id="([^"]+)"', m)
-    assert set(paneelid) == {"l-mainib", "l-oskused", "l-kuulutused", "l-margid", "l-ruhmad", "l-ikt", "l-koond",
-                             "l-tooriistad", "l-metr", "l-hn", "l-tool", "l-ikt-el"}
+    assert set(paneelid) == {"l-ryhmad", "l-nimetavad", "l-cli", "l-tooriistad", "l-metr", "l-kuulutused", "l-tool", "l-ikt-el"}
     for vana in ("l-vanused", "l-tooturg", "l-hanked", "l-kohad", "l-tootus", "l-epoch", "koondajad", "muutus", "teemad",
-                 "ajalugu", "puudutab", "l-lisa"):
+                 "ajalugu", "puudutab", "l-lisa", "l-mainib", "l-koond", "l-hn"):
         assert f'id="{vana}"' not in m, vana
     t = _tekst(m)
     assert "16–74" not in t and "Töötus" not in t and "riigihank" not in t.lower()
-    # Eesti vaate CV.ee numbrid on valdkonna „Infotehnoloogia“ omad
-    ee = _ala(h, "eesti")
-    for pid in ("l-mainib", "l-oskused", "l-kuulutused", "l-ruhmad"):
-        assert "Infotehnoloogia" in ee.split(f'id="{pid}"')[1].split("</section>")[0], pid
-    # koondamisteated: ainult info ja side (EMTAK J)
-    import analuusilaud as L
-    KJ = L.it_koondamised(andmekiht.lae())
-    koond = ee.split('id="l-koond"')[1].split("</section>")[0]
-    assert koond.count("<tr>") == len(KJ) + 1
-    for j in KJ:
-        assert j["ettevote"].split(" (")[0] in _tekst(koond)
+    # Eesti CV.ee numbrid on valdkonna „Infotehnoloogia“ omad
+    tr = _ala(h, "tooriistad")
+    for pid in ("l-ryhmad", "l-nimetavad", "l-kuulutused"):
+        assert "Infotehnoloogia" in tr.split(f'id="{pid}"')[1].split("</section>")[0], pid
     # üldised plokid on uudiste lehel, ameti otsing ainult lehel „Minu amet“
     u = sait["uudised.html"]
     assert all(f'id="{x}"' in u for x in ("muutus", "teemad", "ajalugu"))
