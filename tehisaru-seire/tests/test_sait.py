@@ -1569,7 +1569,9 @@ def test_avalehe_pilt_on_lehe_taust(sait):
     kujundus ja ülesehitus“): sama pilt on pealkirja all täislaiuses hall riba; tumedas teemas tume pilt. Pilt on kaunistus:
     tühi alt ja aria-hidden. Vana taustapilt avalehel ja alamlehtede päises on välja lülitatud.
     2.12.2026 10:31 (Kadri laborivalik „kasuta täpselt neid seadistusi“): foto „Männid rannal“ on hall kahvatu taust
-    pealkirja taga (nähtavus 30%), alt hajub lehe taustaks; sama pilt mõlemas teemas."""
+    pealkirja taga (nähtavus 30%), alt hajub lehe taustaks; sama pilt mõlemas teemas.
+    2.12.2026 12:45 (Kadri „Pilt on endiselt teine kui tahtsin“, rannapilt): pilt on laborifoto „Rand“ (Pirita rand ja
+    Tallinna siluett), mitte „Männid rannal“."""
     css = (Path(__file__).resolve().parent.parent / "sait" / "stiil.css").read_text(encoding="utf-8")
     tok = (Path(__file__).resolve().parent.parent / "sait" / "tokenid.css").read_text(encoding="utf-8")
     h = sait["index.html"]
@@ -1581,6 +1583,10 @@ def test_avalehe_pilt_on_lehe_taust(sait):
     from PIL import Image
     pilt = Image.open(Path(__file__).resolve().parent.parent / "sait" / "pilt" / "avaleht.jpg")
     assert not pilt.getexif() and pilt.mode == "L"  # isiklik foto: asukoha- ja kaameraandmeid pole, juba hall
+    import hashlib
+    for nimi in ("avaleht.jpg", "avaleht-tume.jpg"):  # laborifoto „Rand“, 1680 × 700, hall
+        b = (Path(__file__).resolve().parent.parent / "sait" / "pilt" / nimi).read_bytes()
+        assert hashlib.sha256(b).hexdigest().startswith("c517037251b26c3a"), nimi
     # Kadri 2.12.2026 12:15 „Taustaks peaks olema rannapilt“: alamlehtede päis ja analüüsilaud on jälle pildiga
     assert "html[data-t] main > .pea::before, html[data-t] .pea-rahu.pilt::before { content: none;" not in css
     assert all("pea-rahu pilt" not in sait[f] for f in ("index.html", "too.html"))
