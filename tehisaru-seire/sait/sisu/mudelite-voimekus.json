@@ -130,7 +130,7 @@
   "andmed": "https://epoch.ai/data/eci_scores.csv",
   "litsents": "CC BY",
   "litsentsi_url": "https://creativecommons.org/licenses/by/4.0/",
-  "loetud": "2026-12-01",
+  "loetud": "2026-12-02",
   "rekordid": [
    {
     "nimi": "LLaMA-65B",
@@ -317,7 +317,89 @@
     "arendaja": "Anthropic"
    }
   ],
-  "mudeleid": 263
+  "mudeleid": 263,
+  "korgeimad": [
+   {
+    "nimi": "Claude Fable 5.2",
+    "ilmus": "2026-11-09",
+    "eci": 173.16,
+    "alumine": 169.73,
+    "ulemine": 176.88,
+    "arendaja": "Anthropic"
+   },
+   {
+    "nimi": "Gemini 4 Neon",
+    "ilmus": "2026-11-18",
+    "eci": 171.79,
+    "alumine": 168.42,
+    "ulemine": 175.65,
+    "arendaja": "Google DeepMind"
+   },
+   {
+    "nimi": "GPT-6.2 Astra",
+    "ilmus": "2026-11-17",
+    "eci": 171.64,
+    "alumine": 168.26,
+    "ulemine": 175.45,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "Gemini 4 Carbon",
+    "ilmus": "2026-11-10",
+    "eci": 169.1,
+    "alumine": 166.14,
+    "ulemine": 172.48,
+    "arendaja": "Google DeepMind"
+   },
+   {
+    "nimi": "GPT-6 Astra",
+    "ilmus": "2026-09-03",
+    "eci": 169.09,
+    "alumine": 166.22,
+    "ulemine": 172.36,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "Claude Opus 5.5",
+    "ilmus": "2026-09-22",
+    "eci": 168.51,
+    "alumine": 165.72,
+    "ulemine": 171.64,
+    "arendaja": "Anthropic"
+   },
+   {
+    "nimi": "GPT-6.1 Sol",
+    "ilmus": "2026-09-29",
+    "eci": 168.49,
+    "alumine": 165.62,
+    "ulemine": 171.66,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "GPT-6.1 Terra",
+    "ilmus": "2026-10-26",
+    "eci": 167.35,
+    "alumine": 164.52,
+    "ulemine": 170.48,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "Claude Fable 5.1",
+    "ilmus": "2026-09-01",
+    "eci": 166.94,
+    "alumine": 164.28,
+    "ulemine": 169.86,
+    "arendaja": "Anthropic"
+   },
+   {
+    "nimi": "Gemini 4 Hydrogen",
+    "ilmus": "2026-11-12",
+    "eci": 166.53,
+    "alumine": 163.74,
+    "ulemine": 169.59,
+    "arendaja": "Google DeepMind"
+   }
+  ]
  },
  "hinnavordlus": {
   "nimi": "Artificial Analysis",
