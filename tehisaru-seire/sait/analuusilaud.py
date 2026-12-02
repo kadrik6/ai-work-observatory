@@ -209,7 +209,7 @@ def tooriistad(A, vaated):
     tr = [[e(r["kys"]), f'<b>{e(r["sona"])}</b>', f'{e(r["arv"])} <small>{r["all"]}</small>', r.get("pilt", "")]
           for r in read + [tv.kogemuse_rida(tv.kogemus(), U)] if r is not r_cc and r is not r_pr]
     toolaud = paneel("l-tooriistad", 12, "Kuidas arendajad tööd teevad", "maailm",
-                     tabel(["Küsimus", "Vastus", "Number", ""], tr, numbrid=set(), pealdis="Arendajate tööriistad", tel="1:30%"),
+                     tabel(["Küsimus", "Vastus", "Number", ""], tr, numbrid=set(), pealdis="Arendajate tööriistad", tel="1:34% 2:28% -4"),
                      vastus="Iga rida on ühest uuringust ja oma skaalal; ridu omavahel ei liideta.",
                      allikas=f'Allikad: {tv.JB}, {tv.SO}, {tv.GH}. Kõik andmed: <a href="too-toovahendid.html#maailm-tooriistad">Arendajad ja IT →</a>')
     # 5. Mudelid tarkvaraülesannetes (METR)

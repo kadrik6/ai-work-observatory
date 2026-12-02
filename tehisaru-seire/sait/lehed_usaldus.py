@@ -483,7 +483,7 @@ def saidist(A, vaade, vaated):
     <h2 id="h-teemad">Saidil on <b>{ARVSONAD.get(len(teemad), len(teemad))} vaadet</b>; iga vaade vastab ühele küsimusele</h2>
     <p class="alam">Pealkiri on sama, mis teema lehel, ja selle numbrid tulevad andmetest.</p>
   </header>
-  {tabel(["Teema", "Küsimus", "Vastus praegu"], t_read, numbrid=[], piir=True, pealdis="Saidi teemad")}
+  {tabel(["Teema", "Küsimus", "Vastus praegu"], t_read, numbrid=[], piir=True, pealdis="Saidi teemad", tel="1:24% 2:36%")}
 </section>
 <section class="jaotis" id="sisuliigid" aria-labelledby="h-sisuliigid">
   <header><h2 id="h-sisuliigid">Sisu on kahte liiki ja <b>neid ei segata ühele graafikule</b></h2></header>
