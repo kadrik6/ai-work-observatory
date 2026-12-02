@@ -401,6 +401,18 @@
       "osad": "Tööriistad: iga tööriista juures maailma kasutus (Stack Overflow 2026) ja Eesti IT-tööandjate arv (CV.ee), märksõnad Eesti ja maailma kuulutustes, käsurea agentide allalaadimised, arendajate töö, METR, uusimad kuulutused; ELi pingeread: aastate joontega pingeread ees (IKT-spetsialistid, ettevõtted, töötus), ühe aasta näitajad punktiloendina"
     },
     {
+      "id": "ettevotluslaud",
+      "fail": "ettevotluslaud.html",
+      "menuu": null,
+      "koht": "analüüsilaua kõrval (laudade vahetaja), lehelt „Oma ettevõte“",
+      "vanem": "avaleht",
+      "kusimused": "K11",
+      "olek": "valmis",
+      "kusimus": "Kas oma ettevõte on Eestis praegu reaalne suund ja kes seda teevad?",
+      "h1": "Ettevõtluse laud",
+      "osad": "Eesti: uued ettevõtted ja e-residentide osa, millisel alal registreerimine kasvab, kes alustab (palgatöötajateta ettevõtjad, mikroettevõtted, palgatöö kõrvalt ettevõtjad), Eesti osanikega ettevõtted, e-residentide ettevõtted, kuupäevaga teated; Võrdlus ELiga: mikroettevõtete osa hõivest ja palgatöötajateta ettevõtjad aastate joontega pingeridades"
+    },
+    {
       "id": "saidist",
       "fail": "saidist.html",
       "menuu": null,

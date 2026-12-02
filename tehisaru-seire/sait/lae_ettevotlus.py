@@ -8,7 +8,7 @@ Kirjutab sisu/ettevotlus.json:
   sbs     Eurostat sbs_sc_ovw: hõivatud ettevõtte suurusklassi järgi (EE, EL, FI, LV, LT)
   teine   Eurostat lfsa_e2gps ja lfsa_egaps: palgatöötajad, kelle teine töö on ettevõtja, tuhat, ja kõik hõivatud
   er033   Statistikaamet ER033: registreeritud uued ettevõtted kvartalis (kokku, info ja side, programmeerimine)
-  tks05   Statistikaamet TKS05: aasta jooksul asutatud Eesti osanikega ettevõtted
+  tks05   Statistikaamet TKS05: aasta jooksul asutatud Eesti osanikega ettevõtted ja naiste osalusega ettevõtete osa, %
   esgan2  Eurostat lfsa_esgan2: ettevõtjad tegevusala järgi, tuhat
 Iga tabeli juures on allika uuendamise kuupäev. ER034/ER061U sünde ei kasutata (2021. aasta metoodika murrang).
 Käivita: python3 sait/lae_ettevotlus.py   (andmed.stat.ee ja ec.europa.eu on lubatud võrgus)
@@ -107,8 +107,11 @@ def lae():
                   "kvartalid": {k: q[k] for k in sorted(q)}}
 
     r, u = sa("sotsiaalelu/tooelukvaliteet/sooline-vordsus/TKS05.PX", {"Aasta": "*", "Asutaja/Sugu": ["1"], "Näitaja": ["1"]})
+    # Ring 19 (ettevõtluse töölaud): naiste enamusosalusega ettevõtete osa (Asutaja/Sugu 3 = „Naised“, Näitaja 2 = osatähtsus, %)
+    rn, _ = sa("sotsiaalelu/tooelukvaliteet/sooline-vordsus/TKS05.PX", {"Aasta": "*", "Asutaja/Sugu": ["3"], "Näitaja": ["2"]})
     T["tks05"] = {"uuendatud": u, "url": "https://andmed.stat.ee/et/stat/sotsiaalelu__tooelukvaliteet__sooline-vordsus/TKS05.PX",
-                  "aastad": {x["Aasta"]: x["v"] for x in sorted(r, key=lambda x: x["Aasta"])}}
+                  "aastad": {x["Aasta"]: x["v"] for x in sorted(r, key=lambda x: x["Aasta"])},
+                  "naised_pc": {x["Aasta"]: x["v"] for x in sorted(rn, key=lambda x: x["Aasta"])}}
 
     r, u = es("lfsa_esgan2?geo=EE&sex=T&age=Y15-74&wstatus=SELF&format=JSON&lang=EN&sinceTimePeriod=2015")
     g = {}
@@ -129,6 +132,8 @@ def kontroll(T):
         raise ValueError("TT2170: kvartalirida on lühike")
     if "EE" not in T["sbs"]["riigid"] or "EU27_2020" not in T["sbs"]["riigid"]:
         raise ValueError("sbs_sc_ovw: Eesti või EL puudub")
+    if set(T["tks05"]["naised_pc"]) != set(T["tks05"]["aastad"]) or not all(0 < v < 100 for v in T["tks05"]["naised_pc"].values()):
+        raise ValueError("TKS05: naiste osa aastad ei klapi arvudega või osa ei ole 0–100%")
 
 
 if __name__ == "__main__":

@@ -63,7 +63,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tehisaru-seire/andmed tehisaru-seire/kaardid tehisaru-seire/kataloog/vaatlused-valis.csv \
                   tehisaru-seire/kataloog/valis-olek.csv tehisaru-seire/sait/sisu/vabad-ametikohad.csv \
-                  tehisaru-seire/sait/sisu/vabad-jarjestus.csv tehisaru-seire/sait/sisu/el-jarjestus.csv \
+                  tehisaru-seire/sait/sisu/vabad-jarjestus.csv tehisaru-seire/sait/sisu/el-jarjestus.csv tehisaru-seire/sait/sisu/el-keskmised.json \
                   tehisaru-seire/sait/sisu/oecd-valvur.json tehisaru-seire/sait/sisu/eurostat-tootus-kuud.csv \
                   tehisaru-seire/sait/sisu/ee-hoive-pearyhm-kvartal.csv \
                   tehisaru-seire/sait/sisu/ryhmad.csv \

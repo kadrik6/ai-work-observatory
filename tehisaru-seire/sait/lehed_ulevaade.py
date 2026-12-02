@@ -810,8 +810,10 @@ def el_jarjestus(naitaja, fookus="EE", kahanevalt=True, koht_praegu=None, aasta_
                         f"registris {koht_praegu}; käivita python3 sait/lae_el_jarjestus.py")
     jarjest = sorted(koht, key=lambda g: koht[g].get(aastad[-1], 99))
     nimed = {g: riik(g) for g in jarjest}
+    # Ring 19: kui Eesti on viimasel aastal esikümnest väljas, avaneb vaade „kõik“, et fookusjoon oleks kohe näha
+    vaike = 10 if koht[fookus].get(aastad[-1], 99) <= 10 else len(jarjest)
     g = jarjestuse_muutus({nimed[x]: koht[x] for x in jarjest}, aastad, nimed[fookus], None, piirid=(10,),  # Kadri 8.11.2026: ainult Top 10 ja kõik
-                          silt=R[0]["kirjeldus"], lai=lai, kitsas=(358, 24, 130))
+                          silt=R[0]["kirjeldus"], lai=lai, kitsas=(358, 24, 130), vaikimisi=vaike)
     from komponendid import tabel
     tbl = tabel(["Riik"] + [str(a) for a in aastad],
                 [[e(nimed[x])] + [f"{pr(v[x][a])} ({koht[x][a]}.)" if a in v[x] else "–" for a in aastad] for x in jarjest],

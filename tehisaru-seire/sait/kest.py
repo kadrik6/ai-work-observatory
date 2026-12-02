@@ -66,9 +66,9 @@ TEEMA_JS = ("<script>(function(){var t=null;try{t=localStorage.getItem('seire-te
             "document.documentElement.setAttribute('data-t','1')})()</script>")
 
 
-NIMED = {"laud": "Analüüsilaud", "saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart", "lahknevused": "Lahknevused ja värskus"}
+NIMED = {"laud": "Analüüsilaud", "ettevotluslaud": "Ettevõtluse laud", "saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart", "lahknevused": "Lahknevused ja värskus"}
 # Jaluse lehtede järjekord (uus ülesehitus 30.11.2026): lugemisjuhis enne, saidi enda kirjeldus viimasena
-JALUSE_JARJEKORD = ["kuidas-lugeda.html", "analuusilaud.html", "lahknevused.html", "too-kirjandus.html", "saidikaart.html", "saidist.html"]
+JALUSE_JARJEKORD = ["kuidas-lugeda.html", "analuusilaud.html", "ettevotluslaud.html", "lahknevused.html", "too-kirjandus.html", "saidikaart.html", "saidist.html"]
 
 
 def _on_real(s, fail):

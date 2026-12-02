@@ -144,10 +144,9 @@ def _vordlus(sisu):
     return f'<details class="ev-vrd"><summary>Võrdlus ELiga</summary>{sisu}</details>'
 
 
-def plokk(A=None):
-    """Kolm joonist (katselehe variant C, ring 6): üksi töötavad ettevõtjad, mikroettevõtted, palgatöö kõrvalt ettevõtjad.
-    Registreerimiste joonis on jaotises „vaide“ (eresidendid.py), et sama arv ei oleks lehel kaks korda."""
-    T = lae()
+def osad(T):
+    """Kolme joonise tükid (pealkiri, joonis, märkus, võrdlusplokk, allikas), mida kasutavad leht „Oma ettevõte“ ja
+    ettevõtluse töölaud (ring 19), et sama number oleks mõlemal sama lausega."""
     D = andmed(T)
     tt, a0, a1 = D["tt"], D["a0"], D["a1"]
     n0, n1 = tt[a0]["SELF_NS_nr"] * 1000, tt[a1]["SELF_NS_nr"] * 1000
@@ -184,33 +183,52 @@ def plokk(A=None):
     v3 = _vordlus(f'<p class="ps">Palgatöötajad, kelle teine töö on ettevõtja, % hõivatutest: ELis {pr(D["el_osa"][t1])}% ({t1}), '
                   f'{a0}. aastal {pr(D["el_osa"][a0])}%.</p>' + joon([("Eesti", D["ee_osa"], True), ("EL", D["el_osa"], False)])) if a0 in D["el_osa"] else ""
 
-    h2 = (f'<span class="kys">Kes alustab oma ettevõtlusega?</span> <b>Üksi töötavaid ettevõtjaid on {_arvt(n1)} ehk {pr(D["yksi"][a1])}% hõivatutest; '
-          f'{a0}. aastal oli neid {_arvt(n0)} ({pr(D["yksi"][a0])}%)</b> ¦ {a1}. aasta keskmine. Hõive kasvab kuni üheksa töötajaga ettevõtetes '
+    tv1 = (f'Kuni 9 töötajaga ettevõtetes töötab {pr(osa("EE", s1))}% hõivatutest ({s1}); hõive kasv {s0}–{s1} tuli peaaegu täielikult '
+           f'neist ({_arvt(D["d_mikro"])} inimest {_arvt(D["d_koik"])}-st)')
+    tv3 = f'Palgatöö kõrvalt on ettevõtja {_arvt(tv["EE_sal_self"] * 1000)} inimest ehk {pr(D["ee_osa"][t1])}% hõivatutest ({t1}); {a0}. aastal {_arvt(te[a0]["EE_sal_self"] * 1000)}'
+    konto = (f'Lisaks kasutas ettevõtluskontot {ETTEVOTLUSKONTO["seis"]} seisuga {_arvt(ETTEVOTLUSKONTO["arv"])} inimest, neist {ETTEVOTLUSKONTO["noori"]} '
+             f'olid 21–30-aastased (<a href="{ETTEVOTLUSKONTO["url"]}">Maksu- ja Tolliamet</a>). Need kaks arvu kattuvad osaliselt.')
+    return {"D": D, "n0": n0, "n1": n1, "gt1": gt1, "m1": m1, "g1": g1, "a1": allikarida(a1_allikas),
+            "gt2": tv1, "g2": g2, "v2": v2,
+            "a2": allikarida([("Eurostat sbs_sc_ovw", T["sbs"]["url"], f"tööstus, ehitus ja teenused, v.a avalik haldus; uuendatud {kp(T['sbs']['uuendatud'])}")]),
+            "gt3": tv3, "g3": g3, "v3": v3, "konto": konto,
+            "a3": allikarida([("Eurostat lfsa_e2gps", T["teine"]["url"], f"palgatöötajad, kelle teine töö on ettevõtja; uuendatud {kp(T['teine']['uuendatud'])}")])}
+
+
+def plokk(A=None):
+    """Kolm joonist (katselehe variant C, ring 6): üksi töötavad ettevõtjad, mikroettevõtted, palgatöö kõrvalt ettevõtjad.
+    Registreerimiste joonis on jaotises „vaide“ (eresidendid.py), et sama arv ei oleks lehel kaks korda."""
+    T = lae()
+    O = osad(T)
+    D, a0, a1 = O["D"], O["D"]["a0"], O["D"]["a1"]
+    h2 = (f'<span class="kys">Kes alustab oma ettevõtlusega?</span> <b>Üksi töötavaid ettevõtjaid on {_arvt(O["n1"])} ehk {pr(D["yksi"][a1])}% hõivatutest; '
+          f'{a0}. aastal oli neid {_arvt(O["n0"])} ({pr(D["yksi"][a0])}%)</b> ¦ {a1}. aasta keskmine. Hõive kasvab kuni üheksa töötajaga ettevõtetes '
           f'ja palgatöö kõrvalt tegutseb ettevõtjana rohkem inimesi kui {a0}. aastal.')
     return f"""
 <section class="pn sp12 ev" id="ettevotlus" aria-labelledby="h-ettevotlus">
   <div class="pn-h"><h2 id="h-ettevotlus">{h2}</h2></div>
   <div class="g12 ev-ruut">
-    <figure class="pn sp4"><h3 class="gt">{gt1}</h3>
+    <figure class="pn sp4"><h3 class="gt">{O["gt1"]}</h3>
       <p class="ps">Palgatöötajateta ettevõtjad ja teisi palkavad ettevõtjad, % hõivatutest</p>
-      {g1}
-      <p class="ps">{m1}</p>
-      {allikarida(a1_allikas)}
+      {O["g1"]}
+      <p class="ps">{O["m1"]}</p>
+      {O["a1"]}
     </figure>
-    <figure class="pn sp4"><h3 class="gt">Kuni 9 töötajaga ettevõtetes töötab {pr(osa("EE", s1))}% hõivatutest ({s1}); hõive kasv {s0}–{s1} tuli peaaegu täielikult neist ({_arvt(D["d_mikro"])} inimest {_arvt(D["d_koik"])}-st)</h3>
+    <figure class="pn sp4"><h3 class="gt">{O["gt2"]}</h3>
       <p class="ps">Kui suur osa hõivatutest töötab kuni 9 inimesega ettevõttes, %</p>
-      {g2}
-      {v2}
-      {allikarida([("Eurostat sbs_sc_ovw", T["sbs"]["url"], f"tööstus, ehitus ja teenused, v.a avalik haldus; uuendatud {kp(T['sbs']['uuendatud'])}")])}
+      {O["g2"]}
+      {O["v2"]}
+      {O["a2"]}
     </figure>
-    <figure class="pn sp4"><h3 class="gt">Palgatöö kõrvalt on ettevõtja {_arvt(tv["EE_sal_self"] * 1000)} inimest ehk {pr(D["ee_osa"][t1])}% hõivatutest ({t1}); {a0}. aastal {_arvt(te[a0]["EE_sal_self"] * 1000)}</h3>
+    <figure class="pn sp4"><h3 class="gt">{O["gt3"]}</h3>
       <p class="ps">Palgatöötajad, kelle teine töö on ettevõtja, % hõivatutest</p>
-      {g3}
-      {v3}
-      <p class="ps">Lisaks kasutas ettevõtluskontot {ETTEVOTLUSKONTO["seis"]} seisuga {_arvt(ETTEVOTLUSKONTO["arv"])} inimest, neist {ETTEVOTLUSKONTO["noori"]} olid 21–30-aastased (<a href="{ETTEVOTLUSKONTO["url"]}">Maksu- ja Tolliamet</a>). Need kaks arvu kattuvad osaliselt.</p>
-      {allikarida([("Eurostat lfsa_e2gps", T["teine"]["url"], f"palgatöötajad, kelle teine töö on ettevõtja; uuendatud {kp(T['teine']['uuendatud'])}")])}
+      {O["g3"]}
+      {O["v3"]}
+      <p class="ps">{O["konto"]}</p>
+      {O["a3"]}
     </figure>
   </div>
+  <p class="ps"><a href="ettevotluslaud.html">Kõik ettevõtluse numbrid ja ELi pingeread ühes vaates: ettevõtluse laud →</a></p>
   {uksikasjad(T, D)}
 </section>"""
 
