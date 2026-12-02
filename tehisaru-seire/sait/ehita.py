@@ -273,7 +273,7 @@ def ehita(valjund=VALJUND, A=None):
             raise EhitusViga(f"Vaade {v['id']} on „valmis“, aga sellel pole ehitajat (lehed.EHITAJAD)")
         if v.get("plokid_lehele"):  # ehitaja täitis ploklao (abi.jaga); lehte ei kirjutata
             continue
-        nimi = v["menuu"] or {"avaleht": "Avaleht", "laud": "Analüüsilaud", "saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart", "lahknevused": "Lahknevused ja värskus"}[v["id"]]
+        nimi = v["menuu"] or {"avaleht": "Avaleht", "laud": "Analüüsilaud", "ettevotluslaud": "Ettevõtluse laud", "saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart", "lahknevused": "Lahknevused ja värskus"}[v["id"]]
         pealkiri_ = "SEIRE · Tehisaru seire" if v["id"] == "avaleht" else f"{nimi} · Tehisaru seire"  # artefakti nimi „ID · Nimi“
         if getattr(sisu, "lehed", None):  # teema on jagatud alamlehtedeks
             nimed = {s["fail"]: s["nimi"] for s in v["alamlehed"]}

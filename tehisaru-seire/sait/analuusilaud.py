@@ -453,6 +453,7 @@ def _uldised_pingeread(A):
 
 def laud(A, vaade, vaated):
     from abi import taida
+    from ettevotluslaud import vahetus
     osad = {"tooriistad": tooriistad(A, vaated), "vordlus": vordlus(A, vaated)}
     kyl = []
     for aid, nimi in ALAD:
@@ -470,6 +471,7 @@ def laud(A, vaade, vaated):
     <p class="kylg-alt">Andmed uuenevad iga päev. {link(vaated, "kuidas", "Kuidas lugeda")}</p></nav>
   <div class="laud-p">
     <h1>{taida(vaade["h1"], A)}</h1>
+    {vahetus("analuusilaud.html")}
     <div class="laud-top"><p class="alam">Seis {kp(seis)}. Tööriistad: maailma number ja Eesti kuulutused on kõrvuti. ELi riikide pingeread on eraldi vaates.</p>
       <div class="lseg" role="group" aria-label="Vaade" hidden>{nupud}</div></div>
     {alad}
