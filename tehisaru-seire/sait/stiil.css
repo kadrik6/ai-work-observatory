@@ -2525,7 +2525,7 @@ html[data-t] .laud-p h1 { font-size: 26px; margin-top: 6px; }
 html[data-t] .ala-h { font-size: 20px; margin: 0 0 12px; }
 .ala-mrk { font-size: 13px; color: var(--ink-2); margin: -4px 0 14px !important; max-width: 90ch; }
 .lgrid + .ala-mrk { margin-top: 32px !important; }
-.lkpi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--grid-gap); margin-bottom: var(--grid-gap); }
+.lkpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); margin-bottom: var(--grid-gap); }
 .lkpi > div { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; min-width: 0; }
 .lkpi .s { font-size: 12px; color: var(--ink-3); line-height: 1.35; }
 .lkpi .n { font: 500 26px/1.15 var(--font-display); letter-spacing: -0.02em; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
@@ -2588,6 +2588,41 @@ html[data-t] .lp-plokk .pn-h h3, html[data-t] .lp-plokk > header h3 { font-size:
 .tr-r .v, .tr-r .ee { text-align: right; }
 .tr-r .ee b { color: var(--ink); }
 @media (max-width: 760px) { .tr-gg { grid-template-columns: minmax(0, 1fr); } .tr-r { grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr) 3.4em 2.4em; } }
+/* Ring 17 (Kadri 2.12.2026, kaart „Jah, kõik koos“): tööriistade tõus ja langus ning tarkvaratööd suurtel turgudel */
+.mt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 40px; }
+.mt-g { min-width: 0; }
+.mt-h { margin: 0 0 4px !important; padding-bottom: 4px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--ink); }
+.mt-h small { font-size: 12px; font-weight: 400; color: var(--ink-3); margin-left: 6px; }
+.mt-r { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) minmax(0, 16em); gap: 8px; align-items: center; font-size: 12.5px;
+  color: var(--ink-2); font-variant-numeric: tabular-nums; padding: 3px 0; }
+.mt-r .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+.mt-r .rada { position: relative; height: 12px; border-bottom: 1px solid var(--line); }
+.mt-j { position: absolute; top: 5px; height: 2px; background: var(--mark-strong); }
+.mt-j.t { background: var(--signal); }
+.mt-a, .mt-b { position: absolute; top: 1px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; }
+.mt-a { background: var(--panel); border: 2px solid var(--mark-strong); }
+.mt-b { background: var(--ink); }
+.mt-b.t { background: var(--signal); }
+.mt-r .v { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mt-r .v b { color: var(--ink); font-weight: 600; }
+.mt-r .v small { color: var(--ink-3); font-size: 11.5px; margin-left: 4px; }
+.it-mm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; }
+.it-m { margin: 0; min-width: 0; }
+.it-m figcaption { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+.it-m svg { display: block; width: 100%; height: auto; overflow: visible; }
+.it-v { stroke: var(--line); } .it-v.s { stroke: var(--mark-strong); stroke-dasharray: 3 3; }
+.it-t { font: 10.5px var(--font-sans); fill: var(--ink-3); }
+.it-k { fill: none; stroke: var(--mark-strong); stroke-width: 1.5; }
+.it-s { fill: none; stroke: var(--signal); stroke-width: 2.25; }
+.it-l { font: 11px var(--font-sans); fill: var(--ink-2); }
+.it-l.f { fill: var(--signal); font-weight: 600; }
+@media (max-width: 1100px) { .it-mm { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .mt { grid-template-columns: minmax(0, 1fr); }
+  .mt-r { grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); row-gap: 0; }
+  .mt-r .v { grid-column: 1 / -1; }
+  .it-mm { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 1100px) { .lp, .lp.s4, .lp.s5, .lp.s7 { grid-column: span 6; } .lp.s8, .lp.s12 { grid-column: span 12; } .lkpi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .laud { grid-template-columns: minmax(0, 1fr); background: var(--page); }
