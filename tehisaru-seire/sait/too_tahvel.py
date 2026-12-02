@@ -29,10 +29,6 @@ def mt(x):
     return f'{"+" if x >= 0 else "−"}{pr(abs(x))}%'
 
 
-def _koondatud(r):
-    return r["arv_eestis"] if r.get("arv_eestis") is not None else r.get("arv_ulem")
-
-
 class Andmed:
     """Tahvli, tõendikaardi ja astmete pildi ühised numbrid; iga number tuleb samast failist mis lehe plokis."""
 
@@ -65,12 +61,7 @@ class Andmed:
         for r in self.kj:
             if r["roll"] not in ROLL:
                 raise AndmeViga(f"koondamised_ee.json: tundmatu roll {r['roll']} ({r['id']})")
-        self.k_osa = {"s": 0, "m": 0, "t": 0}
-        for r in self.kj:
-            self.k_osa[ROLL[r["roll"]]] += _koondatud(r) or 0
-        self.k_kokku = sum(self.k_osa.values())
-        self.k_otsene = sum(r["roll"] == "otsene" for r in self.kj)
-        self.k_pohjusena = [r for r in self.kj if r["roll"] in ("otsene", "osaline")]
+        # Ring 18: tehisaru rolli järgi koondamisi ei loendata (ring 8: põhjust ei öelda ausalt); roll on ainult andmete kontroll
         # tehisaru- ja andmetööde kuulutused (CV.ee)
         ak = A["ai_kuulutused"]
         self.ak_n, self.ak_osk = ak["kuulutusi_kokku"], ak["ruhmad"]["ai_oskus"]["arv"]
