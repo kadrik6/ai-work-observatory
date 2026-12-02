@@ -121,33 +121,27 @@ def _vahem(muut):
     return f'{abs(muut):.0f}% {"vähem" if muut < 0 else "rohkem"} kui aasta varem'
 
 
-def h1(A):
-    """Ülevaate pealkiri hakkab oskustest (Kadri 1.12.2026, otsus O1: lugeja otsus on, mis oskust arendada).
-    Avalehe esimene uks näitab sama lauset. Kuni koguja oskusi ei loe, jääb varasem pealkiri."""
+def samas_h1(A):
+    """„Kus on võimalus?“ pealkiri. Kadri 2.12.2026 01:52: ülevaateleht oli „väga õnnetu“ ja kadus; menüü avab esimese
+    suuna lehe „Samas ametis edasi“, nii et vaate pealkiri on selle lehe pealkiri. Avalehe uks näitab esimest poolt."""
     import kasvavad as kv
-    D = _vabad(A)
-    K = kuulutused(A)
-    _, _, kasv = alustajad()
+    K, Z = kuulutused(A), kiirus(A)
     if K is None:
         raise AndmeViga("„Kus on võimalus?“ pealkiri vajab CV.ee kuulutuste rühma ai_oskus")
-    kolm = ("Kolm suunda: samas ametis edasi, teine amet või valdkond, oma ettevõte. "
-            "Leht näitab, mida andmed iga suuna kohta ütlevad ja mida mitte. Nõu leht ei anna.")
+    neg = Z["neg"][0] if Z["neg"] else None
+    neg_l = (f" {neg['nimi']} tegid tööd aga {pr(abs(neg['kiiremini']), 0)}% aeglasemalt." if neg else "")
+    kokku_l = (f"CV.ee-s oli {kp(K['kuup'])} kokku {_arvt(K['kokku'])} kuulutust"
+               + (f", millest {_arvt(K['tekstiga'])} teksti saab lugeda" if K["tekstiga"] else "") + ".")
     O = kv.oskused(A)
-    if O is None:
-        # h1 on kuni 80 märki (test_pealkirjad_on_luhikesed): kuulutuste arv on lead-is ja esimese suuna tahvlil
-        return (f"Vabu ametikohti on **{_arvt(D.v_n)}**, uusi ettevõtteid registreeriti {pr(kasv)}% rohkem ¦ "
-                f"Tehisaru mainib {K['mainib']} kuulutust väljaspool tehisaru- ja andmeameteid. {kolm}")
-    V = kv.oskuste_vastus(O)
-    teised = kv._ja([kv._oskus(r["nimi"]) for r in V["koik"][1:]])
-    pea = f"Jälgitud oskustest on kuulutustes ees **{V['esimene']}**"
-    vabad = f"vabu ametikohti on {_arvt(D.v_n)}"
-    mahub = len(f"{pea}; {vabad}".replace("**", "")) <= 80
-    jargnevad = f"järgnevad {teised}; " if teised else ""
-    return (f"{pea}; {vabad}" if mahub else pea) + " ¦ " + (
-        f"CV.ee kuulutustes ({kp(O['kuupaev'])}) {jargnevad}seire loeb {V['n']} oskust ja tööriista{' ning eraldi ' + V['eraldi'] if V['uldoskused'] else ''}. "
-        + (f"Vabu ametikohti on {_vahem(D.v_muut)} ({D.v_kv}). " if mahub
-           else f"Vabu ametikohti on {_arvt(D.v_n)}, {_vahem(D.v_muut)} ({D.v_kv}). ")
-        + f"Uusi ettevõtteid registreeriti {pr(kasv)}% rohkem kui aasta varem. {kolm}")
+    if O is not None:
+        return (f"{kv.oskuste_pealkiri(kv.oskuste_vastus(O))} ¦ "
+                f"{kokku_l} Tehisaru mainib {K['mainib']} kuulutust väljaspool tehisaru- ja andmeameteid. "
+                f"Katsetes tehti ülesanne tehisaruga kuni {pr(Z['max'], 0)}% kiiremini.{neg_l}")
+    return (f"Tehisaru mainib **{K['mainib']} kuulutust** väljaspool tehisaru- ja andmeameteid ¦ "
+            f"{kokku_l} Katsetes tehti ülesanne tehisaruga kuni {pr(Z['max'], 0)}% kiiremini.{neg_l}")
+
+
+h1 = samas_h1
 
 
 def voimalus(A, vaade, vaated):
@@ -257,9 +251,9 @@ def voimalus(A, vaade, vaated):
 
     sec_ei = f"""
 <section class="jaotis" id="ei-naita" aria-labelledby="h-ei-naita">
-  <header><h2 id="h-ei-naita">{tm.kys("Mida see leht ei näita?", "Leht ei ütle, mis suund on õige")}</h2></header>
+  <header><h2 id="h-ei-naita">{tm.kys("Mida need lehed ei näita?", "Lehed ei ütle, mis suund on õige")}</h2></header>
   <ul>
-    <li>Leht ei anna nõu. Ta näitab, mida andmed iga suuna kohta ütlevad; otsus jääb lugejale.</li>
+    <li>Lehed ei anna nõu. Need näitavad, mida andmed iga suuna kohta ütlevad; otsus jääb lugejale.</li>
     <li>Kuulutused on ühest portaalist ja liigitatud märksõna järgi, käsitsi kontrollimata.</li>
     <li>Ametirühma kasv ei näita põhjust ega seda, kas kasv jätkub. Aastaarvud lõpevad {AR["uusim"]}. aastaga.</li>
     <li>Oskuste loendus kuulutustest on märksõna järgi ja näitab, mida tööandjad praegu nimetavad, mitte seda, mis oskused aasta pärast loevad.</li>
@@ -339,16 +333,7 @@ def voimalus(A, vaade, vaated):
 </section>"""
 
     # ------------------------------------------------ alamlehtede pealkirjad
-    neg_l = (f" {neg['nimi']} tegid tööd aga {pr(abs(neg['kiiremini']), 0)}% aeglasemalt." if neg else "")
-    kokku_l = (f"CV.ee-s oli {kp(K['kuup'])} kokku {_arvt(K['kokku'])} kuulutust"
-               + (f", millest {_arvt(K['tekstiga'])} teksti saab lugeda" if K["tekstiga"] else "") + ".")
-    if OV:
-        alam_h1(vaade, F_SAMAS, f"{kv.oskuste_pealkiri(OV)} ¦ "
-                f"{kokku_l} Tehisaru mainib {K['mainib']} kuulutust väljaspool tehisaru- ja andmeameteid. "
-                f"Katsetes tehti ülesanne tehisaruga kuni {pr(Z['max'], 0)}% kiiremini.{neg_l}")
-    else:
-        alam_h1(vaade, F_SAMAS, f"Tehisaru mainib **{K['mainib']} kuulutust** väljaspool tehisaru- ja andmeameteid ¦ "
-                f"{kokku_l} Katsetes tehti ülesanne tehisaruga kuni {pr(Z['max'], 0)}% kiiremini.{neg_l}")
+    alam_h1(vaade, F_SAMAS, samas_h1(A))
     suurim = AV["kasv"][0]
     alam_h1(vaade, F_TEINE, f"Kõige rohkem kasvas rühm „{kv._lyhi(suurim)}“: **{kv._tuh(suurim['d'])}** hõivatut ¦ "
             f"Hõivatud {AR['alus']} → {AR['uusim']}. {AV['teine']}. Vabu ametikohti on {_arvt(D.v_n)}, {_vahem(D.v_muut)} ({D.v_kv})."
@@ -360,7 +345,6 @@ def voimalus(A, vaade, vaated):
             f"{E['q_aasta']}. aasta {kv_sona}; kasv tuleb suures osas e-residentide ettevõtetest.{toe_l}")
 
     return jaga(A, vaade, "", [], [
-        ("suunad", [("samas-ametis", "Samas ametis edasi"), ("teine-amet", "Teine amet või valdkond"), ("oma-ettevote", "Oma ettevõte")], sec1 + sec2 + sec3),
         ("ei-naita", [("ei-naita", "Mida ei näita")], sec_ei),
         ("v-oskused", [("oskused", "Oskused kuulutustes")], _lopu_ette(kv.sec_oskused(A), oskused_maailm.vordlus_riigid(A))),
         # Ring 7 (Kadri 1.12.2026, oskuste katselehe C1): uuring ülesannete ümberjagunemisest, klõpsu taga

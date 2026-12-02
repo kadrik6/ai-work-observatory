@@ -127,7 +127,7 @@ def test_samas_ametis_on_lahti_ainult_oskuste_tabel(A, sait):
         pytest.skip("koguja ei ole veel oskusi lugenud")
     # Kadri 2.12.2026 01:29: ümberjagunemine kõige üles, tehisaru- ja andmeametite kuulutused teiseks (varem klõpsu taga)
     assert lahti(h)[:3] == ["umberjaotus", "ai-kuulutused", "oskused"] and set(lahti(h)) <= {"umberjaotus", "ai-kuulutused", "oskused", "tooriistad"}
-    assert kinni(h) == ["too-kiirus"]
+    assert kinni(h) == ["too-kiirus", "ei-naita"]  # 2.12.2026: „Mida need lehed ei näita?“ tuli ülevaatelehelt
     # ankrud, millele teised lehed viitavad, on alles; sait.js avab ploki
     for a in ("oskused", "ulesanded"):
         assert f'id="{a}"' in h, a
@@ -238,12 +238,12 @@ def test_oskuste_plokk_utleb_et_jarjestus_kehtib_nimestiku_piires(A, sait):
         assert f"Seire loeb {n} oskust ja tööriista; üldoskusi, nagu suhtlemisoskus ja meeskonnatöö, nende seas ei ole" in k
     assert "kehtib järjestus ainult nimestiku piires" in k
     # pealkirjad ei väida järjestust kõigi oskuste seas
-    for f in ("kus-on-voimalus.html", SAMAS):
+    for f in (SAMAS,):  # 2.12.2026: ülevaateleht kadus
         h1 = tekst(re.search(r"<h1>(.*?)</h1>", sait[f], re.S).group(1))
         assert "älgitud oskus" in h1 and "keelte ja juhiloa järel" not in h1, f
-    # ring 9 (Kadri 2.12.2026, „A: harjumused ees“): avalehel on oskuste lause ploki „Mida õpitakse ja mida küsitakse?“ pealkiri
-    h2 = tekst(re.search(r'<h2 id="h-oppimine">(.*?)</h2>', sait["index.html"], re.S).group(1))
-    assert "älgitud oskus" in h2 and "keelte ja juhiloa järel" not in h2
+    # ring 10: avalehel on oskuste lause esimesel uksel („Kus on võimalus?“)
+    uks = tekst(sait["index.html"].split('id="uksed"')[1].split("</li>")[0])
+    assert "älgitud oskus" in uks and "keelte ja juhiloa järel" not in uks
 
 
 # ------------------------------------------------------------------ laiendatud nimestik: keeled ja üldoskused eraldi
@@ -289,8 +289,7 @@ def test_uldoskused_on_eraldi_joonisel_ja_keeli_ei_ole(A, tmp_path):
     assert "nende seas ei ole" not in t and "sageli töö kirjeldus, mitte nõue" in t and "ET, kõne" not in t
     assert '<th scope="col">Üldoskused</th>' in plokk and not re.search(r"juhilu|eesti keel", t, re.I)
     ava = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert "üldoskused on eraldi" in tekst(ava)  # ring 9: avalehe oskuste joonise alapealkiri
-    for f in ("index.html", "kus-on-voimalus.html", SAMAS):
+    for f in ("index.html", SAMAS):
         h1 = tekst(re.search(r"<h1>(.*?)</h1>", (tmp_path / f).read_text(encoding="utf-8"), re.S).group(1))
         assert "eesti keel" not in h1.lower() and "suhtlemisoskus" not in h1.lower() and len(h1.strip()) <= 80, f
 
@@ -343,4 +342,4 @@ def test_aastaarvud_tulevad_andmetest(sait):
     AR = kv.ametiryhmad()
     t = tekst(sait[TEINE])
     assert f"Aastaarvud lõpevad {AR['uusim']}. aastaga. Pärast seda teatatud koondamised ei ole neis sees." in t
-    assert f"Aastaarvud lõpevad {AR['uusim']}. aastaga." in tekst(sait["kus-on-voimalus.html"])
+    assert f"Aastaarvud lõpevad {AR['uusim']}. aastaga." in tekst(sait[SAMAS])  # „Mida need lehed ei näita?“

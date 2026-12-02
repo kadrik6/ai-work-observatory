@@ -398,17 +398,20 @@ def test_avaleht_viis_vastust(A, sait):
     # juhtus ja mis tuleb, neli ust (menüü küsimused), ameti otsing; teemade tabel ja ajalugu on klõpsu taga.
     # Arendajate kuulutused ja tööriistad on lehel „Arendajad ja IT“, koondajad Tööturu lehel.
     # Ring 9 (Kadri 2.12.2026, „A: harjumused ees“): kolme numbri asemel harjumused ja õppimine, siis mis viimati juhtus
-    kohad = [main.index(x) for x in ('id="harjumused"', 'id="oppimine"', 'id="muutus"', 'id="uksed"', 'id="puudutab"', 'id="h-uksikasjad"', 'id="teemad"', 'id="ajalugu"')]
+    # Ring 10 (Kadri 2.12.2026 01:59 „fookus peab olema ikka tehnilisem“ ja kaart „A: töö tehnika ette“): Eesti kuulutuste
+    # tööriistad ja agendid, kuidas tööriistad vahetuvad, mida mudelid suudavad, kes kasutab (üks rida), mis viimati juhtus
+    kohad = [main.index(x) for x in ('id="kuulutused"', 'id="tooriistad"', 'id="mudelid"', 'id="kasutajad"', 'id="muutus"', 'id="uksed"',
+                                     'id="puudutab"', 'id="h-uksikasjad"', 'id="teemad"', 'id="ajalugu"')]
     assert kohad == sorted(kohad)
-    assert all(f'id="{x}"' not in main for x in ("kuulutused", "tooriistad", "koondajad"))
+    assert all(f'id="{x}"' not in main for x in ("harjumused", "oppimine", "koondajad"))
     assert 'id="kuulutused"' in sait["too-toovahendid.html"] and 'id="koondajad"' in sait["too.html"]
     yks = main[main.index('id="h-uksikasjad"'):]
     assert all(f'id="{x}"' in yks for x in ("teemad", "ajalugu"))
-    # harjumused: kaks joonist (vanus, eesmärk), kummalgi kaks aastat ja allikas; üks fookus joonise kohta
-    harj = _jaotis(h, "harjumused")
-    assert harj.count("<figure") == 2 and harj.count('class="rida fookus"') == 2 and harj.count("Statistikaamet, IT71") == 2
-    opp = _jaotis(h, "oppimine")
-    assert "Õppijad ja tööotsijad" in opp and "CV.ee" in opp and "IT72" in opp
+    # kes kasutab: üks rida, kaks allikat; harjumuste joonised on lehel „Kes mida teeb?“
+    kas = _jaotis(h, "kasutajad")
+    assert "<figure" not in kas and "Statistikaamet, IT71" in kas and "isoc_ai_iaiu" in kas and 'href="kes-mida-teeb.html"' in kas
+    # mudelid: joonis ja link lehele „Mudelid“; kuulutuste alapealkiri ei korda pealkirja numbreid
+    assert 'href="mudelid.html"' in _jaotis(h, "mudelid") and "<figure" in _jaotis(h, "mudelid")
     # lead ei seleta põhitõdesid (Kadri 29.11.2026); metoodika on klõpsu taga
     lead = tekst(re.search(r'<p class="lead">(.*?)</p>', h, re.S).group(1))
     assert "16–74" not in lead and "valimivea" not in lead and "Agent on tööriist" not in lead
@@ -416,7 +419,7 @@ def test_avaleht_viis_vastust(A, sait):
     # statistika ulatus on koondajate juures (Kadri 29.11.2026: kas koondamised on statistikas sees)
     from too_tahvel import Andmed, statistikast_valjas
     if statistikast_valjas(Andmed(A))["valjas"]:
-        # ring 9: lause on ploki „Mis viimati juhtus“ alapealkirjas, sest pealkiri on nüüd harjumuste kohta
+        # ring 9: lause on ploki „Mis viimati juhtus“ alapealkirjas, sest pealkiri ei ole koondamiste kohta
         assert "pole selles veel sees" in tekst(_jaotis(h, "muutus")) and "pole selles veel sees" in tekst(_jaotis(sait["too.html"], "koondajad"))
     # ameti otsing avalehel: andmed on samad mis Minu ameti lehel ja tulemus viib sinna
     import json as _json
@@ -507,9 +510,9 @@ def test_menuu_on_neli_lugeja_kusimust(sait):
     # 1.12.2026 (otsus O1): lugeja otsus on „mis oskust arendada“, seega on „Kus on võimalus?“ esimene küsimus
     assert re.findall(r">([^<>]+)</a>", menuu) == ["Avaleht", "Kus on võimalus?", "Mis muutub?", "Kes mida teeb?", "Mida riik ja EL otsustavad?"]
     assert "tulekul" not in menuu  # 30.11.2026 (2. samm): leht „Kus on võimalus?“ on valmis
-    voim = ["kus-on-voimalus.html", SAMAS, TEINE, OMA]
+    voim = [SAMAS, TEINE, OMA]  # 2.12.2026: ülevaateleht kadus, menüü avab esimese suuna lehe
     for f in voim:
-        assert '<a href="kus-on-voimalus.html" aria-current="page">Kus on võimalus?</a>' in sait[f], f
+        assert f'<a href="{SAMAS}" aria-current="page">Kus on võimalus?</a>' in sait[f], f
         assert re.findall(r'href="([^"]+)"', re.search(r'<ul class="alamlehed">(.*?)</ul>', sait[f]).group(1)) == voim, f
     # Teine ring (30.11.2026): „Inimesed“ asemel kaks rühmalehte. 1.12.2026 (O3): kõigi 16–74-aastaste plokid on ülevaate
     # lehe üksikasjades, oma lehte neil ei ole
@@ -1483,8 +1486,11 @@ def test_a1_kujundus_kogu_saidil(A, sait):
     import kasvavad
     lead = tekst(re.search(r'</h1>\s*<p class="lead">(.*?)</p>', sait["index.html"], re.S).group(1))
     # 2.12.2026 (ring 9, Kadri „A: harjumused ees“): avaleht algab sellest, kui paljud kasutavad ja kus harjumus muutus
-    assert re.fullmatch(r"<b>\d+,\d% Eesti inimestest kasutab tehisaru</b>, aasta varem \d+,\d%", h1), h1
-    assert re.match(r"Aastaga kasvas kasutus (?:igas vanuserühmas|enamikus vanuserühmades), kõige rohkem \d+–\d+-aastaste seas", lead), lead
+    # ring 10 (Kadri 2.12.2026, „A: töö tehnika ette“): pealkiri on Eesti IT-kuulutustest; jagaja on loetava tekstiga kuulutuste tööandjad
+    import avaleht_tehniline as atn
+    n, N, _ = atn.kuulutused(A)["osa"]
+    assert re.fullmatch(rf"<b>{n} Eesti IT-tööandjat {N}\u2011st</b> mainib kuulutustes agente või muid tehisaru vahendeid", h1), h1
+    assert lead.startswith("CV.ee Infotehnoloogia kuulutused") and "LinkedIn ei ole sees" in lead, lead
     assert "koondamise põhjusena" not in lead and "juhilu" not in lead
     h1_too = re.search(r"<h1>(.*?)</h1>", sait["too.html"], re.S).group(1)
     assert h1 != h1_too and "muudab Eestis juba tööd" in h1_too

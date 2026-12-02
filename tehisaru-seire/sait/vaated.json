@@ -9,30 +9,22 @@
       "vanem": null,
       "kusimused": "K1, K4, K11",
       "olek": "valmis",
-      "kusimus": "Mis on tehisaru ja töö seis Eestis täna ja kust edasi vaadata?",
+      "kusimus": "Kuidas tehisaru meie igapäevaelu ja tööd Eestis muudab ja mis on seis täna?",
       "h1": "Tehisaru kasutuses on Eesti inimesed ELis {inimeste-tehisaru-kasutus|EE|uusim:alus|koht}. ja **ettevõtted {ettevotete-tehisaru-kasutus|EE|uusim:alus|koht}. kohal** ({inimeste-tehisaru-kasutus|EE|uusim:alus|a})",
       "osad": "Kui paljud kasutavad tehisaru; mis harjumused muutuvad (vanus ja eesmärk); mida õpitakse ja mida küsitakse; mis viimati juhtus ja mis tuleb; neli ust (menüü neli küsimust sihtlehe vastusega); ameti otsing; klõpsu taga teemade tahvel ja ajatelg."
     },
     {
       "id": "voimalus",
-      "fail": "kus-on-voimalus.html",
+      "fail": "voimalus-samas-ametis.html",
       "menuu": "Kus on võimalus?",
       "koht": "menüü",
       "vanem": "avaleht",
       "kusimused": "–",
       "olek": "valmis",
       "kusimus": "Mis suunda võtta, kui tehisaru muudab minu tööd: samas ametis edasi, teine amet või oma ettevõte?",
-      "h1": "Kolm suunda: samas ametis edasi, teine amet või valdkond, oma ettevõte (pealkiri arvutatakse andmetest: sait/voimalus.py)",
-      "osad": "Ülevaade kolme suuna tahvliga ja kolm suuna lehte: samas ametis edasi (oskused kuulutustes, tehisaru kuulutustes, katsed, tööriistad), teine amet või valdkond (ametirühmade hõive muutus, vabad ametikohad, tööpakkumised ja nende muutus, kasutuselevõtt tegevusalal), oma ettevõte (väite kontroll, toetuste seis, alustajate andmed, riigihanked).",
+      "h1": "Samas ametis edasi (pealkiri arvutatakse andmetest: sait/voimalus.py samas_h1)",
+      "osad": "Kolm suuna lehte, menüü avab esimese: samas ametis edasi (ülesannete ümberjagunemine, tehisaru- ja andmeametite kuulutused, oskused kuulutustes, katsed, tööriistad; klõpsu taga mida lehed ei näita), teine amet või valdkond (ametirühmade hõive muutus, vabad ametikohad, tööpakkumised ja nende muutus, kasutuselevõtt tegevusalal), oma ettevõte (väite kontroll, toetuste seis, alustajate andmed, riigihanked).",
       "alamlehed": [
-        {
-          "fail": "kus-on-voimalus.html",
-          "nimi": "Ülevaade",
-          "jaotised": [
-            "suunad",
-            "ei-naita"
-          ]
-        },
         {
           "fail": "voimalus-samas-ametis.html",
           "nimi": "Samas ametis edasi",
@@ -42,12 +34,17 @@
             "too:ai-tood",
             "v-oskused",
             "too:kiirus",
-            "v-tooriistad"
+            "v-tooriistad",
+            "ei-naita"
           ],
           "klopsu_taga": {
             "too:kiirus": [
               "Kas tehisaru teeb töö kiiremaks?",
               "neli katset ja kes võidab"
+            ],
+            "ei-naita": [
+              "Mida need lehed ei näita?",
+              "nõu, kuulutused, katsed, ametirühmad ja alustajad"
             ]
           }
         },
@@ -399,7 +396,7 @@
       "kusimused": "–",
       "olek": "valmis",
       "kusimus": "Mis see sait on, kellele see on ja kust alustada?",
-      "h1": "Tehisaru seire koondab ühte kohta selle, mida **tehisarust teatakse** ¦ ametlikud numbrid ja uuringud Eestist ja maailmast.",
+      "h1": "Tehisaru seire jälgib, **kuidas tehisaru meie igapäevaelu ja tööd muudab** ¦ tööriistad, oskused ja mudelid: ametlikud numbrid ja uuringud Eestist ja maailmast.",
       "osad": "Neli lugejat ja kust alustada; teemad koos vastusega; kolm sisuliiki; kuidas sait uueneb; mida sait ei ole"
     },
     {

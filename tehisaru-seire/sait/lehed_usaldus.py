@@ -471,7 +471,7 @@ def saidist(A, vaade, vaated):
 <div class="pea yks">
   <div class="pea-tekst">
     <h1>{taida(vaade["h1"], A)}</h1>
-    <p class="lead">Sait on mõeldud inimesele, kes tahab kiiresti teada, kui palju tehisaru Eestis kasutatakse ja mida see tööle teeb. Iga number on allika lingiga.</p>
+    <p class="lead">Tehisaru muudab praegu kiiresti seda, kuidas me õpime ja töötame. Kõige kiiremini muutub töö: mida teeb agent ja mida inimene, mis oskusi kuulutused küsivad ja kui pikki ülesandeid mudelid suudavad. Keegi ei tea veel täpselt, kuhu see viib: oleme kõik jälgijad ja vaatame, mis saab. See sait jälgib muutust Eestis numbrite ja uuringute kaudu nii kaua, kui see on oluline. Iga number on allika lingiga.</p>
   </div>
 </div>
 <section class="jaotis" id="kellele" aria-labelledby="h-kellele">

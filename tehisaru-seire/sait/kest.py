@@ -270,7 +270,7 @@ def leht(A, vaated, vaade, sisu, title, fail=None):
     jalus_lingid += [f'{e("Kuidas lugeda" if v["id"] == "kuidas" else v["id"])} (tulekul)' for v in kavas]
     import margendid  # andmestiku märgendid (Kadri 27.11.2026, nähtavus otsingus)
     andmestik = margendid.jsonld(A, fail)
-    kirjeldus = (vaade.get("kusimus") or "") + " Tehisaru kasutus ja mõju Eestis ja Euroopas: numbrid otse avalikest allikatest koos kuupäevaga."
+    kirjeldus = (vaade.get("kusimus") or "") + " Kuidas tehisaru igapäevaelu ja tööd muudab: tööriistad, oskused ja mudelid, numbrid otse avalikest allikatest koos kuupäevaga."
     return f"""<!doctype html>
 <html lang="et" data-t="1">
 <head>
@@ -308,7 +308,7 @@ def leht(A, vaated, vaade, sisu, title, fail=None):
 </main>
 <footer class="jalus">
   <div class="wrap">
-    <p>Tehisaru seire koondab avalikku statistikat ja uuringuid tehisaru kasutusest Eestis ja Euroopas. Iga number on avalikust allikast koos lingi ja kuupäevaga.</p>
+    <p>Tehisaru seire jälgib, kuidas tehisaru meie igapäevaelu ja tööd Eestis muudab: tööriistad, oskused ja mudelid. Iga number on avalikust allikast koos lingi ja kuupäevaga.</p>
     <p>{" · ".join(jalus_lingid)}</p>
     <p class="autor">© {autori_aastad()} <a href="saidist.html#autor">{e(AUTOR)}</a></p>
   </div>

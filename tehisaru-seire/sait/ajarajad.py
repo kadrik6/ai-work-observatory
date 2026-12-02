@@ -18,7 +18,6 @@ KUUD_NIM = ("jaanuar", "veebruar", "märts", "aprill", "mai", "juuni", "juuli", 
 TAGASI_KUID, EDASI_KUID = 6, 2
 RAJAD = (("too", "Koondamisteated"), ("lig", "Tööriistade ligipääs"), ("reg", "Reeglid ja tähtajad"), ("num", "Uued numbrid"))
 LIIK = {"too": "Töö", "lig": "Tööriistad", "reg": "Reeglid", "num": "Numbrid"}
-NIMETAB = ("otsene", "osaline")
 LIGIPAAS = {"avab_koigile": "avab tehisaru tööriistad kõigile töötajatele", "piirab_rolliga": "piirab tehisaru tööriistade ligipääsu",
             "avab_ehitamise_piirab_avaldamise": "lubab tehisaruga ehitada, aga piirab avaldamist", "keelab": "keelab tehisaru tööriistad"}
 TABEL = {"isoc_ai_iaiu": "tehisaru kasutus inimeste seas", "isoc_eb_ai": "tehisaru kasutus ettevõtetes", "isoc_sk_dskl_i21": "digioskused",
@@ -48,7 +47,7 @@ def koik_sundmused(A, tana):
     """Kõik nelja raja sündmused kuupäeva järjekorras (ka väljaspool telge). Koondamisteadete kordused jäävad välja
     samal moel nagu avalehe kokkuvõttes: mitme firma ühisteade ei loe, kui igal firmal on oma teade."""
     from avaleht_tahvel import tulevad_tahtajad
-    from lehed_ulevaade import ROLL_LAUSE, koondamise_arv, tabelite_uuendused
+    from lehed_ulevaade import koondamise_arv, tabelite_uuendused
     S = []
     F = (A.get("koondajad") or {}).get("firmad") or {}
     jj = (A.get("koondamised") or {}).get("juhtumid", [])
@@ -59,9 +58,10 @@ def koik_sundmused(A, tana):
         avatud = ((F.get(j["ettevote"]) or {}).get("avatus") or {}).get("tase") == "kõrge"
         arv = j.get("arv_eestis") or j.get("arv_ulem")
         S.append({"p": _paev(j["kuupaev"])[0], "umbes": False, "liik": "too", "arv": arv, "nimi": j["ettevote"],
-                  "seos": "nim" if j["roll"] in NIMETAB else "ava" if avatud else "muu",
+                  # Ring 10: ettevõtte enda öeldud põhjus ei anna värvi (Kadri 2.12.2026 00:54, ring 8 jäi siin kahe silma vahele)
+                  "seos": "ava" if avatud else "muu",
                   "tekst": f'{j["ettevote"]}: koondamisteade, {koondamise_arv(j)}{" töökohta" if arv else ""}',
-                  "lisa": ROLL_LAUSE[j["roll"]] + ("; koondab tehisarule väga avatud ametikohti" if avatud else "")})
+                  "lisa": "koondab tehisarule väga avatud ametikohti" if avatud else ""})
     for s in (A.get("ligipaas") or {}).get("sundmused", []):
         if s["ligipaas"] not in LIGIPAAS:
             raise AndmeViga(f'ligipaas.json: tundmatu ligipääsu liik {s["ligipaas"]} ({s["ettevote"]})')
@@ -213,8 +213,9 @@ def jaotis(A, tana):
     if not S:
         return ""
     hiljem = [s for s in koik if s["liik"] == "reg" and s["p"] > t1]
-    nim = [j for j, s in enumerate(S) if s["seos"] == "nim" and s["p"] <= tana]
-    valik = (_rida(S[nim[-1]]) if nim else "Klõpsa täpil, et näha sündmust.")
+    # vaikimisi uusim koondamisteade, mis puudutab tehisarule väga avatud ameteid (kaudne mõõt, mitte ettevõtte öeldud põhjus)
+    ava = [j for j, s in enumerate(S) if s["seos"] == "ava" and s["p"] <= tana]
+    valik = (_rida(S[ava[-1]]) if ava else "Klõpsa täpil, et näha sündmust.")
     too = [s for s in S if s["liik"] == "too"]
     suurus = ""
     if any(s.get("arv") for s in too):
@@ -241,7 +242,7 @@ def jaotis(A, tana):
     <div class="ar-lai">{_svg(S, tana, t0, t1, 1160, False, stat)}</div>
     <div class="ar-kitsas">{_svg(S, tana, t0, t1, 358, True, stat)}</div>
     <p class="ar-valik" aria-live="polite">{valik}</p>
-    <p class="ar-leg"><span><i class="ar-nim"></i>ettevõte nimetab tehisaru põhjusena</span><span><i class="ar-ava"></i>koondab tehisarule väga avatud ametikohti</span><span><i class="ar-muu"></i>muu koondamisteade</span>{suurus}{stat_leg}</p>
+    <p class="ar-leg"><span><i class="ar-ava"></i>koondab tehisarule väga avatud ametikohti</span><span><i class="ar-muu"></i>muu koondamisteade</span>{suurus}{stat_leg}</p>
     <details class="ar-koik"><summary>Näita ajatelje sündmusi loendina ({len(S)})</summary><ul>{loend}</ul></details>
     <p class="allikas">Samale ajale langemine ei tähenda seost. Koondamisteated ja tööriistade ligipääsu teated on uudistest kogutud näited, mitte täielik loend.{e(valjas)}</p>
   </figure>"""
