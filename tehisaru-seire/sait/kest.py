@@ -285,7 +285,7 @@ def leht(A, vaated, vaade, sisu, title, fail=None):
 {andmestik}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
 {TEEMA_JS}
 <link rel="stylesheet" href="tokenid.css?v={_v("tokenid.css")}">
 <link rel="stylesheet" href="stiil.css?v={_v("stiil.css")}">
