@@ -1,0 +1,59 @@
+name: ocr-proov
+
+# Kas CV.ee pildina kuulutused saab tekstituvastusega (OCR) loetavaks? (Kadri 3.12.2026 kaart „OCR proov GitHubis“)
+# Käivitub käsitsi (Actions -> ocr-proov -> Run workflow) ja selle faili või skripti muutmisel PR-is.
+# Ei commit'i ega push'i, ei muuda kogujat ega saiti. Kuulutuse teksti ega pilte ei salvestata:
+# artefaktis on ainult link, pealkiri, tööandja, märkide arv, OCR kindlus ja leitud oskuste nimed (14 päeva).
+
+on:
+  workflow_dispatch:
+    inputs:
+      paev:
+        description: "Päev AAAA-KK-PP (tühi = eile Eesti aja järgi)"
+        required: false
+        default: ""
+      piir:
+        description: "Mitu loetamatut kuulutust kõige rohkem uurida"
+        required: false
+        default: "80"
+  pull_request:
+    paths:
+      - tooelu-seire/uuendus/ocr_proov.py
+      - .github/workflows/ocr-proov.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ocr-proov
+  cancel-in-progress: true
+
+jobs:
+  ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tesseract (eesti ja inglise keel)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-est tesseract-ocr-eng
+          tesseract --version | head -1
+      - name: Proov
+        env:
+          PAEV: ${{ inputs.paev }}
+          PIIR: ${{ inputs.piir || '80' }}
+        run: python tooelu-seire/uuendus/ocr_proov.py --paev "$PAEV" --piir "$PIIR" --valjund valjund
+      - name: Kokkuvõte
+        if: always()
+        run: cat valjund/kokkuvote.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ocr-proov-${{ github.run_number }}
+          path: valjund/
+          retention-days: 14
+          if-no-files-found: warn
