@@ -38,6 +38,13 @@ def _kuu_nimi(kuu):
     return f"{KUU_NIMED[int(m.group(2)) - 1]} {m.group(1)}"
 
 
+def koha_lause(k, aastad, silt="Eesti koht"):
+    """Eesti koht pingerea esimesel aastal, telefonivaate esimesel aastal (viimased 6) ja viimasel aastal.
+    Kadri 2.12.2026 12:40: lause „2015. aastal oli Eesti 8. kohal“ ei klappinud telefoni joonisega, mis algab 2020."""
+    yy = sorted({aastad[0], aastad[-6] if len(aastad) >= 6 else aastad[0], aastad[-1]})
+    return f"{silt}: " + ", ".join(f"{y} <b>{k[y]}.</b>" if y == aastad[-1] else f"{y} {k[y]}." for y in yy if y in k)
+
+
 def paneel(pid, laius, pealkiri, allikas_lyhike, sisu, vastus="", allikas=""):
     """Üks paneel ruudustikus. laius = 12 veeru ruudustikus (4, 5, 6, 7, 8, 12)."""
     vas = f'<p class="vas">{vastus}</p>' if vastus else ""
@@ -406,7 +413,7 @@ def vordlus(A, vaated):
     ikt = paneel("l-ikt-el", 12, f"IKT-spetsialistid: Eesti {k[y1]}. kohal ELis", f"koht aastate kaupa, {y0}–{y1}",
                  f'<div class="el-bump yksi">{g}</div><details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>',
                  vastus=f"IKT-spetsialistid, % hõivatutest; 1. koht on suurim osakaal. {y1}: Eesti <b>{pr(SE[y1][0])}%</b>, EL {pr(SL[y1][0])}%; "
-                        f"{y0}. aastal oli Eesti {k[y0]}. kohal. Klõpsa real, et see esile tõsta.",
+                        f"{koha_lause(k, aastad)} Klõpsa real, et see esile tõsta.",
                  allikas=f'Allikas: {a(IKT_URL, "Eurostat isoc_sks_itspt")}, uuendatud {kp(uuendatud)}. Sama tööjõu-uuring ja ametite loetelu kõigis riikides; '
                          "mitu riiki on märkinud aegrea katkestuse või hinnangu, seega väike kohamuutus ei ole kindel.")
     uld, uld_nav = _uldised_pingeread(A)
@@ -435,7 +442,7 @@ def _uldised_pingeread(A):
         pealkiri = f"{pealk}: Eesti ELis {k[y1]}. kõrgeim" if nid == "tootuse-maar" else f"{pealk}: Eesti {k[y1]}. kohal ELis"
         joonega.append(paneel(pid, 12, pealkiri, f"koht aastate kaupa, {y0}–{y1}",
                                f'<div class="el-bump yksi">{g}</div><details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>',
-                               vastus=f"{mis} {y0}. aastal oli Eesti {k[y0]}. {'kõrgeim' if nid == 'tootuse-maar' else 'kohal'}. Klõpsa real, et see esile tõsta.",
+                               vastus=f"{mis} {koha_lause(k, aastad, 'Eesti koht kõrgeima töötuse järgi' if nid == 'tootuse-maar' else 'Eesti koht')} Klõpsa real, et see esile tõsta.",
                                allikas=f"Allikas: {a(all[1], 'Eurostat ' + all[0])}, uuendatud {kp(uuendatud)}. {link_}"))
     html = ('<p class="ala-mrk" id="l-uldised"><b>Kogu Eesti: ettevõtted ja töötus.</b> Samad ELi pingeread kogu Eesti kohta, mitte ainult IT; '
             'need on ka teemalehtedel.</p><div class="lgrid">' + "".join(joonega) + "</div>")
