@@ -320,8 +320,14 @@ def uudised(A, vaade, vaated=None):
 </div>"""
     # Kadri 12.11.2026: „löö ettekanded, üritused ja podcastid uudiste kõrvale lahku“. Uus ülesehitus 30.11.2026:
     # need kolm on üks leht „Kuula ja vaata“ kolme sakiga (teine menüürida lühenes kuuelt lingilt neljale).
+    # Ring 13 (Kadri 2.12.2026: analüüsilaual ainult IT valdkond): mis viimati juhtus ja mis tuleb, teemade tabel, ajalugu ja
+    # lugemisjuhis tulid analüüsilaualt siia, sest need on kogu saidi muutused, mitte IT numbrid.
+    from lehed_ulevaade import ulevaate_plokid
+    P = ulevaate_plokid(A, vaated)
+    sec_m = f'<div class="g12">{P["aeg"]}</div><div class="g12 u-lisa">{P["lisa"]}{P["allikad"]}</div>'
     return jaga(A, vaade, lead, [], [
         ("uudised", [("nadala-tahtsamad", "Nädala tähtsamad"), ("uudised-paevad", "Uudised")], sec_u),
+        ("muutus", [("muutus", "Mis juhtus ja mis tuleb"), ("teemad", "Teemad")], sec_m),
         ("allikad", [("uudiste-allikad", "Allikad")], sec_k),
         ("kuula", [], kuula_ja_vaata(A, vaade)),
         # Kadri 1.12.2026: mudelite võimekus avatud allikatest (METR, Epoch AI) on oma leht samas menüüs

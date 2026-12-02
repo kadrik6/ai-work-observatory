@@ -162,4 +162,4 @@ def test_saidi_andmetes_pole_kahekordset_uhisteadet_ja_lehed_utlevad_sama_arvu(t
     ootus = [j for j in jj if t0 <= datetime.date.fromisoformat(j["kuupaev"][:10]) <= t1]
     assert len(teljel) == len(ootus)
     if teljel:
-        assert f"Koondamisteated ({len(teljel)})" in puhas("analuusilaud.html")  # ajarajad on ring 11-st analüüsilaual
+        assert f"Koondamisteated ({len(teljel)})" in puhas("uudised.html")  # ajarajad: ring 11 analüüsilaual, ring 13-st uudiste lehel

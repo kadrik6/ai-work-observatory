@@ -95,6 +95,7 @@
           "nimi": "Uudised",
           "jaotised": [
             "uudised",
+            "muutus",
             "allikad"
           ]
         },
@@ -395,9 +396,9 @@
       "vanem": "avaleht",
       "kusimused": "K1, K4, K11",
       "olek": "valmis",
-      "kusimus": "Mis on tehisaru numbrite seis Eestis ja maailmas ning kuidas Eesti võrdleb ELiga?",
+      "kusimus": "Mis on infotehnoloogia valdkonna tehisaru numbrite seis Eestis ja maailmas ning kuidas Eesti IT võrdleb ELiga?",
       "h1": "Analüüsilaud",
-      "osad": "Eesti: kuulutused, oskused, kes kasutab, tööturg, koondajad, hanked, sündmused; Maailm: arendajate tööriistad, mudelid; Võrdlus: Eesti ja EL sama mõõdikuga"
+      "osad": "Ainult IT valdkond. Eesti: IT-kuulutused, oskused, tehisaru ametid, IKT-spetsialistid, info- ja sideettevõtete koondamised; Maailm: arendajate tööriistad, mudelid tarkvaraülesannetes, tehnoloogiafirmade värbamine; Võrdlus: Eesti ja EL sama mõõdikuga"
     },
     {
       "id": "saidist",
