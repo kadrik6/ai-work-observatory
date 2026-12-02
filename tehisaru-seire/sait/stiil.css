@@ -2431,8 +2431,9 @@ html[data-t] .jaotis, html[data-t] .paar > .jaotis { background: none; border: 0
 html[data-t] .pea + .jaotis, html[data-t] nav + .jaotis { border-top: 0; }
 html[data-t] .uks-k::after { content: none; }
 
-/* Foto on ainult avalehel (Seire labor): alamlehtede päise taustapilt kaob */
-html[data-t] main > .pea::before, html[data-t] .pea-rahu.pilt::before { content: none; display: none; }
+/* Kadri 2.12.2026 12:15: „Taustaks peaks olema rannapilt“. Alamlehtede päise taga on jälle sama rannapilt („Männid
+   rannal“) nagu avalehel (stiil A, 27.11.2026); ringi 11 reegel, mis selle peitis, on ära. */
+html[data-t] .pea-rahu.pilt::before { content: none; display: none; }
 
 /* Rada (asukoht) ja lehe algus */
 html[data-t] nav.rada { font-size: 13px; color: var(--ink-3); padding-top: 28px; }
@@ -2506,7 +2507,12 @@ html[data-t] main[data-teema="laud"] { max-width: none; padding: 0; }
 .kylg .kylg-ala a[aria-current="true"] { background: var(--nav-bg); color: var(--nav-ink); }
 .kylg-alt { margin-top: auto !important; padding: 12px 10px 0; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-3); }
 .kylg-alt a { display: inline; padding: 0; color: var(--ink-2); text-decoration: underline; }
-.laud-p { min-width: 0; padding: 0 24px 48px; }
+.laud-p { min-width: 0; padding: 0 24px 48px; position: relative; isolation: isolate; }
+/* Analüüsilaua päise taga sama kahvatu rannapilt (Kadri 2.12.2026 12:15), hajub alla lehe taustaks */
+.laud-p::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 220px; pointer-events: none;
+  background: linear-gradient(0deg, var(--page) 0%, color-mix(in srgb, var(--page) 70%, transparent) 40%, transparent 80%),
+              url("pilt/avaleht.jpg") center 40% / cover no-repeat;
+  filter: var(--foto-filter); opacity: calc(var(--foto-op) * .7); }
 html[data-t] .laud-p nav.rada { padding-top: 18px; }
 html[data-t] .laud-p h1 { font-size: 26px; margin-top: 6px; }
 .laud-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 6px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }

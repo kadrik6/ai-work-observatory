@@ -1581,7 +1581,8 @@ def test_avalehe_pilt_on_lehe_taust(sait):
     from PIL import Image
     pilt = Image.open(Path(__file__).resolve().parent.parent / "sait" / "pilt" / "avaleht.jpg")
     assert not pilt.getexif() and pilt.mode == "L"  # isiklik foto: asukoha- ja kaameraandmeid pole, juba hall
-    assert "html[data-t] main > .pea::before, html[data-t] .pea-rahu.pilt::before { content: none;" in css
+    # Kadri 2.12.2026 12:15 „Taustaks peaks olema rannapilt“: alamlehtede päis ja analüüsilaud on jälle pildiga
+    assert "html[data-t] main > .pea::before, html[data-t] .pea-rahu.pilt::before { content: none;" not in css
     assert all("pea-rahu pilt" not in sait[f] for f in ("index.html", "too.html"))
 
 
@@ -2796,10 +2797,12 @@ def test_andmestiku_margendid(sait, A):
 
 def test_alamlehe_pais_pildiga(sait):
     """Kadri 27.11.2026: alamlehtedel sama pilt nagu avalehel, aga väiksemalt; „uudistele D, aga muudele A“.
-    2.12.2026 (ring 11, „Seire labor“): alamlehtede päis on pildita; vanad reeglid jäävad, viimane plokk lülitab need välja."""
+    2.12.2026 (ring 11, „Seire labor“) oli päis pildita; Kadri 2.12.2026 12:15 „Taustaks peaks olema rannapilt“: pilt on tagasi,
+    ka analüüsilaua päises."""
     css = (ehita.SIIN / "stiil.css").read_text(encoding="utf-8")
-    labor = css.split("Seire labor", 2)[-1]
-    assert "html[data-t] main > .pea::before, html[data-t] .pea-rahu.pilt::before { content: none;" in labor
+    assert "main > .pea::before, html[data-t] .pea-rahu.pilt::before { content: none;" not in css
+    laud = re.search(r"\.laud-p::before \{([^}]*)\}", css).group(1)
+    assert 'url("pilt/avaleht.jpg")' in laud and "filter: var(--foto-filter)" in laud
     a = re.search(r"html\[data-t\] main > \.pea::before \{([^}]*)\}", css).group(1)
     assert "height: 250px" in a and 'url("pilt/avaleht.jpg")' in a and "opacity: .3" in a
     assert 'main[data-teema="uudised"] > .pea::before { height: auto; bottom: 0;' in css  # D: täpselt päise ala
