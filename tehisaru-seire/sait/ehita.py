@@ -171,7 +171,8 @@ def kontrolli_ankrud(lehed):
 
 
 # Vana aadress jääb tööle ja viitab uuele (oskus andmesaidi-ulesehitus, samm 5; struktuuri kontroll 6.11.2026)
-VANAD_AADRESSID = {"reeglid-ja-sihid.html": "tehisaru-maarus.html", "uudised-vaited.html": "uudised.html", "kas-see-on-tosi.html": "uudised.html",
+VANAD_AADRESSID = {"kus-on-voimalus.html": "voimalus-samas-ametis.html",  # Kadri 2.12.2026: ülevaateleht kadus
+                   "reeglid-ja-sihid.html": "tehisaru-maarus.html", "uudised-vaited.html": "uudised.html", "kas-see-on-tosi.html": "uudised.html",
                    # Kadri 14.11.2026 („Jah, kõigil teemadel“): väikesed alamlehed on nüüd teemalehe plokid
                    "inimesed-oskused.html": "kes-mida-teeb.html#digi", "ettevotted-voimekus.html": "ettevotted.html#kasu",
                    "too-uuringud.html": "too.html#maailm", "too-ametid.html": "too.html#kokkupuude",
@@ -189,7 +190,8 @@ KOLINUD_ANKRUD = {
                  # tööpakkumiste plokk on ära (Kadri 2.12.2026); vana link viib portaalide muutuse juurde
                  "toopakkumised": "voimalus-teine-amet.html#portaalid-muutus",
                  "ettevotlus": "voimalus-oma-ettevote.html"},
-    "index.html": {"kuulutused": "too-toovahendid.html", "tooriistad": "voimalus-samas-ametis.html", "koondajad": "too.html"},
+    "index.html": {"koondajad": "too.html",  # ring 10: #kuulutused ja #tooriistad on taas avalehel
+                   "harjumused": "kes-mida-teeb.html#seisund", "oppimine": "voimalus-samas-ametis.html#oskused"},
 }
 # Teemalehtede väite- ja reegliplokid on 30.11.2026 üks viiteplokk; vana ankur viib samal lehel uue ploki juurde.
 # Siht kujul „leht.html#uus-ankur“ tähendab, et ankur sai ka uue nime.

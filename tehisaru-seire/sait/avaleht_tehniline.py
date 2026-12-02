@@ -58,19 +58,17 @@ def _nimed(nn):
 
 
 def h1(A):
-    """Pealkiri ¦ lead. Pealkiri ütleb vastuse; lead annab kaks maailma numbrit ja ühe Eesti numbri."""
-    import toovahendid as tv
-    U = tv.uuring()
-    nadal, _ = tv._v(U, "Kasutab agente vähemalt kord nädalas tööl", tv.JB, "2026")
-    p0, _ = tv._v(U, "Agendi alustatud PR-id GitHubis", tv.GH, "2026", "märts")
-    p1, _ = tv._v(U, "Agendi alustatud PR-id GitHubis", tv.GH, "2026", "september")
-    if nadal < 50:
-        raise AndmeViga(f"Avalehe pealkiri ütleb, et agendid on arendaja tavaline tööriist, aga iganädalasi kasutajaid on {pr(nadal, 0)}%")
+    """Avalehe pealkiri ¦ lead (ring 10, Kadri 2.12.2026 kaart „A: töö tehnika ette“). Eesti esimesena (Kadri 30.11.2026):
+    pealkiri on Eesti IT-kuulutustest, maailma tööriistade ja mudelite andmed on allpool oma plokkides. Jagaja on tööandjad,
+    kelle IT-kuulutuse teksti saab lugeda, sest pildina kuulutusest märksõna ei leia."""
     T = kuulutused(A)
-    ee = (f" Eesti IT-kuulutustes{', mille teksti saab lugeda,' if T['osa'][2] else ''} nimetab tehisaru tööriistu, agente või LLM-süsteeme "
-          f"{T['osa'][0]} tööandjat {T['osa'][1]}-st." if T else "")
-    return (f"Agendid on arendaja **tavaline tööriist** ¦ {pr(nadal, 0)}% arendajatest kasutab agente vähemalt kord nädalas "
-            f"ja GitHubis alustas agent 2026. aasta septembris üle {pr(p1, 0)}% koodimuudatustest (märtsis {pr(p0, 0)}%).{ee}")
+    if T is None:
+        raise AndmeViga("Avaleht: ai-tookuulutused.json ei sisalda IT-kuulutuste loendit; käivita tooelu-seire koguja")
+    n, N, loetav = T["osa"]
+    # „34‑st“: sidekriips ei murra rida (telefonis jäi „st“ eraldi reale)
+    return (f"**{n} Eesti IT-tööandjat {N}\u2011st** mainib kuulutustes agente või muid tehisaru vahendeid ¦ "
+            f"CV.ee Infotehnoloogia kuulutused{', mille teksti saab lugeda' if loetav else ''}, {kp(T['kuupaev'])}. "
+            "Teised portaalid ja LinkedIn ei ole sees.")
 
 
 def numbrid(A):
@@ -104,8 +102,9 @@ def _palk(p):
     return f"{lo}–{hi} {yh}" if hi != lo else f"{lo} {yh}"
 
 
-def sec_kuulutused(T):
-    """Mida Eesti kuulutused küsivad: märgid tööandjate kaupa ja kuulutuste loend (uuemad üleval)."""
+def sec_kuulutused(T, avalehel=False):
+    """Mida Eesti kuulutused küsivad: märgid tööandjate kaupa ja kuulutuste loend (uuemad üleval). Avalehel on tööandjate
+    arv ja jagaja pealkirjas, seega alapealkiri neid ei korda (iga number on lehel üks kord)."""
     from komponendid import lihtribad
     M = T["margid_tooandjaid"]
     jarjestus = sorted(M, key=lambda m: (-M[m], m))
@@ -145,7 +144,7 @@ def sec_kuulutused(T):
 <section class="pn sp12" id="kuulutused" aria-labelledby="h-kuulutused">
   <header>
     <h2 id="h-kuulutused"><span class="kys">Mida Eesti kuulutused küsivad?</span> <b>{e(vastus)}</b></h2>
-    <p class="alam">CV.ee Infotehnoloogia, {kp(T["kuupaev"])}: {T["it_kuulutusi"]} kuulutust, {T["it_tooandjaid"]} tööandjat. Tööriistu, agente või LLM-süsteeme nimetab {len(T["kuulutused"])} kuulutust {T["tooandjaid_nimega"]} tööandjalt.{f' Teksti saab lugeda {T["it_loetavaid"]} IT-kuulutusel {T["osa"][1]} nimega tööandjalt; ülejäänud on pildina.' if T["osa"][2] else ""} Tulp näitab tööandjate arvu, sest üks tööandja võib anda kümneid kuulutusi.</p>
+    <p class="alam">CV.ee Infotehnoloogia, {kp(T["kuupaev"])}: {T["it_kuulutusi"]} kuulutust, {T["it_tooandjaid"]} tööandjat. Tööriistu, agente või LLM-süsteeme nimetab {len(T["kuulutused"])} kuulutust{"." if avalehel else f' {T["tooandjaid_nimega"]} tööandjalt.'}{"" if avalehel else f' Teksti saab lugeda {T["it_loetavaid"]} IT-kuulutusel {T["osa"][1]} nimega tööandjalt; ülejäänud on pildina.' if T["osa"][2] else ""} Tulp näitab tööandjate arvu, sest üks tööandja võib anda kümneid kuulutusi.</p>
   </header>
   <div class="ik">
     <div class="ik-rb">{ribad}<p class="ps">Loendis on tööriista märk tumedam, süsteemi või tööviisi märk heledam.</p></div>
@@ -223,3 +222,50 @@ def uldpilt(A, ein, uus, t_ee, kuu, eeb, vaated):
             f'tööl {pr(uus["vaartus"])}% hõivatutest, ettevõtetest {pr(eeb["vaartus"])}% ({eeb["aasta"]}, {m("ettevotted", "Ettevõtted")}); '
             f'töötus oli {kuu_seesytlev(kuu)} {pr(t_ee)}% ({m("too", "Töö")}).</p>')
 
+
+
+def sec_mudelid(A, vaated):
+    """Mida mudelid suudavad: METR-i ülesande pikkuse joonis lehelt „Mudelid“ ja link sinna (ring 10)."""
+    import mudelid as md
+    D = A.get("mudelite_voimekus")
+    if not D:
+        raise AndmeViga("Avaleht vajab faili sisu/mudelite-voimekus.json")
+    K = md.kokkuvote(D)
+    esim, viim = K["esimene"], K["viimane"]
+    (lai, _), (kits, _) = md.horisont_svg(K, 660, False), md.horisont_svg(K, 330, True)
+    return f"""
+<section class="jaotis" id="mudelid" aria-labelledby="h-av-mudelid">
+  <header><h2 id="h-av-mudelid"><span class="kys">Mida mudelid suudavad?</span> <b>Ülesande pikkus kahekordistus {esim["ilmus"][:4]}–{viim["ilmus"][:4]} umbes iga {pr(K["kuid"], 0)} kuu järel</b></h2>
+  <p class="alam">Ülesande pikkus, mille mudel lahendab pooltel kordadel, mõõdetuna inimeksperdi tööajas. Kogu maailma mudelid, METR-i test.</p></header>
+  <div class="kaks">
+  <figure aria-label="Ülesande pikkus, mille mudel lahendab pooltel kordadel">
+    {md._kaks(lai, kits)}
+    {md._viide(D["metr"], f'loetud {kp(D["metr"]["loetud"])}')}
+  </figure>
+  <div class="kulg">{md.faktid([
+      ("Mida see ei näita", "risk", "Test ei ütle, et mudel teeb ära tööpäeva jagu tööd. Ülesanded on tarkvara, masinõpe ja küberturve, "
+       "selgelt piiritletud ja tulemust kontrollib arvuti."),
+  ])}</div>
+  </div>
+  <p class="ps"><a href="mudelid.html">Mudelid: teine test ja kümme kõrgeimat →</a></p>
+</section>"""
+
+
+def sec_kasutajad(A, vaated):
+    """Kes kasutab: üks rida (Kadri 2.12.2026 kaart A: harjumused jäävad üheks reaks koos lingiga). Eesti rahvastik
+    Statistikaameti IT71-st, ametirühmad Eurostatist (ametirühmade lõiget Statistikaamet ei avalda)."""
+    from kes_mida_teeb import EUROSTAT, KASUTAS, SA_INIM, TOOL, Ryhmad, _allikas
+    R = Ryhmad(A)
+    v0, v1 = R.eesti_vaja(KASUTAS, "IND_TOTAL")
+    ict, muud = R.inimene(TOOL, "ISCO_ICT"), R.inimene(TOOL, "ISCO_ICTX")
+    if ict is None or muud is None:
+        raise AndmeViga("ryhmad.csv: IT-spetsialistide või teiste töötajate tööalane kasutus puudub")
+    yn, ya = R.aasta["IT71"], R.aasta["isoc_ai_iaiu"]
+    allikas = _allikas([("Statistikaamet, IT71", SA_INIM.format("IT71"), "avaldatud " + kp(R.kuup["IT71"])),
+                        ("Eurostat, isoc_ai_iaiu", EUROSTAT.format("isoc_ai_iaiu"), "uuendatud " + kp(R.kuup["isoc_ai_iaiu"]))])
+    return f"""
+<section class="jaotis" id="kasutajad" aria-labelledby="h-kasutajad">
+  <header><h2 id="h-kasutajad"><span class="kys">Kes kasutab?</span> <b>{pr(v1)}% Eesti inimestest, aasta varem {pr(v0)}%</b></h2>
+  <p class="alam">Generatiivse tehisaru tööriistad viimase kolme kuu jooksul, 16–74-aastased, {yn}. Tööl kasutas tehisaru {ya}. aastal {pr(ict, 0)}% IT-spetsialistidest ja {pr(muud, 0)}% teistest töötajatest; ametirühmade uuemat numbrit ei ole. Vanuse, eesmärgi ja ametirühma järgi: {link(vaated, "kes", "Kes mida teeb?")}</p></header>
+  {allikas}
+</section>"""

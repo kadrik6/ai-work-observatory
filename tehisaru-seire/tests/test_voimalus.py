@@ -24,7 +24,8 @@ _spec = importlib.util.spec_from_file_location("sait_ehita_voimalus", JUUR / "sa
 ehita = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ehita)
 
-YLD, SAMAS, TEINE, OMA = "kus-on-voimalus.html", voimalus.F_SAMAS, voimalus.F_TEINE, voimalus.F_OMA
+# Kadri 2.12.2026 01:52: ülevaateleht kadus; menüü avab esimese suuna lehe ja vana aadress suunab sinna
+YLD, SAMAS, TEINE, OMA = voimalus.F_SAMAS, voimalus.F_SAMAS, voimalus.F_TEINE, voimalus.F_OMA
 
 
 @pytest.fixture(scope="module")
@@ -115,15 +116,13 @@ def test_vana_ankur_viib_uuele_lehele(sait):
 
 # ------------------------------------------------------------------ leht „Kus on võimalus?“
 
-def test_menuu_ja_neli_lehte(sait):
-    for f in (YLD, SAMAS, TEINE, OMA):
-        assert '<a href="kus-on-voimalus.html" aria-current="page">Kus on võimalus?</a>' in sait[f], f
+def test_menuu_ja_kolm_lehte(sait):
+    for f in (SAMAS, TEINE, OMA):
+        assert f'<a href="{SAMAS}" aria-current="page">Kus on võimalus?</a>' in sait[f], f
         assert len(h1(sait[f])) <= 80, (f, h1(sait[f]))
-    y = pealeht(sait[YLD])
-    kohad = [y.index(f'id="{a}"') for a in ("samas-ametis", "teine-amet", "oma-ettevote", "ei-naita")]
-    assert kohad == sorted(kohad)
-    for f in (SAMAS, TEINE, OMA):  # iga suuna tahvlilt pääseb suuna lehele
-        assert f'<a href="{f}">Ava suuna leht →</a>' in y
+    # Kadri 2.12.2026 01:52: ülevaateleht („väga õnnetu“) kadus; vana aadress suunab esimesele suuna lehele
+    assert ehita.VANAD_AADRESSID["kus-on-voimalus.html"] == SAMAS and "kus-on-voimalus.html" not in sait
+    assert 'id="samas-ametis"' not in sait[SAMAS]  # suunamislehe sisu kontrollib test_ring10
 
 
 def test_pealkirjade_numbrid_tulevad_andmetest(A, sait):
@@ -136,14 +135,9 @@ def test_pealkirjade_numbrid_tulevad_andmetest(A, sait):
     # samas pealkirjas või juhtlõigus. Numbrid tulevad ikka andmetest.
     import kasvavad
     O = kasvavad.oskused(A)
-    assert f"abu ametikohti on {vabu}" in juht(sait[YLD]) and f"{pr(kasv)}% rohkem" in juht(sait[YLD])
     assert f"Tehisaru mainib {K['mainib']} kuulutust" in juht(sait[SAMAS])
-    if O is None:
-        assert h1(sait[YLD]).startswith("Vabu ametikohti on")
-    else:
+    if O is not None:
         V = kasvavad.oskuste_vastus(O)
-        assert h1(sait[YLD]).startswith(f"Jälgitud oskustest on kuulutustes ees {V['esimene']}")
-        assert f"seire loeb {V['n']} oskust ja tööriista" + (f" ning eraldi {V['eraldi']}" if V['eraldi'] else ".") in juht(sait[YLD])
         assert h1(sait[SAMAS]) == kasvavad.oskuste_pealkiri(V).replace("**", "")
         assert V["n"] == sum(r["ruhm"] not in kasvavad.YLDISED for r in O["oskused"]) and str(V["n"]) in h1(sait[SAMAS])
     # 30.11.2026: suuna „Teine amet“ pealkiri ütleb, mis ametirühm kasvas; vabad ametikohad on juhtlõigus
@@ -154,11 +148,8 @@ def test_pealkirjade_numbrid_tulevad_andmetest(A, sait):
     teine = tekst(pealeht(sait[TEINE]))
     assert f"Vabu ametikohti on {vabu}" in teine and ("vähem" if D.v_muut < 0 else "rohkem") in teine
     assert f"{pr(kasv)}% rohkem" in h1(sait[OMA])
-    # vastus küsimusele „kui palju“ on arv ja suund, mitte „Jah“
-    rida = next(r for r in sait[YLD].split('<details class="vt-r">')[1:] if "Kui palju on vabu ametikohti?" in r)
-    assert "kui aasta varem</b>" in rida.split("</summary>")[0] and "<b>Jah</b>" not in rida
     # arv ei murdu telefonis kahele reale (sidumistühik)
-    assert f"{int(round(D.v_n)):,}".replace(",", " ") in sait[YLD]
+    assert f"{int(round(D.v_n)):,}".replace(",", "\u00a0") in sait[TEINE]
 
 
 def test_leht_ei_anna_nou_ja_utleb_mida_ei_naita(sait):
@@ -166,8 +157,8 @@ def test_leht_ei_anna_nou_ja_utleb_mida_ei_naita(sait):
         t = tekst(pealeht(sait[f])).lower()
         for sona in ("soovitame", "peaksid", "peaksite", "tasub ", "parim valik", "mahajää"):
             assert sona not in t, (f, sona)
-    y = tekst(pealeht(sait[YLD]))
-    assert "Nõu leht ei anna" in y and "Leht ei ütle, mis suund on õige" in y
+    y = tekst(sait[SAMAS])  # „Mida need lehed ei näita?“ on esimese suuna lehel klõpsu taga
+    assert "Lehed ei anna nõu" in y and "Lehed ei ütle, mis suund on õige" in y
     assert "Kuulutused on ühest portaalist" in y and "registreerimisel ei küsita põhjust" in y
 
 
@@ -177,10 +168,9 @@ def test_ettevotete_aastamuutus_on_2024_2025(A, sait):
     if not ALA:
         pytest.skip("rühmade andmeid (sisu/ryhmad.csv) pole")
     assert (ALA["y0"], ALA["y1"]) == ("2024", "2025") or (int(ALA["y0"]), int(ALA["y1"])) == (2024, 2025)
-    for f in (YLD, TEINE):
-        t = tekst(pealeht(sait[f]))
-        assert "2024 → 2025" in t and "2025 → 2026" not in t, f
-    assert ALA["nimi"] in tekst(sait[TEINE]) and "ei näita, kus nad inimesi palkavad" in tekst(sait[YLD])
+    t = tekst(pealeht(sait[TEINE]))
+    assert "2024 → 2025" in t and "2025 → 2026" not in t
+    assert ALA["nimi"] in tekst(sait[TEINE])
 
 
 def test_vaide_ettevotluse_kohta_naitab_piiri(sait):
@@ -226,13 +216,13 @@ def test_avalehe_neli_ust_on_menuu_kusimused(A, sait):
     menuu = re.search(r'<ul class="menu">(.*?)</ul>', sait["index.html"], re.S).group(1)
     for fail, kys, vastus in uksed:
         assert f'<a href="{fail}">{kys}</a>' in menuu
-        assert tekst(vastus).strip() and tekst(vastus).strip() == h1(sait[fail]), fail
+        # ring 10: „Kes mida teeb?“ vastuse numbrid on avalehel plokis „Kes kasutab?“, seega uksel on menüü küsimus
+        oodatud = next(v["kusimus"] for v in json.loads((JUUR / "sait" / "vaated.json").read_text(encoding="utf-8"))["vaated"] if v["fail"] == fail) if fail == "kes-mida-teeb.html" else h1(sait[fail])
+        assert tekst(vastus).strip() and tekst(vastus).strip() == oodatud, fail
     # avaleht on kõigile avatud ametite töötajatele: pealkiri ei ole ainult arendajate kohta
-    # ring 9 (Kadri 2.12.2026, „A: harjumused ees“): pealkiri ütleb, kui paljud Eesti inimesed tehisaru kasutavad;
-    # oskuste lause on ploki „Mida õpitakse ja mida küsitakse?“ pealkiri. Kolme numbri rida kadus.
-    assert "arendaja" not in h1(sait["index.html"]).lower() and "Eesti inimestest kasutab tehisaru" in h1(sait["index.html"])
+    # ring 10 (Kadri 2.12.2026, „A: töö tehnika ette“): pealkiri on Eesti IT-kuulutustest; oskuste lause on esimesel uksel
+    assert "arendaja" not in h1(sait["index.html"]).lower() and "Eesti IT-tööandjat" in h1(sait["index.html"])
     assert 'class="tn-rida"' not in sait["index.html"]
     import kasvavad
     if kasvavad.oskused(A) is not None:
-        assert "jälgitud oskusest" in tekst(sait["index.html"].split('id="h-oppimine"')[1].split("</h2>")[0])
-        assert uksed[0][0] == YLD and "Jälgitud oskustest" in tekst(uksed[0][2])
+        assert uksed[0][0] == YLD and "jälgitud oskusest" in tekst(uksed[0][2])

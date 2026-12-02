@@ -173,7 +173,12 @@ def kpi_plaat(pid, lbl, big, per, kontekst, src, fookus=False, href=""):
 # Esmakordsele lugejale (kolleeg, kes saab lingi): mis sait see on. Kadri 8.11.2026, enne kolleegidele näitamist.
 # Lühike päis (Kadri 8.11.2026: pealkiri ja selle all olev tekst lühemaks, allikad ühe lingi taha)
 # Kadri 27.11.2026 (eesmärk): sait on „täna“ orienteerumise koht: tehisaru seis, mõju tööle ja mis on muutunud
-TUTVUS = "Igapäevane ülevaade: kuidas tehisaru muudab tööd Eestis, mida eri rühmad teevad ja kuhu saab liikuda. Iga number on allikaga."
+# Põhisõnum (Kadri 2.12.2026 01:50): „põhisõnum peaks keskenduma sellele, kuidas tehisaru meie igapäevaelu muudab ja mõjutab,
+# oleme kõik hetkel jälgijad ning vaatame, mis saab, nii kaua kuni see on relevantne“. Sama sõnum on lehel „Mis see sait on“.
+# 01:59: „fookus peab olema ikka tehnilisem tervel saidil, muidu jääb see nõrgaks“.
+TUTVUS = ("Tehisaru muudab meie igapäevaelu ja kõige kiiremini tööd: agendid teevad osa koodist, kuulutused küsivad uusi oskusi "
+          "ja mudelid suudavad üha pikemaid ülesandeid. Praegu oleme kõik jälgijad. See sait mõõdab, mis Eestis muutub, "
+          "nii kaua, kui see on oluline. Iga number on allikaga.")
 
 KOOPIA_KES = {"ma-": "ELi tehisaru määrus"}
 
@@ -355,17 +360,19 @@ def uuenduste_loend(A, vaated, ein, ein25, eeb, ds, kuu, t_ee, t_koht, h_uus, h_
 
 def tana_h1(A):
     """Avalehe pealkiri. Ring 9 (Kadri 2.12.2026 01:12, kaart „A: harjumused ees“): avaleht algab sellest, kui paljud
-    Eesti inimesed tehisaru kasutavad ja kuidas harjumus aastaga muutus (avaleht_harjumused.h1). Varem (1.12.2026, O1) algas
+    Eesti inimesed tehisaru kasutavad ja kuidas harjumus aastaga muutus (moodul eemaldati ringis 10). Varem (1.12.2026, O1) algas
     avaleht kuulutuste oskustest; see lause on nüüd ploki „Mida õpitakse ja mida küsitakse?“ pealkiri.
     Koondamiste lause ei ole enam pealkirjas (Kadri 2.12.2026 00:54: tehisaru kui koondamise põhjust „nagunii ausalt ei
-    öelda“); statistika ulatus koondamiste suhtes on ploki „Mis viimati juhtus“ alapealkirjas (Kadri 29.11.2026)."""
-    import avaleht_harjumused as ah
+    öelda“); statistika ulatus koondamiste suhtes on ploki „Mis viimati juhtus“ alapealkirjas (Kadri 29.11.2026).
+    Ring 10 (Kadri 2.12.2026 01:59 „fookus peab olema ikka tehnilisem tervel saidil“ ja kaart „A: töö tehnika ette“):
+    pealkiri on Eesti IT-kuulutustest (avaleht_tehniline.h1); inimeste kasutus on ploki „Kes kasutab?“ pealkirjas."""
+    import avaleht_tehniline as atn
     from kes_mida_teeb import KASUTAS, Ryhmad
     ein = andmed.leia(A, IN, "EE", "uusim")
     v1 = Ryhmad(A).eesti_vaja(KASUTAS, "IND_TOTAL")[1]
     if abs(ein["vaartus"] - v1) > 0.05:
-        raise AndmeViga(f"Avalehe pealkiri: inimeste kasutus on andmekihis {pr(ein['vaartus'])}%, failis ryhmad.csv {pr(v1)}%")
-    return ah.h1(A)
+        raise AndmeViga(f"Avaleht: inimeste kasutus on andmekihis {pr(ein['vaartus'])}%, failis ryhmad.csv {pr(v1)}%")
+    return atn.h1(A)
 
 
 def statistika_lause(A):
@@ -434,7 +441,6 @@ def avaleht(A, vaade, vaated):
     # Uus ülesehitus (Kadri 30.11.2026, otsus O9): avalehel on tänane seis, viimased muutused, neli ust ja ameti otsing.
     # Arendajate tahvel (29.11.2026) on lehe „Arendajad ja IT“ algus; teemade tahvel ja ajalugu on klõpsu taga.
     from teema_tahvel import uksikasjad
-    import avaleht_harjumused as ah
     # Ring 9 (Kadri 2.12.2026, „A: harjumused ees“): kolme numbri rida (tööl, töötus, vabad ametikohad) kadus. Tööl
     # kasutamine on lehel „Kes mida teeb?“, töötus ploki „Mis viimati juhtus“ kokkuvõttes, vabad ametikohad Töö lehel.
     pea = f"""
@@ -451,22 +457,29 @@ def avaleht(A, vaade, vaated):
         ("ajalugu", "Kuidas siia jõudsime?", "ajatelg 2021–2026", ajaloo_jaotis(A, tana, vaated)),
     ])
     allikad = f'<details class="allikad-l"><summary>Kuidas neid numbreid lugeda</summary><div>{metoodika}</div></details>'
-    return (pea + ah.harjumused(A, vaated) + ah.oppimine(A, vaated) + '<div class="g12">' + sec_aeg + "</div>" + uksed(A, vaated)
+    # Ring 10 (Kadri 2.12.2026, kaart „A: töö tehnika ette“): Eesti kuulutuste tööriistad ja agendid → kuidas tööriistad maailmas
+    # vahetuvad → mida mudelid suudavad → kes kasutab (üks rida) → mis viimati juhtus. Ringi 9 harjumuste joonised on lehel
+    # „Kes mida teeb?“; kuulutuste oskused on „Kus on võimalus?“ uksel, seega ploki „Mida õpitakse“ avalehel enam ei ole.
+    import avaleht_tehniline as atn
+    tehnika = ('<div class="g12">' + atn.sec_kuulutused(atn.kuulutused(A), avalehel=True) + "</div>"
+               + '<div class="g12">' + atn.sec_tooriistad(A) + "</div>" + atn.sec_mudelid(A, vaated) + atn.sec_kasutajad(A, vaated))
+    return (pea + tehnika + '<div class="g12">' + sec_aeg + "</div>" + uksed(A, vaated, kys_ainult=("kes",))
             + '<div class="g12">' + ameti_otsing() + "</div>" + allikad + lisa)
 
 
 UKSED = ("voimalus", "uudised", "kes", "reeglid")  # menüü järjekord; „Kus on võimalus?“ on esimene (otsus O1, 1.12.2026)
 
 
-def uksed(A, vaated):
+def uksed(A, vaated, kys_ainult=()):
     """Neli ust: menüü neli küsimust, igaühe all sihtlehe pealkirja esimene pool. Nii ütleb avaleht sama, mida leht ise
-    (Kadri 28.11.2026: pealkirjad ei tohi teineteisele vastu rääkida)."""
+    (Kadri 28.11.2026: pealkirjad ei tohi teineteisele vastu rääkida). Vaatel `kys_ainult` on all vaate küsimus, sest selle
+    vastuse numbrid on avalehel juba olemas (iga number on lehel üks kord)."""
     rida = []
     for vid in UKSED:
         v = next((x for x in vaated if x["id"] == vid), None)
         if v is None or v["olek"] != "valmis":
             raise AndmeViga(f"Avalehe uks viib vaatele {vid}, mis ei ole valmis")
-        vastus = re.sub(r"<[^>]+>", "", taida(v["h1"], A).split("¦")[0]).strip()
+        vastus = (e(v["kusimus"]) if vid in kys_ainult else re.sub(r"<[^>]+>", "", taida(v["h1"], A).split("¦")[0]).strip())
         rida.append(f'<li><a href="{v["fail"]}"><span class="uks-k">{e(v["menuu"])}</span><span class="uks-v">{vastus}</span></a></li>')
     return f"""
 <section class="jaotis uksed" id="uksed" aria-labelledby="h-uksed">
@@ -477,9 +490,7 @@ def uksed(A, vaated):
 
 # ---------------------------------------------------------------- Töö vaate Eesti rida
 
-# Keeletoimetus 29.11.2026: „tehisaru: kaudne“ ei olnud lause; lugejale terve ütlus
-ROLL_LAUSE = {"otsene": "tehisaru on põhjus", "osaline": "tehisaru on üks põhjus", "kaudne": "kaudne seos tehisaruga",
-              "tulevikus": "tehisaru võib mõjutada tulevikus", "ei_pohjus": "tehisaru ei ole põhjus", "ei_mainita": "tehisaru ei mainita"}
+# Ring 10 (Kadri 2.12.2026 00:54): seire hinnangut koondamise põhjuse kohta lehtedel ei näidata; ROLL_NIMI jääb andmete kontrolliks
 ROLL_NIMI = {"otsene": "otsene põhjus", "osaline": "üks põhjus", "kaudne": "kaudne", "tulevikus": "võib tulevikus",
              "ei_pohjus": "pole põhjus", "ei_mainita": "ei mainita"}
 

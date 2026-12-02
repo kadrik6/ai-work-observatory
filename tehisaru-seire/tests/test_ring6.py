@@ -252,10 +252,8 @@ def test_pealkiri_ei_vaida_muutust_kui_osa_on_sama(sait, T):
 
 def test_ylevaate_tahvli_rida_viib_registreerimiste_juurde(sait, R, T):
     X = eresidendid.andmed(R, T)
-    yl = sait["kus-on-voimalus.html"]
-    assert f'href="{OMA}#vaide"' in yl and 'id="vaide"' in sait[OMA]
-    rida = yl.split("Kas alustajaid on rohkem?")[1].split("</details>")[0]
-    assert "e-residentsuse programmi andmelaud" in tekst(rida) and f'{X["read"][-1]["eres"]:,}'.replace(",", " ") in tekst(rida)
+    # 2.12.2026: ülevaate tahvel kadus (Kadri: „väga õnnetu“); e-residentide arv on suuna lehel
+    assert 'id="vaide"' in sait[OMA] and str(X["read"][-1]["eres"]) in tekst(sait[OMA])  # neljakohaline arv tühikuta
 
 
 def test_toovoog_laeb_ja_salvestab_andmelaua():

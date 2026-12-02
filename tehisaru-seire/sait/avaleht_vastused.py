@@ -85,7 +85,7 @@ def viimati(A, tana, paevi=VIIMATI_PAEVI):
     Näidatakse ajajärjekorras, uuem üleval (sisuloogika 12: sündmused ajajärjekorras).
     Tagastab [(iso, rühm, lause, allikas, url, märkus)]."""
     from avaleht_tahvel import _eesti_pealkiri
-    from lehed_ulevaade import ROLL_LAUSE, koondamise_arv
+    from lehed_ulevaade import koondamise_arv
     t0 = (tana - datetime.timedelta(days=paevi)).isoformat()
     tana_i = tana.isoformat()
     juht = {}
@@ -104,7 +104,8 @@ def viimati(A, tana, paevi=VIIMATI_PAEVI):
         lause = _eesti_pealkiri(r).rstrip(".")
         if g == "töö" and firmad and firmad[0] in juht:
             j = juht[firmad[0]]
-            markus = ROLL_LAUSE[j['roll']] + (f"; Eestis {koondamise_arv(j)}" if koondamise_arv(j) != "arv pole teada" and koondamise_arv(j) not in lause else "")
+            # Ring 10: seire hinnangut põhjuse kohta („tehisaru on põhjus“) ei näidata (Kadri 2.12.2026 00:54)
+            markus = f"Eestis {koondamise_arv(j)}" if koondamise_arv(j) != "arv pole teada" and koondamise_arv(j) not in lause else ""
         jrk = (-arv if g == "töö" else 0, 0 if r.get("valdkond") == "tehisaru" else 1, "".join(chr(255 - ord(c)) for c in r["kuupaev"]))
         kand.append({"iso": r["kuupaev"][:10], "g": g, "lause": lause, "allikas": r.get("allikas", ""),
                      "url": r.get("url", ""), "markus": markus, "firmad": set(firmad), "jrk": jrk})

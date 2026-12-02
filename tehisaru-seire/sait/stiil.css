@@ -1755,7 +1755,6 @@ html[data-t] h2:has(> .kys) { max-width: 76ch; }
 .ar-arv { font: 700 11px var(--font-sans); text-anchor: middle; dominant-baseline: central; pointer-events: none; font-variant-numeric: tabular-nums; }
 .ar-arv-nim { fill: var(--on-signal); } .ar-arv-ava { fill: var(--signal); } .ar-arv-muu { fill: var(--ink); }
 .ar-p { stroke-width: 2; }
-.ar-p.ar-nim { fill: var(--signal); stroke: var(--signal); }
 .ar-p.ar-ava { fill: var(--panel); stroke: var(--signal); stroke-width: 2.5; }
 .ar-p.ar-muu { fill: var(--context); stroke: var(--mark-ctx); }
 .ar-p.ar-reg { fill: var(--ink); stroke: var(--ink); }
@@ -1768,7 +1767,7 @@ html[data-t] h2:has(> .kys) { max-width: 76ch; }
 .ar-leg { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px; font-size: 13.5px; color: var(--ink-2); }
 .ar-leg span { display: inline-flex; align-items: center; gap: 6px; }
 .ar-leg i { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-.ar-leg .ar-nim { background: var(--signal); } .ar-leg .ar-ava { border: 2.5px solid var(--signal); }
+.ar-leg .ar-ava { border: 2.5px solid var(--signal); }
 .ar-leg .ar-muu { background: var(--context); border: 2px solid var(--mark-ctx); }
 .ar-leg .ar-stat { width: 16px; height: 5px; border-radius: 0; background: var(--mark-ctx); }
 .ar-koik { margin-top: 6px; font-size: 14px; }

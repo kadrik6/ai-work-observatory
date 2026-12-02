@@ -52,7 +52,7 @@ def test_sundmused_neljal_rajal_ja_koondamise_kordus_jaab_valja(A):
     assert sum(1 for s in S if s["liik"] == "too") == ootus
     assert len([s for s in S if s["liik"] == "reg"]) >= len(A["otsused"])
     for s in S:
-        assert s["seos"] in ("nim", "ava", "muu", "lig", "reg", "num") and s["tekst"] and s["lisa"]
+        assert s["seos"] in ("ava", "muu", "lig", "reg", "num") and s["tekst"] and (s["lisa"] or s["liik"] == "too")
     # keeletoimetus 29.11.2026: tehisaru roll on lause, mitte silt „tehisaru: kaudne“
     assert not any(s["lisa"].startswith("tehisaru: ") for s in S)
 
@@ -83,10 +83,12 @@ def test_joonisel_on_ainult_telje_sundmused_ja_iga_tapp_viib_loendi_reale(A):
     assert "juuni 2026 kuni veebruar 2027" in h and "Samale ajale langemine ei tähenda seost." in h
     hiljem = [s for s in ajarajad.koik_sundmused(A, tana) if s["liik"] == "reg" and s["p"] > t1]
     assert ("Teljest paremale jäävad:" in h) == bool(hiljem)
-    # vaikimisi on joonise all sõnadega uusim teade, kus ettevõte nimetab tehisaru põhjusena
+    # vaikimisi on joonise all sõnadega uusim teade, mis koondab tehisarule väga avatud ametikohti. Ring 10 (Kadri 2.12.2026
+    # 00:54): ettevõtte enda öeldud põhjus ei anna värvi ega silti.
     valik = h.split('class="ar-valik" aria-live="polite">')[1].split("</p>")[0]
-    nim = [s for s in S if s["seos"] == "nim" and s["p"] <= tana]
-    assert (nim[-1]["tekst"].split(":")[0] in valik) if nim else ("Klõpsa täpil" in valik)
+    ava = [s for s in S if s["seos"] == "ava" and s["p"] <= tana]
+    assert (ava[-1]["tekst"].split(":")[0] in valik) if ava else ("Klõpsa täpil" in valik)
+    assert not any(s["seos"] == "nim" for s in S) and "nimetab tehisaru põhjusena" not in h and "ar-nim" not in h
 
 
 def test_tuhi_telg_ei_jata_tuhja_plokki(A):

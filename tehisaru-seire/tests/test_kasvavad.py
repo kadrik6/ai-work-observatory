@@ -228,7 +228,7 @@ def test_kasvavate_plokk_on_suuna_lehel_ja_numbrid_tulevad_failist(sait):
     if any(r["hype"] for r in R["read"]):
         assert "Ühe aasta hüpe" in t
     # tahvli rida viib plokini
-    assert "Mis ametirühm on kõige rohkem kasvanud?" in sait["kus-on-voimalus.html"]
+    assert 'id="kasvavad"' in sait[TEINE]  # 2.12.2026: ülevaate tahvel kadus, plokk on suuna lehel
     # Eesti ees: selles plokis ei ole teiste riikide ega Eurostati numbreid
     assert not re.search(r"Eurostat|Soome|ELi keskmi", t)
 
@@ -238,7 +238,7 @@ def test_kasvavate_plokk_ei_anna_nou(sait, sait_oskustega):
         for f in (SAMAS, TEINE):
             t = tekst(s[f][s[f].index("<main"):s[f].index("</main>")])
             assert not re.search(r"\b(soovitame|peaksid|peaksite|õpi ära|tasub valida|parim valik)\b", t, re.I), f
-    assert "mitte seda, mis oskused aasta pärast loevad" in tekst(sait["kus-on-voimalus.html"])
+    assert "mitte seda, mis oskused aasta pärast loevad" in tekst(sait[SAMAS])
 
 
 # ------------------------------------------------------------------ tööportaalid
@@ -350,15 +350,13 @@ def test_oskuste_plokk_ja_jagajad_uue_koguja_andmetel(A, sait_oskustega):
     assert "Seire loeb 5 oskust ja tööriista; üldoskusi" in t and "ainult nimestiku piires" in t
     # Kadri 2.12.2026: keeli ja juhiluba saidil ei ole, ka siis, kui koguja vanem väljund neid sisaldab
     assert not re.search(r"juhilu|keel(?:t|i|ed|te)\b|Inglise keel|Vene keel", t)
-    # ring 9 (Kadri 2.12.2026): avalehel on oskuste lause ploki „Mida õpitakse ja mida küsitakse?“ pealkiri, h1 on kasutuse kohta
-    assert "<b>Töökuulutustes on 5 jälgitud oskusest sagedasemad tehisaru, Excel ja SQL</b></h2>" in sait_oskustega["index.html"]
-    y = sait_oskustega["kus-on-voimalus.html"]
-    assert y.index("Mis oskusi kuulutused küsivad?") < y.index("Kui paljud kuulutused mainivad tehisaru?")
+    # ring 10: avalehel on oskuste lause esimesel uksel („Kus on võimalus?“), sest samas ametis lehe pealkiri on see lause
+    assert "Kuulutustes on 5 jälgitud oskusest sagedasemad tehisaru, Excel ja SQL" in tekst(sait_oskustega["index.html"].split('id="uksed"')[1])
     ank, ids = set(re.findall(r'href="#([^"]+)"', h)), set(re.findall(r'id="([^"]+)"', h))
     assert ank <= ids, ank - ids
     # „Kui paljud kuulutused mainivad tehisaru?“: lugeja ja jagaja on loetava tekstiga kuulutused
     K = voimalus.kuulutused(B)
-    assert K["tekstiga"] == n and f"muu ameti kuulutust {arv(n)}-st, mille teksti saab lugeda" in tekst(y)
+    assert K["tekstiga"] == n and f"Tehisaru mainimist saab otsida ainult {arv(n)} kuulutusest, mille teksti saab lugeda" in tekst(h).replace("\u00a0", " ")
     # IT-kuulutuste tööandjate osakaal: jagaja on tööandjad, kelle kuulutuse teksti saab lugeda
     T = tv.ee_kuulutused(B)
     T0 = B["ai_kuulutused"]["it_toovahendid"]

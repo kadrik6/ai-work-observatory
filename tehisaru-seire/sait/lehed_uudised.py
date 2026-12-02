@@ -1001,7 +1001,7 @@ def palkamine(A):
     K = (A.get("koondamised") or {}).get("juhtumid") or []
     if not F or not K:
         return ""
-    from lehed_ulevaade import ROLL_LAUSE, koondamise_arv
+    from lehed_ulevaade import koondamise_arv
     jarjestus, read, selgitused = [], [], []
     K = sorted(K, key=lambda r: r["kuupaev"], reverse=True)
     for j in K:
@@ -1020,7 +1020,6 @@ def palkamine(A):
         js = [j for j in K if j["ettevote"] == f]
         arvud = "".join(
             f'<div class="pk-k" id="pk-{e(j["id"])}"><b>{e(koondamise_arv(j))}</b> <span class="pk-d">{j["kuupaev"][5:7]}.{j["kuupaev"][:4]}</span>'
-            f'<small>{e(ROLL_LAUSE[j["roll"]])}</small>'
             + (f'<small>esimeses teates {e(koondamise_arv(j["arv_varem"]))}</small>' if j.get("arv_uuendus") else "") + '</div>' for j in js)
         pohjused = "".join(
             f'<div class="pk-k"><p>{e(terve_lause(j["pohjus"]))}</p><small>{a(j["url"], j["allikas"])}'
