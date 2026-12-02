@@ -68,6 +68,11 @@ def test_koondamise_pohjus_ei_anna_silti_ega_varvi(sait):
     „tehisaru on põhjus“ sildid avalehele ja uudiste lehele; ring 10 võttis need ära."""
     for f in ("index.html", "uudised.html", "too.html"):
         t = re.sub(r"<[^>]+>", " ", sait[f])
-        for s in ("nimetab tehisaru põhjusena", "tehisaru on põhjus", "tehisaru on üks põhjus", "tehisaru ei ole põhjus", "kaudne seos tehisaruga"):
+        for s in ("nimetab tehisaru põhjusena", "tehisaru on põhjus", "tehisaru on üks põhjus", "tehisaru ei ole põhjus", "kaudne seos tehisaruga",
+                  "tehisaru otsene põhjus", "tehisaru üks põhjus"):
             assert s not in t, (f, s)
+        # Ring 18 (uudiste koguja 2.12.2026 13:01): uudiste lehe koondamisridadel olid veel tehisaru rolli sildid teise sõnastusega.
+        # Silte ei ole ühtegi; uudise enda kokkuvõttes võib „tehisaru ei mainita“ olla, sest see kirjeldab uudist.
+        sildid = re.findall(r'class="u-t[^"]*"[^>]*>([^<]*)<', sait[f])
+        assert not [x for x in sildid if x.startswith("tehisaru")], (f, sorted(set(x for x in sildid if x.startswith("tehisaru"))))
         assert "ar-nim" not in sait[f], f
