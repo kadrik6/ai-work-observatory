@@ -355,12 +355,12 @@ import lehed_ulevaade  # noqa: E402
 
 def test_avaleht_on_signaalitahvel(A, sait):
     """Kadri 14.11.2026 valis avalehe näidise C: teemade tahvel ja ajajoon; telefonis neli veergu ja avanev rida."""
-    h = sait["index.html"]
+    h = sait["analuusilaud.html"]
     main = h[h.index("<main"):h.index("</main>")]
     # Kadri 27.11.2026 („Täna“, kaks osa): mis muutus on enne teemade seisu
     assert main.index('id="muutus"') < main.index('id="teemad"')
     # Kadri 27.11.2026 eelvaade: koondamisteated on loendis üks rida, iga firma üks kord, link Töö koondamistele
-    loend = _jaotis(sait["index.html"], "muutus").split("Kahe kuu kokkuvõte")[1]
+    loend = _jaotis(sait["analuusilaud.html"], "muutus").split("Kahe kuu kokkuvõte")[1]
     assert loend.count("Koondamine:") == 0 and loend.count("teatas koondamisest") <= 1
     if "teatas koondamisest" in loend:
         rida = tekst(loend.split("teatas koondamisest")[1].split("</li>")[0])
@@ -385,43 +385,41 @@ def test_avaleht_on_signaalitahvel(A, sait):
 
 
 def test_avaleht_viis_vastust(A, sait):
-    """Esmakülastaja teekonnad 28.11.2026 (Kadri „Olgu, proovime seda teed, jätka.“, T1–T3): avaleht vastab viiele
-    küsimusele lugeja järjekorras. Täpitelg kadus (T2), sest täpi sisu nägi ainult hiirega."""
+    """Esmakülastaja teekonnad 28.11.2026 (Kadri „Olgu, proovime seda teed, jätka.“, T1–T3): avaleht vastab lugeja
+    küsimustele lugeja järjekorras. Täpitelg kadus (T2), sest täpi sisu nägi ainult hiirega."""
     import datetime
     import avaleht_tahvel as at
     import avaleht_vastused as av
-    h = sait["index.html"]
-    main = h[h.index("<main"):h.index("</main>")]
-    # Kadri 29.11.2026 valis „IT-lugejad ja värbajad“: kolm numbrit, Eesti kuulutused, tööriistad, koondajad, mis viimati
-    # juhtus ja mis tuleb, üldnäitajate rida; teemade tabel, ajalugu ja ameti otsing on klõpsu taga (Üksikasjad)
-    # 30.11.2026 (uus ülesehitus, otsus O9): avaleht on kõigile avatud ametite töötajatele: kolm numbrit, mis viimati
-    # juhtus ja mis tuleb, neli ust (menüü küsimused), ameti otsing; teemade tabel ja ajalugu on klõpsu taga.
-    # Arendajate kuulutused ja tööriistad on lehel „Arendajad ja IT“, koondajad Tööturu lehel.
-    # Ring 9 (Kadri 2.12.2026, „A: harjumused ees“): kolme numbri asemel harjumused ja õppimine, siis mis viimati juhtus
     # Ring 10 (Kadri 2.12.2026 01:59 „fookus peab olema ikka tehnilisem“ ja kaart „A: töö tehnika ette“): Eesti kuulutuste
-    # tööriistad ja agendid, kuidas tööriistad vahetuvad, mida mudelid suudavad, kes kasutab (üks rida), mis viimati juhtus
-    kohad = [main.index(x) for x in ('id="kuulutused"', 'id="tooriistad"', 'id="mudelid"', 'id="kasutajad"', 'id="muutus"', 'id="uksed"',
-                                     'id="puudutab"', 'id="h-uksikasjad"', 'id="teemad"', 'id="ajalugu"')]
+    # tööriistad ja agendid, kuidas tööriistad vahetuvad, mida mudelid suudavad, kes kasutab (üks rida)
+    # Ring 11 (Kadri 2.12.2026 09:45 „rakenda nüüd uus kujundus ja ülesehitus“, laborivariant A): avalehel on pealkiri,
+    # nupp analüüsilauale, foto, rida „Täna“ (neli numbrit samas järjekorras) ja neli ust. Mis viimati juhtus, ameti otsing,
+    # teemade tabel ja ajalugu on analüüsilaua vaates „Eesti“.
+    i = sait["index.html"]
+    im = i[i.index("<main"):i.index("</main>")]
+    kohad = [im.index(x) for x in ('id="kuulutused"', 'href="analuusilaud.html"', 'class="foto"', 'id="tana"', 'id="tooriistad"',
+                                   'id="mudelid"', 'id="kasutajad"', 'id="uksed"')]
     assert kohad == sorted(kohad)
-    assert all(f'id="{x}"' not in main for x in ("harjumused", "oppimine", "koondajad"))
+    assert all(f'id="{x}"' not in im for x in ("harjumused", "oppimine", "koondajad", "muutus", "teemad", "ajalugu"))
+    # kes kasutab: üks number kahe aastaga, allikas Statistikaamet; mudelid: METRi number ja aastate võrdlus
+    kas = im.split('id="kasutajad"')[1].split("</div>")[0]
+    assert "<figure" not in kas and "Statistikaamet IT71" in kas and "aasta varem" in kas
+    assert "METR" in im.split('id="mudelid"')[1].split("</div>")[0]
+    h = sait["analuusilaud.html"]
+    main = h[h.index("<main"):h.index("</main>")]
+    ee = main[main.index('id="eesti"'):main.index('id="maailm"')]
+    kohad = [ee.index(x) for x in ('id="koondajad"', 'id="muutus"', 'id="puudutab"', 'id="h-uksikasjad"', 'id="teemad"', 'id="ajalugu"')]
+    assert kohad == sorted(kohad)
     assert 'id="kuulutused"' in sait["too-toovahendid.html"] and 'id="koondajad"' in sait["too.html"]
     yks = main[main.index('id="h-uksikasjad"'):]
     assert all(f'id="{x}"' in yks for x in ("teemad", "ajalugu"))
-    # kes kasutab: üks rida, kaks allikat; harjumuste joonised on lehel „Kes mida teeb?“
-    kas = _jaotis(h, "kasutajad")
-    assert "<figure" not in kas and "Statistikaamet, IT71" in kas and "isoc_ai_iaiu" in kas and 'href="kes-mida-teeb.html"' in kas
-    # mudelid: joonis ja link lehele „Mudelid“; kuulutuste alapealkiri ei korda pealkirja numbreid
-    assert 'href="mudelid.html"' in _jaotis(h, "mudelid") and "<figure" in _jaotis(h, "mudelid")
-    # lead ei seleta põhitõdesid (Kadri 29.11.2026); metoodika on klõpsu taga
-    lead = tekst(re.search(r'<p class="lead">(.*?)</p>', h, re.S).group(1))
-    assert "16–74" not in lead and "valimivea" not in lead and "Agent on tööriist" not in lead
     assert "Kuidas neid numbreid lugeda" in main and "valimivea piiri sisse" in main
     # statistika ulatus on koondajate juures (Kadri 29.11.2026: kas koondamised on statistikas sees)
     from too_tahvel import Andmed, statistikast_valjas
     if statistikast_valjas(Andmed(A))["valjas"]:
         # ring 9: lause on ploki „Mis viimati juhtus“ alapealkirjas, sest pealkiri ei ole koondamiste kohta
         assert "pole selles veel sees" in tekst(_jaotis(h, "muutus")) and "pole selles veel sees" in tekst(_jaotis(sait["too.html"], "koondajad"))
-    # ameti otsing avalehel: andmed on samad mis Minu ameti lehel ja tulemus viib sinna
+    # ameti otsing analüüsilaual: andmed on samad mis Minu ameti lehel ja tulemus viib sinna
     import json as _json
     L = _json.loads(re.search(r'id="ao-andmed">(.*?)</script>', h, re.S).group(1))
     M = _json.loads(re.search(r'id="ma-andmed">(.*?)</script>', sait["too-minu-amet.html"], re.S).group(1))
@@ -470,10 +468,10 @@ def test_teemalehel_on_kaart_ja_jarjestus_korvuti(sait):
 
 def test_ulevaate_tootuse_kuunumber_tuleb_failist(sait):
     kuu, v = lehed_ulevaade.tootus()["EE"][-1]
-    rida = tekst(_jaotis(sait["index.html"], "teemad").split('href="too.html"')[1].split("</tr>")[0])
+    rida = tekst(_jaotis(sait["analuusilaud.html"], "teemad").split('href="too.html"')[1].split("</tr>")[0])
     assert f"{komponendid.pr(v)}%" in rida and f"töötus · {komponendid.KUUD[int(kuu[5:]) - 1]} {kuu[:4]}" in rida
     # 5.11 sisuloogika: töötus ei ole avalehe h1-s tehisaru kasutuse kõrval
-    assert "töötus" not in re.search(r"<h1>(.*?)</h1>", sait["index.html"], re.S).group(1)
+    assert "töötus" not in re.search(r"<h1>(.*?)</h1>", sait["analuusilaud.html"], re.S).group(1)
 
 
 def test_kuu_seesytlev_on_eesti_keeles():
@@ -498,8 +496,8 @@ def test_hangete_aastaid_ei_vorrelda_enne_inimese_kontrolli(sait):
     # Kadri 8.11.2026 16:29: pimeülevaatus tehtud, „katseline“ ära; aastaid ikka ei võrrelda enne klassifikaatori uuendust
     assert "katseline" not in osa and "pimesi" in osa and "tulbad2" not in osa
     # 27.11.2026: hanked on avalehel rida „Riik ja Eesti“ ainult viimase arvuga, aastaid ei võrrelda
-    rida = _jaotis(sait["index.html"], "teemad").split('class="ps tv-riik"')[1].split("</p>")[0]
-    assert "hanget" in rida and not re.search(r"20\d\d[–-]20\d\d", tekst(rida)) and "aastatulbad" not in sait["index.html"]
+    rida = _jaotis(sait["analuusilaud.html"], "teemad").split('class="ps tv-riik"')[1].split("</p>")[0]
+    assert "hanget" in rida and not re.search(r"20\d\d[–-]20\d\d", tekst(rida)) and "aastatulbad" not in sait["analuusilaud.html"]
     assert 'id="hanked"' not in sait["avalik-sektor.html"]
 
 
@@ -877,7 +875,7 @@ def test_vana_aadress_suunab_uuele(tmp_path, A):
 
 
 def test_avaleht_viib_lahknevusteni_ja_plaadid_on_lingid(sait):
-    h = sait["index.html"]
+    h = sait["analuusilaud.html"]
     assert 'href="lahknevused.html#lahknevused"' in h
     assert 'href="lahknevused.html#lahknevused"' in sait["ettevotted.html"]
     assert ">Allikas</a>" not in sait["kuidas-lugeda.html"]
@@ -1090,7 +1088,7 @@ def test_ettevotete_uued_riiklikud_numbrid_on_oma_paneelis(sait):
 def test_kpi_plaadid_jargivad_lukustatud_valikut_ver1(sait):
     # Kadri 7.11.2026 21:46 „lukusta ver1“ (KPI-labor): kontekst plaatide kaupa, lugeja seda ei muuda
     import lehed_ulevaade
-    h = sait["index.html"]
+    h = sait["analuusilaud.html"]
     assert "data-kiht" not in h and "pl-lyl" not in h  # 14.11.2026: avalehel plaate pole (signaalitahvel)
     for pid, osad in lehed_ulevaade.KPI_VER1.items():
         # 8.11.2026: ver1 laiendati alamlehtede päisele; iga plaat on täpselt ühel lehel
@@ -1149,22 +1147,22 @@ def test_neli_vaiteparandust_8_11(sait):
     # 29.11.2026: avalehe h1 on agentide kohta; hõivatute number on üldnäitajate real
     # 30.11.2026: hõivatute number on avalehe kolme numbri real (üldnäitajate rida kadus koos arendajate tahvliga)
     # 2.12.2026 (ring 9): kolme numbri rida kadus; hõivatute number on lehel „Kes mida teeb?“
-    assert "hõivatutest" in tekst(sait["kes-mida-teeb.html"]) and re.search(r"\d+\. 27st · 20\d\d", tekst(_jaotis(sait["index.html"], "teemad")))
+    assert "hõivatutest" in tekst(sait["kes-mida-teeb.html"]) and re.search(r"\d+\. 27st · 20\d\d", tekst(_jaotis(sait["analuusilaud.html"], "teemad")))
     # 28.11.2026: Statistikaamet võrdleb 2025 ja 2026 ise („ühtse metoodika alusel“, IT71), hoiatus „küsimus võib erineda“ kadus
-    assert "Statistikaamet võrdleb" in sait[INIM] and "Statistikaamet võrdleb ise" in sait["index.html"]
+    assert "Statistikaamet võrdleb" in sait[INIM] and "Statistikaamet võrdleb ise" in sait["analuusilaud.html"]
     assert all("küsimus võib erineda" not in sait[f] and "küsimus võis muutuda" not in sait[f] for f in ("index.html", INIM, "too.html"))
     # 8.11 õhtu: h1 algab Eestist (läbivaatus P4). 26.11.2026 Kadri: „ei selgu, kas vähendab“ jättis mulje, et mõju pole;
     # uus h1 ütleb mõõdetud mõju (tööalane kasutus, IT71 hõivatud) ja jätab lahtiseks ainult koondamiste põhjuse.
     assert h1("too.html").startswith("Tehisaru muudab Eestis juba tööd")
     hanked = _jaotis(sait["hanked.html"], "tahvel")  # 19.11.2026: hangete arv on tahvli esimesel real
-    avaleht = tekst(_jaotis(sait["index.html"], "teemad").split('class="ps tv-riik"')[1].split("</p>")[0])
+    avaleht = tekst(_jaotis(sait["analuusilaud.html"], "teemad").split('class="ps tv-riik"')[1].split("</p>")[0])
     assert re.search(r"Hanked: (\d+) ", avaleht).group(1) == re.search(r'class="vt-n"[^>]*>umbes (\d+)<', hanked).group(1)
     assert "jaan" not in avaleht
 
 
 def test_avalehe_tahvel_numbrid_ja_skaalad(A, sait):
     """Kadri 14.11.2026 (näidis C): iga rida on oma skaalal; ettevõtete kulg on Eurostati rida ja öeldakse nii."""
-    jao = _jaotis(sait["index.html"], "teemad")
+    jao = _jaotis(sait["analuusilaud.html"], "teemad")
     rida = lambda f: jao.split(f'<th scope="row"><a href="{f}')[1].split("</tr>")[0]  # noqa: E731
     assert f'<th scope="row"><a href="{INIM_A}">Inimesed</a>' in jao  # 1.12.2026 (O3)
     assert "Iga rida on oma skaalal" in jao and "ELi keskmine" in jao
@@ -1251,11 +1249,12 @@ def test_uus_leht_avaneb_ulevalt():
 def test_labivaatus_8_11_parandused(sait):
     """Läbivaatus 8.11.2026 õhtul (doc 8BK9uy4sZcCP8Qvvjm34NW), parandused P1–P8 ja kopeeritav fakt."""
     h1 = lambda f: tekst(re.search(r"<h1>(.*?)</h1>", sait[f], re.S).group(1))  # noqa: E731
-    h2 = lambda f, i: tekst(re.search(rf'id="h-{i}">(.*?)</h2>', sait[f], re.S).group(1))  # noqa: E731
+    h2 = lambda f, i: tekst(re.search(rf'id="h-{i}">(.*?)</h[23]>', sait[f], re.S).group(1))  # noqa: E731
     # P1: sihte ei järjestata
-    assert "kõige kaugemal" not in sait["index.html"]
+    assert "kõige kaugemal" not in sait["analuusilaud.html"]
     # P2: iga „viimati“ ütleb, mille kohta see on
-    assert h2("index.html", "muutus").startswith("Mis viimati juhtus ja mis tuleb? ") and "kahe nädalaga" in h2("index.html", "muutus")
+    # ring 11: plokk on analüüsilaua paneel (h3)
+    assert h2("analuusilaud.html", "muutus").startswith("Mis viimati juhtus ja mis tuleb? ") and "kahe nädalaga" in h2("analuusilaud.html", "muutus")
     assert h2("lahknevused.html", "muutused").startswith("Mis allikates viimati muutus? Viimane logikanne on")
     # P3: alamlehtede h1 on vastus, mitte teema nimi
     for f, nimi in [("too-kirjandus.html", "Mida maailmas ja Eestis tehisarust ja tööst kirjutatakse")]:
@@ -1266,7 +1265,7 @@ def test_labivaatus_8_11_parandused(sait):
     assert ">Olek<" not in sait["saidikaart.html"]
     # P6, P7, P8
     assert h2("hanked.html", "tapsus").endswith("masinmärgendite järgi")
-    assert "hindamata" not in h2("index.html", "teemad")
+    assert "hindamata" not in h2("analuusilaud.html", "teemad")
     assert "kolm puhul" not in sait["lahknevused.html"]
     # Kopeeritav fakt: ainult välise allika lingiga plaatidel, lause sisaldab allika lingi
     for f, h in sait.items():
@@ -1284,9 +1283,9 @@ def test_labivaatus_8_11_parandused(sait):
     tut = re.search(r'<p class="tutvus">(.*?)</p>', sait["index.html"], re.S)
     assert tut and "allikaga" in tut.group(1)
     # Kadri 8.11.2026: allikad ja lugemisjuhend on ühe lühikese lingi taga, mitte päises paremal
-    allikad = re.search(r'<details class="allikad-l"><summary>Kuidas neid numbreid lugeda</summary>(.*?)</details>', sait["index.html"], re.S)
+    allikad = re.search(r'<details class="allikad-l"><summary>Kuidas neid numbreid lugeda</summary>(.*?)</details>', sait["analuusilaud.html"], re.S)
     assert allikad and "kuidas-lugeda.html" in allikad.group(1) and "Statistikaamet" in allikad.group(1)
-    assert 'class="seis-t"' not in sait["index.html"]
+    assert 'class="seis-t"' not in sait["analuusilaud.html"]
     js = (Path(__file__).resolve().parents[1] / "sait" / "sait.js").read_text(encoding="utf-8")
     assert "button.kopeeri" in js and "navigator.clipboard" in js and "execCommand('copy')" in js
 
@@ -1299,7 +1298,7 @@ def test_allikad_ja_kuupaevad_iga_tabel_eraldi(sait):
     for f, h in sait.items():
         if f.endswith(".html"):
             assert 'class="seis"' not in h and "Numbrid " not in re.search(r"<header.*?</header>", h, re.S).group(0), f
-    p = re.search(r'<details class="allikad-l">.*?</details>', sait["index.html"], re.S).group(0)
+    p = re.search(r'<details class="allikad-l">.*?</details>', sait["analuusilaud.html"], re.S).group(0)
     kp_ = re.findall(r'<li><time datetime="(\d{4}-\d{2}-\d{2})">', p)
     assert len(kp_) >= 9 and kp_ == sorted(kp_, reverse=True), kp_
     U = {(r["allikas"], r["tabel"]): r["uuendatud"]
@@ -1385,12 +1384,20 @@ def test_ettekanded_ainult_kinnitatud():
     assert [r["id"] for r in v["ettekanded"]] == ["a"] and "liik" not in v["ettekanded"][0]
 
 
-def test_pohimenuu_on_m2_keskel_ilma_joonteta():
-    # Kadri 8.11.2026 22:50 „kasuta M2 riba“: teemad päise keskel, hallid jooned läbipaistvad; 9.11 tavakirjas
+def test_pohimenuu_on_m2_keskel_ilma_joonteta(sait):
+    # Kadri 8.11.2026 22:50 „kasuta M2 riba“: hallid jooned läbipaistvad; 9.11 tavakirjas.
+    # 2.12.2026 (ring 11, „Seire labor“): päis on üks rida: logo, neli küsimust, nupp „Analüüsilaud“, menüü ja teema.
+    # Teemad on tavakirjas ilma vahejoonteta; valitud teema on paks ja sinise joonega all.
     css = (ehita.SIIN / "stiil.css").read_text(encoding="utf-8")
-    m2 = css.split("Põhimenüü M2")[1]
-    assert "justify-content: center" in m2 and "font-weight: 400" in m2  # teemad tavakirjas (Kadri 9.11.2026)
-    assert ".top { border-bottom-color: transparent; }" in m2 and "border-left" not in m2
+    pais = css.split("/* Päis: logo, neli küsimust", 1)[1].split("/* Jaotised:", 1)[0]
+    assert "border-left" not in pais and "justify-content: center" not in pais
+    assert "html[data-t] .menu a, html[data-t] .menu span { height: 40px; padding: 0; font-size: 14px; color: var(--ink-2);" in pais
+    assert 'html[data-t] .menu a[aria-current="page"] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--signal); }' in pais
+    for f in ("index.html", "too.html", "analuusilaud.html"):
+        top = re.search(r'<div class="top-1">(.*?)</header>', sait[f], re.S).group(1)
+        assert top.index('class="mark"') < top.index('class="menu"') < top.index('class="nupp laud-nupp"') < top.index('class="teema"'), f
+        assert 'class="top-2"' not in sait[f], f
+    assert '<a class="nupp laud-nupp" href="analuusilaud.html" aria-current="page">' in sait["analuusilaud.html"]
 
 
 def _vaade(vid):
@@ -1472,11 +1479,9 @@ def test_a1_kujundus_kogu_saidil(A, sait):
     css = (ehita.SIIN / "stiil.css").read_text(encoding="utf-8")
     assert "html[data-t] .plaat" in css and ".pea-rahu" in css
     assert "setAttribute('data-t','1')" in kest.TEEMA_JS  # artefaktis kirjutatakse <html> üle
-    pehme = css.split(':root[data-seire-teema="soft"] {', 1)[1].split("}", 1)[0]
-    # 26.11.2026 Kadri valis heledaks teemaks V9 („Let's apply version 9 for now“): A1 paigutus jääb, valge leht ja
-    # hallid asendusid jaheda heleda lehe ja sinakate hallidega (vt test_hele_teema_v9)
-    assert "--page: #f5f7fb" in pehme and "--surface-2: #eef1f8" in pehme
-    h1 = re.search(r"<h1>(.*?)</h1>", sait["index.html"], re.S).group(1)
+    # 26.11.2026 V9 hele teema; 2.12.2026 (ring 11) „Seire labor“: kõik värvid ja vahed on failis tokenid.css (test_tokenid_uhes_failis)
+    assert "--page:" not in css and "--signal:" not in css
+    h1 = re.sub(r'</?span[^>]*>', "", re.search(r"<h1>(.*?)</h1>", sait["index.html"], re.S).group(1))  # span.nw: rida ei murdu „IT-“ järel
     # 28.11.2026 (Kadri: avalehe ja Töö pealkiri räägivad vastu): sama väide mis Töö lehel, fookus on number
     # 28.11.2026 (läbivaatus O1): avaleht ütleb laiema numbri (kõik inimesed), Töö leht tööalase; mõlemad ütlevad sama suuna
     # 29.11.2026 (Kadri valis „IT-lugejad ja värbajad“): avaleht ütleb agentide kohta; Töö leht ei räägi sellele vastu
@@ -1484,13 +1489,15 @@ def test_a1_kujundus_kogu_saidil(A, sait):
     # 1.12.2026 (otsus O1): lugeja otsus on „mis oskust arendada“, seega algab avaleht oskustest; kasutuse number on lead-is.
     # Kui koguja oskusi ei loe, jääb varasem pealkiri.
     import kasvavad
-    lead = tekst(re.search(r'</h1>\s*<p class="lead">(.*?)</p>', sait["index.html"], re.S).group(1))
+    lead = tekst(re.search(r'<p class="tutvus">(.*?)</p>', sait["index.html"], re.S).group(1))
     # 2.12.2026 (ring 9, Kadri „A: harjumused ees“): avaleht algab sellest, kui paljud kasutavad ja kus harjumus muutus
     # ring 10 (Kadri 2.12.2026, „A: töö tehnika ette“): pealkiri on Eesti IT-kuulutustest; jagaja on loetava tekstiga kuulutuste tööandjad
     import avaleht_tehniline as atn
     n, N, _ = atn.kuulutused(A)["osa"]
     assert re.fullmatch(rf"<b>{n} Eesti IT-tööandjat {N}\u2011st</b> mainib kuulutustes agente või muid tehisaru vahendeid", h1), h1
-    assert lead.startswith("CV.ee Infotehnoloogia kuulutused") and "LinkedIn ei ole sees" in lead, lead
+    # ring 11: allikarida on pealkirja all (.hero-a), lead on saidi tutvustus
+    allikas = tekst(re.search(r'<p class="hero-a">(.*?)</p>', sait["index.html"], re.S).group(1))
+    assert "CV.ee Infotehnoloogia kuulutused" in allikas and "LinkedIn ei ole sees" in allikas, allikas
     assert "koondamise põhjusena" not in lead and "juhilu" not in lead
     h1_too = re.search(r"<h1>(.*?)</h1>", sait["too.html"], re.S).group(1)
     assert h1 != h1_too and "muudab Eestis juba tööd" in h1_too
@@ -1555,42 +1562,20 @@ def test_paise_pilt_teema_jargi():
     assert sum(r.count('url("pilt/avaleht.jpg")') for r in avaleht) == 2
 
 
-def test_avalehe_pilt_on_lehe_taust():
-    # Kadri 25.11.2026: „put this picture in the main page as a background … more see-through … save some more space
-    # on the upper part“ – pilt on kogu avalehe ülaosa taust (ka tahvli taga), nõrgem, ja päisel pole oma kõrgust
-    import re
+def test_avalehe_pilt_on_lehe_taust(sait):
+    """Kadri 25.11.2026: avalehe pilt oli kogu ülaosa nõrk taust. 2.12.2026 (ring 11, laborivariant A, „rakenda nüüd uus
+    kujundus ja ülesehitus“): sama pilt on pealkirja all täislaiuses hall riba; tumedas teemas tume pilt. Pilt on kaunistus:
+    tühi alt ja aria-hidden. Vana taustapilt avalehel ja alamlehtede päises on välja lülitatud."""
     css = (Path(__file__).resolve().parent.parent / "sait" / "stiil.css").read_text(encoding="utf-8")
-    reeglid = css.split("}")
-    pais = next(r for r in reeglid if "html[data-t] .pea-rahu.pilt { position" in r)
-    assert "min-height" not in pais and "padding-bottom: 0" in pais
-    # isolation tooks pildi sisu peale, kui pilt ulatub päisest allapoole; pilt peab jääma kogu sisu taha
-    assert "isolation:" not in pais
-    koik = [r for r in reeglid if ".pea-rahu.pilt::before" in r]
-    # V9 (Kadri 26.11.2026 „apply version 9“): heleda teema toonireegel tuleb lisaks neljale pildireeglile
-    toon = [r for r in koik if '[data-seire-teema="soft"] .pea-rahu.pilt::before' in r]
-    pildid = [r for r in koik if r not in toon]
-    # Kadri 27.11.2026: telefonis tundus pilt erksam – heleda teema 42% kirjutas üle telefoni nõrgema nähtavuse.
-    # Telefoni toonireegel hoiab sama vahekorda nagu hallis pildis (24/30).
-    tel = [r for r in toon if "@media (max-width: 680px)" in r]
-    toon = [r for r in toon if r not in tel]
-    assert len(pildid) == 4 and len(toon) == 1 and len(tel) == 1
-    tel_n = float(re.search(r"opacity: (\.\d+)", tel[0]).group(1))
-    assert abs(tel_n - .42 * .24 / .3) < .01, tel_n
-    assert "z-index: -1" in pildid[0] and "pointer-events: none" in pildid[0]
-    # pilt on päisest kõrgem (ulatub tahvli taha) ja hajub alla lehe taustaks
-    assert int(re.search(r"height: (\d+)px", pildid[0]).group(1)) >= 460
-    assert all("linear-gradient(0deg, var(--page) 0%" in r for r in pildid)
-    # heledus- ja kontrastifilter muutis ka katte värvi ja jättis pildi alla serva
-    assert "filter: grayscale(1);" in pildid[0] and "brightness(" not in "".join(koik)
-    nahtavus = [float(x) for r in pildid for x in re.findall(r"opacity: (\.\d+)", r)]
-    assert len(nahtavus) == 4 and max(nahtavus) <= .3
-    # heledas teemas: pilt sinise tooniga, filter ei muuda katte värvi, nähtavus nagu laboris (42%), tume ei muutu
-    assert "filter: none" in toon[0] and "luminosity" in toon[0] and "opacity: .42" in toon[0]
-    # Kadri 26.11.2026 14:50: pilt natuke vähem küllastatud; 15:28 valis liugurilt 40% → toon #546ab6 (enne #3f60cc ~58%)
-    import colorsys
-    tk = re.search(r"background-color: #([0-9a-f]{6})", toon[0]).group(1)
-    assert abs(colorsys.rgb_to_hls(*(int(tk[i:i + 2], 16) / 255 for i in (0, 2, 4)))[2] - 0.40) < 0.015, tk
-    assert "dark" not in toon[0]
+    tok = (Path(__file__).resolve().parent.parent / "sait" / "tokenid.css").read_text(encoding="utf-8")
+    h = sait["index.html"]
+    foto = re.search(r'<figure class="foto" aria-hidden="true">(.*?)</figure>', h, re.S).group(1)
+    assert 'class="foto-h" src="pilt/avaleht.jpg" alt=""' in foto and 'class="foto-t" src="pilt/avaleht-tume.jpg" alt=""' in foto
+    assert h.index("</h1>") < h.index('class="foto"') < h.index('id="tana"')
+    assert "filter: var(--foto-filter)" in css and "--foto-filter: grayscale(1)" in tok
+    assert ':root[data-seire-teema="dark"] .foto .foto-t { display: block; }' in css
+    assert "html[data-t] main > .pea::before, html[data-t] .pea-rahu.pilt::before { content: none;" in css
+    assert all("pea-rahu pilt" not in sait[f] for f in ("index.html", "too.html"))
 
 
 def test_paise_pilt_ei_tee_saiti_laiemaks():
@@ -1603,7 +1588,7 @@ def test_sait_ei_tee_ise_vigu_mille_eest_hoiatab(sait):
     # Sisuloogika läbivaatus 9.11.2026 (Kadri „jah“): sait ei tohi teha samu vigu, mida ta väidete kontrollis parandab
     avaleht, ettevotted = (tekst(sait[f]) for f in ("index.html", "ettevotted.html"))
     # 2025 ja 2026 on eri klassifikaatoriga: ettevõtete kasvu ei arvutata
-    assert "aastaga ei võrrelda" in tekst(_jaotis(sait["index.html"], "teemad").split('href="ettevotted.html"')[1].split("</tr>")[0])
+    assert "aastaga ei võrrelda" in tekst(_jaotis(sait["analuusilaud.html"], "teemad").split('href="ettevotted.html"')[1].split("</tr>")[0])
     assert "aastaga ei võrrelda" in tekst(_jaotis(sait["ettevotted.html"], "tahvel").split("Kui paljud kasutavad?")[1].split("</tr>")[0])
     # number on vähemalt 10 hõivatuga ettevõtete kohta
     assert "vähemalt 10 hõivatuga Eesti ettevõtetest" in tekst(re.search(r"<h1[^>]*>(.*?)</h1>", sait["ettevotted.html"], re.S).group(1))
@@ -2190,9 +2175,10 @@ def _kontrast(a, b):
 def test_ligipaasetavus_abitekst_graafik_ja_klopsualad(sait):
     """Ligipääsetavuse ülevaatus 14.11.2026 (Kadri „Jah, kõik viis“): WCAG 2.1 AA 1.4.3, 4.1.2 ja 2.5.8."""
     css = (JUUR / "sait" / "stiil.css").read_text(encoding="utf-8")
-    # 1. Abitekst (--ink-3) on igas teemas igal taustal vähemalt 4,5:1.
-    plokid = re.findall(r"\{([^{}]*--ink-3:[^{}]*)\}", css)
-    assert len(plokid) == 4
+    # 1. Abitekst (--ink-3) on igas teemas igal taustal vähemalt 4,5:1. Ring 11: tokenid on failis tokenid.css
+    # (hele, süsteemi tume ja teemalüliti tume)
+    plokid = re.findall(r"\{([^{}]*--ink-3:[^{}]*)\}", (JUUR / "sait" / "tokenid.css").read_text(encoding="utf-8"))
+    assert len(plokid) == 3
     for plokk in plokid:
         t = dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6})", plokk))
         for taust in ("surface", "surface-2", "brand-soft", "panel", "page"):
@@ -2477,7 +2463,7 @@ def test_hanked_on_tahvel_kuidas_ja_head_naited(A, sait):
     assert "Veel mitte" not in tv and "tv-siht" not in inn and "sihiga ei võrrelda" in inn and "hangete eelarvest" in inn
     inn_plokk = _jaotis(h, "innovatsioon")
     assert "vr-siht" not in inn_plokk and "Sihijoont joonisel ei ole" in inn_plokk
-    assert "→ siht" not in tekst(_jaotis(sait["index.html"], "teemad").split('href="hanked.html"')[1].split("</tr>")[0])
+    assert "→ siht" not in tekst(_jaotis(sait["analuusilaud.html"], "teemad").split('href="hanked.html"')[1].split("</tr>")[0])
     assert 'href="#t-vaited"' not in h
     # kuidas: kolm näitajat kolmes rühmas, lai ja kitsas joonis; sakis sama joonist enam pole
     V = H["hankimise_viis"]
@@ -2740,21 +2726,38 @@ def test_norgad_numbrid_26_11(A, sait):
 
 
 def test_hele_teema_v9(sait):
-    """Kadri 26.11.2026: valge hele teema oli „paper clean“; laborist valis ta V9 („Let's apply version 9 for now“)."""
+    """Kadri 26.11.2026: laborist valis ta V9 sinise (#0f39c2). 2.12.2026 (ring 11, „Seire labor“) jääb sama sinine,
+    leht on valge ja analüüsilaua taust helehall."""
+    t = _tokenid()
+    assert t["signal"] == "#0f39c2" and t["bg"] == "#ffffff" and t["page"] == "#f5f6f8" and t["panel"] == "#ffffff"
     css = (JUUR / "sait" / "stiil.css").read_text(encoding="utf-8")
-    hele = re.search(r':root\[data-seire-teema="soft"\] \{([^}]*)\}', css).group(1)
-    t = dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6})", hele))
-    # sinine on V4 (#1c3faa) ja endise (#0030de) vahel; leht ei ole enam puhas valge
-    assert t["signal"] == "#0f39c2" and t["mark-signal"] == "#0f39c2" and t["page"] == "#f5f7fb"
-    assert t["panel"] == "#ffffff" and t["ink"] == "#0f1a38"
-    # tekst, abitekst ja sinine on lehe ja kasti taustal loetavad, graafikute hall vähemalt 3:1
-    for taust in ("page", "surface-2", "brand-soft"):
-        assert _kontrast(t["ink-3"], t[taust]) >= 4.5 and _kontrast(t["signal"], t[taust]) >= 4.5, taust
-    assert _kontrast(t["mark-ctx"], t["page"]) >= 3
-    # kaardi skaala lõpeb sama sinisega; tume teema jääb endiseks
-    assert "--k4: #0f39c2" in css
-    tume = re.search(r':root\[data-seire-teema="dark"\] \{([^}]*)\}', css).group(1)
-    assert "--signal: #9fb0f5" in tume and "--page: #1f2023" in tume
+    assert "--k4: #0f39c2" in css  # kaardi skaala lõpeb sama sinisega
+
+
+def _tokenid(plokk=":root {"):
+    css = (JUUR / "sait" / "tokenid.css").read_text(encoding="utf-8")
+    osa = css.split(plokk, 1)[1].split("}", 1)[0]
+    return dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6})", osa))
+
+
+def test_tokenid_uhes_failis(sait):
+    """Kadri 2.12.2026 09:39: „jätame hetkel selle mis valikus on, hiljem võiks saada vajadusel muuta“. Kõik kujunduse
+    valikud on failis tokenid.css, mis laaditakse enne stiil.css-i. Mõlemas teemas on tekst 4,5:1 ja graafikute hall 3:1."""
+    css = (JUUR / "sait" / "tokenid.css").read_text(encoding="utf-8")
+    stiil = (JUUR / "sait" / "stiil.css").read_text(encoding="utf-8")
+    for nimi in ("--radius:", "--wrap:", "--font-display:", "--fs-hero:", "--gap-section:", "--ink-3:"):
+        assert nimi in css and nimi not in stiil, nimi
+    h = sait["index.html"]
+    assert h.index('href="tokenid.css?v=') < h.index('href="stiil.css?v=')
+    hele, tume = _tokenid(), _tokenid(':root[data-seire-teema="dark"] {')
+    meedia = _tokenid(":root:not([data-seire-teema]) {")
+    assert tume == meedia  # süsteemi teema ja teemalüliti annavad sama tumeda
+    for t in (hele, tume):
+        for taust in ("bg", "page", "panel", "signal-soft"):
+            assert _kontrast(t["ink-3"], t[taust]) >= 4.5 and _kontrast(t["ink-2"], t[taust]) >= 4.5, taust
+            assert _kontrast(t["signal"], t[taust]) >= 4.5, taust
+        assert _kontrast(t["mark-strong"], t["page"]) >= 3 and _kontrast(t["on-btn"], t["btn"]) >= 4.5
+        assert _kontrast(t["nav-ink"] if "nav-ink" in t else hele["ink"], t.get("nav-bg", hele["signal-soft"])) >= 4.5
 
 
 def test_andmestiku_margendid(sait, A):
@@ -2781,8 +2784,11 @@ def test_andmestiku_margendid(sait, A):
 
 
 def test_alamlehe_pais_pildiga(sait):
-    """Kadri 27.11.2026: alamlehtedel sama pilt nagu avalehel, aga väiksemalt; „uudistele D, aga muudele A“."""
+    """Kadri 27.11.2026: alamlehtedel sama pilt nagu avalehel, aga väiksemalt; „uudistele D, aga muudele A“.
+    2.12.2026 (ring 11, „Seire labor“): alamlehtede päis on pildita; vanad reeglid jäävad, viimane plokk lülitab need välja."""
     css = (ehita.SIIN / "stiil.css").read_text(encoding="utf-8")
+    labor = css.split("Seire labor", 2)[-1]
+    assert "html[data-t] main > .pea::before, html[data-t] .pea-rahu.pilt::before { content: none;" in labor
     a = re.search(r"html\[data-t\] main > \.pea::before \{([^}]*)\}", css).group(1)
     assert "height: 250px" in a and 'url("pilt/avaleht.jpg")' in a and "opacity: .3" in a
     assert 'main[data-teema="uudised"] > .pea::before { height: auto; bottom: 0;' in css  # D: täpselt päise ala
@@ -2933,7 +2939,7 @@ def test_minu_amet(sait):
 
 def test_avalehe_tabel_eristab_moodetud_eesmargi_ja_vaite(sait):
     """Kadri 27.11.2026 plaan (samm 1): lugeja näeb, mis on mõõdetud, mis eesmärk ja mis meedia väide."""
-    pea = _jaotis(sait["index.html"], "teemad").split("</thead>")[0]
+    pea = _jaotis(sait["analuusilaud.html"], "teemad").split("</thead>")[0]
     assert "Praegu<small>mõõdetud</small>" in pea and "eesmärk, mitte tulemus" in pea and "Väited" not in pea  # väidete veerg ära 2.12.2026
 
 
@@ -3006,7 +3012,9 @@ def test_avalehel_pole_sisekoode_ega_kordust(sait):
     """B7: lahknevuse link ei näita sisekoode (C5, C6); O1: avalehe h1 ei korda sõna „töö“ kaks korda."""
     h = sait["index.html"]
     assert not re.search(r"\bC\d+\b", tekst(h.split("</main>")[0]))
-    assert "põhjus selgitamata" in tekst(h)
+    # ring 11: lahknevuse rida on analüüsilaua teemade tabelis; ka seal pole sisekoode
+    laud = sait["analuusilaud.html"]
+    assert "põhjus selgitamata" in tekst(laud) and not re.search(r"\bC\d+\b", tekst(laud.split("</main>")[0]))
     h1 = tekst(re.search(r"<h1>(.*?)</h1>", h, re.S).group(1))
     assert "tööd" not in h1 and h1.count("töö") <= 1
 
@@ -3095,7 +3103,7 @@ def test_too_reeglid_nahtaval_ja_menuus_kordusi_pole(sait):
 
 def test_keeletoimetus_29_11(sait):
     """Kadri 29.11.2026: „nägin pealehel halba eesti keele kasutust“. Need vead ei tohi tagasi tulla."""
-    avaleht = tekst(sait["index.html"])
+    avaleht = tekst(sait["analuusilaud.html"])
     koik = " ".join(tekst(h) for h in sait.values())
     # vale väljend („jääb maha“) ja inglispärane „kõrgelt avatud“ (highly exposed)
     assert "jõuab muutusest maha" not in koik and "kõrgelt avatud" not in koik
@@ -3123,7 +3131,7 @@ def test_statistikas_sees_voi_valjas(A, sait):
     plokk = tekst(h[h.find('id="koondamised-visuaal"'):][:6000])
     if hiljem:
         assert f"Ametirühmade statistika ulatub {tt_.lopuni(lopp)}; {len(hiljem)} " in plokk and "pole veel statistikas" in plokk
-        assert "pole selles veel sees" in tekst(sait["index.html"])
+        assert "pole selles veel sees" in tekst(sait["analuusilaud.html"])
         toot = [r for r in _jaotis(h, "tahvel").split('<details class="vt-r">') if "Kas töötus kasvab?" in r]
         assert len(toot) == 1 and "pole neis veel sees" in tekst(toot[0])
     # Kuu enne statistika viimast päeva ei saa märget, sest töö lõpeb alles 15–90 päeva pärast teadet

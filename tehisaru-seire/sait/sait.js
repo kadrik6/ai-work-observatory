@@ -943,3 +943,38 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 })();
+
+// Analüüsilaud (2.12.2026): vaade Eesti, Maailm või Võrdlus. Ilma skriptita on kõik vaated üksteise all.
+// Vaate nimi on aadressi lõpus (#eesti, #maailm, #vordlus); külgmenüü link paneelile avab selle vaate, kus paneel on.
+document.addEventListener('DOMContentLoaded', function () {
+  var laud = document.querySelector('.laud');
+  if (!laud) return;
+  var seg = laud.querySelector('.lseg');
+  var alad = [].slice.call(laud.querySelectorAll('section.ala'));
+  if (!seg || !alad.length) return;
+  seg.hidden = false;
+  function ala_id(hash) {
+    var id = (hash || '').replace('#', '');
+    if (!id) return null;
+    var el = document.getElementById(id);
+    var s = el && el.closest('section.ala');
+    return s ? s.getAttribute('data-ala') : null;
+  }
+  function naita(aid) {
+    laud.setAttribute('data-vaade', aid);  // telefonis näitab külgmenüü rida ainult selle vaate paneele
+    alad.forEach(function (s) { s.hidden = s.getAttribute('data-ala') !== aid; });
+    [].forEach.call(seg.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-ala') === aid ? 'true' : 'false'); });
+    [].forEach.call(laud.querySelectorAll('.kylg-ala a'), function (a) {
+      if (a.parentNode.getAttribute('data-ala') === aid) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  seg.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-ala]');
+    if (!b) return;
+    var aid = b.getAttribute('data-ala');
+    naita(aid);
+    try { history.replaceState(null, '', '#' + aid); } catch (e) {}
+  });
+  window.addEventListener('hashchange', function () { var aid = ala_id(location.hash); if (aid) naita(aid); });
+  naita(ala_id(location.hash) || 'eesti');
+});

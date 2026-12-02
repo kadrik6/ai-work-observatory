@@ -59,7 +59,8 @@ def test_avaleht_tehnika_ees_ja_eesti_esimesena(sait):
     h1 = re.sub(r"<[^>]+>", "", re.search(r"<h1>(.*?)</h1>", h, re.S).group(1))
     assert "Eesti IT-tööandjat" in h1 and len(h1) <= 80 and h1.count("töö") <= 1
     assert main.index('id="kuulutused"') < main.index('id="tooriistad"') < main.index('id="mudelid"') < main.index('id="kasutajad"')
-    assert "Kogu maailma" in main.split('id="tooriistad"')[1].split("</section>")[0]
+    # 2.12.2026 (uus kujundus, laborivariant A): tööriistad ja mudelid on „Täna“ rea numbrid, maailm on nimetatud
+    assert "kogu maailm" in main.split('id="tooriistad"')[1].split("</div>")[0]
 
 
 def test_koondamise_pohjus_ei_anna_silti_ega_varvi(sait):

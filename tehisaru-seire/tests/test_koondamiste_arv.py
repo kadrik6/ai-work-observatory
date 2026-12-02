@@ -154,7 +154,7 @@ def test_saidi_andmetes_pole_kahekordset_uhisteadet_ja_lehed_utlevad_sama_arvu(t
     puhas = lambda f: re.sub(r"\s+", " ", html_.unescape(re.sub(r"<[^>]+>", " ", (tmp_path / f).read_text(encoding="utf-8"))))  # noqa: E731
     too = puhas("too.html")
     assert f"Kogutud on {len(jj)} koondamisteadet" in too
-    # avalehe ajaradade arv ja Töö lehe arv tulevad samast loendist
+    # analüüsilaua ajaradade arv ja Töö lehe arv tulevad samast loendist
     import ajarajad
     tana = datetime.date.today()
     t0, t1 = ajarajad.vahemik(tana)
@@ -162,4 +162,4 @@ def test_saidi_andmetes_pole_kahekordset_uhisteadet_ja_lehed_utlevad_sama_arvu(t
     ootus = [j for j in jj if t0 <= datetime.date.fromisoformat(j["kuupaev"][:10]) <= t1]
     assert len(teljel) == len(ootus)
     if teljel:
-        assert f"Koondamisteated ({len(teljel)})" in puhas("index.html")
+        assert f"Koondamisteated ({len(teljel)})" in puhas("analuusilaud.html")  # ajarajad on ring 11-st analüüsilaual
