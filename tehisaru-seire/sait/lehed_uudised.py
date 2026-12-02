@@ -102,8 +102,10 @@ def _uudis(r, peida="", kuup=None):
         raise AndmeViga(f"uudised.jsonl: uudisel puudub link ({r.get('pealkiri', '')[:40]})")
     sildid = [f'<span class="u-l {kl}">{e(liik)}</span>']
     # Teema silti pole: teema on paneeli filtris (Kadri 7.11.2026: vähem märke ühel real)
-    if r.get("teema") == "koondamine" and r.get("ai_roll") in ROLL:
-        sildid.append(f'<span class="u-t{" s" if r["ai_roll"] in ("otsene", "osaline") else ""}">{e(ROLL[r["ai_roll"]])}</span>')
+    # Ring 18 (Kadri ring 8, 2.12.2026: ettevõtted ei ütle koondamise põhjust ausalt): koondamisreal ei ole tehisaru rolli
+    # silti. ROLL jääb andmete kontrolliks; nähtav on ainult „statistika“, mis ütleb kirje liigi, mitte põhjuse.
+    if r.get("teema") == "koondamine" and r.get("ai_roll") == "statistika":
+        sildid.append(f'<span class="u-t">{e(ROLL["statistika"])}</span>')
     # „Jätkulugu:“ on märgina, mitte kaks korda tekstis (Kadri 7.11.2026: teksti on liiga palju)
     import re as _re
     eesliide = _re.compile(r"^\s*jätkulugu:\s*", _re.I)
