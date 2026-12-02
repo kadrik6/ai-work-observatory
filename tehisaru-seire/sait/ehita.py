@@ -273,7 +273,7 @@ def ehita(valjund=VALJUND, A=None):
             raise EhitusViga(f"Vaade {v['id']} on „valmis“, aga sellel pole ehitajat (lehed.EHITAJAD)")
         if v.get("plokid_lehele"):  # ehitaja täitis ploklao (abi.jaga); lehte ei kirjutata
             continue
-        nimi = v["menuu"] or {"avaleht": "Avaleht", "saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart", "lahknevused": "Lahknevused ja värskus"}[v["id"]]
+        nimi = v["menuu"] or {"avaleht": "Avaleht", "laud": "Analüüsilaud", "saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart", "lahknevused": "Lahknevused ja värskus"}[v["id"]]
         pealkiri_ = "SEIRE · Tehisaru seire" if v["id"] == "avaleht" else f"{nimi} · Tehisaru seire"  # artefakti nimi „ID · Nimi“
         if getattr(sisu, "lehed", None):  # teema on jagatud alamlehtedeks
             nimed = {s["fail"]: s["nimi"] for s in v["alamlehed"]}
@@ -303,7 +303,7 @@ def ehita(valjund=VALJUND, A=None):
         (valjund / vana).write_text(suunaja(uus, vana in kolinud or None), encoding="utf-8")
     # Kadri 27.11.2026: saidil ei ole tema nime. Lähtekoodi märkmed („Kadri 8.11.2026 …“) jäävad repo, aga
     # avaldatud CSS-i ja JS-i lähevad ilma kommentaarideta.
-    for nimi in ("stiil.css", "sait.js"):
+    for nimi in ("tokenid.css", "stiil.css", "sait.js"):
         (valjund / nimi).write_text(ilma_markmeteta(nimi, (SIIN / nimi).read_text(encoding="utf-8")), encoding="utf-8")
     nime_kontroll(valjund)
     # Avalehe päise pilt (Kadri 8.11.2026, B7)

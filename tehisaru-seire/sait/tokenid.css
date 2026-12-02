@@ -1,0 +1,106 @@
+/* Tehisaru seire: KÕIK kujunduse valikud ühes failis (Kadri 2.12.2026: „jätame hetkel selle mis valikus on, hiljem
+   võiks saada vajadusel muuta“). Allikas on disainisüsteem „Seire labor“ (disainilabori stiil, 2.12.2026).
+   Värvi, kirja, raadiuse või vahe muutmiseks muuda ainult seda faili; stiil.css kasutab siinseid nimesid.
+   Iga tumeda teema väärtus on kahes plokis (süsteemi teema ilma skriptita ja teemalüliti), hoia need samad. */
+
+:root {
+  /* Pinnad */
+  --bg: #ffffff;            /* leht */
+  --page: #f5f6f8;          /* analüüsilaua ja hallide ribade taust */
+  --panel: #ffffff;         /* paneelid ja kaardid */
+  /* Tekst: kolm taset; --ink-3 ainult allikad, kuupäevad, teljed (4,5:1 ka helesinisel) */
+  --ink: #0b1020;
+  --ink-2: #4a5168;
+  --ink-3: #62697d;
+  /* Jooned */
+  --line: #e3e6ec;
+  --line-2: #cfd4de;
+  /* Fookus: üks asi vaate kohta */
+  --signal: #0f39c2;
+  --signal-soft: #e6ebfb;
+  --signal-strong: #0a2a96;
+  --on-signal: #ffffff;
+  /* Peamine nupp */
+  --btn: #0b1020;
+  --on-btn: #ffffff;
+  /* Andmete hall kontekst; --mark (2,6:1) alati sildiga */
+  --mark: #9aa1b3;
+  --mark-strong: #7d8496;
+  /* Muutus: alati koos ▲▼ ja sõnaga */
+  --up: #0c7a47;
+  --down: #b42318;
+  /* Sihid ja märgis „uus“ (endised väärtused) */
+  --accent: #e77400;
+  --accent-text: #994d00;
+  --target: #c06400;
+  /* Analüüsilaua aktiivne rida */
+  --nav-bg: var(--signal-soft);
+  --nav-ink: var(--ink);
+
+  /* Kiri */
+  --font-display: "Inter Tight", "Segoe UI", system-ui, sans-serif;
+  --font-sans: Inter, "Segoe UI", system-ui, sans-serif;
+  --h-w: 500;               /* pealkirja paksus */
+  --h-b: 600;               /* pealkirja fookusfraasi paksus */
+  --fs-hero: clamp(38px, 4.7vw, 62px);
+  --fs-h1: clamp(30px, 3.8vw, 48px);
+  --fs-h2: clamp(23px, 2.4vw, 28px);
+  --fs-body: 16px;
+
+  /* Kuju ja vahed */
+  --radius: 6px;            /* paneelid, kaardid */
+  --radius-btn: 3px;        /* nupud, märgised */
+  --radius-nav: 5px;        /* analüüsilaua külgmenüü */
+  --wrap: 1240px;
+  --gutter: 40px;
+  --gap-block: 24px;        /* tekst ja joonis vähemalt 24 px */
+  --gap-section: 36px;        /* jaotise ülemine vahe; kahe jaotise vahel kaks korda */
+  --pad: 16px;
+  --grid-gap: 14px;
+
+  /* Foto (avaleht): hall, toon tuleb CSS-ist */
+  --foto-filter: grayscale(1) contrast(1.05);
+
+  /* Vanad nimed, mida stiil.css veel kasutab (osutavad ülalolevatele) */
+  --surface: var(--bg);
+  --surface-2: var(--page);
+  --surface-3: #eceef2;
+  --brand-soft: var(--signal-soft);
+  --border: var(--line);
+  --grid: #eceef2;
+  --control: var(--mark-strong);
+  --context: var(--line-2);
+  --context-strong: #2b3145;
+  --mark-ctx: var(--mark-strong);
+  --mark-signal: var(--signal);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-seire-teema]) {
+    --bg: #111318; --page: #0c0e12; --panel: #16191f;
+    --ink: #e9ebf0; --ink-2: #b6bccb; --ink-3: #8f96a8;
+    --line: #262a33; --line-2: #343946;
+    --signal: #9fb0f5; --signal-soft: #1d2440; --signal-strong: #c7d1ff; --on-signal: #111318;
+    --btn: #e9ebf0; --on-btn: #111318;
+    --mark: #5d6475; --mark-strong: #9aa1b3;
+    --up: #4cc38a; --down: #ff8a80;
+    --accent-text: #ffd29e; --target: #f5a04a;
+    --nav-bg: #d3dcff; --nav-ink: #34394c;
+    --surface-3: #1c2027; --grid: #1c2027; --context: #4a5060; --context-strong: #c2c7d3;
+    color-scheme: dark;
+  }
+}
+:root[data-seire-teema="dark"] {
+  --bg: #111318; --page: #0c0e12; --panel: #16191f;
+  --ink: #e9ebf0; --ink-2: #b6bccb; --ink-3: #8f96a8;
+  --line: #262a33; --line-2: #343946;
+  --signal: #9fb0f5; --signal-soft: #1d2440; --signal-strong: #c7d1ff; --on-signal: #111318;
+  --btn: #e9ebf0; --on-btn: #111318;
+  --mark: #5d6475; --mark-strong: #9aa1b3;
+  --up: #4cc38a; --down: #ff8a80;
+  --accent-text: #ffd29e; --target: #f5a04a;
+  --nav-bg: #d3dcff; --nav-ink: #34394c;
+  --surface-3: #1c2027; --grid: #1c2027; --context: #4a5060; --context-strong: #c2c7d3;
+  color-scheme: dark;
+}

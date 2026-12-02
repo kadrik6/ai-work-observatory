@@ -388,6 +388,18 @@
       ]
     },
     {
+      "id": "laud",
+      "fail": "analuusilaud.html",
+      "menuu": null,
+      "koht": "päise nupp",
+      "vanem": "avaleht",
+      "kusimused": "K1, K4, K11",
+      "olek": "valmis",
+      "kusimus": "Mis on tehisaru numbrite seis Eestis ja maailmas ning kuidas Eesti võrdleb ELiga?",
+      "h1": "Analüüsilaud",
+      "osad": "Eesti: kuulutused, oskused, kes kasutab, tööturg, koondajad, hanked, sündmused; Maailm: arendajate tööriistad, mudelid; Võrdlus: Eesti ja EL sama mõõdikuga"
+    },
+    {
       "id": "saidist",
       "fail": "saidist.html",
       "menuu": null,

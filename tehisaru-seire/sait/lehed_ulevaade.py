@@ -396,8 +396,19 @@ def tana_metoodika(A):
 
 
 def avaleht(A, vaade, vaated):
-    """Avaleht on signaalitahvel (Kadri 14.11.2026 valis näidise C): teemade tabel ja ajajoon.
-    Varasemad plokid (KPI-plaadid, ELi kaart, töötuse prognoos, ettevõtete trend, sihid, hanked, väited) on teemalehtedel."""
+    """Avaleht (Kadri 2.12.2026, kujundus „Seire labor“, labori variant A): pealkiri, „Täna“ ja neli küsimust.
+    Varasemad avalehe plokid (signaalitahvel, kuulutused, tööriistad, mudelid, kes kasutab, mis viimati juhtus, teemade
+    tahvel ja ajalugu) on analüüsilaual või teemalehtedel."""
+    # Uus kujundus „Seire labor“ (Kadri 2.12.2026 09:45 „rakenda nüüd uus kujundus ja ülesehitus“; labori avaleht A):
+    # suur pealkiri vasakul, lühike lõik ja üks tume nupp paremal, siis foto, „Täna“ (neli numbrit, Eesti esimesena) ja
+    # neli küsimust. Varasemad avalehe plokid (kuulutused, tööriistad, mudelid, kes kasutab, mis viimati juhtus) on
+    # analüüsilaual (analuusilaud.py); ameti otsing on lehel „Minu amet“.
+    return hero(A, vaade, vaated) + tana(A) + uksed(A, vaated, kys_ainult=("kes",))
+
+
+def ulevaate_plokid(A, vaated):
+    """Endise avalehe plokid, mis on nüüd analüüsilaual (Kadri 2.12.2026, uus kujundus): mis viimati juhtus ja mis tuleb,
+    Eesti tehisaru kasutus teemade kaupa, ajalugu, ameti otsing ja numbrite lugemisjuhis. Andmekontrollid jäävad samaks."""
     from datetime import date
     from avaleht_tahvel import aja_jaotis, tahvel, tulevad_tahtajad
     from avaleht_vastused import ajaloo_jaotis, ameti_otsing
@@ -421,7 +432,6 @@ def avaleht(A, vaade, vaated):
     H = [{"aasta": r["aasta"], "ai_ja_andmed": r["ai_andmed"], "osa": r["ai_andmed_osakaal"]} for r in HL["aastad"]]
     h_seis = HL.get("seis", {}).get("kuupaev", "")
     h_uus = {**H[-1], "periood": f"kuni {kp(h_seis)}" if h_seis[:4] == str(H[-1]["aasta"]) and h_seis[5:] != "12-31" else str(H[-1]["aasta"])}
-    V = A["vaited"]
     menuu = lambda vid, t, ank="": link(vaated, vid, t, ank)  # noqa: E731
 
     # Töö rea koht ELis: töötuse järjestus (sama mis Töö lehel)
@@ -443,13 +453,6 @@ def avaleht(A, vaade, vaated):
     from teema_tahvel import uksikasjad
     # Ring 9 (Kadri 2.12.2026, „A: harjumused ees“): kolme numbri rida (tööl, töötus, vabad ametikohad) kadus. Tööl
     # kasutamine on lehel „Kes mida teeb?“, töötus ploki „Mis viimati juhtus“ kokkuvõttes, vabad ametikohad Töö lehel.
-    pea = f"""
-<div class="pea-t pea-rahu pilt">
-  <h1>{taida(vaade["h1"], A)}</h1>
-  <div class="alla">
-    <p class="tutvus">{TUTVUS} {menuu("saidist", "Mis see sait on?")}</p>
-  </div>
-</div>"""
     metoodika = (f'<p>{tana_metoodika(A)}</p>{uuenduste_loend(A, vaated, ein, ein25, eeb, ds, kuu, t_ee, t_koht, h_uus, h_seis)}'
                  f'<p>Kuupäev on päev, mil allikas tabelit viimati muutis; uusim on üleval. {menuu("kuidas", "Kuidas numbreid lugeda")}</p>')
     lisa = uksikasjad([
@@ -457,14 +460,73 @@ def avaleht(A, vaade, vaated):
         ("ajalugu", "Kuidas siia jõudsime?", "ajatelg 2021–2026", ajaloo_jaotis(A, tana, vaated)),
     ])
     allikad = f'<details class="allikad-l"><summary>Kuidas neid numbreid lugeda</summary><div>{metoodika}</div></details>'
-    # Ring 10 (Kadri 2.12.2026, kaart „A: töö tehnika ette“): Eesti kuulutuste tööriistad ja agendid → kuidas tööriistad maailmas
-    # vahetuvad → mida mudelid suudavad → kes kasutab (üks rida) → mis viimati juhtus. Ringi 9 harjumuste joonised on lehel
-    # „Kes mida teeb?“; kuulutuste oskused on „Kus on võimalus?“ uksel, seega ploki „Mida õpitakse“ avalehel enam ei ole.
+    return {"aeg": sec_aeg, "allikad": allikad, "lisa": lisa, "ameti": '<div class="g12">' + ameti_otsing() + "</div>"}
+
+
+def hero(A, vaade, vaated):
+    """Avalehe algus: pealkiri, kolm sagedamat märki IT-kuulutustes, nupp analüüsilauale ja foto."""
     import avaleht_tehniline as atn
-    tehnika = ('<div class="g12">' + atn.sec_kuulutused(atn.kuulutused(A), avalehel=True) + "</div>"
-               + '<div class="g12">' + atn.sec_tooriistad(A) + "</div>" + atn.sec_mudelid(A, vaated) + atn.sec_kasutajad(A, vaated))
-    return (pea + tehnika + '<div class="g12">' + sec_aeg + "</div>" + uksed(A, vaated, kys_ainult=("kes",))
-            + '<div class="g12">' + ameti_otsing() + "</div>" + allikad + lisa)
+    T = atn.kuulutused(A)
+    M = T["margid_tooandjaid"]
+    jarj = sorted(M, key=lambda m: (-M[m], m))[:3]
+    for m in jarj:
+        if m not in atn.OSASTAV:
+            raise AndmeViga(f"Avaleht: märgil {m} pole osastava vormi (avaleht_tehniline.OSASTAV)")
+    sag = atn.OSASTAV[jarj[0]] + (", siis " + " ja ".join(atn.OSASTAV[m] for m in jarj[1:]) if len(jarj) > 1 else "")
+    h1, _, allikas = taida(vaade["h1"], A).partition(" ¦ ")
+    h1 = h1.replace("IT-tööandjat", '<span class="nw">IT-tööandjat</span>')  # suures kirjas ei murra rida sidekriipsu juures
+    return f"""
+<div class="hero" id="kuulutused">
+  <h1>{h1}</h1>
+  <div class="hero-p">
+    <p class="tutvus">{TUTVUS}</p>
+    <p class="hero-a">Kõige sagedamini {e(sag)}. {allikas}</p>
+    <p class="hero-n"><a class="nupp" href="analuusilaud.html">Ava analüüsilaud</a> {link(vaated, "saidist", "Mis see sait on?")}</p>
+  </div>
+</div>
+<figure class="foto" aria-hidden="true"><img class="foto-h" src="pilt/avaleht.jpg" alt="" width="2172" height="724"><img class="foto-t" src="pilt/avaleht-tume.jpg" alt="" width="2172" height="724" loading="lazy"></figure>"""
+
+
+def tana(A):
+    """„Täna“: kaks Eesti numbrit (fookus esimesel), siis maailma tööriistad ja mudelid. Iga number koos ajaga, võrdluse
+    ja allikaga. Pealkirja IT-kuulutuste numbrit siin ei korrata (iga number on lehel üks kord)."""
+    import mudelid as md
+    import toovahendid as tv
+    from kes_mida_teeb import EUROSTAT, KASUTAS, SA_INIM, TOOL, Ryhmad
+    R = Ryhmad(A)
+    v0, v1 = R.eesti_vaja(KASUTAS, "IND_TOTAL")
+    ict, muud = R.inimene(TOOL, "ISCO_ICT"), R.inimene(TOOL, "ISCO_ICTX")
+    if ict is None or muud is None:
+        raise AndmeViga("ryhmad.csv: IT-spetsialistide või teiste töötajate tööalane kasutus puudub")
+    yn, ya = R.aasta["IT71"], R.aasta["isoc_ai_iaiu"]
+    U = tv.uuring()
+    p0, _ = tv._v(U, "Agendi alustatud PR-id GitHubis", tv.GH, "2026", "märts")
+    p1, rp = tv._v(U, "Agendi alustatud PR-id GitHubis", tv.GH, "2026", "september")
+    D = A.get("mudelite_voimekus")
+    if not D:
+        raise AndmeViga("Avaleht vajab faili sisu/mudelite-voimekus.json")
+    K = md.kokkuvote(D)
+    esim, viim = K["esimene"], K["viimane"]
+    kuud = ["jaanuar", "veebruar", "märts", "aprill", "mai", "juuni", "juuli", "august", "september", "oktoober", "november", "detsember"]
+    # ring 10 (Kadri 2.12.2026 „A: töö tehnika ette“): Eesti IT, siis maailma tööriistad ja mudelid, inimeste kasutus viimasena
+    read = [
+        ("it-tool", "Tööl kasutab tehisaru, Eesti IT-spetsialistid", f"{pr(ict, 0)}%", f"teised töötajad {pr(muud, 0)}%, {ya}",
+         a(EUROSTAT.format("isoc_ai_iaiu"), "Eurostat isoc_ai_iaiu"), "Eesti", True),
+        ("tooriistad", "Koodimuudatused, mida alustab agent", f"üle {pr(p1, 0)}%", f"GitHubis september 2026; märtsis {pr(p0, 0)}%",
+         a(rp["url"], "GitHub Octoverse 2026"), "kogu maailm", False),
+        ("mudelid", "Ülesanne, mille mudel lahendab pooltel kordadel, võtab asjatundjal", md.kestus(viim["min"]),
+         f'{kuud[int(viim["ilmus"][5:7]) - 1]} {viim["ilmus"][:4]}; {esim["ilmus"][:4]}. aastal {md.kestus(esim["min"])}',
+         a(D["metr"]["url"], "METR"), "kogu maailm", False),
+        ("kasutajad", "Kasutas tehisaru, Eesti 16–74-aastased", f"{pr(v1)}%", f"{yn}; aasta varem {pr(v0)}%",
+         a(SA_INIM.format("IT71"), "Statistikaamet IT71"), "Eesti", False),
+    ]
+    nrid = "".join(f'<div id="{i}"{" class=fk" if fk else ""}><p class="s">{s}</p><p class="n">{n}</p><p class="v">{v}</p>'
+                   f'<p class="a">{al}, {ala}</p></div>' for i, s, n, v, al, ala, fk in read)
+    return f"""
+<section class="jaotis tana" id="tana" aria-labelledby="h-tana">
+  <header><h2 id="h-tana">Täna</h2><p class="alam">Eesti IT, siis kogu maailma tööriistad ja mudelid, lõpuks kõik Eesti inimesed. Iga numbri all on aeg, võrdlus ja allikas.</p></header>
+  <div class="nrid">{nrid}</div>
+</section>"""
 
 
 UKSED = ("voimalus", "uudised", "kes", "reeglid")  # menüü järjekord; „Kus on võimalus?“ on esimene (otsus O1, 1.12.2026)

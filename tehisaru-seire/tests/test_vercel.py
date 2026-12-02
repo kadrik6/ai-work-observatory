@@ -43,7 +43,7 @@ def test_robots_lubab_ja_sisukaart_on_parisleheed(tmp_path):
     for vana in ehita.VANAD_AADRESSID:
         assert '<meta name="robots" content="noindex">' in (tmp_path / vana).read_text(encoding="utf-8")
     # väljundis on ainult saidi failid: html, stiil, skript, robots.txt, sisukaart ja avalehe päise pilt
-    lubatud = re.compile(r".+\.html$|^stiil\.css$|^sait\.js$|^robots\.txt$|^sitemap\.xml$|^pilt$")
+    lubatud = re.compile(r".+\.html$|^stiil\.css$|^tokenid\.css$|^sait\.js$|^robots\.txt$|^sitemap\.xml$|^pilt$")
     assert all(lubatud.match(p.name) for p in tmp_path.iterdir()), sorted(p.name for p in tmp_path.iterdir())
     assert sorted(p.name for p in (tmp_path / "pilt").iterdir() if p.name != "logod") == ["avaleht-tume.jpg", "avaleht.jpg"]
     # uudiste allikate logod (sait/lae_logod.py): ainult pildid, nimekiri logod.json jääb väljundist välja

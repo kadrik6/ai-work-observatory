@@ -32,7 +32,8 @@ def A():
 def avaleht(A, tmp_path_factory):
     out = tmp_path_factory.mktemp("ajarajad")
     ehita.ehita(out, A)
-    return (out / "index.html").read_text(encoding="utf-8")
+    # 2.12.2026 (ring 11, uus ülesehitus): „Mis viimati juhtus“ koos ajaradadega on analüüsilaua vaates „Eesti“
+    return (out / "analuusilaud.html").read_text(encoding="utf-8")
 
 
 def test_vahemik_on_kuus_kuud_tagasi_ja_kaks_edasi():

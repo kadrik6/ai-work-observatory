@@ -47,10 +47,10 @@ def test_koondamiste_lause_ei_loe_ettevotte_enda_pohjust(A, sait):
     tana = datetime.date.today()
     _, lause, n, n_av = at.koondamiste_rida(A, tana, tana - datetime.timedelta(days=at.AJA_PAEVI))
     assert isinstance(n_av, int) and "põhjusena" not in lause
-    t = tekst(sait["index.html"])
+    t = tekst(sait["analuusilaud.html"])
     assert "nimetab põhjusena" not in t and "nimetab koondamise põhjusena" not in t
     # vana väidete lehe link on asendatud lahknevuste lehega
-    assert 'href="lahknevused.html#muutused"' in _jaotis(sait["index.html"], "muutus")
+    assert 'href="lahknevused.html#muutused"' in _jaotis(sait["analuusilaud.html"], "muutus")
 
 
 def test_samas_ametis_umberjaotus_esimene_ja_kuulutused_teine(sait):

@@ -22,6 +22,7 @@ MEGA_NIMI = ' class="mega-nimi"'
 # Kadri 27.11.2026: „palun võta lehelt viide minu nimele ka ära. Igaks juhuks praegu.“ Nimi ei ole saidil (jalus, meta,
 # „Autor“ lõik); © märge kannab saidi nime. Nime tagasi panekuks muuda AUTOR, lisa meta author ja muuda NIME_KONTROLL (ehita.py).
 AUTOR = "Tehisaru seire"
+LAUD = "analuusilaud.html"  # analüüsilaud (Kadri 2.12.2026): päises tume nupp, mitte menüüpunkt
 AUTORI_ALGUS = 2026
 
 
@@ -65,9 +66,9 @@ TEEMA_JS = ("<script>(function(){var t=null;try{t=localStorage.getItem('seire-te
             "document.documentElement.setAttribute('data-t','1')})()</script>")
 
 
-NIMED = {"saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart", "lahknevused": "Lahknevused ja värskus"}
+NIMED = {"laud": "Analüüsilaud", "saidist": "Mis see sait on", "kuidas": "Kuidas lugeda", "saidikaart": "Saidikaart", "lahknevused": "Lahknevused ja värskus"}
 # Jaluse lehtede järjekord (uus ülesehitus 30.11.2026): lugemisjuhis enne, saidi enda kirjeldus viimasena
-JALUSE_JARJEKORD = ["kuidas-lugeda.html", "lahknevused.html", "too-kirjandus.html", "saidikaart.html", "saidist.html"]
+JALUSE_JARJEKORD = ["kuidas-lugeda.html", "analuusilaud.html", "lahknevused.html", "too-kirjandus.html", "saidikaart.html", "saidist.html"]
 
 
 def _on_real(s, fail):
@@ -284,8 +285,9 @@ def leht(A, vaated, vaade, sisu, title, fail=None):
 {andmestik}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;family=Inter:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 {TEEMA_JS}
+<link rel="stylesheet" href="tokenid.css?v={_v("tokenid.css")}">
 <link rel="stylesheet" href="stiil.css?v={_v("stiil.css")}">
 <script src="sait.js?v={_v("sait.js")}"></script>
 {ANALYYTIKA_JS}
@@ -295,12 +297,13 @@ def leht(A, vaated, vaade, sisu, title, fail=None):
 <header class="top">
   <div class="wrap">
     <div class="top-1">
-      <div class="tm"><a class="mark" href="{kodu}"{' aria-current="page"' if vaade["id"] == "avaleht" else ""}>Tehisaru seire</a>
+      <div class="tm"><a class="mark" href="{kodu}"{' aria-current="page"' if vaade["id"] == "avaleht" else ""}><i aria-hidden="true"></i>Tehisaru seire</a>
       <span class="toos" title="Sisu ja ülesehitus muutuvad veel">Töös olev versioon</span></div>
+      <nav aria-label="Teemad" class="paisteemad"><ul class="menu">{menuu(vaated, teema_id)}</ul></nav>
+      <a class="nupp laud-nupp" href="{LAUD}"{' aria-current="page"' if fail == LAUD else ""}>Analüüsilaud</a>
       {mega(vaated, fail, kodu, teema_id)}
       <button class="teema" type="button" aria-label="Teema" title="Teema"><svg class="pool" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg><svg class="kuu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="paike" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
     </div>
-    <nav aria-label="Teemad" class="paisteemad"><ul class="menu">{menuu(vaated, teema_id)}</ul></nav>
   </div>
 </header>
 <main id="sisu" class="wrap" data-teema="{e(vaade["id"])}">
