@@ -476,6 +476,7 @@ def hero(A, vaade, vaated):
     h1, _, allikas = taida(vaade["h1"], A).partition(" ¦ ")
     h1 = h1.replace("IT-tööandjat", '<span class="nw">IT-tööandjat</span>')  # suures kirjas ei murra rida sidekriipsu juures
     return f"""
+<div class="hf">
 <div class="hero" id="kuulutused">
   <h1>{h1}</h1>
   <div class="hero-p">
@@ -484,7 +485,8 @@ def hero(A, vaade, vaated):
     <p class="hero-n"><a class="nupp" href="analuusilaud.html">Ava analüüsilaud</a> {link(vaated, "saidist", "Mis see sait on?")}</p>
   </div>
 </div>
-<figure class="foto" aria-hidden="true"><img class="foto-h" src="pilt/avaleht.jpg" alt="" width="2172" height="724"><img class="foto-t" src="pilt/avaleht-tume.jpg" alt="" width="2172" height="724" loading="lazy"></figure>"""
+<figure class="foto" aria-hidden="true"><img src="pilt/avaleht.jpg" alt="" width="1680" height="700"></figure>
+</div>"""
 
 
 def tana(A):

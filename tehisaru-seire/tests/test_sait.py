@@ -1565,15 +1565,20 @@ def test_paise_pilt_teema_jargi():
 def test_avalehe_pilt_on_lehe_taust(sait):
     """Kadri 25.11.2026: avalehe pilt oli kogu ülaosa nõrk taust. 2.12.2026 (ring 11, laborivariant A, „rakenda nüüd uus
     kujundus ja ülesehitus“): sama pilt on pealkirja all täislaiuses hall riba; tumedas teemas tume pilt. Pilt on kaunistus:
-    tühi alt ja aria-hidden. Vana taustapilt avalehel ja alamlehtede päises on välja lülitatud."""
+    tühi alt ja aria-hidden. Vana taustapilt avalehel ja alamlehtede päises on välja lülitatud.
+    2.12.2026 10:31 (Kadri laborivalik „kasuta täpselt neid seadistusi“): foto „Männid rannal“ on hall kahvatu taust
+    pealkirja taga (nähtavus 30%), alt hajub lehe taustaks; sama pilt mõlemas teemas."""
     css = (Path(__file__).resolve().parent.parent / "sait" / "stiil.css").read_text(encoding="utf-8")
     tok = (Path(__file__).resolve().parent.parent / "sait" / "tokenid.css").read_text(encoding="utf-8")
     h = sait["index.html"]
-    foto = re.search(r'<figure class="foto" aria-hidden="true">(.*?)</figure>', h, re.S).group(1)
-    assert 'class="foto-h" src="pilt/avaleht.jpg" alt=""' in foto and 'class="foto-t" src="pilt/avaleht-tume.jpg" alt=""' in foto
-    assert h.index("</h1>") < h.index('class="foto"') < h.index('id="tana"')
-    assert "filter: var(--foto-filter)" in css and "--foto-filter: grayscale(1)" in tok
-    assert ':root[data-seire-teema="dark"] .foto .foto-t { display: block; }' in css
+    hf = re.search(r'<div class="hf">(.*?)</figure>\s*</div>', h, re.S).group(1)
+    assert hf.index('<div class="hero" id="kuulutused">') < hf.index("</h1>") < hf.index('<figure class="foto" aria-hidden="true"><img src="pilt/avaleht.jpg" alt=""')
+    assert h.index('class="foto"') < h.index('id="tana"')
+    assert "filter: var(--foto-filter)" in css and "--foto-filter: grayscale(1)" in tok and "--foto-op: .3;" in tok
+    assert "opacity: var(--foto-op)" in css and "mask-image: linear-gradient(180deg, #000 35%, transparent 100%)" in css
+    from PIL import Image
+    pilt = Image.open(Path(__file__).resolve().parent.parent / "sait" / "pilt" / "avaleht.jpg")
+    assert not pilt.getexif() and pilt.mode == "L"  # isiklik foto: asukoha- ja kaameraandmeid pole, juba hall
     assert "html[data-t] main > .pea::before, html[data-t] .pea-rahu.pilt::before { content: none;" in css
     assert all("pea-rahu pilt" not in sait[f] for f in ("index.html", "too.html"))
 
@@ -2726,12 +2731,16 @@ def test_norgad_numbrid_26_11(A, sait):
 
 
 def test_hele_teema_v9(sait):
-    """Kadri 26.11.2026: laborist valis ta V9 sinise (#0f39c2). 2.12.2026 (ring 11, „Seire labor“) jääb sama sinine,
-    leht on valge ja analüüsilaua taust helehall."""
-    t = _tokenid()
-    assert t["signal"] == "#0f39c2" and t["bg"] == "#ffffff" and t["page"] == "#f5f6f8" and t["panel"] == "#ffffff"
-    css = (JUUR / "sait" / "stiil.css").read_text(encoding="utf-8")
-    assert "--k4: #0f39c2" in css  # kaardi skaala lõpeb sama sinisega
+    """Kadri 26.11.2026: laborist valis ta V9 sinise (#0f39c2). 2.12.2026 (ring 11, „Seire labor“): leht on valge ja
+    analüüsilaua taust helehall. 2.12.2026 10:31–10:34 (ring 12, Kadri laborivalik „sama seire labori stiil ka ja see
+    valitud värv“): fookus on #0f5775, tumedas teemas labori valem (45% fookust + valge), kiri Hanken Grotesk."""
+    t, tume = _tokenid(), _tokenid(':root[data-seire-teema="dark"] {')
+    assert t["signal"] == "#0f5775" and t["bg"] == "#ffffff" and t["page"] == "#f5f6f8" and t["panel"] == "#ffffff"
+    assert tume["signal"] == "#95b1c0"
+    assert t["k4"] == t["signal"]  # kaardi skaala lõpeb sama fookusvärviga
+    tok = (JUUR / "sait" / "tokenid.css").read_text(encoding="utf-8")
+    assert '--font-display: "Hanken Grotesk"' in tok and '--font-sans: "Hanken Grotesk"' in tok
+    assert "family=Hanken+Grotesk:wght@400;500;600;700" in sait["index.html"] and "Inter+Tight" not in sait["index.html"]
 
 
 def _tokenid(plokk=":root {"):
