@@ -219,5 +219,37 @@
 "leid": "Tehisaru kasutavatest tööandjatest 11% vähendas viimase aasta jooksul töötajate arvu, kuid ainult umbes 1% kõigist ütleb, et tehisaru oli selle peamine põhjus; töötajaid lisas 39%. Kui tehisaru oli vähendamises osaline, said rohkem pihta karjääri alguses olevad (47% vs 9%) ja madalama oskustasemega töötajad, kuid see puudutab vaid 1,7% tehisaru kasutavatest tööandjatest. Töötajatest 16% on väga mures töökoha kaotuse pärast järgmisel aastal. Tegu on enda öeldu põhjal küsitlusega ja suletud firmad ei ole valimis.",
 "lisatud": "2026-12-01",
 "seire_kinnitatud": "2026-12-01"
+},
+{
+"id": "kharazian2026",
+"autorid": "Kharazian, Simon, Stevens (Ramp Economics Lab)",
+"aasta": 2026,
+"pealkiri": "A New Look at AI’s Impact on Jobs: Firm-Level AI Spending and Workforce Adjustment",
+"kanal": "Ramp Economics Labi töödokument",
+"retsenseeritud": false,
+"url": "https://ramp.com/data/ai-jobs-impact",
+"avaldatud": "2026-06-30",
+"meetod": "registriandmed",
+"kus": "USA",
+"valim": "21 559 USA firmat, igakuised andmed jaanuar 2021 – veebruar 2026 (Ramp kaardimaksed tehisaruteenustele + Revelio Labsi töötajate andmed)",
+"leid": "Firmad, mis kulutasid tehisarule töötaja kohta kõige rohkem, kasvatasid töötajate arvu kahe aastaga umbes 10%, algtaseme töötajaid 12%. Vähem kulutanud firmade töötajate arv statistiliselt ei muutunud. Võrdlus on hiljem tehisaru kasutusele võtnud firmadega, aga kasutajad kasvasid kiiremini juba enne ning valim on kallutatud tehnoloogiafirmade poole, seega USA kõigi firmade kohta see ei kehti.",
+"lisatud": "2026-12-03",
+"seire_kinnitatud": "2026-12-03"
+},
+{
+"id": "wef2027",
+"autorid": "Maailma Majandusfoorum",
+"aasta": 2026,
+"pealkiri": "The Future of Jobs Report 2027",
+"kanal": "WEF aruanne",
+"retsenseeritud": false,
+"url": "https://www.weforum.org/publications/the-future-of-jobs-report-2027",
+"avaldatud": "2026-12-02",
+"meetod": "prognoos",
+"kus": "55 riiki, 28 tegevusala",
+"valim": "üle 1500 suure tööandja küsitlus (üle 24 mln töötaja)",
+"leid": "Tööandjad ootavad, et aastaks 2032 tekib 217 mln ja kaob 128 mln töökohta, neto +89 mln. Tehisaru on suurim nii loomise kui ka kadumise põhjus, aga selle neto mõju on väike (+0,4 mln). Kõige rohkem kahanevad kontoriametid, sh assistendid ja laoarvestajad. Tegu on suurte tööandjate ootustega, mitte mõõdetud muutusega.",
+"lisatud": "2026-12-03",
+"seire_kinnitatud": "2026-12-03"
 }
 ]

@@ -1,55 +1,55 @@
 {
-  "viimane_kontroll": "2026-12-02T18:20:00+02:00",
+  "viimane_kontroll": "2026-12-03T08:40:00+02:00",
   "allikad": [
     {
       "nimi": "ERR uudised (RSS)",
       "ok": true,
-      "markus": "2.12 hommik: uusi asjakohaseid lugusid pole"
+      "markus": "3.12 hommik: uusi asjakohaseid lugusid pole"
     },
     {
       "nimi": "ERR News (RSS)",
       "ok": true,
-      "markus": "2.12 hommik: uusi asjakohaseid lugusid pole"
+      "markus": "3.12 hommik: uusi asjakohaseid lugusid pole"
     },
     {
       "nimi": "Uudisteotsing (Eesti)",
       "ok": true,
-      "markus": "2.12: Õhtulehe arvamuslugu (optimeerime ehk koondame); koondajate jätkulugusid pole"
+      "markus": "3.12: Riigikantselei innovatsiooniauhinna kandideerimine (tähtaeg 15.02.2027, algallikas lisatud); uusi koondamisi pole"
     },
     {
       "nimi": "Uudisteotsing (maailm)",
       "ok": true,
-      "markus": "2.12: Washingtoni osariigi tehisaru avatuse aruanne, Amazon, Filipiinide BPO, Hiina suunised, ELi tehisaru määruse 2.12 tähtaeg"
+      "markus": "3.12: WEF Future of Jobs 2027 (suur), Gallupi tööandjate küsitlus, Goldman Sachs, 2026 Task Force aruanne"
     },
     {
       "nimi": "Challenger kuuaruanne",
       "ok": true,
-      "markus": "kuuaruanne; järgmine neljapäeval 3.12"
+      "markus": "3.12 hommikul novembri aruannet veel polnud; kontrolli 17.53"
     },
     {
       "nimi": "Arenguseire Keskus (RSS)",
       "ok": true,
-      "markus": "2.12: uut postitust pole (viimane 28.11)"
+      "markus": "3.12: uut postitust pole (viimane 28.11)"
     },
     {
       "nimi": "Eesti.ai uudised",
       "ok": true,
-      "markus": "2.12: uut uudist pole (viimane 27.11)"
+      "markus": "3.12: uut uudist pole (viimane 27.11)"
     },
     {
       "nimi": "Statistikaamet uudised",
       "ok": true,
-      "markus": "2.12: uut asjakohast uudist pole (palk III kv lisati 1.12)"
+      "markus": "3.12: uut asjakohast uudist pole"
     },
     {
       "nimi": "Riigi otsingud (site: ja uudised)",
       "ok": true,
-      "markus": "2.12: JDM Eesti–Norra küberhariduse seminar 1.–3.12; KONTROLL 4/7"
+      "markus": "3.12: KONTROLL 4/7 (leidmata IKT reform, andmehalduse määrus, Digiühiskond 2035)"
     },
     {
       "nimi": "OECD uudised (otsing)",
       "ok": true,
-      "markus": "2.12: uut tööteemalist OECD teadet pole"
+      "markus": "3.12: uut tööteemalist OECD teadet pole"
     },
     {
       "nimi": "Riikide strateegiad",
