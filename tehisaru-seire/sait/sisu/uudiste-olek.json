@@ -1,25 +1,25 @@
 {
-  "viimane_kontroll": "2026-12-03T13:10:00+02:00",
+  "viimane_kontroll": "2026-12-03T18:15:00+02:00",
   "allikad": [
     {
       "nimi": "ERR uudised (RSS)",
       "ok": true,
-      "markus": "3.12 hommik: uusi asjakohaseid lugusid pole"
+      "markus": "3.12 õhtu: Maali Tars (Novaator), huviringide register"
     },
     {
       "nimi": "ERR News (RSS)",
       "ok": true,
-      "markus": "3.12 hommik: uusi asjakohaseid lugusid pole"
+      "markus": "3.12 õhtu: uusi asjakohaseid lugusid pole"
     },
     {
       "nimi": "Uudisteotsing (Eesti)",
       "ok": true,
-      "markus": "3.12: Riigikantselei innovatsiooniauhinna kandideerimine (tähtaeg 15.02.2027, algallikas lisatud); uusi koondamisi pole"
+      "markus": "3.12 õhtu: uusi Eesti koondamisi pole"
     },
     {
       "nimi": "Uudisteotsing (maailm)",
       "ok": true,
-      "markus": "3.12: WEF Future of Jobs 2027 (suur), Gallupi tööandjate küsitlus, Goldman Sachs, 2026 Task Force aruanne; 12.53: Challengeri novembri aruanne (suur), Spinny"
+      "markus": "3.12: WEF, Gallup, Goldman, Task Force, Challenger november (suur), Spinny, Equitable Growth, Atlanta Fed"
     },
     {
       "nimi": "Challenger kuuaruanne",
@@ -29,22 +29,22 @@
     {
       "nimi": "Arenguseire Keskus (RSS)",
       "ok": true,
-      "markus": "3.12: uut postitust pole (viimane 28.11)"
+      "markus": "3.12 õhtu: uut postitust pole (viimane 28.11)"
     },
     {
       "nimi": "Eesti.ai uudised",
       "ok": true,
-      "markus": "3.12: uut uudist pole (viimane 27.11)"
+      "markus": "3.12 õhtu: uut uudist pole (viimane 27.11)"
     },
     {
       "nimi": "Statistikaamet uudised",
       "ok": true,
-      "markus": "3.12: uut asjakohast uudist pole"
+      "markus": "3.12 õhtu: uut asjakohast uudist pole"
     },
     {
       "nimi": "Riigi otsingud (site: ja uudised)",
       "ok": true,
-      "markus": "3.12: KONTROLL 4/7 (leidmata IKT reform, andmehalduse määrus, Digiühiskond 2035)"
+      "markus": "3.12 õhtu: uut riigi teadet pole (Töötukassa tehisarukoolitus raamatupidajatele ei ole uudis)"
     },
     {
       "nimi": "OECD uudised (otsing)",
