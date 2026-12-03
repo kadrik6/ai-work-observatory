@@ -1,5 +1,5 @@
 {
-  "viimane_kontroll": "2026-12-03T08:40:00+02:00",
+  "viimane_kontroll": "2026-12-03T13:10:00+02:00",
   "allikad": [
     {
       "nimi": "ERR uudised (RSS)",
@@ -19,12 +19,12 @@
     {
       "nimi": "Uudisteotsing (maailm)",
       "ok": true,
-      "markus": "3.12: WEF Future of Jobs 2027 (suur), Gallupi tööandjate küsitlus, Goldman Sachs, 2026 Task Force aruanne"
+      "markus": "3.12: WEF Future of Jobs 2027 (suur), Gallupi tööandjate küsitlus, Goldman Sachs, 2026 Task Force aruanne; 12.53: Challengeri novembri aruanne (suur), Spinny"
     },
     {
       "nimi": "Challenger kuuaruanne",
       "ok": true,
-      "markus": "3.12 hommikul novembri aruannet veel polnud; kontrolli 17.53"
+      "markus": "3.12: novembri aruanne lisatud (tehisaru 20 992 koondamist, 28%); järgmine jaanuari alguses"
     },
     {
       "nimi": "Arenguseire Keskus (RSS)",
