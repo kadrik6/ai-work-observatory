@@ -232,7 +232,7 @@ def test_ai_tood_loeb_keelenoude_koodi_ja_uldoskused_eraldi_ruhmas(tmp_path):
     arv = {x["nimi"]: x["kuulutusi"] for x in O["oskused"]}
     ruhm = {x["nimi"]: x["ruhm"] for x in O["oskused"]}
     assert not {"keeled", "muu"} & set(ruhm.values())  # keeli ja juhiluba ei loeta (Kadri 2.12.2026)
-    assert O["nimestik"] == 2 and O["ajalugu"][-1]["nimestik"] == 2  # aegrea murdekoht: vana nimestiku arvudega ei võrrelda
+    assert O["nimestik"] == 3 and O["ajalugu"][-1]["nimestik"] == 3  # aegrea murdekoht: vana nimestiku arvudega ei võrrelda
     assert (arv["Suhtlemisoskus"], arv["Meeskonnatöö"], arv["Klienditeenindus"], arv["Arvutioskus"], arv["Analüüsioskus"]) == (1, 1, 1, 1, 1)
     assert (arv["MS Office"], arv["ERP"], arv["Keevitus"]) == (1, 1, 1)
     assert arv["Automatiseerimine"] == 1  # „tööstusautomaatika“ on teine eriala ega loe
@@ -253,3 +253,27 @@ def test_oskuste_ajaloost_kaovad_keeled_ja_juhiluba():
                   {}, "2026-12-02", vana)
     assert O["ajalugu"][0] == {"kuupaev": "2026-12-01", "nimestik": 2, "loetavaid": 10, "Tehisaru": 1}
     assert not set(m.EEMALDATUD) & {r["nimi"] for r in O["oskused"]}
+
+
+def test_ai_tood_tausta_fraas_ei_ole_tehisaru_noue():
+    """Kadri 3.12.2026: tehisaru loeti ministri tsitaadist („Tehisaru ajastul …“), mis ei ole ameti nõue.
+    Ettevõtte enesekirjeldus ja värbamisprotsessi märkus ei ole samuti nõue; päris nõue jääb alles."""
+    sys.path.insert(0, str(UUENDUS))
+    ai_tood = importlib.import_module("ai_tood")
+    taust = [
+        '"Tehisaru ajastul ja kiiresti muutuvas tehnoloogilises maailmas on rakenduslikul haridusel võtmeroll."',
+        "Opportunity to work in a growing top-notch AI technology company.",
+        "We're upfront about where we use AI in our hiring process. Our guidelines cover our approach to the use of AI.",
+        "In the age of AI, we keep learning.",
+        "Monemon is building the world's first AI-powered smart financial institution.",
+    ]
+    for t in taust:
+        v = {"positionTitle": "Direktor", "positionContent": t}
+        assert not ai_tood._nimetab(v, "Tehisaru", None), t
+        assert ai_tood.ruhm(v) is None, t
+    noue = ["Relevant education, knowledge of SAP, and experience with AI tools are considered an advantage.",
+            "AI-tööriistade kasutamise kogemus ja huvi tööprotsesside automatiseerimise vastu.",
+            "Tehisaru ajastul otsime inimest, kes oskab kasutada ChatGPT-d."]
+    for t in noue:
+        assert ai_tood._nimetab({"positionTitle": "Spetsialist", "positionContent": t}, "Tehisaru", None), t
+    assert ai_tood.NIMESTIK == 3 and ai_tood.AI_REEGEL == 2

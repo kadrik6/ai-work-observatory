@@ -38,6 +38,21 @@ ANDME = re.compile(r"andme|\bdata\b|\bBI\b|business intelligence|power ?bi|analy
                    r"database|andmebaas", re.I)
 EI_ANDME = re.compile(r"data communication", re.I)
 EI_AI = re.compile(r"\bML Capital")  # firmanimed, kus lühend pole tehisaru
+# Taust, mitte nõue (Kadri 3.12.2026: „see ei lähe sisuga kokku“; OCR-proovis loeti tehisaru ministri tsitaadist
+# „Tehisaru ajastul …“). 2.12 tekstikuulutustes oli 29 tabamusest 2 taust: ettevõtte enesekirjeldus („AI technology
+# company“) ja värbamisprotsess („we use AI in our hiring process“). Need fraasid võetakse tekstist enne otsingut välja.
+AI_TAUST = re.compile(
+    r"(tehisaru|tehisintellekti|AI)[- ]?ajastu\w*"
+    r"|\b(the )?(age|era) of (AI|artificial intelligence)\b|\bAI[- ]era\b"
+    r"|\bAI(-(powered|driven|first|native)| technology)?( [\w-]+){0,2} (company|companies|startup|institution|ettevõte\w*)\b"
+    r"|\b(use|using) AI in (our |the )?(hiring|recruitment|recruiting)( process)?\b"
+    r"|\bapproach to the use of AI\b",
+    re.I)
+AI_REEGEL = 2  # 1 = kuni 3.12.2026; 2 = tausta fraasid (AI_TAUST) ei loe tehisaru mainimiseks
+
+
+def _ilma_taustata(t):
+    return AI_TAUST.sub(" ", EI_AI.sub(" ", t))
 
 
 def _valdkonnad():
@@ -68,8 +83,8 @@ def loe(failid):
 
 
 def ruhm(v):
-    pealkiri = EI_AI.sub(" ", v.get("positionTitle") or "")
-    sisu = EI_AI.sub(" ", v.get("positionContent") or "")
+    pealkiri = _ilma_taustata(v.get("positionTitle") or "")
+    sisu = _ilma_taustata(v.get("positionContent") or "")
     if AI_LYH.search(pealkiri) or AI_SONA.search(pealkiri):
         return "ai_amet"
     if ANDME.search(pealkiri) and not EI_ANDME.search(pealkiri):
@@ -81,7 +96,7 @@ def ruhm(v):
 
 def katked(sisu):
     """Lõigud kuulutuse tekstist, kus tehisaru mainitakse (ainult liigituseks, ei salvestata)."""
-    sisu = EI_AI.sub(" ", sisu)
+    sisu = _ilma_taustata(sisu)
     m = list(AI_LYH.finditer(sisu)) + list(AI_SONA.finditer(sisu))
     # Sõnapõhine aken (5 sõna enne, 2 pärast), et kirjavahemärk või reavahetus ei muudaks üldlause võtit.
     out = set()
@@ -184,7 +199,7 @@ def it_toovahendid(koik, kuupaev, vana_ajalugu=()):
                  "ai_mainib_loetav": osa([v for v in ai_mainib if _loetav(v)]),
                  "ai_toovahend_nimega_loetav": osa([v for v in ai_nimega if _loetav(v)])}
     ajalugu = [a for a in vana_ajalugu if a.get("kuupaev") != kuupaev]
-    ajalugu.append({"kuupaev": kuupaev, "it_kuulutusi": len(it), "it_tooandjaid": firmad(it),
+    ajalugu.append({"kuupaev": kuupaev, "ai_reegel": AI_REEGEL, "it_kuulutusi": len(it), "it_tooandjaid": firmad(it),
                     "ai_mainib_tooandjaid": kokkuvote["ai_mainib"]["tooandjaid"],
                     "ai_nimega_tooandjaid": kokkuvote["ai_toovahend_nimega"]["tooandjaid"],
                     **{x["nimi"]: x["kuulutusi"] for x in vahendid}})
@@ -213,7 +228,7 @@ def it_toovahendid(koik, kuupaev, vana_ajalugu=()):
         # Jagaja osakaalule: ainult kuulutused, mille teksti saab lugeda (seire saidi lõim 30.11.2026)
         "it_loetavaid": sum(1 for v in it if _loetav(v)),
         "it_loetavate_tooandjaid": firmad([v for v in it if _loetav(v)]),
-        **kokkuvote, "vahendid": vahendid, "ajalugu": ajalugu[-400:],
+        **kokkuvote, "ai_reegel": AI_REEGEL, "vahendid": vahendid, "ajalugu": ajalugu[-400:],
         "markus": "CV.ee valdkond Infotehnoloogia. Loetakse pealkirja ja kuulutuse teksti märksõnu; käsitsi ei "
                   "kontrollitud. Näitab, mida tööandjad kuulutuses nimetavad, mitte mida arendajad kasutavad. "
                   "Tööandjate arv on nimega tööandjad (Töötukassa vahendatud kuulutustes tööandjat ei nimetata). "
@@ -275,7 +290,7 @@ def _kuulutuse_tekst(v):
 
 def _nimetab(v, nimi, rx):
     if rx is None:
-        t = EI_AI.sub(" ", _kuulutuse_tekst(v))
+        t = _ilma_taustata(_kuulutuse_tekst(v))
         return bool(AI_LYH.search(t) or AI_SONA.search(t))
     return bool(rx.search(_kuulutuse_tekst(v)))
 
@@ -287,8 +302,9 @@ def _tooandjad(vv):
 
 # Nimestiku versioon läheb iga päeva reale kaasa: kui märksõnad muutuvad, ei ole arvud eelmise versiooniga võrreldavad.
 # 1 (võtit pole) = esimene nimestik 1.12.2026; 2 = üldoskused ja neli uut oskust (Kadri 1.12.2026). Keeled ja juhiluba
-# võeti 2.12.2026 välja; see ei muuda teiste ridade arve, seega versioon jääb 2.
-NIMESTIK = 2
+# võeti 2.12.2026 välja; see ei muuda teiste ridade arve, seega versioon jääb 2. 3 = tehisaru rida ei loe tausta
+# fraase (AI_TAUST, Kadri 3.12.2026), tehisaru arv ei ole versiooniga 2 võrreldav.
+NIMESTIK = 3
 EEMALDATUD = ("Eesti keel", "Inglise keel", "Vene keel", "Soome keel", "Juhiluba")
 
 
