@@ -43,6 +43,7 @@
  "engadget.com": "engadget.com.png",
  "entrackr.com": "entrackr.com.webp",
  "epi.org": "epi.org.png",
+ "equitablegrowth.org": "equitablegrowth.org.ico",
  "err.ee": "err.ee.png",
  "euronews.com": "euronews.com.png",
  "fairplaytalks.com": "fairplaytalks.com.png",
@@ -123,6 +124,7 @@
  "tds.icds.ee": "tds.icds.ee.webp",
  "techcrunch.com": "techcrunch.com.png",
  "techgig.com": "techgig.com.ico",
+ "techinformed.com": "techinformed.com.ico",
  "technode.global": "technode.global.png",
  "techtimes.com": "techtimes.com.png",
  "theguardian.com": "theguardian.com.ico",
@@ -133,5 +135,6 @@
  "valitsus.ee": "valitsus.ee.png",
  "wa.gov": "wa.gov.ico",
  "weforum.org": "weforum.org.ico",
- "wsj.com": "wsj.com.ico"
+ "wsj.com": "wsj.com.ico",
+ "x.com": "x.com.png"
 }
