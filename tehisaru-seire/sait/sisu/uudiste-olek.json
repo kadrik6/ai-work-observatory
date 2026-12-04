@@ -1,55 +1,55 @@
 {
-  "viimane_kontroll": "2026-12-03T18:15:00+02:00",
+  "viimane_kontroll": "2026-12-04T08:00:00+02:00",
   "allikad": [
     {
       "nimi": "ERR uudised (RSS)",
       "ok": true,
-      "markus": "3.12 õhtu: Maali Tars (Novaator), huviringide register"
+      "markus": "4.12 hommik: uusi asjakohaseid lugusid pole"
     },
     {
       "nimi": "ERR News (RSS)",
       "ok": true,
-      "markus": "3.12 õhtu: uusi asjakohaseid lugusid pole"
+      "markus": "4.12 hommik: uusi asjakohaseid lugusid pole"
     },
     {
       "nimi": "Uudisteotsing (Eesti)",
       "ok": true,
-      "markus": "3.12 õhtu: uusi Eesti koondamisi pole"
+      "markus": "4.12: Delfi advokaadi arvamuslugu; uusi koondamisi ega jätkulugusid pole (uudisteotsing tühi, veebiotsinguga)"
     },
     {
       "nimi": "Uudisteotsing (maailm)",
       "ok": true,
-      "markus": "3.12: WEF, Gallup, Goldman, Task Force, Challenger november (suur), Spinny, Equitable Growth, Atlanta Fed"
+      "markus": "4.12: Newsweek (USA osariikide tehisarukoondamiste teavitus), OECD Stijn Broecke, ELi FRIA mustandmall; Challengeri levik 10"
     },
     {
       "nimi": "Challenger kuuaruanne",
       "ok": true,
-      "markus": "3.12: novembri aruanne lisatud (tehisaru 20 992 koondamist, 28%); järgmine jaanuari alguses"
+      "markus": "3.12: novembri aruanne lisatud; järgmine jaanuari alguses"
     },
     {
       "nimi": "Arenguseire Keskus (RSS)",
       "ok": true,
-      "markus": "3.12 õhtu: uut postitust pole (viimane 28.11)"
+      "markus": "4.12: uut postitust pole (viimane 28.11)"
     },
     {
       "nimi": "Eesti.ai uudised",
       "ok": true,
-      "markus": "3.12 õhtu: uut uudist pole (viimane 27.11)"
+      "markus": "4.12: uut uudist pole (viimane 27.11)"
     },
     {
       "nimi": "Statistikaamet uudised",
       "ok": true,
-      "markus": "3.12 õhtu: uut asjakohast uudist pole"
+      "markus": "4.12: uut asjakohast uudist pole"
     },
     {
       "nimi": "Riigi otsingud (site: ja uudised)",
       "ok": true,
-      "markus": "3.12 õhtu: uut riigi teadet pole (Töötukassa tehisarukoolitus raamatupidajatele ei ole uudis)"
+      "markus": "4.12: valitsuse 3.12 päevakord (ECOFIN-i seisukohad, eurorühm arutab tehisaru mõju tootlikkusele); KONTROLL 4/7"
     },
     {
       "nimi": "OECD uudised (otsing)",
       "ok": true,
-      "markus": "3.12: uut tööteemalist OECD teadet pole"
+      "markus": "4.12: OECD vanemökonomist Stijn Broecke Delhis (ANI kaudu)"
     },
     {
       "nimi": "Riikide strateegiad",
