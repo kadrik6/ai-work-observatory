@@ -97,9 +97,17 @@ def test_pingeread_ja_eli_keskmine(sait):
         koht = sorted(v, key=lambda g: -v[g]).index("EE") + 1
         p = _tekst(_paneel(m, pid))
         assert f"Eesti {koht}. kohal ELis" in p and f"ELi keskmine {str(round(K[nid][str(y)], 1)).replace('.', ',')}%" in p, (nid, p[:300])
-        # kui Eesti on esikümnest väljas, avaneb kohe kõigi riikide vaade
+        # Kadri 5.12.2026 22:29: mõlemad pingeread avanevad esikümnega (Eesti on alati kaardil ja vaates „kõik“)
         nahtav = re.search(r'<div class="bump-v" data-n="(\d+)"(?! hidden)', _paneel(m, pid)).group(1)
-        assert nahtav == ("10" if koht <= 10 else "27"), (nid, nahtav)
+        assert nahtav == "10", (nid, nahtav)
+        # Kadri 5.12.2026 22:17 ja 22:19: vasakul ELi kaart (sama aasta 27 riiki, Eesti piirjoonega), paremal kitsam
+        # pingerida tihedamate ridadega (20 px, mujal 28 px)
+        pn = _paneel(m, pid)
+        kaart_osa = pn.split('<div class="ekb-kaart">')[1].split('<div class="ekb-bump">')[0]
+        assert len(re.findall(r'<path class="k\d', kaart_osa)) == 27 and 'class="k' in kaart_osa and " fookus" in kaart_osa, nid
+        assert f"{y}, % hõivatutest" in kaart_osa and "EL keskmine" in kaart_osa, nid
+        assert '<svg class="bump lai" viewBox="0 0 640 ' in pn.split('<div class="ekb-bump">')[1], nid
+        assert 'viewBox="0 0 640 592"' in pn or 'viewBox="0 0 640 252"' in pn, nid  # 40 + N·20 + 12
 
 
 def test_teised_riigid_ainult_vordluses(sait):

@@ -187,19 +187,21 @@ def ei_naita():
 # ---------------------------------------------------------------- võrdlus ELiga
 
 def vordlus(A):
-    from lehed_ulevaade import el_jarjestus
+    from lehed_ulevaade import PINGERIDA_KITSAS, el_jarjestus, kaart_ja_pingerida
     K = _keskmised()
     T = ev.lae()
     tt = T["tt217"]["aastad"]
     paneelid = []
-    for pid, nid, pealk_f, mis, tabel, url in (
+    for pid, nid, pealk_f, mis, tabel, url, piirid in (
             ("l-mikro-el", "mikrofirmade-hoive", lambda k, y: f"Mikroettevõtete osa hõivest: Eesti {k[y]}. kohal ELis",
              "Kuni 9 hõivatuga ettevõtetes töötavad, % hõivatutest (tööstus, ehitus ja teenused, v.a avalik haldus); 1. koht on suurim osa.",
-             "sbs_sc_ovw", "https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table"),
+             "sbs_sc_ovw", "https://ec.europa.eu/eurostat/databrowser/view/sbs_sc_ovw/default/table", (0, 20, 27, 34, 40)),
             ("l-yksi-el", "uksi-tootavad", lambda k, y: f"Palgatöötajateta ettevõtjad: Eesti {k[y]}. kohal ELis",
              "Palgatöötajateta ettevõtjad, % hõivatutest, 15–74-aastased; 1. koht on suurim osa.",
-             "lfsa_egaps", "https://ec.europa.eu/eurostat/databrowser/view/lfsa_egaps/default/table")):
-        j = el_jarjestus(nid, lai=(1040, 150, 160), min_aastaid=2)
+             "lfsa_egaps", "https://ec.europa.eu/eurostat/databrowser/view/lfsa_egaps/default/table", (0, 6, 8, 10, 12))):
+        # Kadri 5.12.2026 22:17 ja 22:19: mõlemal näitajal vasakul ELi kaart, paremal kitsam ja tihedam pingerida
+        # 22:29: „näita esimesel ka automaatselt esikümmet“: mõlemad avanevad esikümnega, ka siis, kui Eesti on sellest väljas
+        j = el_jarjestus(nid, min_aastaid=2, **PINGERIDA_KITSAS)
         if not j:
             raise AndmeViga(f"el-jarjestus.csv: {nid} puudub; käivita python3 sait/lae_el_jarjestus.py")
         g, k, aastad, tbl, uuendatud = j
@@ -213,8 +215,9 @@ def vordlus(A):
             # sama näitaja, eri töötlus: Eesti vaates on Statistikaameti arv
             lisa = (f" Statistikaameti tabelis TT217 on {y1}. aasta osa {pr(tt[str(y1)]['SELF_NS_pc'])}%; erinevus tuleb ümardamisest ja "
                     "andmete töötlusest (põhjust pole kontrollitud).")
+        joonis = kaart_ja_pingerida(nid, g, y1, piirid, "% hõivatutest", viide=el_v, viite_nimi=f"EL keskmine {pr(el_v)}%")
         paneelid.append(paneel(pid, 12, pealk_f(k, y1), f"koht aastate kaupa, {y0}–{y1}",
-                               f'<div class="el-bump yksi">{g}</div><details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>',
+                               f'{joonis}<details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>',
                                vastus=f"{mis} {y1}: Eesti <b>{pr(ee_v)}%</b>, ELi keskmine {pr(el_v)}%. {koha_lause(k, aastad)} Klõpsa real, et see esile tõsta.",
                                allikas=f"Allikas: {a(url, 'Eurostat ' + tabel)}, uuendatud {kp(uuendatud)}; osakaal on arvutatud sama tabeli kahest reast.{lisa}"))
     sisu = ('<p class="ala-mrk">Kõrvuti on sama tabeli ja sama aasta numbrid kõigist ELi riikidest.</p>'

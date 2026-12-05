@@ -484,7 +484,7 @@ def _esimesed(n, n_koik, nupp=False):
 
 
 def jarjestuse_muutus(seeriad, aastad, fookus, teine=None, piirid=(5, 10), silt="Järjestus", lai=(1040, 240, 260),
-                      kitsas=(358, 24, 200), vaikimisi=10):
+                      kitsas=(358, 24, 200), vaikimisi=10, rida_lai=28):
     """Järjestuse muutuse graafik (bump chart) aastate kaupa (Kadri 7.11.2026, näidise järgi).
 
     seeriad: {nimi: {aasta: koht}}; koht puudub = Statistikaamet ei avaldanud (joon katkeb).
@@ -499,7 +499,7 @@ def jarjestuse_muutus(seeriad, aastad, fookus, teine=None, piirid=(5, 10), silt=
     def svg(N, on_lai):
         aastad_v = aastad if on_lai else aastad[-6:]  # telefonis viimased 6 aastat, muidu jääb aastate vahe liiga kitsaks
         W, vasak, parem = lai if on_lai else kitsas
-        rida, ulal = (28, 40) if on_lai else (26, 34)
+        rida, ulal = (rida_lai, 40) if on_lai else (26, 34)  # rida_lai: kaardi kõrval tihedam (Kadri 5.12.2026)
         H = ulal + N * rida + (12 if on_lai else 10)
         samm = (W - vasak - parem) / (len(aastad_v) - 1)
         X = lambda i: vasak + i * samm  # noqa: E731

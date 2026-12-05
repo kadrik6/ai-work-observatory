@@ -785,7 +785,7 @@ def _kv(p):
     return int(a), {"I": 1, "II": 2, "III": 3, "IV": 4}[k]
 
 
-def el_jarjestus(naitaja, fookus="EE", kahanevalt=True, koht_praegu=None, aasta_praegu=None, lai=(720, 130, 140), min_aastaid=1):
+def el_jarjestus(naitaja, fookus="EE", kahanevalt=True, koht_praegu=None, aasta_praegu=None, lai=(720, 130, 140), min_aastaid=1, rida_lai=28, vaikimisi=None):
     """ELi riikide koht aastate kaupa sisu/el-jarjestus.csv põhjal (lae_el_jarjestus.py, Eurostat).
     Kadri 7.11.2026: järjestuse muutus ajas. koht_praegu: kui antud, peab viimase aasta koht registriga klappima.
     Tagastab (graafik, koht {aasta: koht}, aastad, tabel, uuendatud) või None, kui faili pole."""
@@ -812,13 +812,36 @@ def el_jarjestus(naitaja, fookus="EE", kahanevalt=True, koht_praegu=None, aasta_
     nimed = {g: riik(g) for g in jarjest}
     # Ring 19: kui Eesti on viimasel aastal esikümnest väljas, avaneb vaade „kõik“, et fookusjoon oleks kohe näha
     vaike = 10 if koht[fookus].get(aastad[-1], 99) <= 10 else len(jarjest)
+    if vaikimisi is not None:  # leht valib ise (ettevõtluse laud, Kadri 5.12.2026: alati esikümme)
+        vaike = vaikimisi
     g = jarjestuse_muutus({nimed[x]: koht[x] for x in jarjest}, aastad, nimed[fookus], None, piirid=(10,),  # Kadri 8.11.2026: ainult Top 10 ja kõik
-                          silt=R[0]["kirjeldus"], lai=lai, kitsas=(358, 24, 130), vaikimisi=vaike)
+                          silt=R[0]["kirjeldus"], lai=lai, kitsas=(358, 24, 130), vaikimisi=vaike, rida_lai=rida_lai)
     from komponendid import tabel
     tbl = tabel(["Riik"] + [str(a) for a in aastad],
                 [[e(nimed[x])] + [f"{pr(v[x][a])} ({koht[x][a]}.)" if a in v[x] else "–" for a in aastad] for x in jarjest],
                 fookus_rida=jarjest.index(fookus), pealdis=R[0]["kirjeldus"] + " (sulgudes koht ELis)", tel="v3 1:30%")
     return g, koht[fookus], aastad, tbl, R[0]["uuendatud"]
+
+
+def el_aasta(naitaja, aasta):
+    """ELi 27 riigi väärtused ühel aastal kaardi jaoks (sama fail ja töötlus mis pingereas)."""
+    R = [dict(geo=r["geo"], vaartus=float(r["vaartus"]), aasta=aasta, klass="alus")
+         for r in _loe("el-jarjestus.csv") if r["naitaja"] == naitaja and int(r["aasta"]) == aasta]
+    if len(R) != 27:
+        raise AndmeViga(f"el-jarjestus.csv: {naitaja} {aasta} on {len(R)} riiki, kaardile on vaja 27")
+    return R
+
+
+def kaart_ja_pingerida(naitaja, pingerida, aasta, piirid, uhik_silt, viide=None, viite_nimi=""):
+    """Kadri 5.12.2026 (ettevõtluse laud, siis analüüsilaud): vasakul ELi kaart viimase aasta numbritega, paremal kitsam
+    ja tihedam pingerida (el_jarjestus(..., lai=PINGERIDA_KITSAS, rida_lai=20, vaikimisi=10)). Telefonis üksteise all.
+    Kaardil hõljumine tõstab sama riigi pingereas esile (sait.js seob sama jaotise .bs jooned)."""
+    return (f'<div class="el-kaart-bump"><div class="ekb-kaart"><p class="ekb-t">{aasta}, {e(uhik_silt)}</p>'
+            f'{kaart(el_aasta(naitaja, aasta), piirid, viide=viide, viite_nimi=viite_nimi)}</div>'
+            f'<div class="ekb-bump"><p class="ekb-t">Koht ELis aastate kaupa</p><div class="el-bump yksi">{pingerida}</div></div></div>')
+
+
+PINGERIDA_KITSAS = dict(lai=(640, 120, 130), rida_lai=20, vaikimisi=10)
 
 
 def tootus_el():
