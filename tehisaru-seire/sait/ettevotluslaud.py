@@ -200,7 +200,8 @@ def vordlus(A):
              "Palgatöötajateta ettevõtjad, % hõivatutest, 15–74-aastased; 1. koht on suurim osa.",
              "lfsa_egaps", "https://ec.europa.eu/eurostat/databrowser/view/lfsa_egaps/default/table", (0, 6, 8, 10, 12))):
         # Kadri 5.12.2026 22:17 ja 22:19: mõlemal näitajal vasakul ELi kaart, paremal kitsam ja tihedam pingerida
-        j = el_jarjestus(nid, lai=(640, 120, 130), min_aastaid=2, rida_lai=20)
+        # 22:29: „näita esimesel ka automaatselt esikümmet“: mõlemad avanevad esikümnega, ka siis, kui Eesti on sellest väljas
+        j = el_jarjestus(nid, lai=(640, 120, 130), min_aastaid=2, rida_lai=20, vaikimisi=10)
         if not j:
             raise AndmeViga(f"el-jarjestus.csv: {nid} puudub; käivita python3 sait/lae_el_jarjestus.py")
         g, k, aastad, tbl, uuendatud = j
