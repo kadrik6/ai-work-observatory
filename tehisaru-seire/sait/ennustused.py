@@ -15,7 +15,7 @@ from komponendid import e, faktid, kp
 
 OLEKUD = ("ees", "taitus", "ei_taitunud", "ei_saa")
 X0, X1 = 2024.0, 2037.0          # ajatelje vahemik; hilisem tähtaeg on joonise paremas servas noolega
-VALJAD = ("id", "kes", "roll", "oeldud", "mida", "toenaosus", "tahtaeg", "tahtaeg_y", "pohjendus", "tsitaat", "allikas", "url", "olek")
+VALJAD = ("id", "kes", "kes_luhike", "marksona", "roll", "oeldud", "mida", "toenaosus", "tahtaeg", "tahtaeg_y", "pohjendus", "tsitaat", "allikas", "url", "olek")
 
 
 def aasta(iso):
@@ -56,7 +56,9 @@ def kokkuvote(D):
     if [p["oeldud"] for p in P] != sorted(p["oeldud"] for p in P):
         raise AndmeViga("ennustused.json nihked: punktid ei ole ajalises järjekorras")
     korgeim = max(P, key=lambda p: p["y"])
-    return dict(E=sorted(E, key=lambda r: r["tahtaeg_y"]), P=P, viimane=P[-1], korgeim=korgeim, loetud=loetud,
+    E = sorted(E, key=lambda r: r["tahtaeg_y"])
+    jargmine = next((r["id"] for r in E if r["olek"] == "ees"), E[0]["id"])  # paneel avaneb järgmise tähtajaga
+    return dict(E=E, jargmine=jargmine, P=P, viimane=P[-1], korgeim=korgeim, loetud=loetud,
                 nihe_kuud=kuu_vahe(korgeim["y"], P[-1]["y"]), nihe_aeg=kuu_vahe(aasta(korgeim["oeldud"]), aasta(P[-1]["oeldud"])))
 
 
@@ -112,7 +114,8 @@ def _marker(olek, x, y):
 
 
 def ajatelg_svg(K, W, kitsas):
-    """Iga ennustus on rida: joon algab ütlemise päeval ja lõpeb tähtajal. Silt on joone kohal, et telefonis mahuks."""
+    """Iga ennustus on rida: joon algab ütlemise päeval ja lõpeb tähtajal. Silt on joone kohal, et telefonis mahuks.
+    Kadri 5.12.2026: sildis on lühike sisu märksõna ja rida on link: klõps avab põhjenduse joonise kõrval (sait.js)."""
     rida = 40
     L, R, T, B = 8, (44 if kitsas else 60), 24, 26
     H = T + rida * len(K["E"]) + B
@@ -127,17 +130,21 @@ def ajatelg_svg(K, W, kitsas):
     for i, r in enumerate(K["E"]):
         y = T + rida * i + 30
         xa, xb = X(aasta(r["oeldud"])), X(r["tahtaeg_y"])
-        out.append(f'<line class="en-j" x1="{xa:.1f}" x2="{xb:.1f}" y1="{y}" y2="{y}"/>')
+        tt = r["tahtaeg_silt"] if r.get("tahtaeg_silt") else _tahtaeg(r)
+        osa = [f'<rect class="en-rb" x="0" y="{y - 26}" width="{W}" height="{rida}" rx="3"/>',
+               f'<line class="en-j" x1="{xa:.1f}" x2="{xb:.1f}" y1="{y}" y2="{y}"/>']
         if r.get("tahtaeg_algus"):
-            out.append(f'<line class="en-aken" x1="{X(aasta(r["tahtaeg_algus"])):.1f}" x2="{xb:.1f}" y1="{y}" y2="{y}"/>')
-        out.append(f'<circle class="en-a" cx="{xa:.1f}" cy="{y}" r="2.5"/>')
-        out.append(_marker(r["olek"], xb, y))
+            osa.append(f'<line class="en-aken" x1="{X(aasta(r["tahtaeg_algus"])):.1f}" x2="{xb:.1f}" y1="{y}" y2="{y}"/>')
+        osa.append(f'<circle class="en-a" cx="{xa:.1f}" cy="{y}" r="2.5"/>')
+        osa.append(_marker(r["olek"], xb, y))
         if r["tahtaeg_y"] > X1:
-            out.append(f'<text class="mv-tx t" x="{xb + 9:.1f}" y="{y + 4}">{r["tahtaeg"][:4]} →</text>')
-        nimi = r["kes"] if kitsas else f'{r["kes"]}: {r["tahtaeg_silt"] if r.get("tahtaeg_silt") else _tahtaeg(r)}'
-        out.append(f'<text class="mv-tx t" x="{min(xa, W - R - 200):.1f}" y="{y - 9}">{e(nimi)}</text>')
-    silt = "Ennustused ütlemise päevast tähtajani, " + "; ".join(f'{r["kes"]} {_tahtaeg(r)} ({K_OLEK.get(r["olek"])})' for r in K["E"])
-    return f'<svg class="mv-svg en-svg" viewBox="0 0 {W} {H}" role="img" aria-label="{e(silt)}" style="max-width:{W}px">{"".join(out)}</svg>'
+            osa.append(f'<text class="mv-tx t" x="{xb + 9:.1f}" y="{y + 4}">{r["tahtaeg"][:4]} →</text>')
+        lisa = e(r["kes_luhike"]) if kitsas else f'{e(r["kes_luhike"])}, {tt}'
+        osa.append(f'<text class="mv-tx" x="{min(xa, W - R - 260):.1f}" y="{y - 9}"><tspan class="en-mks">{e(r["marksona"])}</tspan> · {lisa}</text>')
+        nimi = f'{r["marksona"]}: {r["kes"]}, tähtaeg {tt}, {K_OLEK.get(r["olek"])}. Ava põhjendus'
+        out.append(f'<a class="en-r" href="#e-{e(r["id"])}" data-en="{e(r["id"])}" aria-label="{e(nimi)}">{"".join(osa)}</a>')
+    return (f'<svg class="mv-svg en-svg" viewBox="0 0 {W} {H}" role="group" aria-label="Ennustused ütlemise päevast tähtajani"'
+            f' style="max-width:{W}px">{"".join(out)}</svg>')
 
 
 K_OLEK = {"ees": "tähtaeg ees", "taitus": "täitus", "ei_taitunud": "ei täitunud", "ei_saa": "ei saa kontrollida"}
@@ -222,14 +229,18 @@ def jaotis(A):
     <h2 id="h-ennustused"><span class="kys">Mida on ennustatud ja kas see on täitunud?</span> <b>{h2}</b></h2>
     <p class="alam">Iga rida algab päevast, mil ennustus öeldi, ja lõpeb tähtajaga. Tähtaegu on 2025. aastast 2116. aastani. Kõige varem ootavad tippekspertide taset AI Futures Projecti autorid (2027), tehisaruteadlaste küsitluse koondhinnang on 2047.</p>
   </header>
+  <div class="en-laud" data-algus="{e(K["jargmine"])}">
   <figure aria-labelledby="g-ennustused">
     <figcaption><span class="gt" id="g-ennustused">Ennustused ütlemise päevast tähtajani</span>
-      <span class="gs">Püstine katkendjoon on tänane päev. Tähtaeg pärast {int(X1)}. aastat on joonise servas noolega. Paksem lõik on Amodei ennustuse tähtajavahemik (üks kuni viis aastat).</span></figcaption>
-    {_kaks(ajatelg_svg(K, 760, False), ajatelg_svg(K, 340, True))}
+      <span class="gs">Klõpsa real, et näha kõrval põhjendust ja originaali sõnu. Püstine katkendjoon on tänane päev. Tähtaeg pärast {int(X1)}. aastat on joonise servas noolega. Paksem lõik on Amodei ennustuse tähtajavahemik (üks kuni viis aastat).</span></figcaption>
+    {_kaks(ajatelg_svg(K, 700, False), ajatelg_svg(K, 340, True))}
     {_legend(D)}
   </figure>
-  <h3 class="en-h3">Kõik ennustused tähtaja järgi koos põhjendusega</h3>
-  <div class="en-kaardid">{kaardid}</div>
+  <aside class="en-paneel" aria-label="Ennustuse põhjendus" aria-live="polite">
+    <div class="en-nav" hidden><button type="button" data-en-samm="-1">‹ Eelmine</button><button type="button" data-en-samm="1">Järgmine ›</button></div>
+    {kaardid}
+  </aside>
+  </div>
 </section>"""
 
     riskid = "".join(f"""<li><p class="en-kes"><b>{e(r["kes"])}</b>, {e(r["roll"])} · {kp(r["oeldud"])}</p>

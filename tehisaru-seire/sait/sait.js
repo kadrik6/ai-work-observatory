@@ -978,3 +978,46 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('hashchange', function () { var aid = ala_id(location.hash); if (aid) naita(aid); });
   naita(ala_id(location.hash) || alad[0].getAttribute('data-ala'));
 });
+
+// Kristallkuul (Kadri 5.12.2026): klõps ajatelje real näitab selle ennustuse põhjendust joonise kõrval paneelis.
+// Ilma skriptita on kõik kaardid paneelis ja rida on tavaline ankurlink.
+(function () {
+  document.addEventListener('DOMContentLoaded', function () {
+    [].forEach.call(document.querySelectorAll('.en-laud'), function (laud) {
+      var paneel = laud.querySelector('.en-paneel');
+      var kaardid = [].slice.call(laud.querySelectorAll('.en-paneel .en-k'));
+      if (!paneel || !kaardid.length) return;
+      var ids = kaardid.map(function (k) { return k.id.replace(/^e-/, ''); });
+      var praegu = null;
+      laud.setAttribute('data-en-js', '');
+      var nav = laud.querySelector('.en-nav');
+      if (nav) nav.hidden = false;
+      function vali(id, keri) {
+        if (ids.indexOf(id) < 0) return;
+        praegu = id;
+        kaardid.forEach(function (k) { k.classList.toggle('valitud', k.id === 'e-' + id); });
+        [].forEach.call(laud.querySelectorAll('a[data-en]'), function (a) {
+          var on = a.getAttribute('data-en') === id;
+          a.classList.toggle('on', on);
+          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+        if (keri) {
+          var r = paneel.getBoundingClientRect();
+          if (r.top > window.innerHeight * 0.5 || r.bottom < 80) paneel.scrollIntoView({ block: 'start', behavior: 'smooth' });  // telefonis on paneel joonise all
+          try { history.replaceState(history.state, '', '#e-' + id); } catch (e) {}
+        }
+      }
+      laud.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[data-en]');
+        var b = ev.target.closest && ev.target.closest('button[data-en-samm]');
+        if (a) { ev.preventDefault(); ev.stopPropagation(); vali(a.getAttribute('data-en'), true); }
+        else if (b) {
+          var i = ids.indexOf(praegu) + parseInt(b.getAttribute('data-en-samm'), 10);
+          vali(ids[(i + ids.length) % ids.length], false);
+        }
+      });
+      var h = (location.hash || '').replace(/^#e-/, '');
+      vali(ids.indexOf(h) >= 0 ? h : (laud.getAttribute('data-algus') || ids[0]), false);
+    });
+  });
+})();
