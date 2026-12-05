@@ -106,3 +106,21 @@ def test_riskihinnangud_on_eraldi_ja_markega(sait):
 def test_ring8_reeglid_kehtivad(sait):
     h = sait["ennustused.html"]
     assert 'id="stsenaarium"' not in h and 'class="vaide ' not in h and "kas-see-on-tosi.html" not in h
+
+
+def test_ajatelje_rida_on_link_markussona_ja_paneeliga(sait):
+    """Kadri 5.12.2026: „detailsem põhjendus võiks peale klõpsates avaneda paremal. Joonisel võiks olla lühem
+    märksõna ka sisu osas“. Iga rida (lai ja kitsas joonis) on link oma kaardile, sildis on sisu märksõna ja
+    kaardid on joonise kõrval paneelis, mis avaneb järgmise tähtajaga ennustusega."""
+    sec = sait["ennustused.html"].split('id="ennustused"')[1].split("</section>")[0]
+    laud = sec.split('<div class="en-laud"')[1]
+    paneel = laud.split('<aside class="en-paneel"')[1].split("</aside>")[0]
+    for r in D["ennustused"]:
+        assert len(r["marksona"]) <= 34, r["id"]
+        assert laud.count(f'href="#e-{r["id"]}" data-en="{r["id"]}"') == 2, r["id"]
+        assert laud.count(f'<tspan class="en-mks">{r["marksona"]}</tspan>') == 2, r["id"]
+        assert f'id="e-{r["id"]}"' in paneel, r["id"]
+    K = ennustused.kokkuvote(D)
+    jargmine = next(r for r in K["E"] if r["olek"] == "ees")
+    assert f'data-algus="{jargmine["id"]}"' in sec
+    assert 'role="img"' not in laud.split("<aside")[0]  # lingid peavad olema klaviatuuriga kättesaadavad

@@ -2315,8 +2315,26 @@ table.mv-top tbody tr:focus-visible { outline: 2px solid var(--signal); outline-
 .en-m.eisaa { fill: var(--surface); stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 3 2; }
 .en-leg { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; font-size: 13.5px; color: var(--ink-3); }
 .en-leg span { display: inline-flex; align-items: center; gap: 6px; } .en-leg svg { width: 14px; height: 14px; overflow: visible; }
-.en-h3 { margin: 32px 0 12px; font-size: 17px; }
-.en-kaardid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+/* Kadri 5.12.2026: klõps ajatelje real avab põhjenduse joonise kõrval; telefonis on paneel joonise all.
+   Ilma skriptita on kõik kaardid paneelis järjest ja rida viib kaardini. */
+.en-laud { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 24px 32px; align-items: start; }
+.en-paneel { position: sticky; top: calc(var(--top-h, 64px) + var(--lehel-h, 0px) + 12px);
+  max-height: calc(100vh - var(--top-h, 64px) - var(--lehel-h, 0px) - 24px); overflow: auto; display: grid; gap: 12px;
+  scroll-margin-top: calc(var(--top-h, 64px) + 12px); }
+.en-laud[data-en-js] .en-paneel .en-k:not(.valitud) { display: none; }
+.en-nav { display: flex; justify-content: space-between; gap: 8px; }
+.en-nav button { font: inherit; font-size: 13.5px; padding: 4px 10px; border: 1px solid var(--line-2); border-radius: var(--radius-btn, 3px);
+  background: var(--panel); color: var(--ink); cursor: pointer; }
+.en-nav button:hover { border-color: var(--ink-3); }
+.en-r { cursor: pointer; } .en-rb { fill: transparent; }
+.en-r:hover .en-rb { fill: var(--surface-3); } .en-r.on .en-rb { fill: var(--signal-soft); }
+.en-r:focus { outline: none; } .en-r:focus-visible .en-rb { stroke: var(--signal); stroke-width: 2; }
+.en-mks { font-weight: 600; fill: var(--ink); }
+.en-k.valitud { border-color: var(--line-2); }
+@media (max-width: 960px) {
+  .en-laud { grid-template-columns: minmax(0, 1fr); }
+  .en-paneel { position: static; max-height: none; overflow: visible; }
+}
 .en-k { border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; background: var(--surface); }
 .en-k p { margin: 0 0 8px; } .en-kes { font-size: 13.5px; color: var(--ink-3); } .en-kes b { color: var(--ink); }
 .en-mida { font-size: 16px; font-weight: 600; line-height: 1.4; }

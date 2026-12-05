@@ -31,6 +31,7 @@
   "ennustused": [
     {
       "id": "kokotajlo-ted",
+      "marksona": "Tippekspertide tase", "kes_luhike": "Kokotajlo",
       "kes": "Daniel Kokotajlo", "roll": "AI Futures Projecti juht, endine OpenAI teadur",
       "oeldud": "2026-11-10",
       "mida": "Tippekspertide tasemel tehisaru jõuab kohale 2027. aasta septembriks.",
@@ -43,6 +44,7 @@
     },
     {
       "id": "kokotajlo-sar",
+      "marksona": "Tehisaru teeb teadustööd", "kes_luhike": "Kokotajlo",
       "kes": "Daniel Kokotajlo", "roll": "AI Futures Projecti juht",
       "oeldud": "2026-11-10",
       "mida": "Tehisaru, mis teeb tehisaruettevõttes teadustööd nii hästi, et ettevõte eelistaks loobuda kõigist inimteaduritest, jõuab kohale 2027. aasta maiks. Augustis oli tema hinnang detsember 2028.",
@@ -55,6 +57,7 @@
     },
     {
       "id": "aifp-ted-2028",
+      "marksona": "Kogu valgekraede töö", "kes_luhike": "AI Futures Project",
       "kes": "AI Futures Projecti kuus autorit", "roll": "Lifland, Halstead, Kokotajlo, Dean, Larsen, Finnveden",
       "oeldud": "2026-11-10",
       "mida": "Tehisaru, mis suudab automatiseerida kogu valgekraede töö, jõuab kohale enne 2028. aastat, kui arendust teadlikult ei aeglustata.",
@@ -67,6 +70,7 @@
     },
     {
       "id": "amodei-tood",
+      "marksona": "Pool algtaseme töödest kaob", "kes_luhike": "Amodei",
       "kes": "Dario Amodei", "roll": "Anthropicu juht",
       "oeldud": "2025-05-28",
       "mida": "Tehisaru võib kaotada pooled valgekraede algtaseme töökohad ja tõsta töötuse 10–20%-ni ühe kuni viie aastaga.",
@@ -80,6 +84,7 @@
     },
     {
       "id": "amodei-kood",
+      "marksona": "90% koodist", "kes_luhike": "Amodei",
       "kes": "Dario Amodei", "roll": "Anthropicu juht",
       "oeldud": "2025-03-10",
       "mida": "Kolme kuni kuue kuu pärast kirjutab tehisaru 90% koodist.",
@@ -93,6 +98,7 @@
     },
     {
       "id": "ai2027-swe",
+      "marksona": "Programmeerimistest 85%", "kes_luhike": "AI 2027",
       "kes": "AI 2027 autorid", "roll": "Kokotajlo, Alexander, Larsen, Lifland, Dean",
       "oeldud": "2025-04",
       "mida": "Programmeerimistestis SWE-bench Verified jõuab parim tulemus 2025. aasta keskpaigaks 85%-ni (lähtepunkt oli 72%).",
@@ -106,6 +112,7 @@
     },
     {
       "id": "ai2027-tulu",
+      "marksona": "OpenAI tulu 18 mld $", "kes_luhike": "AI 2027",
       "kes": "AI 2027 autorid", "roll": "Kokotajlo, Alexander, Larsen, Lifland, Dean",
       "oeldud": "2025-04",
       "mida": "OpenAI aastatulu jooksva tempo järgi jõuab 2025. aastal 18 miljardi dollarini.",
@@ -119,6 +126,7 @@
     },
     {
       "id": "acemoglu-tfp",
+      "marksona": "Tootlikkus kuni +0,66%", "kes_luhike": "Acemoglu",
       "kes": "Daron Acemoglu", "roll": "MIT majandusteadlane, 2024. aasta majandusteaduse Nobeli preemia laureaat",
       "oeldud": "2024-08-06",
       "mida": "Tehisaru tõstab kümne aastaga kogutootlikkust kõige rohkem 0,66%, raskemaid ülesandeid arvestades alla 0,53%.",
@@ -131,6 +139,7 @@
     },
     {
       "id": "grace-hlmi",
+      "marksona": "Iga ülesanne paremini kui inimene", "kes_luhike": "teadlaste küsitlus",
       "kes": "2 778 tehisaruteadlast", "roll": "Grace jt küsitlus 2023. aastal",
       "oeldud": "2024-01-05",
       "mida": "Masinad teevad ilma inimese abita iga ülesande paremini kui inimesed: 10% tõenäosusega 2027. aastaks, 50% tõenäosusega 2047. aastaks.",
@@ -143,6 +152,7 @@
     },
     {
       "id": "grace-ametid",
+      "marksona": "Kõik ametid automatiseeritud", "kes_luhike": "teadlaste küsitlus",
       "kes": "2 778 tehisaruteadlast", "roll": "Grace jt küsitlus 2023. aastal",
       "oeldud": "2024-01-05",
       "mida": "Kõik ametid on täielikult automatiseeritavad: 10% tõenäosusega 2037. aastaks, 50% tõenäosusega 2116. aastaks.",
