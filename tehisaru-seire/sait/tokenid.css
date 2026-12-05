@@ -1,7 +1,9 @@
 /* Tehisaru seire: KÕIK kujunduse valikud ühes failis (Kadri 2.12.2026: „jätame hetkel selle mis valikus on, hiljem
    võiks saada vajadusel muuta“). Allikas on disainisüsteem „Seire labor“ (disainilabori stiil, 2.12.2026) ja Kadri
-   valik laboris 2.12.2026 10:31 („kasuta täpselt neid seadistusi“): kiri Hanken Grotesk, fookus #0f5775, foto
-   „Männid rannal“ halli kahvatu taustana pealkirja taga. Tumeda teema fookus on labori valem (oklab: 45% fookust + valge).
+   valik laboris 2.12.2026 10:31 („kasuta täpselt neid seadistusi“): kiri Hanken Grotesk, foto „Männid rannal“ halli
+   kahvatu taustana pealkirja taga. Fookusvärv (Kadri 5.12.2026: „sinise fookuse disainisüsteemile omase domineeriva
+   sinisega“) on disainisüsteemi „Sinine Fookus“ põhisinine #0030de; selle süsteemi väärtused on ka tume teema
+   (#8fa2ff), helesinine taust ja tugevam toon. Kaardi skaala hoiab endised heledusastmed, toon tuleb fookusest.
    Värvi, kirja, raadiuse või vahe muutmiseks muuda ainult seda faili; stiil.css kasutab siinseid nimesid.
    Iga tumeda teema väärtus on kahes plokis (süsteemi teema ilma skriptita ja teemalüliti), hoia need samad. */
 
@@ -18,9 +20,9 @@
   --line: #e3e6ec;
   --line-2: #cfd4de;
   /* Fookus: üks asi vaate kohta */
-  --signal: #0f5775;         /* valgel 8,0:1 */
-  --signal-soft: #e7edf1;    /* 10% fookust + valge */
-  --signal-strong: #07384d;  /* 75% fookust + must */
+  --signal: #0030de;         /* valgel 8,5:1, analüüsilaua hallil 7,8:1 */
+  --signal-soft: #e6eafc;    /* Sinine Fookus surface-brand-soft; fookus sellel 7,1:1 */
+  --signal-strong: #0024a8;  /* Sinine Fookus signal-strong */
   --on-signal: #ffffff;
   /* Peamine nupp */
   --btn: #0b1020;
@@ -65,8 +67,8 @@
   --foto-op: .3;
 
   /* Kaardi ja osade skaala: heledast fookuseni (sama heledusastmed nagu varem, toon fookusest) */
-  --k0: #abc0cc; --k1: #85a4b5; --k2: #618a9f; --k3: #3b6f89; --k4: #0f5775;
-  --k-bg: #e1e6e9; --k-na: #ffffff; --osa-b: #7699ac; --osa-c: #dae3e8;
+  --k0: #9fbcf7; --k1: #749cf2; --k2: #4c7deb; --k3: #2258e2; --k4: #0030de;
+  --k-bg: #dee5f4; --k-na: #ffffff; --osa-b: #638fef; --osa-c: #d5e2fb;
 
   /* Vanad nimed, mida stiil.css veel kasutab (osutavad ülalolevatele) */
   --surface: var(--bg);
@@ -88,14 +90,14 @@
     --bg: #111318; --page: #0c0e12; --panel: #16191f;
     --ink: #e9ebf0; --ink-2: #b6bccb; --ink-3: #8f96a8;
     --line: #262a33; --line-2: #343946;
-    --signal: #95b1c0; --signal-soft: #15232d; --signal-strong: #c4d3dc; --on-signal: #111318;
+    --signal: #8fa2ff; --signal-soft: #0a1f6e; --signal-strong: #c7d1ff; --on-signal: #111318;
     --btn: #e9ebf0; --on-btn: #111318;
     --mark: #5d6475; --mark-strong: #9aa1b3;
     --up: #4cc38a; --down: #ff8a80;
     --accent-text: #ffd29e; --target: #f5a04a;
     --nav-bg: #d3dcff; --nav-ink: #34394c;
     --surface-3: #1c2027; --grid: #1c2027; --context: #4a5060; --context-strong: #c2c7d3;
-    --k0: #425f6f; --k1: #577a8c; --k2: #7195a8; --k3: #94b2c3; --k4: #bdd2dd; --k-bg: #38393e; --k-na: #1f2023; --osa-b: #668ea4; --osa-c: #374f5c;
+    --k0: #424db0; --k1: #5766d9; --k2: #6f82f9; --k3: #94a6fe; --k4: #bfccff; --k-bg: #34384a; --k-na: #1f2023; --osa-b: #6676fe; --osa-c: #374192;
     color-scheme: dark;
   }
 }
@@ -103,13 +105,13 @@
   --bg: #111318; --page: #0c0e12; --panel: #16191f;
   --ink: #e9ebf0; --ink-2: #b6bccb; --ink-3: #8f96a8;
   --line: #262a33; --line-2: #343946;
-  --signal: #95b1c0; --signal-soft: #15232d; --signal-strong: #c4d3dc; --on-signal: #111318;
+  --signal: #8fa2ff; --signal-soft: #0a1f6e; --signal-strong: #c7d1ff; --on-signal: #111318;
   --btn: #e9ebf0; --on-btn: #111318;
   --mark: #5d6475; --mark-strong: #9aa1b3;
   --up: #4cc38a; --down: #ff8a80;
   --accent-text: #ffd29e; --target: #f5a04a;
   --nav-bg: #d3dcff; --nav-ink: #34394c;
   --surface-3: #1c2027; --grid: #1c2027; --context: #4a5060; --context-strong: #c2c7d3;
-    --k0: #425f6f; --k1: #577a8c; --k2: #7195a8; --k3: #94b2c3; --k4: #bdd2dd; --k-bg: #38393e; --k-na: #1f2023; --osa-b: #668ea4; --osa-c: #374f5c;
+    --k0: #424db0; --k1: #5766d9; --k2: #6f82f9; --k3: #94a6fe; --k4: #bfccff; --k-bg: #34384a; --k-na: #1f2023; --osa-b: #6676fe; --osa-c: #374192;
   color-scheme: dark;
 }
