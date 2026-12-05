@@ -132,6 +132,12 @@ def test_vordlus_on_ainult_sama_kusimus_ja_sama_aasta(sait):
     for pid in ("l-ikt-el", "l-ettevotted-el", "l-tootus-el"):
         p = v.split(f'id="{pid}"')[1].split("</section>")[0]
         assert 'class="el-bump yksi"' in p and "koht aastate kaupa" in p, pid
+        # Kadri 5.12.2026 22:29 „tee sama analüüsilaua ELi pingeridadega“: vasakul kaart (27 riiki, Eesti piirjoonega),
+        # paremal kitsam pingerida 20 px ridadega, avaneb esikümnega
+        k = p.split('<div class="ekb-kaart">')[1].split('<div class="ekb-bump">')[0]
+        assert len(re.findall(r'<path class="k\d', k)) == 27 and " fookus" in k, pid
+        assert '<svg class="bump lai" viewBox="0 0 640 252"' in p, pid  # 40 + 10·20 + 12
+        assert re.search(r'<div class="bump-v" data-n="(\d+)"(?! hidden)', p).group(1) == "10", pid
     # ring 17 (kaart „Jah, kõik koos“): ainult aastate joontega pingeread; ühe aasta kasutuse % ja kohariba on maas
     assert paneelid == ["l-ikt-el", "l-ettevotted-el", "l-tootus-el"]
     assert "eelmiste aastate joont veel pole" not in v and 'class="koht-rida' not in v

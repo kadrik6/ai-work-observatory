@@ -402,16 +402,19 @@ def vordlus(A, vaated):
     Kadri 11:22: „see kus on need jooned näha eelmiste aastate tulemustega“: ainult aastate joontega pingeread (bump), täislaiuses.
     Ring 17 (kaart „Jah, kõik koos“ 2.12.2026): ühe aasta kasutuse protsendid (IT-spetsialistid tööl, inimesed) ja kohariba,
     mis kordas samas vaates olevaid kohti, on maas."""
-    from lehed_ulevaade import el_jarjestus
-    # IKT-spetsialistide osakaal hõivatutest: koha muutus aastate kaupa
-    j = el_jarjestus("ikt-spetsialistid", lai=(1040, 150, 160), min_aastaid=2)
+    from lehed_ulevaade import PINGERIDA_KITSAS, el_jarjestus, kaart_ja_pingerida
+    # IKT-spetsialistide osakaal hõivatutest: koha muutus aastate kaupa. Kadri 5.12.2026 22:29 („tee sama analüüsilaua ELi
+    # pingeridadega“): vasakul kaart, paremal kitsam pingerida, avaneb esikümnega
+    j = el_jarjestus("ikt-spetsialistid", min_aastaid=2, **PINGERIDA_KITSAS)
     if not j:
         raise AndmeViga("el-jarjestus.csv: ikt-spetsialistid puudub; käivita python3 sait/lae_el_jarjestus.py")
     g, k, aastad, tbl, uuendatud = j
     SE, SL = ikt_rida(A, "EE"), ikt_rida(A, EL)
     y1, y0 = aastad[-1], aastad[0]
     ikt = paneel("l-ikt-el", 12, f"IKT-spetsialistid: Eesti {k[y1]}. kohal ELis", f"koht aastate kaupa, {y0}–{y1}",
-                 f'<div class="el-bump yksi">{g}</div><details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>',
+                 kaart_ja_pingerida("ikt-spetsialistid", g, y1, (0, 4, 5, 6, 7), "% hõivatutest",
+                                    viide=SL[y1][0], viite_nimi=f"EL {pr(SL[y1][0])}%")
+                 + f'<details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>',
                  vastus=f"IKT-spetsialistid, % hõivatutest; 1. koht on suurim osakaal. {y1}: Eesti <b>{pr(SE[y1][0])}%</b>, EL {pr(SL[y1][0])}%; "
                         f"{koha_lause(k, aastad)} Klõpsa real, et see esile tõsta.",
                  allikas=f'Allikas: {a(IKT_URL, "Eurostat isoc_sks_itspt")}, uuendatud {kp(uuendatud)}. Sama tööjõu-uuring ja ametite loetelu kõigis riikides; '
@@ -426,27 +429,43 @@ def vordlus(A, vaated):
 def _uldised_pingeread(A):
     """Kadri 2.12.2026 10:59 (kaart „IT ees, üldised all“): IT pingeridade all on eraldi plokina ettevõtete ja töötuse ELi
     pingeread. Need on samad Eurostati andmed mis lehtedel „Ettevõtted“ ja „Tööturg“."""
-    from lehed_ulevaade import EB, el_jarjestus
-    # ettevõtted ja töötus: koht aastate kaupa
+    from lehed_ulevaade import EB, PINGERIDA_KITSAS, el_jarjestus, kaart_ja_pingerida
+    # ettevõtted ja töötus: koht aastate kaupa; vasakul kaart (Kadri 5.12.2026 22:29). Klassid on minu valik:
+    # ettevõtted samad mis lehe „Ettevõtted“ kaardil, töötus 4, 6, 8 ja 10%
     joonega = []
-    for pid, nid, pealk, mis, all, link_ in (
+    for pid, nid, pealk, mis, all, link_, piirid, uhik_silt in (
             ("l-ettevotted-el", EB, "Ettevõtted", "Tehisaru kasutavad ettevõtted, % vähemalt 10 hõivatuga ettevõtetest; 1. koht on suurim osakaal.",
-             ("isoc_eb_ai", "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table"), '<a href="ettevotted.html">Ettevõtted →</a>'),
+             ("isoc_eb_ai", "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table"), '<a href="ettevotted.html">Ettevõtted →</a>',
+             (0, 10, 20, 30, 40), "% ettevõtetest"),
             ("l-tootus-el", "tootuse-maar", "Töötus", "Töötuse määr, % tööjõust, 15–74-aastased; 1. koht on kõrgeim töötus. Järjestus ei ütle, kas põhjus on tehisaru.",
-             ("une_rt_a", "https://ec.europa.eu/eurostat/databrowser/view/une_rt_a/default/table"), '<a href="too.html">Tööturg →</a>')):
-        j = el_jarjestus(nid, lai=(1040, 150, 160), min_aastaid=2)
+             ("une_rt_a", "https://ec.europa.eu/eurostat/databrowser/view/une_rt_a/default/table"), '<a href="too.html">Tööturg →</a>',
+             (0, 4, 6, 8, 10), "% tööjõust")):
+        j = el_jarjestus(nid, min_aastaid=2, **PINGERIDA_KITSAS)
         if not j:
             raise AndmeViga(f"el-jarjestus.csv: {nid} puudub; käivita python3 sait/lae_el_jarjestus.py")
         g, k, aastad, tbl, uuendatud = j
         y0, y1 = aastad[0], aastad[-1]
         pealkiri = f"{pealk}: Eesti ELis {k[y1]}. kõrgeim" if nid == "tootuse-maar" else f"{pealk}: Eesti {k[y1]}. kohal ELis"
         joonega.append(paneel(pid, 12, pealkiri, f"koht aastate kaupa, {y0}–{y1}",
-                               f'<div class="el-bump yksi">{g}</div><details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>',
+                               kaart_ja_pingerida(nid, g, y1, piirid, uhik_silt, **_el_viide(A, nid, y1))
+                               + f'<details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>',
                                vastus=f"{mis} {koha_lause(k, aastad, 'Eesti koht kõrgeima töötuse järgi' if nid == 'tootuse-maar' else 'Eesti koht')} Klõpsa real, et see esile tõsta.",
                                allikas=f"Allikas: {a(all[1], 'Eurostat ' + all[0])}, uuendatud {kp(uuendatud)}. {link_}"))
     html = ('<p class="ala-mrk" id="l-uldised"><b>Kogu Eesti: ettevõtted ja töötus.</b> Samad ELi pingeread kogu Eesti kohta, mitte ainult IT; '
             'need on ka teemalehtedel.</p><div class="lgrid">' + "".join(joonega) + "</div>")
     return html, [("l-uldised", "Ettevõtted ja töötus")]
+
+
+def _el_viide(A, nid, aasta):
+    """ELi keskmine kaardi legendile, kui see on andmetes olemas (ettevõtted: Eurostati EU27_2020). Töötusel seda siin pole."""
+    from lehed_ulevaade import EB
+    if nid != EB:
+        return {}
+    try:
+        v = andmed.leia(A, EB, EL, aasta)["vaartus"]
+    except AndmeViga:
+        return {}
+    return dict(viide=v, viite_nimi=f"EL keskmine {pr(v)}%")
 
 
 # ---------------------------------------------------------------- leht

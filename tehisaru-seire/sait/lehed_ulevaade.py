@@ -823,6 +823,27 @@ def el_jarjestus(naitaja, fookus="EE", kahanevalt=True, koht_praegu=None, aasta_
     return g, koht[fookus], aastad, tbl, R[0]["uuendatud"]
 
 
+def el_aasta(naitaja, aasta):
+    """ELi 27 riigi väärtused ühel aastal kaardi jaoks (sama fail ja töötlus mis pingereas)."""
+    R = [dict(geo=r["geo"], vaartus=float(r["vaartus"]), aasta=aasta, klass="alus")
+         for r in _loe("el-jarjestus.csv") if r["naitaja"] == naitaja and int(r["aasta"]) == aasta]
+    if len(R) != 27:
+        raise AndmeViga(f"el-jarjestus.csv: {naitaja} {aasta} on {len(R)} riiki, kaardile on vaja 27")
+    return R
+
+
+def kaart_ja_pingerida(naitaja, pingerida, aasta, piirid, uhik_silt, viide=None, viite_nimi=""):
+    """Kadri 5.12.2026 (ettevõtluse laud, siis analüüsilaud): vasakul ELi kaart viimase aasta numbritega, paremal kitsam
+    ja tihedam pingerida (el_jarjestus(..., lai=PINGERIDA_KITSAS, rida_lai=20, vaikimisi=10)). Telefonis üksteise all.
+    Kaardil hõljumine tõstab sama riigi pingereas esile (sait.js seob sama jaotise .bs jooned)."""
+    return (f'<div class="el-kaart-bump"><div class="ekb-kaart"><p class="ekb-t">{aasta}, {e(uhik_silt)}</p>'
+            f'{kaart(el_aasta(naitaja, aasta), piirid, viide=viide, viite_nimi=viite_nimi)}</div>'
+            f'<div class="ekb-bump"><p class="ekb-t">Koht ELis aastate kaupa</p><div class="el-bump yksi">{pingerida}</div></div></div>')
+
+
+PINGERIDA_KITSAS = dict(lai=(640, 120, 130), rida_lai=20, vaikimisi=10)
+
+
 def tootus_el():
     """Eesti koht ELi riikide töötuse määras aastate kaupa (Kadri 7.11.2026: järjestuse muutus ajas). 1 = kõrgeim töötus."""
     b = el_jarjestus("tootuse-maar", lai=(1000, 150, 160))
