@@ -785,7 +785,7 @@ def _kv(p):
     return int(a), {"I": 1, "II": 2, "III": 3, "IV": 4}[k]
 
 
-def el_jarjestus(naitaja, fookus="EE", kahanevalt=True, koht_praegu=None, aasta_praegu=None, lai=(720, 130, 140), min_aastaid=1):
+def el_jarjestus(naitaja, fookus="EE", kahanevalt=True, koht_praegu=None, aasta_praegu=None, lai=(720, 130, 140), min_aastaid=1, rida_lai=28):
     """ELi riikide koht aastate kaupa sisu/el-jarjestus.csv põhjal (lae_el_jarjestus.py, Eurostat).
     Kadri 7.11.2026: järjestuse muutus ajas. koht_praegu: kui antud, peab viimase aasta koht registriga klappima.
     Tagastab (graafik, koht {aasta: koht}, aastad, tabel, uuendatud) või None, kui faili pole."""
@@ -813,7 +813,7 @@ def el_jarjestus(naitaja, fookus="EE", kahanevalt=True, koht_praegu=None, aasta_
     # Ring 19: kui Eesti on viimasel aastal esikümnest väljas, avaneb vaade „kõik“, et fookusjoon oleks kohe näha
     vaike = 10 if koht[fookus].get(aastad[-1], 99) <= 10 else len(jarjest)
     g = jarjestuse_muutus({nimed[x]: koht[x] for x in jarjest}, aastad, nimed[fookus], None, piirid=(10,),  # Kadri 8.11.2026: ainult Top 10 ja kõik
-                          silt=R[0]["kirjeldus"], lai=lai, kitsas=(358, 24, 130), vaikimisi=vaike)
+                          silt=R[0]["kirjeldus"], lai=lai, kitsas=(358, 24, 130), vaikimisi=vaike, rida_lai=rida_lai)
     from komponendid import tabel
     tbl = tabel(["Riik"] + [str(a) for a in aastad],
                 [[e(nimed[x])] + [f"{pr(v[x][a])} ({koht[x][a]}.)" if a in v[x] else "–" for a in aastad] for x in jarjest],

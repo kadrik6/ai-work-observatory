@@ -2697,3 +2697,15 @@ html[data-t] .lp-plokk .pn-h h3, html[data-t] .lp-plokk > header h3 { font-size:
 
 /* Kadri 2.12.2026 11:22: laual on punktiloend täislaiuses paneelis; rada ei veni üle kogu laiuse */
 .laud .jrj-k { max-width: 760px; }
+
+/* Ettevõtluse laud, palgatöötajateta ettevõtjad (Kadri 5.12.2026): vasakul ELi kaart, paremal kitsam ja tihedam
+   pingerida. Kaardil hõljumine tõstab sama riigi pingereas esile (sait.js seob sama jaotise .bs jooned). */
+.el-kaart-bump { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 40px; align-items: start; margin-top: 8px; }
+.el-kaart-bump .kaart-ala { grid-template-columns: minmax(0, 1fr); }
+.el-kaart-bump .ekb-kaart { position: sticky; top: calc(var(--top-h, 64px) + 12px); }
+.ekb-t { margin: 0 0 8px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+.el-kaart-bump .bump.lai { max-width: 640px; }
+@media (max-width: 900px) {
+  .el-kaart-bump { grid-template-columns: minmax(0, 1fr); }
+  .el-kaart-bump .ekb-kaart { position: static; max-width: 520px; }
+}
