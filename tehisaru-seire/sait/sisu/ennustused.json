@@ -1,0 +1,173 @@
+{
+  "selgitus": "Leht „Kristallkuul“ (Kadri 5.12.2026, variant E1). Ainult ennustused, millel on kuupäev, tähtaeg või aasta ja ütleja enda allikas. Iga rea tekst on kontrollitud originaalist kuupäeval „loetud“. Olek: ees = tähtaeg pole käes; taitus / ei_taitunud = tähtaeg möödas ja allikas ütleb tulemuse; ei_saa = tähtaeg möödas, aga ühist mõõtu pole. Tähtajata riskihinnangud on eraldi loendis „riskid“, sest neid ei saa kunagi kontrollida.",
+  "loetud": "2026-12-05",
+  "olekud": {
+    "ees": "Tähtaeg ees",
+    "taitus": "Täitus",
+    "ei_taitunud": "Ei täitunud",
+    "ei_saa": "Ei saa kontrollida"
+  },
+  "nihked": {
+    "kes": "Daniel Kokotajlo",
+    "roll": "AI Futures Projecti juht",
+    "moode": "tippekspertide tasemel tehisaru (TED-AI, varem AGI) mediaan",
+    "definitsioon": "Tehisaru, mis on peaaegu kõigis vaimsetes ülesannetes vähemalt sama hea kui parimad inimeksperdid.",
+    "markus": "Mediaan tähendab 50% tõenäosust, et see on selleks ajaks juhtunud. Kui allikas ütleb ainult aasta, on punkt aasta keskel; „aasta lõpp“ on novembris. 2026. aasta aprillis ütlesid autorid ainult, et mediaan nihkus umbes poolteist aastat varasemaks, täpset kuud nad ei andnud, seepärast seda punkti pole.",
+    "allikad": [
+      {"nimi": "AI Futures Project, „Clarifying how our AI timelines forecasts have changed since AI 2027“, 27.01.2026", "url": "https://blog.aifutures.org/p/clarifying-how-our-ai-timelines-forecasts"},
+      {"nimi": "AI Futures Project, „Q3.5 Timelines Update“, 10.11.2026", "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the"}
+    ],
+    "punktid": [
+      {"oeldud": "2021-08", "silt": "2029", "y": 2029.5, "tsitaat": "When I wrote this story, my AI timelines median was something like 2029."},
+      {"oeldud": "2022-12", "silt": "2027", "y": 2027.5, "tsitaat": "Daniel joined OpenAI in late 2022 and his median dropped to 2027."},
+      {"oeldud": "2025-02", "silt": "2028", "y": 2028.5, "tsitaat": "My AGI timelines median is now in 2028 btw, up from the 2027 it’s been at since 2022."},
+      {"oeldud": "2025-08", "silt": "2029 lõpp", "y": 2030.0, "tsitaat": "my bottom-line numbers are somewhat different (median ~EOY 2029)"},
+      {"oeldud": "2025-11", "silt": "umbes 2030", "y": 2030.5, "tsitaat": "‘around 2030, lots of uncertainty though’ is what I say these days."},
+      {"oeldud": "2026-01", "silt": "detsember 2030", "y": 2030.958, "tsitaat": "Jan 2026: Dec 2030 (2030.95)."},
+      {"oeldud": "2026-08", "silt": "2028 lõpp", "y": 2028.875, "tsitaat": "Daniel Sep 2027 (from late 2028)"},
+      {"oeldud": "2026-11", "silt": "september 2027", "y": 2027.708, "tsitaat": "Daniel Sep 2027 (from late 2028)"}
+    ]
+  },
+  "ennustused": [
+    {
+      "id": "kokotajlo-ted",
+      "kes": "Daniel Kokotajlo", "roll": "AI Futures Projecti juht, endine OpenAI teadur",
+      "oeldud": "2026-11-10",
+      "mida": "Tippekspertide tasemel tehisaru jõuab kohale 2027. aasta septembriks.",
+      "toenaosus": "50% (mediaan)",
+      "tahtaeg": "2027-09", "tahtaeg_y": 2027.708,
+      "pohjendus": "Hindamisorganisatsiooni METR raporti järgi arendab Anthropic mudeleid umbes kaks korda kiiremini kui varem ja umbes 80% kiirendusest tuleb tehisaru enda kasutamisest. Autorid arvutasid sellest 1,7-kordse kiirenduse, mida nende mudel ei osanud oodata. Anthropic varjas suurema osa tõendusest, mida METR pidas kõige olulisemaks.",
+      "tsitaat": "Daniel Sep 2027 (from late 2028)",
+      "allikas": "AI Futures Project, Q3.5 Timelines Update, 10.11.2026", "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+      "olek": "ees"
+    },
+    {
+      "id": "kokotajlo-sar",
+      "kes": "Daniel Kokotajlo", "roll": "AI Futures Projecti juht",
+      "oeldud": "2026-11-10",
+      "mida": "Tehisaru, mis teeb tehisaruettevõttes teadustööd nii hästi, et ettevõte eelistaks loobuda kõigist inimteaduritest, jõuab kohale 2027. aasta maiks. Augustis oli tema hinnang detsember 2028.",
+      "toenaosus": "50% (mediaan)",
+      "tahtaeg": "2027-05", "tahtaeg_y": 2027.375,
+      "pohjendus": "Sama METR-i raport. Lisaks on tema sõnul testitulemuste kasv kiirenenud ja tulu kasvanud umbes kuus korda. Ta lisab, et ei usalda raportit täielikult.",
+      "tsitaat": "let’s say May 2027 for SAR median, i.e., 50% chance of SAR by May 2027.",
+      "allikas": "AI Futures Project, Q3.5 Timelines Update, 10.11.2026", "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+      "olek": "ees"
+    },
+    {
+      "id": "aifp-ted-2028",
+      "kes": "AI Futures Projecti kuus autorit", "roll": "Lifland, Halstead, Kokotajlo, Dean, Larsen, Finnveden",
+      "oeldud": "2026-11-10",
+      "mida": "Tehisaru, mis suudab automatiseerida kogu valgekraede töö, jõuab kohale enne 2028. aastat, kui arendust teadlikult ei aeglustata.",
+      "toenaosus": "35–65%",
+      "tahtaeg": "2027-12", "tahtaeg_y": 2027.958,
+      "pohjendus": "Sama METR-i raport. Kõigi kuue autori mediaan sellise tehisaru tulekuks, mis asendab ettevõttes inimteadurid, on 2027. aastal.",
+      "tsitaat": "We also predict a 35-65% chance that Top-Expert-Dominating AI (TED-AI), AIs that can automate all white-collar work, will arrive before 2028.",
+      "allikas": "AI Futures Project, Q3.5 Timelines Update, 10.11.2026", "url": "https://blog.aifutures.org/p/q35-timelines-update-looks-like-the",
+      "olek": "ees"
+    },
+    {
+      "id": "amodei-tood",
+      "kes": "Dario Amodei", "roll": "Anthropicu juht",
+      "oeldud": "2025-05-28",
+      "mida": "Tehisaru võib kaotada pooled valgekraede algtaseme töökohad ja tõsta töötuse 10–20%-ni ühe kuni viie aastaga.",
+      "toenaosus": "ei nimetanud („võib“)",
+      "tahtaeg": "2030-05", "tahtaeg_y": 2030.375, "tahtaeg_algus": "2026-05",
+      "pohjendus": "Tema sõnul hakkavad ettevõtted tehisaruga inimese abistamise asemel tööd ära tegema ja see võib juhtuda paari aastaga või kiiremini.",
+      "tsitaat": "AI could wipe out half of all entry-level white-collar jobs — and spike unemployment to 10-20% in the next one to five years, Amodei told us",
+      "allikas": "Axios, „Behind the Curtain: Top AI CEO foresees white-collar bloodbath“, 28.05.2025", "url": "https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic",
+      "olek": "ees",
+      "markus": "Lause on Axiose ümberjutustus intervjuust, mitte otsetsitaat. Jutt käib Ameerika Ühendriikidest."
+    },
+    {
+      "id": "amodei-kood",
+      "kes": "Dario Amodei", "roll": "Anthropicu juht",
+      "oeldud": "2025-03-10",
+      "mida": "Kolme kuni kuue kuu pärast kirjutab tehisaru 90% koodist.",
+      "toenaosus": "ei nimetanud („arvan“)",
+      "tahtaeg": "2025-09", "tahtaeg_y": 2025.708,
+      "pohjendus": "Programmeerimine on tema sõnul valdkond, kus tehisaru areneb kõige kiiremini. Programmeerija jääb siiski määrama, mida ja miks tehakse.",
+      "tsitaat": "I think we’ll be there in three to six months—where AI is writing 90 percent of the code.",
+      "allikas": "Council on Foreign Relations, CEO Speaker Series, 10.03.2025 (ärakiri)", "url": "https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic",
+      "olek": "ei_saa",
+      "oleku_selgitus": "Seire hinnang: avalikku ühist mõõtu selle kohta, kui suure osa kogu maailma koodist kirjutab tehisaru, ei ole. Ettevõtete endi teatatud osakaalud ei ole omavahel võrreldavad."
+    },
+    {
+      "id": "ai2027-swe",
+      "kes": "AI 2027 autorid", "roll": "Kokotajlo, Alexander, Larsen, Lifland, Dean",
+      "oeldud": "2025-04",
+      "mida": "Programmeerimistestis SWE-bench Verified jõuab parim tulemus 2025. aasta keskpaigaks 85%-ni (lähtepunkt oli 72%).",
+      "toenaosus": "stsenaarium, tõenäosust ei antud",
+      "tahtaeg": "2025-06", "tahtaeg_y": 2025.458,
+      "pohjendus": "Stsenaarium „AI 2027“ kirjutas tuleviku lahti kuude kaupa, et seda saaks hiljem tegelikkusega võrrelda.",
+      "tsitaat": "AI 2027 predicted 85% by mid-2025, from a starting point of 72%; the best actual score was 74.5% (Opus 4.1).",
+      "allikas": "AI Futures Project, „Grading AI 2027’s 2025 Predictions“, 12.02.2026", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions",
+      "olek": "ei_taitunud",
+      "oleku_selgitus": "Parim tegelik tulemus oli 74,5%. Hinnangu andsid autorid ise."
+    },
+    {
+      "id": "ai2027-tulu",
+      "kes": "AI 2027 autorid", "roll": "Kokotajlo, Alexander, Larsen, Lifland, Dean",
+      "oeldud": "2025-04",
+      "mida": "OpenAI aastatulu jooksva tempo järgi jõuab 2025. aastal 18 miljardi dollarini.",
+      "toenaosus": "stsenaarium, tõenäosust ei antud",
+      "tahtaeg": "2025", "tahtaeg_y": 2025.5,
+      "pohjendus": "Sama stsenaarium.",
+      "tsitaat": "OpenAI’s annualized revenue hit ~$20B, slightly ahead of the $18B prediction.",
+      "allikas": "AI Futures Project, „Grading AI 2027’s 2025 Predictions“, 12.02.2026", "url": "https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions",
+      "olek": "taitus",
+      "oleku_selgitus": "Tegelik tulu oli umbes 20 miljardit dollarit. Hinnangu andsid autorid ise. Kokku toimus 2025. aasta mõõdetav areng nende hinnangul umbes 65% stsenaariumi kiirusega."
+    },
+    {
+      "id": "acemoglu-tfp",
+      "kes": "Daron Acemoglu", "roll": "MIT majandusteadlane, 2024. aasta majandusteaduse Nobeli preemia laureaat",
+      "oeldud": "2024-08-06",
+      "mida": "Tehisaru tõstab kümne aastaga kogutootlikkust kõige rohkem 0,66%, raskemaid ülesandeid arvestades alla 0,53%.",
+      "toenaosus": "mudeli ülempiir",
+      "tahtaeg": "2034", "tahtaeg_y": 2034.5,
+      "pohjendus": "Mõju sõltub sellest, kui suurt osa ülesannetest tehisaru puudutab ja kui palju see neis kulusid säästab. Varased katsed on tehtud lihtsalt õpitavate ülesannetega, raskemates on mõju väiksem.",
+      "tsitaat": "no more than a 0.66% increase in total factor productivity (TFP) over 10 years",
+      "allikas": "Acemoglu (2025), Economic Policy 40(121): 13–58, eelretsenseeritud", "url": "https://doi.org/10.1093/epolic/eiae042",
+      "olek": "ees"
+    },
+    {
+      "id": "grace-hlmi",
+      "kes": "2 778 tehisaruteadlast", "roll": "Grace jt küsitlus 2023. aastal",
+      "oeldud": "2024-01-05",
+      "mida": "Masinad teevad ilma inimese abita iga ülesande paremini kui inimesed: 10% tõenäosusega 2027. aastaks, 50% tõenäosusega 2047. aastaks.",
+      "toenaosus": "50% (vastuste koond)",
+      "tahtaeg": "2047", "tahtaeg_y": 2047.5,
+      "pohjendus": "See on vastajate hinnangute koond, mitte ühe inimese arvamus. Sama küsimuse mediaan oli aasta varasemas küsitluses 13 aastat hilisem.",
+      "tsitaat": "the chance of unaided machines outperforming humans in every possible task was estimated at 10% by 2027, and 50% by 2047",
+      "allikas": "Grace jt (2025), Journal of Artificial Intelligence Research 84:9, eelretsenseeritud", "url": "https://doi.org/10.1613/jair.1.19087",
+      "olek": "ees"
+    },
+    {
+      "id": "grace-ametid",
+      "kes": "2 778 tehisaruteadlast", "roll": "Grace jt küsitlus 2023. aastal",
+      "oeldud": "2024-01-05",
+      "mida": "Kõik ametid on täielikult automatiseeritavad: 10% tõenäosusega 2037. aastaks, 50% tõenäosusega 2116. aastaks.",
+      "toenaosus": "50% (vastuste koond)",
+      "tahtaeg": "2116", "tahtaeg_y": 2116.5,
+      "pohjendus": "Vastajad ootavad, et kõigi ametite automatiseerimine võtab palju kauem kui see, et masin suudab iga üksiku ülesande.",
+      "tsitaat": "the chance of all human occupations becoming fully automatable was forecast to reach 10% by 2037, and 50% as late as 2116",
+      "allikas": "Grace jt (2025), Journal of Artificial Intelligence Research 84:9, eelretsenseeritud", "url": "https://doi.org/10.1613/jair.1.19087",
+      "olek": "ees"
+    }
+  ],
+  "riskid": [
+    {
+      "id": "amodei-risk",
+      "kes": "Dario Amodei", "roll": "Anthropicu juht",
+      "oeldud": "2025-09-17",
+      "mida": "25% tõenäosus, et tehisaru areng läheb „väga-väga halvasti“, ja 75%, et „väga-väga hästi“. Ta vastas küsimusele, kui suur on tõenäosus, et tehisaru hävitab inimkonna, ja ütles, et vihkab seda mõistet.",
+      "allikas": "Axios AI+ DC Summit, 17.09.2025", "url": "https://www.axios.com/2025/09/17/anthropic-dario-amodei-p-doom-25-percent"
+    },
+    {
+      "id": "grace-risk",
+      "kes": "2 778 tehisaruteadlast", "roll": "Grace jt küsitlus",
+      "oeldud": "2024-01-05",
+      "mida": "38–51% vastajatest andis vähemalt 10% tõenäosuse, et arenenud tehisaru viib inimkonna väljasuremisega võrreldava halva tulemuseni. 68,3% pidas üliinimliku tehisaru head tulemust tõenäolisemaks kui halba.",
+      "allikas": "Grace jt (2025), Journal of Artificial Intelligence Research 84:9", "url": "https://doi.org/10.1613/jair.1.19087"
+    }
+  ]
+}

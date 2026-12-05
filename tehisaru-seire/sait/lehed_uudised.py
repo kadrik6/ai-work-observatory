@@ -8,6 +8,7 @@ import collections
 import datetime
 import re
 
+import ennustused
 import mudelid
 
 from abi import ARVSONAD, SEESTYTLEV, a, kontrolli, link, jaga, pea, seotud, sonaga
@@ -334,6 +335,10 @@ def uudised(A, vaade, vaated=None):
         ("kuula", [], kuula_ja_vaata(A, vaade)),
         # Kadri 1.12.2026: mudelite võimekus avatud allikatest (METR, Epoch AI) on oma leht samas menüüs
         ("mudelid", [("horisont", "Ülesande pikkus"), ("koondindeks", "Koondindeks"), ("hind", "Hind ja kiirus")], mudelid.jaotis(A)),
+        # Kadri 5.12.2026 (E1): ennustused on teadlik erand reeglist „fakt, mitte arvamus“: kuupäev, tähtaeg, tõenäosus,
+        # põhjendus ja originaal; tähtaja möödudes olek. Humoorikas nimi „Kristallkuul“ (Kadri: „väike esoteerika nurk“).
+        ("ennustused", [("nihked", "Nihked"), ("ennustused", "Ennustused"), ("riskid", "Riskihinnangud"), ("valik", "Kuidas valime")],
+         ennustused.jaotis(A)),
     ])
 
 

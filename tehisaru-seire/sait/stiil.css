@@ -2306,6 +2306,27 @@ table.mv-top th[scope="row"] { font-weight: 600; } table.mv-top th small { displ
 table.mv-top tbody tr { cursor: pointer; } table.mv-top tbody tr:hover, table.mv-top tbody tr.on { background: var(--brand-soft); }
 table.mv-top tbody tr:focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; }
 @media (max-width: 700px) { .mv-lai { display: none; } .mv-kitsas { display: block; } }
+/* Kristallkuul (ennustused.html, Kadri 5.12.2026): olek on kuju JA värv, mitte ainult värv */
+.en-j { stroke: var(--mark-ctx); stroke-width: 1.5; } .en-aken { stroke: var(--mark-ctx); stroke-width: 5; stroke-linecap: round; opacity: .55; }
+.en-a { fill: var(--mark-ctx); }
+.en-m.ees { fill: var(--surface); stroke: var(--ink-3); stroke-width: 2; }
+.en-m.taitus { fill: var(--mark-signal); }
+.en-m.ei { stroke: var(--ink); stroke-width: 2.5; fill: none; }
+.en-m.eisaa { fill: var(--surface); stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 3 2; }
+.en-leg { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; font-size: 13.5px; color: var(--ink-3); }
+.en-leg span { display: inline-flex; align-items: center; gap: 6px; } .en-leg svg { width: 14px; height: 14px; overflow: visible; }
+.en-h3 { margin: 32px 0 12px; font-size: 17px; }
+.en-kaardid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.en-k { border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; background: var(--surface); }
+.en-k p { margin: 0 0 8px; } .en-kes { font-size: 13.5px; color: var(--ink-3); } .en-kes b { color: var(--ink); }
+.en-mida { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.en-dl { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 10px; font-size: 13.5px; }
+.en-dl dt { color: var(--ink-3); font-weight: 400; } .en-dl dd { margin: 0; font-weight: 600; }
+.en-silt { font-weight: 700; } .en-silt.taitus { color: var(--signal); } .en-silt.ei_taitunud { color: var(--ink); }
+.en-miks, .en-ol, .en-mk { font-size: 14.5px; line-height: 1.5; } .en-mk { color: var(--ink-3); }
+.en-ts summary { font-size: 13.5px; cursor: pointer; } .en-ts blockquote { margin: 6px 0 8px; padding-left: 10px; border-left: 3px solid var(--border); font-size: 14px; }
+.en-riskid { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.en-riskid li { border-left: 3px solid var(--border); padding: 4px 0 4px 14px; } .en-riskid p { margin: 0 0 6px; }
 
 /* Ring 7 (1.12.2026): oskuste võrdlus maailmaga, maailma pingerida ja ülesannete ümberjagunemine */
 .om-vrd > h3.gt { font: 700 16px/1.35 var(--font-sans); margin: 20px 0 4px; }
