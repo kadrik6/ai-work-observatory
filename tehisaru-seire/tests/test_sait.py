@@ -2742,10 +2742,12 @@ def test_norgad_numbrid_26_11(A, sait):
 def test_hele_teema_v9(sait):
     """Kadri 26.11.2026: laborist valis ta V9 sinise (#0f39c2). 2.12.2026 (ring 11, „Seire labor“): leht on valge ja
     analüüsilaua taust helehall. 2.12.2026 10:31–10:34 (ring 12, Kadri laborivalik „sama seire labori stiil ka ja see
-    valitud värv“): fookus on #0f5775, tumedas teemas labori valem (45% fookust + valge), kiri Hanken Grotesk."""
+    valitud värv“): kiri Hanken Grotesk. 5.12.2026 (Kadri: „muuda praegune fookusvärv sinise fookuse disainisüsteemile
+    omase domineeriva sinisega“): fookus on disainisüsteemi „Sinine Fookus“ signal #0030de, tumedas teemas #8fa2ff."""
     t, tume = _tokenid(), _tokenid(':root[data-seire-teema="dark"] {')
-    assert t["signal"] == "#0f5775" and t["bg"] == "#ffffff" and t["page"] == "#f5f6f8" and t["panel"] == "#ffffff"
-    assert tume["signal"] == "#95b1c0"
+    assert t["signal"] == "#0030de" and t["signal-soft"] == "#e6eafc" and t["bg"] == "#ffffff" and t["page"] == "#f5f6f8" and t["panel"] == "#ffffff"
+    assert tume["signal"] == "#8fa2ff"
+    assert _tokenid(":root:not([data-seire-teema]) {")["signal"] == tume["signal"]  # süsteemi teema ja lüliti samad
     assert t["k4"] == t["signal"]  # kaardi skaala lõpeb sama fookusvärviga
     tok = (JUUR / "sait" / "tokenid.css").read_text(encoding="utf-8")
     assert '--font-display: "Hanken Grotesk"' in tok and '--font-sans: "Hanken Grotesk"' in tok
