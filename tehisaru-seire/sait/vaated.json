@@ -114,6 +114,15 @@
           ]
         },
         {
+          "fail": "ennustused.html",
+          "nimi": "Kristallkuul",
+          "h1": "Inimest peaaegu kõiges ületavat tehisaru oodatakse **2027. aastast 2047. aastani**",
+          "lead": "Ennustused on sellel saidil erand: need ei ole mõõtmised, aga muutus võib olla nii suur, et nendest tasub teada. Iga ennustuse juures on kuupäev, tähtaeg, tõenäosus, ütleja põhjendus ja originaalallikas. Kui tähtaeg möödub, ütleme, kas ennustus täitus.",
+          "jaotised": [
+            "ennustused"
+          ]
+        },
+        {
           "fail": "kuula-ja-vaata.html",
           "nimi": "Kuula ja vaata",
           "h1": "Kuula ja vaata",

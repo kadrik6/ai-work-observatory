@@ -527,7 +527,7 @@ def test_menuu_on_neli_lugeja_kusimust(sait):
         oma = {"hanked-naited.html": "hanked.html"}.get(f, f)
         assert alam.count('aria-current="page"') == 1 and f'href="{oma}" aria-current="page"' in alam, f
     assert '<ul class="sellel"></ul>' not in "".join(sait.values())
-    muutub = ["uudised.html", "too.html", "mudelid.html", KV]  # 2.12.2026: „Kas see on tõsi?“ on ära  # ring 5 (1.12.2026): leht „Mudelid“
+    muutub = ["uudised.html", "too.html", "mudelid.html", "ennustused.html", KV]  # 5.12.2026: „Kristallkuul“  # 2.12.2026: „Kas see on tõsi?“ on ära  # ring 5 (1.12.2026): leht „Mudelid“
     for f in muutub:
         assert '<a href="uudised.html" aria-current="page">Mis muutub?</a>' in sait[f], f
         alam = re.search(r'<ul class="alamlehed">(.*?)</ul>', sait[f]).group(1)
@@ -1360,7 +1360,7 @@ def test_ettekanded_alamleht(A):
     from sait import lehed_uudised
     from andmekiht import AndmeViga
     vaade = copy.deepcopy(next(v for v in json.loads((ehita.SIIN / "vaated.json").read_text(encoding="utf-8"))["vaated"] if v["id"] == "uudised"))
-    assert [s["fail"] for s in vaade["alamlehed"] if "vaade" not in s] == ["uudised.html", "mudelid.html", KV]
+    assert [s["fail"] for s in vaade["alamlehed"] if "vaade" not in s] == ["uudised.html", "mudelid.html", "ennustused.html", KV]
     E = {"allikad": [{"id": "ut-dss", "nimi": "TÜ seminar", "url": "https://cs.ut.ee/", "liik": "seminar"}],
          "ettekanded": [{"id": "x", "esineja": "Mari Maasikas", "amet": "juht", "pealkiri": "Pealkiri", "allikas": "ut-dss",
                          "uritus": "Seminar", "kuupaev": "2025", "video": "https://youtu.be/abc?t=1", "kokkuvote": "Lühike.",
