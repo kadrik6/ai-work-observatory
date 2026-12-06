@@ -164,6 +164,29 @@
       "olek": "ees"
     }
   ],
+  "plaanid": {
+    "kes": "Ryan Greenblatt", "roll": "Redwood Researchi ohutusuurija",
+    "oeldud": "2025-10-08",
+    "allikas": "Ryan Greenblatt, „Plans A, B, C, and D for misalignment risk“, Redwood Research, 8.10.2025",
+    "url": "https://blog.redwoodresearch.org/p/plans-a-b-c-and-d-for-misalignment",
+    "eeldus": "Hinnangud eeldavad, et ilma sekkumiseta jõuaks tehisaru enne 2035. aastat peaaegu kõiges tippekspertide tasemele. Autor nimetab neid ise mitte väga hästi läbimõeldud oletusteks.",
+    "eeldus_tsitaat": "conditioning on a trajectory where by default (in the absence of active intervention) we would have reached AIs that beat top experts at ~everything prior to 2035, here are my not-very-well-considered guesses",
+    "markus": "Kaht numbrit ei tohi korrutada: autori sõnul ei tule nii tema üldine risk, sest riskinumbrid eeldavad mõistlikku tegutsemist ja kehtivad iga plaani keskmisele versioonile.",
+    "jareldus": "Autor ise keskendub plaanidele C ja D, sest need on tema hinnangul kõige tõenäolisemad. Seepärast peab ta oluliseks, mida tehisaruettevõtete juhid ja töötajad ohutusest arvavad.",
+    "jareldus_tsitaat": "Given these probabilities and levels of risk, I’m inclined to focus substantially on helping with Plans C and D.",
+    "read": [
+      {"plaan": "A", "mis": "Riigid sõlmivad tugeva rahvusvahelise kokkuleppe, võidujooks lõpeb ja arendust aeglustatakse umbes 10 aastaks", "aeg": "umbes 10 aastat", "toenaosus": 5, "risk": 7,
+       "tsitaat": "There is enough will for some sort of strong international agreement that mostly eliminates race dynamics and allows for slowing down (at least for some reasonably long period, e.g. 10 years) along with massive investment in security/safety work."},
+      {"plaan": "B", "mis": "USA valitsus peab USA ettevõtete edumaa hoidmist üheks tähtsamaks julgeolekuküsimuseks", "aeg": "1–3 aastat", "toenaosus": 10, "risk": 13,
+       "tsitaat": "The US government agrees that buying lead time for US AI companies is among the top few national security priorities (not necessarily due to misalignment concerns) and we can spend 1-3 years on mitigating misalignment risk."},
+      {"plaan": "C", "mis": "Juhtiv tehisaruettevõte kulutab suure osa oma edumaast ohutusele, valitsus sisuliselt ei sekku", "aeg": "1–9 kuud", "toenaosus": 25, "risk": 20,
+       "tsitaat": "The leading AI company is willing to spend (much of) its lead on misalignment concerns, but there isn’t enough government buy-in for serious government involvement to make a big difference to the strategic picture."},
+      {"plaan": "D", "mis": "Juhtiv ettevõte riski tõsiselt ei võta, aga seal on 10–30 inimest, kes sellega tegelevad ja saavad umbes 3% arvutusvõimsusest", "aeg": "umbes 0", "toenaosus": 45, "risk": 45,
+       "tsitaat": "there are 10-30 people at the company who do take these risks seriously, are working on these risks, and have enough buy-in to get ~3% compute for things which are reasonably well-targeted at misalignment risks"},
+      {"plaan": "E", "mis": "Riskiga ei tegele peaaegu keegi", "aeg": "0", "toenaosus": 15, "risk": 75,
+       "tsitaat": "there are only a few people (or perhaps there is no one) who are worried about these risks, are aiming to mitigate them, and have access to frontier AI systems at the leading developer(s)"}
+    ]
+  },
   "riskid": [
     {
       "id": "amodei-risk",

@@ -11,7 +11,7 @@ Andmed: sisu/ennustused.json (iga rida on avatud originaalist, kuupäev väljal 
 import datetime
 
 from andmekiht import AndmeViga
-from komponendid import e, faktid, kp
+from komponendid import e, faktid, kp, tabel
 
 OLEKUD = ("ees", "taitus", "ei_taitunud", "ei_saa")
 X0, X1 = 2024.0, 2037.0          # ajatelje vahemik; hilisem tähtaeg on joonise paremas servas noolega
@@ -183,6 +183,39 @@ def _kaart(r, O):
 </article>"""
 
 
+def _plaanid(D):
+    """Kadri 6.12.2026 (kaart „Jaotis Kristallkuulis“; 14:44 „ei ole ju vaja liigselt tähelepanu sellele juhtida, kuigi on hea
+    põhipunktid välja tuua“): riskihinnangute all väike alajaotis, mis näitab, et risk sõltub poliitilisest tahtest.
+    Üks tabel ja põhipunktid; tsitaadid klõpsu taga. Tähtaega pole, seega ei saa kontrollida nagu teisi riskihinnanguid."""
+    P = D.get("plaanid")
+    if not P:
+        return ""
+    R = P["read"]
+    if sum(r["toenaosus"] for r in R) != 100:
+        raise AndmeViga("ennustused.json plaanid: plaanide tõenäosuste summa peab olema 100%")
+    if not P["url"].startswith("https://"):
+        raise AndmeViga("ennustused.json plaanid: url peab olema https")
+    lo, hi = min(R, key=lambda r: r["risk"]), max(R, key=lambda r: r["risk"])
+    tod = max(R, key=lambda r: r["toenaosus"])
+    # telefonis: aja veerg peidus (nupp toob tagasi), plaani kirjeldus saab rohkem ruumi
+    tbl = tabel(["Plaan: kui palju tahet on", "Aega ohutusele", "Tõenäosus", "Risk"],
+                [[f'<b>{e(r["plaan"])}</b> {e(r["mis"])}', e(r["aeg"]), f'{r["toenaosus"]}%', f'{r["risk"]}%'] for r in R],
+                numbrid=[2, 3], pealdis=f'{e(P["kes"])} hinnangud plaanide kaupa, {kp(P["oeldud"])}', tel="-2 1:62%")
+    tsit = "".join(f'<p><b>{e(r["plaan"])}.</b> <span lang="en">{e(r["tsitaat"])}</span></p>' for r in R)
+    return f"""<div class="en-plaanid" id="plaanid">
+    <h3 class="en-h3">Millest risk sõltub? Ühe ohutusuurija hinnangul {lo["risk"]}%, kui riigid lepivad kokku, ja {hi["risk"]}%, kui riskiga ei tegele keegi</h3>
+    <p class="alam">{e(P["kes"])} ({e(P["roll"])}) jagab tuleviku viieks plaaniks A–E selle järgi, kui palju on riikidel ja ettevõtetel tahet riskiga tegeleda. Plaan ei ole valik, vaid olukord, milles maailm on. <b>Tõenäosus</b> on see, et maailm on selles plaanis; <b>risk</b> on see, et tehisaru haarab sel juhul inimestelt kontrolli. Kõige tõenäolisemaks peab ta plaani {tod["plaan"]} ({tod["toenaosus"]}%).</p>
+    {tbl}
+    {faktid([
+        ("Eeldus", "risk", e(P["eeldus"])),
+        ("Mida autor järeldab", "s", e(P["jareldus"])),
+        ("Numbreid ei korrutata", "", e(P["markus"])),
+    ])}
+    <details class="en-ts"><summary>Originaali sõnad</summary><blockquote lang="en"><p>{e(P["eeldus_tsitaat"])}</p>{tsit}<p>{e(P["jareldus_tsitaat"])}</p></blockquote></details>
+    <p class="allikas">Allikas: <a href="{e(P["url"])}">{e(P["allikas"])}</a>. Tähtaega pole, seega ei saa hinnangut kunagi kontrollida.</p>
+  </div>"""
+
+
 # ---------------------------------------------------------------- leht
 
 def jaotis(A):
@@ -252,6 +285,7 @@ def jaotis(A):
     <p class="alam">Neil hinnangutel tähtaega ei ole, seepärast ei saa neid kunagi kontrollida. Need näitavad, kui suureks ütlejad riski peavad, mitte seda, mis juhtub.</p>
   </header>
   <ul class="en-riskid">{riskid}</ul>
+  {_plaanid(D)}
 </section>"""
 
     sec_v = f"""

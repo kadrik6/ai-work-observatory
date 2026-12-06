@@ -124,3 +124,21 @@ def test_ajatelje_rida_on_link_markussona_ja_paneeliga(sait):
     jargmine = next(r for r in K["E"] if r["olek"] == "ees")
     assert f'data-algus="{jargmine["id"]}"' in sec
     assert 'role="img"' not in laud.split("<aside")[0]  # lingid peavad olema klaviatuuriga kättesaadavad
+
+
+def test_plaanid_a_e_riskide_all_ilma_liigse_tahelepanuta(sait):
+    """Kadri 6.12.2026 kaart „Jaotis Kristallkuulis“ ja 14:44 „ei ole ju vaja liigselt tähelepanu sellele juhtida, kuigi on
+    hea põhipunktid välja tuua“: Greenblatti plaanid A–E on riskihinnangute jaotises alajaotisena (h3, mitte oma jaotis ega
+    menüürida), üks tabel, numbrid failist, originaali sõnad klõpsu taga ja märge, et ei saa kontrollida."""
+    P = D["plaanid"]
+    assert sum(r["toenaosus"] for r in P["read"]) == 100
+    leht = sait["ennustused.html"]
+    sec = leht.split('id="riskid"')[1].split("</section>")[0]
+    pl = sec.split('<div class="en-plaanid" id="plaanid">')[1]
+    assert "<h3" in pl and 'id="h-plaanid"' not in leht and 'href="#plaanid"' not in leht
+    for r in P["read"]:
+        assert f'<b>{r["plaan"]}</b> {r["mis"]}' in pl and f'>{r["toenaosus"]}%<' in pl and f'>{r["risk"]}%<' in pl, r["plaan"]
+    assert "2035" in pl and "ei saa hinnangut kunagi kontrollida" in pl and P["url"] in pl
+    assert pl.index("<table") < pl.index("Originaali sõnad") and "<details" in pl
+    lo, hi = min(r["risk"] for r in P["read"]), max(r["risk"] for r in P["read"])
+    assert f"{lo}%, kui riigid lepivad kokku, ja {hi}%" in pl
