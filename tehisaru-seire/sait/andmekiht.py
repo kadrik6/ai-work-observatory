@@ -58,6 +58,20 @@ def ilma_uhisteadeteta(juhtumid):
     return [j for j in juhtumid if not kordus(j)]
 
 
+PIIRKONNAD = {"EE": "EE", "Eesti": "EE", "maailm": "maailm"}
+
+
+def piirkond(r):
+    """Uudise piirkond on „EE“ või „maailm“. Kadri 6.12.2026: „Miks viimased Eesti uudised on 2. detsembrist?“ Koguja
+    hakkas 3.12 kirjutama „Eesti“ ja sait näitas Eesti uudiseid ainult „EE“ järgi, nii et 3.–5.12 Eesti uudised jäid
+    Eesti loendist välja. Tuntud teisendid viiakse ühele kujule; tundmatu väärtus peatab ehituse, et viga ei jääks
+    märkamatuks."""
+    p = r.get("piirkond")
+    if p not in PIIRKONNAD:
+        raise AndmeViga(f"uudised.jsonl: tundmatu piirkond {p!r} ({r.get('pealkiri', '')[:40]})")
+    return PIIRKONNAD[p]
+
+
 def lisa_uudiste_koondamised(A):
     """Igapäevaste uudiste Eesti koondamised, mida käsitsi kontrollitud nimekirjas veel pole, lähevad Töö vaatesse
     kandidaadina (Kadri 6.11.2026: Eesti Energia puudus, sest nimekiri uuenes ainult käsitsi). Ettevõte loetakse samaks
@@ -243,6 +257,8 @@ def lae(juur=JUUR, sisu=SIIN / "sisu"):
     uu = sisu / "uudised.jsonl"
     A["uudised"] = ([json.loads(r) for r in uu.read_text(encoding="utf-8").splitlines() if r.strip()]
                     if uu.exists() else None)
+    for r in A["uudised"] or []:
+        r["piirkond"] = piirkond(r)
     for voti, nimi in [("uudiste_vaited", "uudiste-vaited.json"), ("uudiste_olek", "uudiste-olek.json"),
                        ("hanked_leht", "hanked-leht.json"), ("publikatsioonid", "publikatsioonid.json"),
                        ("koondajad", "koondajad.json"), ("toopakkumised", "toopakkumised.json"),

@@ -119,6 +119,8 @@ def vota(proj):
     read = [json.loads(r) for r in (uu / "uudised.jsonl").read_text(encoding="utf-8").splitlines() if r.strip()]
     for r in read:
         r.pop("kes_utles", None)
+        if r.get("piirkond") == "Eesti":  # koguja kirjutas 3.12.2026 alates „Eesti“; saidil on „EE“ (andmekiht.piirkond)
+            r["piirkond"] = "EE"
     (SISU / "uudised.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in read), encoding="utf-8")
     tv_p = uu / "ligipaas-tagasivaade.jsonl"
     tv = [json.loads(r) for r in tv_p.read_text(encoding="utf-8").splitlines() if r.strip()] if tv_p.exists() else []
