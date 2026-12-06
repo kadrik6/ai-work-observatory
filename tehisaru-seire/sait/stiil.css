@@ -2345,6 +2345,7 @@ table.mv-top tbody tr:focus-visible { outline: 2px solid var(--signal); outline-
 .en-ts summary { font-size: 13.5px; cursor: pointer; } .en-ts blockquote { margin: 6px 0 8px; padding-left: 10px; border-left: 3px solid var(--border); font-size: 14px; }
 .en-riskid { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 .en-riskid li { border-left: 3px solid var(--border); padding: 4px 0 4px 14px; } .en-riskid p { margin: 0 0 6px; }
+.en-plaanid { margin-top: 36px; max-width: 980px; } .en-plaanid .en-h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.35; } .en-plaanid .faktid { margin-top: 16px; }
 
 /* Ring 7 (1.12.2026): oskuste võrdlus maailmaga, maailma pingerida ja ülesannete ümberjagunemine */
 .om-vrd > h3.gt { font: 700 16px/1.35 var(--font-sans); margin: 20px 0 4px; }
