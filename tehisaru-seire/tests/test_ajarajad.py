@@ -141,7 +141,13 @@ def test_koondamisteate_ringi_suurus_tuleb_tookohtade_arvust(A):
         assert joonis.count("ar-teadmata") == len(too) - len(teada)
         sees = [int(n) for n in re.findall(r'<text class="ar-arv ar-arv-\w+"[^>]*>(\d+)</text>', joonis)]
         assert suurim["arv"] in sees and set(sees) <= {s["arv"] for s in teada}
-        assert min(s["arv"] for s in teada) not in sees or len({s["arv"] for s in teada}) == 1  # väikesesse ringi arv ei mahu
+        # arv on ringi sees ainult siis, kui see mahub; väikesesse ringi mahub ühekohaline arv (6.12.2026: koondamine 3
+        # töökohaga joonistati õigesti ringi sisse, vana kontroll eeldas, et väikseim arv ei mahu kunagi)
+        kitsas = osa == "ar-kitsas"
+        for s in teada:
+            rr = ajarajad._raadius(s["arv"], suurim["arv"], kitsas)
+            mahub = 2 * rr >= len(str(s["arv"])) * 6.4 + 5.5
+            assert (s["arv"] in sees) == mahub, (osa, s["arv"], rr)
         # iga koondamisteate arv on ka märgi nimes, mida loeb ekraanilugeja
         for s in teada:
             assert f'{s["arv"]} töökohta' in joonis
