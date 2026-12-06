@@ -7,6 +7,7 @@ Iga pealkirja number tuleb andmetest; pealkirjad, mida mall ei kata, kontrollita
 import collections
 import datetime
 import re
+import sys
 
 import ennustused
 import mudelid
@@ -235,6 +236,28 @@ def _uudiste_paneel(rid, read, kontroll=None, peidus=False):
   </section>"""
 
 
+NUMBER = re.compile(r"\d(?:[\d ,.]*\d)?")
+# Ring 8 (Kadri 2.12.2026): ettevõtte enda nimetatud tehisaru põhjus ei ole tõend, seda märkesse ei panda
+POHJUS = re.compile(r"tehisaru nimetati|nimetas tehisaru|tehisaru (?:oli |on )?(?:\w+ )?(?:peamine )?põhjus", re.I)
+
+
+def marge(t, pk, piir=140):
+    """Pealkirja all hall märge (Kadri 6.12.2026: lause ei katke keskelt). Märge koosneb kokkuvõtte tervetest osadest
+    („;“ vahel). Osa, mille kõik numbrid on juba pealkirjas, jäetakse välja, sest see kordab pealkirja. Osad lähevad
+    järjest, kuni pikkus `piir` täis saab; poolikut osa ja „…“ ei ole. Kui esimene osa üksi on pikem, märget pole.
+    Osa, mis ütleb ettevõtte nimetatud tehisaru põhjuse, jääb välja (ring 8)."""
+    pk_arvud = {n.replace(" ", "") for n in NUMBER.findall(pk)}
+    valitud = []
+    for osa in (o.strip(" .") for o in t.split(";")):
+        arvud = {n.replace(" ", "") for n in NUMBER.findall(osa)}
+        if not osa or (arvud and arvud <= pk_arvud) or POHJUS.search(osa):
+            continue
+        if len("; ".join(valitud + [osa])) > piir:
+            break
+        valitud.append(osa)
+    return "; ".join(valitud)
+
+
 def uudised(A, vaade, vaated=None):
     U = _vaja(A, "uudised", "uudised.jsonl")
     V = _vaja(A, "uudiste_vaited", "uudiste-vaited.json")
@@ -268,6 +291,10 @@ def uudised(A, vaade, vaated=None):
             continue
         if r.get("ettevote") and r["ettevote"] in nahtud:
             continue
+        if not _eesti_pealkiri(r):  # Kadri 6.12.2026: lauselõiku ega ingliskeelset pealkirja siia ei panda
+            print(f"HOIATUS: suurel uudisel puudub eestikeelne pealkiri (pealkiri_et): {r['kuupaev']} {r['pealkiri'][:60]}",
+                  file=sys.stderr)
+            continue
         nahtud.add(r.get("ettevote") or r["pealkiri"])
         nadala.append(r)
 
@@ -279,9 +306,7 @@ def uudised(A, vaade, vaated=None):
         pk = _eesti_pealkiri(r).rstrip(".")
         if t.lower().startswith(pk.lower()):
             t = t[len(pk):].strip(" .;:()")
-        if len(t) > 140:
-            t = t[:139].rsplit(" ", 1)[0].rstrip(",;:(") + "…"
-        return " · " + e(t) if t else ""
+        return " · " + e(marge(t, pk)) if marge(t, pk) else ""
     li = "".join(
         f'<li><time datetime="{r["kuupaev"]}">{kp(r["kuupaev"])}</time><span class="vj-g">{"Eesti" if r["piirkond"] == "EE" else "Maailm"}</span>'
         f'<span>{e(_eesti_pealkiri(r).rstrip("."))}.<small><a href="{e(r["url"])}" rel="noopener">{e(r["allikas"])}</a>'

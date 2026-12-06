@@ -11,6 +11,7 @@ Lugeja küsib viit asja ja avaleht vastab samas järjekorras:
 import datetime
 import json
 import re
+import sys
 
 import andmekiht as andmed
 from abi import link
@@ -101,7 +102,12 @@ def viimati(A, tana, paevi=VIIMATI_PAEVI):
         firmad = [f for f in (r.get("ettevote") or "").split("; ") if f]
         arv = max([juht[f].get("arv_eestis") or juht[f].get("arv_ulem") or 0 for f in firmad if f in juht] or [0])
         markus = ""
-        lause = _eesti_pealkiri(r).rstrip(".")
+        lause = _eesti_pealkiri(r)
+        if not lause:  # Kadri 6.12.2026: lauselõiku ega ingliskeelset pealkirja lühiloendisse ei panda
+            print(f"HOIATUS: suurel uudisel puudub eestikeelne pealkiri (pealkiri_et): {r['kuupaev']} {r['pealkiri'][:60]}",
+                  file=sys.stderr)
+            continue
+        lause = lause.rstrip(".")
         if g == "töö" and firmad and firmad[0] in juht:
             j = juht[firmad[0]]
             # Ring 10: seire hinnangut põhjuse kohta („tehisaru on põhjus“) ei näidata (Kadri 2.12.2026 00:54)
