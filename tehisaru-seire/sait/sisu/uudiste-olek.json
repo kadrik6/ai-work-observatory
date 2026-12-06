@@ -1,25 +1,25 @@
 {
-  "viimane_kontroll": "2026-12-05T18:00:00+02:00",
+  "viimane_kontroll": "2026-12-06T18:00:00+02:00",
   "allikad": [
     {
       "nimi": "ERR uudised (RSS)",
       "ok": true,
-      "markus": "5.12 hommik: uusi asjakohaseid lugusid pole"
+      "markus": "6.12 hommik: uusi asjakohaseid lugusid pole (Jaan Tallinna ERR-i lugu lisatud levikusse)"
     },
     {
       "nimi": "ERR News (RSS)",
       "ok": true,
-      "markus": "5.12 hommik: uusi asjakohaseid lugusid pole (Maali Tarsi lugu juba logis)"
+      "markus": "6.12 hommik: uusi asjakohaseid lugusid pole"
     },
     {
       "nimi": "Uudisteotsing (Eesti)",
       "ok": true,
-      "markus": "5.12: RIA kvantkindla krüpto üleminek; uusi koondamisi ega jätkulugusid pole"
+      "markus": "6.12: Tallinna loomaaia 3 töötaja koondamine (4.12) ja poliitiline jätkulugu; Jaan Tallinna levik 6 väljaannet"
     },
     {
       "nimi": "Uudisteotsing (maailm)",
       "ok": true,
-      "markus": "5.12: OECD majandusväljavaade, Goldmani jätkulugu (Fortune), CompTIA, Scale AI koondamine"
+      "markus": "6.12: CNBC ülevaade tööturust, AI Acti menetlused OpenAI ja Anthropicu vastu (Bloomberg, kontrollimata)"
     },
     {
       "nimi": "Challenger kuuaruanne",
@@ -29,27 +29,27 @@
     {
       "nimi": "Arenguseire Keskus (RSS)",
       "ok": true,
-      "markus": "5.12: uut postitust pole (viimane 28.11)"
+      "markus": "6.12: uut postitust pole (viimane 28.11)"
     },
     {
       "nimi": "Eesti.ai uudised",
       "ok": true,
-      "markus": "5.12: uut uudist pole (viimane 27.11)"
+      "markus": "6.12: uut uudist pole (viimane 27.11)"
     },
     {
       "nimi": "Statistikaamet uudised",
       "ok": true,
-      "markus": "5.12: uut asjakohast uudist pole"
+      "markus": "6.12: uut asjakohast uudist pole"
     },
     {
       "nimi": "Riigi otsingud (site: ja uudised)",
       "ok": true,
-      "markus": "5.12: uut riigi otsust ega tähtaega pole; KONTROLL 4/7"
+      "markus": "6.12: uut riigi otsust ega tähtaega pole; justdigi.ee all IT-majade konsolideerimise lõpparuanne (PDF, uudist pole); KONTROLL 4/7"
     },
     {
       "nimi": "OECD uudised (otsing)",
       "ok": true,
-      "markus": "5.12: OECD Economic Outlook 4.12 (pressiteade oecd.org)"
+      "markus": "6.12: uut OECD teadet pole; töödokument avaliku sektori tööhõivest ilmub 8.12"
     },
     {
       "nimi": "Riikide strateegiad",
