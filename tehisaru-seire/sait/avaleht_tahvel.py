@@ -225,16 +225,34 @@ def tahvel(A, vaated, d, vaite_teema, tootus_el_koht):
 
 # ---------------------------------------------------------------- ajajoon
 
-INGLISE = re.compile(r"\b(the|and|approves|of|to|for|with|bans)\b", re.I)
+INGLISE = re.compile(r"\b(the|and|approves|of|to|for|with|bans|that|plans?|rises?|cuts?|jobs?|reports?|reportedly|"
+                     r"warn(s|ed)?|amid|says?|will|could|from|by|employees|layoffs?)\b", re.I)
+# Pealkiri, mis ütleb ainult, et midagi toimus, mitte mis (Kadri 6.12.2026: „liiga mitte midagi ütlevad“)
+ULDINE = re.compile(r"^(valitsuse [\d.]+ istungi kommenteeritud päevakord|.*\bpäevakord)$", re.I)
+
+
+def hea_pealkiri(t):
+    """Kadri 6.12.2026 (uudiste leht, „Nädala tähtsamad“): pealkirjad olid lauselõigud („aastaks 2032.“, „üle 8000
+    tööandja ja 22 000 töötaja …“) või ingliskeelsed. Pealkiri peab olema eestikeelne, terve ja ütlema sisu: suure
+    algustähega, vähemalt neli sõna, mitte katkestatud („…“), mitte üldine („istungi päevakord“) ega ingliskeelne."""
+    t = (t or "").strip()
+    if not t or len(t) > 140 or t.endswith(("…", "...")) or len(t.split()) < 4:
+        return False
+    if not (t[0].isupper() or t[0].isdigit() or t[0] in "„“\""):
+        return False
+    return not INGLISE.search(t) and not ULDINE.match(t.rstrip(". "))
 
 
 def _eesti_pealkiri(r):
-    """Avaleht on eesti keeles (28.11.2026: tähtaeg oli „European Parliament approves …“). Ingliskeelse uudise asemel
-    võetakse kokkuvõtte (arv_tekst) esimene lause ilma sulgudeta."""
-    p = r["pealkiri"]
-    if not INGLISE.search(p) or not r.get("arv_tekst"):
-        return p
-    return re.sub(r"\s*\([^)]*\)", "", r["arv_tekst"]).split(":")[0].split(";")[0].strip()
+    """Eestikeelne sisuga pealkiri: kogumise `pealkiri_et`, algne pealkiri või kokkuvõtte (arv_tekst) esimene lauseosa
+    ilma sulgudeta (28.11.2026), kui see on hea. Muidu None. Lauseosa ilma kontrollita andis lauselõike nagu
+    „aastaks 2032“ (Kadri 6.12.2026), seepärast läheb ka see läbi `hea_pealkiri`. Ilma hea pealkirjata uudis jääb
+    lühiloenditest välja, aga on uudiste loendis alles."""
+    osa = re.sub(r"\s*\([^)]*\)", "", r.get("arv_tekst") or "").split(":")[0].split(";")[0]
+    for t in (r.get("pealkiri_et"), r.get("pealkiri"), osa):
+        if hea_pealkiri(t):
+            return t.strip()
+    return None
 
 
 def tulevad_tahtajad(A, tana):
@@ -247,7 +265,7 @@ def tulevad_tahtajad(A, tana):
     iso = tana.isoformat()
     el = [(o["kuupaev"] if len(o["kuupaev"]) == 10 else o["kuupaev"] + "-01", o["nimi"], "el", o.get("kelle_jaoks", ""), o["kuupaev"])
           for o in A["otsused"]]
-    ee = [(r["tahtaeg"], _eesti_pealkiri(r), "ee", r.get("asutus", ""), r["tahtaeg"]) for r in A.get("uudised", [])
+    ee = [(r["tahtaeg"], _eesti_pealkiri(r) or r["pealkiri"], "ee", r.get("asutus", ""), r["tahtaeg"]) for r in A.get("uudised", [])
           if r.get("teema") == "riik" and r.get("tahtaeg") and r.get("valdkond") == "tehisaru"
           and not str(r.get("asutus", "")).startswith("Euroopa")]
     return sorted(x for x in el + ee if x[0] > iso or (len(x[4]) == 7 and x[4] >= iso[:7]))
