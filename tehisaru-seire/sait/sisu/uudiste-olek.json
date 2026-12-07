@@ -1,10 +1,10 @@
 {
- "viimane_kontroll": "2026-12-07T13:00:00+02:00",
+ "viimane_kontroll": "2026-12-07T18:05:00+02:00",
  "allikad": [
   {
    "nimi": "ERR uudised (RSS)",
    "ok": true,
-   "markus": "7.12 hommik: Tallinna loomaaia endiste direktorite pöördumine (jätkulugu) lisatud"
+   "markus": "7.12 õhtu: RSS tuli tühjana (12.53 töötas, uut asjakohast polnud); otsing katab"
   },
   {
    "nimi": "ERR News (RSS)",
@@ -14,12 +14,12 @@
   {
    "nimi": "Uudisteotsing (Eesti)",
    "ok": true,
-   "markus": "7.12: loomaaia jätkulugu (levik 5); RIA blogi 2.12: andmete teabevärav toetab MCP-d; Äripäeva raadiohitid kordavad Hanschmidti 30.11 mõtet"
+   "markus": "7.12 õhtu: Nortal ja Tandem Health tehisaru tervishoius; Lightyear AI agendid; Oscar Õuni arvamus (12.53)"
   },
   {
    "nimi": "Uudisteotsing (maailm)",
    "ok": true,
-   "markus": "7.12: uut algallikat pole; levik: WEF Future of Jobs 7, OECD tööhõive 4, Murthy 7, CNBC 4"
+   "markus": "7.12 õhtu: TechEquity (The Register) ja Workplace Intelligence/UKG (Newsweek) küsitlused; Soome TEK (12.53)"
   },
   {
    "nimi": "Challenger kuuaruanne",
