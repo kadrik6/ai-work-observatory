@@ -133,6 +133,7 @@
  "theguardian.com": "theguardian.com.ico",
  "thehill.com": "thehill.com.png",
  "thehindubusinessline.com": "thehindubusinessline.com.ico",
+ "theregister.com": "theregister.com.png",
  "theverge.com": "theverge.com.png",
  "timesofindia.indiatimes.com": "timesofindia.indiatimes.com.ico",
  "tvnet.lv": "tvnet.lv.png",
@@ -141,5 +142,6 @@
  "wa.gov": "wa.gov.ico",
  "weforum.org": "weforum.org.ico",
  "wsj.com": "wsj.com.ico",
- "x.com": "x.com.png"
+ "x.com": "x.com.png",
+ "yle.fi": "yle.fi.png"
 }
