@@ -1,65 +1,65 @@
 {
-  "viimane_kontroll": "2026-12-06T18:00:00+02:00",
-  "allikad": [
-    {
-      "nimi": "ERR uudised (RSS)",
-      "ok": true,
-      "markus": "6.12 hommik: uusi asjakohaseid lugusid pole (Jaan Tallinna ERR-i lugu lisatud levikusse)"
-    },
-    {
-      "nimi": "ERR News (RSS)",
-      "ok": true,
-      "markus": "6.12 hommik: uusi asjakohaseid lugusid pole"
-    },
-    {
-      "nimi": "Uudisteotsing (Eesti)",
-      "ok": true,
-      "markus": "6.12: Tallinna loomaaia 3 töötaja koondamine (4.12) ja poliitiline jätkulugu; Jaan Tallinna levik 6 väljaannet"
-    },
-    {
-      "nimi": "Uudisteotsing (maailm)",
-      "ok": true,
-      "markus": "6.12: CNBC ülevaade tööturust, AI Acti menetlused OpenAI ja Anthropicu vastu (Bloomberg, kontrollimata)"
-    },
-    {
-      "nimi": "Challenger kuuaruanne",
-      "ok": true,
-      "markus": "3.12: novembri aruanne lisatud; järgmine jaanuari alguses"
-    },
-    {
-      "nimi": "Arenguseire Keskus (RSS)",
-      "ok": true,
-      "markus": "6.12: uut postitust pole (viimane 28.11)"
-    },
-    {
-      "nimi": "Eesti.ai uudised",
-      "ok": true,
-      "markus": "6.12: uut uudist pole (viimane 27.11)"
-    },
-    {
-      "nimi": "Statistikaamet uudised",
-      "ok": true,
-      "markus": "6.12: uut asjakohast uudist pole"
-    },
-    {
-      "nimi": "Riigi otsingud (site: ja uudised)",
-      "ok": true,
-      "markus": "6.12: uut riigi otsust ega tähtaega pole; justdigi.ee all IT-majade konsolideerimise lõpparuanne (PDF, uudist pole); KONTROLL 4/7"
-    },
-    {
-      "nimi": "OECD uudised (otsing)",
-      "ok": true,
-      "markus": "6.12: uut OECD teadet pole; töödokument avaliku sektori tööhõivest ilmub 8.12"
-    },
-    {
-      "nimi": "Riikide strateegiad",
-      "ok": true,
-      "markus": "21.11: ei kontrollitud"
-    },
-    {
-      "nimi": "DataCite 10.58009 (TÜ repositoorium)",
-      "ok": true,
-      "markus": "14.11: uut DOI-d pole; 15.11 ei kontrollitud"
-    }
-  ]
+ "viimane_kontroll": "2026-12-07T07:30:00+02:00",
+ "allikad": [
+  {
+   "nimi": "ERR uudised (RSS)",
+   "ok": true,
+   "markus": "7.12 hommik: Tallinna loomaaia endiste direktorite pöördumine (jätkulugu) lisatud"
+  },
+  {
+   "nimi": "ERR News (RSS)",
+   "ok": true,
+   "markus": "7.12 hommik: uusi asjakohaseid lugusid pole"
+  },
+  {
+   "nimi": "Uudisteotsing (Eesti)",
+   "ok": true,
+   "markus": "7.12: loomaaia jätkulugu (levik 5); RIA blogi 2.12: andmete teabevärav toetab MCP-d; Äripäeva raadiohitid kordavad Hanschmidti 30.11 mõtet"
+  },
+  {
+   "nimi": "Uudisteotsing (maailm)",
+   "ok": true,
+   "markus": "7.12: uut algallikat pole; levik: WEF Future of Jobs 7, OECD tööhõive 4, Murthy 7, CNBC 4"
+  },
+  {
+   "nimi": "Challenger kuuaruanne",
+   "ok": true,
+   "markus": "3.12: novembri aruanne lisatud; järgmine jaanuari alguses"
+  },
+  {
+   "nimi": "Arenguseire Keskus (RSS)",
+   "ok": true,
+   "markus": "7.12: uut postitust pole (viimane 28.11)"
+  },
+  {
+   "nimi": "Eesti.ai uudised",
+   "ok": true,
+   "markus": "7.12: uut uudist pole (viimane 27.11)"
+  },
+  {
+   "nimi": "Statistikaamet uudised",
+   "ok": true,
+   "markus": "7.12: uut asjakohast uudist pole"
+  },
+  {
+   "nimi": "Riigi otsingud (site: ja uudised)",
+   "ok": true,
+   "markus": "7.12: uut riigi otsust ega tähtaega pole; RIA blogi MCP-postitus lisatud andmete reana; KONTROLL 4/7"
+  },
+  {
+   "nimi": "OECD uudised (otsing)",
+   "ok": true,
+   "markus": "7.12: uut OECD teadet pole; töödokument avaliku sektori tööhõivest ilmub 8.12"
+  },
+  {
+   "nimi": "Riikide strateegiad",
+   "ok": true,
+   "markus": "21.11: ei kontrollitud"
+  },
+  {
+   "nimi": "DataCite 10.58009 (TÜ repositoorium)",
+   "ok": true,
+   "markus": "14.11: uut DOI-d pole; 15.11 ei kontrollitud"
+  }
+ ]
 }
