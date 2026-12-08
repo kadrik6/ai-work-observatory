@@ -1,25 +1,25 @@
 {
- "viimane_kontroll": "2026-12-07T18:05:00+02:00",
+ "viimane_kontroll": "2026-12-08T07:45:00+02:00",
  "allikad": [
   {
    "nimi": "ERR uudised (RSS)",
    "ok": true,
-   "markus": "7.12 õhtu: RSS tuli tühjana (12.53 töötas, uut asjakohast polnud); otsing katab"
+   "markus": "8.12 hommik: loomaaia jätkulugu (linnapea kohtumine 10.12) ja EL digikukkur lisatud"
   },
   {
    "nimi": "ERR News (RSS)",
    "ok": true,
-   "markus": "7.12 hommik: uusi asjakohaseid lugusid pole"
+   "markus": "8.12 hommik: uusi asjakohaseid lugusid pole"
   },
   {
    "nimi": "Uudisteotsing (Eesti)",
    "ok": true,
-   "markus": "7.12 õhtu: Nortal ja Tandem Health tehisaru tervishoius; Lightyear AI agendid; Oscar Õuni arvamus (12.53)"
+   "markus": "8.12: Pipedrive'i kontori jätkulugu (Personaliuudised, tasuline); uusi koondamisi pole"
   },
   {
    "nimi": "Uudisteotsing (maailm)",
    "ok": true,
-   "markus": "7.12 õhtu: TechEquity (The Register) ja Workplace Intelligence/UKG (Newsweek) küsitlused; Soome TEK (12.53)"
+   "markus": "8.12: uut algallikat pole; Challengeri novembri aruande ümberjutustused jätkuvad"
   },
   {
    "nimi": "Challenger kuuaruanne",
@@ -29,27 +29,27 @@
   {
    "nimi": "Arenguseire Keskus (RSS)",
    "ok": true,
-   "markus": "7.12: uut postitust pole (viimane 28.11)"
+   "markus": "8.12: uut postitust pole (viimane 28.11)"
   },
   {
    "nimi": "Eesti.ai uudised",
    "ok": true,
-   "markus": "7.12: uut uudist pole (viimane 27.11)"
+   "markus": "8.12: uut uudist pole (viimane 27.11)"
   },
   {
    "nimi": "Statistikaamet uudised",
    "ok": true,
-   "markus": "7.12: uut asjakohast uudist pole"
+   "markus": "8.12: 7.12 analüüs „Kas avalik teave on avaandmed?“ lisatud"
   },
   {
    "nimi": "Riigi otsingud (site: ja uudised)",
    "ok": true,
-   "markus": "7.12: uut riigi otsust ega tähtaega pole; RIA blogi MCP-postitus lisatud andmete reana; KONTROLL 4/7"
+   "markus": "8.12: uut riigi otsust ega tähtaega pole; KONTROLL 4/7"
   },
   {
    "nimi": "OECD uudised (otsing)",
    "ok": true,
-   "markus": "7.12: uut OECD teadet pole; töödokument avaliku sektori tööhõivest ilmub 8.12"
+   "markus": "8.12: uut OECD teadet pole"
   },
   {
    "nimi": "Riikide strateegiad",
