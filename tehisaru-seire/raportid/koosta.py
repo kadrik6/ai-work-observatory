@@ -91,6 +91,18 @@ def arv(x, kohti=1):
     return str(Decimal(str(x)).quantize(q, rounding=ROUND_HALF_UP)).replace(".", ",").replace("-", "−")
 
 
+def muutuse_arv(v):
+    """Andmemuutuste logi lahter. run.py kirjutab uue rea korral vanaks „uus rida“ ja puuduva väärtuse korral tühja
+    teksti; 8.12.2026 kukkus raport, kui Eurostat lisas EU27 2025 rea (float("uus rida")). Arv vormistatakse, muu
+    tekst jääb nagu on, tühi on „–“."""
+    if not v:
+        return "–"
+    try:
+        return arv(float(v))
+    except ValueError:
+        return e(v)
+
+
 def kuupaev(s):
     if not s:
         return "–"
@@ -1792,7 +1804,7 @@ def kuidas_leht(D, K, tana):
     if D["muutused"]:
         mr = "".join(
             f'<tr><td>{kuupaev(m["kuupaev"])}</td><td>{e(m["naitaja"])}</td><td>{riik(m["geo"])}</td><td>{e(m["aasta"])}</td>'
-            f'<td class="r">{arv(float(m["vana"])) if m["vana"] else "–"}</td><td class="r">{arv(float(m["uus"]))}</td></tr>'
+            f'<td class="r">{muutuse_arv(m["vana"])}</td><td class="r">{muutuse_arv(m["uus"])}</td></tr>'
             for m in D["muutused"])
         andm = ('<div class="table-wrap"><table><thead><tr><th scope="col">Kuupäev</th><th scope="col">Näitaja</th>'
                 '<th scope="col">Riik</th><th scope="col">Aasta</th><th class="r" scope="col">Vana</th><th class="r" scope="col">Uus</th>'
