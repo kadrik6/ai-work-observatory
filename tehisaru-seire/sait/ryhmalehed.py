@@ -101,8 +101,11 @@ def kontoritoo_h1(A):
     if v is None:
         raise AndmeViga("ryhmad.csv: kontori- ja teenindusametite tööalane kasutus puudub")
     h0, h1_ = R.eesti_vaja(TOOL, "SAL_SELF_FAM")
-    return (f"Kontori- ja teenindusametites kasutab tehisaru tööl **{p0(v)}%** ¦ See on {R.aasta['isoc_ai_iaiu']}. aasta number; "
-            f"ametirühmade kohta uuemat ei ole. Kõigist hõivatutest kasutas tehisaru tööl {R.aasta['IT71']}. aastal {p0(h1_)}%, aasta varem {p0(h0)}%.")
+    return (f"Kontori- ja teenindusametites kasutab tehisaru tööl **{p0(v)}%** ¦ See on {R.aasta['isoc_ai_iaiu']}. aasta number, ametirühmade kohta uuemat ei ole; "
+            f"rühma kuuluvad juhid, spetsialistid, ametnikud ning teenindus- ja müügitöötajad. "
+            f"Kõigist hõivatutest kasutas tehisaru tööl {R.aasta['IT71']}. aastal {p0(h1_)}%, aasta varem {p0(h0)}%. ¶ "
+            f'[Eurostat, isoc_ai_iaiu]({EUROSTAT.format("isoc_ai_iaiu")}) ({R.aasta["isoc_ai_iaiu"]}); '
+            f'[Statistikaamet, tabel IT71]({SA_INIM.format("IT71")}) ({R.aasta["IT71"]})')
 
 
 def kontoritoo(A, vaade, vaated):
@@ -260,7 +263,7 @@ def kontoritoo(A, vaade, vaated):
         ("Hõivatud eesmärgi järgi, Statistikaamet IT71", url_sa, R.kuup["IT71"], f"{yn - 1} ja {yn}; % kõigist hõivatutest"),
         ("Mittekasutamise põhjused, Statistikaamet IT72", url_72, R.kuup["IT72"], f"{yn - 1} ja {yn}; % kõigist hõivatutest, põhjuseid ei liideta"),
     ])
-    lead = "Statistikas on lähim rühm „kontori- ja teenindusametid“: juhid, spetsialistid, ametnikud ning teenindus- ja müügitöötajad."
+    lead = ""  # Kadri 9.12.2026: kes rühma kuulub, on nüüd pealkirja all esimeses lauses
     return jaga(A, vaade, lead, [], [
         ("tahvel", [("tahvel", "Ülevaade")], sec_tahvel),
         ("ametis", [("ametis", "Kasutus tööl")], sec_ametis),
@@ -277,8 +280,11 @@ def oppijad_h1(A):
     R = Ryhmad(A)
     s0, s1 = R.eesti_vaja(KASUTAS, "STUD")
     u0, u1 = R.eesti_vaja(KASUTAS, "UNE")
-    return (f"Tehisaru kasutab **{p0(s1)}% õppijatest** ja {p0(u1)}% töötutest ¦ {R.aasta['IT71']}. aasta number. "
-            f"Aasta varem oli õppijatel {p0(s0)}% ja töötutel {p0(u0)}%.")
+    # Kadri 9.12.2026 (pealkirjade läbivaatus): muutus on pealkirjas (töötutel on see lehe suurim), lause all ütleb numbrite piiri
+    return (f"Tehisaru kasutab **{p0(s1)}% õppijatest** ja {p0(u1)}% töötutest; aasta varem {p0(s0)}% ja {p0(u0)}% ¦ "
+            f"{R.aasta['IT71']}. aasta küsitlus; mõlemad rühmad on selles väikesed, seepärast on numbrid suurema veaga. "
+            f"Küsitlus ei küsi, kas tehisaru kasutati töö otsimiseks. ¶ "
+            f'[Statistikaamet, tabel IT71]({SA_INIM.format("IT71")}), avaldatud {kp(R.kuup["IT71"])}')
 
 
 def oppijad(A, vaade, vaated):
@@ -339,7 +345,7 @@ def oppijad(A, vaade, vaated):
                  "Kasutuse kasv ei ole iseenesest hea ega halb, seepärast näitab nool ainult suunda.</p>")
     sec_tahvel = tt.vastustahvel(
         "tahvel", "Kuidas kasutavad tehisaru õppijad ja töötud?",
-        f'Kõik numbrid on Eesti kohta ja {yn}. aastast<span class="v-kokku">; kriips ribal näitab aasta varasemat taset</span>. Mõlemad rühmad on küsitluses väikesed, seepärast on numbrid suurema veaga.',
+        f'Kõik numbrid on Eesti kohta ja {yn}. aastast<span class="v-kokku">; kriips ribal näitab aasta varasemat taset</span>.',
         read, ees=LYLITI, lisa=analuus)
 
     def joonis(gid, pealkiri, read_, fookus, tabeli_pealdis):
@@ -412,8 +418,7 @@ def oppijad(A, vaade, vaated):
         ("Mittekasutamise põhjused, Statistikaamet IT72", url_72, R.kuup["IT72"], f"{yn - 1} ja {yn}; % kõigist rühma inimestest, põhjuseid ei liideta"),
         ("ELi võrdlus, Eurostat isoc_ai_iaiu", url_in, R.kuup["isoc_ai_iaiu"], f"{y}, 16–74-aastased; Eesti, ELi keskmine ja Soome"),
     ])
-    lead = ("Õppijad on siin mittetöötavad õpilased ja üliõpilased alates 16. eluaastast, töötud need, kes küsitluses nii vastasid. "
-            "Küsitlus ei küsi, kas tehisaru kasutati töö otsimiseks.")
+    lead = ""  # Kadri 9.12.2026: pealkirja all kuni kaks lauset; kes on õppija ja kes töötu, ütleb tahvli märkus
     return jaga(A, vaade, lead, [], [
         ("tahvel", [("tahvel", "Ülevaade")], sec_tahvel),
         ("milleks", [("milleks", "Milleks")], sec_milleks),

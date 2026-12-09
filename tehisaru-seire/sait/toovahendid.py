@@ -101,9 +101,12 @@ def h1(U):
     if p1 <= p0:
         raise AndmeViga("Arendajate tööriistade h1 ütleb, et agendid saavad üha rohkem tööd; GitHubi andmed seda ei näita")
     # h1 kuni 80 märki (Kadri 10.11.2026): täislause „alustas agent septembris …“ on lead'is
-    return (f"Arendajad annavad agentidele üha rohkem tööd: **GitHubis üle {pr(p1, 0)}% muudatustest** ¦ "
-            f"2026. aasta septembris alustas agent üle {pr(p1, 0)}% GitHubi koodimuudatustest, märtsis {pr(p0, 0)}%. "
-            f"Agent on tööriist, mis teeb arendaja antud ülesande ise: loeb koodi, muudab seda ja käivitab testid.")
+    # Kadri 9.12.2026 (pealkirjade läbivaatus): pealkirjas on number ja selle muutus; „annavad üha rohkem tööd“ oli tõlgendus
+    _, r = _v(U, "Agendi alustatud PR-id GitHubis", GH, "2026", "september")
+    return (f"Agent alustas septembris **üle {pr(p1, 0)}% GitHubi koodimuudatustest**, märtsis {pr(p0, 0)}% ¦ "
+            f"Need on 2026. aasta numbrid kogu maailma kohta. "
+            f"Agent on tööriist, mis teeb arendaja antud ülesande ise: loeb koodi, muudab seda ja käivitab testid. ¶ "
+            f'[GitHub Octoverse 2026]({r["url"]})')
 
 
 def _kaks(a, b, sa, sb, w=150, h=40):

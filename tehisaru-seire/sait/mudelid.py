@@ -191,6 +191,19 @@ def _viide(S, lisa):
 
 # ---------------------------------------------------------------- leht
 
+def h1(A):
+    """Lehe „Mudelid“ pealkiri ¦ lause ¶ allikas (Kadri 3.12 ja 9.12.2026: „Mudelite võimekus“ oli silt, mitte leid).
+    Pealkirjas on kahekordistumise aeg, mitte viimase mudeli tundide arv, sest nii pika ülesande mõõtmist peab METR ise ebakindlaks."""
+    D = A.get("mudelite_voimekus")
+    if not D:
+        raise AndmeViga("Leht „Mudelid“ vajab faili sisu/mudelite-voimekus.json")
+    K, M = kokkuvote(D), D["metr"]
+    return (f'Mudeli lahendatava ülesande pikkus kahekordistus {K["esimene"]["ilmus"][:4]}–{K["viimane"]["ilmus"][:4]} **umbes iga {pr(K["kuid"], 0)} kuu järel** ¦ '
+            f'Pikkus on aeg, mis kulub samale ülesandele asjatundjal; mudel lahendab selle pooltel kordadel. '
+            f'Test mõõdab katset, mitte seda, mida mudel töökohal muudab. ¶ '
+            f'[{M["allikas"]}]({M["url"]}), viimane mõõtmine lisatud {kp(M["viimane_mootmine_lisatud"])}')
+
+
 def jaotis(A):
     D = A.get("mudelite_voimekus")
     if not D:
@@ -207,7 +220,7 @@ def jaotis(A):
     sec_m = f"""
 <section class="jaotis" id="horisont" aria-labelledby="h-horisont">
   <header>
-    <h2 id="h-horisont"><span class="kys">Kui pika ülesande teeb mudel üksi lõpuni?</span> <b>Mõõdetud pikkus kahekordistus {esim["ilmus"][:4]}–{viim["ilmus"][:4]} umbes iga {pr(K["kuid"], 0)} kuu järel</b></h2>
+    <h2 id="h-horisont"><span class="kys">Kui pika ülesande teeb mudel üksi lõpuni?</span> <b>{esim["ilmus"][:4]}. aastal {kestus(esim["min"])}, {ilmus} {kestus(viim["min"])}</b></h2>
     <p class="alam">{e(esim["nimi"])} ({esim["ilmus"][:4]}) lahendas pooltel kordadel ülesande, mis võtab asjatundjalt {kestus(esim["min"])}. Viimasel mõõdetud mudelil, mis ilmus {ilmus}, oli see {kestus(viim["min"])}{", aga nii pika ülesande mõõtmine on METR-i sõnul ebakindel" if K["yle_piiri"] else ""}. METR lõpetas selle rea uuendamise {kp(M["ei_uuene_alates"])}.</p>
   </header>
   <div class="kaks">

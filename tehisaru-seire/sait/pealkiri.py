@@ -48,6 +48,8 @@ def taida(mall, A):
         raise andmed.AndmeViga(f"Mallis on viide, mida ei saanud täita: {mall}")
     if tekst.count("**") % 2:
         raise andmed.AndmeViga(f"Mallis on paaritu **: {mall}")
+    # [tekst](https://…) → link; kasutusel allikareal pealkirja all („pealkiri ¦ lause ¶ allikas“, 9.12.2026)
+    tekst = re.sub(r"\[([^\]]+)\]\((https://[^)\s]+)\)", r'<a href="\2">\1</a>', tekst)
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", tekst)
 
 

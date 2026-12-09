@@ -1155,7 +1155,8 @@ def test_neli_vaiteparandust_8_11(sait):
     assert all("küsimus võib erineda" not in sait[f] and "küsimus võis muutuda" not in sait[f] for f in ("index.html", INIM, "too.html"))
     # 8.11 õhtu: h1 algab Eestist (läbivaatus P4). 26.11.2026 Kadri: „ei selgu, kas vähendab“ jättis mulje, et mõju pole;
     # uus h1 ütleb mõõdetud mõju (tööalane kasutus, IT71 hõivatud) ja jätab lahtiseks ainult koondamiste põhjuse.
-    assert h1("too.html").startswith("Tehisaru muudab Eestis juba tööd")
+    # 9.12.2026 (pealkirjade läbivaatus): sama väide, lisaks muutus (aasta varem kolmandik); protsendid on lauses pealkirja all
+    assert h1("too.html") == "Tehisaru muudab juba tööd: seda kasutab pool hõivatutest, aasta varem kolmandik"
     hanked = _jaotis(sait["hanked.html"], "tahvel")  # 19.11.2026: hangete arv on tahvli esimesel real
     avaleht = tekst(_jaotis(sait["uudised.html"], "teemad").split('class="ps tv-riik"')[1].split("</p>")[0])
     assert re.search(r"Hanked: (\d+) ", avaleht).group(1) == re.search(r'class="vt-n"[^>]*>umbes (\d+)<', hanked).group(1)
@@ -1502,7 +1503,7 @@ def test_a1_kujundus_kogu_saidil(A, sait):
     assert "CV.ee Infotehnoloogia kuulutused" in allikas and "LinkedIn ei ole sees" in allikas, allikas
     assert "koondamise põhjusena" not in lead and "juhilu" not in lead
     h1_too = re.search(r"<h1>(.*?)</h1>", sait["too.html"], re.S).group(1)
-    assert h1 != h1_too and "muudab Eestis juba tööd" in h1_too
+    assert h1 != h1_too and "muudab juba tööd" in h1_too
     assert "pole mõju" not in tekst(sait["index.html"]).split("Mis muutus")[0]
 
 
@@ -2944,7 +2945,9 @@ def test_minu_amet(sait):
     # Pealkiri ütleb vastuse; hoiatus „ei ütle, kas töö kaob“ on samas vaates
     # Kadri 28.11.2026: mitte „tööd on sama palju“ (vastuolus Töö h1-ga); ütleb avatuse ja mida statistika veel ei näita
     # 28.11.2026 (K2/K3): „puudutab“, mitte „avatumad“ (avatus käib ameti, mitte inimese kohta); „jääb muutusest maha“
-    assert re.search(r"Enim puudutab tehisaru kontoritöötajaid: <b>\d+% neist on tehisarule avatud ametites</b>", h)
+    # 9.12.2026 (pealkirjade läbivaatus): „avatud“ on pealkirjas lahti kirjutatud; „suurim osa“ on lauses pealkirja all
+    assert re.search(r"<h1><b>\d+% kontoritöötajatest</b> on ametis, kus tehisaru saab teha osa ülesandeid</h1>", h)
+    assert "See on ametirühmadest suurim osa" in h and "mitte seda, kas töö kaob" in h
     assert "sama palju" not in tekst(h.split("</h1>")[0]) and "jääb muutusest maha" in h and "jõuab muutusest maha" not in h
     assert '<h3 id="ma-nimi">Vali amet</h3>' in h
     assert "See ei ütle, kas töö kaob" in tekst(_jaotis(h, "minu-amet"))
