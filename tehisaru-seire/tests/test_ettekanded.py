@@ -156,3 +156,19 @@ def test_uttv_video_ja_uued():
     lehed = {43703: UTTV_LEHT, 43705: UTTV_LEHT}
     read, suurim = L.uttv_uued(43702, get=lambda u: lehed[int(u.rsplit("=", 1)[1])], samm=10, tuhi=3)
     assert [x["id"] for x in read] == ["uttv-43703", "uttv-43705"] and suurim == 43705  # tühjad lehed vahel ei peata kohe
+
+
+def test_vanad_ei_lukka_ootel_kandidaate_valja_ega_tule_tagasi():
+    """9.12.2026: Lex Fridmani voo ~480 vana osa ringles iga päev failist välja ja tagasi ning võis ootel kandidaadid
+    500 rea piirist välja lükata."""
+    kp = lambda i: (dt.date(2026, 12, 8) - dt.timedelta(days=i % 30)).isoformat()  # noqa: E731
+    olek = {"kandidaadid": [{"id": f"uus{i}", "olek": "uus", "leitud": "2026-11-01", "avaldatud": "2026-10-30"} for i in range(5)]
+            + [{"id": f"v{i}", "olek": "vana", "leitud": kp(i), "avaldatud": "2019-01-01"} for i in range(20)]}
+    L.piira(olek, n=10)
+    ids = {k["id"] for k in olek["kandidaadid"]}
+    assert {f"uus{i}" for i in range(5)} <= ids and len(ids) == 10
+    assert set(olek["nahtud_vanad"]) == {f"v{i}" for i in range(20)}
+    rr = [{"id": "v15", "allikas": "lex-fridman", "pealkiri": "Vana osa", "avaldatud": "2019-01-01", "url": "u"}]
+    k = list(olek["kandidaadid"])
+    L.uuenda(k, rr, set(olek["nahtud_vanad"]), dt.date(2026, 12, 9), esimene=False)
+    assert len(k) == 10  # välja jäänud vana osa ei tulnud tagasi
