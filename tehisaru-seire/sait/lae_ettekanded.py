@@ -230,6 +230,22 @@ def uuenda(kandidaadid, leitud, tuntud, tana, esimene):
     return uued
 
 
+KANDIDAATE_MAX = 500
+
+
+def piira(olek, n=KANDIDAATE_MAX):
+    """Hoiab kandidaatide faili kuni `n` rea pikkusena. Vanad videod (olek „vana“) jäävad välja enne ootel ja
+    hinnatud kandidaate ning nende id-d lähevad loendisse `nahtud_vanad`, et neid järgmisel päeval uuesti ei lisataks.
+    9.12.2026: Lex Fridmani podcasti voos on umbes 480 osa. Kõik vanad osad mahtusid 500 rea sisse ainult osaliselt,
+    nii et iga päev kukkus osa välja ja tuli järgmisel päeval uuesti tagasi (8.12 157 rida). Samas lükkas see välja ka
+    ootel kandidaate, mida RSS-voog enam ei näita, nii et need oleksid kaotsi läinud."""
+    jrk = sorted(olek["kandidaadid"], key=lambda k: (k["leitud"], k["avaldatud"]), reverse=True)
+    vanad = [k for k in jrk if k["olek"] == "vana"]
+    olek["nahtud_vanad"] = sorted(set(olek.get("nahtud_vanad", [])) | {k["id"] for k in vanad})
+    hoia = [k for k in jrk if k["olek"] != "vana"] + vanad
+    olek["kandidaadid"] = sorted(hoia[:n], key=lambda k: (k["leitud"], k["avaldatud"]), reverse=True)
+
+
 def oembed_pealkiri(url):
     try:
         return json.loads(_get(f"https://www.youtube.com/oembed?url={url}&format=json")).get("title", "")
@@ -289,7 +305,7 @@ def main(argv):
     soelutud = soelu_uuesti(olek["kandidaadid"], K["kanalid"], tana)
     if soelutud:
         print(f"SÕEL: {len(soelutud)} varem leitud ootel kandidaati märgiti teemaväliseks")
-    uued = uuenda(olek["kandidaadid"], leitud, tuntud_videod(), tana, esimene)
+    uued = uuenda(olek["kandidaadid"], leitud, tuntud_videod() | set(olek.get("nahtud_vanad", [])), tana, esimene)
     for k in olek["kandidaadid"]:
         if k["id"] in uued and not k["pealkiri"]:
             k["pealkiri"] = oembed_pealkiri(k["url"])
@@ -300,7 +316,7 @@ def main(argv):
                 k["subtiitrid"] = False
         if k["id"] in uued and not k.get("tekst_url") and (k.get("subtiitrid") is False or k["id"].startswith("uttv-")):
             k["vajab_teksti"] = True  # ADR-1: tekst tehakse Kadri arvutis (sait/tee_tekstid.py)
-    olek["kandidaadid"] = sorted(olek["kandidaadid"], key=lambda k: (k["leitud"], k["avaldatud"]), reverse=True)[:500]
+    piira(olek)
     olek.update({"uuendatud": tana.isoformat(), "vead": vead})
     KANDIDAADID.write_text(json.dumps(olek, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"UUSI KANDIDAATE {len(uued)}" + (" (esimene jooks: kõik märgiti vanaks)" if esimene else ""))
