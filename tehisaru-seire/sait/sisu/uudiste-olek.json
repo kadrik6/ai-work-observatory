@@ -1,25 +1,25 @@
 {
- "viimane_kontroll": "2026-12-08T18:05:00+02:00",
+ "viimane_kontroll": "2026-12-09T07:58:00+02:00",
  "allikad": [
   {
    "nimi": "ERR uudised (RSS)",
    "ok": true,
-   "markus": "8.12 hommik: loomaaia jätkulugu (linnapea kohtumine 10.12) ja EL digikukkur lisatud"
+   "markus": "9.12 hommik: uusi asjakohaseid lugusid pole (8.12 õhtused andmekeskuste arvamused juba lisatud)"
   },
   {
    "nimi": "ERR News (RSS)",
    "ok": true,
-   "markus": "8.12 hommik: uusi asjakohaseid lugusid pole"
+   "markus": "9.12 hommik: uusi asjakohaseid lugusid pole"
   },
   {
    "nimi": "Uudisteotsing (Eesti)",
    "ok": true,
-   "markus": "8.12: Pipedrive'i kontori jätkulugu (Personaliuudised, tasuline); uusi koondamisi pole"
+   "markus": "9.12: Delfi kollektiivsete koondamiste kasv (suur), CWT Estonia lõpetab tegevuse, Äripäeva tehisaru ja töö lugude sari (Sutter, Arenguseire stressitest, 5 inimese lood), Tallinna tehisaru korruptsiooniennetuses, loomaaia jätkulugu"
   },
   {
    "nimi": "Uudisteotsing (maailm)",
    "ok": true,
-   "markus": "8.12: uut algallikat pole; Challengeri novembri aruande ümberjutustused jätkuvad"
+   "markus": "9.12: Yahoo koondab alla 9% (AI-agentidega arendus), Canva jätkulugu, AHRI Austraalia tööandjate uuring"
   },
   {
    "nimi": "Challenger kuuaruanne",
@@ -29,27 +29,27 @@
   {
    "nimi": "Arenguseire Keskus (RSS)",
    "ok": true,
-   "markus": "8.12: uut postitust pole (viimane 28.11)"
+   "markus": "9.12: uut postitust pole (viimane 28.11); Arenguseire stressitesti soovitus tuli Äripäeva kaudu"
   },
   {
    "nimi": "Eesti.ai uudised",
    "ok": true,
-   "markus": "8.12: uut uudist pole (viimane 27.11)"
+   "markus": "9.12: uut uudist pole (viimane 27.11)"
   },
   {
    "nimi": "Statistikaamet uudised",
    "ok": true,
-   "markus": "8.12: 7.12 analüüs „Kas avalik teave on avaandmed?“ lisatud"
+   "markus": "9.12: uut asjakohast uudist pole"
   },
   {
    "nimi": "Riigi otsingud (site: ja uudised)",
    "ok": true,
-   "markus": "8.12: uut riigi otsust ega tähtaega pole; KONTROLL 4/7"
+   "markus": "9.12: site:-otsing andis ainult Riigikantselei Arunädala inglisekeelse teate (juba olemas); uut riigi otsust ega tähtaega pole; KONTROLL 4/7"
   },
   {
    "nimi": "OECD uudised (otsing)",
    "ok": true,
-   "markus": "8.12: uut OECD teadet pole"
+   "markus": "9.12: uut OECD teadet pole (OECD küsitluse ümberjutustused, juba olemas)"
   },
   {
    "nimi": "Riikide strateegiad",
