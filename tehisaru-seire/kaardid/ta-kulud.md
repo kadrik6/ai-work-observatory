@@ -2,13 +2,13 @@
 
 > Kui palju kulutab Eesti teadus- ja arendustegevusele protsendina SKPst võrreldes teiste riikidega?
 
-**Staatus:** ajakohane · **Allikas uuendas:** 2026-11-03 · **Kontrollitud:** 2026-12-07 · **Järgmine oodatav uuendus:** 2027-11-03
+**Staatus:** ajakohane · **Allikas uuendas:** 2026-12-07 · **Kontrollitud:** 2026-12-10 · **Järgmine oodatav uuendus:** 2027-12-07
 
 ## Number
 
-Eesti 2025: **2,1%** · EL27: **–** (% SKPst)
+Eesti 2025: **2,1%** · EL27: **2,2%** (% SKPst)
 
-![Eesti on 7 riigi seas 6. kohal: 2,1% aastal 2025](ta-kulud.svg)
+![Eesti on 7 riigi seas 6. kohal: 2,1% aastal 2025, alla ELi keskmise (2,2%)](ta-kulud.svg)
 
 ## Mida see tähendab
 
@@ -28,7 +28,6 @@ Ametlik statistika (Eurostat, andmestik `rd_e_gerdtot`).
 - Viimase aasta numbrid on esialgsed (p) ja võivad muutuda.
 - Number on suhe SKPsse, nii et see muutub ka siis, kui muutub SKP, mitte ainult kulu.
 - Ei näita, kui suur osa kuludest läheb tehisarule.
-- **Hoiatus:** Aasta 2025 väärtus puudub: EU27_2020.
 - **Hoiatus:** DE 2025: esialgne väärtus.
 - **Hoiatus:** DK 2019: esialgne väärtus.
 - **Hoiatus:** DK 2021: esialgne väärtus.
@@ -46,6 +45,7 @@ Ametlik statistika (Eurostat, andmestik `rd_e_gerdtot`).
 - **Hoiatus:** EU27_2020 2022: hinnanguline väärtus.
 - **Hoiatus:** EU27_2020 2023: hinnanguline väärtus.
 - **Hoiatus:** EU27_2020 2024: hinnanguline väärtus.
+- **Hoiatus:** EU27_2020 2025: hinnanguline väärtus.
 - **Hoiatus:** FI 2025: esialgne väärtus.
 - **Hoiatus:** NL 2012: aegrea katkestus.
 - **Hoiatus:** NL 2013: aegrea katkestus.
@@ -69,7 +69,7 @@ Ametlik statistika (Eurostat, andmestik `rd_e_gerdtot`).
 | Norra | 1,6 | 1,6 | 1,7 | 1,9 | 2,0 | 2,0 | 2,0 | 2,1 | 2,2 | 1,8 | 1,5 | 1,8 | 1,8 | 1,8 (p) |
 | Saksamaa | 2,8 | 2,8 | 2,8 | 2,9 | 2,9 | 3,0 | 3,0 | 3,1 | 3,1 | 3,1 | 3,0 | 3,1 | 3,1 | 3,1 (p) |
 | Holland | 1,9 (b) | 2,1 (b) | 2,2 | 2,1 | 2,1 | 2,1 | 2,1 | 2,1 | 2,3 | 2,2 | 2,2 (b) | 2,3 | 2,4 | 2,4 (p) |
-| EL27 | 2,1 (e) | 2,1 (e) | 2,1 (e) | 2,1 | 2,1 (e) | 2,1 | 2,2 (e) | 2,2 (e) | 2,3 (e) | 2,2 (e) | 2,2 (e) | 2,3 (e) | 2,3 (e) | – |
+| EL27 | 2,1 (e) | 2,1 (e) | 2,1 (e) | 2,1 | 2,1 (e) | 2,1 | 2,2 (e) | 2,2 (e) | 2,3 (e) | 2,2 (e) | 2,2 (e) | 2,3 (e) | 2,3 (e) | 2,2 (e) |
 
 Sulgudes on Eurostati märgend, nt (p) tähendab esialgset väärtust.
 
@@ -82,4 +82,10 @@ Sulgudes on Eurostati märgend, nt (p) tähendab esialgset väärtust.
 
 ## Muutuste logi
 
-Muutusi pole veel registreeritud.
+| Kuupäev | Riik ja aasta | Oli | On |
+| --- | --- | --- | --- |
+| 2026-12-10 | EL27 2019 | 2.21 | 2.2 |
+| 2026-12-10 | EL27 2021 | 2.24 | 2.23 |
+| 2026-12-10 | EL27 2024 | 2.26 | 2.25 |
+| 2026-12-10 | EL27 2025 | uus rida | 2.23 |
+| 2026-12-10 | Soome 2022 | 2.98 | 2.99 |

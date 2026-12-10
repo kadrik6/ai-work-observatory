@@ -3,18 +3,14 @@
   "andmestiku_nimi": "GERD by sector of performance",
   "naitaja_nimi": "Annual; All sectors; Percentage of gross domestic product (GDP)",
   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rd_e_gerdtot?format=JSON&lang=EN&freq=A&sectperf=TOTAL&unit=PC_GDP&sinceTimePeriod=2012&geo=EE&geo=FI&geo=SE&geo=DK&geo=NO&geo=DE&geo=NL&geo=EU27_2020",
-  "allikas_uuendas": "2026-11-03",
-  "kontrollitud": "2026-12-07",
+  "allikas_uuendas": "2026-12-07",
+  "kontrollitud": "2026-12-10",
   "varskus": {
     "staatus": "ajakohane",
-    "jargmine_oodatav": "2027-11-03"
+    "jargmine_oodatav": "2027-12-07"
   },
   "filtrid_kontrollitud": true,
   "probleemid": [
-    {
-      "tase": "hoiatus",
-      "tekst": "Aasta 2025 väärtus puudub: EU27_2020."
-    },
     {
       "tase": "hoiatus",
       "tekst": "DE 2025: esialgne väärtus."
@@ -82,6 +78,10 @@
     {
       "tase": "hoiatus",
       "tekst": "EU27_2020 2024: hinnanguline väärtus."
+    },
+    {
+      "tase": "hoiatus",
+      "tekst": "EU27_2020 2025: hinnanguline väärtus."
     },
     {
       "tase": "hoiatus",
