@@ -255,7 +255,9 @@ def h1(A):
     h0, h1_ = R.eesti_vaja(TOOL, "SAL_SELF_FAM")
     return (f"Tööl kasutab tehisaru **{p0(ict)}% IT-spetsialistidest** ja {p0(muud)}% teistest töötajatest ¦ "
             f"Ametirühmade uusim number on {R.aasta['isoc_ai_iaiu']}. aastast. Kõigist hõivatutest kasutas tehisaru tööl "
-            f"{R.aasta['IT71']}. aastal {p0(h1_)}%, aasta varem {p0(h0)}%.")
+            f"{R.aasta['IT71']}. aastal {p0(h1_)}%, aasta varem {p0(h0)}%. ¶ "
+            f'[Eurostat, isoc_ai_iaiu]({EUROSTAT.format("isoc_ai_iaiu")}) ({R.aasta["isoc_ai_iaiu"]}); '
+            f'[Statistikaamet, tabel IT71]({SA_INIM.format("IT71")}) ({R.aasta["IT71"]})')
 
 
 # ---------------------------------------------------------------- leht „Kes mida teeb?“
@@ -484,8 +486,7 @@ def kes(A, vaade, vaated):
         ("Ametirühmad ja ELi võrdlus, Eurostat isoc_ai_iaiu", url_in, R.kuup["isoc_ai_iaiu"], f"{y}, 16–74-aastased; Eesti, ELi keskmine ja Soome"),
         ("Ettevõtete ELi võrdlus, Eurostat isoc_eb_ain2", EUROSTAT.format("isoc_eb_ain2"), R.kuup["isoc_eb_ain2"], f"{yb}, vähemalt 10 hõivatuga ettevõtted"),
     ])
-    lead = ("Leht näitab Eesti inimesi ameti, tööturu seisundi ja vanuse järgi ning Eesti ettevõtteid tegevusala järgi. "
-            "Võrdlus ELiga on iga joonise all klõpsu taga.")
+    lead = ""  # Kadri 9.12.2026: pealkirja all kuni kaks lauset; mis lehel on, ütleb rida „Sellel lehel“
     return jaga(A, vaade, lead, [], [
         ("tahvel", [("tahvel", "Ülevaade")], sec_tahvel),
         ("ametid", [("ametid", "Ametid")], sec_amet),

@@ -351,6 +351,8 @@ def uudised(A, vaade, vaated=None):
     # Ring 13 (Kadri 2.12.2026: analüüsilaual ainult IT valdkond): mis viimati juhtus ja mis tuleb, teemade tabel, ajalugu ja
     # lugemisjuhis tulid analüüsilaualt siia, sest need on kogu saidi muutused, mitte IT numbrid.
     from lehed_ulevaade import ulevaate_plokid
+    from abi import alam_h1 as _alam_h1
+    _alam_h1(vaade, "mudelid.html", mudelid.h1(A))
     P = ulevaate_plokid(A, vaated)
     sec_m = f'<div class="g12">{P["aeg"]}</div><div class="g12 u-lisa">{P["lisa"]}{P["allikad"]}</div>'
     return jaga(A, vaade, lead, [], [

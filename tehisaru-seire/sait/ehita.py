@@ -242,6 +242,9 @@ def ehita(valjund=VALJUND, A=None):
         if v["id"] == "avaleht":  # „Täna“ (Kadri 27.11.2026): pealkiri arvutatakse andmetest ja kontrollitakse
             from lehed_ulevaade import tana_h1  # uus ülesehitus 30.11.2026: avaleht ütleb tänase seisu, arendajate tahvel on oma lehel
             v["h1"] = tana_h1(A)
+        if v["id"] == "too":  # Töö (9.12.2026): pealkiri, lause ja allikas arvutatakse andmetest
+            from lehed_teemad import too_h1
+            v["h1"] = too_h1(A)
         if v["id"] == "kes":  # „Kes mida teeb?“ (30.11.2026): pealkirja numbrid tulevad failist sisu/ryhmad.csv
             from kes_mida_teeb import h1 as kes_h1
             v["h1"] = kes_h1(A)

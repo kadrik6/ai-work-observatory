@@ -95,7 +95,10 @@ def test_lehed_on_menuus_kes_mida_teeb_ja_pealkiri_tuleb_failist(A, sait):
     v = R.inimene(kmt.TOOL, "ISCO0_5")
     assert h1(sait[KONTOR]) == f"Kontori- ja teenindusametites kasutab tehisaru tööl {kmt.p0(v)}%"
     s1, u1 = R.eesti_vaja(kmt.KASUTAS, "STUD")[1], R.eesti_vaja(kmt.KASUTAS, "UNE")[1]
-    assert h1(sait[OPPIJAD]) == f"Tehisaru kasutab {kmt.p0(s1)}% õppijatest ja {kmt.p0(u1)}% töötutest"
+    s0, u0 = R.eesti_vaja(kmt.KASUTAS, "STUD")[0], R.eesti_vaja(kmt.KASUTAS, "UNE")[0]
+    # 9.12.2026 (pealkirjade läbivaatus): aasta varasem tase on pealkirjas, sest töötute muutus on lehe suurim
+    assert h1(sait[OPPIJAD]) == (f"Tehisaru kasutab {kmt.p0(s1)}% õppijatest ja {kmt.p0(u1)}% töötutest; "
+                                 f"aasta varem {kmt.p0(s0)}% ja {kmt.p0(u0)}%")
     # ülevaatelt pääseb mõlemale lehele. 1.12.2026 (otsus O3): kõigi inimeste plokid on ülevaate lehe üksikasjades,
     # oma lehte neil ei ole; lingid viivad kokkupandud tahvli juurde, mille sait.js avab
     yle = sait["kes-mida-teeb.html"]

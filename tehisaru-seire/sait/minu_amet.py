@@ -103,6 +103,7 @@ def _muutus(m):
 
 
 def h1(R):
+    from kasvavad import ILO_URL
     from too_tahvel import PIIR_HOIVE_PR, mt
     g, r = max(R.items(), key=lambda x: x[1]["avatud"])
     if g != "4" or abs(r["m"]) >= PIIR_HOIVE_PR:
@@ -110,10 +111,12 @@ def h1(R):
     # Kadri 28.11.2026: pealkiri ei tohi öelda, et tööd on „sama palju“ (vastuolus Töö h1-ga „tehisaru muudab juba
     # tööd“); ütleb, mis on avatud ja mida statistika veel ei näita.
     # Läbivaatus 28.11.2026: K2 (sama tüvi kaks korda), A11 (protsent on seire arvutus, mitte ILO number), K3 („jääb maha“)
-    return (f'Enim puudutab tehisaru kontoritöötajaid: **{pr(r["avatud"], 0)}% neist on tehisarule avatud ametites** ¦ '
-            f'Arvutus: ILO hinnang iga ameti kohta ja Statistikaameti {ALUS}. aasta töötajate arv. '
-            f'Rühma hõive pole {ALUS}. aastaga võrreldes veel selgelt muutunud ({mt(r["m"])}); '
-            f'ametite statistika ilmub kvartali kaupa ja jääb muutusest maha.')
+    # Kadri 9.12.2026 (pealkirjade läbivaatus): „avatud“ on pealkirjas lahti kirjutatud; lause all ütleb, et see on
+    # ametirühmadest suurim osa ja et kokkupuude ei ole töö kadumine. Hõive muutus ja statistika viivitus on tabeli juures.
+    return (f'**{pr(r["avatud"], 0)}% kontoritöötajatest** on ametis, kus tehisaru saab teha osa ülesandeid ¦ '
+            f'See on ametirühmadest suurim osa; hinnang ütleb, mida tehisaru suudab, mitte seda, kas töö kaob. '
+            f'Rühma hõive pole {ALUS}. aastaga võrreldes veel selgelt muutunud ({mt(r["m"])}); ametite statistika jääb muutusest maha. ¶ '
+            f'seire arvutus [ILO töödokumendi 140]({ILO_URL}) (2025) ja Statistikaameti {ALUS}. aasta töötajate arvu põhjal')
 
 
 def ryhmade_vastus(R):

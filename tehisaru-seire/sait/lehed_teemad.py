@@ -394,6 +394,26 @@ def inimesed(A, vaade, vaated=None):
 
 # ---------------------------------------------------------------- Töö
 
+def too_h1(A):
+    """Töö lehe pealkiri ¦ lause ¶ allikas. Kadri 26.11 ja 28.11.2026: pealkiri ütleb, et tehisaru muudab juba tööd, ega
+    jäta muljet, et mõju pole. Kadri 9.12.2026 (pealkirjade läbivaatus): pealkirjas on ka muutus (aasta varem kolmandik),
+    sest see on väite tõend; täpsed protsendid, statistika piir ja allikas on pealkirja all.
+    „Pool“ kehtib 45–55% ja „kolmandik“ 30–36,5% puhul; muidu ehitus peatub ja pealkiri kirjutatakse ümber."""
+    from kes_mida_teeb import SA_INIM, Ryhmad
+    h0, h = andmed.tooalane_hoivatutest(A)
+    if h0 is None or h["aasta"] - 1 != h0["aasta"]:
+        raise AndmeViga("Töö h1 vajab tööalase kasutuse kahte järjestikust aastat (IT71, hõivatud)")
+    if not 45 <= h["vaartus"] <= 55:
+        raise AndmeViga(f"Töö h1 ütleb „pool hõivatutest“, aga number on {pr(h['vaartus'])}%")
+    if not 30 <= h0["vaartus"] <= 36.5:
+        raise AndmeViga(f"Töö h1 ütleb „aasta varem kolmandik“, aga number on {pr(h0['vaartus'])}%")
+    kuup = Ryhmad(A).kuup["IT71"]
+    return (f"Tehisaru muudab juba tööd: seda kasutab **pool hõivatutest**, aasta varem kolmandik ¦ "
+            f"Tööalane kasutus oli {h['aasta']}. aastal {pr(h['vaartus'])}% ja aasta varem {pr(h0['vaartus'])}%. "
+            f"Eesti statistika ei näita veel, kas see on muutnud töökohtade arvu; koondamisteated on allpool eraldi. ¶ "
+            f'[Statistikaamet, tabel IT71]({SA_INIM.format("IT71")}), avaldatud {kp(kuup)}')
+
+
 def _muutus_arv(t):
     t = t.replace("−", "-").replace("%", "").strip()
     if "…" in t:
@@ -438,18 +458,9 @@ def too(A, vaade, vaated=None):
     rm = U[tulevik["tootus_ee"]["uuring"]]
     if "Tehisaru mõju ei ole töötuse prognoosis" not in rm["leid"]:
         raise AndmeViga("Töötuse prognoosi juures puudub märge, et tehisaru mõju ei ole eraldi arvestatud")
-    # h1 (Kadri 26.11.2026: „ei selgu, kas vähendab“ jättis mulje, et mõju pole): mõju on mõõdetud tööalases kasutuses
-    # (Statistikaamet IT71, hõivatud); lahtine on ainult see, mitu koondamist see põhjustab.
-    h0, h = andmed.tooalane_hoivatutest(A)
-    if h0 is None:
-        raise AndmeViga("Töö h1 vajab tööalase kasutuse kahte aastat (IT71, hõivatud)")
-    # Läbivaatus 28.11.2026 (K1): „tööd … tööl“ oli sama tüve kordus; „pool“ kehtib ainult 45–55% puhul
-    if not 45 <= h["vaartus"] <= 55:
-        raise AndmeViga(f"Töö h1 ütleb „pool hõivatutest“, aga number on {pr(h['vaartus'])}%")
-    kontrolli(vaade, "muudab Eestis juba tööd", f"pool hõivatutest ({pr(h['vaartus'])}%)",
-              f"tööalane kasutus {h['aasta']}. aastal; aasta varem oli {pr(h0['vaartus'])}%", "mitu koondamist")
-    if h["aasta"] - 1 != h0["aasta"]:
-        raise AndmeViga("Töö h1 „aasta varem“ eeldab kahte järjestikust aastat")
+    # h1 arvutatakse andmetest (too_h1, ehita.py paneb selle vaatele enne lehtede ehitamist)
+    if "muudab juba tööd" not in vaade["h1"]:
+        raise AndmeViga("Töö h1 ei tule funktsioonist too_h1; kontrolli sait/ehita.py")
     if _muutus_arv(can["muutus"]) >= 0:
         raise AndmeViga("Noorte hõive langus ei ole enam andmetes")
 
@@ -690,8 +701,7 @@ def too(A, vaade, vaated=None):
 </section>"""
 
     # Numbriplaadid too-* läksid 17.11.2026 ära: leht algab tahvliga (Kadri valis näidistest „A ja C koos“)
-    lead = ("Maailma uuringute järgi on mõnes ametis vabakutselistel vähem tööd; "
-            "Eesti kohta selliseid mõõtmisi pole.")
+    lead = ""  # Kadri 9.12.2026: pealkirja all on üks-kaks lauset Eesti kohta; maailma uuringud on jaotises „Kas tehisaru võtab töökohti?“
     from lehed_ulevaade import too_eesti, tootus_el, vabad_ametikohad
     from lehed_uudised import _arv, ai_kuulutused, palkamine, uuringud_too
     sec_uuritakse = uuringud_too(A)

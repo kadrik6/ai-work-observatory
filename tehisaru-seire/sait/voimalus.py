@@ -139,13 +139,11 @@ def samas_h1(A):
     AV = kv.ai_valdkonniti(O) if O is not None else None
     if AV:  # Kadri 2.12.2026 11:44: pealkiri ütleb osakaalu valdkonna kaupa, mitte järjestust seire nimestikus
         it_k, it_n = AV["it"]
-        s_n, s_k, s_l = AV["suurim"]
-        ametid = K["ametid_tekstiga"] if K["ametid_tekstiga"] is not None else K["ametid"]
+        # Kadri 9.12.2026 (pealkirjade läbivaatus): pealkirja all kaks lauset ja allikas; katsete kiirus on omas jaotises
         return (f"{kv.ai_valdkonniti_lause(AV, paks=True)} ¦ "
-                f"CV.ee {kp(O['kuupaev'])}, kuulutused, mille teksti saab lugeda. IT-s {it_k} kuulutust {it_n}-st; "
-                f"teistest valdkondadest, kus on vähemalt {AV['min_n']} loetavat kuulutust, kõige rohkem {s_n[0].lower() + s_n[1:]} ({s_k} / {s_l}). "
-                f"IT arvus võivad olla ka tehisaru- ja andmeametite kuulutused ({ametid} loetavat kõigis valdkondades), nii et teiste IT-ametite osa võib olla väiksem. "
-                f"Katsetes tehti ülesanne tehisaruga kuni {pr(Z['max'], 0)}% kiiremini.{neg_l}")
+                f"Arvesse läksid kuulutused, mille teksti saab lugeda: IT-s {it_k} kuulutust {it_n}-st. "
+                f"IT arvus võivad olla ka tehisaru- ja andmeametite kuulutused, nii et teiste IT-ametite osa võib olla väiksem. ¶ "
+                f'[CV.ee avalik otsing](https://www.cv.ee/et/search), {kp(O["kuupaev"])}')
     return (f"Tehisaru mainib **{K['mainib']} kuulutust** väljaspool tehisaru- ja andmeameteid ¦ "
             f"{kokku_l} Katsetes tehti ülesanne tehisaruga kuni {pr(Z['max'], 0)}% kiiremini.{neg_l}")
 
@@ -344,14 +342,22 @@ def voimalus(A, vaade, vaated):
     # ------------------------------------------------ alamlehtede pealkirjad
     alam_h1(vaade, F_SAMAS, samas_h1(A))
     suurim = AV["kasv"][0]
-    alam_h1(vaade, F_TEINE, f"Kõige rohkem kasvas rühm „{kv._lyhi(suurim)}“: **{kv._tuh(suurim['d'])}** hõivatut ¦ "
-            f"Hõivatud {AR['alus']} → {AR['uusim']}. {AV['teine']}. Vabu ametikohti on {_arvt(D.v_n)}, {_vahem(D.v_muut)} ({D.v_kv})."
-            + (f" Ettevõtete tehisaru kasutus kasvas kõige kiiremini tegevusalal {ALA['nimi'][0].lower() + ALA['nimi'][1:]}." if ALA else ""))
-    toe_l = ""
-    if TOE:
-        toe_l = " Alustaja toetused on praegu suletud." if not TOE[1] else " Osa alustaja toetusi on avatud."
-    alam_h1(vaade, F_OMA, f"Ettevõtteid registreeriti **{pr(kasv)}% rohkem** kui aasta varem ¦ "
-            f"{E['q_aasta']}. aasta {kv_sona}; kasv tuleb suures osas e-residentide ettevõtetest.{toe_l}")
+    # Kadri 9.12.2026 (pealkirjade läbivaatus): pealkirjas on periood; pealkirja all kaks lauset ja allikas
+    from lehed_ulevaade import PAV_URL
+    alam_h1(vaade, F_TEINE, f"Kõige rohkem kasvas {AR['alus']}–{AR['uusim']} rühm „{kv._lyhi(suurim)}“: **{kv._tuh(suurim['d'])}** hõivatut ¦ "
+            f"{AV['teine']}. Vabu ametikohti on {_arvt(D.v_n)}, {_vahem(D.v_muut)} ({D.v_kv}). ¶ "
+            f'Statistikaamet, tabelid [TT2109]({kv.TT2109_URL}) ja [PAV011]({PAV_URL})')
+    # Kadri 9.12.2026 (pealkirjade läbivaatus): peamine leid (e-residendid) on pealkirjas. Kumbki rida võrdleb ainult iseennast
+    # aasta varasemaga; kahte allikat ei liideta ega jagata, sest need loevad ettevõtteid eri moodi.
+    if ER["n"] != len(E["kv"]) or str(er_uus["a"]) != str(E["q_aasta"]):
+        raise AndmeViga("Oma ettevõtte h1: registreerimiste ja e-residentide rida ei ole samast perioodist")
+    er_kasv = (er_uus["eres"] - er_eel["eres"]) / er_eel["eres"] * 100
+    if er_kasv <= kasv:
+        raise AndmeViga("Oma ettevõtte h1 ütleb, et e-residentide ettevõtteid lisandus kiiremini; andmed seda enam ei näita")
+    alam_h1(vaade, F_OMA, f"Ettevõtteid registreeriti **{pr(kasv)}% rohkem**, e-residentide ettevõtteid {pr(er_kasv, 0)}% rohkem ¦ "
+            f"{E['q_aasta']}. aasta {kv_sona} võrreldes aasta varasemaga; need on kaks eri allikat, mida omavahel ei liideta. ¶ "
+            f'[Statistikaamet, tabel ER033]({T["er033"]["url"]}); '
+            f'[e-residentsuse programmi andmelaud]({eresidendid.lae()["url"]})')
 
     return jaga(A, vaade, "", [], [
         ("ei-naita", [("ei-naita", "Mida ei näita")], sec_ei),

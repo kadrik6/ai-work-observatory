@@ -192,6 +192,7 @@ def _ploki_lopp(sisu, i):
 
 
 JAGA = " ¦ "
+ALLIKAS = " ¶ "  # h1 detaili lõpus: „pealkiri ¦ lause ¶ allikas“ (Kadri 9.12.2026: pealkiri, lause ja allikas igal lehel samas kohas)
 
 
 def _lause(t):
@@ -211,15 +212,18 @@ def lyhenda_pealkirjad(sisu):
     """
     def h1(m):
         pais, lyhike, lisa, lopp, lead_ava, lead = m.groups()
+        lisa, _, allikas = lisa.partition(ALLIKAS)
+        allikas = f'\n    <p class="allikas pea-allikas">Allikas: {allikas.strip().rstrip(".")}.</p>' if allikas.strip() else ""
         if lead_ava:
-            return f"{pais}{lyhike}{lopp}{lead_ava}{_lause(lisa)} {lead}</p>"
-        return f'{pais}{lyhike}{lopp}\n    <p class="lead">{_lause(lisa)}</p>'
+            return f"{pais}{lyhike}{lopp}{lead_ava}{_lause(lisa)} {lead}</p>{allikas}"
+        return f'{pais}{lyhike}{lopp}\n    <p class="lead">{_lause(lisa)}</p>{allikas}'
     sisu = re.sub(r'(<h1[^>]*>)(.*?)' + re.escape(JAGA) + r'(.*?)(</h1>)(?:(\s*<p class="lead">)(.*?)</p>)?', h1, sisu, flags=re.S)
     sisu = re.sub(r'(<h2[^>]*>)(.*?)' + re.escape(JAGA) + r'(.*?)(</h2>)',
                   lambda m: f'{m.group(1)}{m.group(2)}{m.group(4)}<p class="h-lisa">{_lause(m.group(3))}</p>', sisu, flags=re.S)
-    if JAGA.strip() in sisu:
-        i = sisu.index(JAGA.strip())
-        raise ValueError("Pealkirja eraldaja „¦“ jäi lehele: " + sisu[max(0, i - 80):i + 80])
+    for margis in (JAGA.strip(), ALLIKAS.strip()):
+        if margis in sisu:
+            i = sisu.index(margis)
+            raise ValueError(f"Pealkirja eraldaja „{margis}“ jäi lehele: " + sisu[max(0, i - 80):i + 80])
     return sisu
 
 
@@ -243,7 +247,7 @@ def leht(A, vaated, vaade, sisu, title, fail=None):
         k = _ploki_lopp(sisu, m.start())
         sisu = sisu[:k] + _lehel(lehel, "lehel-rida") + sisu[k:]
     elif sakid:
-        lead = re.search(r'<p class="lead">.*?</p>', sisu, re.S)
+        lead = re.search(r'<p class="lead">.*?</p>(?:\s*<p class="allikas pea-allikas">.*?</p>)?', sisu, re.S)
         k = lead.end() if lead else sisu.index("</h1>") + 5
         sisu = sisu[:k] + sakid + sisu[k:]
     avaleht = next(v for v in vaated if v["id"] == "avaleht")

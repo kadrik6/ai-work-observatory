@@ -107,8 +107,7 @@
         {
           "fail": "mudelid.html",
           "nimi": "Mudelid",
-          "h1": "Mudelite võimekus",
-          "lead": "Kaks avalikku testi näitavad, kui kiiresti tehisaru mudelid paranevad. Mõlemad mõõdavad, mida mudel katses suudab, mitte seda, mida see töökohal muudab.",
+          "h1": "Mudelite võimekus (pealkiri arvutatakse andmetest: sait/mudelid.py h1)",
           "jaotised": [
             "mudelid"
           ]
@@ -236,7 +235,7 @@
       "kusimused": "K6, K7",
       "olek": "valmis",
       "kusimus": "Milliseid töid tehisaru mõjutab ja mida tõendid tegelikult ütlevad?",
-      "h1": "**Tehisaru muudab Eestis juba tööd**: pool hõivatutest (49,2%) kasutab seda ¦ See on tööalane kasutus 2026. aastal; aasta varem oli 33,1%; Statistikaamet võrdleb aastaid ise. Eesti statistika ei näita veel, mitu koondamist on tehisaru põhjustanud.",
+      "h1": "Tehisaru muudab juba tööd (pealkiri arvutatakse andmetest: sait/lehed_teemad.py too_h1)",
       "osad": "Tööturg (tahvel Eesti küsimustega, koondamised ja palkamine, hõive avatuse astme järgi; üksikasjad kokkupandult: kus on tõendeid, töötus, uuringud mujal ja Eestis, avatud ametid); Minu amet; Arendajad ja IT (agendid, tööriistad, Eesti IT-kuulutused); Kirjandus (publikatsioonide kataloog). Vabad ametikohad, tööpakkumised, katsed ja alustajad on lehel „Kus on võimalus?“.",
       "alamlehed": [
         {
@@ -253,7 +252,6 @@
         {
           "fail": "too-minu-amet.html",
           "nimi": "Minu amet",
-          "lead": "Kirjuta allpool oma ameti nimi: näed ILO hinnangut, töötajate arvu, ametirühma hõive muutust ja koondajaid.",
           "jaotised": [
             "ma-vali",
             "ma-ryhmad",
@@ -263,7 +261,6 @@
         {
           "fail": "too-toovahendid.html",
           "nimi": "Arendajad ja IT",
-          "lead": "Leht näitab, mis IT-arendajate töövahendites kasvab ja mis taandub: agendid, tehisaru vestlusaknad ja koodiredaktorid. Kes töötab IT-s, otsib uut tööd või õpib ümber, näeb siit, milliseid tööriistu tööl päriselt kasutatakse.",
           "jaotised": [
             "tv-tahvel",
             "tv-kuulutused",
