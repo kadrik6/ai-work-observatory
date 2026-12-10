@@ -251,5 +251,37 @@
 "leid": "Tööandjad ootavad, et aastaks 2032 tekib 217 mln ja kaob 128 mln töökohta, neto +89 mln. Tehisaru on suurim nii loomise kui ka kadumise põhjus, aga selle neto mõju on väike (+0,4 mln). Kõige rohkem kahanevad kontoriametid, sh assistendid ja laoarvestajad. Tegu on suurte tööandjate ootustega, mitte mõõdetud muutusega.",
 "lisatud": "2026-12-03",
 "seire_kinnitatud": "2026-12-03"
+},
+{
+"id": "ecbrb2026",
+"autorid": "Ana Maria Borlescu, Dimitris Georgarakos, Geoff Kenny, Justus Meyer, Trixi Pairan",
+"aasta": 2026,
+"pealkiri": "AI at work: perceived productivity gains and expectations in the euro area",
+"kanal": "EKP Research Bulletin nr 150",
+"retsenseeritud": false,
+"url": "https://www.ecb.europa.eu/press/research-publications/resbull/2026/html/ecb.rb261209~c609eaa618.en.html",
+"avaldatud": "2026-12-09",
+"meetod": "kusitlus",
+"kus": "euroala",
+"valim": "EKP tarbijate ootuste uuring (CES), 18–64-aastased töötajad, rahvastikuga kaalutud; juuni, augusti ja septembri 2026 ringid, septembris juhuslik stsenaariumikatse",
+"leid": "Tööl tehisaru kasutajatest 56% ütleb, et teeb rohkem tööd, ja 47%, et kvaliteetsemat; ligi pooled kasu ei näe, peamiselt tulemuse kontrollimise aja tõttu. Kui tehisaru teeks 30% või 50% ülesannetest, ootas 10% stsenaariumiga võrreldes umbes 4 ja 8 protsendipunkti rohkem töötajaid oma tootlikkuse langust. Ligi kolmandik ootab, et tehisaru langetab viie aasta jooksul palku nende sektoris. Kõik on töötajate enda hinnangud ja ootused.",
+"lisatud": "2026-12-10",
+"seire_kinnitatud": "2026-12-10"
+},
+{
+"id": "ramanizhang2026",
+"autorid": "Arjun Ramani, Whitney Zhang",
+"aasta": 2026,
+"pealkiri": "Adversarial Hiring",
+"kanal": "MIT töövihik (doktoritöö turupaber)",
+"retsenseeritud": false,
+"url": "https://arjunramani.com/research.html",
+"avaldatud": "2026-12-07",
+"meetod": "kirjeldav",
+"kus": "USA",
+"valim": "värbamisprotsesside paneel ligi 10 000 firmalt (12% USA tööhõivest), seotud värbamistulemustega",
+"leid": "Tehisaruga kirjutatud CV-d muutuvad sarnaseks ja tööandjal on kandidaate raskem eristada. Ametites, kus on vähe tehisarukindlaid signaale, toetuvad firmad rohkem kogemusele, soovitustele ja värbajatele ning palkavad vähem algtaseme töötajaid. Autorite hinnangul selgitab see umbes veerandi algtaseme värbamise suhtelisest aeglustumisest alates 2022. aastast. Töövihik on eelretsenseerimata.",
+"lisatud": "2026-12-10",
+"seire_kinnitatud": "2026-12-10"
 }
 ]

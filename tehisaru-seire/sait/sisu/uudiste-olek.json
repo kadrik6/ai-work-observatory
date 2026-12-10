@@ -1,25 +1,25 @@
 {
- "viimane_kontroll": "2026-12-09T18:05:00+02:00",
+ "viimane_kontroll": "2026-12-10T07:50:00+02:00",
  "allikad": [
   {
    "nimi": "ERR uudised (RSS)",
    "ok": true,
-   "markus": "9.12 hommik: uusi asjakohaseid lugusid pole (8.12 õhtused andmekeskuste arvamused juba lisatud); 9.12 õhtu: uut asjakohast pole"
+   "markus": "10.12 hommik: uusi asjakohaseid lugusid pole"
   },
   {
    "nimi": "ERR News (RSS)",
    "ok": true,
-   "markus": "9.12 hommik: uusi asjakohaseid lugusid pole; 9.12 õhtu: uut asjakohast pole"
+   "markus": "10.12 hommik: uusi asjakohaseid lugusid pole"
   },
   {
    "nimi": "Uudisteotsing (Eesti)",
    "ok": true,
-   "markus": "9.12: Delfi kollektiivsete koondamiste kasv (suur), CWT Estonia lõpetab tegevuse, Äripäeva tehisaru ja töö lugude sari (Sutter, Arenguseire stressitest, 5 inimese lood), Tallinna tehisaru korruptsiooniennetuses, loomaaia jätkulugu; õhtu: CWT ja loomaaia jätkulood"
+   "markus": "10.12: kvantkindluse 170 süsteemi (Geenius), Heiti Meringi arvamus tehisaru maksustamisest (Delfi); uut koondamist pole"
   },
   {
    "nimi": "Uudisteotsing (maailm)",
    "ok": true,
-   "markus": "9.12: Yahoo koondab alla 9% (AI-agentidega arendus), Canva jätkulugu, AHRI Austraalia tööandjate uuring; 12.53 Spotify 400; õhtu: UWV Hollandi uuring (suur), California SB 951 jätkulugu"
+   "markus": "10.12: EL-i Quality Jobs Act'i leke (suur), ECB töötajate ootuste uuring, MIT värbamise töövihik"
   },
   {
    "nimi": "Challenger kuuaruanne",
@@ -29,22 +29,22 @@
   {
    "nimi": "Arenguseire Keskus (RSS)",
    "ok": true,
-   "markus": "9.12 õhtu: blogi tulevikukindlast maksusüsteemist (tehisaru ja maksubaas) lisatud"
+   "markus": "10.12: uut postitust pole (viimane 9.12)"
   },
   {
    "nimi": "Eesti.ai uudised",
    "ok": true,
-   "markus": "9.12: uut uudist pole (viimane 27.11)"
+   "markus": "10.12: uut uudist pole (viimane 27.11)"
   },
   {
    "nimi": "Statistikaamet uudised",
    "ok": true,
-   "markus": "9.12: uut asjakohast uudist pole"
+   "markus": "10.12: uut asjakohast uudist pole"
   },
   {
    "nimi": "Riigi otsingud (site: ja uudised)",
    "ok": true,
-   "markus": "9.12: site:-otsing andis ainult Riigikantselei Arunädala inglisekeelse teate (juba olemas); uut riigi otsust ega tähtaega pole; KONTROLL 4/7; õhtu: AI Week ingliskeelne teade (sisu juba olemas 27.11), uut otsust pole"
+   "markus": "10.12: valitsuse 10.12 istung (EHIS ja IT keskne hankimine RIA-le 1.1.2027, IKT konsolideerimine); KONTROLL 5/7"
   },
   {
    "nimi": "OECD uudised (otsing)",
