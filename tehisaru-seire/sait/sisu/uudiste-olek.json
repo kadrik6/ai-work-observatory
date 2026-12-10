@@ -1,25 +1,25 @@
 {
- "viimane_kontroll": "2026-12-10T07:50:00+02:00",
+ "viimane_kontroll": "2026-12-10T13:05:00+02:00",
  "allikad": [
   {
    "nimi": "ERR uudised (RSS)",
    "ok": true,
-   "markus": "10.12 hommik: uusi asjakohaseid lugusid pole"
+   "markus": "10.12 hommik: uusi asjakohaseid lugusid pole; 12.53: loomaaia jätkulugu"
   },
   {
    "nimi": "ERR News (RSS)",
    "ok": true,
-   "markus": "10.12 hommik: uusi asjakohaseid lugusid pole"
+   "markus": "10.12 hommik: uusi asjakohaseid lugusid pole; 12.53: RSS tühi (empty_content)"
   },
   {
    "nimi": "Uudisteotsing (Eesti)",
    "ok": true,
-   "markus": "10.12: kvantkindluse 170 süsteemi (Geenius), Heiti Meringi arvamus tehisaru maksustamisest (Delfi); uut koondamist pole"
+   "markus": "10.12: kvantkindluse 170 süsteemi (Geenius), Heiti Meringi arvamus tehisaru maksustamisest (Delfi); uut koondamist pole; 12.53: OSKA IKT seirearuanne (suur), valitsuse kabinet (tehisaru ja krüptograafia, tööjõupuuduse määrused)"
   },
   {
    "nimi": "Uudisteotsing (maailm)",
    "ok": true,
-   "markus": "10.12: EL-i Quality Jobs Act'i leke (suur), ECB töötajate ootuste uuring, MIT värbamise töövihik"
+   "markus": "10.12: EL-i Quality Jobs Act'i leke (suur), ECB töötajate ootuste uuring, MIT värbamise töövihik; 12.53: Tech Mahindra 40–60% siht"
   },
   {
    "nimi": "Challenger kuuaruanne",
