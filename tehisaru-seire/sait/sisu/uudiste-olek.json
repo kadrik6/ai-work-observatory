@@ -1,25 +1,25 @@
 {
- "viimane_kontroll": "2026-12-10T18:10:00+02:00",
+ "viimane_kontroll": "2026-12-11T07:45:00+02:00",
  "allikad": [
   {
    "nimi": "ERR uudised (RSS)",
    "ok": true,
-   "markus": "10.12 hommik: uusi asjakohaseid lugusid pole; 12.53: loomaaia jätkulugu; õhtu: Time aasta inimene Amodei, loomaaia jätkulugu (juba olemas)"
+   "markus": "11.12 hommik: välistööjõu piirarv (riik)"
   },
   {
    "nimi": "ERR News (RSS)",
    "ok": true,
-   "markus": "10.12 hommik: uusi asjakohaseid lugusid pole; 12.53: RSS tühi (empty_content); õhtu: RSS avanes, uut asjakohast pole"
+   "markus": "11.12 hommik: uut asjakohast pole"
   },
   {
    "nimi": "Uudisteotsing (Eesti)",
    "ok": true,
-   "markus": "10.12: kvantkindluse 170 süsteemi (Geenius), Heiti Meringi arvamus tehisaru maksustamisest (Delfi); uut koondamist pole; 12.53: OSKA IKT seirearuanne (suur), valitsuse kabinet (tehisaru ja krüptograafia, tööjõupuuduse määrused); õhtu: tehisaru ja elliptkõvera krüptograafia (Postimees/NYT)"
+   "markus": "11.12: uut Eesti koondamist pole; välistööjõu piirarv"
   },
   {
    "nimi": "Uudisteotsing (maailm)",
    "ok": true,
-   "markus": "10.12: EL-i Quality Jobs Act'i leke (suur), ECB töötajate ootuste uuring, MIT värbamise töövihik; 12.53: Tech Mahindra 40–60% siht; õhtu: Implan 11 mld dollarit (CNBC)"
+   "markus": "11.12: Utah' tööhõiveameti tehisaru andmelaud, Euroopa Komisjoni AI Continent aruanded"
   },
   {
    "nimi": "Challenger kuuaruanne",
@@ -29,22 +29,22 @@
   {
    "nimi": "Arenguseire Keskus (RSS)",
    "ok": true,
-   "markus": "10.12: uut postitust pole (viimane 9.12); 10.12 õhtu: uut postitust pole"
+   "markus": "11.12: uut postitust pole (viimane 9.12)"
   },
   {
    "nimi": "Eesti.ai uudised",
    "ok": true,
-   "markus": "10.12: uut uudist pole (viimane 27.11)"
+   "markus": "11.12: uut uudist pole (viimane 27.11)"
   },
   {
    "nimi": "Statistikaamet uudised",
    "ok": true,
-   "markus": "10.12: uut asjakohast uudist pole"
+   "markus": "11.12: uut asjakohast uudist pole"
   },
   {
    "nimi": "Riigi otsingud (site: ja uudised)",
    "ok": true,
-   "markus": "10.12: valitsuse 10.12 istung (EHIS ja IT keskne hankimine RIA-le 1.1.2027, IKT konsolideerimine); KONTROLL 5/7; õhtu: site:valitsus.ee andis ainult juba lisatud kabineti päevakorra"
+   "markus": "11.12: justdigi (korruptsiooniennetus, juba olemas), Riigikantselei AI Week (olemas), uut otsust pole peale välistööjõu piirarvu; KONTROLL 5/7"
   },
   {
    "nimi": "OECD uudised (otsing)",
