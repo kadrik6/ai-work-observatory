@@ -1,65 +1,65 @@
 {
- "viimane_kontroll": "2026-12-11T07:45:00+02:00",
- "allikad": [
-  {
-   "nimi": "ERR uudised (RSS)",
-   "ok": true,
-   "markus": "11.12 hommik: välistööjõu piirarv (riik)"
-  },
-  {
-   "nimi": "ERR News (RSS)",
-   "ok": true,
-   "markus": "11.12 hommik: uut asjakohast pole"
-  },
-  {
-   "nimi": "Uudisteotsing (Eesti)",
-   "ok": true,
-   "markus": "11.12: uut Eesti koondamist pole; välistööjõu piirarv"
-  },
-  {
-   "nimi": "Uudisteotsing (maailm)",
-   "ok": true,
-   "markus": "11.12: Utah' tööhõiveameti tehisaru andmelaud, Euroopa Komisjoni AI Continent aruanded"
-  },
-  {
-   "nimi": "Challenger kuuaruanne",
-   "ok": true,
-   "markus": "3.12: novembri aruanne lisatud; järgmine jaanuari alguses"
-  },
-  {
-   "nimi": "Arenguseire Keskus (RSS)",
-   "ok": true,
-   "markus": "11.12: uut postitust pole (viimane 9.12)"
-  },
-  {
-   "nimi": "Eesti.ai uudised",
-   "ok": true,
-   "markus": "11.12: uut uudist pole (viimane 27.11)"
-  },
-  {
-   "nimi": "Statistikaamet uudised",
-   "ok": true,
-   "markus": "11.12: uut asjakohast uudist pole"
-  },
-  {
-   "nimi": "Riigi otsingud (site: ja uudised)",
-   "ok": true,
-   "markus": "11.12: justdigi (korruptsiooniennetus, juba olemas), Riigikantselei AI Week (olemas), uut otsust pole peale välistööjõu piirarvu; KONTROLL 5/7"
-  },
-  {
-   "nimi": "OECD uudised (otsing)",
-   "ok": true,
-   "markus": "9.12: uut OECD teadet pole (OECD küsitluse ümberjutustused, juba olemas)"
-  },
-  {
-   "nimi": "Riikide strateegiad",
-   "ok": true,
-   "markus": "21.11: ei kontrollitud"
-  },
-  {
-   "nimi": "DataCite 10.58009 (TÜ repositoorium)",
-   "ok": true,
-   "markus": "14.11: uut DOI-d pole; 15.11 ei kontrollitud"
-  }
- ]
+  "viimane_kontroll": "2026-12-11T12:55:00+02:00",
+  "allikad": [
+    {
+      "nimi": "ERR uudised (RSS)",
+      "ok": true,
+      "markus": "11.12 hommik: välistööjõu piirarv (riik)"
+    },
+    {
+      "nimi": "ERR News (RSS)",
+      "ok": true,
+      "markus": "11.12 hommik: uut asjakohast pole"
+    },
+    {
+      "nimi": "Uudisteotsing (Eesti)",
+      "ok": true,
+      "markus": "11.12: uut Eesti koondamist pole; välistööjõu piirarv"
+    },
+    {
+      "nimi": "Uudisteotsing (maailm)",
+      "ok": true,
+      "markus": "11.12: Utah' tööhõiveameti tehisaru andmelaud, Euroopa Komisjoni AI Continent aruanded"
+    },
+    {
+      "nimi": "Challenger kuuaruanne",
+      "ok": true,
+      "markus": "3.12: novembri aruanne lisatud; järgmine jaanuari alguses"
+    },
+    {
+      "nimi": "Arenguseire Keskus (RSS)",
+      "ok": true,
+      "markus": "11.12: uut postitust pole (viimane 9.12)"
+    },
+    {
+      "nimi": "Eesti.ai uudised",
+      "ok": true,
+      "markus": "11.12: uut uudist pole (viimane 27.11)"
+    },
+    {
+      "nimi": "Statistikaamet uudised",
+      "ok": true,
+      "markus": "11.12: uut asjakohast uudist pole"
+    },
+    {
+      "nimi": "Riigi otsingud (site: ja uudised)",
+      "ok": true,
+      "markus": "11.12: justdigi (korruptsiooniennetus, juba olemas), Riigikantselei AI Week (olemas), uut otsust pole peale välistööjõu piirarvu; KONTROLL 5/7"
+    },
+    {
+      "nimi": "OECD uudised (otsing)",
+      "ok": true,
+      "markus": "9.12: uut OECD teadet pole (OECD küsitluse ümberjutustused, juba olemas)"
+    },
+    {
+      "nimi": "Riikide strateegiad",
+      "ok": true,
+      "markus": "21.11: ei kontrollitud"
+    },
+    {
+      "nimi": "DataCite 10.58009 (TÜ repositoorium)",
+      "ok": true,
+      "markus": "14.11: uut DOI-d pole; 15.11 ei kontrollitud"
+    }
+  ]
 }
