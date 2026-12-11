@@ -1,6 +1,69 @@
 {
  "kandidaadid": [
   {
+   "id": "VVPrn8u15Pc",
+   "allikas": "ilo",
+   "pealkiri": "El mundo del trabajo cambia en América Latina y el Caribe: ¿Qué nos dicen realmente los datos?",
+   "avaldatud": "2026-12-11",
+   "url": "https://www.youtube.com/watch?v=VVPrn8u15Pc",
+   "leitud": "2026-12-11",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "gJj_fFKvJJ0",
+   "allikas": "ilo",
+   "pealkiri": "Inteligencia estratégica. Organizaciones empresariales en la era de la IA.",
+   "avaldatud": "2026-12-11",
+   "url": "https://www.youtube.com/watch?v=gJj_fFKvJJ0",
+   "leitud": "2026-12-11",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "dw6pcjb80YE",
+   "allikas": "ilo",
+   "pealkiri": "ILO PROSPECTS 2026: A year of progress, partnerships and opportunities",
+   "avaldatud": "2026-12-11",
+   "url": "https://www.youtube.com/watch?v=dw6pcjb80YE",
+   "leitud": "2026-12-11",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "iJ9mFAOJZ_A",
+   "allikas": "ilo",
+   "pealkiri": "How quality silage is opening markets for smallholder farmers",
+   "avaldatud": "2026-12-11",
+   "url": "https://www.youtube.com/watch?v=iJ9mFAOJZ_A",
+   "leitud": "2026-12-11",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "_GyHSaXnick",
+   "allikas": "ilo",
+   "pealkiri": "Preparing for drought: Saoyo's journey in livestock and fodder farming",
+   "avaldatud": "2026-12-11",
+   "url": "https://www.youtube.com/watch?v=_GyHSaXnick",
+   "leitud": "2026-12-11",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "IERjMDhb3OE",
+   "allikas": "ilo",
+   "pealkiri": "Building a silage business: Damaris's journey in Narok",
+   "avaldatud": "2026-12-11",
+   "url": "https://www.youtube.com/watch?v=IERjMDhb3OE",
+   "leitud": "2026-12-11",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44462",
+   "allikas": "uttv",
+   "pealkiri": "Physicumi seminar: dr Dilson Juan &bdquo;Materjalide optiliste omaduste arvutamine kõrge täpsusega: Bethe-Salpeter&rsquo;i võrrand&ldquo;",
+   "avaldatud": "2026-12-10",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44462",
+   "leitud": "2026-12-11",
+   "olek": "teemaväline"
+  },
+  {
    "id": "X0WVbSZhI50",
    "allikas": "oecd",
    "pealkiri": "When global trade hits home: Lessons from Quebec, Canada",
@@ -3964,76 +4027,6 @@
    "olek": "vana"
   },
   {
-   "id": "lex-fridman-eugenia-kuyda",
-   "allikas": "lex-fridman",
-   "pealkiri": "#121 – Eugenia Kuyda: Friendship with an AI Companion",
-   "avaldatud": "2020-09-05",
-   "url": "https://lexfridman.com/eugenia-kuyda/",
-   "tekst_url": "https://lexfridman.com/eugenia-kuyda/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-lex-solo-neuralink",
-   "allikas": "lex-fridman",
-   "pealkiri": "Lex Solo #2 – The Future of Neuralink",
-   "avaldatud": "2020-09-01",
-   "url": "https://lexfridman.com/lex-solo-neuralink/",
-   "tekst_url": "https://lexfridman.com/lex-solo-neuralink/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-francois-chollet-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#120 – François Chollet: Measures of Intelligence",
-   "avaldatud": "2020-08-31",
-   "url": "https://lexfridman.com/francois-chollet-2/",
-   "tekst_url": "https://lexfridman.com/francois-chollet-2/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-david-eagleman",
-   "allikas": "lex-fridman",
-   "pealkiri": "#119 – David Eagleman: Neuroplasticity and the Livewired Brain",
-   "avaldatud": "2020-08-26",
-   "url": "https://lexfridman.com/david-eagleman/",
-   "tekst_url": "https://lexfridman.com/david-eagleman/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-grant-sanderson-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#118 – Grant Sanderson: Math, Manim, Neural Networks & Teaching with 3Blue1Brown",
-   "avaldatud": "2020-08-23",
-   "url": "https://lexfridman.com/grant-sanderson-2/",
-   "tekst_url": "https://lexfridman.com/grant-sanderson-2/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-sheldon-solomon",
-   "allikas": "lex-fridman",
-   "pealkiri": "#117 – Sheldon Solomon: Death and Meaning",
-   "avaldatud": "2020-08-20",
-   "url": "https://lexfridman.com/sheldon-solomon/",
-   "tekst_url": "https://lexfridman.com/sheldon-solomon/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-sara-seager",
-   "allikas": "lex-fridman",
-   "pealkiri": "#116 – Sara Seager: Search for Planets and Life Outside Our Solar System",
-   "avaldatud": "2020-08-16",
-   "url": "https://lexfridman.com/sara-seager/",
-   "tekst_url": "https://lexfridman.com/sara-seager/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
    "id": "mindscape-ama-december-2026",
    "allikas": "mindscape",
    "pealkiri": "AMA | December 2026",
@@ -5007,10 +5000,10 @@
   "oecd-ai": "UCl4praikeBNNxiSVpAvxwkA",
   "ilo": "UCrlcu5KChYyHwXlIeD7oLUg",
   "stanford-hai": "UChugFTK0KyrES9terTid8vA",
-  "uttv": 44442,
+  "uttv": 44462,
   "tds": "UC9ptGynkOPe3vFRW6otoI3g"
  },
- "uuendatud": "2026-12-10",
+ "uuendatud": "2026-12-11",
  "vead": [],
  "nahtud_vanad": [
   "-1xJ1vQXH6M",
