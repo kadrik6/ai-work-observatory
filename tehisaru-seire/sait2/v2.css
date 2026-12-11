@@ -1,0 +1,146 @@
+/* Prototüübi stiil. Värvid, kiri ja vahed tulevad failist tokenid.css (sama mis praegusel saidil); siin on ainult
+   paigutus ja komponendid. Üks fookusvärv vaate kohta (--signal). */
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--fs-body)/1.6 var(--font-sans); }
+a { color: var(--signal); text-underline-offset: 2px; }
+a:hover { color: var(--signal-strong); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
+@media (max-width: 700px) { .wrap { padding: 0 16px; } }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 8px; background: var(--bg); padding: 8px; z-index: 9; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+/* Prototüübi märge */
+.proto { background: var(--page); border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+.proto p { margin: 0; padding: 6px 0; }
+
+/* Päis: kaubamärk, viis küsimust, abilingid */
+.top { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 5; }
+.top .wrap { display: flex; align-items: center; gap: 20px; min-height: 56px; }
+.mark { font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.mark[aria-current] { color: var(--signal); }
+.kys-nav { flex: 1; min-width: 0; }
+.kys-nav ul, .abi-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+.kys-nav a, .abi-nav a { display: block; padding: 6px 10px; border-radius: var(--radius-btn); color: var(--ink-2);
+  text-decoration: none; font-size: 15px; white-space: nowrap; }
+.kys-nav a:hover, .abi-nav a:hover { color: var(--ink); background: var(--page); }
+.kys-nav a[aria-current], .abi-nav a[aria-current] { color: var(--ink); background: var(--signal-soft); font-weight: 600; }
+.abi-nav a { font-size: 14px; color: var(--ink-3); }
+@media (max-width: 1000px) {
+  .top .wrap { flex-wrap: wrap; gap: 0 12px; padding-top: 6px; }
+  .kys-nav { order: 3; flex-basis: 100%; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 6px; }
+  .kys-nav a { padding: 10px 10px; }
+  .abi-nav { margin-left: auto; }
+}
+
+/* Lehe pea: vastus, kuni kaks lauset, üks allikarida */
+.pea { padding: 36px 0 8px; max-width: 860px; }
+.pea .kys { margin: 0 0 6px; color: var(--ink-2); font-size: 17px; }
+h1 { font: var(--h-w) var(--fs-h1)/1.15 var(--font-display); letter-spacing: -0.01em; margin: 0 0 14px; }
+h1 b, h2 b { font-weight: var(--h-b); color: var(--signal); }
+.lead { font-size: 19px; color: var(--ink-2); margin: 0 0 10px; max-width: 760px; }
+.allikas { font-size: 14px; color: var(--ink-3); margin: 6px 0 0; }
+.allikas a { color: var(--ink-2); }
+
+/* Uus viimase 30 päeva jooksul */
+.uus { margin: 28px 0 8px; border-top: 1px solid var(--line); padding-top: 18px; }
+.uus h2 { font-size: 17px; font-weight: 600; margin: 0 0 8px; }
+.uus ul { list-style: none; margin: 0; padding: 0; }
+.uus li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.uus time { color: var(--ink-3); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+.uus .katvus { margin: 10px 0 0; font-size: 15px; color: var(--ink-2); }
+.silt { display: inline-block; font-size: 12px; line-height: 1.5; padding: 0 6px; border: 1px solid var(--line-2);
+  border-radius: var(--radius-btn); color: var(--ink-2); margin-left: 6px; vertical-align: 1px; white-space: nowrap; }
+.silt.otsus { border-color: var(--signal); color: var(--signal); }
+@media (max-width: 560px) { .uus li { grid-template-columns: 1fr; gap: 0; } }
+
+/* Jaotis: alamküsimus ja vastus, siis tõend */
+.jaotis { margin: 48px 0 0; padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+.jaotis > h2 { font: var(--h-w) var(--fs-h2)/1.25 var(--font-display); margin: 0 0 6px; max-width: 860px; }
+.jaotis > h2 .q { display: block; font-size: 16px; font-weight: 500; color: var(--ink-2); margin-bottom: 4px; font-family: var(--font-sans); }
+.jaotis > .vastus { font-size: 17px; color: var(--ink-2); max-width: 760px; margin: 0 0 20px; }
+.kaks { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; align-items: start; }
+@media (max-width: 900px) { .kaks { grid-template-columns: 1fr; gap: 20px; } }
+figure { margin: 0; }
+figcaption .gt { display: block; font-weight: 600; font-size: 16px; }
+figcaption .gs { display: block; font-size: 14px; color: var(--ink-2); margin-bottom: 14px; }
+.ei { font-size: 15px; color: var(--ink-2); border-left: 2px solid var(--line-2); padding: 2px 0 2px 12px; margin: 16px 0 0; }
+.ei b { color: var(--ink); font-weight: 600; }
+details { margin: 18px 0 0; border-top: 1px solid var(--line); }
+details > summary { cursor: pointer; padding: 10px 0; color: var(--ink-2); font-size: 15px; }
+details > summary:hover { color: var(--ink); }
+details[open] > summary { color: var(--ink); }
+
+/* Number: kodus suur, mujal viide */
+.nr { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.nr + .nr { margin-top: 12px; }
+.nr .arv { font: var(--h-b) 34px/1.1 var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.nr.f .arv { color: var(--signal); }
+.nr .mis { margin: 4px 0 0; font-size: 15px; }
+.nr .per { margin: 2px 0 0; font-size: 14px; color: var(--ink-2); }
+.nr .mrk { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
+.nr .all { margin: 8px 0 0; font-size: 13.6px; color: var(--ink-3); }
+.nr .all a { color: var(--ink-2); }
+.liik { font-size: 12px; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: var(--radius-btn); padding: 0 6px; margin-left: 4px; white-space: nowrap; }
+.liik.loendus, .liik.hinnang { border-style: dashed; }
+.viide { font-size: 15px; color: var(--ink-2); }
+
+/* Vaidlus: arvamused lahku, vastus Eesti andmetest */
+.vaidlus { margin: 18px 0 0; padding: 12px 16px; background: var(--page); border-radius: var(--radius); font-size: 15px; }
+.vaidlus p { margin: 0 0 6px; }
+.vaidlus p:last-child { margin: 0; }
+.vaidlus .m { font-size: 12px; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: var(--radius-btn); padding: 0 6px; margin-right: 6px; }
+
+/* Tulbad */
+.v2-ribad { display: grid; gap: 7px; }
+.v2-ribad .r { display: grid; grid-template-columns: minmax(110px, 38%) 1fr 58px; gap: 10px; align-items: center; font-size: 15px; }
+.v2-ribad .s small { display: block; color: var(--ink-3); font-size: 13px; line-height: 1.3; }
+.v2-ribad .rada { position: relative; height: 16px; background: var(--page); border-radius: 2px; }
+.v2-ribad .t { position: absolute; left: 0; top: 0; bottom: 0; background: var(--mark); border-radius: 2px; }
+.v2-ribad .r.f .t { background: var(--signal); }
+.v2-ribad .r.f .s, .v2-ribad .r.f .v { font-weight: 600; }
+.v2-ribad .v { text-align: right; font-variant-numeric: tabular-nums; }
+.v2-muutus .rada { background: transparent; border-bottom: 1px solid var(--line); }
+.v2-muutus .null { position: absolute; top: -3px; bottom: -3px; border-left: 1px solid var(--ink-3); }
+@media (max-width: 560px) { .v2-ribad .r { grid-template-columns: 1fr 52px; } .v2-ribad .rada { grid-column: 1 / -1; grid-row: 2; } }
+
+.v2-joon { width: 100%; height: auto; max-height: 260px; display: block; }
+.v2-joon .j { fill: none; stroke: var(--signal); stroke-width: 2; }
+.v2-joon .alus, .v2-joon .v { stroke: var(--line); stroke-width: 1; }
+.v2-joon .p { fill: var(--mark-strong); }
+.v2-joon .p.f { fill: var(--signal); }
+.v2-joon .vt { font-size: 13px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.v2-joon .xt { font-size: 12.5px; fill: var(--ink-3); }
+
+/* Tabelid */
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); font-size: 13px; }
+td.v, th.v { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td small { display: block; color: var(--ink-3); }
+tr.f td { background: var(--signal-soft); }
+
+/* Avalehe küsimused */
+.kysimused { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin: 24px 0 0; }
+.kysimus { display: block; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); background: var(--panel); }
+.kysimus:hover { border-color: var(--signal); }
+.kysimus .q { display: block; font-weight: 600; font-size: 18px; color: var(--signal); }
+.kysimus .a { display: block; margin-top: 6px; font-size: 16px; }
+.kysimus .s { display: block; margin-top: 8px; font-size: 13.6px; color: var(--ink-3); }
+
+/* Loendid */
+.loend { list-style: none; margin: 0; padding: 0; }
+.loend li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.loend li small { display: block; color: var(--ink-3); font-size: 13.6px; }
+.tahtajad li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+.tahtajad li.moodas { color: var(--ink-2); }
+.tahtajad li.jargmine { font-weight: 600; }
+.tahtajad time { font-variant-numeric: tabular-nums; }
+
+/* Jalus */
+.jalus { margin-top: 72px; border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--ink-2); }
+.jalus p { margin: 0 0 6px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

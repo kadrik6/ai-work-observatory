@@ -1,0 +1,117 @@
+"""Uue ülesehituse prototüüp (sait2): ehitus ja andmete vundamendi reeglid.
+
+Prototüüp ei muuda praegust saiti. Need testid kontrollivad, et iga suur number elab ühes kohas,
+lingid viivad olemas olevale lehele, pealkirjad on lühikesed ja lehtedel pole autori nime.
+"""
+import datetime
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+JUUR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(JUUR / "sait"))
+sys.path.insert(0, str(JUUR / "sait2"))
+
+import andmekiht  # noqa: E402
+import ehita2  # noqa: E402
+import register  # noqa: E402
+
+TANA = datetime.date(2026, 12, 11)
+
+
+@pytest.fixture(scope="module")
+def ehitatud(tmp_path_factory):
+    A = andmekiht.lae()
+    v, N = ehita2.ehita(tmp_path_factory.mktemp("sait2"), tana=TANA, A=A)
+    return v, N, {f.name: f.read_text(encoding="utf-8") for f in v.glob("*.html")}
+
+
+def test_kaheksa_lehte(ehitatud):
+    _, _, lehed = ehitatud
+    assert set(lehed) == {"index.html", "too.html", "kasutus.html", "suund.html", "suudab.html",
+                          "reeglid.html", "uudised.html", "numbrid.html"}
+
+
+def test_igal_lehel_uks_luhike_h1_numbriga(ehitatud):
+    _, _, lehed = ehitatud
+    for nimi, s in lehed.items():
+        h1 = re.findall(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+        assert len(h1) == 1, nimi
+        puhas = re.sub(r"<[^>]+>", "", h1[0])
+        assert len(puhas) <= 80, (nimi, puhas)
+        assert re.search(r"\d", puhas), (nimi, puhas)
+
+
+def test_suur_number_elab_uhes_kohas(ehitatud):
+    _, N, lehed = ehitatud
+    for i, n in N.items():
+        kus = [f for f, s in lehed.items() if f'data-nr="{i}"' in s]
+        assert kus == [n.kodu], (i, kus)
+
+
+def test_numbril_on_allikas_ja_kuupaev(ehitatud):
+    _, N, _ = ehitatud
+    for n in N.values():
+        assert n.url.startswith("https://") and n.allikas and n.uuendatud and n.periood
+
+
+def test_registri_kontroll_ei_lase_vigast_numbrit_labi():
+    with pytest.raises(Exception):
+        register.Nr(id="x", kodu="too.html", ankur="hoive", mis="m", tekst="1", periood="2025", vordlus="",
+                    liik="arvamus", allikas="a", url="https://a.ee", uuendatud="2026", sagedus="s")
+    with pytest.raises(Exception):
+        register.Nr(id="x", kodu="too.html", ankur="hoive", mis="m", tekst="1", periood="2025", vordlus="",
+                    liik="statistika", allikas="a", url="http://a.ee", uuendatud="2026", sagedus="s")
+
+
+def test_ehitus_kukub_kui_number_on_kahes_kohas(ehitatud, tmp_path):
+    v, N, lehed = ehitatud
+    for f, s in lehed.items():
+        (tmp_path / f).write_text(s, encoding="utf-8")
+    i = next(iter(N))
+    vale = next(f for f in lehed if f != N[i].kodu)
+    (tmp_path / vale).write_text(lehed[vale].replace("</main>", f'<div data-nr="{i}"></div></main>'), encoding="utf-8")
+    with pytest.raises(ehita2.EhitusViga):
+        ehita2.kontrolli(tmp_path, N)
+
+
+def test_sisemised_lingid_viivad_olemas_olevale_ankrule(ehitatud):
+    _, _, lehed = ehitatud
+    idd = {f: set(re.findall(r'\sid="([^"]+)"', s)) for f, s in lehed.items()}
+    for f, s in lehed.items():
+        for href in re.findall(r'href="([^"#:]*\.html)?(?:#([^"]*))?"', s):
+            leht, ankur = href[0] or f, href[1]
+            if not href[0] and not ankur:
+                continue
+            assert leht in lehed, (f, href)
+            if ankur:
+                assert ankur in idd[leht], (f, href)
+
+
+def test_autori_nime_pole(ehitatud):
+    v, _, lehed = ehitatud
+    tekstid = list(lehed.values()) + [c.read_text(encoding="utf-8") for c in v.glob("*.css")]
+    assert not any(ehita2.NIMI.search(t) for t in tekstid)
+
+
+def test_prototuup_ei_lahe_otsingusse(ehitatud):
+    _, _, lehed = ehitatud
+    assert all('name="robots" content="noindex' in s for s in lehed.values())
+
+
+def test_koondamise_pohjus_pole_tehisaru(ehitatud):
+    """Ring 8: ettevõtted ei ütle seda ausalt, seega saidil pole „tehisaru kui koondamise põhjus“."""
+    _, _, lehed = ehitatud
+    tekst = re.sub(r"<[^>]+>", " ", lehed["too.html"])
+    assert not re.search(r"koonda\w* (põhjus|põhjuseks)\w* (on |oli )?tehisaru", tekst, re.I)
+
+
+def test_pealkirjas_pole_kogutud_kirjete_arvu(ehitatud):
+    """Kadri 2.12: h1 ja h2 ei loe kokku seire enda kogutud kirjeid (uudiseid, ennustusi)."""
+    _, _, lehed = ehitatud
+    for f, s in lehed.items():
+        for h in re.findall(r"<h[12][^>]*>(.*?)</h[12]>", s, re.S):
+            puhas = re.sub(r"<[^>]+>", "", h)
+            assert not re.search(r"\d+ (uudis|ennustus|kirjet)", puhas), (f, puhas)
