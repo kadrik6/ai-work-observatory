@@ -2,7 +2,7 @@
 
 > Kui palju kulutab Eesti teadus- ja arendustegevusele protsendina SKPst võrreldes teiste riikidega?
 
-**Staatus:** ajakohane · **Allikas uuendas:** 2026-12-07 · **Kontrollitud:** 2026-12-10 · **Järgmine oodatav uuendus:** 2027-12-07
+**Staatus:** ajakohane · **Allikas uuendas:** 2026-12-07 · **Kontrollitud:** 2026-12-11 · **Järgmine oodatav uuendus:** 2027-12-07
 
 ## Number
 

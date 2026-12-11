@@ -130,54 +130,54 @@
   "andmed": "https://epoch.ai/data/eci_scores.csv",
   "litsents": "CC BY",
   "litsentsi_url": "https://creativecommons.org/licenses/by/4.0/",
-  "loetud": "2026-12-03",
+  "loetud": "2026-12-11",
   "rekordid": [
    {
     "nimi": "LLaMA-65B",
     "ilmus": "2023-02-24",
-    "eci": 101.9,
-    "alumine": 94.02,
-    "ulemine": 108.99,
+    "eci": 102.01,
+    "alumine": 93.9,
+    "ulemine": 109.1,
     "arendaja": "Meta AI"
    },
    {
     "nimi": "GPT-4 (Mar 2023)",
     "ilmus": "2023-03-14",
-    "eci": 121.63,
-    "alumine": 117.88,
-    "ulemine": 124.97,
+    "eci": 121.58,
+    "alumine": 117.85,
+    "ulemine": 124.9,
     "arendaja": "OpenAI"
    },
    {
     "nimi": "GPT-4 Turbo (Nov 2023)",
     "ilmus": "2024-01-25",
-    "eci": 124.8,
+    "eci": 124.84,
     "alumine": 121.62,
-    "ulemine": 127.83,
+    "ulemine": 127.74,
     "arendaja": "OpenAI"
    },
    {
     "nimi": "Claude 3 Opus",
     "ilmus": "2024-02-29",
-    "eci": 125.6,
-    "alumine": 122.73,
-    "ulemine": 128.19,
+    "eci": 125.69,
+    "alumine": 122.76,
+    "ulemine": 128.31,
     "arendaja": "Anthropic"
    },
    {
     "nimi": "GPT-4 Turbo (Apr 2024)",
     "ilmus": "2024-04-09",
     "eci": 125.91,
-    "alumine": 122.95,
-    "ulemine": 128.7,
+    "alumine": 122.89,
+    "ulemine": 128.53,
     "arendaja": "OpenAI"
    },
    {
     "nimi": "GPT-4o (May 2024)",
     "ilmus": "2024-05-13",
-    "eci": 128.11,
+    "eci": 128.12,
     "alumine": 125.42,
-    "ulemine": 130.67,
+    "ulemine": 130.61,
     "arendaja": "OpenAI"
    },
    {
@@ -191,41 +191,41 @@
    {
     "nimi": "o1-mini",
     "ilmus": "2024-09-12",
-    "eci": 135.27,
-    "alumine": 133.09,
-    "ulemine": 137.34,
+    "eci": 135.31,
+    "alumine": 133.14,
+    "ulemine": 137.29,
     "arendaja": "OpenAI"
    },
    {
     "nimi": "o1",
     "ilmus": "2024-12-17",
-    "eci": 141.17,
-    "alumine": 139.55,
-    "ulemine": 142.74,
+    "eci": 141.23,
+    "alumine": 139.57,
+    "ulemine": 142.81,
     "arendaja": "OpenAI"
    },
    {
     "nimi": "Gemini 2.5 Pro (Mar 2025)",
     "ilmus": "2025-03-31",
-    "eci": 143.95,
-    "alumine": 141.97,
-    "ulemine": 145.9,
+    "eci": 144.03,
+    "alumine": 142.13,
+    "ulemine": 145.99,
     "arendaja": "Google DeepMind"
    },
    {
     "nimi": "o3",
     "ilmus": "2025-04-16",
     "eci": 147.03,
-    "alumine": 145.53,
-    "ulemine": 148.52,
+    "alumine": 145.59,
+    "ulemine": 148.49,
     "arendaja": "OpenAI"
    },
    {
     "nimi": "o3-pro",
     "ilmus": "2025-06-10",
-    "eci": 147.43,
-    "alumine": 145.58,
-    "ulemine": 149.35,
+    "eci": 147.41,
+    "alumine": 145.55,
+    "ulemine": 149.26,
     "arendaja": "OpenAI"
    },
    {
@@ -239,164 +239,164 @@
    {
     "nimi": "GPT-5 Pro",
     "ilmus": "2025-10-07",
-    "eci": 151.33,
-    "alumine": 149.46,
-    "ulemine": 153.31,
+    "eci": 151.4,
+    "alumine": 149.51,
+    "ulemine": 153.42,
     "arendaja": "OpenAI"
    },
    {
     "nimi": "Gemini 3 Pro",
     "ilmus": "2025-11-18",
     "eci": 152.99,
-    "alumine": 151.36,
-    "ulemine": 154.7,
+    "alumine": 151.4,
+    "ulemine": 154.8,
     "arendaja": "Google DeepMind"
    },
    {
     "nimi": "GPT-5.2 Pro",
     "ilmus": "2025-12-11",
-    "eci": 157.33,
-    "alumine": 155.02,
-    "ulemine": 159.87,
+    "eci": 157.34,
+    "alumine": 155.13,
+    "ulemine": 159.72,
     "arendaja": "OpenAI"
    },
    {
     "nimi": "GPT-5.4 Pro",
     "ilmus": "2026-03-05",
-    "eci": 160.19,
-    "alumine": 157.76,
-    "ulemine": 162.9,
+    "eci": 160.17,
+    "alumine": 157.84,
+    "ulemine": 162.75,
     "arendaja": "OpenAI"
    },
    {
     "nimi": "GPT-5.5 Pro",
     "ilmus": "2026-04-23",
-    "eci": 162.69,
-    "alumine": 160.06,
-    "ulemine": 165.56,
+    "eci": 162.65,
+    "alumine": 160.05,
+    "ulemine": 165.63,
     "arendaja": "OpenAI"
    },
    {
     "nimi": "Claude Fable 5",
     "ilmus": "2026-06-09",
-    "eci": 163.93,
-    "alumine": 161.53,
-    "ulemine": 166.54,
+    "eci": 163.76,
+    "alumine": 161.51,
+    "ulemine": 166.37,
     "arendaja": "Anthropic"
    },
    {
     "nimi": "Claude Opus 5",
     "ilmus": "2026-07-24",
-    "eci": 164.41,
-    "alumine": 161.98,
-    "ulemine": 167.07,
+    "eci": 164.16,
+    "alumine": 161.92,
+    "ulemine": 166.81,
     "arendaja": "Anthropic"
    },
    {
     "nimi": "Claude Fable 5.1",
     "ilmus": "2026-09-01",
-    "eci": 166.71,
-    "alumine": 164.08,
-    "ulemine": 169.58,
+    "eci": 166.37,
+    "alumine": 163.97,
+    "ulemine": 169.13,
     "arendaja": "Anthropic"
    },
    {
     "nimi": "GPT-6 Astra",
     "ilmus": "2026-09-03",
-    "eci": 168.87,
-    "alumine": 166.01,
-    "ulemine": 171.94,
+    "eci": 168.5,
+    "alumine": 165.84,
+    "ulemine": 171.53,
     "arendaja": "OpenAI"
    },
    {
     "nimi": "Claude Fable 5.2",
     "ilmus": "2026-11-09",
-    "eci": 172.87,
-    "alumine": 169.46,
-    "ulemine": 176.52,
+    "eci": 172.35,
+    "alumine": 169.23,
+    "ulemine": 175.91,
     "arendaja": "Anthropic"
    }
   ],
-  "mudeleid": 264,
+  "mudeleid": 269,
   "korgeimad": [
    {
     "nimi": "Claude Fable 5.2",
     "ilmus": "2026-11-09",
-    "eci": 172.87,
-    "alumine": 169.46,
-    "ulemine": 176.52,
+    "eci": 172.35,
+    "alumine": 169.23,
+    "ulemine": 175.91,
     "arendaja": "Anthropic"
-   },
-   {
-    "nimi": "Gemini 4 Neon",
-    "ilmus": "2026-11-18",
-    "eci": 171.58,
-    "alumine": 168.27,
-    "ulemine": 175.32,
-    "arendaja": "Google DeepMind"
    },
    {
     "nimi": "GPT-6.2 Astra",
     "ilmus": "2026-11-17",
-    "eci": 171.38,
-    "alumine": 168.13,
-    "ulemine": 174.92,
+    "eci": 170.77,
+    "alumine": 167.75,
+    "ulemine": 174.29,
+    "arendaja": "OpenAI"
+   },
+   {
+    "nimi": "Gemini 4 Neon",
+    "ilmus": "2026-11-18",
+    "eci": 170.75,
+    "alumine": 167.7,
+    "ulemine": 174.28,
+    "arendaja": "Google DeepMind"
+   },
+   {
+    "nimi": "GPT-6 Astra",
+    "ilmus": "2026-09-03",
+    "eci": 168.5,
+    "alumine": 165.84,
+    "ulemine": 171.53,
     "arendaja": "OpenAI"
    },
    {
     "nimi": "Gemini 4 Carbon",
     "ilmus": "2026-11-10",
-    "eci": 168.89,
-    "alumine": 166.0,
-    "ulemine": 172.1,
+    "eci": 168.45,
+    "alumine": 165.69,
+    "ulemine": 171.67,
     "arendaja": "Google DeepMind"
-   },
-   {
-    "nimi": "GPT-6 Astra",
-    "ilmus": "2026-09-03",
-    "eci": 168.87,
-    "alumine": 166.01,
-    "ulemine": 171.94,
-    "arendaja": "OpenAI"
    },
    {
     "nimi": "GPT-6.1 Sol",
     "ilmus": "2026-09-29",
-    "eci": 168.29,
-    "alumine": 165.52,
-    "ulemine": 171.41,
+    "eci": 167.96,
+    "alumine": 165.22,
+    "ulemine": 171.05,
     "arendaja": "OpenAI"
    },
    {
     "nimi": "Claude Opus 5.5",
     "ilmus": "2026-09-22",
-    "eci": 168.27,
-    "alumine": 165.47,
-    "ulemine": 171.32,
+    "eci": 167.89,
+    "alumine": 165.29,
+    "ulemine": 170.88,
     "arendaja": "Anthropic"
    },
    {
     "nimi": "GPT-6.2 Sol",
     "ilmus": "2026-11-17",
-    "eci": 168.08,
-    "alumine": 165.13,
-    "ulemine": 171.37,
+    "eci": 167.58,
+    "alumine": 164.86,
+    "ulemine": 170.73,
     "arendaja": "OpenAI"
    },
    {
     "nimi": "GPT-6.1 Terra",
     "ilmus": "2026-10-26",
-    "eci": 167.13,
-    "alumine": 164.32,
-    "ulemine": 170.17,
+    "eci": 166.79,
+    "alumine": 164.14,
+    "ulemine": 169.84,
     "arendaja": "OpenAI"
    },
    {
     "nimi": "Claude Fable 5.1",
     "ilmus": "2026-09-01",
-    "eci": 166.71,
-    "alumine": 164.08,
-    "ulemine": 169.58,
+    "eci": 166.37,
+    "alumine": 163.97,
+    "ulemine": 169.13,
     "arendaja": "Anthropic"
    }
   ]

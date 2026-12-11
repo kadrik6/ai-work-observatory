@@ -308,9 +308,9 @@
    }
   },
   "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsa_esgan2/default/table",
-  "uuendatud": "2026-10-30"
+  "uuendatud": "2026-12-10"
  },
- "laaditud": "2026-12-10",
+ "laaditud": "2026-12-11",
  "sbs": {
   "riigid": {
    "EE": {
@@ -557,36 +557,36 @@
    "2021": {
     "EE_emp": 650.5,
     "EE_sal_self": 8.1,
-    "EU27_2020_emp": 197198.9,
-    "EU27_2020_sal_self": 2208.1
+    "EU27_2020_emp": 197194.2,
+    "EU27_2020_sal_self": 2207.8
    },
    "2022": {
     "EE_emp": 677.3,
     "EE_sal_self": 10.6,
-    "EU27_2020_emp": 201977.2,
-    "EU27_2020_sal_self": 2241.1
+    "EU27_2020_emp": 201972.1,
+    "EU27_2020_sal_self": 2240.7
    },
    "2023": {
     "EE_emp": 694.6,
     "EE_sal_self": 11.4,
-    "EU27_2020_emp": 204429.0,
-    "EU27_2020_sal_self": 2257.9
+    "EU27_2020_emp": 204656.8,
+    "EU27_2020_sal_self": 2261.1
    },
    "2024": {
     "EE_emp": 698.6,
     "EE_sal_self": 11.6,
-    "EU27_2020_emp": 206449.6,
-    "EU27_2020_sal_self": 2288.4
+    "EU27_2020_emp": 206610.8,
+    "EU27_2020_sal_self": 2290.5
    },
    "2025": {
     "EE_emp": 693.1,
     "EE_sal_self": 10.6,
-    "EU27_2020_emp": 207841.9,
-    "EU27_2020_sal_self": 2357.5
+    "EU27_2020_emp": 207843.0,
+    "EU27_2020_sal_self": 2357.7
    }
   },
   "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsa_e2gps/default/table",
-  "uuendatud": "2026-10-30"
+  "uuendatud": "2026-12-10"
  },
  "tks05": {
   "aastad": {
