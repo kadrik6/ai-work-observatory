@@ -125,11 +125,17 @@ td small { display: block; color: var(--ink-3); }
 tr.f td { background: var(--signal-soft); }
 
 /* Avalehe küsimused */
-.kysimused { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin: 24px 0 0; }
-.kysimus { display: block; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); background: var(--panel); }
-.kysimus:hover { border-color: var(--signal); }
-.kysimus .q { display: block; font-weight: 600; font-size: 18px; color: var(--signal); }
-.kysimus .a { display: block; margin-top: 6px; font-size: 16px; }
+/* Avaleht: vasakul viis vastust, paremal uudisvoog (Kadri 11.12.2026: uudised on saidi tõmbenumber) */
+.avaleht { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; margin: 28px 0 0; align-items: start; }
+@media (max-width: 1000px) { .avaleht { grid-template-columns: 1fr; gap: 28px; } .uudisvoog { order: -1; } }
+.avaleht h2 { font-size: 17px; font-weight: 600; margin: 0 0 6px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.avaleht h2 small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
+.kysimused { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.kysimused li { border-bottom: 1px solid var(--line); }
+.kysimus { display: block; padding: 12px 0; text-decoration: none; color: var(--ink); }
+.kysimus:hover .q { text-decoration: underline; }
+.kysimus .q { display: block; font-weight: 600; font-size: 16px; color: var(--signal); }
+.kysimus .a { display: block; margin-top: 2px; font-size: 16px; }
 .kysimus .s { display: block; margin-top: 8px; font-size: 13.6px; color: var(--ink-3); }
 
 /* Loendid */
@@ -190,3 +196,22 @@ main[data-leht="uudised"] > .pea::before { height: auto; bottom: 0; opacity: .26
 @media (max-width: 420px) { .abi-nav .pikk { display: none; } .abi-nav a { padding: 6px 6px; } }
 main[data-leht="uudised"] > .pea { padding-bottom: 18px; }
 main[data-leht="uudised"] > .pea::after { content: ""; position: absolute; left: 50%; width: 100vw; transform: translateX(-50%); bottom: 0; border-bottom: 1px solid var(--line); }
+
+/* Uudisvärv (disainisüsteemi --accent): üks roll kogu saidil, „värske uudis“ (viimased 48 tundi). Värv ei ole ainus tunnus: täpi kõrval on kuupäev ja
+   loendi pealkiri. Kast ilma täidetud taustata, sest värviline kast sisu keskel loetakse reklaamiks (NN/g, bännerpimedus). */
+:root { --uudis: var(--accent); --uudis-text: var(--accent-text); --uudis-soft: color-mix(in srgb, var(--accent) 14%, var(--bg)); }
+/* disainisüsteemi teine värv (--accent): märgina valgel 3,05:1, tumedal 6,4:1; tekstina --accent-text 6,2:1 ja 13:1 */
+.tapp { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--uudis); margin-right: 7px; vertical-align: 2px; flex: none; }
+.uv-mark { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--uudis); box-shadow: 0 0 0 3px var(--uudis-soft); align-self: center; }
+.abi-nav .tapp { margin: 0 0 0 5px; vertical-align: 1px; }
+.uudisvoog { border-top: 2px solid var(--uudis); padding-top: 10px; }
+.uudisvoog ul { list-style: none; margin: 0; padding: 0; }
+.uudisvoog li { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.uudisvoog li a:not(.kysimus) { font-weight: 500; }
+.uudisvoog time { color: var(--ink-3); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+.uudisvoog .katvus { margin: 10px 0 0; font-size: 15px; }
+.uus h2 { display: flex; align-items: center; gap: 8px; }
+.silt.arvamus { border-style: dashed; }
+.silt.eksitav { border-color: var(--uudis); color: var(--uudis-text); }
+li.lisa { border: 0; padding: 4px 0; }
+@media (max-width: 560px) { .uudisvoog li { grid-template-columns: 1fr; gap: 0; } }

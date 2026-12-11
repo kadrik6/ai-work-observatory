@@ -42,11 +42,13 @@ class EhitusViga(Exception):
     pass
 
 
-def kest(fail, title, sisu, tana):
+def kest(fail, title, sisu, tana, varske=False):
     """Päis (viis küsimust + abilingid), sisu ja jalus. noindex: prototüüp ei lähe otsingusse."""
     kys = "".join(f'<li><a href="{f}"{" aria-current=page" if f == fail else ""}>{e(m)}</a></li>' for _, f, m, _ in L.KYSIMUSED)
     abi = "".join(f'<li><a href="{f}"{" aria-current=page" if f == fail else ""}>'
-                  + e(m).replace(" ja allikad", '<span class="pikk"> ja allikad</span>') + '</a></li>' for f, m in L.ABI)
+                  + e(m).replace(" ja allikad", '<span class="pikk"> ja allikad</span>')
+                  + ('<span class="tapp" aria-label=", viimase 48 tunni uudiseid on"></span>' if varske and f == "uudised.html" else "")
+                  + '</a></li>' for f, m in L.ABI)
     return f"""<!doctype html>
 <html lang="et" data-seire-teema="soft">
 <head>
@@ -156,6 +158,7 @@ def ehita(valjund=VALJUND, tana=None, A=None):
     (valjund / "pilt" / "logod").mkdir(parents=True)
     for nimi in PILDID:
         shutil.copy(SAIT / "pilt" / nimi, valjund / "pilt" / nimi)
+    varske = any(L.varske(u, tana) for u in A["uudised"])
     vastused = {}
     tehtud = {}
     for kid, fail, menuu, taisk in L.KYSIMUSED:
@@ -169,7 +172,7 @@ def ehita(valjund=VALJUND, tana=None, A=None):
     sisu, _ = L.numbrid_leht(A, N, tana)
     tehtud["numbrid.html"] = ("Numbrid ja allikad · Tehisaru seire", sisu)
     for fail, (title, sisu) in tehtud.items():
-        (valjund / fail).write_text(kest(fail, title, sisu, tana), encoding="utf-8")
+        (valjund / fail).write_text(kest(fail, title, sisu, tana, varske), encoding="utf-8")
     # Logod: ainult need, mida lehed kasutavad (praegusel saidil on neid üle 150)
     for f in sorted(set(re.findall(r'src="pilt/logod/([^"]+)"', "".join(t for _, t in tehtud.values())))):
         shutil.copy(SAIT / "pilt" / "logod" / f, valjund / "pilt" / "logod" / f)

@@ -110,28 +110,57 @@ def figuur(pealkiri, alam, joonis, allikad):
             f'{joonis}<p class="allikas">Allikas: {all_}.</p></figure>')
 
 
+# Õppimise ja oskuste uudised lähevad küsimuse „Mida õppida?“ alla (teemaväljas sellist teemat pole).
+TOO = re.compile(r"koonda|layoff|lay off|job cuts|cuts? \d+ ?%? ?(of )?jobs|hõive|töötu|unemploy", re.I)
+OPPE = re.compile(r"oskus|koolitu|ümberõpp|õppi|õpe\b|haridus|ülikool|skill|training|upskill|reskill|course|educat|learn|curricul", re.I)
+VARSKE_H = 48  # „värske“ märk: uudis on viimase 48 tunni seest (ehituse päeva järgi)
+
+
+def kysimus_uudisele(u):
+    """Mis küsimuse alla uudis käib. Koondamine ja riik jäävad oma kohale; muu õppimise teema läheb „Mida õppida?“ alla."""
+    k = TEEMA_KYS.get(u.get("teema"))
+    tekst = f'{u.get("pealkiri", "")} {u.get("pealkiri_et", "")}'
+    if k in (None, "kasutus", "suudab") and TOO.search(tekst):
+        return "too"
+    if k in (None, "kasutus", "suudab") and OPPE.search(tekst):
+        return "suund"
+    return k
+
+
+def varske(u, tana):
+    return (tana - datetime.date.fromisoformat(u["kuupaev"])).days * 24 < VARSKE_H
+
+
 def uudised_kysimusele(A, kid, tana, paevi=30, n=5):
     piir = (tana - datetime.timedelta(days=paevi)).isoformat()
-    U = [u for u in A["uudised"] if TEEMA_KYS.get(u.get("teema")) == kid and u["kuupaev"] >= piir]
+    U = [u for u in A["uudised"] if kysimus_uudisele(u) == kid and u["kuupaev"] >= piir]
     U.sort(key=lambda u: (u["kuupaev"], bool(u.get("suur"))), reverse=True)
     return U[:n], len(U)
 
 
-def uudise_rida(u, kysimusega=False):
+def uudise_rida(u, kysimusega=False, tana=None):
+    """Üks uudis. Silt ainult siis, kui see pole tavaline uudis (arvamus, uuring, aruanne, eksitav väide).
+    Värske (viimased 48 h) saab uudisvärvi täpi; võõrkeelne pealkiri saab lang-märke."""
     pk = u.get("pealkiri_et") or u["pealkiri"]
-    silt = LIIK_SILT.get(u.get("liik"), u.get("liik", ""))
+    lang = "" if u.get("pealkiri_et") or u.get("piirkond") == "EE" else ' lang="en"'
+    liik = u.get("liik", "uudis")
+    silt = "" if liik == "uudis" else f'<span class="silt {e(liik)}">{e(LIIK_SILT.get(liik, liik))}</span>'
+    v = tana is not None and varske(u, tana)
     k = ""
-    if kysimusega and TEEMA_KYS.get(u.get("teema")):
-        kk = kys(TEEMA_KYS[u["teema"]])
+    kid = kysimus_uudisele(u)
+    if kysimusega and kid:
+        kk = kys(kid)
         k = f' · <a href="{kk[1]}">{e(kk[2])}</a>'
-    return (f'<li><time datetime="{u["kuupaev"]}">{kp(u["kuupaev"])}</time><span><a href="{e(u["url"])}">{e(pk)}</a>'
-            f'<span class="silt">{e(silt)}</span><small class="u-rida">{allikas_logoga(u.get("allikas", ""), u.get("url", ""))}{k}</small></span></li>')
+    return (f'<li{" class=varske" if v else ""}><time datetime="{u["kuupaev"]}">{kp(u["kuupaev"])}</time><span>'
+            + ('<span class="tapp" title="viimase 48 tunni uudis" aria-label="värske"></span>' if v else "")
+            + f'<a href="{e(u["url"])}"{lang}>{e(pk)}</a>{silt}'
+            f'<small class="u-rida">{allikas_logoga(u.get("allikas", ""), u.get("url", ""))}{k}</small></span></li>')
 
 
 def uus_plokk(A, kid, tana, katvus="", lisa_read=()):
     """„Viimase 30 päeva jooksul“: teema uudised ja otsused; katvus = kas statistika neid juba katab."""
     U, kokku = uudised_kysimusele(A, kid, tana)
-    read = list(lisa_read) + [(u["kuupaev"], uudise_rida(u)) for u in U]
+    read = list(lisa_read) + [(u["kuupaev"], uudise_rida(u, tana=tana)) for u in U]
     read.sort(key=lambda r: r[0], reverse=True)
     if not read:
         sisu = '<p class="katvus">Selle teema kohta pole viimase 30 päeva jooksul uudiseid ega otsuseid.</p>'
@@ -139,7 +168,7 @@ def uus_plokk(A, kid, tana, katvus="", lisa_read=()):
         sisu = f'<ul>{"".join(r[1] for r in read)}</ul>'
     rohkem = f' <a href="uudised.html#{kid}">Kõik selle teema uudised →</a>' if kokku > len(U) else ""
     kat = f'<p class="katvus">{katvus}{rohkem}</p>' if katvus or rohkem else ""
-    return f'<section class="uus" aria-labelledby="h-uus"><h2 id="h-uus">Viimase 30 päeva jooksul</h2>{sisu}{kat}</section>'
+    return f'<section class="uus" aria-labelledby="h-uus"><h2 id="h-uus"><span class="uv-mark" aria-hidden="true"></span>Uudised ja otsused, viimased 30 päeva</h2>{sisu}{kat}</section>'
 
 
 def otsuse_rida(o):
@@ -188,9 +217,10 @@ def too(A, N, tana):
                       ei_naita="Seda, kas keegi kaotas töö tehisaru tõttu. Töötus sõltub kogu majandusest."))
 
     # 3. Koondamised
-    rows = "".join(f'<li><b>{e(j["ettevote"])}</b> · {e(j.get("sektor", ""))}<small>{kp(j["kuupaev"])} · '
-                   f'{e(j.get("arv_tekst") or (arv(j["arv_eestis"]) if j.get("arv_eestis") else ""))} · <a href="{e(j["url"])}">{e(j.get("kes_utles", "allikas"))}</a></small></li>'
-                   for j in sorted(J_, key=lambda j: j["kuupaev"], reverse=True))
+    kr = [f'<li><b>{e(j["ettevote"])}</b> · {e(j.get("sektor", ""))}<small>{kp(j["kuupaev"])} · '
+          f'{e(j.get("arv_tekst") or (arv(j["arv_eestis"]) if j.get("arv_eestis") else ""))} · <a href="{e(j["url"])}">{e(j.get("kes_utles", "allikas"))}</a></small></li>'
+          for j in sorted(J_, key=lambda j: j["kuupaev"], reverse=True)]
+    rows = "".join(kr[:12]) + (f'<li class="lisa"><details><summary>Näita kõiki ({len(kr)})</summary><ul class="loend">{"".join(kr[12:])}</ul></details></li>' if len(kr) > 12 else "")
     out.append(jaotis("koondamised", "Kes koondab?",
                       f'Meedias teatati {tana.year}. aastal <b>{ko.tekst} Eesti koondamisest</b>. Statistikas need veel ei ole.',
                       f'<div class="kaks"><ul class="loend">{rows}</ul><div>{nr_kast(ko)}</div></div>',
@@ -205,7 +235,10 @@ def too(A, N, tana):
                       + vaidlus("Kas programmeerijaid tuleb juurde või jääb vähemaks?",
                                 "Lex Fridmani saadetes 2025–2026 ütlesid Jensen Huang, Sundar Pichai ja DHH (2026), et juurde; Nathan Lambert ja Daniel Kokotajlo, et ei kasva. DHH muutis 13 kuuga meelt.",
                                 f"Eesti andmed: {it.tekst} IKT tippspetsialisti {it.periood}. aastal; 2022. aastaga võrreldes {it.vordlus.split('muutus ')[-1]}. Suunda veel ei ole."),
-                      ei_naita="Noorte ja algajate eraldi arvu. Tööjõu-uuringu valim on vanuserühmade kaupa selle ametirühma jaoks liiga väike."))
+                      ei_naita=("Noorte ja algajate eraldi arvu: tööjõu-uuringu valim on selle ametirühma vanuserühmade jaoks väike. "
+                                "OSKA avaldas 10.12.2026 IKT-hõive ülevaate, kus on ka alla 25-aastased "
+                                '(<a href="https://oska.kutsekoda.ee/ikt-spetsialistide-hoive-valjaspool-ikt-sektorit-veidi-kasvab/">OSKA</a>); '
+                                "seire pole selle numbreid veel algallikast kontrollinud.")))
     return "".join(out), h1
 
 
@@ -403,15 +436,25 @@ def tana_leht(A, N, tana, vastused):
     out = [pea(h1, lause, [(t.allikas, t.url, kp(t.uuendatud)), (h.allikas.split(",")[0] + ", lfsa_egai2d", h.url, kp(h.uuendatud))])]
     kaardid = []
     for kid, fail, menuu, taisk in KYSIMUSED:
-        kaardid.append(f'<a class="kysimus" href="{fail}"><span class="q">{e(taisk)}</span>'
-                       f'<span class="a">{re.sub(r"</?b>", "", vastused[kid])}</span></a>')
-    out.append(f'<section aria-label="Viis küsimust"><div class="kysimused">{"".join(kaardid)}</div></section>')
+        kaardid.append(f'<li><a class="kysimus" href="{fail}"><span class="q">{e(taisk)}</span>'
+                       f'<span class="a">{re.sub(r"</?b>", "", vastused[kid])}</span></a></li>')
+    # Uudisvoog esimesel ekraanil (Kadri 11.12.2026: uudised on saidi tõmbenumber). Uusimad ees; pealkiri ütleb, mis juhtus.
+    voog = sorted(A["uudised"], key=lambda u: (u["kuupaev"], bool(u.get("suur"))), reverse=True)[:8]
+    naidatud = {u["url"] for u in voog}
+    uusim = voog[0]["kuupaev"]
+    n48 = sum(1 for u in A["uudised"] if varske(u, tana))
+    out.append(f'<div class="avaleht"><section class="vastused" aria-labelledby="h-vastused"><h2 id="h-vastused">Viis küsimust ja vastused</h2>'
+               f'<ul class="kysimused">{"".join(kaardid)}</ul></section>'
+               f'<section class="uudisvoog" aria-labelledby="h-voog"><h2 id="h-voog"><span class="uv-mark" aria-hidden="true"></span>Uudised'
+               f'<small>uusim {kp(uusim)}{f" · 48 tunniga {n48}" if n48 else ""}</small></h2>'
+               f'<ul>{"".join(uudise_rida(u, kysimusega=True, tana=tana) for u in voog)}</ul>'
+               f'<p class="katvus"><a href="uudised.html">Kõik uudised küsimuste kaupa →</a></p></section></div>')
 
     # Kaks rütmi: viimase 30 päeva olulised uudised, otsused ja statistika uuendused
     piir = (tana - datetime.timedelta(days=30)).isoformat()
     read = []
     for u in A["uudised"]:
-        if u.get("suur") and u["kuupaev"] >= piir:
+        if u.get("suur") and u["kuupaev"] >= piir and u["url"] not in naidatud:
             read.append((u["kuupaev"], uudise_rida(u, kysimusega=True)))
     for x in A["otsused"]:
         if piir <= x["kuupaev"] <= tana.isoformat():
@@ -440,11 +483,11 @@ def uudised_leht(A, N, tana):
     lause = 'Iga rida on märgitud: uudis, uuring, aruanne, arvamus või eksitav väide. Read on rühmitatud viie küsimuse järgi.'
     out = [pea(h1, lause, [("Seire uudiste loendus", REPO + "tehisaru-seire/sait/sisu/uudised.jsonl", f"kontrollitud {kp(A['uudiste_olek']['viimane_kontroll'][:10])}")])]
     for kid, fail, menuu, taisk in KYSIMUSED + [("muu", "", "Andmed ja muu", "Andmed ja muu")]:
-        rr = [u for u in U if (TEEMA_KYS.get(u.get("teema")) or "muu") == kid]
+        rr = [u for u in U if (kysimus_uudisele(u) or "muu") == kid]
         if not rr:
             continue
-        nah = "".join(uudise_rida(u) for u in rr[:10])
-        peit = "".join(uudise_rida(u) for u in rr[10:])
+        nah = "".join(uudise_rida(u, tana=tana) for u in rr[:10])
+        peit = "".join(uudise_rida(u, tana=tana) for u in rr[10:])
         det = f"<details><summary>Näita kõiki ({len(rr)})</summary><ul>{peit}</ul></details>" if peit else ""
         link = f' <a href="{fail}">Vastus küsimusele →</a>' if fail else ""
         out.append(f'<section class="uus jaotis" id="{kid}" aria-labelledby="h-{kid}"><h2 id="h-{kid}">{e(taisk)} '

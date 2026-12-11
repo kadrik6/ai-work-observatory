@@ -127,3 +127,18 @@ def test_pildid_logod_ja_teemaluliti_nagu_praegusel_saidil(ehitatud):
     assert all('class="teema"' in s and 'href="tokenid.css"' in s for s in lehed.values())
     css = (v / "v2.css").read_text(encoding="utf-8")
     assert 'url("pilt/avaleht.jpg")' in css and 'url("pilt/avaleht-tume.jpg")' in css
+
+
+def test_uudised_on_avalehe_esimesel_ekraanil_ja_igal_kusimusel(ehitatud):
+    """Kadri 11.12.2026: uudised on saidi tõmbenumber. Avalehel on uudisvoog vastuste kõrval; värske täpp ainult 48 h uudistel."""
+    _, _, lehed = ehitatud
+    s = lehed["index.html"]
+    assert s.index('class="uudisvoog"') < s.index('id="h-uus"')
+    voog = s[s.index('class="uudisvoog"'):s.index("</section>", s.index('class="uudisvoog"'))]
+    for li in re.findall(r"<li[^>]*>.*?</li>", voog, re.S):
+        d = re.search(r'datetime="([\d-]+)"', li).group(1)
+        varske = (TANA - datetime.date.fromisoformat(d)).days * 24 < 48
+        assert ('class="tapp"' in li) == varske, d
+    assert 'class="silt">uudis<' not in s  # tavaline uudis ei saa silti
+    for f in ("too.html", "kasutus.html", "suund.html", "suudab.html", "reeglid.html"):
+        assert "Uudised ja otsused, viimased 30 päeva" in lehed[f]
