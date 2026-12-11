@@ -21,6 +21,19 @@ import mudelid  # noqa: E402
 from andmekiht import AndmeViga  # noqa: E402
 from komponendid import e, kp, pr  # noqa: E402
 from register import LIIGID, REPO, arv, mtekst, tuhat  # noqa: E402
+import lae_logod  # noqa: E402
+import json as _json  # noqa: E402
+
+# Uudiste allikate logod: sama nimekiri mis praegusel saidil (sait/pilt/logod, laeb sait/lae_logod.py).
+_LOGOD_FAIL = SIIN.parent / "sait" / "pilt" / "logod" / "logod.json"
+LOGOD = _json.loads(_LOGOD_FAIL.read_text(encoding="utf-8")) if _LOGOD_FAIL.exists() else {}
+
+
+def allikas_logoga(nimi, url):
+    """Allika logo ja nimi. Kui logot pole, ainult nimi."""
+    fail = lae_logod.logo_fail(LOGOD, url) if url else None
+    img = (f'<img src="pilt/logod/{e(fail)}" alt="" width="16" height="16" loading="lazy">' if fail else "")
+    return f'<span class="u-src">{img}{e(nimi)}</span>'
 
 KYSIMUSED = [
     # id, fail, menüü (lühike küsimus), täis küsimus
@@ -112,7 +125,7 @@ def uudise_rida(u, kysimusega=False):
         kk = kys(TEEMA_KYS[u["teema"]])
         k = f' · <a href="{kk[1]}">{e(kk[2])}</a>'
     return (f'<li><time datetime="{u["kuupaev"]}">{kp(u["kuupaev"])}</time><span><a href="{e(u["url"])}">{e(pk)}</a>'
-            f'<span class="silt">{e(silt)}</span><small style="display:block;color:var(--ink-3);font-size:13.6px">{e(u.get("allikas", ""))}{k}</small></span></li>')
+            f'<span class="silt">{e(silt)}</span><small class="u-rida">{allikas_logoga(u.get("allikas", ""), u.get("url", ""))}{k}</small></span></li>')
 
 
 def uus_plokk(A, kid, tana, katvus="", lisa_read=()):

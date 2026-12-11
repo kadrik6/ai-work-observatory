@@ -115,3 +115,15 @@ def test_pealkirjas_pole_kogutud_kirjete_arvu(ehitatud):
         for h in re.findall(r"<h[12][^>]*>(.*?)</h[12]>", s, re.S):
             puhas = re.sub(r"<[^>]+>", "", h)
             assert not re.search(r"\d+ (uudis|ennustus|kirjet)", puhas), (f, puhas)
+
+
+def test_pildid_logod_ja_teemaluliti_nagu_praegusel_saidil(ehitatud):
+    """Kadri 11.12.2026: prototüübil samad visuaalid mis praegusel saidil (taustapilt, uudiste logod, disainisüsteem)."""
+    v, _, lehed = ehitatud
+    assert (v / "pilt" / "avaleht.jpg").exists() and (v / "pilt" / "avaleht-tume.jpg").exists()
+    assert 'src="pilt/logod/' in lehed["uudised.html"]
+    for f in re.findall(r'src="(pilt/logod/[^"]+)"', lehed["uudised.html"]):
+        assert (v / f).exists(), f
+    assert all('class="teema"' in s and 'href="tokenid.css"' in s for s in lehed.values())
+    css = (v / "v2.css").read_text(encoding="utf-8")
+    assert 'url("pilt/avaleht.jpg")' in css and 'url("pilt/avaleht-tume.jpg")' in css

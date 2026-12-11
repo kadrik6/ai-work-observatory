@@ -31,6 +31,13 @@ VALJUND = SIIN.parent / "valjund" / "sait2"
 NIMI = re.compile(r"Kadri(?!oru)|Kungla")
 
 
+# Teemalüliti ikoonid: samad mis praegusel saidil (sait/kest.py). Hele = päike, tume = kuu.
+TEEMA_IKOONID = ('<svg class="kuu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>'
+                 '<svg class="paike" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/>'
+                 '<path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>')
+PILDID = ("avaleht.jpg", "avaleht-tume.jpg")  # praeguse saidi taustapildid (sait/pilt), repo neid juurde ei tule
+
+
 class EhitusViga(Exception):
     pass
 
@@ -38,9 +45,10 @@ class EhitusViga(Exception):
 def kest(fail, title, sisu, tana):
     """Päis (viis küsimust + abilingid), sisu ja jalus. noindex: prototüüp ei lähe otsingusse."""
     kys = "".join(f'<li><a href="{f}"{" aria-current=page" if f == fail else ""}>{e(m)}</a></li>' for _, f, m, _ in L.KYSIMUSED)
-    abi = "".join(f'<li><a href="{f}"{" aria-current=page" if f == fail else ""}>{e(m)}</a></li>' for f, m in L.ABI)
+    abi = "".join(f'<li><a href="{f}"{" aria-current=page" if f == fail else ""}>'
+                  + e(m).replace(" ja allikad", '<span class="pikk"> ja allikad</span>') + '</a></li>' for f, m in L.ABI)
     return f"""<!doctype html>
-<html lang="et">
+<html lang="et" data-seire-teema="soft">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -51,6 +59,7 @@ def kest(fail, title, sisu, tana):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="tokenid.css">
 <link rel="stylesheet" href="v2.css">
+<script src="v2.js"></script>
 </head>
 <body>
 <a class="skip" href="#sisu">Mine sisu juurde</a>
@@ -59,8 +68,9 @@ def kest(fail, title, sisu, tana):
 <a class="mark" href="index.html"{" aria-current=page" if fail == "index.html" else ""}>Tehisaru seire</a>
 <nav class="kys-nav" aria-label="Küsimused"><ul>{kys}</ul></nav>
 <nav class="abi-nav" aria-label="Abi"><ul>{abi}</ul></nav>
+<button class="teema" type="button" aria-label="Teema" title="Teema">{TEEMA_IKOONID}</button>
 </div></header>
-<main id="sisu" class="wrap">
+<main id="sisu" class="wrap" data-leht="{fail.removesuffix('.html')}">
 {sisu}
 </main>
 <footer class="jalus"><div class="wrap">
@@ -75,7 +85,7 @@ def kest(fail, title, sisu, tana):
 class _Lingid(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.href, self.ids, self.nr, self.h1 = [], set(), [], 0
+        self.href, self.ids, self.nr, self.h1, self.src = [], set(), [], 0, []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -83,6 +93,8 @@ class _Lingid(HTMLParser):
             self.ids.add(a["id"])
         if tag == "a" and a.get("href"):
             self.href.append(a["href"])
+        if tag in ("img", "script") and a.get("src"):
+            self.src.append(a["src"])
         if a.get("data-nr"):
             self.nr.append(a["data-nr"])
         if tag == "h1":
@@ -113,6 +125,9 @@ def kontrolli(valjund, N):
                 vead.append(f"{nimi}: link olematule lehele {h}")
             elif ankur and ankur not in lehed[fail].ids:
                 vead.append(f"{nimi}: link olematule ankrule {h}")
+        for src in p.src:
+            if not re.match(r"^https?:", src) and not (valjund / src).exists():
+                vead.append(f"{nimi}: pilt või skript puudub {src}")
     for i, n in N.items():
         if n.kodu not in lehed:
             vead.append(f"Number {i}: kodu {n.kodu} puudub")
@@ -121,7 +136,7 @@ def kontrolli(valjund, N):
         elif n.ankur not in lehed[n.kodu].ids:
             vead.append(f"Number {i}: ankur {n.ankur} puudub lehel {n.kodu}")
     for f in valjund.rglob("*"):
-        if f.suffix in (".html", ".css") and NIMI.search(f.read_text(encoding="utf-8")):
+        if f.suffix in (".html", ".css", ".js") and NIMI.search(f.read_text(encoding="utf-8")):
             vead.append(f"{f.name}: lehel on autori nimi")
     if vead:
         raise EhitusViga("\n".join(vead))
@@ -137,6 +152,10 @@ def ehita(valjund=VALJUND, tana=None, A=None):
     valjund.mkdir(parents=True)
     for src in (SAIT / "tokenid.css", SIIN / "v2.css"):  # märkmed välja: need on töö jaoks, mitte avaldamiseks
         (valjund / src.name).write_text(re.sub(r"/\*.*?\*/", "", src.read_text(encoding="utf-8"), flags=re.S), encoding="utf-8")
+    (valjund / "v2.js").write_text(re.sub(r"^//.*\n", "", (SIIN / "v2.js").read_text(encoding="utf-8"), flags=re.M), encoding="utf-8")
+    (valjund / "pilt" / "logod").mkdir(parents=True)
+    for nimi in PILDID:
+        shutil.copy(SAIT / "pilt" / nimi, valjund / "pilt" / nimi)
     vastused = {}
     tehtud = {}
     for kid, fail, menuu, taisk in L.KYSIMUSED:
@@ -151,6 +170,9 @@ def ehita(valjund=VALJUND, tana=None, A=None):
     tehtud["numbrid.html"] = ("Numbrid ja allikad · Tehisaru seire", sisu)
     for fail, (title, sisu) in tehtud.items():
         (valjund / fail).write_text(kest(fail, title, sisu, tana), encoding="utf-8")
+    # Logod: ainult need, mida lehed kasutavad (praegusel saidil on neid üle 150)
+    for f in sorted(set(re.findall(r'src="pilt/logod/([^"]+)"', "".join(t for _, t in tehtud.values())))):
+        shutil.copy(SAIT / "pilt" / "logod" / f, valjund / "pilt" / "logod" / f)
     kontrolli(valjund, N)
     return valjund, N
 
