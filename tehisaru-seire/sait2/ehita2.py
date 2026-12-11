@@ -25,6 +25,7 @@ sys.path.insert(0, str(SIIN))
 import andmekiht  # noqa: E402
 import lehed2 as L  # noqa: E402
 import register  # noqa: E402
+import toolaud as T  # noqa: E402
 from komponendid import e, kp  # noqa: E402
 
 VALJUND = SIIN.parent / "valjund" / "sait2"
@@ -42,15 +43,25 @@ class EhitusViga(Exception):
     pass
 
 
-def kest(fail, title, sisu, tana, varske=False):
-    """Päis (viis küsimust + abilingid), sisu ja jalus. noindex: prototüüp ei lähe otsingusse."""
+def kest(fail, title, sisu, tana, varske=False, laud=None):
+    """Päis (viis küsimust + abilingid), sisu ja jalus. noindex: prototüüp ei lähe otsingusse.
+    laud = praeguse saidi lehe teema: töölaua leht kasutab praeguse saidi stiili ja skripti, päis on prototüübi oma."""
+    def praegu(f):
+        return f == fail or (f == "toolaud.html" and fail.startswith("laud-"))
+    if laud:
+        pea_lisa = ('<link rel="stylesheet" href="stiil.css">\n<link rel="stylesheet" href="paise.css">\n'
+                    '<script src="sait.js"></script>')
+        main_attr, html_attr = f'data-teema="{e(laud)}"', ' data-t="1"'
+    else:
+        pea_lisa = '<link rel="stylesheet" href="v2.css">\n<script src="v2.js"></script>'
+        main_attr, html_attr = f'data-leht="{fail.removesuffix(".html")}"', ""
     kys = "".join(f'<li><a href="{f}"{" aria-current=page" if f == fail else ""}>{e(m)}</a></li>' for _, f, m, _ in L.KYSIMUSED)
-    abi = "".join(f'<li><a href="{f}"{" aria-current=page" if f == fail else ""}>'
+    abi = "".join(f'<li><a href="{f}"{" aria-current=page" if praegu(f) else ""}>'
                   + e(m).replace(" ja allikad", '<span class="pikk"> ja allikad</span>')
                   + ('<span class="tapp" aria-label=", viimase 48 tunni uudiseid on"></span>' if varske and f == "uudised.html" else "")
                   + '</a></li>' for f, m in L.ABI)
     return f"""<!doctype html>
-<html lang="et" data-seire-teema="soft">
+<html lang="et" data-seire-teema="soft"{html_attr}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -60,19 +71,18 @@ def kest(fail, title, sisu, tana, varske=False):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="tokenid.css">
-<link rel="stylesheet" href="v2.css">
-<script src="v2.js"></script>
+{pea_lisa}
 </head>
 <body>
 <a class="skip" href="#sisu">Mine sisu juurde</a>
 <div class="proto"><div class="wrap"><p>Prototüüp uuest ülesehitusest, andmed seisuga {kp(tana.isoformat())}. Päris sait on <a href="https://www.tehisaruseire.ee/">www.tehisaruseire.ee</a>.</p></div></div>
-<header class="top"><div class="wrap">
-<a class="mark" href="index.html"{" aria-current=page" if fail == "index.html" else ""}>Tehisaru seire</a>
+<header class="{"v2top" if laud else "top"}"><div class="wrap">
+<a class="{"v2mark" if laud else "mark"}" href="index.html"{" aria-current=page" if fail == "index.html" else ""}>Tehisaru seire</a>
 <nav class="kys-nav" aria-label="Küsimused"><ul>{kys}</ul></nav>
 <nav class="abi-nav" aria-label="Abi"><ul>{abi}</ul></nav>
 <button class="teema" type="button" aria-label="Teema" title="Teema">{TEEMA_IKOONID}</button>
 </div></header>
-<main id="sisu" class="wrap" data-leht="{fail.removesuffix('.html')}">
+<main id="sisu" class="wrap" {main_attr}>
 {sisu}
 </main>
 <footer class="jalus"><div class="wrap">
@@ -82,6 +92,17 @@ def kest(fail, title, sisu, tana, varske=False):
 </body>
 </html>
 """
+
+
+def paise_css(v2):
+    """Töölaua lehtede päis ja jalus: ainult need osad prototüübi stiilist, sisu stiil on praeguse saidi oma."""
+    osad = re.split(r"\n(?=/\* )", re.sub(r"\A/\*.*?\*/\n", "", v2, flags=re.S))
+    hoia = ("/* Prototüübi märge", "/* Päis", "/* Jalus", "/* Teemalüliti")
+    valja = [o for o in osad if o.startswith(hoia)]
+    muud = [r for o in osad if not o.startswith(hoia) for r in o.splitlines() if re.search(r"\.abi-nav|\.tapp|--uudis", r)]
+    css = re.sub(r"/\*.*?\*/", "", "\n".join(valja + muud), flags=re.S)
+    # Praeguse saidi stiilis on oma .top ja .mark (teine päis); töölaua lehel on prototüübi päisel teised nimed.
+    return re.sub(r"\.top\b", ".v2top", re.sub(r"\.mark\b", ".v2mark", css))
 
 
 class _Lingid(HTMLParser):
@@ -171,8 +192,29 @@ def ehita(valjund=VALJUND, tana=None, A=None):
     tehtud["uudised.html"] = ("Uudised · Tehisaru seire", sisu)
     sisu, _ = L.numbrid_leht(A, N, tana)
     tehtud["numbrid.html"] = ("Numbrid ja allikad · Tehisaru seire", sisu)
+    # Töölaud (Kadri 11.12.2026): praeguse saidi lauad prototüübi päise all
+    kaust = T.ehita_praegune()
+    try:
+        lauad, h1d = {}, {}
+        for uus, vana, nimi, _ in T.LAUAD:
+            teema, sisu, h1d[uus] = T.laua_sisu((kaust / "sait" / vana).read_text(encoding="utf-8"), uus, L.KYSIMUSED)
+            lauad[uus] = (f"{nimi} · Töölaud · Tehisaru seire", sisu, teema)
+        T.kopeeri_varad(kaust / "sait", valjund, [s for _, s, _ in lauad.values()])
+    finally:
+        shutil.rmtree(kaust)
+    tehtud["toolaud.html"] = ("Töölaud · Tehisaru seire", T.indeks(h1d, e))
+    for kid, fail, _, _ in L.KYSIMUSED:
+        siia = [(f, n) for f, _, n, k in T.LAUAD if k == fail]
+        if siia:
+            title, sisu = tehtud[fail]
+            lingid = ", ".join(f'<a href="{f}">{e(n)}</a>' for f, n in siia)
+            tehtud[fail] = (title, sisu + f'<p class="laud-viide">Kogu tehniline pilt töölauas: {lingid}.</p>')
     for fail, (title, sisu) in tehtud.items():
         (valjund / fail).write_text(kest(fail, title, sisu, tana, varske), encoding="utf-8")
+    for fail, (title, sisu, teema) in lauad.items():
+        (valjund / fail).write_text(kest(fail, title, sisu, tana, varske, laud=teema), encoding="utf-8")
+    v2 = (SIIN / "v2.css").read_text(encoding="utf-8")
+    (valjund / "paise.css").write_text(paise_css(v2), encoding="utf-8")
     # Logod: ainult need, mida lehed kasutavad (praegusel saidil on neid üle 150)
     for f in sorted(set(re.findall(r'src="pilt/logod/([^"]+)"', "".join(t for _, t in tehtud.values())))):
         shutil.copy(SAIT / "pilt" / "logod" / f, valjund / "pilt" / "logod" / f)

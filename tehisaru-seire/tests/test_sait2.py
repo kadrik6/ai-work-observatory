@@ -30,13 +30,16 @@ def ehitatud(tmp_path_factory):
 
 def test_kaheksa_lehte(ehitatud):
     _, _, lehed = ehitatud
-    assert set(lehed) == {"index.html", "too.html", "kasutus.html", "suund.html", "suudab.html",
-                          "reeglid.html", "uudised.html", "numbrid.html"}
+    assert {f for f in lehed if not f.startswith("laud-")} == {"index.html", "too.html", "kasutus.html", "suund.html",
+                                                              "suudab.html", "reeglid.html", "uudised.html",
+                                                              "numbrid.html", "toolaud.html"}
 
 
 def test_igal_lehel_uks_luhike_h1_numbriga(ehitatud):
     _, _, lehed = ehitatud
     for nimi, s in lehed.items():
+        if nimi == "toolaud.html" or nimi.startswith("laud-"):
+            continue  # töölaud: lauad on praeguse saidi lehed oma pealkirjadega
         h1 = re.findall(r"<h1[^>]*>(.*?)</h1>", s, re.S)
         assert len(h1) == 1, nimi
         puhas = re.sub(r"<[^>]+>", "", h1[0])
@@ -142,3 +145,23 @@ def test_uudised_on_avalehe_esimesel_ekraanil_ja_igal_kusimusel(ehitatud):
     assert 'class="silt">uudis<' not in s  # tavaline uudis ei saa silti
     for f in ("too.html", "kasutus.html", "suund.html", "suudab.html", "reeglid.html"):
         assert "Uudised ja otsused, viimased 30 päeva" in lehed[f]
+
+
+def test_toolaud_hoiab_tehnilise_pildi_alles(ehitatud):
+    """Kadri 11.12.2026 kaardil „Töölaud samal saidil“: põhivaade on viis küsimust, praeguse saidi lauad on ühe
+    alamlehe all, igal laual on link küsimusele ja küsimuse lehel link lauale."""
+    import toolaud as T
+    v, _, lehed = ehitatud
+    for uus, vana, nimi, kys in T.LAUAD:
+        s = lehed[uus]
+        assert 'href="stiil.css"' in s and 'src="sait.js"' in s and 'class="v2top"' in s
+        assert 'aria-current=page>Töölaud' in s.replace('"', "")  # menüüs on Töölaud märgitud
+        assert f'href="{kys}"' in s and 'href="toolaud.html"' in s
+        assert f'href="{uus}"' in lehed[kys]  # küsimuse lehelt lauale
+        assert f'href="{uus}"' in lehed["toolaud.html"]
+        # praeguse saidi lingid, mida töölauas pole, viivad päris saidile; sisemised lingid on olemas
+        assert all(h in lehed for h in re.findall(r'href="(?!https?:|mailto:)([^"#]+\.html)', s)), uus
+    for f in ("stiil.css", "sait.js", "paise.css"):
+        assert (v / f).exists()
+    assert ".v2top" in (v / "paise.css").read_text(encoding="utf-8")
+    assert all('href="toolaud.html"' in s for s in lehed.values())  # menüüs igal lehel

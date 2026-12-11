@@ -43,7 +43,7 @@ KYSIMUSED = [
     ("suudab", "suudab.html", "Mida see suudab?", "Mida tehisaru suudab ja kas seda saab usaldada?"),
     ("reeglid", "reeglid.html", "Mida riik otsustab?", "Mida riik ja EL otsustavad?"),
 ]
-ABI = [("uudised.html", "Uudised"), ("numbrid.html", "Numbrid ja allikad")]
+ABI = [("uudised.html", "Uudised"), ("toolaud.html", "Töölaud"), ("numbrid.html", "Numbrid ja allikad")]
 # Uudise teema → küsimus. „andmed“ (andmepoliitika, avaandmed) ei vasta ühelegi viiest küsimusest ja on ainult uudiste lehel.
 TEEMA_KYS = {"koondamine": "too", "ai_too": "kasutus", "uuring": "kasutus", "riik": "reeglid", "strateegia": "reeglid",
              "ai_uldine": "suudab", "eksitav": "suudab"}

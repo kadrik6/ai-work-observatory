@@ -23,7 +23,7 @@ a:hover { color: var(--signal-strong); }
 .mark[aria-current] { color: var(--signal); }
 .kys-nav { flex: 1; min-width: 0; }
 .kys-nav ul, .abi-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
-.kys-nav a, .abi-nav a { display: block; padding: 6px 8px; border-radius: var(--radius-btn); color: var(--ink-2);
+.kys-nav a, .abi-nav a { display: block; padding: 6px 7px; border-radius: var(--radius-btn); color: var(--ink-2);
   text-decoration: none; font-size: 15px; white-space: nowrap; }
 .kys-nav a:hover, .abi-nav a:hover { color: var(--ink); background: var(--page); }
 .kys-nav a[aria-current], .abi-nav a[aria-current] { color: var(--ink); background: var(--signal-soft); font-weight: 600; }
@@ -138,6 +138,9 @@ tr.f td { background: var(--signal-soft); }
 .kysimus .a { display: block; margin-top: 2px; font-size: 16px; }
 .kysimus .s { display: block; margin-top: 8px; font-size: 13.6px; color: var(--ink-3); }
 
+.laud-viide { margin: 40px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-2); }
+.laudade-loend { border-top: 0; margin-top: 24px; padding-top: 0; max-width: 860px; }
+
 /* Loendid */
 .loend { list-style: none; margin: 0; padding: 0; }
 .loend li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
@@ -193,7 +196,8 @@ main[data-leht="uudised"] > .pea::before { height: auto; bottom: 0; opacity: .26
   main > .pea::before { height: 220px; opacity: .22; }
   main[data-leht="index"] > .pea::before { height: 460px; opacity: .24; }
 }
-@media (max-width: 420px) { .abi-nav .pikk { display: none; } .abi-nav a { padding: 6px 6px; } }
+@media (max-width: 1440px) { .abi-nav .pikk { display: none; } }
+@media (max-width: 420px) { .abi-nav a { padding: 6px 4px; } .top .wrap { gap: 0 6px; } }
 main[data-leht="uudised"] > .pea { padding-bottom: 18px; }
 main[data-leht="uudised"] > .pea::after { content: ""; position: absolute; left: 50%; width: 100vw; transform: translateX(-50%); bottom: 0; border-bottom: 1px solid var(--line); }
 
@@ -203,7 +207,7 @@ main[data-leht="uudised"] > .pea::after { content: ""; position: absolute; left:
 /* disainisüsteemi teine värv (--accent): märgina valgel 3,05:1, tumedal 6,4:1; tekstina --accent-text 6,2:1 ja 13:1 */
 .tapp { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--uudis); margin-right: 7px; vertical-align: 2px; flex: none; }
 .uv-mark { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--uudis); box-shadow: 0 0 0 3px var(--uudis-soft); align-self: center; }
-.abi-nav .tapp { margin: 0 0 0 5px; vertical-align: 1px; }
+.abi-nav .tapp { margin: 0 0 0 5px; vertical-align: 1px; position: static; }
 .uudisvoog { border-top: 2px solid var(--uudis); padding-top: 10px; }
 .uudisvoog ul { list-style: none; margin: 0; padding: 0; }
 .uudisvoog li { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
