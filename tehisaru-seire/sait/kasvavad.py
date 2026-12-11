@@ -72,7 +72,7 @@ def _vaike(s):
 
 VAIKE_OSKUS = ("Tehisaru", "Projektijuhtimine",
                "Andmeanalüüs", "Raamatupidamistarkvara", "Pilveteenused", "Turundustööriistad", "Automatiseerimine",
-               "Keevitus", "Suhtlemisoskus", "Meeskonnatöö", "Klienditeenindus", "Arvutioskus", "Analüüsioskus")
+               "Suhtlemisoskus", "Meeskonnatöö", "Klienditeenindus", "Arvutioskus", "Analüüsioskus")
 
 
 def loenduse_algus(O):
@@ -408,7 +408,9 @@ def oskused(A):
 # Keeled ja juhiluba ei ole saidil (Kadri 2.12.2026: „Eemalda igalt poolt keelele ja juhilubadele viitavad andmed, need on
 # täiesti ebarelevantsed“). Sait jätab need read välja ka siis, kui koguja vanem väljund neid veel sisaldab.
 VALJA = ("keeled", "muu")
-VALJA_NIMED = ("Eesti keel", "Inglise keel", "Vene keel", "Soome keel", "Juhiluba")
+# Keevitus on füüsiline töö, mitte tehisarule avatud ameti oskus (Kadri 11.12.2026: „see on tehniline, aga see on ikkagi
+# keevitaja ehk siis füüsilise töö tegija. Ehk see tuleb maha võtta“).
+VALJA_NIMED = ("Eesti keel", "Inglise keel", "Vene keel", "Soome keel", "Juhiluba", "Keevitus")
 # Üldoskused on peaaegu igas valdkonnas ees; vastuse lause räägib oskustest ja tööriistadest. Rühm „üldoskused“
 # (suhtlemisoskus, meeskonnatöö jt) lisandus 1.12.2026 (Kadri kaardil „Lisa kõik leitud“); sait töötab ka koguja varasema
 # väljundiga, kus seda rühma ei ole.
