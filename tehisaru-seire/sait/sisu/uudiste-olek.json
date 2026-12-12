@@ -1,5 +1,5 @@
 {
-  "viimane_kontroll": "2026-12-12T13:00:00+02:00",
+  "viimane_kontroll": "2026-12-12T18:05:00+02:00",
   "allikad": [
     {
       "nimi": "ERR uudised (RSS)",
@@ -14,12 +14,12 @@
     {
       "nimi": "Uudisteotsing (Eesti)",
       "ok": true,
-      "markus": "12.12: Kohtla-Järve kultuurikeskuse koondamine (arv teadmata, tehisaru ei mainita); 12.53: Äripäev (3D-stuudio, Jaan Tallinn), Kotka Äripäeva raadios"
+      "markus": "12.12: Kohtla-Järve kultuurikeskus; 12.53 Äripäev (3D-stuudio, Jaan Tallinn); 17.53 Töötukassa tehisarust statistikas, Microsoft Eestis"
     },
     {
       "nimi": "Uudisteotsing (maailm)",
       "ok": true,
-      "markus": "12.12: Eurostat III kvartali tööhõive; LA Times California reale levikuks; 12.53: Goldman Sachs noorte värbamine −10%"
+      "markus": "12.12: Eurostat III kv; Goldman Sachs noorte värbamine; 17.53 levik OECD ja California ridadele"
     },
     {
       "nimi": "Challenger kuuaruanne",
