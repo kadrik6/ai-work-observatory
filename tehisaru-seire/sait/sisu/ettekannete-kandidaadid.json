@@ -1,6 +1,15 @@
 {
  "kandidaadid": [
   {
+   "id": "l6ZIC9-9wr4",
+   "allikas": "ilo",
+   "pealkiri": "International Administrative Tribunals and Cross-fertilization.",
+   "avaldatud": "2026-12-04",
+   "url": "https://www.youtube.com/watch?v=l6ZIC9-9wr4",
+   "leitud": "2026-12-12",
+   "olek": "teemaväline"
+  },
+  {
    "id": "VVPrn8u15Pc",
    "allikas": "ilo",
    "pealkiri": "El mundo del trabajo cambia en América Latina y el Caribe: ¿Qué nos dicen realmente los datos?",
@@ -4017,16 +4026,6 @@
    "olek": "vana"
   },
   {
-   "id": "lex-fridman-lex-solo-grandmother",
-   "allikas": "lex-fridman",
-   "pealkiri": "Lex Solo #3 – In Memory of My Grandmother",
-   "avaldatud": "2020-09-07",
-   "url": "https://lexfridman.com/lex-solo-grandmother/",
-   "tekst_url": "https://lexfridman.com/lex-solo-grandmother/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
    "id": "mindscape-ama-december-2026",
    "allikas": "mindscape",
    "pealkiri": "AMA | December 2026",
@@ -5003,7 +5002,7 @@
   "uttv": 44462,
   "tds": "UC9ptGynkOPe3vFRW6otoI3g"
  },
- "uuendatud": "2026-12-11",
+ "uuendatud": "2026-12-12",
  "vead": [],
  "nahtud_vanad": [
   "-1xJ1vQXH6M",
