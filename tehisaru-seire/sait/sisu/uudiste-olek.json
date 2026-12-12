@@ -1,25 +1,25 @@
 {
-  "viimane_kontroll": "2026-12-11T18:05:00+02:00",
+  "viimane_kontroll": "2026-12-12T07:55:00+02:00",
   "allikad": [
     {
       "nimi": "ERR uudised (RSS)",
       "ok": true,
-      "markus": "11.12 hommik: välistööjõu piirarv (riik)"
+      "markus": "12.12 hommik: uut asjakohast pole"
     },
     {
       "nimi": "ERR News (RSS)",
       "ok": true,
-      "markus": "11.12 hommik: uut asjakohast pole"
+      "markus": "12.12 hommik: uut asjakohast pole"
     },
     {
       "nimi": "Uudisteotsing (Eesti)",
       "ok": true,
-      "markus": "11.12: uut Eesti koondamist pole; välistööjõu piirarv"
+      "markus": "12.12: Kohtla-Järve kultuurikeskuse koondamine (arv teadmata, tehisaru ei mainita)"
     },
     {
       "nimi": "Uudisteotsing (maailm)",
       "ok": true,
-      "markus": "11.12: Utah' tööhõiveameti tehisaru andmelaud, Euroopa Komisjoni AI Continent aruanded"
+      "markus": "12.12: Eurostat III kvartali tööhõive; LA Times California reale levikuks"
     },
     {
       "nimi": "Challenger kuuaruanne",
@@ -29,27 +29,27 @@
     {
       "nimi": "Arenguseire Keskus (RSS)",
       "ok": true,
-      "markus": "11.12: uut postitust pole (viimane 9.12)"
+      "markus": "12.12: uut postitust pole (viimane 9.12)"
     },
     {
       "nimi": "Eesti.ai uudised",
       "ok": true,
-      "markus": "11.12: uut uudist pole (viimane 27.11)"
+      "markus": "12.12: uut uudist pole peale 11.12 kokkuvõtte"
     },
     {
       "nimi": "Statistikaamet uudised",
       "ok": true,
-      "markus": "11.12: uut asjakohast uudist pole"
+      "markus": "12.12: uut asjakohast uudist pole"
     },
     {
       "nimi": "Riigi otsingud (site: ja uudised)",
       "ok": true,
-      "markus": "11.12: justdigi (korruptsiooniennetus, juba olemas), Riigikantselei AI Week (olemas), uut otsust pole peale välistööjõu piirarvu; KONTROLL 5/7"
+      "markus": "12.12: Riigikantselei arvamusuuring ja nõukoja soovitused (tagasiside 15.1.2027); justdigi 1 mitteasjakohane tulemus, ria.ee tühi; KONTROLL 5/7"
     },
     {
       "nimi": "OECD uudised (otsing)",
       "ok": true,
-      "markus": "9.12: uut OECD teadet pole (OECD küsitluse ümberjutustused, juba olemas)"
+      "markus": "12.12: uut OECD teadet pole (11.12 küsitlus juba olemas)"
     },
     {
       "nimi": "Riikide strateegiad",

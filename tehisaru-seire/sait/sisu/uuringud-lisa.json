@@ -299,5 +299,21 @@
 "leid": "Aastatel 2022–2025 vähenes alla 25-aastaste hõive IKT-ametites 23,5%, samas kui kogu tööturul oli sama vanuserühma langus 3,6%. 2023. aasta IKT-lõpetajatest töötas kaks aastat hiljem erialal ligi 48%, varasematel lendudel 53–57%. 35-aastaste ja vanemate hõive IKT-ametites kasvas. Aruanne kirjeldab muutust, kuid ei näita, kui suur osa sellest tuleb tehisarust.",
 "lisatud": "2026-12-11",
 "seire_kinnitatud": "2026-12-11"
+},
+{
+"id": "oecdges2026",
+"autorid": "OECD (Filippucci, Gal, Kozluk, Schief, Unsal, Cancellieri)",
+"aasta": 2026,
+"pealkiri": "AI adoption is widespread but still shallow: Evidence from the new Global Economic Survey on AI",
+"kanal": "OECD Artificial Intelligence Papers",
+"retsenseeritud": false,
+"url": "https://www.oecd.org/en/publications/ai-adoption-is-widespread-but-still-shallow_ab2795bf-en.html",
+"avaldatud": "2026-12-11",
+"meetod": "kusitlus",
+"kus": "62 riiki",
+"valim": "71 652 täiskasvanut 62 riigis, küsitlus veebruar–juuli 2026",
+"leid": "Enamikus OECD riikides on generatiivset tehisaru kasutanud 60–75% täiskasvanutest, kuid tööl kasutab seda iga päev keskmiselt ainult 6% ja oma põhiülesannetes 20% töötajatest. Rohkem kasutavad noored, kõrgharitud ja tehisarule avatud ametite töötajad. Tootlikkuse lisa 0,2–0,6 protsendipunkti aastas on hinnang, mitte mõõdetud tulemus.",
+"lisatud": "2026-12-12",
+"seire_kinnitatud": "2026-12-12"
 }
 ]
