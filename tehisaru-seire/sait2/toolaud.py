@@ -4,6 +4,7 @@ Põhivaade on viis küsimust. Töölaud on üks alamleht, mille all on praeguse 
 sama generaator (sait/ehita.py), samad andmed ja joonised. Prototüüp võtab igast lauast lehe <main> sisu ja paneb selle
 uue päise alla. Lingid lehtedele, mida töölauas ei ole, viivad päris saidile.
 """
+import csv
 import re
 import shutil
 import tempfile
@@ -25,6 +26,15 @@ KIRJELDUS = {
     "laud-ettevotlus.html": "Uued ettevõtted ja e-residentide ettevõtted, kes alustab ning kuidas Eesti ELis paistab",
 }
 VANA_UUS = {vana: uus for uus, vana, _, _ in LAUAD}
+# Uurimus 12.12.2026: iga laua all andmed CSV-na (Our World in Data ja Epoch AI tava). Ainult failid, mida laua kood loeb.
+ANDMED = {
+    "laud-tooriistad.html": ["el-jarjestus.csv", "cli-allalaadimised.csv", "indeed-tarkvara.csv"],
+    "laud-arendajad.html": ["it-toovahendid.csv", "so2026-kogemus.csv", "cli-allalaadimised.csv"],
+    "laud-ettevotlus.html": ["el-jarjestus.csv"],
+}
+KUUPAEVA_VEERUD = ("laaditud", "uuendatud", "loetud")
+ANDMETE_MARGE = ("Failid on selle saidi väljavõtted algallikatest; iga rea allikas ja link on failis. "
+                 "Andmete kasutamisel kehtivad algallika tingimused.")
 
 
 def ehita_praegune():
@@ -95,3 +105,38 @@ def kopeeri_varad(kaust, valjund, sisud):
         siht.parent.mkdir(parents=True, exist_ok=True)
         if (kaust / src).exists() and not siht.exists():
             shutil.copy(kaust / src, siht)
+
+
+def andmefailid(sisu_kaust, valjund, kp):
+    """Kopeerib laudade CSV-failid kausta andmed/ ja tagastab (laua plokk faili kaupa, töölaua tabeli read).
+    Kuupäev on failis endas (veerg laaditud, uuendatud või loetud), mitte faili muutmise aeg."""
+    (valjund / "andmed").mkdir(exist_ok=True)
+    info = {}
+    for nimi in sorted({f for ff in ANDMED.values() for f in ff}):
+        src = sisu_kaust / nimi
+        with src.open(encoding="utf-8", newline="") as fh:
+            read = list(csv.DictReader(fh))
+        if not read:
+            raise ValueError(f"Töölaua andmefail on tühi: {nimi}")
+        veerg = next((v for v in KUUPAEVA_VEERUD if v in read[0]), None)
+        paev = max((r[veerg] for r in read if r.get(veerg)), default="") if veerg else ""
+        shutil.copy(src, valjund / "andmed" / nimi)
+        info[nimi] = (len(read), list(read[0]), paev[:10])
+
+    def kirjeldus(nimi):
+        n, _, paev = info[nimi]
+        return f'<a href="andmed/{nimi}" download>{nimi}</a> ({n} rida{", loetud " + kp(paev) if paev else ""})'
+
+    plokid = {laud: (f'<p class="laud-andmed" id="laud-andmed">Andmed CSV-na: {"; ".join(kirjeldus(f) for f in ff)}. '
+                     f'{ANDMETE_MARGE}</p>') for laud, ff in ANDMED.items()}
+    tabel = [(nimi, *info[nimi]) for nimi in info]
+    return plokid, tabel
+
+
+def andmete_tabel(tabel, e, kp):
+    """toolaud.html: kõik andmefailid ühes tabelis."""
+    rr = "".join(f'<tr><td><a href="andmed/{e(n)}" download>{e(n)}</a></td><td class="num">{k}</td>'
+                 f'<td>{e(", ".join(v))}</td><td>{kp(p) if p else "iga rea juures"}</td></tr>' for n, k, v, p in tabel)
+    return (f'<section class="jaotis" id="andmed" aria-labelledby="h-andmed"><h2 id="h-andmed">Andmed CSV-na</h2>'
+            f'<p>{ANDMETE_MARGE}</p><div class="tbl"><table><thead><tr><th>Fail</th><th>Ridu</th><th>Veerud</th>'
+            f'<th>Loetud</th></tr></thead><tbody>{rr}</tbody></table></div></section>')

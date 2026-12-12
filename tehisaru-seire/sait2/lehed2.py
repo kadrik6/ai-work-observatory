@@ -480,7 +480,8 @@ def tana_leht(A, N, tana, vastused):
 def uudised_leht(A, N, tana):
     U = sorted(A["uudised"], key=lambda u: u["kuupaev"], reverse=True)
     h1 = f'Uudised, uuringud ja otsused küsimuste kaupa, uusim <b>{kp(U[0]["kuupaev"])}</b>'
-    lause = 'Iga rida on märgitud: uudis, uuring, aruanne, arvamus või eksitav väide. Read on rühmitatud viie küsimuse järgi.'
+    lause = ('Iga rida on märgitud uudiseks, uuringuks, aruandeks, arvamuseks või eksitavaks väiteks ja rühmitatud viie küsimuse järgi. '
+             'Uusimad uudised on ka <a href="uudised.xml">Atom-voona</a>, mida saab lugeda voolugejas.')
     out = [pea(h1, lause, [("Seire uudiste loendus", REPO + "tehisaru-seire/sait/sisu/uudised.jsonl", f"kontrollitud {kp(A['uudiste_olek']['viimane_kontroll'][:10])}")])]
     for kid, fail, menuu, taisk in KYSIMUSED + [("muu", "", "Andmed ja muu", "Andmed ja muu")]:
         rr = [u for u in U if (kysimus_uudisele(u) or "muu") == kid]

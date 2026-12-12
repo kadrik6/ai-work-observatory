@@ -165,3 +165,34 @@ def test_toolaud_hoiab_tehnilise_pildi_alles(ehitatud):
         assert (v / f).exists()
     assert ".v2top" in (v / "paise.css").read_text(encoding="utf-8")
     assert all('href="toolaud.html"' in s for s in lehed.values())  # menüüs igal lehel
+
+
+def test_uudiste_voog_on_korrektne_atom(ehitatud):
+    """Uurimus 12.12.2026: Atom-voog, uusimad ees, ilma üldiste päevakordadeta ja autori nimeta; igal lehel link voole."""
+    import xml.etree.ElementTree as ET
+    v, _, lehed = ehitatud
+    tekst = (v / "uudised.xml").read_text(encoding="utf-8")
+    juur = ET.fromstring(tekst)
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    kirjed = juur.findall("a:entry", ns)
+    assert 10 <= len(kirjed) <= 40
+    ajad = [k.find("a:updated", ns).text for k in kirjed]
+    assert ajad == sorted(ajad, reverse=True)
+    assert juur.find("a:updated", ns).text == ajad[0]
+    assert all(k.find("a:link", ns).get("href").startswith("http") for k in kirjed)
+    assert not any("päevakord" in k.find("a:title", ns).text.lower() for k in kirjed)
+    assert not ehita2.NIMI.search(tekst)
+    assert all('type="application/atom+xml"' in s for s in lehed.values())
+    assert 'href="uudised.xml"' in lehed["uudised.html"]
+
+
+def test_laudade_andmed_csv_na(ehitatud):
+    """Uurimus 12.12.2026: laua all on lingid CSV-failidele, failid on samad mis andmekihis ja töölauas on nende tabel."""
+    import toolaud as T
+    v, _, lehed = ehitatud
+    for laud, failid in T.ANDMED.items():
+        for f in failid:
+            assert f'href="andmed/{f}"' in lehed[laud]
+            assert (v / "andmed" / f).read_bytes() == (JUUR / "sait" / "sisu" / f).read_bytes()
+            assert f'href="andmed/{f}"' in lehed["toolaud.html"]
+        assert "algallika tingimused" in lehed[laud]

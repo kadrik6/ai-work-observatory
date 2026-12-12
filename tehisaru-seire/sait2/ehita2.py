@@ -26,6 +26,7 @@ import andmekiht  # noqa: E402
 import lehed2 as L  # noqa: E402
 import register  # noqa: E402
 import toolaud as T  # noqa: E402
+import voog as V  # noqa: E402
 from komponendid import e, kp  # noqa: E402
 
 VALJUND = SIIN.parent / "valjund" / "sait2"
@@ -71,6 +72,7 @@ def kest(fail, title, sisu, tana, varske=False, laud=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="tokenid.css">
+<link rel="alternate" type="application/atom+xml" title="Tehisaru seire: uudised" href="uudised.xml">
 {pea_lisa}
 </head>
 <body>
@@ -144,7 +146,10 @@ def kontrolli(valjund, N):
                 continue
             fail, _, ankur = h.partition("#")
             fail = fail or nimi
-            if fail not in lehed:
+            if not fail.endswith(".html"):  # andmefail või voog (uudised.xml): peab olemas olema
+                if not (valjund / fail).exists():
+                    vead.append(f"{nimi}: link olematule failile {h}")
+            elif fail not in lehed:
                 vead.append(f"{nimi}: link olematule lehele {h}")
             elif ankur and ankur not in lehed[fail].ids:
                 vead.append(f"{nimi}: link olematule ankrule {h}")
@@ -159,7 +164,7 @@ def kontrolli(valjund, N):
         elif n.ankur not in lehed[n.kodu].ids:
             vead.append(f"Number {i}: ankur {n.ankur} puudub lehel {n.kodu}")
     for f in valjund.rglob("*"):
-        if f.suffix in (".html", ".css", ".js") and NIMI.search(f.read_text(encoding="utf-8")):
+        if f.suffix in (".html", ".css", ".js", ".xml") and NIMI.search(f.read_text(encoding="utf-8")):
             vead.append(f"{f.name}: lehel on autori nimi")
     if vead:
         raise EhitusViga("\n".join(vead))
@@ -190,6 +195,9 @@ def ehita(valjund=VALJUND, tana=None, A=None):
     tehtud["index.html"] = ("Tehisaru seire: täna", sisu)
     sisu, _ = L.uudised_leht(A, N, tana)
     tehtud["uudised.html"] = ("Uudised · Tehisaru seire", sisu)
+    # Atom-voog (uurimus 12.12.2026): samad read mis uudiste lehel, uusimad ees
+    (valjund / "uudised.xml").write_text(
+        V.atom(A["uudised"], tana, L.kysimus_uudisele, {k: m for k, _, m, _ in L.KYSIMUSED}), encoding="utf-8")
     sisu, _ = L.numbrid_leht(A, N, tana)
     tehtud["numbrid.html"] = ("Numbrid ja allikad · Tehisaru seire", sisu)
     # Töölaud (Kadri 11.12.2026): praeguse saidi lauad prototüübi päise all
@@ -202,7 +210,10 @@ def ehita(valjund=VALJUND, tana=None, A=None):
         T.kopeeri_varad(kaust / "sait", valjund, [s for _, s, _ in lauad.values()])
     finally:
         shutil.rmtree(kaust)
-    tehtud["toolaud.html"] = ("Töölaud · Tehisaru seire", T.indeks(h1d, e))
+    # Uurimus 12.12.2026: laudade andmed CSV-na laua all ja töölaua tabelis
+    plokid, andmetabel = T.andmefailid(SAIT / "sisu", valjund, kp)
+    lauad = {f: (t, s + plokid.get(f, ""), te) for f, (t, s, te) in lauad.items()}
+    tehtud["toolaud.html"] = ("Töölaud · Tehisaru seire", T.indeks(h1d, e) + T.andmete_tabel(andmetabel, e, kp))
     for kid, fail, _, _ in L.KYSIMUSED:
         siia = [(f, n) for f, _, n, k in T.LAUAD if k == fail]
         if siia:
