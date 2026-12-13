@@ -1,25 +1,25 @@
 {
-  "viimane_kontroll": "2026-12-12T18:05:00+02:00",
+  "viimane_kontroll": "2026-12-13T07:50:00+02:00",
   "allikad": [
     {
       "nimi": "ERR uudised (RSS)",
       "ok": true,
-      "markus": "12.12 hommik: uut asjakohast pole"
+      "markus": "13.12 hommik: uut asjakohast pole"
     },
     {
       "nimi": "ERR News (RSS)",
       "ok": true,
-      "markus": "12.12 hommik: uut asjakohast pole"
+      "markus": "13.12 hommik: uut asjakohast pole"
     },
     {
       "nimi": "Uudisteotsing (Eesti)",
       "ok": true,
-      "markus": "12.12: Kohtla-Järve kultuurikeskus; 12.53 Äripäev (3D-stuudio, Jaan Tallinn); 17.53 Töötukassa tehisarust statistikas, Microsoft Eestis"
+      "markus": "13.12: uut Eesti koondamist pole; koondajate jätkulood (12 firmat) tühjad"
     },
     {
       "nimi": "Uudisteotsing (maailm)",
       "ok": true,
-      "markus": "12.12: Eurostat III kv; Goldman Sachs noorte värbamine; 17.53 levik OECD ja California ridadele"
+      "markus": "13.12: uut olulist pole (California seaduse ja OECD küsitluse kordused)"
     },
     {
       "nimi": "Challenger kuuaruanne",
@@ -29,27 +29,27 @@
     {
       "nimi": "Arenguseire Keskus (RSS)",
       "ok": true,
-      "markus": "12.12: uut postitust pole (viimane 9.12)"
+      "markus": "13.12: uut postitust pole (viimane 9.12)"
     },
     {
       "nimi": "Eesti.ai uudised",
       "ok": true,
-      "markus": "12.12: uut uudist pole peale 11.12 kokkuvõtte"
+      "markus": "13.12: uut uudist pole (viimane 11.12)"
     },
     {
       "nimi": "Statistikaamet uudised",
       "ok": true,
-      "markus": "12.12: uut asjakohast uudist pole"
+      "markus": "13.12: andmekool #19 tööturu näitajatest (8.12) lisatud"
     },
     {
       "nimi": "Riigi otsingud (site: ja uudised)",
       "ok": true,
-      "markus": "12.12: Riigikantselei arvamusuuring ja nõukoja soovitused (tagasiside 15.1.2027); justdigi 1 mitteasjakohane tulemus, ria.ee tühi; KONTROLL 5/7"
+      "markus": "13.12: valitsus.ee, riigikantselei.ee ja justdigi uusi asjakohaseid teateid ei andnud; ria.ee tühi; KONTROLL 5/7"
     },
     {
       "nimi": "OECD uudised (otsing)",
       "ok": true,
-      "markus": "12.12: uut OECD teadet pole (11.12 küsitlus juba olemas)"
+      "markus": "13.12: uut OECD teadet töö kohta pole"
     },
     {
       "nimi": "Riikide strateegiad",
