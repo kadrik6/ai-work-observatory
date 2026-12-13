@@ -60,13 +60,13 @@ def _oskustega(A):
     osk = lambda *rr: [{"nimi": n, "ruhm": r, "kuulutusi": k, "tooandjaid": t} for n, r, k, t in rr]  # noqa: E731
     K["oskused"] = {
         "kuupaev": K["uuendatud"][:10], "kuulutusi": kokku, "loetavaid": loetav, "tooandjaid": 150, "valdkonna_miinimum": 25,
-        "oskused": osk(("Inglise keel", "keeled", 300, 90), ("Juhiluba", "muu", 200, 30), ("Tehisaru", "tehisaru", 120, 30),
+        "oskused": osk(("Inglise keel", "keeled", 300, 90), ("Juhiluba", "muu", 200, 30), ("Keevitus", "tehnika", 90, 2), ("Tehisaru", "tehisaru", 120, 30),
                        ("Excel", "andmed", 60, 25), ("SQL", "andmed", 50, 15), ("Python", "andmed", 40, 9), ("Figma", "disain ja turundus", 0, 0)),
         "valdkonniti": [
             {"nimi": "Infotehnoloogia", "kuulutusi": 200, "loetavaid": 130, "tooandjaid": 36,
              "oskused": osk(("Inglise keel", "keeled", 70, 20), ("Tehisaru", "tehisaru", 80, 21), ("SQL", "andmed", 40, 12), ("Python", "andmed", 35, 9))},
             {"nimi": "Teenindus", "kuulutusi": 600, "loetavaid": 500, "tooandjaid": 31,
-             "oskused": osk(("Vene keel", "keeled", 58, 10), ("Excel", "andmed", 12, 4))}],
+             "oskused": osk(("Vene keel", "keeled", 58, 10), ("Keevitus", "tehnika", 30, 2), ("Excel", "andmed", 12, 4))}],
         "ajalugu": [{"kuupaev": K["uuendatud"][:10], "kuulutusi": kokku, "loetavaid": loetav}],
     }
     T = K["it_toovahendid"]
@@ -325,8 +325,8 @@ def test_oskuste_lause_jatab_keeled_ja_juhiloa_eraldi(A):
     assert V["lause"] == (f"Tehisaru {pr(120 / n * 100, 0)}%, Excel {pr(60 / n * 100, 0)}% ja SQL {pr(50 / n * 100, 0)}% loetavatest "
                           f"kuulutustest; IT-kuulutustes tehisaru {pr(80 / 130 * 100, 0)}%, SQL {pr(40 / 130 * 100, 0)}% ja Python {pr(35 / 130 * 100, 0)}%")
     assert "jälgitud" not in V["lause"]
-    assert not {"Inglise keel", "Vene keel", "Juhiluba"} & {r["nimi"] for r in O["oskused"]}  # Kadri 2.12.2026: välja
-    assert not {"Inglise keel", "Vene keel"} & {r["nimi"] for f in O["valdkonniti"] for r in f["oskused"]}
+    assert not {"Inglise keel", "Vene keel", "Juhiluba", "Keevitus"} & {r["nimi"] for r in O["oskused"]}  # Kadri 2.12 ja 11.12.2026
+    assert not {"Inglise keel", "Vene keel", "Keevitus"} & {r["nimi"] for f in O["valdkonniti"] for r in f["oskused"]}
     O2 = copy.deepcopy(O)
     O2["oskused"] = [r for r in O2["oskused"] if r["ruhm"] not in kv.YLDISED]
     assert kv.oskuste_vastus(O2)["lause"] == V["lause"]  # keelte olemasolu lauset ei muuda

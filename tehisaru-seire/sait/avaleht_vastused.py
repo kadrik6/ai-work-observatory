@@ -45,7 +45,7 @@ def ameti_otsing():
   <div class="pn-h"><h2 id="h-puudutab"><span class="kys">Mis sind puudutab?</span> <b>Vaata oma ametit</b> ¦ näed, kui suure osa ameti ülesannetest saab generatiivne tehisaru ära teha (ILO hinnang) ja kas Eestis on selliseid töökohti koondatud</h2></div>
   <div class="ao-otsi" hidden>
     <label for="ao-sisend">Sinu amet</label>
-    <input id="ao-sisend" type="search" autocomplete="off" placeholder="nt raamatupidaja, õpetaja, keevitaja" aria-controls="ao-tulemused" aria-describedby="ao-abi">
+    <input id="ao-sisend" type="search" autocomplete="off" placeholder="nt raamatupidaja, õpetaja, programmeerija" aria-controls="ao-tulemused" aria-describedby="ao-abi">
     <p id="ao-abi" class="ps">Kirjuta vähemalt kolm tähte ja vali amet. Loendis on {len(am)} ametit Statistikaameti andmetest.</p>
     <ul id="ao-tulemused" class="ao-tul" aria-live="polite"></ul>
   </div>

@@ -271,7 +271,7 @@ OSKUSED = [
     ("Canva", "disain ja turundus", re.compile(r"\bcanva\b", re.I)),
     ("Turundustööriistad (Google Ads, Analytics, SEO)", "disain ja turundus", re.compile(r"google ads|google analytics|\bga4\b|\bseo\b|meta ads|facebook ads", re.I)),
     ("CAD", "tehnika", re.compile(r"autocad|solidworks|\bcad\b|revit|archicad", re.I)),
-    ("Keevitus", "tehnika", re.compile(r"keevit|\bwelding\b|\bwelder", re.I)),
+    # Keevitust ei loeta (Kadri 11.12.2026: füüsiline töö, „see tuleb maha võtta“). Ülejäänud ridade arvud ei muutu.
     # Keeled ja juhiluba ei ole nimestikus (Kadri 2.12.2026: „Eemalda igalt poolt keelele ja juhilubadele viitavad
     # andmed, need on täiesti ebarelevantsed“). Ülejäänud ridade arvud ei muutu, seega nimestiku versioon jääb samaks.
     # Üldoskused (Kadri 1.12.2026 kaardil „Lisa kõik leitud“): eraldi rühm, sest need on peaaegu igas valdkonnas ega
@@ -305,7 +305,7 @@ def _tooandjad(vv):
 # võeti 2.12.2026 välja; see ei muuda teiste ridade arve, seega versioon jääb 2. 3 = tehisaru rida ei loe tausta
 # fraase (AI_TAUST, Kadri 3.12.2026), tehisaru arv ei ole versiooniga 2 võrreldav.
 NIMESTIK = 3
-EEMALDATUD = ("Eesti keel", "Inglise keel", "Vene keel", "Soome keel", "Juhiluba")
+EEMALDATUD = ("Eesti keel", "Inglise keel", "Vene keel", "Soome keel", "Juhiluba", "Keevitus")
 
 
 def _oskuste_read(vv):

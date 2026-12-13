@@ -234,21 +234,22 @@ def test_ai_tood_loeb_keelenoude_koodi_ja_uldoskused_eraldi_ruhmas(tmp_path):
     assert not {"keeled", "muu"} & set(ruhm.values())  # keeli ja juhiluba ei loeta (Kadri 2.12.2026)
     assert O["nimestik"] == 3 and O["ajalugu"][-1]["nimestik"] == 3  # aegrea murdekoht: vana nimestiku arvudega ei võrrelda
     assert (arv["Suhtlemisoskus"], arv["Meeskonnatöö"], arv["Klienditeenindus"], arv["Arvutioskus"], arv["Analüüsioskus"]) == (1, 1, 1, 1, 1)
-    assert (arv["MS Office"], arv["ERP"], arv["Keevitus"]) == (1, 1, 1)
+    assert (arv["MS Office"], arv["ERP"]) == (1, 1) and "Keevitus" not in arv  # Kadri 11.12.2026: keevitus välja
     assert arv["Automatiseerimine"] == 1  # „tööstusautomaatika“ on teine eriala ega loe
     assert {n for n, g in ruhm.items() if g == "üldoskused"} == {"Suhtlemisoskus", "Meeskonnatöö", "Klienditeenindus", "Arvutioskus", "Analüüsioskus"}
-    assert ruhm["MS Office"] == ruhm["ERP"] == "äritarkvara" and ruhm["Keevitus"] == "tehnika"
-    assert len(O["oskused"]) == 36 and len(arv) == 36  # 31 oskust ja tööriista, 5 üldoskust
+    assert ruhm["MS Office"] == ruhm["ERP"] == "äritarkvara"
+    assert len(O["oskused"]) == 35 and len(arv) == 35  # 30 oskust ja tööriista, 5 üldoskust
     assert "Eesti keel" not in O["ajalugu"][-1] and "üldoskused" in O["markus"] and "keel" not in O["markus"]
 
 
 def test_oskuste_ajaloost_kaovad_keeled_ja_juhiluba():
-    """Kadri 2.12.2026: keeli ja juhiluba ei loeta; ka varasemate päevade arvud võetakse ajaloost välja."""
+    """Kadri 2.12.2026: keeli ja juhiluba ei loeta; ka varasemate päevade arvud võetakse ajaloost välja.
+    Sama kehtib keevituse kohta (Kadri 11.12.2026)."""
     import importlib.util
     spec = importlib.util.spec_from_file_location("ai_tood_ajalugu", UUENDUS / "ai_tood.py")
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
-    vana = [{"kuupaev": "2026-12-01", "nimestik": 2, "loetavaid": 10, "Eesti keel": 7, "Juhiluba": 2, "Tehisaru": 1}]
+    vana = [{"kuupaev": "2026-12-01", "nimestik": 2, "loetavaid": 10, "Eesti keel": 7, "Juhiluba": 2, "Keevitus": 3, "Tehisaru": 1}]
     O = m.oskused([{"id": 1, "positionTitle": "Analüütik", "employerName": "A", "positionContent": "SQL " + "x" * 400}],
                   {}, "2026-12-02", vana)
     assert O["ajalugu"][0] == {"kuupaev": "2026-12-01", "nimestik": 2, "loetavaid": 10, "Tehisaru": 1}

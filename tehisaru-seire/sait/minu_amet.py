@@ -153,7 +153,7 @@ def sec_vali(A, am, R):
   </header>
   <div class="ma-otsi" hidden>
     <label for="ma-sisend">Amet</label>
-    <input id="ma-sisend" type="search" autocomplete="off" placeholder="nt raamatupidaja, õpetaja, keevitaja" aria-controls="ma-tulemused" aria-describedby="ma-abi">
+    <input id="ma-sisend" type="search" autocomplete="off" placeholder="nt raamatupidaja, õpetaja, programmeerija" aria-controls="ma-tulemused" aria-describedby="ma-abi">
     <p id="ma-abi" class="ps">Kirjuta vähemalt kolm tähte. Nimed on Statistikaameti ametiloendist, näiteks „Raamatupidamise tippspetsialistid“; otsing leiab ka sõna tüve järgi.</p>
     <ul id="ma-tulemused" class="ma-tul" aria-live="polite"></ul>
   </div>
