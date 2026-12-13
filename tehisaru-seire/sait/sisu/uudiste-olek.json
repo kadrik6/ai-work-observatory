@@ -1,15 +1,15 @@
 {
-  "viimane_kontroll": "2026-12-13T07:50:00+02:00",
+  "viimane_kontroll": "2026-12-13T13:05:00+02:00",
   "allikad": [
     {
       "nimi": "ERR uudised (RSS)",
       "ok": true,
-      "markus": "13.12 hommik: uut asjakohast pole"
+      "markus": "13.12 12.53: Treufeldti intervjuu (eestikeelse keelemudeli testimise töö kadus) ja Põderi arvamus terviseandmetest lisatud"
     },
     {
       "nimi": "ERR News (RSS)",
       "ok": true,
-      "markus": "13.12 hommik: uut asjakohast pole"
+      "markus": "13.12 12.53: uut asjakohast pole"
     },
     {
       "nimi": "Uudisteotsing (Eesti)",
@@ -19,7 +19,7 @@
     {
       "nimi": "Uudisteotsing (maailm)",
       "ok": true,
-      "markus": "13.12: uut olulist pole (California seaduse ja OECD küsitluse kordused)"
+      "markus": "13.12 12.53: uut pole (Implan, ISC2, SAP juba kirjas)"
     },
     {
       "nimi": "Challenger kuuaruanne",
