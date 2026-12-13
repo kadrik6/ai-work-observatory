@@ -410,7 +410,7 @@ def suund(A, N, tana):
     k100 = we["koolitus_100"]
     kr = [("Ei vaja koolitust", k100["ei_vaja"], ""), ("Õpib praeguses ametis", k100["ametis"], ""),
           ("Õpib ja liigub uude rolli", k100["uude_rolli"], ""), ("Jääb tõenäoliselt koolituseta", k100["jaab_ilma"], "")]
-    po = ", ".join(e(x.lower() if i else x) for i, x in enumerate(we["pohioskused"][:3]))
+    po = ", ".join(e(x.lower()) for x in we["pohioskused"][:3])
     ka = ", ".join(e(x.lower()) for x in we["kasvavad_oskused"][2:])
     out.append(jaotis("tooandjad", "Mida tööandjad oskustest ootavad?",
                       f'Eestis tegutsevate suurettevõtete hinnangul vajab 2032. aastaks koolitust <b>{we["koolitust_vajab_pr"]} töötajat 100-st</b>.',
