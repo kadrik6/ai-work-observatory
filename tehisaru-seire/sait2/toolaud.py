@@ -89,7 +89,10 @@ def laua_sisu(lahe_html, uus, kysimused):
 
 def indeks(lauad_h1, e):
     """toolaud.html: üks rida laua kohta, laua enda pealkiri on vastus."""
-    read = "".join(f'<li><a class="kysimus" href="{f}"><span class="q">{e(n)}</span><span class="a">{e(lauad_h1[f] if re.search(r"\d", lauad_h1[f]) else KIRJELDUS.get(f, lauad_h1[f]))}</span></a></li>' for f, _, n, _ in LAUAD)
+    # Python 3.10 ja 3.11 ei luba f-stringi avaldises kaldkriipsu (CI jooksutab 3.10), seega vastus arvutatakse eraldi.
+    def vastus(f):
+        return lauad_h1[f] if re.search(r"\d", lauad_h1[f]) else KIRJELDUS.get(f, lauad_h1[f])
+    read = "".join(f'<li><a class="kysimus" href="{f}"><span class="q">{e(n)}</span><span class="a">{e(vastus(f))}</span></a></li>' for f, _, n, _ in LAUAD)
     return (f'<div class="pea"><h1>Töölaud</h1>'
             f'<p class="lead">Kogu tehniline pilt ühes kohas: tööriistad, kuulutuste oskused, mudelid ja ettevõtlus. '
             f'Lauad uuenevad samade andmetega nagu põhivaade; põhivaade näitab neist ainult vastuse.</p></div>'
