@@ -117,6 +117,16 @@ def mtekst(x, k=0):
     return f'{"+" if x >= 0 else "−"}{pr(abs(x), k)}%'
 
 
+def wef():
+    """WEF Future of Jobs Report 2027: Eesti majandusprofiil ja maailma võrdlus (sait/sisu/wef-foj-2027-eesti.json)."""
+    import json
+    return json.loads((SISU / "wef-foj-2027-eesti.json").read_text(encoding="utf-8"))
+
+
+WEF_MARGE = ("Eestis tegutsevate vähemalt 500 töötajaga ettevõtete ootus aastaks 2032, mitte mõõtmine. "
+             "Eesti valimis on vähemalt 20 vastust; täpset arvu WEF ei avalda.")
+
+
 def koosta(A, tana=None):
     """Kõik registri numbrid. tana: vaatamise päev (testides kindel)."""
     tana = tana or datetime.date.today()
@@ -178,6 +188,13 @@ def koosta(A, tana=None):
             REPO + "tooelu-seire/koondamised_ee.json", max(j["kuupaev"] for j in J), "iga päev", len(J),
             "Loendus ei ole täielik. Statistikasse jõuavad need koondamised 2027. aastal.", dict(juhtumid=J)))
 
+    W = wef()
+    we, wm = W["eesti"], W["maailm"]
+    lisa(Nr("wef-ee-kasv", "too.html", "tooandjad", "Suurettevõtted, kes ootavad oma valdkonnas töötajate arvu kasvu",
+            f"{we['kasvu_ootab_pr']}%", "ootus aastaks 2032 (küsitlus 2026)", f"tööjõu piirangut peab oluliseks {we['inimkapitali_piirang_pr']}%",
+            "küsitlus", f"WEF, Future of Jobs Report 2027, lk {we['lk']}", W["pdf"], W["avaldatud"], "umbes iga kahe aasta järel",
+            we["kasvu_ootab_pr"], WEF_MARGE, dict(W=W)))
+
     # ---------------------------------------------------------------- Kuidas töö muutub? (kasutus.html)
     wp = _ryhm(A, "IT71", "I_IUAIWP", "SAL_SELF_FAM")
     y1 = max(wp)
@@ -215,6 +232,12 @@ def koosta(A, tana=None):
             "hinnang", "GitHub Octoverse 2026", gh[0]["url"], "2026-09", "kord aastas", gh_v,
             "GitHubi enda mõõtmine oma platvormil (alampiir): tuvastatav agent tegi esimese mustandi."))
 
+    lisa(Nr("wef-ee-automatiseerib", "kasutus.html", "tooandjad",
+            "Suurettevõtted, kes kavatsevad tehisarust kasu saada eelkõige olemasolevaid ülesandeid automatiseerides",
+            f"{we['automatiseerib_pr']}%", "ootus aastaks 2032 (küsitlus 2026)", f"ametitest muutub struktuurselt {we['struktuurne_muutus_pr']}%",
+            "küsitlus", f"WEF, Future of Jobs Report 2027, lk {we['lk']}", W["pdf"], W["avaldatud"], "umbes iga kahe aasta järel",
+            we["automatiseerib_pr"], WEF_MARGE, dict(W=W)))
+
     # ---------------------------------------------------------------- Mida õppida? (suund.html)
     O = kasvavad.oskused(A)
     V = kasvavad.ai_valdkonniti(O)
@@ -239,6 +262,12 @@ def koosta(A, tana=None):
             "statistika", "Statistikaamet, TT2109", TT2109_URL, R["uuendatud"], "kord aastas (veebruaris)", len(kv["kasv"]),
             "Piir (2000 inimest ja 10%) on seire valik, sest Statistikaamet selles tabelis usalduspiire ei avalda.",
             dict(R=R, kv=kv)))
+
+    lisa(Nr("wef-ee-koolitus", "suund.html", "tooandjad", "Töötajad, kes vajavad tööandja hinnangul 2032. aastaks koolitust",
+            f"{we['koolitust_vajab_pr']} / 100", "ootus aastaks 2032 (küsitlus 2026)",
+            f"neist {we['koolitus_100']['jaab_ilma']} jääb tõenäoliselt ilma", "küsitlus",
+            f"WEF, Future of Jobs Report 2027, lk {we['lk']}", W["pdf"], W["avaldatud"], "umbes iga kahe aasta järel",
+            we["koolitust_vajab_pr"], WEF_MARGE, dict(W=W)))
 
     # ---------------------------------------------------------------- Mida tehisaru suudab? (suudab.html)
     MK = mudelid.kokkuvote(A["mudelite_voimekus"])

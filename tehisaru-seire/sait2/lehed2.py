@@ -20,7 +20,7 @@ import joonised as J  # noqa: E402
 import mudelid  # noqa: E402
 from andmekiht import AndmeViga  # noqa: E402
 from komponendid import e, kp, pr  # noqa: E402
-from register import LIIGID, REPO, arv, mtekst, tuhat  # noqa: E402
+from register import LIIGID, REPO, TT2109_URL, _csv, arv, mtekst, tuhat, wef  # noqa: E402
 import lae_logod  # noqa: E402
 import json as _json  # noqa: E402
 
@@ -176,6 +176,41 @@ def otsuse_rida(o):
                           f'{e(o["nimi"])}</a><span class="silt otsus">otsus</span></span></li>')
 
 
+# ---------------------------------------------------------------- WEF Future of Jobs 2027 (Eesti profiil)
+
+WEF_EI = ("Kas see juhtub. Need on ootused aastaks 2032, mitte mõõtmine. Eesti osa põhineb vähemalt 20 vastusel "
+          "vähemalt 500 töötajaga ettevõtetelt, kes Eestis tegutsevad; paljud neist on rahvusvahelised. "
+          "Väiksemate ettevõtete ootusi see ei kirjelda.")
+
+
+def wef_allikas(W, lk=True):
+    return [(f"WEF, Future of Jobs Report 2027" + (f", lk {W['eesti']['lk']}" if lk else ""), W["pdf"], kp(W["avaldatud"]))]
+
+
+def wef_vordlus(W):
+    """Eesti ja maailma võrdlus ühes tabelis (ainult siin, klõpsu taga)."""
+    we, wm = W["eesti"], W["maailm"]
+    read = [("Ootab oma valdkonnas töötajate arvu kasvu", we["kasvu_ootab_pr"], wm["kasvu_ootab_pr"], "%"),
+            ("Peab tööjõu piirangut oluliseks", we["inimkapitali_piirang_pr"], wm["inimkapitali_piirang_pr"], "%"),
+            ("Ametitest muutub struktuurselt", we["struktuurne_muutus_pr"], wm["struktuurne_muutus_pr"], "%"),
+            ("Põhioskustest muutub", we["oskuste_muutus_pr"], wm["oskuste_muutus_pr"], "%"),
+            ("Saab tehisarust kasu eelkõige automatiseerides", we["automatiseerib_pr"], wm["automatiseerib_pr"], "%"),
+            ("Kasvatab väljasttellimist", we["valjasttellimine_pr"], wm["valjasttellimine_pr"], "%"),
+            ("Vajab koolitust (töötajat 100-st)", 100 - we["koolitus_100"]["ei_vaja"], 100 - wm["koolitus_100"]["ei_vaja"], ""),
+            ("Jääb koolituseta (töötajat 100-st)", we["koolitus_100"]["jaab_ilma"], wm["koolitus_100"]["jaab_ilma"], "")]
+    rows = "".join(f'<tr><td>{e(n)}</td><td class="v">{a}{u}</td><td class="v">{b}{u}</td></tr>' for n, a, b, u in read)
+    return (f'<div class="tbl"><table><thead><tr><th>Suurettevõtete ootus aastaks 2032</th><th class="v">Eesti</th>'
+            f'<th class="v">Maailm</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p>Maailmas ootavad {wm["vastajaid"]} suurettevõtet 55 riigist, et aastaks 2032 tekib {wm["loodavad_mln"]} miljonit '
+            f'ja kaob {wm["kaovad_mln"]} miljonit töökohta. Tehisaru loob nende hinnangul umbes {wm["tehisaru_loob_mln"]} ja kaotab '
+            f'{wm["tehisaru_kaotab_mln"]} miljonit. Kõige rohkem kahanevad kontori- ja klienditööd, aga ka veebiarendajate '
+            f'({mtekst(wm["veebiarendajad_pr"])}) ja tarkvaratestijate ({mtekst(wm["tarkvaratestijad_pr"])}) töökohad.</p>'
+            f'<p>WEF ise märgib, et seni mõõdetud mõju on segane: Taani registriandmetes ei leitud mõju palgale ega töötundidele '
+            f'ja USA-s ei ole tehisarule kõige avatumates ametites töötus süstemaatiliselt tõusnud.</p>'
+            f'<p class="allikas">Allikas: <a href="{e(W["url"])}">WEF, Future of Jobs Report 2027</a> ({kp(W["avaldatud"])}), '
+            f'Eesti profiil lk {W["eesti"]["lk"]}. Küsitlus {W["kusitlus"]}.</p>')
+
+
 # ---------------------------------------------------------------- Kas töö kaob?
 
 def too(A, N, tana):
@@ -226,7 +261,25 @@ def too(A, N, tana):
                       f'<div class="kaks"><ul class="loend">{rows}</ul><div>{nr_kast(ko)}</div></div>',
                       ei_naita="Koondamise põhjust. Ettevõtted ei ütle tehisaru rolli usaldusväärselt, seepärast seire seda ei loe ega näita."))
 
-    # 4. IT ja algajad
+    # 4. Suurettevõtete ootused (WEF)
+    W = wef()
+    we = W["eesti"]
+    rr_ = [(a["nimi"], a["neto"], "") for a in sorted(we["ametid"], key=lambda a: -a["neto"])]
+    kl = {int(r["aasta"]): float(r["tuhat"]) for r in _csv("ee-hoive-ametid-aastad.csv") if r["isco"] == "OC42"}
+    kl_y = max(kl)
+    kt = next(a for a in we["ametid"] if a["en"] == "Customer service workers")
+    out.append(jaotis("tooandjad", "Mida suurettevõtted Eestis ootavad?",
+                      f'Eestis tegutsevatest suurettevõtetest ootab oma valdkonnas töötajate arvu kasvu aastaks 2032 <b>{we["kasvu_ootab_pr"]}%</b>. '
+                      f'Klienditeenindajaid ootavad nad {abs(kt["neto"])}% vähem.',
+                      f'<div class="kaks">{figuur("Oodatav töökohtade netomuutus 2027–2032, %", "Eestis tegutsevad suurettevõtted; ametid, mida nad kõige sagedamini nimetasid", J.muutus(rr_, -30, 40, "Ametite oodatav netomuutus Eestis", k=0, fookus=len(rr_) - 1), wef_allikas(W))}'
+                      f'<div>{nr_kast(N["wef-ee-kasv"], True)}'
+                      f'<p class="viide">Statistika seni: klienditeenindajaid (ISCO 42) oli Eestis 2022. aastal {pr(kl[2022])}, 2023. aastal {pr(kl[2023])} '
+                      f'ja {kl_y}. aastal {pr(kl[kl_y])} tuhat (<a href="{e(TT2109_URL)}">Statistikaamet, TT2109</a>). '
+                      f'Nii väikese rühma aastamuutusi tööjõu-uuring täpselt ei mõõda, seepärast seire suunda ei tõlgenda.</p></div></div>',
+                      ei_naita=WEF_EI + " Statistikaameti klienditeenindajate rühm ei ole täpselt sama mis WEF-i „customer service workers“.",
+                      lisa=wef_vordlus(W), lisa_pealkiri="Võrdlus maailmaga"))
+
+    # 5. IT ja algajad
     ir = [(str(y), v * 1000) for y, v in it.lisa["rida"] if y >= 2022]
     out.append(jaotis("it", "Kas programmeerijaid jääb vähemaks?",
                       f'IKT tippspetsialiste oli {it.periood}. aastal <b>{it.tekst}</b>, 2022. aastal {tuhat(dict(it.lisa["rida"])[2022])}. Muutus jääb valimivea piiri sisse.',
@@ -278,6 +331,26 @@ def kasutus(A, N, tana):
                       f'<div class="kaks">{figuur("Kasutas tehisaru, % ettevõtetest", f"Eesti, {ett.periood}, tegevusala järgi (valik)", J.ribad([(n, x, "") for n, x in alad] + [("Kõik ettevõtted", ett.vaartus, "")], 100, "Ettevõtete kasutus tegevusalati", fookus=len(alad)), [(ett.allikas, ett.url, "")])}'
                       f'<div>{nr_kast(ett)}</div></div>',
                       ei_naita="Kas kasutus on tootmises või katsetuses. Küsitlus loeb igasuguse kasutuse."))
+
+    W = wef()
+    we = W["eesti"]
+    wa = N["wef-ee-automatiseerib"]
+    strat = "".join(f"<li>{e(x)}</li>" for x in we["strateegiad"])
+    out.append(jaotis("tooandjad", "Kuidas tööandjad tehisaru kasutada kavatsevad?",
+                      f'Eestis tegutsevatest suurettevõtetest kavatseb tehisarust kasu saada eelkõige olemasolevaid ülesandeid automatiseerides <b>{wa.tekst}</b>.',
+                      f'<div class="kaks"><div>{nr_kast(wa, True)}</div><div>'
+                      f'<p>Töötajate kohta plaanivad nad kõige sagedamini:</p><ol class="loend">{strat}</ol>'
+                      f'<p>Väljasttellimist kavatseb suurendada {we["valjasttellimine_pr"]}%, mis on 55 riigi kõrgeim osa.</p>'
+                      f'<p class="allikas">Allikas: <a href="{e(W["pdf"])}">WEF, Future of Jobs Report 2027</a>, lk {we["lk"]} ja 5. peatükk.</p>'
+                      f'<p>Väiksemate ettevõtete huvi näitab EIS-i tehisaru kasutuselevõtu toetus: 20 000 eurot projektile, eelarve 2 miljonit eurot, '
+                      f'mis jätkub 100 projektile. Taotlemine suleti 24.08.2026 samal päeval kell 16, taotlusi tuli üle 200.</p>'
+                      f'<p class="allikas">Allikas: <a href="https://eis.ee/teenused/tehisaru-toetus/">EIS</a>; '
+                      f'<a href="https://www.err.ee/1610133118/tehisaru-kasutuselevotu-toetus-osutus-ootamatult-populaarseks">ERR, 9.9.2026</a>; '
+                      f'<a href="https://www.aripaev.ee/uudised/2026/09/29/ettevotjad-tormasid-riigi-tehisaru-toetusele-jaole-said-vaid-kiiremad">Äripäev, 29.9.2026</a>.</p>'
+                      f'</div></div>',
+                      ei_naita=("Mis juhtub töötajatega. Automatiseerimine võib tähendada vähem tööd või teisi ülesandeid, küsitlus seda ei erista. "
+                                "EIS-i toetus nõuab ettevõttelt prototüüpi ja mõõdetud mõju, töötajate koolitust see ei nõua."),
+                      lisa=f'<p>Maailma võrdlus on lehel <a href="too.html#tooandjad">„Kas töö kaob?“</a>.</p>', lisa_pealkiri="Võrdlus maailmaga"))
 
     out.append(jaotis("it", "Mis muutub arendajate töös?",
                       f'IKT-spetsialistidest kasutas tehisaru tööl <b>{ikt.tekst}</b>. GitHubis alustas agent septembris {gh.tekst} koodimuudatustest.',
@@ -331,6 +404,28 @@ def suund(A, N, tana):
                       f'<p class="viide">Oma ettevõtte numbrid (registreerimised, e-residendid) on praegu <a href="{OMA_ETTEVOTE_URL}">päris saidi lehel „Oma ettevõte“</a>; prototüüpi need ei kolinud.</p>',
                       ei_naita="Kas kasv jätkub. Mõni rühm kasvas ühe aastaga (näiteks müügitöötajad 2025) ja see võib olla valimi kõikumine.",
                       lisa=f'<div style="margin-top:12px">{nr_kast(am)}</div>'))
+
+    W = wef()
+    we, wm = W["eesti"], W["maailm"]
+    k100 = we["koolitus_100"]
+    kr = [("Ei vaja koolitust", k100["ei_vaja"], ""), ("Õpib praeguses ametis", k100["ametis"], ""),
+          ("Õpib ja liigub uude rolli", k100["uude_rolli"], ""), ("Jääb tõenäoliselt koolituseta", k100["jaab_ilma"], "")]
+    po = ", ".join(e(x.lower() if i else x) for i, x in enumerate(we["pohioskused"][:3]))
+    ka = ", ".join(e(x.lower()) for x in we["kasvavad_oskused"][2:])
+    out.append(jaotis("tooandjad", "Mida tööandjad oskustest ootavad?",
+                      f'Eestis tegutsevate suurettevõtete hinnangul vajab 2032. aastaks koolitust <b>{we["koolitust_vajab_pr"]} töötajat 100-st</b>.',
+                      f'<div class="kaks">{figuur("Sajast töötajast aastaks 2032", "Eestis tegutsevate suurettevõtete hinnang", J.ribad(kr, 100, "Koolitusvajadus sajast töötajast", uhik="", fookus=3), wef_allikas(W))}'
+                      f'<div>{nr_kast(N["wef-ee-koolitus"], True)}'
+                      f'<p>Kõige sagedamini nimetatud põhioskused on {po} (WEF-i kokkuvõttes {we["pohioskused_pr"]}% tööandjatest). '
+                      f'Lisaks tehisaruoskustele kasvab nende hinnangul vajadus: {ka}.</p>'
+                      f'<p>Koos Keeniaga näevad Eestis tegutsevad tööandjad 55 riigist kõige suuremat võimalust riigi pakutavas ümberõppes.</p></div></div>',
+                      ei_naita=WEF_EI + " Ka seda, kas koolitus aitab ja kes selle eest maksab.",
+                      lisa=(f'<p>Maailmas: tehisaru kirjaoskuse algtaseme saab Coursera hinnangul umbes {wm["tehisaru_kirjaoskus_tundi"]} tunniga, '
+                            f'tehisaru, automatiseerimise ja andmete rakendamise algtaseme umbes {wm["tehisaru_rakendamine_tundi"]} tunniga. '
+                            f'Kümnest põhioskusest seitse ei ole tehnilised.</p>'
+                            f'<p class="allikas">Allikas: <a href="{e(W["url"])}">WEF, Future of Jobs Report 2027</a>, 3. peatükk. '
+                            f'Teised võrdlused on lehel <a href="too.html#tooandjad">„Kas töö kaob?“</a>.</p>'),
+                      lisa_pealkiri="Võrdlus maailmaga"))
 
     out.append(jaotis("oskus", "Kas oskuse puudus takistab?",
                       f'Hõivatutest jättis tehisaru kasutamata oskuse puudumise tõttu <b>{puud.tekst}</b>, vajaduse puudumise tõttu {puud.vordlus.split()[-1]}.',

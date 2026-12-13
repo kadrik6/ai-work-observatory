@@ -196,3 +196,24 @@ def test_laudade_andmed_csv_na(ehitatud):
             assert (v / "andmed" / f).read_bytes() == (JUUR / "sait" / "sisu" / f).read_bytes()
             assert f'href="andmed/{f}"' in lehed["toolaud.html"]
         assert "algallika tingimused" in lehed[laud]
+
+
+def test_wef_eesti_profiil_on_kolmel_lehel_eesti_ees(ehitatud):
+    """Kadri 13.12.2026: WEF Future of Jobs 2027. Eesti number (lk 141–142) on jaotise vastuses, maailma number
+    ainult klõpsu taga („Võrdlus maailmaga“), iga jaotis ütleb, et need on suurettevõtete ootused, mitte mõõtmine."""
+    _, _, lehed = ehitatud
+    W = register.wef()
+    assert W["eesti"]["lk"] == "141–142" and W["pdf"].startswith("https://")
+    for leht in ("too.html", "kasutus.html", "suund.html"):
+        m = re.search(r'<section class="jaotis" id="tooandjad".*?</section>', lehed[leht], re.S)
+        assert m, leht
+        jaotis = m.group(0)
+        nahtav, _, peidus = jaotis.partition("<details>")
+        assert "Võrdlus maailmaga" in peidus
+        assert "Eestis tegutsevate" in nahtav or "Eestis tegutsevatest" in nahtav
+        assert "maailm" not in re.sub(r"<[^>]+>", " ", nahtav).lower(), leht
+        assert "mitte mõõtmine" in jaotis
+    too = lehed["too.html"]
+    assert f'{W["eesti"]["kasvu_ootab_pr"]}%' in too and "ISCO 42" in too
+    assert f'{W["eesti"]["koolitust_vajab_pr"]} töötajat 100-st' in lehed["suund.html"]
+    assert "eis.ee/teenused/tehisaru-toetus" in lehed["kasutus.html"]
