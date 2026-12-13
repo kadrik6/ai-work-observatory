@@ -6,7 +6,7 @@ Mida riik otsustab?) ja „mis muutus viimase 30 päeva jooksul“.
 Põhiline: iga lehe vastuse lause ja number. Toetav: üks joonis alamküsimuse kohta. Valikuline: üksikasjad klõpsu taga.
 
 Käivitus (kaustast tehisaru-seire):  python3 sait2/ehita2.py [VÄLJUND]   (vaikimisi valjund/sait2/)
-Ainult Pythoni standardteek. Andmed tulevad praeguse saidi andmekihist (sait/andmekiht.lae); midagi ei laadita võrgust.
+Pythoni standardteek ja Jinja2 (mallid kaustas sait2/mallid/). Andmed tulevad praeguse saidi andmekihist (sait/andmekiht.lae); midagi ei laadita võrgust.
 Ehitus kukub, kui suur number on väljaspool oma kodu, sisemine link ei vii olemasolevale lehele või ankrule,
 h1 on üle 80 märgi või ilma numbrita, või lehel on autori nimi.
 """
@@ -22,12 +22,16 @@ SAIT = SIIN.parent / "sait"
 sys.path.insert(0, str(SAIT))
 sys.path.insert(0, str(SIIN))
 
+import aadressid  # noqa: E402
+import json  # noqa: E402
+import kest as K  # noqa: E402  praeguse saidi kest: põhiaadress ja Verceli külastusloendur
 import andmekiht  # noqa: E402
 import lehed2 as L  # noqa: E402
 import register  # noqa: E402
 import toolaud as T  # noqa: E402
 import voog as V  # noqa: E402
 from komponendid import e, kp  # noqa: E402
+from mall import renderda  # noqa: E402
 
 VALJUND = SIIN.parent / "valjund" / "sait2"
 NIMI = re.compile(r"Kadri(?!oru)|Kungla")
@@ -44,56 +48,54 @@ class EhitusViga(Exception):
     pass
 
 
-def kest(fail, title, sisu, tana, varske=False, laud=None):
-    """Päis (viis küsimust + abilingid), sisu ja jalus. noindex: prototüüp ei lähe otsingusse.
-    laud = praeguse saidi lehe teema: töölaua leht kasutab praeguse saidi stiili ja skripti, päis on prototüübi oma."""
-    def praegu(f):
-        return f == fail or (f == "toolaud.html" and fail.startswith("laud-"))
-    if laud:
-        pea_lisa = ('<link rel="stylesheet" href="stiil.css">\n<link rel="stylesheet" href="paise.css">\n'
-                    '<script src="sait.js"></script>')
-        main_attr, html_attr = f'data-teema="{e(laud)}"', ' data-t="1"'
+def kest(fail, title, sisu, tana, varske=False, laud=None, kirjeldus="", jsonld="", avalik=False):
+    """Päis (viis küsimust + abilingid), sisu ja jalus; HTML on mallis mallid/kest.html. Otsingumootoritele avatud nagu
+    päris sait (Kadri 21.11.2026); vercel.app aadressil jääb X-Robots-Tag noindex (vercel.json). avalik=False: ülal on
+    prototüübi märge. laud = praeguse saidi lehe teema: töölaua leht kasutab praeguse saidi stiili ja skripti, päis on
+    prototüübi oma."""
+    return renderda("kest.html",
+        fail=fail, title=title, sisu=sisu, laud=laud, kirjeldus=kirjeldus, jsonld=jsonld, avalik=avalik,
+        kanoon=K.aadress(fail), analyytika=K.ANALYYTIKA_JS, ikoonid=TEEMA_IKOONID, seis=kp(tana.isoformat()), kuula=L.KUULA_URL,
+        kysimused=[{"fail": f, "nimi": m, "praegu": f == fail} for _, f, m, _ in L.KYSIMUSED],
+        abi=[{"fail": f, "nimi": m, "praegu": f == fail or (f == "toolaud.html" and fail.startswith("laud-")),
+              "tapp": varske and f == "uudised.html"} for f, m in L.ABI])
+
+
+KIRJELDUS = "Kuidas tehisaru Eestis tööd muudab: ametlik statistika, uuringud ja värsked märgid, iga number allika ja kuupäevaga."
+
+
+def andmestikud(N, fail):
+    """schema.org märgendid (kontrollnimekiri 13.12.2026: päris saidil olid need 5 lehel). Iga suur number on Dataset
+    oma kodulehel; avalehel on WebSite ja DataCatalog, mis loetleb kõik. Tekst tuleb registrist, mitte käsitsi."""
+    def ds(n):
+        d = {"@type": "Dataset", "@id": f"{K.aadress(n.kodu)}#{n.ankur}", "url": f"{K.aadress(n.kodu)}#{n.ankur}",
+             "name": n.mis, "description": f"{n.mis}: {n.tekst}, {n.periood}. Allikas: {n.allikas}; uueneb {n.sagedus}.",
+             "isBasedOn": n.url, "creator": {"@type": "Organization", "name": re.split(r",| \(", n.allikas)[0].strip()},
+             "temporalCoverage": n.periood, "inLanguage": "et", "isAccessibleForFree": True}
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", n.uuendatud):
+            d["dateModified"] = n.uuendatud
+        return d
+    if fail == "index.html":
+        o = {"@context": "https://schema.org", "@graph": [
+            {"@type": "WebSite", "name": "Tehisaru seire", "url": K.SAIDI_AADRESS, "inLanguage": "et", "description": KIRJELDUS},
+            {"@type": "DataCatalog", "name": "Tehisaru seire numbrid", "url": K.aadress("numbrid.html"),
+             "description": "Iga suur number ühes kohas koos allika, liigi ja kuupäevaga.", "dataset": [ds(n) for n in N.values()]}]}
     else:
-        pea_lisa = '<link rel="stylesheet" href="v2.css">\n<script src="v2.js"></script>'
-        main_attr, html_attr = f'data-leht="{fail.removesuffix(".html")}"', ""
-    kys = "".join(f'<li><a href="{f}"{" aria-current=page" if f == fail else ""}>{e(m)}</a></li>' for _, f, m, _ in L.KYSIMUSED)
-    abi = "".join(f'<li><a href="{f}"{" aria-current=page" if praegu(f) else ""}>'
-                  + e(m).replace(" ja allikad", '<span class="pikk"> ja allikad</span>')
-                  + ('<span class="tapp" aria-label=", viimase 48 tunni uudiseid on"></span>' if varske and f == "uudised.html" else "")
-                  + '</a></li>' for f, m in L.ABI)
-    return f"""<!doctype html>
-<html lang="et" data-seire-teema="soft"{html_attr}>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>{e(title)}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="tokenid.css">
-<link rel="alternate" type="application/atom+xml" title="Tehisaru seire: uudised" href="uudised.xml">
-{pea_lisa}
-</head>
-<body>
-<a class="skip" href="#sisu">Mine sisu juurde</a>
-<div class="proto"><div class="wrap"><p>Prototüüp uuest ülesehitusest, andmed seisuga {kp(tana.isoformat())}. Päris sait on <a href="https://www.tehisaruseire.ee/">www.tehisaruseire.ee</a>.</p></div></div>
-<header class="{"v2top" if laud else "top"}"><div class="wrap">
-<a class="{"v2mark" if laud else "mark"}" href="index.html"{" aria-current=page" if fail == "index.html" else ""}>Tehisaru seire</a>
-<nav class="kys-nav" aria-label="Küsimused"><ul>{kys}</ul></nav>
-<nav class="abi-nav" aria-label="Abi"><ul>{abi}</ul></nav>
-<button class="teema" type="button" aria-label="Teema" title="Teema">{TEEMA_IKOONID}</button>
-</div></header>
-<main id="sisu" class="wrap" {main_attr}>
-{sisu}
-</main>
-<footer class="jalus"><div class="wrap">
-<p>Tehisaru seire jälgib, kuidas tehisaru Eestis tööd muudab. Iga number on avalikust allikast koos lingi ja kuupäevaga; vt <a href="numbrid.html">Numbrid ja allikad</a>.</p>
-<p>Arvamused ja saated on lehel <a href="{L.KUULA_URL}">Kuula ja vaata</a> (praegusel saidil).</p>
-</div></footer>
-</body>
-</html>
-"""
+        siin = [ds(n) for n in N.values() if n.kodu == fail]
+        if not siin:
+            return ""
+        o = {"@context": "https://schema.org", "@graph": siin}
+    t = json.dumps(o, ensure_ascii=False, separators=(",", ":"))
+    return '<script type="application/ld+json">' + t.replace("</", "<\\/") + "</script>"
+
+
+def sisukaart(lehed):
+    """Otsingumootorite sisukaart: kõik lehed põhiaadressiga, avaleht esimesena (nagu sait/ehita.sisukaart)."""
+    read = "".join(f"<url><loc>{K.aadress(f)}</loc></url>\n" for f in sorted(lehed, key=lambda f: (f != "index.html", f)))
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{read}</urlset>\n'
+
+
+ROBOTS = f"User-agent: *\nAllow: /\nSitemap: {K.SAIDI_AADRESS}sitemap.xml\n"
 
 
 def paise_css(v2):
@@ -156,6 +158,12 @@ def kontrolli(valjund, N):
         for src in p.src:
             if not re.match(r"^https?:", src) and not (valjund / src).exists():
                 vead.append(f"{nimi}: pilt või skript puudub {src}")
+    for vana, uus in aadressid.VANAD.items():  # vahetuse ümbersuunamised (aadressid.py): siht peab olemas olema
+        fail, _, ankur = uus.partition("#")
+        if vana in lehed:
+            vead.append(f"Vana aadress {vana} on prototüübis oma leht; suunamine kirjutaks selle üle")
+        elif fail not in lehed or (ankur and ankur not in lehed[fail].ids):
+            vead.append(f"Vana aadress {vana} suunab olematule lehele või ankrule {uus}")
     for i, n in N.items():
         if n.kodu not in lehed:
             vead.append(f"Number {i}: kodu {n.kodu} puudub")
@@ -170,7 +178,7 @@ def kontrolli(valjund, N):
         raise EhitusViga("\n".join(vead))
 
 
-def ehita(valjund=VALJUND, tana=None, A=None):
+def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
     tana = tana or datetime.date.today()
     A = A or andmekiht.lae()
     N = register.koosta(A, tana)
@@ -200,6 +208,8 @@ def ehita(valjund=VALJUND, tana=None, A=None):
         V.atom(A["uudised"], tana, L.kysimus_uudisele, {k: m for k, _, m, _ in L.KYSIMUSED}), encoding="utf-8")
     sisu, _ = L.numbrid_leht(A, N, tana)
     tehtud["numbrid.html"] = ("Numbrid ja allikad · Tehisaru seire", sisu)
+    sisu, _ = L.saidist_leht(A, N, tana)
+    tehtud["saidist.html"] = ("Saidist · Tehisaru seire", sisu)
     # Töölaud (Kadri 11.12.2026): praeguse saidi lauad prototüübi päise all
     kaust = T.ehita_praegune()
     try:
@@ -220,10 +230,15 @@ def ehita(valjund=VALJUND, tana=None, A=None):
             title, sisu = tehtud[fail]
             lingid = ", ".join(f'<a href="{f}">{e(n)}</a>' for f, n in siia)
             tehtud[fail] = (title, sisu + f'<p class="laud-viide">Kogu tehniline pilt töölauas: {lingid}.</p>')
+    kys_kirjeldus = {f: taisk for _, f, _, taisk in L.KYSIMUSED}
     for fail, (title, sisu) in tehtud.items():
-        (valjund / fail).write_text(kest(fail, title, sisu, tana, varske), encoding="utf-8")
+        kirj = (kys_kirjeldus[fail] + " " + KIRJELDUS) if fail in kys_kirjeldus else KIRJELDUS
+        (valjund / fail).write_text(kest(fail, title, sisu, tana, varske, kirjeldus=kirj, jsonld=andmestikud(N, fail), avalik=avalik),
+                                    encoding="utf-8")
     for fail, (title, sisu, teema) in lauad.items():
-        (valjund / fail).write_text(kest(fail, title, sisu, tana, varske, laud=teema), encoding="utf-8")
+        (valjund / fail).write_text(kest(fail, title, sisu, tana, varske, laud=teema, kirjeldus=KIRJELDUS, avalik=avalik), encoding="utf-8")
+    (valjund / "robots.txt").write_text(ROBOTS, encoding="utf-8")
+    (valjund / "sitemap.xml").write_text(sisukaart(list(tehtud) + list(lauad)), encoding="utf-8")
     v2 = (SIIN / "v2.css").read_text(encoding="utf-8")
     (valjund / "paise.css").write_text(paise_css(v2), encoding="utf-8")
     # Logod: ainult need, mida lehed kasutavad (praegusel saidil on neid üle 150)
@@ -234,5 +249,6 @@ def ehita(valjund=VALJUND, tana=None, A=None):
 
 
 if __name__ == "__main__":
-    v, N = ehita(Path(sys.argv[1]) if len(sys.argv) > 1 else VALJUND)
+    argid = [a for a in sys.argv[1:] if a != "--avalik"]  # --avalik: ilma prototüübi märketa (vahetuse ehitus)
+    v, N = ehita(Path(argid[0]) if argid else VALJUND, avalik="--avalik" in sys.argv[1:])
     print(f"Valmis: {v} ({len(list(v.glob('*.html')))} lehte, {len(N)} numbrit registris)")

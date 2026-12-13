@@ -60,3 +60,7 @@ Täpsemalt: `turvakontroll/README.md`.
 | `turvakontroll/tests` | kohapeal ja GitHub Actionsis |
 | `tooelu-seire/tests` (kogujad ilma võrguta) | kohapeal ja GitHub Actionsis |
 | Välise lehe testid | ainult selle lehe juures, mitte siin. Siinne liidesetest kontrollib faile, mida see leht loeb. |
+
+## Litsents
+Kood: MIT (`LICENSE`). Saidi tekstid, joonised ja seire enda koondandmed: CC BY 4.0 (`SISU-LITSENTS.md`).
+Algallikate andmed, uudiste pealkirjad ja logod jäävad oma omanike tingimuste alla.

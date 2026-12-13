@@ -32,7 +32,7 @@ def test_kaheksa_lehte(ehitatud):
     _, _, lehed = ehitatud
     assert {f for f in lehed if not f.startswith("laud-")} == {"index.html", "too.html", "kasutus.html", "suund.html",
                                                               "suudab.html", "reeglid.html", "uudised.html",
-                                                              "numbrid.html", "toolaud.html"}
+                                                              "numbrid.html", "toolaud.html", "saidist.html"}
 
 
 def test_igal_lehel_uks_luhike_h1_numbriga(ehitatud):
@@ -97,11 +97,6 @@ def test_autori_nime_pole(ehitatud):
     v, _, lehed = ehitatud
     tekstid = list(lehed.values()) + [c.read_text(encoding="utf-8") for c in v.glob("*.css")]
     assert not any(ehita2.NIMI.search(t) for t in tekstid)
-
-
-def test_prototuup_ei_lahe_otsingusse(ehitatud):
-    _, _, lehed = ehitatud
-    assert all('name="robots" content="noindex' in s for s in lehed.values())
 
 
 def test_koondamise_pohjus_pole_tehisaru(ehitatud):
@@ -240,3 +235,218 @@ def test_mida_oppida_oskuste_kaart_ja_tehniline_pool(ehitatud):
     # EIS-i toetus: ametlik arv (Eesti.ai kokkuvõte 10.12.2026), mitte „üle 200“
     k = lehed["kasutus.html"]
     assert "Taotlusi tuli 223 ja toetuse sai 100 projekti" in k and "üle 200" not in k
+
+
+# ---------------------------------------------------------------- Asendus päris saidiga (Kadri „jah kõik“ 13.12.2026)
+
+def _jaotis(s, id_):
+    m = re.search(rf'<section class="(?:uus )?jaotis" id="{id_}".*?</section>', s, re.S)
+    assert m, id_
+    return m.group(0)
+
+
+def test_oppijad_ja_tootud_on_kasutuse_lehel(ehitatud):
+    from kes_mida_teeb import KASUTAS, Ryhmad
+    from komponendid import pr
+    _, _, lehed = ehitatud
+    R = Ryhmad(andmekiht.lae())
+    kes = _jaotis(lehed["kasutus.html"], "kes")
+    for ryhm in ("STUD", "UNE"):
+        v0, v1 = R.eesti_vaja(KASUTAS, ryhm)
+        assert f"{pr(v1, 0)}%" in kes and f"aasta varem {pr(v0, 0)}%" in kes, ryhm
+    assert "Statistikaamet, IT71" in kes and "töö otsimiseks" in kes
+    assert kes.count('class="r f"') <= 1, "üks fookus vaate kohta: jaotise fookus on h2 number"
+
+
+def test_ameti_otsing_on_too_lehel(ehitatud):
+    import json
+    v, _, lehed = ehitatud
+    sec = _jaotis(lehed["too.html"], "minu-amet")
+    D = json.loads(re.search(r'<script type="application/json" id="ma-andmed">(.*?)</script>', sec, re.S).group(1))
+    assert len(D["ametid"]) > 300 and set(D["ryhmad"]) == set("123456789")
+    assert all(a[3] in D["astmed"] for a in D["ametid"])
+    assert 'id="ma-sisend"' in sec and "<noscript>" in sec and "<table>" in sec  # ilma skriptita jääb tabel
+    js = (v / "v2.js").read_text(encoding="utf-8")
+    assert "ma-andmed" in js and "#amet-" in js
+    assert 'id="koondamised"' in lehed["too.html"]  # kaardi link „Koondamised“ viib samale lehele
+
+
+def test_hangete_head_naited_on_reeglite_lehel(ehitatud):
+    _, _, lehed = ehitatud
+    H = andmekiht.lae()["hanked_leht"]
+    hea = [r for r in H["loend"] if r.get("hea") == 3]
+    sec = _jaotis(lehed["reeglid.html"], "hanked")
+    assert f"{len(hea)} hanget {len(H['loend'])}-st" in sec
+    assert sec.count("pakkumust · kvaliteedi kaal") == len(hea)
+    assert 'href="None"' not in sec
+
+
+def test_strateegiad_ja_eesti_otsused_on_reeglite_lehel(ehitatud):
+    _, _, lehed = ehitatud
+    A = andmekiht.lae()
+    st = _jaotis(lehed["reeglid.html"], "strateegiad")
+    for x in A["strateegiad"]["strateegiad"]:
+        assert x["url"].replace("&", "&amp;") in st, x["riik"]
+    assert "ei võrrelda" in st
+    riik = [u for u in A["uudised"] if u.get("teema") == "riik"]
+    maarus = _jaotis(lehed["reeglid.html"], "maarus")
+    assert "Eesti riigi otsused, eelnõud ja tähtajad" in maarus
+    assert maarus.count("<li><a href=") >= len(riik)
+
+
+def test_kuula_ja_vaata_on_uudiste_lehel(ehitatud):
+    _, _, lehed = ehitatud
+    E = andmekiht.lae()["ettekanded"]["ettekanded"]
+    sec = _jaotis(lehed["uudised.html"], "kuula")
+    for r in E:
+        assert r["video"].replace("&", "&amp;") in sec, r["id"]
+    assert "ei ole mõõtmistulemus" in sec
+    # vaikimisi vähe ridu: rühmades on nähtaval kuni 2 rida, kokku umbes 12; ülejäänud on „Näita kõiki“ taga
+    ruhmad = sec.split('id="kuula-tulekul"')[0]
+    nahtav = re.sub(r"<details>.*?</details>", "", ruhmad, flags=re.S).count("<li>")
+    assert nahtav <= 14, nahtav
+    assert ruhmad.count("<li>") == len(E)
+    for f, s in lehed.items():
+        assert "kuula-ja-vaata.html" not in s, f  # kõik viited on prototüübi enda rühmale
+
+
+def test_plaanid_on_ennustuste_juures(ehitatud):
+    _, _, lehed = ehitatud
+    P = andmekiht.lae()["ennustused"]["plaanid"]
+    sec = _jaotis(lehed["suudab.html"], "ennustused")
+    assert "plaanid A–E" in sec and P["url"] in sec
+    for r in P["read"]:
+        assert f'<b>{r["plaan"]}</b>' in sec
+
+
+def test_varskuse_tabel_on_numbrite_lehel(ehitatud):
+    _, _, lehed = ehitatud
+    A = andmekiht.lae()
+    sec = _jaotis(lehed["numbrid.html"], "varskus")
+    assert sec.count("<tr><td>") == len(A["naitajad"])
+    assert "Järgmine oodatav" in sec
+
+
+def test_saidist_leht(ehitatud):
+    _, _, lehed = ehitatud
+    s = lehed["saidist.html"]
+    assert "github.com/kadrik6/ai-work-observatory/issues" in s and "isikuandmeid" in s
+    assert "ei ole ametlik statistika" in s and "Claude" in s
+    for f, t in lehed.items():
+        if not f.startswith("laud-"):
+            assert 'href="saidist.html"' in t, f  # jaluses
+
+
+def _praegused_aadressid():
+    """Päris saidi kõik aadressid: valmis vaadete lehed ja alamlehed (sait/vaated.json) ning vanad aadressid, mis
+    juba praegu suunavad edasi (sait/ehita.VANAD_AADRESSID; moodul laetakse failitee järgi, nimi „ehita“ on testides teine)."""
+    import importlib.util
+    import json
+    spec = importlib.util.spec_from_file_location("seire_praegune_ehita_t", JUUR / "sait" / "ehita.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    V = json.loads((JUUR / "sait" / "vaated.json").read_text(encoding="utf-8"))
+    vv = V["vaated"] if isinstance(V, dict) else V
+    lehed = {v["fail"] for v in vv if v["olek"] == "valmis" and not v.get("plokid_lehele")}
+    lehed |= {s["fail"] for v in vv if v["olek"] == "valmis" for s in v.get("alamlehed", [])}
+    return lehed | set(m.VANAD_AADRESSID)
+
+
+def test_iga_praegune_aadress_viib_uude_kohta(ehitatud):
+    import aadressid
+    _, _, lehed = ehitatud
+    praegu = _praegused_aadressid()
+    assert len(praegu) >= 40
+    katmata = praegu - set(aadressid.VANAD) - set(aadressid.SAMA)
+    assert not katmata, katmata
+    for f in aadressid.SAMA:
+        assert f in lehed and f not in aadressid.VANAD
+    for vana, uus in aadressid.VANAD.items():
+        leht, _, ankur = uus.partition("#")
+        assert vana not in lehed and leht in lehed, vana
+        assert not ankur or f'id="{ankur}"' in lehed[leht], uus
+
+
+def test_vercel_suunad_on_puhtad_ja_pusivad():
+    import aadressid
+    S = aadressid.vercel_suunad()
+    assert len(S) == 2 * len(aadressid.VANAD)
+    assert len({s["source"] for s in S}) == len(S)
+    assert all(s["permanent"] is True and ".html" not in s["destination"] for s in S)
+    assert {"source": "/too-minu-amet", "destination": "/too", "permanent": True} in S
+    assert {"source": "/saidikaart.html", "destination": "/", "permanent": True} in S
+
+
+def test_otsingumootorid_ja_kulastuste_loendur(ehitatud):
+    import json
+    v, N, lehed = ehitatud
+    kaart = (v / "sitemap.xml").read_text(encoding="utf-8")
+    assert kaart.count("<loc>") == len(lehed) and "<loc>https://www.tehisaruseire.ee/</loc>" in kaart
+    assert "Sitemap: https://www.tehisaruseire.ee/sitemap.xml" in (v / "robots.txt").read_text(encoding="utf-8")
+    for f, s in lehed.items():
+        assert "noindex" not in s, f
+        assert '<link rel="canonical" href="https://www.tehisaruseire.ee/' in s, f
+        assert "/_vercel/insights/script.js" in s, f
+        assert 'type="application/atom+xml"' in s, f
+        assert '<meta name="description" content="' in s, f
+    for f in {n.kodu for n in N.values()} | {"index.html"}:
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', lehed[f], re.S)
+        o = json.loads(m.group(1).replace("<\\/", "</"))
+        ds = o["@graph"] if f != "index.html" else o["@graph"][1]["dataset"]
+        assert all(d["@type"] == "Dataset" and len(d["description"]) >= 50 and d["isBasedOn"].startswith("https://") for d in ds), f
+    assert len(re.findall(r'"@type":"Dataset"', lehed["index.html"])) == len(N)
+
+
+def test_avalik_ehitus_on_ilma_prototuubi_markega(tmp_path):
+    A = andmekiht.lae()
+    v, _ = ehita2.ehita(tmp_path / "s", tana=TANA, A=A, avalik=True)
+    s = (v / "index.html").read_text(encoding="utf-8")
+    assert 'class="proto"' not in s and "Prototüüp uuest ülesehitusest" not in s
+
+
+def test_kest_ja_saidist_tulevad_mallist(ehitatud):
+    """Kadri 13.12.2026 „jah“: HTML tõstetakse Pythonist Jinja2 mallidesse leht korraga. Kest ja Saidist on mallis;
+    puuduv mallimuutuja peatab ehituse (StrictUndefined) ja andmed lähevad läbi automaatse escape'i."""
+    import jinja2
+    import mall
+    mallid = Path(mall.__file__).parent / "mallid"
+    assert (mallid / "kest.html").exists() and (mallid / "saidist.html").exists()
+    assert mall.MALLID.autoescape and mall.MALLID.undefined is jinja2.StrictUndefined
+    with pytest.raises(jinja2.UndefinedError):
+        mall.renderda("kest.html", fail="index.html")
+    kood = (Path(mall.__file__).parent / "ehita2.py").read_text(encoding="utf-8")
+    assert "<!doctype html>" not in kood, "kest peab tulema mallist, mitte Pythoni stringist"
+    leht = ehitatud[2]["saidist.html"]
+    assert "Ava uus teema (issue)" in leht and leht.count("<h1>") == 1
+    # escape: & andmetes läheb lehele kujul &amp; (mallis pole käsitsi escape'i vaja)
+    proov = mall.renderda("saidist.html", pea=lambda *a, **k: "", jaotis=lambda i, k, v, s, **kw: s, h1="", repo="",
+                          issues="", kysimused=[{"fail": "x.html", "nimi": "<i>", "tais": "A & B"}], abi=[], liigid="",
+                          asutused=[])
+    assert "A &amp; B" in proov and "&lt;i&gt;" in proov
+
+
+def test_pohivaade_ei_viita_vanale_lehele_mis_suunatakse_tagasi(ehitatud):
+    """13.12.2026: kui põhivaade viitab üksikasjade jaoks päris saidi lehele, mille aadress vahetuse järel suunatakse
+    prototüüpi tagasi, kaob see sisu. Täis sisu on töölaual (laud-hanked, laud-avalik, laud-ettevotlus)."""
+    import aadressid
+    _, _, lehed = ehitatud
+    for f, s in lehed.items():
+        if f.startswith("laud-"):
+            continue  # töölaua lauad on päris saidi lehtede koopiad; nende lingid lähevad suunamise kaudu õigesse kohta
+        for vana in re.findall(r'href="https://www\.tehisaruseire\.ee/([a-z0-9-]+\.html)', s):
+            assert vana not in aadressid.VANAD, (f, vana)
+    for uus in ("laud-hanked.html", "laud-avalik.html"):
+        assert uus in lehed and lehed[uus].count("<h1") == 1, uus
+    assert aadressid.VANAD["hanked.html"] == "laud-hanked.html" and aadressid.VANAD["avalik-sektor.html"] == "laud-avalik.html"
+
+
+def test_litsents_on_repos_ja_jaluses(ehitatud):
+    """Kadri 13.12.2026 kaardil: kood MIT, saidi sisu CC BY 4.0. Litsents katab ainult seire enda sisu."""
+    _, _, lehed = ehitatud
+    juur = JUUR.parent
+    assert (juur / "LICENSE").read_text(encoding="utf-8").startswith("MIT License")
+    assert "Kadri" not in (juur / "LICENSE").read_text(encoding="utf-8")  # nimi on saidilt ja litsentsist ära (27.11.2026)
+    sisu = (juur / "SISU-LITSENTS.md").read_text(encoding="utf-8")
+    assert "CC BY 4.0" in sisu and "Algallikate andmed" in sisu
+    for f, s in lehed.items():
+        assert 'rel="license"' in s and "CC BY 4.0" in s, f
