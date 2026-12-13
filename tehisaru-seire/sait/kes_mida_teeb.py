@@ -499,6 +499,16 @@ def kes(A, vaade, vaated):
 
 # ---------------------------------------------------------------- ettevõtete lehe rühmaplokid
 
+# Värske märk statistika kõrval (Kadri 29.11: mitte ainult 2025). Ametlik loendus: Eesti.ai projektide kokkuvõte 10.12.2026.
+EESTIAI_KOKKUVOTE = "https://eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf"
+EIS_TOETUS = (
+    '<div class="eis-mark"><p><b>Värskem märk 2026. aastast.</b> EIS-i tehisaru kasutuselevõtu toetus andis projektile 20 000 eurot, '
+    'eelarve oli 2 miljonit eurot. Taotlemine avati ja suleti 24.08.2026. Taotlusi tuli 223 ja toetuse sai 100 projekti. '
+    'See näitab ettevõtete huvi, mitte seda, kui paljud tehisaru juba kasutavad.</p>'
+    '<p class="allikas">Allikas: <a href="https://eis.ee/teenused/tehisaru-toetus/">EIS</a>; '
+    f'<a href="{EESTIAI_KOKKUVOTE}">Eesti.ai projektide kokkuvõte, 10.12.2026</a>.</p></div>')
+
+
 def ettevotete_plokid(A):
     """Kolm küsimust ettevõtete kohta: mis aastaga muutus, milleks kasutatakse, mis takistab.
     Tagastab [(võti, [(ankur, nimi)], html)] lehe „Ettevõtted“ jaoks. Tühja plokki ei tehta."""
@@ -601,6 +611,7 @@ def ettevotete_plokid(A):
   </header>
   <div class="kaks vordne">{fig_ots}{fig_tak}
   </div>
+  {EIS_TOETUS}
 </section>"""
         plokid.append(("milleks", [("milleks", "Milleks?")], sec_milleks))
     return plokid

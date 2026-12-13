@@ -48,7 +48,8 @@ AI_TAUST = re.compile(
     r"|\b(use|using) AI in (our |the )?(hiring|recruitment|recruiting)( process)?\b"
     r"|\bapproach to the use of AI\b",
     re.I)
-AI_REEGEL = 2  # 1 = kuni 3.12.2026; 2 = tausta fraasid (AI_TAUST) ei loe tehisaru mainimiseks
+AI_REEGEL = 3  # 1 = kuni 3.12.2026; 2 = tausta fraasid (AI_TAUST) ei loe tehisaru mainimiseks;
+#              3 = IT-kuulutuste „tehisaru mainib“ on sama reegel mis oskuste real (Kadri 13.12.2026)
 
 
 def _ilma_taustata(t):
@@ -191,7 +192,10 @@ def it_toovahendid(koik, kuupaev, vana_ajalugu=()):
     firmad = lambda vv: len({(v.get("employerName") or "").strip() for v in vv} - {"", TK_VAHENDAJA})  # noqa: E731
     ai_nimed = [rx for nimi, rx in TOOVAHENDID if nimi in AI_TOOVAHENDID]
     tekst = lambda v: (v.get("positionTitle") or "") + " " + (v.get("positionContent") or "")  # noqa: E731
-    ai_mainib = [v for v in it if ruhm(v) in ("ai_amet", "ai_oskus")]
+    # Ühtlustatud 13.12.2026 (Kadri „jah“): varem loeti siin ainult rühmi ai_amet ja ai_oskus, nii et andmeameti
+    # kuulutus, mille tekst nimetab tehisaru, jäi välja (11.12: 60 vs oskuste real 75 / 108). Nüüd sama reegel mis
+    # oskuste real: tehisaru on pealkirjas või tekstis, tausta fraase arvestamata.
+    ai_mainib = [v for v in it if _nimetab(v, "Tehisaru", None)]
     ai_nimega = [v for v in it if any(rx.search(tekst(v)) for rx in ai_nimed)]
     osa = lambda vv: {"kuulutusi": len(vv), "tooandjaid": firmad(vv)}  # noqa: E731
     kokkuvote = {"ai_mainib": osa(ai_mainib), "ai_toovahend_nimega": osa(ai_nimega),

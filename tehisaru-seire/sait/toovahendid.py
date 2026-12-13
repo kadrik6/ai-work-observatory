@@ -157,6 +157,14 @@ def ee_kuulutused(A):
             raise AndmeViga("ai-tookuulutused.json it_toovahendid: loetava tekstiga kuulutuste arvud ei klapi")
     else:
         osa = {"n": n, "ai": T["ai_mainib"]["tooandjaid"], "nim": T["ai_toovahend_nimega"]["tooandjaid"], "loetav": False}
+    # Kadri 13.12.2026: IT-kuulutuste tehisaru arv on sama reegliga mis oskuste real (koguja AI_REEGEL 3). Kui sama päeva
+    # arvud lähevad lahku, peatub ehitus, et lugeja ei näeks kahes kohas eri arvu.
+    O = (A or {}).get("ai_kuulutused", {}).get("oskused") or {}
+    it_osk = next((v for v in O.get("valdkonniti", []) if v["nimi"] == "Infotehnoloogia"), None)
+    if T.get("ai_reegel", 0) >= 3 and it_osk and O.get("kuupaev") == T.get("kuupaev") and "ai_mainib_loetav" in T:
+        osk = next((r["kuulutusi"] for r in it_osk["oskused"] if r["nimi"] == "Tehisaru"), 0)
+        if osk != T["ai_mainib_loetav"]["kuulutusi"]:
+            raise AndmeViga(f"ai-tookuulutused.json: IT tehisaru {T['ai_mainib_loetav']['kuulutusi']} ≠ oskuste rida {osk}")
     return {**T, "osa": osa}
 
 

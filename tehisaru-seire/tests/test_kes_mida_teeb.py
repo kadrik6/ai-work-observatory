@@ -278,3 +278,13 @@ def test_kaks_liigitust_on_eraldi_sonastikes():
     # Sama täht tähendab EMTAK 2008 ja EMTAK 2025 liigituses eri tegevusala: nimed ei tohi seguneda
     assert kmt.EMTAK2008["J"] == "Info ja side" and kmt.EMTAK2025["J"].startswith("Kirjastamine")
     assert kmt.EMTAK2008["M"].startswith("Kutse-") and kmt.EMTAK2025["M"] == "Kinnisvara" and kmt.EMTAK2025["N"].startswith("Kutse-")
+
+
+def test_ettevotete_lehel_on_eis_toetuse_ametlik_loendus(A):
+    # Kadri 13.12.2026: statistika kõrval värske märk. Ametlik loendus on Eesti.ai kokkuvõttest (223 taotlust, 100 projekti),
+    # mitte ajakirjanduse ligikaudne „üle 200“. Lause ütleb, et see on huvi, mitte kasutuse tase.
+    h = dict((k, h) for k, _l, h in kmt.ettevotete_plokid(A))["milleks"]
+    t = tekst(h)
+    assert "Taotlusi tuli 223 ja toetuse sai 100 projekti" in t and "üle 200" not in t
+    assert "huvi, mitte seda, kui paljud tehisaru juba kasutavad" in t
+    assert "eis.ee/teenused/tehisaru-toetus" in h and "Eesti.ai%20projektide%20kokkuv" in h
