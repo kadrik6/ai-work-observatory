@@ -1,6 +1,53 @@
 {
  "kandidaadid": [
   {
+   "id": "pq90kro_T-c",
+   "allikas": "ilo",
+   "pealkiri": "From leather craftsmanship to sustainable livelihoods",
+   "avaldatud": "2026-12-13",
+   "url": "https://www.youtube.com/watch?v=pq90kro_T-c",
+   "leitud": "2026-12-13",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "1M13iJXgWI0",
+   "allikas": "ilo",
+   "pealkiri": "Digital tools help refugee entrepreneur gain customers",
+   "avaldatud": "2026-12-13",
+   "url": "https://www.youtube.com/watch?v=1M13iJXgWI0",
+   "leitud": "2026-12-13",
+   "olek": "uus",
+   "subtiitrid": false,
+   "vajab_teksti": true
+  },
+  {
+   "id": "uyDZ1-XoYoE",
+   "allikas": "ilo",
+   "pealkiri": "Apprenticeships on the production floor",
+   "avaldatud": "2026-12-13",
+   "url": "https://www.youtube.com/watch?v=uyDZ1-XoYoE",
+   "leitud": "2026-12-13",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "cU0vM6Ro6aE",
+   "allikas": "ilo",
+   "pealkiri": "University skills in the world of work",
+   "avaldatud": "2026-12-13",
+   "url": "https://www.youtube.com/watch?v=cU0vM6Ro6aE",
+   "leitud": "2026-12-13",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "V5AR5bZ7qMs",
+   "allikas": "ilo",
+   "pealkiri": "The true cost of handmade products",
+   "avaldatud": "2026-12-13",
+   "url": "https://www.youtube.com/watch?v=V5AR5bZ7qMs",
+   "leitud": "2026-12-13",
+   "olek": "teemaväline"
+  },
+  {
    "id": "l6ZIC9-9wr4",
    "allikas": "ilo",
    "pealkiri": "International Administrative Tribunals and Cross-fertilization.",
@@ -3976,56 +4023,6 @@
    "olek": "vana"
   },
   {
-   "id": "lex-fridman-james-gosling",
-   "allikas": "lex-fridman",
-   "pealkiri": "#126 – James Gosling: Java, JVM, Emacs, and the Early Days of Computing",
-   "avaldatud": "2020-09-24",
-   "url": "https://lexfridman.com/james-gosling/",
-   "tekst_url": "https://lexfridman.com/james-gosling/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-ryan-hall",
-   "allikas": "lex-fridman",
-   "pealkiri": "#125 – Ryan Hall: Martial Arts and the Philosophy of Violence, Power, and Grace",
-   "avaldatud": "2020-09-20",
-   "url": "https://lexfridman.com/ryan-hall/",
-   "tekst_url": "https://lexfridman.com/ryan-hall/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-stephen-wolfram-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#124 – Stephen Wolfram: Fundamental Theory of Physics, Life, and the Universe",
-   "avaldatud": "2020-09-15",
-   "url": "https://lexfridman.com/stephen-wolfram-2/",
-   "tekst_url": "https://lexfridman.com/stephen-wolfram-2/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-manolis-kellis-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#123 – Manolis Kellis: Origin of Life, Humans, Ideas, Suffering, and Happiness",
-   "avaldatud": "2020-09-12",
-   "url": "https://lexfridman.com/manolis-kellis-2/",
-   "tekst_url": "https://lexfridman.com/manolis-kellis-2/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-david-fravor",
-   "allikas": "lex-fridman",
-   "pealkiri": "#122 – David Fravor: UFOs, Aliens, Fighter Jets, and Aerospace Engineering",
-   "avaldatud": "2020-09-08",
-   "url": "https://lexfridman.com/david-fravor/",
-   "tekst_url": "https://lexfridman.com/david-fravor/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
    "id": "mindscape-ama-december-2026",
    "allikas": "mindscape",
    "pealkiri": "AMA | December 2026",
@@ -5002,7 +4999,7 @@
   "uttv": 44462,
   "tds": "UC9ptGynkOPe3vFRW6otoI3g"
  },
- "uuendatud": "2026-12-12",
+ "uuendatud": "2026-12-13",
  "vead": [],
  "nahtud_vanad": [
   "-1xJ1vQXH6M",
