@@ -1,12 +1,384 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "true",
-  "buildCommand": "cd tehisaru-seire && python3 sait/ehita.py",
-  "outputDirectory": "tehisaru-seire/valjund/sait",
+  "installCommand": "python3 -m pip install 'jinja2>=3.1,<4'",
+  "buildCommand": "cd tehisaru-seire && python3 sait2/ehita2.py --avalik",
+  "outputDirectory": "tehisaru-seire/valjund/sait2",
   "cleanUrls": true,
   "trailingSlash": false,
   "ignoreCommand": "[ \"$VERCEL_GIT_COMMIT_REF\" != \"main\" ]",
+  "redirects": [
+    {
+      "source": "/analuusilaud.html",
+      "destination": "/laud-tooriistad",
+      "permanent": true
+    },
+    {
+      "source": "/analuusilaud",
+      "destination": "/laud-tooriistad",
+      "permanent": true
+    },
+    {
+      "source": "/avalik-sektor.html",
+      "destination": "/laud-avalik",
+      "permanent": true
+    },
+    {
+      "source": "/avalik-sektor",
+      "destination": "/laud-avalik",
+      "permanent": true
+    },
+    {
+      "source": "/eesti-otsused.html",
+      "destination": "/reeglid#maarus",
+      "permanent": true
+    },
+    {
+      "source": "/eesti-otsused",
+      "destination": "/reeglid#maarus",
+      "permanent": true
+    },
+    {
+      "source": "/ennustused.html",
+      "destination": "/suudab#ennustused",
+      "permanent": true
+    },
+    {
+      "source": "/ennustused",
+      "destination": "/suudab#ennustused",
+      "permanent": true
+    },
+    {
+      "source": "/ettekanded.html",
+      "destination": "/uudised#kuula",
+      "permanent": true
+    },
+    {
+      "source": "/ettekanded",
+      "destination": "/uudised#kuula",
+      "permanent": true
+    },
+    {
+      "source": "/ettevotluslaud.html",
+      "destination": "/laud-ettevotlus",
+      "permanent": true
+    },
+    {
+      "source": "/ettevotluslaud",
+      "destination": "/laud-ettevotlus",
+      "permanent": true
+    },
+    {
+      "source": "/ettevotted-voimekus.html",
+      "destination": "/kasutus#ettevotted",
+      "permanent": true
+    },
+    {
+      "source": "/ettevotted-voimekus",
+      "destination": "/kasutus#ettevotted",
+      "permanent": true
+    },
+    {
+      "source": "/ettevotted.html",
+      "destination": "/kasutus#ettevotted",
+      "permanent": true
+    },
+    {
+      "source": "/ettevotted",
+      "destination": "/kasutus#ettevotted",
+      "permanent": true
+    },
+    {
+      "source": "/hanked-naited.html",
+      "destination": "/reeglid#hanked",
+      "permanent": true
+    },
+    {
+      "source": "/hanked-naited",
+      "destination": "/reeglid#hanked",
+      "permanent": true
+    },
+    {
+      "source": "/hanked.html",
+      "destination": "/laud-hanked",
+      "permanent": true
+    },
+    {
+      "source": "/hanked",
+      "destination": "/laud-hanked",
+      "permanent": true
+    },
+    {
+      "source": "/inimesed-oskused.html",
+      "destination": "/kasutus#kes",
+      "permanent": true
+    },
+    {
+      "source": "/inimesed-oskused",
+      "destination": "/kasutus#kes",
+      "permanent": true
+    },
+    {
+      "source": "/inimesed.html",
+      "destination": "/kasutus",
+      "permanent": true
+    },
+    {
+      "source": "/inimesed",
+      "destination": "/kasutus",
+      "permanent": true
+    },
+    {
+      "source": "/kas-see-on-tosi.html",
+      "destination": "/uudised",
+      "permanent": true
+    },
+    {
+      "source": "/kas-see-on-tosi",
+      "destination": "/uudised",
+      "permanent": true
+    },
+    {
+      "source": "/kes-mida-teeb.html",
+      "destination": "/kasutus",
+      "permanent": true
+    },
+    {
+      "source": "/kes-mida-teeb",
+      "destination": "/kasutus",
+      "permanent": true
+    },
+    {
+      "source": "/kontoritoo.html",
+      "destination": "/kasutus#tool",
+      "permanent": true
+    },
+    {
+      "source": "/kontoritoo",
+      "destination": "/kasutus#tool",
+      "permanent": true
+    },
+    {
+      "source": "/kuidas-lugeda.html",
+      "destination": "/numbrid#liigid",
+      "permanent": true
+    },
+    {
+      "source": "/kuidas-lugeda",
+      "destination": "/numbrid#liigid",
+      "permanent": true
+    },
+    {
+      "source": "/kus-on-voimalus.html",
+      "destination": "/suund",
+      "permanent": true
+    },
+    {
+      "source": "/kus-on-voimalus",
+      "destination": "/suund",
+      "permanent": true
+    },
+    {
+      "source": "/kuula-ja-vaata.html",
+      "destination": "/uudised#kuula",
+      "permanent": true
+    },
+    {
+      "source": "/kuula-ja-vaata",
+      "destination": "/uudised#kuula",
+      "permanent": true
+    },
+    {
+      "source": "/lahknevused.html",
+      "destination": "/numbrid#lahtised",
+      "permanent": true
+    },
+    {
+      "source": "/lahknevused",
+      "destination": "/numbrid#lahtised",
+      "permanent": true
+    },
+    {
+      "source": "/mudelid.html",
+      "destination": "/suudab#mudelid",
+      "permanent": true
+    },
+    {
+      "source": "/mudelid",
+      "destination": "/suudab#mudelid",
+      "permanent": true
+    },
+    {
+      "source": "/oppijad.html",
+      "destination": "/kasutus#kes",
+      "permanent": true
+    },
+    {
+      "source": "/oppijad",
+      "destination": "/kasutus#kes",
+      "permanent": true
+    },
+    {
+      "source": "/podcastid.html",
+      "destination": "/uudised#kuula",
+      "permanent": true
+    },
+    {
+      "source": "/podcastid",
+      "destination": "/uudised#kuula",
+      "permanent": true
+    },
+    {
+      "source": "/reeglid-ja-sihid.html",
+      "destination": "/reeglid",
+      "permanent": true
+    },
+    {
+      "source": "/reeglid-ja-sihid",
+      "destination": "/reeglid",
+      "permanent": true
+    },
+    {
+      "source": "/riikide-strateegiad.html",
+      "destination": "/reeglid#strateegiad",
+      "permanent": true
+    },
+    {
+      "source": "/riikide-strateegiad",
+      "destination": "/reeglid#strateegiad",
+      "permanent": true
+    },
+    {
+      "source": "/saidikaart.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/saidikaart",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tehisaru-maarus.html",
+      "destination": "/reeglid#maarus",
+      "permanent": true
+    },
+    {
+      "source": "/tehisaru-maarus",
+      "destination": "/reeglid#maarus",
+      "permanent": true
+    },
+    {
+      "source": "/too-ametid.html",
+      "destination": "/too#hoive",
+      "permanent": true
+    },
+    {
+      "source": "/too-ametid",
+      "destination": "/too#hoive",
+      "permanent": true
+    },
+    {
+      "source": "/too-kirjandus.html",
+      "destination": "/too",
+      "permanent": true
+    },
+    {
+      "source": "/too-kirjandus",
+      "destination": "/too",
+      "permanent": true
+    },
+    {
+      "source": "/too-minu-amet.html",
+      "destination": "/too",
+      "permanent": true
+    },
+    {
+      "source": "/too-minu-amet",
+      "destination": "/too",
+      "permanent": true
+    },
+    {
+      "source": "/too-toovahendid.html",
+      "destination": "/laud-arendajad",
+      "permanent": true
+    },
+    {
+      "source": "/too-toovahendid",
+      "destination": "/laud-arendajad",
+      "permanent": true
+    },
+    {
+      "source": "/too-uuringud.html",
+      "destination": "/too",
+      "permanent": true
+    },
+    {
+      "source": "/too-uuringud",
+      "destination": "/too",
+      "permanent": true
+    },
+    {
+      "source": "/uritused.html",
+      "destination": "/uudised#kuula",
+      "permanent": true
+    },
+    {
+      "source": "/uritused",
+      "destination": "/uudised#kuula",
+      "permanent": true
+    },
+    {
+      "source": "/uudised-vaited.html",
+      "destination": "/uudised",
+      "permanent": true
+    },
+    {
+      "source": "/uudised-vaited",
+      "destination": "/uudised",
+      "permanent": true
+    },
+    {
+      "source": "/varskus.html",
+      "destination": "/numbrid#varskus",
+      "permanent": true
+    },
+    {
+      "source": "/varskus",
+      "destination": "/numbrid#varskus",
+      "permanent": true
+    },
+    {
+      "source": "/voimalus-oma-ettevote.html",
+      "destination": "/laud-ettevotlus",
+      "permanent": true
+    },
+    {
+      "source": "/voimalus-oma-ettevote",
+      "destination": "/laud-ettevotlus",
+      "permanent": true
+    },
+    {
+      "source": "/voimalus-samas-ametis.html",
+      "destination": "/suund#kuulutused",
+      "permanent": true
+    },
+    {
+      "source": "/voimalus-samas-ametis",
+      "destination": "/suund#kuulutused",
+      "permanent": true
+    },
+    {
+      "source": "/voimalus-teine-amet.html",
+      "destination": "/suund#ametid",
+      "permanent": true
+    },
+    {
+      "source": "/voimalus-teine-amet",
+      "destination": "/suund#ametid",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
