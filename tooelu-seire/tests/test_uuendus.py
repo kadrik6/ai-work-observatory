@@ -277,4 +277,26 @@ def test_ai_tood_tausta_fraas_ei_ole_tehisaru_noue():
             "Tehisaru ajastul otsime inimest, kes oskab kasutada ChatGPT-d."]
     for t in noue:
         assert ai_tood._nimetab({"positionTitle": "Spetsialist", "positionContent": t}, "Tehisaru", None), t
-    assert ai_tood.NIMESTIK == 3 and ai_tood.AI_REEGEL == 2
+    assert ai_tood.NIMESTIK == 3 and ai_tood.AI_REEGEL == 3
+
+
+def test_it_kuulutuste_tehisaru_arv_on_sama_mis_oskuste_real(tmp_path):
+    """Kadri 13.12.2026 „jah“: IT-kuulutuste tehisaru arv oli kahes kohas eri reegliga (11.12: 60 ja 75 / 108).
+    Andmeameti kuulutus, mille tekst nimetab tehisaru, jäi töövahendite loendusest välja. Nüüd on reegel üks."""
+    pikk = " Pakume huvitavat tööd, arenguvõimalusi, sõbralikku meeskonda ja paindlikku tööaega." * 3
+    k = [{"id": 1, "positionTitle": "Data analyst", "employerName": "A", "categories": [10],
+          "positionContent": "Experience with machine learning and AI tools is a plus." + pikk},
+         {"id": 2, "positionTitle": "AI engineer", "employerName": "B", "categories": [10], "positionContent": "Python." + pikk},
+         {"id": 3, "positionTitle": "Arendaja", "employerName": "C", "categories": [10], "positionContent": "Kasutame tehisaru tööriistu." + pikk},
+         {"id": 4, "positionTitle": "Arendaja", "employerName": "D", "categories": [10],
+          "positionContent": "Oleme AI technology company, otsime Java arendajat." + pikk}]
+    env = dict(os.environ, UUDISED=str(tmp_path))
+    r = subprocess.run([sys.executable, "-I", str(UUENDUS / "ai_tood.py"), str(_tulemus(tmp_path, k, 4))],
+                       env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    d = json.loads((tmp_path / "ai_tookuulutused.json").read_text())
+    T = d["it_toovahendid"]
+    assert T["ai_mainib_loetav"] == {"kuulutusi": 3, "tooandjaid": 3}  # andmeamet A on sees, tausta fraas D ei ole
+    oskus = sum(x["kuulutusi"] for x in d["oskused"]["oskused"] if x["nimi"] == "Tehisaru")
+    assert oskus == T["ai_mainib_loetav"]["kuulutusi"]
+    assert T["ai_reegel"] == 3 and T["ajalugu"][-1]["ai_reegel"] == 3

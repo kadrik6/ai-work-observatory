@@ -390,3 +390,31 @@ def test_katkised_loetava_teksti_arvud_peatavad_ehituse(A):
     C["ai_kuulutused"]["tekstiga_kokku"] = C["ai_kuulutused"]["kuulutusi_kokku"] + 1
     with pytest.raises(AndmeViga):
         voimalus.kuulutused(C)
+
+
+def test_it_tehisaru_arv_peab_klappima_oskuste_reaga():
+    # Kadri 13.12.2026: koguja AI_REEGEL 3 loeb IT-kuulutuste tehisaru sama reegliga mis oskuste rea.
+    # Sama päeva lahknevus peatab ehituse; vanem reegel (2) ei peata, sest siis olid reeglid veel erinevad.
+    import toovahendid
+    from andmekiht import AndmeViga
+
+    def andmed(reegel, ai, osk):
+        T = {"kuupaev": "2026-12-13", "ai_reegel": reegel, "it_kuulutusi": 195, "it_tooandjaid": 75, "it_loetavaid": 108,
+             "it_loetavate_tooandjaid": 33, "ai_mainib": {"kuulutusi": 80, "tooandjaid": 22},
+             "ai_mainib_loetav": {"kuulutusi": ai, "tooandjaid": 20}, "ai_toovahend_nimega": {"kuulutusi": 7, "tooandjaid": 2},
+             "ai_toovahend_nimega_loetav": {"kuulutusi": 7, "tooandjaid": 2}}
+        O = {"kuupaev": "2026-12-13", "valdkonniti": [{"nimi": "Infotehnoloogia", "oskused": [
+            {"nimi": "Tehisaru", "ruhm": "tehisaru", "kuulutusi": osk, "tooandjaid": 20}]}]}
+        return {"ai_kuulutused": {"it_toovahendid": T, "oskused": O}}
+
+    assert toovahendid.ee_kuulutused(andmed(3, 76, 76))["osa"]["ai"] == 20
+    assert toovahendid.ee_kuulutused(andmed(2, 61, 76))  # vana reegel: lahknevus oli teada
+    with pytest.raises(AndmeViga, match="IT tehisaru 61"):
+        toovahendid.ee_kuulutused(andmed(3, 61, 76))
+
+
+def test_prototuubi_lahtistes_otstes_ei_ole_enam_kahte_it_loendust():
+    # Ühtlustatud 13.12.2026: prototüübi leht „Numbrid ja allikad“ ei tohi seda enam lahtiseks otsaks nimetada.
+    sys.path.insert(0, str(JUUR / "sait2"))
+    import lehed2
+    assert not any("IT-kuulutuste kohta eri arvu" in a for a, _ in lehed2.LAHTISED)

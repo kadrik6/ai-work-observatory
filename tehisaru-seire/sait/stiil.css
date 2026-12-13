@@ -2711,3 +2711,7 @@ html[data-t] .lp-plokk .pn-h h3, html[data-t] .lp-plokk > header h3 { font-size:
   .el-kaart-bump { grid-template-columns: minmax(0, 1fr); }
   .el-kaart-bump .ekb-kaart { position: static; max-width: 520px; }
 }
+
+/* Värske märk statistika kõrval (ettevõtete leht, EIS-i toetus) */
+.eis-mark { margin-top: 24px; max-width: 72ch; }
+.eis-mark p { margin: 0 0 6px; }
