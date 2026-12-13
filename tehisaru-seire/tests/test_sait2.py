@@ -438,3 +438,15 @@ def test_pohivaade_ei_viita_vanale_lehele_mis_suunatakse_tagasi(ehitatud):
     for uus in ("laud-hanked.html", "laud-avalik.html"):
         assert uus in lehed and lehed[uus].count("<h1") == 1, uus
     assert aadressid.VANAD["hanked.html"] == "laud-hanked.html" and aadressid.VANAD["avalik-sektor.html"] == "laud-avalik.html"
+
+
+def test_litsents_on_repos_ja_jaluses(ehitatud):
+    """Kadri 13.12.2026 kaardil: kood MIT, saidi sisu CC BY 4.0. Litsents katab ainult seire enda sisu."""
+    _, _, lehed = ehitatud
+    juur = JUUR.parent
+    assert (juur / "LICENSE").read_text(encoding="utf-8").startswith("MIT License")
+    assert "Kadri" not in (juur / "LICENSE").read_text(encoding="utf-8")  # nimi on saidilt ja litsentsist ära (27.11.2026)
+    sisu = (juur / "SISU-LITSENTS.md").read_text(encoding="utf-8")
+    assert "CC BY 4.0" in sisu and "Algallikate andmed" in sisu
+    for f, s in lehed.items():
+        assert 'rel="license"' in s and "CC BY 4.0" in s, f
