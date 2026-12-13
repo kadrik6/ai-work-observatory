@@ -1,0 +1,332 @@
+"""Numbrite register: saidi andmete vundament (prototüüp, 11.12.2026).
+
+Iga number, mida sait suurelt näitab, on siin üks kord: väärtus, periood, võrdlus, liik, allikas, uuenduse päev,
+uuenemise sagedus ja kodu (üks leht ja selle jaotis). Lehed loevad numbreid ainult siit. Teisel lehel on numbrist
+ainult viide koduni, mitte uus kast. Ehitus kontrollib, et suur number oleks ainult oma kodus (ehita2.kontrolli_kodud).
+
+Andmed tulevad sama andmekihi kaudu mis praegusel saidil (sait/andmekiht.lae ja sait/sisu/*). Siin ei laadita midagi
+võrgust ega kirjutata andmefaile üle.
+
+Liigid (lugeja näeb neid märgisena numbri juures):
+- statistika: ametlik statistika (Statistikaamet, Eurostat), valimi- või registripõhine;
+- küsitlus: muu organisatsiooni küsitlus (arendajad, avalik sektor);
+- loendus: seire enda loendus avalikest allikatest (kuulutused, uudised, hanked); käsitsi kontrollimata, ei ole valim;
+- hinnang: mudelil või ekspertide hinnangul põhinev arv (ILO avatus, METR);
+- tähtaeg: õigusakti kuupäev.
+"""
+import csv
+import datetime
+import re
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+SIIN = Path(__file__).resolve().parent
+SAIT = SIIN.parent / "sait"
+sys.path.insert(0, str(SAIT))
+
+import kasvavad  # noqa: E402
+import mudelid  # noqa: E402
+from andmekiht import AndmeViga  # noqa: E402
+from komponendid import kp, pr  # noqa: E402
+
+SISU = SAIT / "sisu"
+LIIGID = {
+    "statistika": "Ametlik statistika",
+    "küsitlus": "Küsitlus",
+    "loendus": "Seire loendus",
+    "hinnang": "Hinnang",
+    "tähtaeg": "Õigusakt",
+}
+SA = "https://andmed.stat.ee/et/stat/"
+IT71_URL = SA + "majandus__infotehnoloogia__infotehnoloogia-leibkonnas/IT71"
+IT72_URL = SA + "majandus__infotehnoloogia__infotehnoloogia-leibkonnas/IT72"
+IT1490_URL = SA + "majandus__infotehnoloogia__infotehnoloogia-ettevettes/IT1490"
+TT2109_URL = kasvavad.TT2109_URL
+TT065_URL = SA + "sotsiaalelu__tooturg__registreeritud-tootus/TT065"
+PAV011_URL = SA + "majandus__palk-ja-toojeukulu__vabad-ametikohad/PAV011"
+EUROSTAT = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table"
+CV_URL = "https://www.cv.ee/et/search"
+REPO = "https://github.com/kadrik6/ai-work-observatory/blob/main/"
+OECD_URL = "https://doi.org/10.1787/c2c09a06-en"
+
+
+@dataclass
+class Nr:
+    id: str
+    kodu: str            # leht, kus number on suurelt (fail)
+    ankur: str           # jaotise id kodulehel
+    mis: str             # mida mõõdeti, lühidalt
+    tekst: str           # põhiväärtus kujul, mida lugeja näeb („49,2%“)
+    periood: str         # mõõtmise aeg
+    vordlus: str         # võrdlus samas reas („aasta varem 33,1%“) või tühi
+    liik: str            # LIIGID võti
+    allikas: str         # asutus ja tabel
+    url: str
+    uuendatud: str       # ISO kuupäev: millal allikas tabelit viimati uuendas või seire loendas
+    sagedus: str         # kui tihti uueneb
+    vaartus: float = 0.0
+    margus: str = ""     # lühike hoiatus numbri all
+    lisa: dict = field(default_factory=dict)
+
+    def __post_init__(self):
+        if self.liik not in LIIGID:
+            raise AndmeViga(f"Register: numbril {self.id} tundmatu liik {self.liik}")
+        if not self.url.startswith("https://"):
+            raise AndmeViga(f"Register: numbril {self.id} puudub link")
+        if not re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?", self.uuendatud):
+            raise AndmeViga(f"Register: numbril {self.id} vigane uuenduse kuupäev {self.uuendatud}")
+
+
+def _ryhm(A, tabel, naitaja, ryhm, geo="EE"):
+    """{aasta: väärtus} ühe rühma kohta."""
+    d = {int(r["aasta"]): float(r["vaartus"]) for r in A["ryhmad"]
+         if r["tabel"] == tabel and r["naitaja"] == naitaja and r["ryhm"] == ryhm and r["geo"] == geo and r["vaartus"] != ""}
+    if not d:
+        raise AndmeViga(f"Register: {tabel} {naitaja} {ryhm} puudub")
+    return d
+
+
+def _uuendatud(A, tabel):
+    p = [r["uuendatud"] for r in A["ryhmad"] if r["tabel"] == tabel]
+    if not p:
+        raise AndmeViga(f"Register: tabeli {tabel} uuenduse kuupäev puudub")
+    return max(p)
+
+
+def _csv(nimi):
+    with open(SISU / nimi, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def arv(n):
+    """37567 → „37 567“ (kitsas tühik)."""
+    return f"{round(n):,}".replace(",", " ")
+
+
+def tuhat(x):
+    """Tuhanded → inimesi saja täpsusega („27 100“); tööjõu-uuringu tabel annab ühe komakoha tuhandetes."""
+    return arv(round(x * 10) * 100)
+
+
+def muutus_pr(a, b):
+    return (b / a - 1) * 100
+
+
+def mtekst(x, k=0):
+    return f'{"+" if x >= 0 else "−"}{pr(abs(x), k)}%'
+
+
+def wef():
+    """WEF Future of Jobs Report 2027: Eesti majandusprofiil ja maailma võrdlus (sait/sisu/wef-foj-2027-eesti.json)."""
+    import json
+    return json.loads((SISU / "wef-foj-2027-eesti.json").read_text(encoding="utf-8"))
+
+
+def oskuste_kaart():
+    """Oskuste kaart kolmes kihis (sait/sisu/oskuste-kaart.json): kõigile, rollis, arendajale; iga oskuse juures tõendi liik."""
+    import json
+    K = json.loads((SISU / "oskuste-kaart.json").read_text(encoding="utf-8"))
+    for kiht in K["kihid"]:
+        for o in kiht["oskused"]:
+            if o["toend"] not in K["toend"]:
+                raise AndmeViga(f"Oskuste kaart: tundmatu tõendi liik {o['toend']} ({o['nimi']})")
+            for a in o["allikad"]:
+                if a not in K["allikad"]:
+                    raise AndmeViga(f"Oskuste kaart: tundmatu allikas {a} ({o['nimi']})")
+            if not o["allikad"]:
+                raise AndmeViga(f"Oskuste kaart: oskusel {o['nimi']} pole allikat")
+    return K
+
+
+WEF_MARGE = ("Eestis tegutsevate vähemalt 500 töötajaga ettevõtete ootus aastaks 2032, mitte mõõtmine. "
+             "Eesti valimis on vähemalt 20 vastust; täpset arvu WEF ei avalda.")
+
+
+def koosta(A, tana=None):
+    """Kõik registri numbrid. tana: vaatamise päev (testides kindel)."""
+    tana = tana or datetime.date.today()
+    N = {}
+
+    def lisa(nr):
+        if nr.id in N:
+            raise AndmeViga(f"Register: number {nr.id} kaks korda")
+        N[nr.id] = nr
+        return nr
+
+    # ---------------------------------------------------------------- Kas töö kaob? (too.html)
+    K = A["kokkupuude"]
+    g = K["aeg_uhtlane"][("EE", "T")]
+    a0, a1 = min(g), max(g)
+    av, mu = muutus_pr(g[a0]["avatud"], g[a1]["avatud"]), muutus_pr(g[a0]["muud"], g[a1]["muud"])
+    aeg = K["aeg"][("EE", "T")]
+    lisa(Nr("hoive-avatud", "too.html", "hoive", "Hõivatud tehisarule avatud ametites (ILO aste 1–4)",
+            tuhat(aeg[a1]["avatud"]), str(a1), f"{a0}: {tuhat(g[a0]['avatud'])}; muutus {mtekst(av, 1)}, teistes ametites {mtekst(mu, 1)}",
+            "statistika", "Eurostat, lfsa_egai2d, ja ILO avatuse hinnang", EUROSTAT.format("lfsa_egai2d"),
+            "2026-10-30", "kord aastas", aeg[a1]["avatud"],
+            "Avatus on ILO hinnang ametile, mitte mõõdetud muutus. Tööjõu-uuringus on mõne protsendi suurune muutus valimiviga.",
+            dict(a0=a0, a1=a1, av=av, mu=mu, osa=aeg[a1]["avatud"] / aeg[a1]["kokku"] * 100,
+                 korge=aeg[a1]["korge"] / aeg[a1]["kokku"] * 100)))
+
+    ikt = {int(r["aasta"]): float(r["tuhat"]) for r in _csv("ee-hoive-ametid-aastad.csv") if r["isco"] == "OC25"}
+    ikt_upd = max(r["uuendatud"] for r in _csv("ee-hoive-ametid-aastad.csv"))
+    i1 = max(ikt)
+    lisa(Nr("ikt-spetsialistid", "too.html", "it", "IKT tippspetsialistid (ISCO 25: arendajad, analüütikud, administraatorid)",
+            tuhat(ikt[i1]), str(i1), f"2022: {tuhat(ikt[2022])}; muutus {mtekst(muutus_pr(ikt[2022], ikt[i1]), 1)}",
+            "statistika", "Statistikaamet, TT2109", TT2109_URL, ikt_upd, "kord aastas (veebruaris)", ikt[i1],
+            "2021. ja 2022. aasta vahel muutus tööjõu-uuringu metoodika, seepärast algab võrdlus 2022. aastast.",
+            dict(rida=sorted(ikt.items()))))
+
+    reg = sorted((r["kuu"], int(r["arv"]), r["uuendatud"]) for r in _csv("reg-tootud-kuud.csv"))
+    kuu, n1, upd = reg[-1]
+    eelm = next(n for k, n, _ in reg if k == f"{int(kuu[:4]) - 1}{kuu[4:]}")
+    lisa(Nr("reg-tootud", "too.html", "tootus", "Registreeritud töötud kuu lõpus",
+            arv(n1), kp(kuu), f"aasta varem {arv(eelm)} ({mtekst(muutus_pr(eelm, n1))})", "statistika",
+            "Statistikaamet, TT065 (Töötukassa register)", TT065_URL, upd, "iga kuu", n1, "",
+            dict(rida=[(k, n) for k, n, _ in reg])))
+
+    une = sorted((r["kuu"], float(r["protsent"]), r["uuendatud"]) for r in _csv("eurostat-tootus-kuud.csv") if r["geo"] == "EE")
+    lisa(Nr("tootuse-maar", "too.html", "tootus", "Töötuse määr (sesoonselt kohandatud)", f"{pr(une[-1][1])}%", kp(une[-1][0]),
+            "", "statistika", "Eurostat, une_rt_m", EUROSTAT.format("une_rt_m"), une[-1][2], "iga kuu", une[-1][1]))
+
+    vab = [r for r in _csv("vabad-ametikohad.csv") if r["tabel"] == "PAV011" and r["nimi"].startswith("Kokku")
+           and r["naitaja"] == "Vabade ametikohtade arv"]
+    vab.sort(key=lambda r: (r["periood"][:4], r["periood"]))
+    v1 = vab[-1]
+    v0 = next(r for r in vab if r["periood"] == f"{int(v1['periood'][:4]) - 1}{v1['periood'][4:]}")
+    lisa(Nr("vabad-kohad", "too.html", "tootus", "Vabad ametikohad", arv(int(v1["vaartus"])), v1["periood"],
+            f"aasta varem {arv(int(v0['vaartus']))} ({mtekst(muutus_pr(int(v0['vaartus']), int(v1['vaartus'])))})",
+            "statistika", "Statistikaamet, PAV011", PAV011_URL, v1["uuendatud"], "kord kvartalis", int(v1["vaartus"])))
+
+    J = [j for j in A["koondamised"]["juhtumid"] if j["kuupaev"][:4] == str(tana.year)]
+    lisa(Nr("koondamisteated", "too.html", "koondamised", f"Eesti koondamisteated meedias {tana.year}. aastal",
+            str(len(J)), f"1.01.–{kp(tana.isoformat())}", "", "loendus", "Seire uudiste loendus",
+            REPO + "tooelu-seire/koondamised_ee.json", max(j["kuupaev"] for j in J), "iga päev", len(J),
+            "Loendus ei ole täielik. Statistikasse jõuavad need koondamised 2027. aastal.", dict(juhtumid=J)))
+
+    W = wef()
+    we, wm = W["eesti"], W["maailm"]
+    lisa(Nr("wef-ee-kasv", "too.html", "tooandjad", "Suurettevõtted, kes ootavad oma valdkonnas töötajate arvu kasvu",
+            f"{we['kasvu_ootab_pr']}%", "ootus aastaks 2032 (küsitlus 2026)", f"tööjõu piirangut peab oluliseks {we['inimkapitali_piirang_pr']}%",
+            "küsitlus", f"WEF, Future of Jobs Report 2027, lk {we['lk']}", W["pdf"], W["avaldatud"], "umbes iga kahe aasta järel",
+            we["kasvu_ootab_pr"], WEF_MARGE, dict(W=W)))
+
+    # ---------------------------------------------------------------- Kuidas töö muutub? (kasutus.html)
+    wp = _ryhm(A, "IT71", "I_IUAIWP", "SAL_SELF_FAM")
+    y1 = max(wp)
+    lisa(Nr("tooalane-kasutus", "kasutus.html", "tool", "Kasutas tööl tehisaru, % hõivatutest (16–74)",
+            f"{pr(wp[y1])}%", f"{y1} II kvartal", f"aasta varem {pr(wp[y1 - 1])}%", "statistika", "Statistikaamet, IT71",
+            IT71_URL, _uuendatud(A, "IT71"), "kord aastas (septembris)", wp[y1],
+            "Küsitlus küsib, kas inimene kasutas tehisaru viimase kolme kuu jooksul, mitte kui palju.", dict(rida=sorted(wp.items()))))
+
+    koik = _ryhm(A, "IT71", "I_IUAI", "IND_TOTAL")
+    vanus = {r: _ryhm(A, "IT71", "I_IUAI", r)[y1] for r in ("Y16_24", "Y25_34", "Y35_44", "Y45_54", "Y55_64", "Y65_74")}
+    lisa(Nr("kasutus-koik", "kasutus.html", "kes", "Kasutas tehisaru üldse, % 16–74-aastastest", f"{pr(koik[y1], 0)}%",
+            f"{y1} II kvartal", f"aasta varem {pr(koik[y1 - 1])}%", "statistika", "Statistikaamet, IT71", IT71_URL,
+            _uuendatud(A, "IT71"), "kord aastas (septembris)", koik[y1], "", dict(vanus=vanus)))
+
+    ict = _ryhm(A, "isoc_ai_iaiu", "I_IUAIWP", "ISCO_ICT")
+    muu = _ryhm(A, "isoc_ai_iaiu", "I_IUAIWP", "ISCO_ICTX")
+    e1 = max(ict)
+    lisa(Nr("ikt-tool", "kasutus.html", "it", "Kasutas tööl tehisaru: IKT-spetsialistid ja teised hõivatud",
+            f"{pr(ict[e1], 0)}%", str(e1), f"teised hõivatud {pr(muu[e1], 0)}%", "statistika", "Eurostat, isoc_ai_iaiu",
+            EUROSTAT.format("isoc_ai_iaiu"), _uuendatud(A, "isoc_ai_iaiu"), "kord aastas", ict[e1],
+            "Ametirühmade kaupa on uusim aasta 2025; Statistikaamet seda jaotust ei avalda.", dict(muu=muu[e1])))
+
+    ett = {r["ryhm"]: float(r["vaartus"]) for r in A["ryhmad"]
+           if r["tabel"] == "IT1490" and r["naitaja"] == "E_AI_TANY" and r["aasta"] == str(y1) and r["geo"] == "EE"}
+    lisa(Nr("ettevotted", "kasutus.html", "ettevotted", "Kasutas tehisaru, % vähemalt 10 hõivatuga ettevõtetest",
+            f"{pr(ett['TOTAL'])}%", str(y1), "", "statistika", "Statistikaamet, IT1490", IT1490_URL,
+            _uuendatud(A, "IT1490"), "kord aastas (septembris)", ett["TOTAL"],
+            f"{y1}. aastal muutus tegevusalade liigitus (EMTAK 2025), seepärast ei ole eelmise aastaga otse võrreldav.",
+            dict(alad=ett)))
+
+    gh = [r for r in _csv("it-toovahendid.csv") if r["allikas"] == "GitHub Octoverse" and r["naitaja"] == "Agendi alustatud PR-id GitHubis"]
+    gh_v = max(float(r["vaartus_protsent"]) for r in gh)
+    lisa(Nr("github-agendid", "kasutus.html", "it", "Agendi alustatud koodimuudatused (PR) GitHubis, maailm",
+            f"{pr(gh_v, 0)}%", "september 2026", f"märtsis {pr(min(float(r['vaartus_protsent']) for r in gh), 0)}%",
+            "hinnang", "GitHub Octoverse 2026", gh[0]["url"], "2026-09", "kord aastas", gh_v,
+            "GitHubi enda mõõtmine oma platvormil (alampiir): tuvastatav agent tegi esimese mustandi."))
+
+    lisa(Nr("wef-ee-automatiseerib", "kasutus.html", "tooandjad",
+            "Suurettevõtted, kes kavatsevad tehisarust kasu saada eelkõige olemasolevaid ülesandeid automatiseerides",
+            f"{we['automatiseerib_pr']}%", "ootus aastaks 2032 (küsitlus 2026)", f"ametitest muutub struktuurselt {we['struktuurne_muutus_pr']}%",
+            "küsitlus", f"WEF, Future of Jobs Report 2027, lk {we['lk']}", W["pdf"], W["avaldatud"], "umbes iga kahe aasta järel",
+            we["automatiseerib_pr"], WEF_MARGE, dict(W=W)))
+
+    # ---------------------------------------------------------------- Mida õppida? (suund.html)
+    O = kasvavad.oskused(A)
+    V = kasvavad.ai_valdkonniti(O)
+    lisa(Nr("it-kuulutused-ai", "suund.html", "kuulutused", "IT-kuulutused, mis nimetavad tehisaru, % loetavatest",
+            f"{pr(V['it_pr'], 0)}%", kp(O["kuupaev"]),
+            f"teistes suurtes valdkondades {pr(V['min_pr'], 0)}–{pr(V['max_pr'], 0)}%", "loendus", "CV.ee kuulutused, seire loendus",
+            CV_URL, O["kuupaev"], "iga päev", V["it_pr"],
+            f"{V['it'][0]} kuulutust {V['it'][1]}-st, mille teksti saab lugeda. Märksõnade loendus, käsitsi kontrollimata.",
+            dict(V=V, O=O)))
+
+    puud = _ryhm(A, "IT72", "I_IUAIR_2", "SAL_SELF_FAM")
+    vaj = _ryhm(A, "IT72", "I_IUAIR_0", "SAL_SELF_FAM")
+    lisa(Nr("oskuse-puudus", "suund.html", "oskus", "Ei kasutanud tehisaru, sest puudus oskus, % hõivatutest",
+            f"{pr(puud[y1])}%", f"{y1} II kvartal", f"ei vajanud {pr(vaj[y1])}%", "statistika", "Statistikaamet, IT72",
+            IT72_URL, _uuendatud(A, "IT72"), "kord aastas (septembris)", puud[y1],
+            "Põhjust küsiti ainult neilt, kes tehisaru ei kasutanud; protsent on kõigist hõivatutest."))
+
+    R = kasvavad.ametiryhmad()
+    kv = kasvavad.kasvavad_vastus(R)
+    lisa(Nr("kasvavad-ametid", "suund.html", "ametid", "Ametirühmad, kus hõive kasvas selgelt (≥2000 inimest ja ≥10%)",
+            str(len(kv["kasv"])), f"{R['alus']}–{R['uusim']}", f"kahanes selgelt {len(kv['langus'])}",
+            "statistika", "Statistikaamet, TT2109", TT2109_URL, R["uuendatud"], "kord aastas (veebruaris)", len(kv["kasv"]),
+            "Piir (2000 inimest ja 10%) on seire valik, sest Statistikaamet selles tabelis usalduspiire ei avalda.",
+            dict(R=R, kv=kv)))
+
+    lisa(Nr("wef-ee-koolitus", "suund.html", "tooandjad", "Töötajad, kes vajavad tööandja hinnangul 2032. aastaks koolitust",
+            f"{we['koolitust_vajab_pr']} / 100", "ootus aastaks 2032 (küsitlus 2026)",
+            f"neist {we['koolitus_100']['jaab_ilma']} jääb tõenäoliselt ilma", "küsitlus",
+            f"WEF, Future of Jobs Report 2027, lk {we['lk']}", W["pdf"], W["avaldatud"], "umbes iga kahe aasta järel",
+            we["koolitust_vajab_pr"], WEF_MARGE, dict(W=W)))
+
+    # ---------------------------------------------------------------- Mida tehisaru suudab? (suudab.html)
+    MK = mudelid.kokkuvote(A["mudelite_voimekus"])
+    M = A["mudelite_voimekus"]["metr"]
+    lisa(Nr("metr-kahekordistub", "suudab.html", "mudelid", "Mudeli lahendatava ülesande pikkus kahekordistub",
+            f"{pr(MK['kuid'], 0)} kuud", f"{MK['esimene']['ilmus'][:4]}–{MK['viimane']['ilmus'][:4]}",
+            f"vahemik {pr(MK['kuid_alumine'], 0)}–{pr(MK['kuid_ulemine'], 0)} kuud", "hinnang", "METR, Time Horizons",
+            M["url"], M["viimane_mootmine_lisatud"], "kui METR uue mudeli mõõdab", MK["kuid"],
+            "Pikkus on aeg, mis kulub samale ülesandele asjatundjal; mudel lahendab selle pooltel kordadel. Test on tarkvaraülesannetest.",
+            dict(K=MK)))
+
+    pohj = {k: _ryhm(A, "IT72", k, "IND_TOTAL")[y1] for k in ("I_IUAIR_0", "I_IUAIR_2", "I_IUAIR_3", "I_IUAIR_1", "I_IUAIR_4")}
+    lisa(Nr("privaatsus", "suudab.html", "usaldus", "Ei kasutanud tehisaru privaatsuse või turvalisuse mure tõttu, % 16–74-aastastest",
+            f"{pr(pohj['I_IUAIR_3'])}%", f"{y1} II kvartal", f"ei vajanud {pr(pohj['I_IUAIR_0'])}%", "statistika",
+            "Statistikaamet, IT72", IT72_URL, _uuendatud(A, "IT72"), "kord aastas (septembris)", pohj["I_IUAIR_3"],
+            "Küsiti ainult neilt, kes tehisaru ei kasutanud. Kasutajate usaldust see ei mõõda.", dict(pohj=pohj)))
+
+    # ---------------------------------------------------------------- Mida riik otsustab? (reeglid.html)
+    ees = sorted((o for o in A["otsused"] if o["kuupaev"] > tana.isoformat()), key=lambda o: o["kuupaev"])
+    if not ees:
+        raise AndmeViga("Register: otsuste failis pole ühtegi tulevast tähtaega")
+    o = ees[0]
+    lisa(Nr("jargmine-tahtaeg", "reeglid.html", "maarus", "ELi tehisaru määruse järgmine tähtaeg",
+            kp(o["kuupaev"]), o["nimi"], "", "tähtaeg", o["allikas"].split(",")[0], o["url"], tana.isoformat(),
+            "kui EL muudab", 0, "", dict(o=o)))
+
+    H = A["hanked_leht"]["aastad"]
+    h1 = H[-1]
+    lisa(Nr("ai-hanked", "reeglid.html", "hanked", f"Tehisaru- ja andmehanked {h1['aasta']}. aastal",
+            str(h1["ai_andmed"]), f"{h1['aasta']} (seis {kp(A['hanked_leht']['seis']['kuupaev'])})",
+            f"{pr(h1['ai_andmed_osakaal'])}% kõigist hangetest; {H[-2]['aasta']}: {H[-2]['ai_andmed']}", "loendus",
+            "Riigihangete register (eForms), seire loendus", "https://riigihanked.riik.ee/", A["hanked_leht"]["seis"]["kuupaev"],
+            "käsitsi käivitatav", h1["ai_andmed"], "Hange loetakse tehisaru- või andmehankeks märksõnade järgi."))
+
+    gk = A["avalik"]["genai-kesk"]
+    lisa(Nr("avalik-genai", "reeglid.html", "riik", "Keskvalitsuse uuendajatest kasutas generatiivset tehisaru",
+            f"{gk['vaartus']}%", "küsitlus 12.2025–02.2026", f"{gk['lugeja']} inimest {gk['nimetaja']}-st", "küsitlus",
+            "OECD (2026), Strengthening the Innovative Capacity of the Public Sector of Estonia", OECD_URL, "2026",
+            "ühekordne", float(gk["vaartus"]), gk["markus"]))
+    return N
+
+
+def tahtis_hiljuti(N, tana, paevi=30):
+    """Registri numbrid, mille allikas uuenes viimase `paevi` päeva jooksul (avalehe „Mis uuenes“)."""
+    piir = (tana - datetime.timedelta(days=paevi)).isoformat()
+    return sorted((n for n in N.values() if n.uuendatud >= piir and n.liik in ("statistika",)), key=lambda n: n.uuendatud, reverse=True)

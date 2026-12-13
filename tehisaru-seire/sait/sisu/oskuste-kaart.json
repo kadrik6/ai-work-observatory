@@ -1,0 +1,229 @@
+{
+  "kirjeldus": "Oskuste kaart kolmes kihis lehele „Mida õppida?“. Koostatud 13.12.2026 algallikatest: OSKA tehisaru uuring (2025), Arenguseire lühiraport (2026), Eesti.ai pädevusmudel (2026), JRC DigComp 3.0 (2025), OECD (2026), teadusartiklid ja seire CV.ee loendus. Tõendi märk ütleb, millist liiki tõend oskust toetab, mitte seda, kui palju oskust vaja on.",
+  "koostatud": "2026-12-13",
+  "toend": {
+    "katse": "katse",
+    "eesti": "Eesti andmed",
+    "eksperdid": "ekspertide hinnang",
+    "loendus": "kuulutuste loendus",
+    "maarus": "ELi määrus",
+    "uuring": "vaatlusuuring"
+  },
+  "allikad": {
+    "oska": [
+      "OSKA, tehisaru mõju oskuste vajadusele (2025)",
+      "https://uuringud.oska.kutsekoda.ee/uuringud/ai-uuring"
+    ],
+    "arenguseire": [
+      "Arenguseire, tehnoloogiatrendid Eesti ettevõtluses (2026)",
+      "https://arenguseire.ee/wp-content/uploads/2026/06/tehnoloogilise-arenguga-seotud-trendid-eesti-ettev%C3%B5tluses_lyhiraport_final.pdf"
+    ],
+    "eestiai": [
+      "Eesti.ai pädevusmudel",
+      "https://eesti.ai/padevusmudel"
+    ],
+    "digcomp": [
+      "JRC, DigComp 3.0",
+      "https://joint-research-centre.ec.europa.eu/scientific-activities/key-competences-lifelong-learning/digital-competence-framework-digcomp/digcomp-30_en"
+    ],
+    "oecd": [
+      "OECD, AI and skills (2026)",
+      "https://oecd.org/en/publications/ai-and-skills_f843b352-en/full-report.html"
+    ],
+    "aiakt": [
+      "ELi tehisaru määrus, artikkel 4",
+      "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+    ],
+    "dellacqua": [
+      "Dell'Acqua jt, BCG konsultantide katse",
+      "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321"
+    ],
+    "noy": [
+      "Noy ja Zhang, Science 2023",
+      "https://doi.org/10.1126/science.adh2586"
+    ],
+    "becker": [
+      "Becker jt, METR 2025",
+      "https://arxiv.org/abs/2507.09089"
+    ],
+    "cv": [
+      "CV.ee kuulutused, seire loendus",
+      "https://www.cv.ee/et/search"
+    ],
+    "martinlopez": [
+      "Martin-Lopez jt, IEEE TSE 2026",
+      ""
+    ]
+  },
+  "kihid": [
+    {
+      "id": "koik",
+      "nimi": "Kõigile",
+      "kellele": "Igaüks, kes tehisaru tööl kasutab. Eesti.ai mudelis baastase.",
+      "oskused": [
+        {
+          "nimi": "Tulemuse kontrollimine",
+          "mis": "Kontrolli fakte, arvutusi ja allikaid enne, kui tulemust kasutad.",
+          "toend": "katse",
+          "allikad": [
+            "dellacqua",
+            "oska"
+          ]
+        },
+        {
+          "nimi": "Kuidas tehisaru töötab",
+          "mis": "Mudel ennustab teksti ja võib eksida veenvalt; tea, milles ta on nõrk.",
+          "toend": "eksperdid",
+          "allikad": [
+            "oska",
+            "digcomp"
+          ]
+        },
+        {
+          "nimi": "Andmekaitse ja turvalisus",
+          "mis": "Tea, milliseid andmeid tööriista panna ei tohi.",
+          "toend": "maarus",
+          "allikad": [
+            "aiakt",
+            "eestiai"
+          ]
+        },
+        {
+          "nimi": "Oma töösse sidumine",
+          "mis": "Leia ülesanded, kus tehisaru aitab, ja need, kus mitte.",
+          "toend": "eksperdid",
+          "allikad": [
+            "oska"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roll",
+      "nimi": "Sinu rollis",
+      "kellele": "Spetsialist, tellija või juht. Eesti.ai mudelis rakendustase.",
+      "oskused": [
+        {
+          "nimi": "Töökorralduse muutmine",
+          "mis": "Tehisaru tõstis Eesti ettevõtete tootlikkust ainult koos töökorralduse muutusega.",
+          "toend": "eesti",
+          "allikad": [
+            "arenguseire"
+          ]
+        },
+        {
+          "nimi": "Inimestega töö",
+          "mis": "Kaebuste lahendamine, kokkulepped ja juhendamine said automatiseerivates ettevõtetes suurima palgalisa.",
+          "toend": "eesti",
+          "allikad": [
+            "arenguseire"
+          ]
+        },
+        {
+          "nimi": "Tark tellija",
+          "mis": "Lähtu probleemist, hinda sobivust ja tasuvust, tunne oma andmete kvaliteeti.",
+          "toend": "eksperdid",
+          "allikad": [
+            "oska"
+          ]
+        },
+        {
+          "nimi": "Andmeoskus",
+          "mis": "Excel, SQL ja Power BI on tööandjate kuulutustes sagedased.",
+          "toend": "loendus",
+          "allikad": [
+            "cv",
+            "oecd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tehniline",
+      "nimi": "Arendajale",
+      "kellele": "Arendaja, andmeinsener või analüütik. Eesti.ai mudelis eksperttase.",
+      "oskused": [
+        {
+          "nimi": "Ülevaatus ja testimine",
+          "mis": "Kui kood tekib kiiremini, saab kitsaskohaks kontroll.",
+          "toend": "katse",
+          "allikad": [
+            "becker"
+          ]
+        },
+        {
+          "nimi": "Vastutus koodi eest",
+          "mis": "Mõista süsteemi ka siis, kui koodi kirjutas masin.",
+          "toend": "uuring",
+          "allikad": [
+            "martinlopez"
+          ]
+        },
+        {
+          "nimi": "Tehisarusüsteemide ehitus",
+          "mis": "LLM, RAG, agendid, MCP ja kvaliteedi mõõtmine.",
+          "toend": "loendus",
+          "allikad": [
+            "cv"
+          ]
+        },
+        {
+          "nimi": "Alusoskused",
+          "mis": "SQL, Python ja pilv on IT-kuulutustes sagedasemad kui tehisaru tööriistad.",
+          "toend": "loendus",
+          "allikad": [
+            "cv"
+          ]
+        }
+      ]
+    }
+  ],
+  "uuringud_arendajad": [
+    {
+      "kes": "Cui jt, Management Science 2026",
+      "valim": "4867 arendajat, välikatsed kolmes ettevõttes",
+      "tulemus": "26% rohkem valmis ülesandeid; vähem kogenud võitsid rohkem"
+    },
+    {
+      "kes": "Becker jt, METR 2025",
+      "valim": "16 kogenud avatud koodi arendajat, katse",
+      "tulemus": "19% aeglasemalt, kuigi nad ise arvasid, et 20% kiiremini",
+      "url": "https://arxiv.org/abs/2507.09089"
+    },
+    {
+      "kes": "Song jt, Information Systems Research 2026",
+      "valim": "GitHub Copiloti kasutus",
+      "tulemus": "kitsaskoht liigub koordineerimisse ja ülevaatusse"
+    },
+    {
+      "kes": "Martin-Lopez jt, IEEE TSE 2026",
+      "valim": "tarkvaraprojektid",
+      "tulemus": "koodi omanikutunne vähenes 12,5%"
+    },
+    {
+      "kes": "Maier jt 2026",
+      "valim": "metaanalüüs, 23 uuringut",
+      "tulemus": "tootlikkus kasvas, õppimise mõju ei olnud statistiliselt oluline"
+    }
+  ],
+  "oppida": [
+    {
+      "nimi": "„Kõige AI-targem rahvas“",
+      "kes": "Riigikantselei",
+      "mis": "Tasuta töötoad tööealistele; eesmärk on 2027. aasta lõpuks jõuda 100 000 elanikuni.",
+      "url": "https://eesti.ai/projektid"
+    },
+    {
+      "nimi": "Eesti.ai pädevusmudel",
+      "kes": "Eesti.ai ja Tallinna Ülikool",
+      "mis": "Kolm taset ja viis valdkonda: saad hinnata, kus sa ise oled.",
+      "url": "https://eesti.ai/padevusmudel"
+    },
+    {
+      "nimi": "DigComp 3.0",
+      "kes": "Euroopa Komisjoni Teadusuuringute Ühiskeskus",
+      "mis": "ELi digipädevuse raamistik, kus tehisaru on kõigis 21 pädevuses.",
+      "url": "https://joint-research-centre.ec.europa.eu/scientific-activities/key-competences-lifelong-learning/digital-competence-framework-digcomp/digcomp-30_en"
+    }
+  ]
+}
