@@ -53,6 +53,7 @@ jobs:
         working-directory: tehisaru-seire
         run: |
           python sait/ehita.py > /dev/null
+          python sait2/ehita2.py > /dev/null  # uus ülesehitus (13.12.2026): viga on logis kohe näha
           python -m pytest -q
       - name: Commit, kui andmed muutusid
         env:

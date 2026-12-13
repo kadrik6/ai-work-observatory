@@ -99,11 +99,6 @@ def test_autori_nime_pole(ehitatud):
     assert not any(ehita2.NIMI.search(t) for t in tekstid)
 
 
-def test_prototuup_ei_lahe_otsingusse(ehitatud):
-    _, _, lehed = ehitatud
-    assert all('name="robots" content="noindex' in s for s in lehed.values())
-
-
 def test_koondamise_pohjus_pole_tehisaru(ehitatud):
     """Ring 8: ettevõtted ei ütle seda ausalt, seega saidil pole „tehisaru kui koondamise põhjus“."""
     _, _, lehed = ehitatud
@@ -334,3 +329,70 @@ def test_saidist_leht(ehitatud):
     for f, t in lehed.items():
         if not f.startswith("laud-"):
             assert 'href="saidist.html"' in t, f  # jaluses
+
+
+def _praegused_aadressid():
+    """Päris saidi kõik aadressid: valmis vaadete lehed ja alamlehed (sait/vaated.json) ning vanad aadressid, mis
+    juba praegu suunavad edasi (sait/ehita.VANAD_AADRESSID; moodul laetakse failitee järgi, nimi „ehita“ on testides teine)."""
+    import importlib.util
+    import json
+    spec = importlib.util.spec_from_file_location("seire_praegune_ehita_t", JUUR / "sait" / "ehita.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    V = json.loads((JUUR / "sait" / "vaated.json").read_text(encoding="utf-8"))
+    vv = V["vaated"] if isinstance(V, dict) else V
+    lehed = {v["fail"] for v in vv if v["olek"] == "valmis" and not v.get("plokid_lehele")}
+    lehed |= {s["fail"] for v in vv if v["olek"] == "valmis" for s in v.get("alamlehed", [])}
+    return lehed | set(m.VANAD_AADRESSID)
+
+
+def test_iga_praegune_aadress_viib_uude_kohta(ehitatud):
+    import aadressid
+    _, _, lehed = ehitatud
+    praegu = _praegused_aadressid()
+    assert len(praegu) >= 40
+    katmata = praegu - set(aadressid.VANAD) - set(aadressid.SAMA)
+    assert not katmata, katmata
+    for f in aadressid.SAMA:
+        assert f in lehed and f not in aadressid.VANAD
+    for vana, uus in aadressid.VANAD.items():
+        leht, _, ankur = uus.partition("#")
+        assert vana not in lehed and leht in lehed, vana
+        assert not ankur or f'id="{ankur}"' in lehed[leht], uus
+
+
+def test_vercel_suunad_on_puhtad_ja_pusivad():
+    import aadressid
+    S = aadressid.vercel_suunad()
+    assert len(S) == 2 * len(aadressid.VANAD)
+    assert len({s["source"] for s in S}) == len(S)
+    assert all(s["permanent"] is True and ".html" not in s["destination"] for s in S)
+    assert {"source": "/too-minu-amet", "destination": "/too", "permanent": True} in S
+    assert {"source": "/saidikaart.html", "destination": "/", "permanent": True} in S
+
+
+def test_otsingumootorid_ja_kulastuste_loendur(ehitatud):
+    import json
+    v, N, lehed = ehitatud
+    kaart = (v / "sitemap.xml").read_text(encoding="utf-8")
+    assert kaart.count("<loc>") == len(lehed) and "<loc>https://www.tehisaruseire.ee/</loc>" in kaart
+    assert "Sitemap: https://www.tehisaruseire.ee/sitemap.xml" in (v / "robots.txt").read_text(encoding="utf-8")
+    for f, s in lehed.items():
+        assert "noindex" not in s, f
+        assert '<link rel="canonical" href="https://www.tehisaruseire.ee/' in s, f
+        assert "/_vercel/insights/script.js" in s, f
+        assert 'type="application/atom+xml"' in s, f
+        assert '<meta name="description" content="' in s, f
+    for f in {n.kodu for n in N.values()} | {"index.html"}:
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', lehed[f], re.S)
+        o = json.loads(m.group(1).replace("<\\/", "</"))
+        ds = o["@graph"] if f != "index.html" else o["@graph"][1]["dataset"]
+        assert all(d["@type"] == "Dataset" and len(d["description"]) >= 50 and d["isBasedOn"].startswith("https://") for d in ds), f
+    assert len(re.findall(r'"@type":"Dataset"', lehed["index.html"])) == len(N)
+
+
+def test_avalik_ehitus_on_ilma_prototuubi_markega(tmp_path):
+    A = andmekiht.lae()
+    v, _ = ehita2.ehita(tmp_path / "s", tana=TANA, A=A, avalik=True)
+    s = (v / "index.html").read_text(encoding="utf-8")
+    assert 'class="proto"' not in s and "Prototüüp uuest ülesehitusest" not in s
