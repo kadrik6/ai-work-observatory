@@ -15,16 +15,29 @@ _spec.loader.exec_module(ehita)
 
 
 def test_vercel_ehitab_ainult_saidi_kausta_ja_noindex_ainult_vercel_app():
+    # 13.12.2026 vahetus: Vercel ehitab uue saidi (sait2, ilma prototüübi märketa); vana sait/ jääb moodulite allikaks
     v = json.loads((REPO / "vercel.json").read_text(encoding="utf-8"))
-    assert v["outputDirectory"] == "tehisaru-seire/valjund/sait"
-    assert (REPO / v["outputDirectory"]).resolve() == ehita.VALJUND.resolve()
-    assert v["buildCommand"] == "cd tehisaru-seire && python3 sait/ehita.py"
+    sys.path.insert(0, str(JUUR / "sait2"))
+    import ehita2
+    assert v["outputDirectory"] == "tehisaru-seire/valjund/sait2"
+    assert (REPO / v["outputDirectory"]).resolve() == ehita2.VALJUND.resolve()
+    assert v["buildCommand"] == "cd tehisaru-seire && python3 sait2/ehita2.py --avalik"
+    assert "jinja2" in v["installCommand"]  # sait2/mall.py vajab Jinja2; muud paketid ehitusele ei lähe
     assert "main" in v["ignoreCommand"]  # eelvaateid teistest harudest ei ehitata
     assert v["cleanUrls"] is True and v["trailingSlash"] is False  # aadressiribal /too, mitte /too.html (Kadri 26.11.2026)
     koik = [r for r in v["headers"] if "has" not in r]
     assert all(h["key"] != "X-Robots-Tag" for r in koik for h in r["headers"])  # põhidomeen on indekseeritav
     vercel = [r for r in v["headers"] if r.get("has") == [{"type": "host", "value": ".*\\.vercel\\.app"}]]
     assert len(vercel) == 1 and {h["key"]: h["value"] for h in vercel[0]["headers"]}["X-Robots-Tag"] == "noindex, nofollow"
+
+
+def test_vanad_aadressid_suunatakse_301_uude_kohta():
+    """Vahetuse PR (13.12.2026): iga päris saidi vana aadress suunatakse püsivalt uude kohta (sait2/aadressid.py)."""
+    sys.path.insert(0, str(JUUR / "sait2"))
+    import aadressid
+    v = json.loads((REPO / "vercel.json").read_text(encoding="utf-8"))
+    assert v["redirects"] == aadressid.vercel_suunad()  # ainult generaatorist, mitte käsitsi
+    assert all(r["permanent"] is True for r in v["redirects"])
 
 
 def test_robots_lubab_ja_sisukaart_on_parisleheed(tmp_path):
