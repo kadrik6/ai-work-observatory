@@ -32,7 +32,7 @@ def test_kaheksa_lehte(ehitatud):
     _, _, lehed = ehitatud
     assert {f for f in lehed if not f.startswith("laud-")} == {"index.html", "too.html", "kasutus.html", "suund.html",
                                                               "suudab.html", "reeglid.html", "uudised.html",
-                                                              "numbrid.html", "toolaud.html"}
+                                                              "numbrid.html", "toolaud.html", "saidist.html"}
 
 
 def test_igal_lehel_uks_luhike_h1_numbriga(ehitatud):
@@ -240,3 +240,97 @@ def test_mida_oppida_oskuste_kaart_ja_tehniline_pool(ehitatud):
     # EIS-i toetus: ametlik arv (Eesti.ai kokkuvõte 10.12.2026), mitte „üle 200“
     k = lehed["kasutus.html"]
     assert "Taotlusi tuli 223 ja toetuse sai 100 projekti" in k and "üle 200" not in k
+
+
+# ---------------------------------------------------------------- Asendus päris saidiga (Kadri „jah kõik“ 13.12.2026)
+
+def _jaotis(s, id_):
+    m = re.search(rf'<section class="(?:uus )?jaotis" id="{id_}".*?</section>', s, re.S)
+    assert m, id_
+    return m.group(0)
+
+
+def test_oppijad_ja_tootud_on_kasutuse_lehel(ehitatud):
+    from kes_mida_teeb import KASUTAS, Ryhmad
+    from komponendid import pr
+    _, _, lehed = ehitatud
+    R = Ryhmad(andmekiht.lae())
+    kes = _jaotis(lehed["kasutus.html"], "kes")
+    for ryhm in ("STUD", "UNE"):
+        v0, v1 = R.eesti_vaja(KASUTAS, ryhm)
+        assert f"{pr(v1, 0)}%" in kes and f"aasta varem {pr(v0, 0)}%" in kes, ryhm
+    assert "Statistikaamet, IT71" in kes and "töö otsimiseks" in kes
+
+
+def test_ameti_otsing_on_too_lehel(ehitatud):
+    import json
+    v, _, lehed = ehitatud
+    sec = _jaotis(lehed["too.html"], "minu-amet")
+    D = json.loads(re.search(r'<script type="application/json" id="ma-andmed">(.*?)</script>', sec, re.S).group(1))
+    assert len(D["ametid"]) > 300 and set(D["ryhmad"]) == set("123456789")
+    assert all(a[3] in D["astmed"] for a in D["ametid"])
+    assert 'id="ma-sisend"' in sec and "<noscript>" in sec and "<table>" in sec  # ilma skriptita jääb tabel
+    js = (v / "v2.js").read_text(encoding="utf-8")
+    assert "ma-andmed" in js and "#amet-" in js
+    assert 'id="koondamised"' in lehed["too.html"]  # kaardi link „Koondamised“ viib samale lehele
+
+
+def test_hangete_head_naited_on_reeglite_lehel(ehitatud):
+    _, _, lehed = ehitatud
+    H = andmekiht.lae()["hanked_leht"]
+    hea = [r for r in H["loend"] if r.get("hea") == 3]
+    sec = _jaotis(lehed["reeglid.html"], "hanked")
+    assert f"{len(hea)} hanget {len(H['loend'])}-st" in sec
+    assert sec.count("pakkumust · kvaliteedi kaal") == len(hea)
+    assert 'href="None"' not in sec
+
+
+def test_strateegiad_ja_eesti_otsused_on_reeglite_lehel(ehitatud):
+    _, _, lehed = ehitatud
+    A = andmekiht.lae()
+    st = _jaotis(lehed["reeglid.html"], "strateegiad")
+    for x in A["strateegiad"]["strateegiad"]:
+        assert x["url"].replace("&", "&amp;") in st, x["riik"]
+    assert "ei võrrelda" in st
+    riik = [u for u in A["uudised"] if u.get("teema") == "riik"]
+    maarus = _jaotis(lehed["reeglid.html"], "maarus")
+    assert "Eesti riigi otsused, eelnõud ja tähtajad" in maarus
+    assert maarus.count("<li><a href=") >= len(riik)
+
+
+def test_kuula_ja_vaata_on_uudiste_lehel(ehitatud):
+    _, _, lehed = ehitatud
+    E = andmekiht.lae()["ettekanded"]["ettekanded"]
+    sec = _jaotis(lehed["uudised.html"], "kuula")
+    for r in E:
+        assert r["video"].replace("&", "&amp;") in sec, r["id"]
+    assert "ei ole mõõtmistulemus" in sec
+    for f, s in lehed.items():
+        assert "kuula-ja-vaata.html" not in s, f  # kõik viited on prototüübi enda rühmale
+
+
+def test_plaanid_on_ennustuste_juures(ehitatud):
+    _, _, lehed = ehitatud
+    P = andmekiht.lae()["ennustused"]["plaanid"]
+    sec = _jaotis(lehed["suudab.html"], "ennustused")
+    assert "plaanid A–E" in sec and P["url"] in sec
+    for r in P["read"]:
+        assert f'<b>{r["plaan"]}</b>' in sec
+
+
+def test_varskuse_tabel_on_numbrite_lehel(ehitatud):
+    _, _, lehed = ehitatud
+    A = andmekiht.lae()
+    sec = _jaotis(lehed["numbrid.html"], "varskus")
+    assert sec.count("<tr><td>") == len(A["naitajad"])
+    assert "Järgmine oodatav" in sec
+
+
+def test_saidist_leht(ehitatud):
+    _, _, lehed = ehitatud
+    s = lehed["saidist.html"]
+    assert "github.com/kadrik6/ai-work-observatory/issues" in s and "isikuandmeid" in s
+    assert "ei ole ametlik statistika" in s and "Claude" in s
+    for f, t in lehed.items():
+        if not f.startswith("laud-"):
+            assert 'href="saidist.html"' in t, f  # jaluses

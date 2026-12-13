@@ -89,7 +89,7 @@ def kest(fail, title, sisu, tana, varske=False, laud=None):
 </main>
 <footer class="jalus"><div class="wrap">
 <p>Tehisaru seire jälgib, kuidas tehisaru Eestis tööd muudab. Iga number on avalikust allikast koos lingi ja kuupäevaga; vt <a href="numbrid.html">Numbrid ja allikad</a>.</p>
-<p>Arvamused ja saated on lehel <a href="{L.KUULA_URL}">Kuula ja vaata</a> (praegusel saidil).</p>
+<p>Ettekanded ja podcastid on uudiste lehel rühmas <a href="{L.KUULA_URL}">Kuula ja vaata</a>. Mis see sait on ja kuidas tagasisidet anda: <a href="saidist.html">Saidist</a>.</p>
 </div></footer>
 </body>
 </html>
@@ -200,6 +200,8 @@ def ehita(valjund=VALJUND, tana=None, A=None):
         V.atom(A["uudised"], tana, L.kysimus_uudisele, {k: m for k, _, m, _ in L.KYSIMUSED}), encoding="utf-8")
     sisu, _ = L.numbrid_leht(A, N, tana)
     tehtud["numbrid.html"] = ("Numbrid ja allikad · Tehisaru seire", sisu)
+    sisu, _ = L.saidist_leht(A, N, tana)
+    tehtud["saidist.html"] = ("Saidist · Tehisaru seire", sisu)
     # Töölaud (Kadri 11.12.2026): praeguse saidi lauad prototüübi päise all
     kaust = T.ehita_praegune()
     try:
