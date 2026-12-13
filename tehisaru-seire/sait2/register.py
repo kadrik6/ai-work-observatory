@@ -123,6 +123,22 @@ def wef():
     return json.loads((SISU / "wef-foj-2027-eesti.json").read_text(encoding="utf-8"))
 
 
+def oskuste_kaart():
+    """Oskuste kaart kolmes kihis (sait/sisu/oskuste-kaart.json): kõigile, rollis, arendajale; iga oskuse juures tõendi liik."""
+    import json
+    K = json.loads((SISU / "oskuste-kaart.json").read_text(encoding="utf-8"))
+    for kiht in K["kihid"]:
+        for o in kiht["oskused"]:
+            if o["toend"] not in K["toend"]:
+                raise AndmeViga(f"Oskuste kaart: tundmatu tõendi liik {o['toend']} ({o['nimi']})")
+            for a in o["allikad"]:
+                if a not in K["allikad"]:
+                    raise AndmeViga(f"Oskuste kaart: tundmatu allikas {a} ({o['nimi']})")
+            if not o["allikad"]:
+                raise AndmeViga(f"Oskuste kaart: oskusel {o['nimi']} pole allikat")
+    return K
+
+
 WEF_MARGE = ("Eestis tegutsevate vähemalt 500 töötajaga ettevõtete ootus aastaks 2032, mitte mõõtmine. "
              "Eesti valimis on vähemalt 20 vastust; täpset arvu WEF ei avalda.")
 

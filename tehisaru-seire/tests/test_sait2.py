@@ -217,3 +217,26 @@ def test_wef_eesti_profiil_on_kolmel_lehel_eesti_ees(ehitatud):
     assert f'{W["eesti"]["kasvu_ootab_pr"]}%' in too and "ISCO 42" in too
     assert f'{W["eesti"]["koolitust_vajab_pr"]} töötajat 100-st' in lehed["suund.html"]
     assert "eis.ee/teenused/tehisaru-toetus" in lehed["kasutus.html"]
+
+
+def test_mida_oppida_oskuste_kaart_ja_tehniline_pool(ehitatud):
+    """Kadri 13.12.2026: oskuste vajadus kõigiti kaetud, tehniline pool ka, ja lihtne jälgida. Lehel „Mida õppida?“ on
+    oskuste kaart kolmes kihis (iga oskuse juures tõendi märk ja allikas), arendaja jaotis, ametlikud õppimisvõimalused
+    ja jaotiste järjekord: kaart enne kuulutusi, ametid lõpus."""
+    _, _, lehed = ehitatud
+    K = register.oskuste_kaart()
+    assert [k["id"] for k in K["kihid"]] == ["koik", "roll", "tehniline"]
+    s = lehed["suund.html"]
+    kaart = re.search(r'<section class="jaotis" id="kaart".*?</section>', s, re.S).group(0)
+    for kiht in K["kihid"]:
+        assert f'id="kiht-{kiht["id"]}"' in kaart
+        for o in kiht["oskused"]:
+            assert o["nimi"] in kaart and K["toend"][o["toend"]] in kaart
+    assert kaart.count('class="kiht f"') == 1  # üks fookus
+    jrk = [m for m in re.findall(r'<section class="jaotis" id="([a-z]+)"', s)]
+    assert jrk.index("kaart") < jrk.index("kuulutused") < jrk.index("arendajale") and jrk[-1] == "ametid"
+    assert "oppida" in jrk and "eesti.ai/padevusmudel" in s
+    assert "Mida see ei näita" in re.search(r'id="arendajale".*?</section>', s, re.S).group(0)
+    # EIS-i toetus: ametlik arv (Eesti.ai kokkuvõte 10.12.2026), mitte „üle 200“
+    k = lehed["kasutus.html"]
+    assert "Taotlusi tuli 223 ja toetuse sai 100 projekti" in k and "üle 200" not in k
