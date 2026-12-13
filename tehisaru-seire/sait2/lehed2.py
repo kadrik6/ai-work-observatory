@@ -50,7 +50,6 @@ TEEMA_KYS = {"koondamine": "too", "ai_too": "kasutus", "uuring": "kasutus", "rii
              "ai_uldine": "suudab", "eksitav": "suudab"}
 LIIK_SILT = {"uudis": "uudis", "arvamus": "arvamus", "uuring": "uuring", "aruanne": "aruanne", "eksitav": "eksitav väide"}
 KUULA_URL = "uudised.html#kuula"  # Kadri „jah kõik“ 13.12.2026: „Kuula ja vaata“ on uudiste lehe oma rühm
-OMA_ETTEVOTE_URL = "https://www.tehisaruseire.ee/voimalus-oma-ettevote.html"
 EESTIAI_KOKKUVOTE = "https://eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf"
 PIIR_HOIVE_PR = 5  # sama piir mis praegusel saidil (too_tahvel.PIIR_HOIVE_PR): väiksemat vahet Eesti kohta ei tõlgendata
 H1_MAX = 80
@@ -262,8 +261,13 @@ def minu_amet(A):
               f'<th class="v">{e(per)}, tuh</th><th>Hõive</th></tr></thead><tbody>{read}</tbody></table></div>'
               f'<p class="allikas">„Avatud ametites“ on rühma töötajate osa 2022. aastal ametites, mida ILO peab generatiivsele tehisarule avatuks (aste 1–4). '
               f'Hõive on nelja kvartali keskmine; alla 5% muutust ei tõlgendata, sest tööjõu-uuring on valim.</p>')
+    # Pealkiri on vastus, mitte juhend ega loendi pikkus (Kadri 2.12.2026). Sama lause mis päris saidi „Minu amet“ h1-s:
+    # kõige avatum ametirühm on kontoritöötajad (ISCO 4); kui see muutub, peatub ehitus ja lause tuleb ümber kirjutada.
+    g, r4 = max(R.items(), key=lambda x: x[1]["avatud"])
+    if g != "4":
+        raise AndmeViga(f"Minu amet: kõige avatum rühm on {R[g]['nimi']}, mitte kontoritöötajad; kirjuta pealkiri ümber")
     return jaotis("minu-amet", "Kui avatud on minu amet?",
-                  f'Kirjuta ameti nimi: näed ILO astet ja oma ametirühma hõive muutust ({len(am)} ametit).',
+                  f'<b>{pr(r4["avatud"], 0)}% kontoritöötajatest</b> on ametis, kus tehisaru saab teha osa ülesandeid. Otsi oma amet.',
                   sisu,
                   ei_naita="Kas sinu töö kaob. Aste ütleb, kui suure osa ameti ülesannetest saab generatiivne tehisaru teha; sama nimega ametis on eri ülesandeid.",
                   lisa=tabel_, lisa_pealkiri="Ametirühmad tabelina")
@@ -378,9 +382,10 @@ def oppijad_ja_tootud(A, k):
     read = [("Õppijad", s1, f"aasta varem {pr(s0, 0)}%"), ("Töötud", u1, f"aasta varem {pr(u0, 0)}%"),
             ("Kõik 16–74-aastased", k.vaartus, "võrdluseks")]
     url = SA_INIM.format("IT71")
+    # Joonisel fookusvärvi pole: jaotise fookus on h2 noorte number (üks fookus vaate kohta). Töötute arv on tekstis paksult.
     # Joonis eraldi muutujas: Python 3.10 ei luba f-stringi sees sama jutumärki ega pesastatud f-stringi (PR #152)
     joonis = figuur("Kasutas tehisaru, % rühmast", f"Eesti, {y}, mittetöötavad õppijad ja töötud",
-                    J.ribad(read, 100, f"Õppijad {pr(s1, 0)}%, töötud {pr(u1, 0)}%", fookus=1),
+                    J.ribad(read, 100, f"Õppijad {pr(s1, 0)}%, töötud {pr(u1, 0)}%"),
                     [("Statistikaamet, IT71", url, "avaldatud " + kp(R.kuup["IT71"]))])
     return (f'<div class="kaks" style="margin-top:24px">{joonis}'
             f'<div><p>Töötutest kasutas tehisaru <b>{pr(u1, 0)}%</b>, aasta varem {pr(u0, 0)}%. '
@@ -559,7 +564,7 @@ def suund(A, N, tana):
     ametid = (jaotis("ametid", "Kuhu liikuda: mis ametites on tööd juurde tulnud?",
                       f'{am.periood} kasvas hõive selgelt <b>{am.tekst} ametirühmas</b>; enamik neist on tehisarule vähe avatud.',
                       f'{figuur(f"Hõive muutus {am.periood}, %", "Ametirühmad, kus muutus oli vähemalt 2000 inimest ja 10%; „avatud“ = üle poole töötajatest on ILO astmega 1–4 ametites", J.muutus(read, -40, 45, "Selgelt kasvanud ja kahanenud ametirühmad", k=0), [(am.allikas, am.url, "")])}'
-                      f'<p class="viide">Oma ettevõtte numbrid (registreerimised, e-residendid) on praegu <a href="{OMA_ETTEVOTE_URL}">päris saidi lehel „Oma ettevõte“</a>; prototüüpi need ei kolinud.</p>',
+                      f'<p class="viide">Oma ettevõtte numbrid (registreerimised, e-residendid, kes alustab) on Töölaual <a href="laud-ettevotlus.html">Ettevõtlus</a>.</p>',
                       ei_naita="Kas kasv jätkub. Mõni rühm kasvas ühe aastaga (näiteks müügitöötajad 2025) ja see võib olla valimi kõikumine.",
                       lisa=f'<div style="margin-top:12px">{nr_kast(am)}</div>'))
 
@@ -750,7 +755,7 @@ def strateegiad(A):
                       + (f'<small>{e(st["markus"])}</small>' if st.get("markus") else "") + '</li>')
     # Kadri 2.12.2026: kogutud kirjete arv ei ole vastus. Vastus on uusima strateegia peamine siht.
     uus = S[0]
-    vastus = (f'Uusim strateegia on <b>{e(uus["riik"])}</b> ({kp(uus["kuupaev"])})'
+    vastus = (f'Uusima strateegia avaldas <b>{e(uus["riik"])}</b> ({kp(uus["kuupaev"])})'
               + (f', tähtaeg {e(str(uus["tahtaeg"]))}.' if uus.get("tahtaeg") else "."))
     ee_rida = (f'<p>Eesti siht võrdluseks: {e(ee["nimi"].lower())} {e(ee["siht"])}% aastaks {e(ee["aasta"])} '
                f'(<a href="{e(ee["url"])}">{e(ee["allikas"])}</a>). {e(ee.get("markus", ""))}</p>') if ee else ""
@@ -785,8 +790,8 @@ def reeglid(A, N, tana):
 
     out.append(jaotis("hanked", "Mida riik ostab?",
                       f'Riigihangetest oli {h.periood.split(" ")[0]}. aastal <b>{h.tekst} tehisaru- või andmehanget</b>, {h.vordlus.split(";")[0]}.',
-                      f'<div class="kaks"><div>{nr_kast(h, True)}</div><div><p class="viide">Hangete loend ja näited on praegu '
-                      f'<a href="https://www.tehisaruseire.ee/hanked.html">päris saidi lehel „Riigihanked“</a>.</p></div></div>',
+                      f'<div class="kaks"><div>{nr_kast(h, True)}</div><div><p class="viide">Head näited on allpool. Kes hangib, milliseid litsentse ostetakse ja kui täpne on märgistus: '
+                      f'Töölaual <a href="laud-hanked.html">Riigihanked</a>.</p></div></div>',
                       ei_naita="Hanke tulemust ega seda, kas tehisaru päriselt kasutusele võeti.",
                       lisa=hangete_naited(A["hanked_leht"]), lisa_pealkiri="Head näited: kust leida sarnane hange"))
 
@@ -794,8 +799,8 @@ def reeglid(A, N, tana):
 
     out.append(jaotis("riik", "Kas riik ise kasutab?",
                       f'Keskvalitsuse uuendajatest kasutas oma uuenduses generatiivset tehisaru <b>{g.tekst}</b>.',
-                      f'<div class="kaks"><div>{nr_kast(g, True)}</div><div><p class="viide">Ametnike juhendid ja asutuste kord on praegu '
-                      f'<a href="https://www.tehisaruseire.ee/avalik-sektor.html">päris saidi lehel „Avalik sektor“</a>.</p></div></div>',
+                      f'<div class="kaks"><div>{nr_kast(g, True)}</div><div><p class="viide">Ametnike juhendid ja asutuste kord on Töölaual '
+                      f'<a href="laud-avalik.html">Avalik sektor</a>.</p></div></div>',
                       ei_naita="Kõigi ametnike kasutust. Küsiti ainult neilt, kes tegid viimase 24 kuu jooksul uuenduse."))
     return "".join(out), h1
 
@@ -872,6 +877,9 @@ def uudised_leht(A, N, tana):
     return "".join(out), h1
 
 
+KUULA_NAHT = 2  # ridu rühmas enne klõpsu; kuue-seitsme rühmaga jääb nähtavale umbes 12 rida
+
+
 def kuula_ja_vaata(A, tana):
     """Ettekanded, podcastid ja tulevased riigi üritused (Kadri „jah kõik“ 13.12.2026: päris saidi leht „Kuula ja vaata“
     on uudiste lehe oma rühm). Rühmad valdkonna järgi (lehed_uudised.ETTEKANDE_RUHM), igas uuemad eespool.
@@ -893,9 +901,14 @@ def kuula_ja_vaata(A, tana):
                 f'<small style="display:block;color:var(--ink-3);font-size:13.6px">{e(r["esineja"])}'
                 f'{", " + e(r["amet"]) if r.get("amet") else ""} · {e(r.get("uritus") or a["nimi"])}</small>'
                 f'<small style="display:block;font-size:15px;color:var(--ink-2)">{e(r["kokkuvote"])}</small></span></li>')
+    def loend(v):
+        # Pikk loend lühikeseks (Kadri: vaikimisi vähe ridu, ülejäänud klõpsu taga): rühmas kaks uusimat nähtaval
+        jaak = (f'<details><summary>Näita kõiki ({len(v)})</summary><ul>{"".join(rida(r) for r in v[KUULA_NAHT:])}</ul></details>'
+                if len(v) > KUULA_NAHT else "")
+        return f'<ul>{"".join(rida(r) for r in v[:KUULA_NAHT])}</ul>{jaak}'
     plokid = "".join(f'<h3 id="kuula-{k}" style="margin:20px 0 4px;font-size:18px">{e(ETTEKANDE_RUHM[k][0])} '
                      f'<small style="font-weight:400;color:var(--ink-3)">{len(v)}</small></h3>'
-                     f'<p class="katvus" style="margin:0 0 6px">{e(ETTEKANDE_RUHM[k][1])}</p><ul>{"".join(rida(r) for r in v)}</ul>'
+                     f'<p class="katvus" style="margin:0 0 6px">{e(ETTEKANDE_RUHM[k][1])}</p>{loend(v)}'
                      for k, v in ruhmad.items() if v)
     valik = " · ".join(f'<a href="#kuula-{k}">{e(ETTEKANDE_RUHM[k][0])}</a>' for k, v in ruhmad.items() if v)
     ees = sorted((u for u in A["uudised"] if u.get("teema") == "riik" and (u.get("tahtaeg") or "") >= tana.isoformat()),
@@ -995,7 +1008,7 @@ def saidist_leht(A, N, tana):
         kysimused=[{"fail": f, "nimi": m, "tais": t} for _, f, m, t in KYSIMUSED],
         abi=[{"fail": f, "nimi": m, "selgitus": s} for (f, m), s in zip(ABI, (
             "uudised, uuringud, otsused ja „Kuula ja vaata“ küsimuste kaupa",
-            "praeguse saidi tehnilised lauad: tööriistad, oskused, mudelid, ettevõtlus",
+            "tehnilised lauad: tööriistad, oskused, mudelid, ettevõtlus, riigihanked, avalik sektor",
             "iga suure numbri allikas, liik, kuupäev ja värskus"))],
         liigid=", ".join(f"{LIIGID[k].lower()} {v}" for k, v in sorted(liigid.items(), key=lambda x: -x[1])),
         asutused=sorted({re.split(r",| \(", n.allikas)[0].strip() for n in N.values()}))

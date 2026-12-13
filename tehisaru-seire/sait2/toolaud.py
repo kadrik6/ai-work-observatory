@@ -19,11 +19,16 @@ LAUAD = [
     ("laud-oskused.html", "voimalus-samas-ametis.html", "Oskused kuulutustes", "suund.html"),
     ("laud-mudelid.html", "mudelid.html", "Mudelid", "suudab.html"),
     ("laud-ettevotlus.html", "ettevotluslaud.html", "Ettevõtlus", "suund.html"),
+    # 13.12.2026: päris saidi hangete ja avaliku sektori lehe sisu (hankijad, litsentsid, täpsus; ametnike juhendid ja
+    # asutuste kord) prototüübis mujal ei ole. Vahetuse järel viib vana aadress siia, nii et sisu ei kao.
+    ("laud-hanked.html", "hanked.html", "Riigihanked", "reeglid.html"),
+    ("laud-avalik.html", "avalik-sektor.html", "Avalik sektor", "reeglid.html"),
 ]
 # Kui laua pealkiri on ainult nimi (numbrita), ütleb töölaua loend, mis laual on.
 KIRJELDUS = {
     "laud-tooriistad.html": "Tööriistade kasutus maailmas ja Eesti IT-kuulutustes kõrvuti; ELi riikide pingeread aastate kaupa",
     "laud-ettevotlus.html": "Uued ettevõtted ja e-residentide ettevõtted, kes alustab ning kuidas Eesti ELis paistab",
+    "laud-avalik.html": "Avaliku sektori uuendajate tehisaru kasutus, ametnike juhendid ja asutuste kord",
 }
 VANA_UUS = {vana: uus for uus, vana, _, _ in LAUAD}
 # Uurimus 12.12.2026: iga laua all andmed CSV-na (Our World in Data ja Epoch AI tava). Ainult failid, mida laua kood loeb.
@@ -94,7 +99,7 @@ def indeks(lauad_h1, e):
         return lauad_h1[f] if re.search(r"\d", lauad_h1[f]) else KIRJELDUS.get(f, lauad_h1[f])
     read = "".join(f'<li><a class="kysimus" href="{f}"><span class="q">{e(n)}</span><span class="a">{e(vastus(f))}</span></a></li>' for f, _, n, _ in LAUAD)
     return (f'<div class="pea"><h1>Töölaud</h1>'
-            f'<p class="lead">Kogu tehniline pilt ühes kohas: tööriistad, kuulutuste oskused, mudelid ja ettevõtlus. '
+            f'<p class="lead">Kogu tehniline pilt ühes kohas: tööriistad, kuulutuste oskused, mudelid, ettevõtlus, riigihanked ja avalik sektor. '
             f'Lauad uuenevad samade andmetega nagu põhivaade; põhivaade näitab neist ainult vastuse.</p></div>'
             f'<section class="jaotis laudade-loend" aria-label="Lauad"><ul class="kysimused">{read}</ul></section>')
 

@@ -17,12 +17,12 @@ SAMA = ("index.html", "too.html", "uudised.html", "saidist.html")
 VANAD = {
     # päris saidi sisulehed (sait/vaated.json, olek „valmis“)
     "analuusilaud.html": "laud-tooriistad.html",
-    "avalik-sektor.html": "reeglid.html#riik",
+    "avalik-sektor.html": "laud-avalik.html",
     "ennustused.html": "suudab.html#ennustused",
     "ettevotluslaud.html": "laud-ettevotlus.html",
     "ettevotted.html": "kasutus.html#ettevotted",
     "hanked-naited.html": "reeglid.html#hanked",
-    "hanked.html": "reeglid.html#hanked",
+    "hanked.html": "laud-hanked.html",
     "kes-mida-teeb.html": "kasutus.html",
     "kontoritoo.html": "kasutus.html#tool",
     "kuidas-lugeda.html": "numbrid.html#liigid",

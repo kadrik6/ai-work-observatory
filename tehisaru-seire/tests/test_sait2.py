@@ -255,6 +255,7 @@ def test_oppijad_ja_tootud_on_kasutuse_lehel(ehitatud):
         v0, v1 = R.eesti_vaja(KASUTAS, ryhm)
         assert f"{pr(v1, 0)}%" in kes and f"aasta varem {pr(v0, 0)}%" in kes, ryhm
     assert "Statistikaamet, IT71" in kes and "töö otsimiseks" in kes
+    assert kes.count('class="r f"') <= 1, "üks fookus vaate kohta: jaotise fookus on h2 number"
 
 
 def test_ameti_otsing_on_too_lehel(ehitatud):
@@ -300,6 +301,11 @@ def test_kuula_ja_vaata_on_uudiste_lehel(ehitatud):
     for r in E:
         assert r["video"].replace("&", "&amp;") in sec, r["id"]
     assert "ei ole mõõtmistulemus" in sec
+    # vaikimisi vähe ridu: rühmades on nähtaval kuni 2 rida, kokku umbes 12; ülejäänud on „Näita kõiki“ taga
+    ruhmad = sec.split('id="kuula-tulekul"')[0]
+    nahtav = re.sub(r"<details>.*?</details>", "", ruhmad, flags=re.S).count("<li>")
+    assert nahtav <= 14, nahtav
+    assert ruhmad.count("<li>") == len(E)
     for f, s in lehed.items():
         assert "kuula-ja-vaata.html" not in s, f  # kõik viited on prototüübi enda rühmale
 
@@ -417,3 +423,18 @@ def test_kest_ja_saidist_tulevad_mallist(ehitatud):
                           issues="", kysimused=[{"fail": "x.html", "nimi": "<i>", "tais": "A & B"}], abi=[], liigid="",
                           asutused=[])
     assert "A &amp; B" in proov and "&lt;i&gt;" in proov
+
+
+def test_pohivaade_ei_viita_vanale_lehele_mis_suunatakse_tagasi(ehitatud):
+    """13.12.2026: kui põhivaade viitab üksikasjade jaoks päris saidi lehele, mille aadress vahetuse järel suunatakse
+    prototüüpi tagasi, kaob see sisu. Täis sisu on töölaual (laud-hanked, laud-avalik, laud-ettevotlus)."""
+    import aadressid
+    _, _, lehed = ehitatud
+    for f, s in lehed.items():
+        if f.startswith("laud-"):
+            continue  # töölaua lauad on päris saidi lehtede koopiad; nende lingid lähevad suunamise kaudu õigesse kohta
+        for vana in re.findall(r'href="https://www\.tehisaruseire\.ee/([a-z0-9-]+\.html)', s):
+            assert vana not in aadressid.VANAD, (f, vana)
+    for uus in ("laud-hanked.html", "laud-avalik.html"):
+        assert uus in lehed and lehed[uus].count("<h1") == 1, uus
+    assert aadressid.VANAD["hanked.html"] == "laud-hanked.html" and aadressid.VANAD["avalik-sektor.html"] == "laud-avalik.html"
