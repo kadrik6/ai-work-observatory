@@ -668,9 +668,7 @@ def uudised_leht(A, N, tana):
 # ---------------------------------------------------------------- Numbrid ja allikad
 
 LAHTISED = [
-    ("Kaks loendust annavad IT-kuulutuste kohta eri arvu.",
-     "Oskuste loendus (kasvavad.py) leiab tehisaru 75 IT-kuulutuses 108-st, tööriistade loendus (ai_tood.py) 60 kuulutuses 108-st. "
-     "Prototüüp kasutab esimest; märksõnade nimestikud tuleb ühtlustada."),
+    # IT-kuulutuste kaks tehisaru arvu ühtlustati 13.12.2026 (koguja AI_REEGEL 3), see ots ei ole enam lahti.
     ("Automaatne muutuste logi ei jõua lehele.",
      "andmed/muutused.csv uueneb, aga praegune leht „Lahknevused ja värskus“ näitab käsitsi logi, mille viimane kanne on 27.10.2026."),
     ("Ametliku statistika API-kontroll ei käivitu ise.",

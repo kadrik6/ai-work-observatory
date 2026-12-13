@@ -411,3 +411,10 @@ def test_it_tehisaru_arv_peab_klappima_oskuste_reaga():
     assert toovahendid.ee_kuulutused(andmed(2, 61, 76))  # vana reegel: lahknevus oli teada
     with pytest.raises(AndmeViga, match="IT tehisaru 61"):
         toovahendid.ee_kuulutused(andmed(3, 61, 76))
+
+
+def test_prototuubi_lahtistes_otstes_ei_ole_enam_kahte_it_loendust():
+    # Ühtlustatud 13.12.2026: prototüübi leht „Numbrid ja allikad“ ei tohi seda enam lahtiseks otsaks nimetada.
+    sys.path.insert(0, str(JUUR / "sait2"))
+    import lehed2
+    assert not any("IT-kuulutuste kohta eri arvu" in a for a, _ in lehed2.LAHTISED)
