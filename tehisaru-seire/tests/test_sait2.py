@@ -396,3 +396,24 @@ def test_avalik_ehitus_on_ilma_prototuubi_markega(tmp_path):
     v, _ = ehita2.ehita(tmp_path / "s", tana=TANA, A=A, avalik=True)
     s = (v / "index.html").read_text(encoding="utf-8")
     assert 'class="proto"' not in s and "Prototüüp uuest ülesehitusest" not in s
+
+
+def test_kest_ja_saidist_tulevad_mallist(ehitatud):
+    """Kadri 13.12.2026 „jah“: HTML tõstetakse Pythonist Jinja2 mallidesse leht korraga. Kest ja Saidist on mallis;
+    puuduv mallimuutuja peatab ehituse (StrictUndefined) ja andmed lähevad läbi automaatse escape'i."""
+    import jinja2
+    import mall
+    mallid = Path(mall.__file__).parent / "mallid"
+    assert (mallid / "kest.html").exists() and (mallid / "saidist.html").exists()
+    assert mall.MALLID.autoescape and mall.MALLID.undefined is jinja2.StrictUndefined
+    with pytest.raises(jinja2.UndefinedError):
+        mall.renderda("kest.html", fail="index.html")
+    kood = (Path(mall.__file__).parent / "ehita2.py").read_text(encoding="utf-8")
+    assert "<!doctype html>" not in kood, "kest peab tulema mallist, mitte Pythoni stringist"
+    leht = ehitatud[2]["saidist.html"]
+    assert "Ava uus teema (issue)" in leht and leht.count("<h1>") == 1
+    # escape: & andmetes läheb lehele kujul &amp; (mallis pole käsitsi escape'i vaja)
+    proov = mall.renderda("saidist.html", pea=lambda *a, **k: "", jaotis=lambda i, k, v, s, **kw: s, h1="", repo="",
+                          issues="", kysimused=[{"fail": "x.html", "nimi": "<i>", "tais": "A & B"}], abi=[], liigid="",
+                          asutused=[])
+    assert "A &amp; B" in proov and "&lt;i&gt;" in proov

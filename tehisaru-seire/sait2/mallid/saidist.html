@@ -1,0 +1,46 @@
+{#- Saidist (Kadri „jah kõik“ 13.12.2026): mida sait teeb, kust andmed tulevad, kuidas see uueneb ja kuidas tagasisidet
+    anda. Autori nime lehel ei ole (Kadri 27.11.2026); ehitus kukub, kui see sinna satub (ehita2.NIMI).
+    pea() ja jaotis() on Pythoni komponendid (lehed2.py): need kontrollivad h1 pikkust, numbrit ja lausete arvu. -#}
+{{ pea(h1, 'Sait koondab ametliku statistika, uuringud ja värsked märgid viie lugeja küsimuse alla. '
+          'Iga number on avalikust allikast koos lingi ja kuupäevaga.', [("Lähtekood ja andmed", repo, "")]) | safe -}}
+
+{%- set sisu -%}
+<div class="kaks"><ul class="loend">
+{%- for k in kysimused %}<li><a href="{{ k.fail }}"><b>{{ k.tais }}</b></a><small>{{ k.nimi }}</small></li>{% endfor -%}
+</ul><ul class="loend">
+{%- for a in abi %}<li><a href="{{ a.fail }}"><b>{{ a.nimi }}</b></a><small>{{ a.selgitus }}</small></li>{% endfor -%}
+</ul></div>
+{%- endset -%}
+{{ jaotis("mida", "Mida sait teeb?", "Vastab <b>viiele küsimusele</b> selle kohta, kuidas tehisaru Eestis tööd muudab.", sisu) | safe -}}
+
+{%- set sisu -%}
+<p>Suured numbrid liigi järgi: {{ liigid }}. Allikad: {{ asutused | join(", ") }}.</p>
+<p>Eri liiki numbreid samale teljele ei panda ega liideta. Iga numbri allikas ja kuupäev on lehel <a href="numbrid.html">Numbrid ja allikad</a>.</p>
+{%- endset -%}
+{{ jaotis("andmed", "Kust andmed tulevad?",
+          "Ametlik statistika on <b>Statistikaametist ja Eurostatist</b>; teised numbrid on küsitlused, seire loendused ja hinnangud.",
+          sisu, ei_naita="Kõiki olemasolevaid andmeid. Sait näitab ainult avalikke allikaid ja ainult seda, mis vastab ühele viiest küsimusest.") | safe -}}
+
+{%- set sisu -%}
+<ul class="loend"><li>Sait ehitatakse uuesti, kui andmed muutuvad. Ehitus peatub, kui sama number on suurelt kahes kohas, link on katki või pealkiri ei vasta andmetele.</li>
+<li>Kui kaks allikat annavad sama asja kohta eri numbri, jääb lahknevus nähtavale. Lahtised otsad on lehel <a href="numbrid.html#lahtised">Numbrid ja allikad</a>.</li>
+<li>Tehisaru- ja andmehanked märgistab keelemudel; märgistust on võrreldud 100 hanke käsitsi pimeülevaatusega.</li></ul>
+{%- endset -%}
+{{ jaotis("uueneb", "Kuidas sait uueneb?",
+          "Statistika, uudised ja hanked tulevad allikatest <b>ise</b>; uued uuringud ja ettekanded lähevad lehele pärast inimese kinnitust.",
+          sisu) | safe -}}
+
+{%- set sisu -%}
+<p>Sait näitab, mida allikad ütlevad, ja märgib, kui kindel see on. Kui number on otsuse jaoks oluline, ava allikas: link on iga numbri juures.</p>
+{%- endset -%}
+{{ jaotis("ei-ole", "Mida see sait ei ole?", "See <b>ei ole ametlik statistika</b> ega ühegi asutuse seisukoht.", sisu) | safe -}}
+
+{%- set sisu -%}
+<p>Teemad, sisu valik, ülesehitus ja kujundus on autori otsused; koodi, andmete kogumise ja kokkuvõtete mustandid tegi tehisaru. Numbrid ja uuringud kuuluvad oma allikatele. Lähtekood ja andmed on avalikud: <a href="{{ repo }}">GitHub</a>.</p>
+{%- endset -%}
+{{ jaotis("tehtud", "Kuidas sait on tehtud?", "Sait on koostatud <b>tehisaru (Claude) abiga</b>.", sisu) | safe -}}
+
+{%- set sisu -%}
+<p><a href="{{ issues }}">Ava uus teema (issue)</a>: kirjuta, mis lehel ja mis numbri juures viga on. Selleks on vaja GitHubi kontot. Teemad on avalikud, seepärast ära kirjuta sinna isikuandmeid.</p>
+{%- endset -%}
+{{ jaotis("tagasiside", "Kuidas tagasisidet anda?", "Vea või ettepaneku saab kirjutada <b>GitHubi teemana</b>.", sisu) | safe -}}

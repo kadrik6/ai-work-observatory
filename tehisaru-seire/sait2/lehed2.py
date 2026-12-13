@@ -23,6 +23,7 @@ from komponendid import e, kp, pr  # noqa: E402
 from register import LIIGID, REPO, TT2109_URL, _csv, arv, mtekst, oskuste_kaart, tuhat, wef  # noqa: E402
 import lae_logod  # noqa: E402
 import json as _json  # noqa: E402
+from mall import renderda  # noqa: E402
 
 # Uudiste allikate logod: sama nimekiri mis praegusel saidil (sait/pilt/logod, laeb sait/lae_logod.py).
 _LOGOD_FAIL = SIIN.parent / "sait" / "pilt" / "logod" / "logod.json"
@@ -377,8 +378,11 @@ def oppijad_ja_tootud(A, k):
     read = [("Õppijad", s1, f"aasta varem {pr(s0, 0)}%"), ("Töötud", u1, f"aasta varem {pr(u0, 0)}%"),
             ("Kõik 16–74-aastased", k.vaartus, "võrdluseks")]
     url = SA_INIM.format("IT71")
-    return (f'<div class="kaks" style="margin-top:24px">'
-            f'{figuur("Kasutas tehisaru, % rühmast", f"Eesti, {y}, mittetöötavad õppijad ja töötud", J.ribad(read, 100, f"Õppijad {pr(s1, 0)}%, töötud {pr(u1, 0)}%", fookus=1), [("Statistikaamet, IT71", url, f"avaldatud {kp(R.kuup['IT71'])}")])}'
+    # Joonis eraldi muutujas: Python 3.10 ei luba f-stringi sees sama jutumärki ega pesastatud f-stringi (PR #152)
+    joonis = figuur("Kasutas tehisaru, % rühmast", f"Eesti, {y}, mittetöötavad õppijad ja töötud",
+                    J.ribad(read, 100, f"Õppijad {pr(s1, 0)}%, töötud {pr(u1, 0)}%", fookus=1),
+                    [("Statistikaamet, IT71", url, "avaldatud " + kp(R.kuup["IT71"]))])
+    return (f'<div class="kaks" style="margin-top:24px">{joonis}'
             f'<div><p>Töötutest kasutas tehisaru <b>{pr(u1, 0)}%</b>, aasta varem {pr(u0, 0)}%. '
             f'Õppijatest kasutas tehisaru {pr(s1, 0)}%, õpingutes {pr(o1, 0)}% (aasta varem {pr(o0, 0)}%).</p>'
             f'<p class="allikas">Õppijad on mittetöötavad õpilased ja üliõpilased; töötav õppija on hõivatute seas. '
@@ -980,38 +984,19 @@ ISSUES_URL = "https://github.com/kadrik6/ai-work-observatory/issues"
 
 
 def saidist_leht(A, N, tana):
-    """Mis see sait on (Kadri „jah kõik“ 13.12.2026): mida sait teeb, kust andmed tulevad, kuidas see uueneb ja kuidas
-    tagasisidet anda. Autori nime lehel ei ole (Kadri 27.11.2026); ehitus kukub, kui see sinna satub (ehita2.NIMI)."""
+    """Mis see sait on (Kadri „jah kõik“ 13.12.2026). HTML on mallis mallid/saidist.html (esimene sisuleht mallis);
+    siin on ainult andmed: küsimused, abilehed, numbrite liigid ja allikaasutused registrist."""
     h1 = f'Tehisaru seire näitab Eesti tehisaru ja töö seisu, andmed seisuga <b>{kp(tana.isoformat())}</b>'
-    lause = ('Sait koondab ametliku statistika, uuringud ja värsked märgid viie lugeja küsimuse alla. '
-             'Iga number on avalikust allikast koos lingi ja kuupäevaga.')
-    out = [pea(h1, lause, [("Lähtekood ja andmed", REPO.removesuffix("blob/main/"), "")])]
-    kys_read = "".join(f'<li><a href="{f}"><b>{e(t)}</b></a><small>{e(m)}</small></li>' for _, f, m, t in KYSIMUSED)
-    abi = "".join(f'<li><a href="{f}"><b>{e(m)}</b></a><small>{e(sel)}</small></li>' for (f, m), sel in zip(ABI, (
-        "uudised, uuringud, otsused ja „Kuula ja vaata“ küsimuste kaupa",
-        "praeguse saidi tehnilised lauad: tööriistad, oskused, mudelid, ettevõtlus",
-        "iga suure numbri allikas, liik, kuupäev ja värskus")))
-    out.append(jaotis("mida", "Mida sait teeb?", "Vastab <b>viiele küsimusele</b> selle kohta, kuidas tehisaru Eestis tööd muudab.",
-                      f'<div class="kaks"><ul class="loend">{kys_read}</ul><ul class="loend">{abi}</ul></div>'))
-    asutused = sorted({re.split(r",| \(", n.allikas)[0].strip() for n in N.values()})
     liigid = {}
     for n in N.values():
         liigid[n.liik] = liigid.get(n.liik, 0) + 1
-    liik_read = ", ".join(f'{LIIGID[k].lower()} {v}' for k, v in sorted(liigid.items(), key=lambda x: -x[1]))
-    out.append(jaotis("andmed", "Kust andmed tulevad?", "Ametlik statistika on <b>Statistikaametist ja Eurostatist</b>; teised numbrid on küsitlused, seire loendused ja hinnangud.",
-                      f'<p>Suured numbrid liigi järgi: {e(liik_read)}. Allikad: {e(", ".join(asutused))}.</p>'
-                      f'<p>Eri liiki numbreid samale teljele ei panda ega liideta. Iga numbri allikas ja kuupäev on lehel <a href="numbrid.html">Numbrid ja allikad</a>.</p>',
-                      ei_naita="Kõiki olemasolevaid andmeid. Sait näitab ainult avalikke allikaid ja ainult seda, mis vastab ühele viiest küsimusest."))
-    out.append(jaotis("uueneb", "Kuidas sait uueneb?", "Statistika, uudised ja hanked tulevad allikatest <b>ise</b>; uued uuringud ja ettekanded lähevad lehele pärast inimese kinnitust.",
-                      '<ul class="loend"><li>Sait ehitatakse uuesti, kui andmed muutuvad. Ehitus peatub, kui sama number on suurelt kahes kohas, link on katki või pealkiri ei vasta andmetele.</li>'
-                      '<li>Kui kaks allikat annavad sama asja kohta eri numbri, jääb lahknevus nähtavale. Lahtised otsad on lehel <a href="numbrid.html#lahtised">Numbrid ja allikad</a>.</li>'
-                      '<li>Tehisaru- ja andmehanked märgistab keelemudel; märgistust on võrreldud 100 hanke käsitsi pimeülevaatusega.</li></ul>'))
-    out.append(jaotis("ei-ole", "Mida see sait ei ole?", "See <b>ei ole ametlik statistika</b> ega ühegi asutuse seisukoht.",
-                      '<p>Sait näitab, mida allikad ütlevad, ja märgib, kui kindel see on. Kui number on otsuse jaoks oluline, ava allikas: link on iga numbri juures.</p>'))
-    out.append(jaotis("tehtud", "Kuidas sait on tehtud?", "Sait on koostatud <b>tehisaru (Claude) abiga</b>.",
-                      f'<p>Teemad, sisu valik, ülesehitus ja kujundus on autori otsused; koodi, andmete kogumise ja kokkuvõtete mustandid tegi tehisaru. '
-                      f'Numbrid ja uuringud kuuluvad oma allikatele. Lähtekood ja andmed on avalikud: <a href="{REPO.removesuffix("blob/main/")}">GitHub</a>.</p>'))
-    out.append(jaotis("tagasiside", "Kuidas tagasisidet anda?", "Vea või ettepaneku saab kirjutada <b>GitHubi teemana</b>.",
-                      f'<p><a href="{ISSUES_URL}">Ava uus teema (issue)</a>: kirjuta, mis lehel ja mis numbri juures viga on. Selleks on vaja GitHubi kontot. '
-                      f'Teemad on avalikud, seepärast ära kirjuta sinna isikuandmeid.</p>'))
-    return "".join(out), h1
+    sisu = renderda(
+        "saidist.html", pea=pea, jaotis=jaotis, h1=h1, repo=REPO.removesuffix("blob/main/"), issues=ISSUES_URL,
+        kysimused=[{"fail": f, "nimi": m, "tais": t} for _, f, m, t in KYSIMUSED],
+        abi=[{"fail": f, "nimi": m, "selgitus": s} for (f, m), s in zip(ABI, (
+            "uudised, uuringud, otsused ja „Kuula ja vaata“ küsimuste kaupa",
+            "praeguse saidi tehnilised lauad: tööriistad, oskused, mudelid, ettevõtlus",
+            "iga suure numbri allikas, liik, kuupäev ja värskus"))],
+        liigid=", ".join(f"{LIIGID[k].lower()} {v}" for k, v in sorted(liigid.items(), key=lambda x: -x[1])),
+        asutused=sorted({re.split(r",| \(", n.allikas)[0].strip() for n in N.values()}))
+    return sisu, h1

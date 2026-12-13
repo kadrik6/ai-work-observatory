@@ -6,7 +6,7 @@ Mida riik otsustab?) ja „mis muutus viimase 30 päeva jooksul“.
 Põhiline: iga lehe vastuse lause ja number. Toetav: üks joonis alamküsimuse kohta. Valikuline: üksikasjad klõpsu taga.
 
 Käivitus (kaustast tehisaru-seire):  python3 sait2/ehita2.py [VÄLJUND]   (vaikimisi valjund/sait2/)
-Ainult Pythoni standardteek. Andmed tulevad praeguse saidi andmekihist (sait/andmekiht.lae); midagi ei laadita võrgust.
+Pythoni standardteek ja Jinja2 (mallid kaustas sait2/mallid/). Andmed tulevad praeguse saidi andmekihist (sait/andmekiht.lae); midagi ei laadita võrgust.
 Ehitus kukub, kui suur number on väljaspool oma kodu, sisemine link ei vii olemasolevale lehele või ankrule,
 h1 on üle 80 märgi või ilma numbrita, või lehel on autori nimi.
 """
@@ -31,6 +31,7 @@ import register  # noqa: E402
 import toolaud as T  # noqa: E402
 import voog as V  # noqa: E402
 from komponendid import e, kp  # noqa: E402
+from mall import renderda  # noqa: E402
 
 VALJUND = SIIN.parent / "valjund" / "sait2"
 NIMI = re.compile(r"Kadri(?!oru)|Kungla")
@@ -48,59 +49,16 @@ class EhitusViga(Exception):
 
 
 def kest(fail, title, sisu, tana, varske=False, laud=None, kirjeldus="", jsonld="", avalik=False):
-    """Päis (viis küsimust + abilingid), sisu ja jalus. Otsingumootoritele avatud nagu päris sait (Kadri 21.11.2026);
-    vercel.app aadressil jääb X-Robots-Tag noindex (vercel.json). avalik=False: ülal on prototüübi märge.
-    laud = praeguse saidi lehe teema: töölaua leht kasutab praeguse saidi stiili ja skripti, päis on prototüübi oma."""
-    def praegu(f):
-        return f == fail or (f == "toolaud.html" and fail.startswith("laud-"))
-    if laud:
-        pea_lisa = ('<link rel="stylesheet" href="stiil.css">\n<link rel="stylesheet" href="paise.css">\n'
-                    '<script src="sait.js"></script>')
-        main_attr, html_attr = f'data-teema="{e(laud)}"', ' data-t="1"'
-    else:
-        pea_lisa = '<link rel="stylesheet" href="v2.css">\n<script src="v2.js"></script>'
-        main_attr, html_attr = f'data-leht="{fail.removesuffix(".html")}"', ""
-    kys = "".join(f'<li><a href="{f}"{" aria-current=page" if f == fail else ""}>{e(m)}</a></li>' for _, f, m, _ in L.KYSIMUSED)
-    abi = "".join(f'<li><a href="{f}"{" aria-current=page" if praegu(f) else ""}>'
-                  + e(m).replace(" ja allikad", '<span class="pikk"> ja allikad</span>')
-                  + ('<span class="tapp" aria-label=", viimase 48 tunni uudiseid on"></span>' if varske and f == "uudised.html" else "")
-                  + '</a></li>' for f, m in L.ABI)
-    return f"""<!doctype html>
-<html lang="et" data-seire-teema="soft"{html_attr}>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
-<meta name="description" content="{e(kirjeldus)}">
-<link rel="canonical" href="{K.aadress(fail)}">
-{jsonld}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="tokenid.css">
-<link rel="alternate" type="application/atom+xml" title="Tehisaru seire: uudised" href="uudised.xml">
-{pea_lisa}
-{K.ANALYYTIKA_JS}
-</head>
-<body>
-<a class="skip" href="#sisu">Mine sisu juurde</a>
-{"" if avalik else f'<div class="proto"><div class="wrap"><p>Prototüüp uuest ülesehitusest, andmed seisuga {kp(tana.isoformat())}. Päris sait on <a href="https://www.tehisaruseire.ee/">www.tehisaruseire.ee</a>.</p></div></div>'}
-<header class="{"v2top" if laud else "top"}"><div class="wrap">
-<a class="{"v2mark" if laud else "mark"}" href="index.html"{" aria-current=page" if fail == "index.html" else ""}>Tehisaru seire</a>
-<nav class="kys-nav" aria-label="Küsimused"><ul>{kys}</ul></nav>
-<nav class="abi-nav" aria-label="Abi"><ul>{abi}</ul></nav>
-<button class="teema" type="button" aria-label="Teema" title="Teema">{TEEMA_IKOONID}</button>
-</div></header>
-<main id="sisu" class="wrap" {main_attr}>
-{sisu}
-</main>
-<footer class="jalus"><div class="wrap">
-<p>Tehisaru seire jälgib, kuidas tehisaru Eestis tööd muudab. Iga number on avalikust allikast koos lingi ja kuupäevaga; vt <a href="numbrid.html">Numbrid ja allikad</a>.</p>
-<p>Ettekanded ja podcastid on uudiste lehel rühmas <a href="{L.KUULA_URL}">Kuula ja vaata</a>. Mis see sait on ja kuidas tagasisidet anda: <a href="saidist.html">Saidist</a>.</p>
-</div></footer>
-</body>
-</html>
-"""
+    """Päis (viis küsimust + abilingid), sisu ja jalus; HTML on mallis mallid/kest.html. Otsingumootoritele avatud nagu
+    päris sait (Kadri 21.11.2026); vercel.app aadressil jääb X-Robots-Tag noindex (vercel.json). avalik=False: ülal on
+    prototüübi märge. laud = praeguse saidi lehe teema: töölaua leht kasutab praeguse saidi stiili ja skripti, päis on
+    prototüübi oma."""
+    return renderda("kest.html",
+        fail=fail, title=title, sisu=sisu, laud=laud, kirjeldus=kirjeldus, jsonld=jsonld, avalik=avalik,
+        kanoon=K.aadress(fail), analyytika=K.ANALYYTIKA_JS, ikoonid=TEEMA_IKOONID, seis=kp(tana.isoformat()), kuula=L.KUULA_URL,
+        kysimused=[{"fail": f, "nimi": m, "praegu": f == fail} for _, f, m, _ in L.KYSIMUSED],
+        abi=[{"fail": f, "nimi": m, "praegu": f == fail or (f == "toolaud.html" and fail.startswith("laud-")),
+              "tapp": varske and f == "uudised.html"} for f, m in L.ABI])
 
 
 KIRJELDUS = "Kuidas tehisaru Eestis tööd muudab: ametlik statistika, uuringud ja värsked märgid, iga number allika ja kuupäevaga."

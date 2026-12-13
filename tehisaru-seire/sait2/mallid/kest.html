@@ -1,0 +1,51 @@
+{#- Lehe kest: päis (viis küsimust ja abilingid), sisu ja jalus. Andmed annab ehita2.kest; HTML-i plokid (sisu,
+    jsonld, analüütika, ikoonid) on juba valmis ja tulevad | safe kaudu, kõik muu läheb läbi automaatse escape'i.
+    Kadri 13.12.2026 „jah“: HTML tõstetakse Pythonist mallidesse leht korraga. -#}
+<!doctype html>
+<html lang="et" data-seire-teema="soft"{% if laud %} data-t="1"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ kirjeldus }}">
+<link rel="canonical" href="{{ kanoon }}">
+{{ jsonld | safe }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="tokenid.css">
+<link rel="alternate" type="application/atom+xml" title="Tehisaru seire: uudised" href="uudised.xml">
+{% if laud -%}
+<link rel="stylesheet" href="stiil.css">
+<link rel="stylesheet" href="paise.css">
+<script src="sait.js"></script>
+{% else -%}
+<link rel="stylesheet" href="v2.css">
+<script src="v2.js"></script>
+{% endif -%}
+{{ analyytika | safe }}
+</head>
+<body>
+<a class="skip" href="#sisu">Mine sisu juurde</a>
+{% if not avalik %}<div class="proto"><div class="wrap"><p>Prototüüp uuest ülesehitusest, andmed seisuga {{ seis }}. Päris sait on <a href="https://www.tehisaruseire.ee/">www.tehisaruseire.ee</a>.</p></div></div>{% endif %}
+<header class="{{ 'v2top' if laud else 'top' }}"><div class="wrap">
+<a class="{{ 'v2mark' if laud else 'mark' }}" href="index.html"{% if fail == 'index.html' %} aria-current=page{% endif %}>Tehisaru seire</a>
+<nav class="kys-nav" aria-label="Küsimused"><ul>
+{%- for k in kysimused %}<li><a href="{{ k.fail }}"{% if k.praegu %} aria-current=page{% endif %}>{{ k.nimi }}</a></li>{% endfor -%}
+</ul></nav>
+<nav class="abi-nav" aria-label="Abi"><ul>
+{%- for a in abi %}<li><a href="{{ a.fail }}"{% if a.praegu %} aria-current=page{% endif %}>
+{%- if a.nimi.endswith(' ja allikad') %}{{ a.nimi[:-11] }}<span class="pikk"> ja allikad</span>{% else %}{{ a.nimi }}{% endif %}
+{%- if a.tapp %}<span class="tapp" aria-label=", viimase 48 tunni uudiseid on"></span>{% endif %}</a></li>{% endfor -%}
+</ul></nav>
+<button class="teema" type="button" aria-label="Teema" title="Teema">{{ ikoonid | safe }}</button>
+</div></header>
+<main id="sisu" class="wrap" {% if laud %}data-teema="{{ laud }}"{% else %}data-leht="{{ fail[:-5] }}"{% endif %}>
+{{ sisu | safe }}
+</main>
+<footer class="jalus"><div class="wrap">
+<p>Tehisaru seire jälgib, kuidas tehisaru Eestis tööd muudab. Iga number on avalikust allikast koos lingi ja kuupäevaga; vt <a href="numbrid.html">Numbrid ja allikad</a>.</p>
+<p>Ettekanded ja podcastid on uudiste lehel rühmas <a href="{{ kuula }}">Kuula ja vaata</a>. Mis see sait on ja kuidas tagasisidet anda: <a href="saidist.html">Saidist</a>.</p>
+</div></footer>
+</body>
+</html>
