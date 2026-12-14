@@ -214,6 +214,24 @@ def wef_vordlus(W):
 
 # ---------------------------------------------------------------- Kas töö kaob?
 
+def ametinimed_andmed():
+    """ESCO eestikeelsed ametinimetused (sait/lae_esco_ametid.py). Kadri 14.12.2026: „projektijuht“ peab leitama."""
+    import json
+    return json.loads((Path(__file__).resolve().parent.parent / "sait" / "sisu" / "esco-ametinimetused.json").read_text(encoding="utf-8"))
+
+
+def ametinimed_json():
+    """Fail ametinimed.json, mille otsing laadib esimesel kasutusel: [[nimi, isco4]] ainult ametitele, mis on
+    Statistikaameti ametiloendis (PA633); nimi, mis kordab loendi enda nime, jääb välja."""
+    import json
+    import minu_amet as M
+    am = {a["kood"]: a["nimi"].lower() for a in M.ametid()}
+    nn = [[n, k] for n, k in ametinimed_andmed()["nimed"] if k in am and n != am[k]]
+    if not any(n == "projektijuht" for n, _ in nn):
+        raise AndmeViga("Ametinimed: „projektijuht“ ei seostu ühegi PA633 ametiga")
+    return json.dumps(nn, ensure_ascii=False, separators=(",", ":"))
+
+
 def minu_amet(A):
     """Ameti otsing (Kadri „jah kõik“ 13.12.2026: päris saidi leht „Minu amet“ tuleb lehele „Kas töö kaob?“).
     Andmed ja arvutus on samad mis päris saidil (sait/minu_amet.py); otsing ja kaart on v2.js-is. Ilma skriptita jääb
@@ -224,11 +242,12 @@ def minu_amet(A):
     am = M.ametid()
     R = M.ryhmad(am)
     seos, firmad = M.koondajad()
+    ESCO = ametinimed_andmed()
     K = A["kokkupuude"]
     ilo = A["uuringud"]["ilo2025"]
     andmed = {
         "ametid": [[a["kood"], a["nimi"], a["fte"], a["aste"]] for a in sorted(am, key=lambda a: -a["fte"])],
-        "ryhmad": {g: {"nimi": r["nimi"], "k0": round(r["k0"], 1), "k1": round(r["k1"], 1), "muutus": M._muutus(r["m"]),
+        "ryhmad": {g: {"nimi": r["nimi"], "avatud": round(r["avatud"], 1), "k0": round(r["k0"], 1), "k1": round(r["k1"], 1), "muutus": M._muutus(r["m"]),
                        "periood": r["periood"]} for g, r in R.items()},
         "astmed": {a: {"nimi": M.ASTE_NIMI[a], "osa": round(K["osa"][a], 1)} for a in ASTMED},
         "koondajad": [{"liik": liik, "isco": seos[liik], "firmad": ff} for liik, ff in firmad.items()],
@@ -241,9 +260,22 @@ def minu_amet(A):
                    f'<td class="v">{pr(r["k0"])}</td><td class="v">{pr(r["k1"])}</td><td>{e(M._muutus(r["m"]))}</td></tr>'
                    for i, r in enumerate(jr))
     per = jr[0]["periood"]
-    sisu = (f'<div class="ma-otsi" hidden><label for="ma-sisend">Amet</label>'
-            f'<input id="ma-sisend" type="search" autocomplete="off" placeholder="nt raamatupidaja, õpetaja, programmeerija" aria-controls="ma-tulemused" aria-describedby="ma-abi">'
-            f'<p id="ma-abi" class="allikas">Kirjuta vähemalt kolm tähte. Nimed on Statistikaameti ametiloendist; otsing leiab ka sõna tüve järgi.</p>'
+    # Kadri 14.12.2026: otsing ja ametirühmade pilt kohe lehe alguses kõrvuti; rühma klõps näitab selle ameteid.
+    # Rühma tulba pikkus = rühma töötajate osa avatud ametites (sama arv mis tabelis „Avatud ametites“).
+    ryhm_nupud = "".join(
+        f'<button type="button" class="r{" f" if g == "4" else ""}" data-g="{g}" aria-controls="ma-tulemused">'
+        f'<span class="s">{e(r["nimi"])}<small>hõive {e(M._muutus(r["m"]))}</small></span>'
+        f'<span class="rada"><span class="t" style="width:{max(0.0, min(r["avatud"], 100)):.1f}%"></span></span>'
+        f'<span class="v">{pr(r["avatud"], 0)}%</span></button>'
+        for g, r in sorted(R.items(), key=lambda x: -x[1]["avatud"]))
+    ryhmad_ = (f'<figure class="ma-ryhmad"><figcaption><span class="gt">Kui suur osa rühma töötajatest on avatud ametis</span>'
+               f'<span class="gs">Eesti, töötajad 2022, ILO aste 1–4. Vali rühm, et näha selle ameteid.</span></figcaption>'
+               f'<div class="v2-ribad" role="group" aria-label="Ametirühmad avatud ametite osa järgi">{ryhm_nupud}</div></figure>')
+    sisu = (f'<div class="kaks ma-ala"><div>'
+            f'<div class="ma-otsi" hidden><label for="ma-sisend">Otsi oma ametit</label>'
+            f'<input id="ma-sisend" type="search" autocomplete="off" placeholder="nt projektijuht, raamatupidaja, õpetaja" aria-controls="ma-tulemused" aria-describedby="ma-abi">'
+            f'<p id="ma-abi" class="allikas">Kirjuta vähemalt kolm tähte. Otsing leiab Statistikaameti ametiloendi nimed ja ESCO eestikeelsed ametinimetused '
+            f'(nt projektijuht, tarkvaraarendaja) ning näitab, mis ametirühma amet kuulub.</p>'
             f'<ul id="ma-tulemused" class="ma-tul" aria-live="polite"></ul></div>'
             f'<noscript><p class="allikas">Ameti otsing vajab JavaScripti. Ametirühmade kokkuvõte on allpool „Üksikasjad“ all.</p></noscript>'
             f'<article class="ma-kaart" id="ma-kaart" hidden aria-live="polite"><h3 id="ma-nimi">Vali amet</h3>'
@@ -253,10 +285,12 @@ def minu_amet(A):
             f'Töötukassa <a href="{M.TK_NOUSTAMINE}">karjäärinõustamine</a> on tasuta kõigile, ka töötavale inimesele; '
             f'koondamise korral vaata <a href="{M.TK_KOONDAMINE}">Töötukassa juhendit</a>.</p>'
             f'<p class="allikas"><a id="ma-link" href="#minu-amet">Link sellele ametile</a></p></article>'
+            f'</div>{ryhmad_}</div>'
             f'<script type="application/json" id="ma-andmed">{js}</script>'
             f'<p class="allikas">Allikas: <a href="{e(ilo["url"])}">ILO {ilo["aasta"]}, kokkupuute indeks</a> (4-kohalised ametid); '
             f'<a href="{PA633_URL}">Statistikaamet, PA633</a> (töötajad ameti järgi, oktoober 2022); '
-            f'<a href="{M.EUROSTAT_URL}">Eurostat, lfsq_eisn2</a> (hõivatud ametirühma järgi, uuendatud {kp(jr[0]["uuendatud"])}).</p>')
+            f'<a href="{M.EUROSTAT_URL}">Eurostat, lfsq_eisn2</a> (hõivatud ametirühma järgi, uuendatud {kp(jr[0]["uuendatud"])}); '
+            f'<a href="{ESCO["url"]}">ESCO</a> (ametinimetused ja nende ISCO-08 kood, loetud {kp(ESCO["loetud"])}).</p>')
     tabel_ = (f'<div class="tbl"><table><thead><tr><th>Ametirühm</th><th class="v">Avatud ametites</th><th class="v">Hõivatud {M.ALUS}, tuh</th>'
               f'<th class="v">{e(per)}, tuh</th><th>Hõive</th></tr></thead><tbody>{read}</tbody></table></div>'
               f'<p class="allikas">„Avatud ametites“ on rühma töötajate osa 2022. aastal ametites, mida ILO peab generatiivsele tehisarule avatuks (aste 1–4). '
@@ -285,6 +319,9 @@ def too(A, N, tana):
                            ("ILO 2025", "https://webapps.ilo.org/static/english/intserv/working-papers/wp140/index.html", "")],
                kys("too")[3])]
     J_ = ko.lisa["juhtumid"]
+    # Kadri 14.12.2026: leht on inimesele, kes otsib oma ameti kohta infot; otsing ja rühmade pilt on kohe lehe pea all,
+    # enne uudiseid (teistel küsimuste lehtedel on uudised esimesed)
+    out.append(minu_amet(A))
     out.append(uus_plokk(A, "too", tana,
                          katvus=f'Tööjõu-uuringu viimane aasta on {L["a1"]}; aastanumbrid ilmuvad veebruaris. '
                                 f'Registreeritud töötute arv ja vabad ametikohad on värskemad ning neid näitab jaotis „Kas töötuid on rohkem?“.'))
@@ -302,8 +339,6 @@ def too(A, N, tana):
                       lisa=f'<p>Kõige avatumates ametites (aste 3–4) töötab {pr(L["korge"], 0)}% hõivatutest. Ameti avatus on ILO hinnang ülesannete kaupa '
                            f'Poola ametiklassifikaatori järgi; Eesti ametite sisu võib erineda. Alla {PIIR_HOIVE_PR}% vahet seire Eesti kohta ei tõlgenda, '
                            f'sest tööjõu-uuring on valim ja Statistikaamet ametirühmade usalduspiire selles tabelis ei avalda.</p>'))
-
-    out.append(minu_amet(A))
 
     # 2. Töötus ja vabad kohad
     rr = reg.lisa["rida"]
