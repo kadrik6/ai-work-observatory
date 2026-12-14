@@ -219,8 +219,12 @@ def test_ei_anna_nouannet_ega_nime(sait, leht):
 def test_umberjaotuse_arvud_ei_kordu(sait):
     """Iga number ilmub lehel üks kord: Anthropicu joonise arve ei korrata mujal lehel."""
     t = tekst(sait[SAMAS])
+    # 14.12.2026: alamstring "175" leidis ka kuulutuste jagaja „2 175“; loe ainult eraldi seisvat arvu
+    # (mitte tuhandete osa „2 175“, mitte „1758“ ega „17,5“)
+    eraldi = r"(?<![\d,.])(?<!\d[ \u00a0\u202f]){}(?![\d,.]\d|[ \u00a0\u202f]\d{{3}}\b|\d)"
     for arv in ("175", "66 intervjuud"):
-        assert t.count(arv) <= 1, arv
+        assert len(re.findall(eraldi.format(re.escape(arv)), t)) <= 1, arv
+    assert len(re.findall(eraldi.format("175"), "2 175 kuulutust; 1758; 175 muutust")) == 1
 
 
 def test_mudelipakkujate_protsent_ei_kordu(sait):
