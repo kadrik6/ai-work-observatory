@@ -22,13 +22,25 @@ def test_vercel_ehitab_ainult_saidi_kausta_ja_noindex_ainult_vercel_app():
     assert v["outputDirectory"] == "tehisaru-seire/valjund/sait2"
     assert (REPO / v["outputDirectory"]).resolve() == ehita2.VALJUND.resolve()
     assert v["buildCommand"] == "cd tehisaru-seire && python3 sait2/ehita2.py --avalik"
-    assert "jinja2" in v["installCommand"]  # sait2/mall.py vajab Jinja2; muud paketid ehitusele ei lähe
+    # 14.12.2026: Verceli pip install kukkus; Jinja2 on repo sees (sait2/kaasas), ehitus ei paigalda midagi
+    assert v["installCommand"] == "true"
     assert "main" in v["ignoreCommand"]  # eelvaateid teistest harudest ei ehitata
     assert v["cleanUrls"] is True and v["trailingSlash"] is False  # aadressiribal /too, mitte /too.html (Kadri 26.11.2026)
     koik = [r for r in v["headers"] if "has" not in r]
     assert all(h["key"] != "X-Robots-Tag" for r in koik for h in r["headers"])  # põhidomeen on indekseeritav
     vercel = [r for r in v["headers"] if r.get("has") == [{"type": "host", "value": ".*\\.vercel\\.app"}]]
     assert len(vercel) == 1 and {h["key"]: h["value"] for h in vercel[0]["headers"]}["X-Robots-Tag"] == "noindex, nofollow"
+
+
+def test_uus_sait_ehitub_ilma_paigaldatud_pakettideta(tmp_path):
+    """Nagu Verceli ehituses: -S jätab site-packages välja, Jinja2 tuleb kaustast sait2/kaasas."""
+    import subprocess
+    kood = ("import runpy, sys; sys.argv = ['ehita2.py', sys.argv[1], '--avalik']; "
+            "runpy.run_path('sait2/ehita2.py', run_name='__main__'); import jinja2; print(jinja2.__file__)")
+    r = subprocess.run([sys.executable, "-S", "-c", kood, str(tmp_path)], cwd=JUUR, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-2000:]
+    assert "sait2/kaasas/jinja2" in r.stdout.replace("\\", "/")
+    assert (tmp_path / "index.html").exists() and (tmp_path / "sitemap.xml").exists()
 
 
 def test_vanad_aadressid_suunatakse_301_uude_kohta():

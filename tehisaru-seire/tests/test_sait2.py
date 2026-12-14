@@ -407,8 +407,8 @@ def test_avalik_ehitus_on_ilma_prototuubi_markega(tmp_path):
 def test_kest_ja_saidist_tulevad_mallist(ehitatud):
     """Kadri 13.12.2026 „jah“: HTML tõstetakse Pythonist Jinja2 mallidesse leht korraga. Kest ja Saidist on mallis;
     puuduv mallimuutuja peatab ehituse (StrictUndefined) ja andmed lähevad läbi automaatse escape'i."""
+    import mall  # enne jinja2: mall lisab teele repo kausta sait2/kaasas
     import jinja2
-    import mall
     mallid = Path(mall.__file__).parent / "mallid"
     assert (mallid / "kest.html").exists() and (mallid / "saidist.html").exists()
     assert mall.MALLID.autoescape and mall.MALLID.undefined is jinja2.StrictUndefined

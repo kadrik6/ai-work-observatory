@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "python3 -m pip install 'jinja2>=3.1,<4'",
+  "installCommand": "true",
   "buildCommand": "cd tehisaru-seire && python3 sait2/ehita2.py --avalik",
   "outputDirectory": "tehisaru-seire/valjund/sait2",
   "cleanUrls": true,
