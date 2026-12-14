@@ -473,3 +473,13 @@ def test_litsents_on_repos_ja_jaluses(ehitatud):
     assert "CC BY 4.0" in sisu and "Algallikate andmed" in sisu
     for f, s in lehed.items():
         assert 'rel="license"' in s and "CC BY 4.0" in s, f
+
+
+def test_toolaua_sellel_lehel_rida_kleepub_paise_alla(ehitatud):
+    """Kadri 14.12.2026: töölaua „Sellel lehel“ rida liikus kaasa, aga eristav taust puudus. Skript peab leidma ka
+    prototüübi päise (header.v2top), muidu jääb --top-h seadmata, klass „kleepub“ ei tule ja taust on läbipaistev."""
+    v, _, lehed = ehitatud
+    js = (v / "sait.js").read_text(encoding="utf-8")
+    assert "querySelector('header.top, header.v2top')" in js and "querySelector('header.top')" not in js
+    laud = lehed["laud-arendajad.html"]
+    assert '<header class="v2top">' in laud and 'class="lehel lehel-rida"' in laud

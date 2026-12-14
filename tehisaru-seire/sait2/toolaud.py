@@ -106,8 +106,14 @@ def indeks(lauad_h1, e):
 
 def kopeeri_varad(kaust, valjund, sisud):
     """Praeguse saidi stiil, skript ja pildid, mida laudade sisu kasutab."""
-    for f in ("stiil.css", "sait.js"):
-        shutil.copy(kaust / f, valjund / f)
+    shutil.copy(kaust / "stiil.css", valjund / "stiil.css")
+    # 14.12.2026 (Kadri: „Sellel lehel“ rida liigub kaasa, aga eristav taust puudub): skript otsib päist header.top,
+    # aga töölaual on prototüübi päis header.v2top. Ilma selleta jäi --top-h seadmata, rida ei saanud klassi
+    # „kleepub“ ja selle taust jäi läbipaistvaks (stiil.css: .pea + .lehel-rida:not(.kleepub)).
+    js = (kaust / "sait.js").read_text(encoding="utf-8")
+    assert js.count("querySelector('header.top')") == 1, "sait.js: päise otsing muutus"
+    (valjund / "sait.js").write_text(js.replace("querySelector('header.top')", "querySelector('header.top, header.v2top')"),
+                                     encoding="utf-8")
     for src in sorted(set(re.findall(r'src="(pilt/[^"?]+)"', "".join(sisud)))):
         siht = valjund / src
         siht.parent.mkdir(parents=True, exist_ok=True)
