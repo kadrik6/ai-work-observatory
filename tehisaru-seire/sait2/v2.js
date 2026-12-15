@@ -43,14 +43,37 @@
   var koik = D.ametid.map(function (x) { return { n: x[1].toLowerCase(), nimi: x[1], kood: x[0], fte: x[2] }; });
   var fte = {}; D.ametid.forEach(function (x) { fte[x[0]] = x[2]; });
   var nimi = {}; D.ametid.forEach(function (x) { nimi[x[0]] = x[1]; });
-  var esco = null;
-  function laeNimed() {
+  var esco = null, ootel = [];
+  function laeNimed(cb) {
+    if (cb) { if (esco && esco.length) { cb(); return; } ootel.push(cb); }
     if (esco !== null || !window.fetch) return;
     esco = [];
     fetch('ametinimed.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (nn) {
-      esco = nn.map(function (x) { return { n: x[0], nimi: x[0], kood: x[1], fte: fte[x[1]] || 0, esco: true }; });
+      esco = nn.map(function (x) { return { n: x[0], nimi: x[0], kood: x[1], fte: fte[x[1]] || 0, esco: true, occ: x[2] }; });
       if (sis.value.trim().length >= 3) naitaVasted(false);
+      ootel.splice(0).forEach(function (f) { f(); });
     }).catch(function () {});
+  }
+  // ESCO põhioskused (otsus O2, 15.12.2026): oskused.json laaditakse alles kaardi avamisel. ESCO nime valikul on selle
+  // ameti oskused, ametirühma valikul rühma ESCO ametite sagedasemad oskused. Viis kummastki liigist, ülejäänud nupu taga.
+  var osk = null, OSK_NAHT = 5;
+  function naitaOskusi(kood, occ, silt, koik_) {
+    var plokk = document.getElementById('ma-oskused');
+    if (!osk) { plokk.hidden = true; if (window.fetch && osk === null) { osk = false; fetch('oskused.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (o) { osk = o; if (o && kaart.getAttribute('data-kood') === kood) naitaOskusi(kood, occ, silt); }).catch(function () {}); } return; }
+    var ll, alam, g = osk.g[kood];
+    if (occ >= 0 && osk.a[occ]) { ll = osk.a[occ]; alam = 'ESCO põhioskused ametile „' + esc(silt) + '“. Eespool on oskused, mis on põhioskus ka teistes sama rühma ametites.'; }
+    else if (g) { ll = [g[0], g[1]]; alam = g[2] > 1 ? 'Sagedasemad põhioskused selle rühma ' + g[2] + ' ESCO ametis; eespool need, mis on põhioskus kõige rohkemates ametites.' : 'Selle rühma ESCO ameti põhioskused.'; }
+    else { plokk.hidden = true; return; }
+    el('ma-osk-alam', alam);
+    var n = koik_ ? 999 : OSK_NAHT;
+    [['ma-osk-e', ll[0]], ['ma-osk-u', ll[1]]].forEach(function (p) {
+      el(p[0], p[1].length ? p[1].slice(0, n).map(function (i) { return '<li>' + esc(osk.s[i][0]) + '</li>'; }).join('') : '<li>ESCO ei nimeta</li>');
+    });
+    var kokku = ll[0].length + ll[1].length, veel = document.getElementById('ma-osk-veel');
+    veel.hidden = koik_ || (ll[0].length <= OSK_NAHT && ll[1].length <= OSK_NAHT);
+    veel.textContent = 'Näita kõiki (' + kokku + ')';
+    veel.onclick = function () { naitaOskusi(kood, occ, silt, true); };
+    plokk.hidden = false;
   }
   function skoor(n, sonad) {
     var s = 0;
@@ -73,7 +96,7 @@
     var nahtud = {};
     return leitud.map(function (a) { return a[1]; }).filter(function (o) { var v = o.n + '|' + o.kood; if (nahtud[v]) return false; nahtud[v] = 1; return true; });
   }
-  function naita(kood, keri, silt) {
+  function naita(kood, keri, silt, occ) {
     var r = D.ametid.filter(function (x) { return x[0] === kood; })[0];
     if (!r) return;
     var g = D.ryhmad[kood[0]], s = D.astmed[r[3]], avatud = ['1', '2', '3', '4'].indexOf(r[3]) >= 0;
@@ -95,16 +118,22 @@
       : 'Kogutud koondamisuudistes pole seda liiki töökohti nimetatud. <a href="#koondamised">Koondamised</a>');
     var it = document.getElementById('ma-it');
     if (it) it.hidden = kood.indexOf('25') !== 0;
-    document.getElementById('ma-link').href = '#amet-' + kood;
+    // Mida õppida: kõige avatumale ametile (aste 3–4) kiht „Sinu rollis“, teistele „Kõigile“ (analüüsi soovitus, otsus O1)
+    document.getElementById('ma-oppida').href = 'suund.html#' + (kood.indexOf('25') === 0 ? 'kiht-tehniline' : r[3] === '3' || r[3] === '4' ? 'kiht-roll' : 'kiht-koik');
+    kaart.setAttribute('data-kood', kood);
+    naitaOskusi(kood, occ === undefined ? -1 : occ, silt);
+    // Link jätab alles ka ESCO nime (otsus O1): jagatud link avab sama kaardi sama nimega
+    var h = '#amet-' + kood + (silt && silt.toLowerCase() !== r[1].toLowerCase() ? '-' + encodeURIComponent(silt) : '');
+    document.getElementById('ma-link').href = h;
     kaart.hidden = false;
-    if (location.hash !== '#amet-' + kood) history.replaceState(null, '', '#amet-' + kood);
+    if (location.hash !== h) history.replaceState(null, '', h);
     if (keri) kaart.scrollIntoView({ block: 'nearest' });
   }
   function nupp(o, alam) {
     var li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button'; b.textContent = o.esco ? o.nimi.charAt(0).toUpperCase() + o.nimi.slice(1) : o.nimi;
     if (alam) { var sm = document.createElement('small'); sm.textContent = alam; b.appendChild(sm); }
-    b.addEventListener('click', function () { var silt = o.silt || (o.esco ? o.nimi : null); naita(o.kood, true, silt); tul.innerHTML = ''; sis.value = silt ? silt.charAt(0).toUpperCase() + silt.slice(1) : b.firstChild.textContent; });
+    b.addEventListener('click', function () { var silt = o.silt || (o.esco ? o.nimi : null); naita(o.kood, true, silt, o.occ); tul.innerHTML = ''; sis.value = silt ? silt.charAt(0).toUpperCase() + silt.slice(1) : b.firstChild.textContent; });
     li.appendChild(b); return li;
   }
   function astmeSilt(kood) {
@@ -147,7 +176,7 @@
     pea.appendChild(riba); tul.appendChild(pea);
     var n = koik_ ? jarg.length : 8;
     jarg.slice(0, n).forEach(function (k) {
-      var o = kood[k], li = nupp({ nimi: rida[k][1], kood: k, silt: o.esco ? o.nimi : null }, astmeSilt(k) + (o.esco ? ' · leitud nimega „' + o.nimi + '“' : ''));
+      var o = kood[k], li = nupp({ nimi: rida[k][1], kood: k, silt: o.esco ? o.nimi : null, occ: o.occ }, astmeSilt(k) + (o.esco ? ' · leitud nimega „' + o.nimi + '“' : ''));
       li.firstChild.setAttribute('data-a', rida[k][3]); tul.appendChild(li);
     });
     if (jarg.length > n) {
@@ -184,6 +213,12 @@
   sis.addEventListener('keydown', function (ev) {
     if (ev.key === 'Enter') { var b = tul.querySelector('button'); if (b) { ev.preventDefault(); b.click(); } }
   });
-  var m = location.hash.match(/^#amet-(\d{4})$/);
-  if (m) { naita(m[1], false); document.getElementById('minu-amet').scrollIntoView(); }
+  var m = location.hash.match(/^#amet-(\d{4})(?:-(.+))?$/);
+  if (m) {
+    var hs = null;
+    try { hs = m[2] ? decodeURIComponent(m[2]).toLowerCase() : null; } catch (err) { hs = null; }
+    naita(m[1], false, hs);
+    document.getElementById('minu-amet').scrollIntoView();
+    if (hs) laeNimed(function () { var o = esco.filter(function (x) { return x.n === hs && x.kood === m[1]; })[0]; if (o) naita(m[1], false, hs, o.occ); });
+  }
 })();

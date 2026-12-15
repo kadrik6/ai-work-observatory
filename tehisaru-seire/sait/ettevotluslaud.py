@@ -23,6 +23,8 @@ from analuusilaud import koha_lause, paneel
 from andmekiht import AndmeViga
 from komponendid import e, kp, lihtribad, pr
 
+EESTIAI_KOKKUVOTE = "https://eesti.ai/sites/default/files/documents/2026-12/Eesti.ai%20projektide%20kokkuv%C3%B5te%2010.12.2026.pdf"
+
 SISU = Path(__file__).resolve().parent / "sisu"
 ALAD = (("eesti", "Eesti"), ("vordlus", "Võrdlus ELiga"))
 KV_ROOMA = {1: "I", 2: "I–II", 3: "I–III", 4: "I–IV"}
@@ -163,16 +165,82 @@ def signaalid():
                          "kas asutaja tuli töötusest või palgatöö kõrvalt.")
 
 
+# Kadri otsus O4 (15.12.2026, „I accepted everything you suggested“): ettevõtja näeb oma tegevusala ja suurusklassi
+# tehisaru kasutust. Statistikaameti IT1490 (EMTAK 2025) tegevusalad lugeja keeles; ICT kokku jääb valikust välja, sest
+# see liidab teisi ridu (C26, J, K, T951). Tegevusala ja suuruse ristlõiget ei näidata (väike valim, sama reegel mis laadijas).
+IT1490_ALAD = {
+    "C": "Töötlev tööstus kokku", "C10_C11": "Toiduained ja joogid", "C13-C15": "Tekstiil, rõivad ja nahktooted",
+    "C16-C18": "Puit, paber ja trükindus", "C19-C23": "Keemia, kumm, plast ja mineraaltooted",
+    "C24_C25": "Metall ja metalltooted", "C26": "Arvutid, elektroonika ja optika", "C27_C28": "Elektriseadmed ja masinad",
+    "C29_C30": "Mootorsõidukid ja muud sõidukid", "C31-C33": "Mööbel, muu tootmine, masinate remont",
+    "D": "Energeetika", "E": "Vesi ja jäätmed", "F": "Ehitus", "G": "Hulgi- ja jaekaubandus", "H": "Veondus ja laondus",
+    "I": "Majutus ja toitlustus", "J": "Kirjastamine, ringhääling ja sisu tootmine",
+    "K": "Side, programmeerimine ja muu infoalane tegevus", "M": "Kinnisvara", "N": "Kutse-, teadus- ja tehnikaalane tegevus",
+    "O": "Haldus- ja abitegevused", "T951": "Arvutite ja sideseadmete parandus",
+}
+IT1490_SUURUSED = {"10-19": "10–19 hõivatut", "20-49": "20–49 hõivatut", "50-99": "50–99 hõivatut",
+                   "100-249": "100–249 hõivatut", "GE250": "250 ja rohkem hõivatut"}
+
+
+def minu_ala(A):
+    """„Sinu tegevusala ja suurus“: kaks valikut ja kaks lauset (v2.js). Ilma skriptita on all tabel."""
+    from kes_mida_teeb import SA, Ryhmad
+    R = Ryhmad(A)
+    y = R.aasta["IT1490"]
+    kokku = R.vaja("IT1490", "E_AI_TANY", "tegevusala", "TOTAL")
+    alad_ = [(g, n, v) for g, n in IT1490_ALAD.items() if (v := R.v("IT1490", "E_AI_TANY", "tegevusala", g)) is not None]
+    suur = [(g, n, v) for g, n in IT1490_SUURUSED.items() if (v := R.v("IT1490", "E_AI_TANY", "suurus", g)) is not None]
+    if len(alad_) < 15 or len(suur) < 5:
+        raise AndmeViga(f"ryhmad.csv: IT1490 tegevusalasid {len(alad_)}, suurusklasse {len(suur)}; käivita sait/lae_ryhmad.py")
+    lo, hi = min(alad_, key=lambda r: r[2]), max(alad_, key=lambda r: r[2])
+    if any(R.v("IT1490", n, "tegevusala", "TOTAL") is not None for n in ("E_AI_PMS", "E_AI_PBAM", "E_AI_PFIN")):
+        # Kui Statistikaamet avaldab 2026. aasta otstarbe read, peab see paneel näitama ka „milleks“ (otsus O4).
+        raise AndmeViga("IT1490: otstarbe read on avaldatud; lisa ettevõtja vaatesse sinu ala kolm sagedamat otstarvet")
+    andmed = {"alad": {g: [n, v] for g, n, v in alad_}, "suurus": {g: [n, v] for g, n, v in suur}, "kokku": kokku, "aasta": y}
+    js = json.dumps(andmed, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    tooted = [r for r in alad_ if r[0].startswith("C") and r[0] != "C"]
+    muud = [r for r in alad_ if not r[0].startswith("C") or r[0] == "C"]
+    valik_ala = ('<option value="">Vali tegevusala</option>'
+                 + "".join(f'<option value="{g}">{e(n)}</option>' for g, n, _ in muud if g != "C")
+                 + '<optgroup label="Töötlev tööstus">'
+                 + "".join(f'<option value="{g}">{e(n)}</option>' for g, n, _ in [r for r in muud if r[0] == "C"] + tooted)
+                 + "</optgroup>")
+    valik_suur = '<option value="">Vali suurus</option>' + "".join(f'<option value="{g}">{e(n)}</option>' for g, n, _ in suur)
+    read = "".join(f'<tr><td>{e(n)}</td><td class="v">{pr(v)}%</td></tr>' for _, n, v in sorted(alad_, key=lambda r: -r[2]))
+    sread = "".join(f'<tr><td>{e(n)}</td><td class="v">{pr(v)}%</td></tr>' for _, n, v in suur)
+    sisu = (f'<form class="ev-minu" hidden onsubmit="return false"><label>Tegevusala<select id="ev-ala">{valik_ala}</select></label>'
+            f'<label>Ettevõtte suurus<select id="ev-suurus">{valik_suur}</select></label></form>'
+            f'<div id="ev-vastus" class="ev-vastus" aria-live="polite"></div>'
+            f'<script type="application/json" id="ev-andmed">{js}</script>'
+            f'<details><summary>Kõik tegevusalad ja suurusklassid</summary><div class="tbl"><table><thead><tr><th>Tegevusala</th>'
+            f'<th class="v">Kasutas, %</th></tr></thead><tbody>{read}</tbody></table></div>'
+            f'<div class="tbl"><table><thead><tr><th>Suurus</th><th class="v">Kasutas, %</th></tr></thead><tbody>{sread}</tbody></table></div></details>'
+            f'<p>Milleks sinu ala ettevõtted tehisaru kasutavad, tuleb siia, kui Statistikaamet avaldab {y}. aasta otstarbe read. '
+            f'Tehisaru toetuse {y}. aasta voor on jagatud (<a href="ettevotted.html">Kas ettevõtted kasutavad?</a>); uue vooru '
+            f'tingimusi ei ole. {a(EESTIAI_KOKKUVOTE, "Eesti.ai kokkuvõtte")} järgi kaalutakse 2027. aastal lisaraha olemasolul uusi voore, '
+            f'võimalik et kitsama sihtrühma ja tööstuse fookusega.</p>')
+    return paneel("l-minu-ala", 12, f"Tehisaru kasutab {pr(lo[2], 0)}–{pr(hi[2], 0)}% ettevõtetest, olenevalt tegevusalast",
+                  f"Eesti, {y}, vähemalt 10 hõivatuga ettevõtted",
+                  sisu,
+                  vastus=f"Vali oma tegevusala ja ettevõtte suurus. Kõigist vähemalt 10 hõivatuga ettevõtetest kasutas tehisaru {pr(kokku)}%; "
+                         f"kõige vähem alal „{e(lo[1])}“ ({pr(lo[2])}%), kõige rohkem alal „{e(hi[1])}“ ({pr(hi[2])}%).",
+                  allikas=f"Allikas: {a(SA.format('IT1490'), 'Statistikaamet, IT1490')} (EMTAK 2025), avaldatud "
+                          f"{kp(R.kuup['IT1490'])}. Küsitlus loeb igasuguse kasutuse; alla 10 hõivatuga ettevõtteid küsitluses ei ole. "
+                          f"Tegevusala ja suuruse koosmõju ei näidata, sest valim läheb liiga väikeseks. {y}. aasta numbrit ei võrrelda "
+                          f"varasemate aastatega, sest tegevusalade liigitus muutus.")
+
+
 def eesti(A):
     T = ev.lae()
     X = er.andmed(er.lae(), T)
     kolm = kes(T)
-    sisu = ('<div class="lgrid ev-lg">' + uued(T, X) + alad(T) + "</div>"
+    sisu = ('<div class="lgrid ev-lg">' + minu_ala(A) + "</div>"
+            '<div class="lgrid ev-lg">' + uued(T, X) + alad(T) + "</div>"
             '<p class="ala-mrk" id="l-kes"><b>Kes alustab.</b> Tööjõu-uuring ja ettevõtlusstatistika: inimesed, mitte ettevõtted.</p>'
             '<div class="lgrid ev-lg">' + "".join(kolm) + "</div>"
             '<div class="lgrid ev-lg">' + osanikud(T) + eresidendid(X) + signaalid() + "</div>"
             + ei_naita())
-    nav = [("l-uued", "Uued ettevõtted"), ("l-alad", "Millisel alal kasvab"), ("l-kes", "Kes alustab"),
+    nav = [("l-minu-ala", "Sinu tegevusala"), ("l-uued", "Uued ettevõtted"), ("l-alad", "Millisel alal kasvab"), ("l-kes", "Kes alustab"),
            ("l-osanikud", "Eesti osanikega ettevõtted"), ("l-eres", "E-residentide ettevõtted"), ("l-signaalid", "Otsused ja teated")]
     return sisu, nav
 

@@ -207,7 +207,10 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
     (valjund / "uudised.xml").write_text(
         V.atom(A["uudised"], tana, L.kysimus_uudisele, {k: m for k, _, m, _ in L.KYSIMUSED}), encoding="utf-8")
     # Ameti otsingu ametinimetused (Kadri 14.12.2026), laaditakse alles otsingu kasutamisel
-    (valjund / "ametinimed.json").write_text(L.ametinimed_json(), encoding="utf-8")
+    # ja ESCO põhioskused ameti kaardile (otsus O2, 15.12.2026), laaditakse alles kaardi avamisel
+    oskused, nimed = L.oskused_json()
+    (valjund / "ametinimed.json").write_text(nimed, encoding="utf-8")
+    (valjund / "oskused.json").write_text(oskused, encoding="utf-8")
     sisu, _ = L.numbrid_leht(A, N, tana)
     tehtud["numbrid.html"] = ("Numbrid ja allikad · Tehisaru seire", sisu)
     sisu, _ = L.saidist_leht(A, N, tana)

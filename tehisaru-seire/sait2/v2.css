@@ -247,7 +247,18 @@ li.lisa { border: 0; padding: 4px 0; }
 .ma-sk { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 0 0 4px; padding: 0; }
 .ma-sk li { font-size: 13px; color: var(--ink-3); border-top: 6px solid var(--line); padding-top: 4px; line-height: 1.25; }
 .ma-sk li.on { color: var(--ink); font-weight: 600; border-top-color: var(--signal); }
-.ma-edasi { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid var(--line); }
+.ma-edasi { margin: 14px 0 0; padding: 12px 0 0 18px; border-top: 1px solid var(--line); }
+.ma-edasi li { margin: 4px 0; }
+/* Ameti kaardi plokid (otsus O1, 15.12.2026) */
+.ma-plokk { padding: 12px 0 0; margin-top: 12px; border-top: 1px solid var(--line); }
+.ma-plokk:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.ma-plokk h4 { font: 600 16px var(--font-display); margin: 0 0 6px; }
+.ma-plokk > p:first-of-type, .ma-plokk h4 + p { margin-top: 0; }
+.ma-osk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 24px; margin-top: 8px; }
+.ma-osk h5 { font-size: 14px; font-weight: 600; color: var(--ink-2); margin: 0 0 4px; }
+.ma-osk ul { margin: 0; padding-left: 18px; }
+.ma-osk li { margin: 2px 0; overflow-wrap: anywhere; }
+@media (max-width: 680px) { .ma-osk { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 680px) { .ma-sk li span { display: none; } .ma-kaart { padding: 16px; } }
 /* 14.12.2026 (Kadri): otsing ja ametirühmade pilt kõrvuti lehe alguses; kimp mitme vaste korral; rühma klõps */
 .ma-ala { margin-top: 8px; }
@@ -272,3 +283,4 @@ li.lisa { border: 0; padding: 4px 0; }
 .ma-ryhmad .v2-ribad button.r.f .t { background: var(--signal); }
 .ma-ryhmad .v2-ribad button.r.f .s, .ma-ryhmad .v2-ribad button.r.f .v { font-weight: 600; }
 @media (max-width: 560px) { .ma-ryhmad .v2-ribad button.r { grid-template-columns: 1fr 44px; } .ma-ryhmad .v2-ribad button.r .rada { grid-column: 1 / -1; grid-row: 2; } }
+

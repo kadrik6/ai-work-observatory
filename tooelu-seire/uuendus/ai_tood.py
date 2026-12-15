@@ -16,7 +16,7 @@ import json
 import re
 import sys
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import os
@@ -24,6 +24,10 @@ import os
 # Andmed on repost väljas (vt README): UUDISED, vaikimisi $UUENDUS_ANDMED/tooelu-uudised.
 UUDISED = Path(os.environ.get("UUDISED", os.path.join(os.environ.get("UUENDUS_ANDMED", "/mnt/project-files"), "tooelu-uudised")))
 VALJUND = UUDISED / "ai_tookuulutused.json"
+# Kadri otsus O3 (15.12.2026, „Do as you suggested“): kaks nädalat kõigi kuulutuste pealkirjad, et proovida nende
+# sidumist ametirühmaga (ESCO nimed). Ainult pealkiri, CV.ee valdkond ja esimese nägemise päev; saidil midagi ei muutu.
+PEALKIRJAD = UUDISED / "kuulutuste_pealkirjad.json"
+PEALKIRJADE_PAEVI = 14
 
 MAAKOND = {67: "Harjumaa", 68: "Hiiumaa", 69: "Ida-Virumaa", 70: "Jõgevamaa", 71: "Järvamaa",
            72: "Läänemaa", 73: "Lääne-Virumaa", 74: "Põlvamaa", 75: "Pärnumaa", 76: "Raplamaa",
@@ -463,6 +467,29 @@ def maailma_tooriistad(koik, kuupaev, vana=None):
     }
 
 
+def salvesta_pealkirjad(koik, kaart, tana, fail=None):
+    """Kõigi kuulutuste pealkirjad PEALKIRJADE_PAEVI päeva jooksul alates esimesest käivitusest. Pärast seda jääb fail
+    puutumata, et proov ei kasvaks märkamatult püsivaks kogumiseks. Tagastab salvestatud pealkirjade arvu või None."""
+    fail = fail or PEALKIRJAD
+    vana = json.load(open(fail, encoding="utf-8")) if fail.exists() else {}
+    algus = date.fromisoformat(vana.get("algus") or tana.isoformat())
+    lopp = algus + timedelta(days=PEALKIRJADE_PAEVI - 1)
+    if tana > lopp:
+        return None
+    read = vana.get("pealkirjad", {})
+    for v in koik:
+        i = str(v["id"])
+        if i not in read and (v.get("positionTitle") or "").strip():
+            read[i] = {"pealkiri": v["positionTitle"].strip(), "nahtud": tana.isoformat(),
+                       "valdkonnad": valdkonna_nimed(v, kaart) if kaart is not None else []}
+    out = {"kirjeldus": "CV.ee kuulutuste pealkirjad ametirühmaga sidumise prooviks (Kadri otsus O3, 15.12.2026). "
+                        "Ainult pealkiri, CV.ee valdkond ja päev, millal kuulutus esimest korda nähti; tööandjat ja teksti ei salvestata.",
+           "algus": algus.isoformat(), "lopp": lopp.isoformat(), "uuendatud": tana.isoformat(), "arv": len(read),
+           "pealkirjad": read}
+    fail.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return len(read)
+
+
 def main(failid):
     koik, kokku = loe(failid)
     vana = json.load(open(VALJUND, encoding="utf-8")) if VALJUND.exists() else {}
@@ -547,6 +574,11 @@ def main(failid):
     except Exception as e:  # noqa: BLE001
         print(f"AI_TOOD: maailma tööriistade loendus ebaõnnestus ({e}); võti maailma_tooriistad jääb välja")
     VALJUND.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        n = salvesta_pealkirjad(koik, kaart, tana)
+        print(f"AI_TOOD: pealkirjade proov {'lõppenud' if n is None else f'{n} pealkirja'}")
+    except Exception as e:  # noqa: BLE001
+        print(f"AI_TOOD: pealkirjade salvestamine ebaõnnestus ({e})")
     print(len(koik), kokku, {g: out["ruhmad"][g]["arv"] for g in out["ruhmad"]})
 
 

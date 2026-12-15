@@ -281,9 +281,9 @@ def test_ameti_otsing_leiab_ametinimetuse_ja_on_lehe_alguses(ehitatud):
     D = json.loads(re.search(r'<script type="application/json" id="ma-andmed">(.*?)</script>', sec, re.S).group(1))
     koodid = {a[0] for a in D["ametid"]}
     nimed = json.loads((v / "ametinimed.json").read_text(encoding="utf-8"))
-    assert all(k in koodid for _, k in nimed)  # iga ametinimetus viib ametile, millel on kaart
-    assert [k for n, k in nimed if n == "projektijuht"]
-    assert len({k for n, k in nimed if "õpetaja" in n}) >= 3  # õpetajad on mitu ametit: otsing näitab kimpu
+    assert all(x[1] in koodid for x in nimed)  # iga ametinimetus viib ametile, millel on kaart
+    assert [x[1] for x in nimed if x[0] == "projektijuht"]
+    assert len({x[1] for x in nimed if "õpetaja" in x[0]}) >= 3  # õpetajad on mitu ametit: otsing näitab kimpu
     # esimene jaotis kohe lehe pea all, ka enne uudiseid; rühmade pilt on otsingu kõrval
     assert re.findall(r'<section class="jaotis" id="([^"]+)"', too)[0] == "minu-amet"
     assert too.index('id="minu-amet"') < too.index('id="h-uus"')
@@ -292,6 +292,58 @@ def test_ameti_otsing_leiab_ametinimetuse_ja_on_lehe_alguses(ehitatud):
     js = (v / "v2.js").read_text(encoding="utf-8")
     assert "Math.min(3, viimane.length)" in js and "Math.max(4" not in js  # kolm tähte otsib
     assert "ametinimed.json" in js and "ma-kimp" in js
+
+
+def test_ameti_kaart_naitab_esco_pohioskusi(ehitatud):
+    """Kadri otsused O1 ja O2 (15.12.2026): kaardil kuni neli plokki; ESCO põhioskused erialased ja üldised, nimed muutmata;
+    ESCO nime valikul selle ameti oskused, ametirühma valikul rühma sagedasemad; link jätab ESCO nime alles."""
+    import json
+    v, _, lehed = ehitatud
+    sec = _jaotis(lehed["too.html"], "minu-amet")
+    kaart = sec[sec.index('id="ma-kaart"'):sec.index("</article>")]
+    assert 3 <= kaart.count('class="ma-plokk"') <= 4 and "Mida see töö nõuab" in kaart and "ESCO" in kaart
+    nimed = json.loads((v / "ametinimed.json").read_text(encoding="utf-8"))
+    O = json.loads((v / "oskused.json").read_text(encoding="utf-8"))
+    assert all(len(x) == 3 and -1 <= x[2] < len(O["a"]) for x in nimed)
+    pm = next(x for x in nimed if x[0] == "projektijuht")
+    e_, u_ = O["a"][pm[2]]
+    assert e_ and u_ and all(O["s"][i][1] == "e" for i in e_) and all(O["s"][i][1] == "u" for i in u_)
+    assert pm[1] in O["g"] and O["g"][pm[1]][2] >= 1
+    assert all(len(g[0]) <= 10 and len(g[1]) <= 10 for g in O["g"].values())
+    # kaardi lingid viivad olemasolevatele ankrutele
+    for leht, ankur in (("suund.html", "kiht-koik"), ("suund.html", "kiht-roll"), ("suund.html", "kiht-tehniline"),
+                        ("laud-ettevotlus.html", "l-minu-ala")):
+        assert f'id="{ankur}"' in lehed[leht], ankur
+    assert 'href="laud-ettevotlus.html#l-minu-ala"' in kaart
+    js = (v / "v2.js").read_text(encoding="utf-8")
+    assert "oskused.json" in js and "#amet-(\\d{4})(?:-(.+))?$" in js and "encodeURIComponent(silt)" in js
+
+
+def test_ettevotja_vaade_toolaual(ehitatud):
+    """Kadri otsus O4 (15.12.2026): töölaual tegevusala ja suuruse valik, ilma firmapõhise otsinguta."""
+    import json
+    v, _, lehed = ehitatud
+    L = lehed["laud-ettevotlus.html"]
+    D = json.loads(re.search(r'<script type="application/json" id="ev-andmed">(.*?)</script>', L, re.S).group(1))
+    rr = {(r["liik"], r["ryhm"]): float(r["vaartus"]) for r in andmekiht.lae()["ryhmad"]
+          if r["tabel"] == "IT1490" and r["naitaja"] == "E_AI_TANY"}
+    assert D["kokku"] == rr[("tegevusala", "TOTAL")]
+    assert len(D["alad"]) >= 15 and len(D["suurus"]) == 5 and "ICT" not in D["alad"]
+    assert all(D["alad"][g][1] == rr[("tegevusala", g)] for g in D["alad"])
+    assert 'id="ev-ala"' in L and 'id="ev-suurus"' in L and "<table>" in L  # ilma skriptita jääb tabel
+    assert L.index('id="l-minu-ala"') < L.index('id="l-uued"')
+    assert "ev-andmed" in (v / "sait.js").read_text(encoding="utf-8")  # töölaual on ainult sait.js
+    # töölaua link vanale lehele viib uue saidi samale kohale, mitte päris saidi suunamisele
+    assert 'href="kasutus.html#ettevotted"' in L and "tehisaruseire.ee/ettevotted" not in L
+
+
+def test_ettevotete_tegevusalad_on_emtak_2025_nimedega(ehitatud):
+    """15.12.2026: joonisel olid EMTAK 2008 nimed EMTAK 2025 koodidel (K = „Finants ja kindlustus“, tegelikult side ja
+    programmeerimine)."""
+    _, _, lehed = ehitatud
+    sec = _jaotis(lehed["kasutus.html"], "ettevotted")
+    assert "Finants" not in sec and "finants" not in sec and "Avalik haldus" not in sec
+    assert "Side, programmeerimine" in sec
 
 
 def test_hangete_head_naited_on_reeglite_lehel(ehitatud):
