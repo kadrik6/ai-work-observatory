@@ -333,3 +333,49 @@ details.avaleht-uus[open] > summary { margin-bottom: 8px; }
 .ev-vastus p { margin: 0 0 6px; max-width: 46rem; }
 .ev-vastus b { color: var(--signal-strong, var(--signal)); }
 .ev-edasi { max-width: 46rem; }
+
+/* Ameti otsing visuaalsemaks (Kadri 15.12.2026): üks veerg, lai otsing, 12 tööliiki kahes veerus ühe reaga,
+   tulp jaguneb: tume = aste 3–4, hele = aste 1–2. Sama värv tähendab sama ka ametite loendis ja otsingu kimbus. */
+.ma-ala .ma-otsi { max-width: none; margin: 4px 0 0; }
+.ma-ala .ma-otsi input { font-size: 18px; min-height: 52px; padding: 10px 16px; }
+.ma-abi { margin: 6px 0 0; font-size: 13.6px; color: var(--ink-3); }
+.ma-ala .ma-ryhmad { margin: 28px 0 0; }
+.ma-ryhmad figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin-bottom: 10px; }
+.ma-ryhmad figcaption .gt { font-weight: 600; font-size: 17px; }
+.ma-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13.6px; color: var(--ink-2); }
+.ma-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.ma-legend i.k, .ma-12 .t.k { background: var(--signal); }
+.ma-legend i.o, .ma-12 .t.o { background: var(--mark); }
+.ma-12 { grid-template-rows: repeat(6, auto); grid-auto-flow: column; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 40px; }
+.ma-ryhmad .ma-12 button.r { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 44px; min-height: 40px; }
+.ma-ryhmad .ma-12 button.r .s { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ma-ryhmad .ma-12 button.r .rada { height: 14px; background: var(--page); }
+.ma-ryhmad .ma-12 button.r.f .t.k { background: var(--signal); }
+.ma-ryhmad .ma-12 button.r.f .t.o { background: var(--mark); }
+.ma-vastus { margin-top: 12px; }
+.ma-vastus .ma-tul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; }
+.ma-vastus .ma-tul li.ma-kimp, .ma-vastus .ma-tul li.ma-ryhm-pea, .ma-vastus .ma-tul li.allikas { grid-column: 1 / -1; }
+.ma-vastus .ma-tul li:has(> .ma-veel) { grid-column: 1 / -1; }
+.ma-tul button[data-a] small, .ma-tul button small { padding-left: 18px; }
+@media (max-width: 900px) {
+  .ma-12 { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  .ma-vastus .ma-tul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .ma-ryhmad .ma-12 button.r { grid-template-columns: minmax(0, 1fr) 44px; }
+  .ma-ryhmad .ma-12 button.r .rada { grid-column: 1 / -1; grid-row: 2; }
+  .ma-ala .ma-otsi input { font-size: 17px; }
+}
+.ma-tul button { text-decoration: none; }
+.ma-tul button .nm { text-decoration: underline; text-underline-offset: 2px; }
+.ma-tul button small { text-decoration: none; }
+/* Ameti kaart kasutab laiust: aste ja töötajad kõrvuti, oskused ja edasi täislaiuses */
+.ma-vastus .ma-kaart { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; }
+.ma-vastus .ma-kaart > h3, .ma-vastus .ma-kaart > #ma-oskused, .ma-vastus .ma-kaart > #ma-it, .ma-vastus .ma-kaart > .ma-edasi,
+.ma-vastus .ma-kaart > .allikas { grid-column: 1 / -1; }
+.ma-vastus .ma-kaart > .ma-plokk:nth-of-type(2) { border-top: 0; margin-top: 0; padding-top: 0; }
+#ma-osk-veel { all: unset; cursor: pointer; color: var(--signal); font-weight: 600; font-size: 15px; margin-top: 8px; min-height: 32px; display: inline-flex; align-items: center; }
+#ma-osk-veel:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+@media (max-width: 760px) { .ma-vastus .ma-kaart { grid-template-columns: minmax(0, 1fr); }
+  .ma-vastus .ma-kaart > .ma-plokk:nth-of-type(2) { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; } }
+@media (max-width: 560px) { #ma-osk-veel { min-height: 44px; } }

@@ -309,7 +309,8 @@ def test_ameti_otsing_leiab_ametinimetuse_ja_on_lehe_alguses(ehitatud):
     assert len({x[1] for x in nimed if "õpetaja" in x[0]}) >= 3  # õpetajad on mitu ametit: otsing näitab kimpu
     # esimene jaotis kohe lehe pea all; rühmade pilt on otsingu kõrval
     assert re.findall(r'<section class="jaotis" id="([^"]+)"', too)[0] == "minu-amet"
-    assert sec.index('id="ma-sisend"') < sec.index('class="ma-ryhmad"') and 'class="kaks ma-ala"' in sec
+    assert sec.index('id="ma-sisend"') < sec.index('class="ma-ryhmad"') < sec.index('class="ma-vastus"') and 'class="ma-ala"' in sec
+    assert 'class="v2-ribad ma-12"' in sec and sec.count('class="t k"') == 12  # 12 tööliiki, jagatud riba
     assert sec.count('data-t="') == 12 and sec.count('class="r f"') == 1  # 12 tööliiki (otsus O2), üks fookus (h2)
     import lehed2 as L
     am = [{"kood": a[0], "nimi": a[1], "fte": a[2], "aste": a[3]} for a in D["ametid"]]
