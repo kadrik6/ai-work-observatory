@@ -203,9 +203,11 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
     tehtud["index.html"] = ("Tehisaru seire: täna", sisu)
     sisu, _ = L.uudised_leht(A, N, tana)
     tehtud["uudised.html"] = ("Uudised · Tehisaru seire", sisu)
-    # Atom-voog (uurimus 12.12.2026): samad read mis uudiste lehel, uusimad ees
+    # Atom-voog (uurimus 12.12.2026): samad read mis uudiste lehel, uusimad ees. Voog on voolugejale (leiab selle päisest),
+    # lehel nähtavat linki ei ole: brauseris on voog lihtsalt kood (Kadri 15.12.2026: „Is it broken? I'm very confused“).
     (valjund / "uudised.xml").write_text(
-        V.atom(A["uudised"], tana, L.kysimus_uudisele, {k: m for k, _, m, _ in L.KYSIMUSED}), encoding="utf-8")
+        V.atom(A["uudised"], tana, L.kysimus_uudisele, {k: m for k, _, m, _ in L.KYSIMUSED}, kokkuvote=L.uudise_kokkuvote_tekst),
+        encoding="utf-8")
     # Ameti otsingu ametinimetused (Kadri 14.12.2026), laaditakse alles otsingu kasutamisel
     # ja ESCO põhioskused ameti kaardile (otsus O2, 15.12.2026), laaditakse alles kaardi avamisel
     oskused, nimed = L.oskused_json()

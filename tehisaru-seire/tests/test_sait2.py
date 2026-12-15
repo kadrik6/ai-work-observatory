@@ -198,7 +198,10 @@ def test_uudiste_voog_on_korrektne_atom(ehitatud):
     assert not any("päevakord" in k.find("a:title", ns).text.lower() for k in kirjed)
     assert not ehita2.NIMI.search(tekst)
     assert all('type="application/atom+xml"' in s for s in lehed.values())
-    assert 'href="uudised.xml"' in lehed["uudised.html"]
+    # Kadri 15.12.2026: brauseris avatud voog tundus katkine; lehel nähtavat linki pole, voolugeja leiab voo päisest
+    assert not any('<a href="uudised.xml"' in s for s in lehed.values())
+    kokk = [k.find("a:summary", ns).text or "" for k in kirjed]
+    assert sum(len(x) > 60 for x in kokk) >= len(kokk) * 0.8  # kokkuvõte ütleb sisu, mitte ainult allika nime
 
 
 def test_laudade_andmed_csv_na(ehitatud):

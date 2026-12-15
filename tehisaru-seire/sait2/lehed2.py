@@ -147,6 +147,12 @@ def uudise_kokkuvote(u):
     return f'<p class="u-k">{arv}{e(pohjus[:1].upper() + pohjus[1:])}</p>'
 
 
+def uudise_kokkuvote_tekst(u):
+    """Sama kokkuvõte ilma HTML-ita (uudiste voo jaoks)."""
+    import html as _h
+    return _h.unescape(re.sub(r"<[^>]+>", "", uudise_kokkuvote(u))).strip()
+
+
 def uudise_rida(u, tana=None, kokkuvote=False):
     """Üks uudis. Silt ainult siis, kui see pole tavaline uudis (arvamus, uuring, aruanne, eksitav väide).
     Suur uudis saab märgi „suur uudis“ (Kadri 15.12.2026: uusimad ees, suur uudis märgitud). Värske (viimased 48 h)
@@ -1104,7 +1110,7 @@ def uudised_leht(A, N, tana):
     U = sorted(A["uudised"], key=lambda u: (u["kuupaev"], bool(u.get("suur"))), reverse=True)
     h1 = f'Tehisaru ja töö uudised Eestist ja maailmast, uusim <b>{kp(U[0]["kuupaev"])}</b>'
     lause = ('Uusimad on üleval ja suur muutus on märgitud. Iga uudise all on kokkuvõte meie sõnadega, ka tasulise artikli kohta, '
-             'ja klõps kokkuvõttel näitab kogu teksti (uudised ka <a href="uudised.xml">Atom-voona</a>).')
+             'ja klõps kokkuvõttel näitab kogu teksti.')
     out = [pea(h1, lause, [("Seire uudiste loendus", REPO + "tehisaru-seire/sait/sisu/uudised.jsonl", f"kontrollitud {kp(A['uudiste_olek']['viimane_kontroll'][:10])}")])]
     nupud = ['<button type="button" class="u-f" data-k="" aria-pressed="true">Kõik</button>']
     for kid, nimi in UUDISTE_TEEMAD:

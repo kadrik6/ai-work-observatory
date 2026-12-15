@@ -19,8 +19,9 @@ def _aeg(paev):
     return f"{paev}T12:00:00+02:00"
 
 
-def atom(uudised, tana, kysimus_uudisele, kysimuste_nimed, aadress=SAIDI_AADRESS):
-    """uudised: andmekihi uudiste read. kysimus_uudisele(u) annab küsimuse id või None, kysimuste_nimed id → nimi."""
+def atom(uudised, tana, kysimus_uudisele, kysimuste_nimed, aadress=SAIDI_AADRESS, kokkuvote=None):
+    """uudised: andmekihi uudiste read. kysimus_uudisele(u) annab küsimuse id või None, kysimuste_nimed id → nimi.
+    kokkuvote(u) annab sama kokkuvõtte mis uudiste lehel (tekstina); voolugejas on siis näha, millest artikkel räägib."""
     U = [u for u in uudised if not ULDINE.match(u.get("pealkiri_et") or u["pealkiri"])]
     U = sorted(U, key=lambda u: (u["kuupaev"], u.get("url", "")), reverse=True)[:VOO_PIKKUS]
     if not U:
@@ -31,7 +32,8 @@ def atom(uudised, tana, kysimus_uudisele, kysimuste_nimed, aadress=SAIDI_AADRESS
         keel = "et" if u.get("pealkiri_et") or u.get("piirkond") == "EE" else "en"
         kid = kysimus_uudisele(u)
         kat = f'<category term="{escape(kid)}" label="{escape(kysimuste_nimed[kid])}"/>' if kid else ""
-        kokku = escape(f'{u.get("allikas", "")}, {u.get("liik", "uudis")}'.strip(", "))
+        sisu = kokkuvote(u) if kokkuvote else ""
+        kokku = escape(f'{u.get("allikas", "")}. {sisu}' if sisu else f'{u.get("allikas", "")}, {u.get("liik", "uudis")}'.strip(", "))
         kirjed.append(
             f'<entry xml:lang="{keel}"><title>{escape(pk)}</title>'
             f'<link rel="alternate" href="{escape(u["url"], {chr(34): "&quot;"})}"/>'
