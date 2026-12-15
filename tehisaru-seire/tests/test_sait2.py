@@ -651,6 +651,9 @@ def test_kontrolli_ring_a_vead_on_parandatud(ehitatud):
     assert "function ryhmas" in ma and "eraldi(o.n, q, true)" in ma  # nimi algab sõnaga, siis rühma nimi, siis suurus
     assert "kaart.hidden = true; kaart.removeAttribute('data-kood')" in ma  # uus otsing peidab vana kaardi
     assert "scrollIntoView()" not in ma
+    # ametinimetuse kõrval ei ole rühma arvu kui selle nimetuse arvu (15.12.2026: professor ja pea 2000 inimest)
+    assert "' kuulub rühma „'" in ma and "'Kogu rühm: ' + nf(r[2])" in ma
+    assert "esile(o, viimaneNoot)" in ma  # akna suuruse muutus ei kirjuta märget vanaks
     assert "Math.max(0, kokku - piir)" in js
     css = (v / "v2.css").read_text(encoding="utf-8")
     assert "[hidden] { display: none !important; }" in css

@@ -46,7 +46,9 @@
     while (i < a.length && a.charAt(i) === b.charAt(i)) i++;
     return i >= Math.max(3, n);
   }
+  var viimaneNoot = null;
   function esile(koodid, noot) {
+    viimaneNoot = noot;
     document.querySelectorAll('.rd i[data-k]').forEach(function (i) { i.classList.toggle('on', !!koodid[i.getAttribute('data-k')]); });
     document.querySelectorAll('.rd-r').forEach(function (r) {
       var n = r.querySelector('.rd-noot'), on = r.querySelector('i.on');
@@ -136,10 +138,12 @@
       ? 'Seda ametinimetust statistika eraldi ei loenda. Kogu rühmas töötab <b>umbes ' + nf(r[2]) + ' inimest</b> (oktoober 2022, täistööajale taandatult).'
       : '<b>Umbes ' + nf(r[2]) + ' inimest</b> (oktoober 2022, täistööajale taandatult).');
     var yle = 0; JRK_A.slice(0, JRK_A.indexOf(r[3])).forEach(function (a) { yle += D.astmed[a].osa; });
-    pealkiri(esc(pealk) + ': <b>' + esc(LIHT[r[3]]) + '</b>. ' + (r[3] === '4'
+    // Ametinimetus, mida statistika eraldi ei loenda (15.12.2026: „professor … pea 2000 inimest on eksitav, ta on
+    // väga väike osa õppejõudude grupist“): pealkiri ja joonise märge räägivad rühmast, arv on rühma arv.
+    pealkiri((eri ? esc(pealk) + ' kuulub rühma „' + esc(r[1]) + '“. Selles rühmas ' : esc(pealk) + ': ') + '<b>' + esc(LIHT[r[3]]) + '</b>. ' + (r[3] === '4'
       ? 'See on kõige avatum aste, kus töötab ' + nf(s.osa, 0) + '% Eesti töötajatest.'
       : 'Avatumas ametis töötab ' + nf(yle, 0) + '% Eesti töötajatest.'));
-    var kk_ = {}; kk_[kood] = 1; esile(kk_, pealk + ', ' + nf(r[2]) + ' inimest');
+    var kk_ = {}; kk_[kood] = 1; esile(kk_, eri ? 'Kogu rühm: ' + nf(r[2]) + ' inimest' : pealk + ', ' + nf(r[2]) + ' inimest');
     document.querySelectorAll('.ma-ryhmad button[data-t]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
     var it = document.getElementById('ma-it');
     if (it) it.hidden = kood.indexOf('25') !== 0;
@@ -367,7 +371,7 @@
   document.querySelectorAll('.rd i[data-k]').forEach(function (i) {
     i.addEventListener('click', function () { var k = i.getAttribute('data-k'); tul.innerHTML = ''; sulge(); sis.value = nimi[k] || ''; naita(k, false); });
   });
-  window.addEventListener('resize', function () { var k = kaart.hidden ? null : kaart.getAttribute('data-kood'); if (k) { var o = {}; o[k] = 1; esile(o, (document.getElementById('ma-nimi').firstChild || {}).textContent + ', ' + nf(fte[k]) + ' inimest'); } });
+  window.addEventListener('resize', function () { var k = kaart.hidden ? null : kaart.getAttribute('data-kood'); if (k) { var o = {}; o[k] = 1; esile(o, viimaneNoot); } });
   sis.addEventListener('keydown', function (ev) {
     if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
       if (val.hidden) naitaValikud();
