@@ -471,17 +471,32 @@
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', minuAla); return; }
   var a = document.getElementById('ev-andmed');
   if (!a) return;
-  var D = JSON.parse(a.textContent), vorm = document.querySelector('.ev-minu'), out = document.getElementById('ev-vastus');
-  var ala = document.getElementById('ev-ala'), suur = document.getElementById('ev-suurus');
-  vorm.hidden = false;
-  var nf = function (x) { return x.toFixed(1).replace('.', ','); };
+  // Joonise rida on valik (15.12.2026: „we should add some kind of visualization as well as we do under roles“):
+  // klõps valib tegevusala või suuruse, teine klõps tühistab. Vastus on pealkirjas, esiletõst joonisel.
+  var D = JSON.parse(a.textContent), ala = '', suur = '';
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var vrd = function (v) { var d = v - D.kokku; return Math.abs(d) < 2 ? 'umbes sama palju kui kõigis ettevõtetes' : (d > 0 ? 'rohkem' : 'vähem') + ' kui kõigis ettevõtetes (' + nf(D.kokku) + '%)'; };
+  var nf0 = function (x) { return x.toFixed(0); };
+  var h2 = document.querySelector('#ettevotja > h2'), h2algne = h2 ? h2.innerHTML : '', h2q = h2 ? h2.querySelector('.q') : null;
+  var nupud = document.querySelectorAll('.ev-r');
   function naita() {
-    var rr = [];
-    if (ala.value) { var x = D.alad[ala.value]; rr.push('<p>Tegevusalal „' + esc(x[0]) + '“ kasutas tehisaru ' + D.aasta + '. aastal <b>' + nf(x[1]) + '%</b> ettevõtetest, ' + vrd(x[1]) + '.</p>'); }
-    if (suur.value) { var y = D.suurus[suur.value]; rr.push('<p>Ettevõtetest, kus on ' + esc(y[0]) + ', kasutas tehisaru <b>' + nf(y[1]) + '%</b>, ' + vrd(y[1]) + '.</p>'); }
-    out.innerHTML = rr.join('');
+    nupud.forEach(function (b) {
+      var on = (b.hasAttribute('data-ala') && b.getAttribute('data-ala') === ala) || (b.hasAttribute('data-suurus') && b.getAttribute('data-suurus') === suur);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (!h2) return;
+    var x = ala ? D.alad[ala] : null, y = suur ? D.suurus[suur] : null;
+    if (!x && !y) { h2.innerHTML = h2algne; return; }
+    // tegevusala ja suuruse koosmõju andmetes ei ole: kaks eraldi numbrit, suurus „kõigist“
+    var t = x ? 'Alal „' + esc(x[0]) + '“ kasutas tehisaru <b>' + nf0(x[1]) + '% ettevõtetest</b>' : '';
+    if (y) t += (x ? ', kõigist ' : 'Kõigist ') + 'ettevõtetest, kus on ' + esc(y[0]) + ', ' + (x ? nf0(y[1]) + '%' : '<b>' + nf0(y[1]) + '%</b>');
+    h2.innerHTML = (h2q ? h2q.outerHTML : '') + t + '. Kõigis ettevõtetes ' + nf0(D.kokku) + '%.';
   }
-  ala.addEventListener('change', naita); suur.addEventListener('change', naita);
+  nupud.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var g = b.getAttribute('data-ala'), s0 = b.getAttribute('data-suurus');
+      if (g !== null) ala = ala === g ? '' : g;
+      if (s0 !== null) suur = suur === s0 ? '' : s0;
+      naita();
+    });
+  });
 })();

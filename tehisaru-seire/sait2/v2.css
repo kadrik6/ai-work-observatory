@@ -325,16 +325,6 @@ li.lisa { border: 0; padding: 4px 0; }
 details.avaleht-uus > summary { font-size: 17px; font-weight: 600; cursor: pointer; }
 details.avaleht-uus[open] > summary { margin-bottom: 8px; }
 
-/* Ettevõtja uks: sama vorm mis töölaual (sait/stiil.css), v2 lehel oma koopia */
-.ev-minu { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 8px 0 4px; }
-.ev-minu[hidden] { display: none; }
-.ev-minu label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 14px; flex: 1 1 16rem; max-width: 26rem; min-width: 0; }
-.ev-minu select { min-height: 44px; padding: 6px 10px; font: inherit; font-size: 16px; font-weight: 400; color: var(--ink);
-  background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius); width: 100%; max-width: 100%; }
-.ev-vastus:empty { display: none; }
-.ev-vastus { margin: 12px 0; }
-.ev-vastus p { margin: 0 0 6px; max-width: 46rem; }
-.ev-vastus b { color: var(--signal-strong, var(--signal)); }
 .ev-edasi { max-width: 46rem; }
 
 @media (max-width: 560px) { #ma-osk-veel { min-height: 44px; } }
@@ -418,3 +408,24 @@ details.avaleht-uus[open] > summary { margin-bottom: 8px; }
 
 /* aste ei ole kasutus (15.12.2026) */
 .ma-kaart > .ma-kasutus { margin: 0 0 16px; color: var(--ink-2); font-size: 15px; }
+
+/* Ettevõtja joonis (15.12.2026): kõik tegevusalad ja suurusklassid, rida on nupp, valitud rida on fookusvärviga */
+.ev-joonis { margin: 8px 0 20px; max-width: 52rem; }
+.ev-joonis figcaption .gt { display: block; font-weight: 600; font-size: 16px; }
+.ev-joonis figcaption .gs { display: block; font-size: 14px; color: var(--ink-3); margin: 2px 0 8px; }
+.ev-alap { font-size: 14px; font-weight: 600; color: var(--ink-2); margin: 16px 0 4px; }
+.ev-read { display: grid; gap: 2px; }
+.ev-r { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 40px; column-gap: 12px; align-items: center; min-height: 30px;
+  width: 100%; padding: 2px 4px; border: 0; border-radius: 4px; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.ev-r:hover { background: var(--page); }
+.ev-s { font-size: 14px; line-height: 1.25; }
+.ev-rada { position: relative; display: block; height: 16px; background: var(--page); border-radius: 2px; }
+.ev-rada i { display: block; height: 100%; background: var(--line-2); border-radius: 2px; }
+.ev-k { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink-2); }
+.ev-v { text-align: right; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--ink-2); }
+.ev-r[aria-pressed="true"] .ev-rada i { background: var(--signal); }
+.ev-r[aria-pressed="true"] .ev-s, .ev-r[aria-pressed="true"] .ev-v { font-weight: 600; color: var(--ink); }
+@media (max-width: 40rem) {
+  .ev-r { grid-template-columns: minmax(0, 1fr) 40px; row-gap: 2px; min-height: 44px; }
+  .ev-rada { grid-column: 1 / -1; grid-row: 2; }
+}
