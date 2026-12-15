@@ -624,7 +624,12 @@ def test_avaleht_kahe_uksega_tootaja_ja_ettevotja(ehitatud):
     assert t < ev and 'id="ma-sisend"' in s[t:ev] and s[t:ev].count('data-t="') == 12
     assert "laud-ettevotlus.html#l-minu-ala" not in s[t:ev]  # ettevõtja tee on oma uks, mitte teist korda link
     D = json.loads(re.search(r'<script type="application/json" id="ev-andmed">(.*?)</script>', s, re.S).group(1))
-    assert len(D["alad"]) >= 15 and len(D["suurus"]) == 5 and 'id="ev-ala"' in s[ev:] and 'id="ev-suurus"' in s[ev:]
+    assert len(D["alad"]) >= 15 and len(D["suurus"]) == 5
+    # joonis: iga tegevusala (v.a kokkuvõte „Töötlev tööstus kokku“) ja suurus on rida-nupp, valik ilma rippmenüüta
+    sev = s[ev:]
+    assert sev.count('class="ev-r" data-ala=') == len(D["alad"]) - 1 and 'data-ala="C"' not in sev
+    assert sev.count('class="ev-r" data-suurus=') == 5 and 'id="ev-ala"' not in sev
+    assert "Vali oma tegevusala" not in sev  # pealkirjas ei ole juhist
     assert 'class="kysimused"' not in s and "<details class=\"uus avaleht-uus\">" in s  # menüü küsimusi teist korda ei ole
     js = (v / "v2.js").read_text(encoding="utf-8")
     assert "data-uks" in js and "#ettevotja" in js and "D.tooliigid[t]" in js and "ev-andmed" in js

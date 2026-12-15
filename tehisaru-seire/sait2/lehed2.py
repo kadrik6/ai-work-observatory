@@ -1054,23 +1054,32 @@ def ettevotja_uks(A):
     vastus kahe lausega, siis „Mida edasi?“. Andmed ja valikud on samad mis töölaua paneelil „Sinu tegevusala“
     (sait/ettevotluslaud.minu_ala_andmed). Ilma skriptita on näha tabel."""
     import json
-    from ettevotluslaud import EESTIAI_KOKKUVOTE, ala_valikud, minu_ala_andmed
+    from ettevotluslaud import EESTIAI_KOKKUVOTE, minu_ala_andmed
     from kes_mida_teeb import SA
     R, y, kokku, alad_, suur = minu_ala_andmed(A)
     lo, hi = min(alad_, key=lambda r: r[2]), max(alad_, key=lambda r: r[2])
     andmed = {"alad": {g: [n, v] for g, n, v in alad_}, "suurus": {g: [n, v] for g, n, v in suur}, "kokku": kokku, "aasta": y}
     js = json.dumps(andmed, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    valik_ala, valik_suur = ala_valikud(alad_, suur)
     read = "".join(f'<tr><td>{e(n)}</td><td class="v">{pr(v)}%</td></tr>' for _, n, v in sorted(alad_, key=lambda r: -r[2]))
     sread = "".join(f'<tr><td>{e(n)}</td><td class="v">{pr(v)}%</td></tr>' for _, n, v in suur)
-    sisu = (f'<form class="ev-minu" hidden onsubmit="return false"><label>Tegevusala<select id="ev-ala">{valik_ala}</select></label>'
-            f'<label>Ettevõtte suurus<select id="ev-suurus">{valik_suur}</select></label></form>'
-            f'<div id="ev-vastus" class="ev-vastus" aria-live="polite"></div>'
-            f'<script type="application/json" id="ev-andmed">{js}</script>'
+    # Joonis kõigist tegevusaladest ja suurusklassidest (Kadri 15.12.2026: „we should add some kind of visualization as
+    # well as we do under roles … we can already see the data“). Andmed on näha ilma valikuta; klõps real valib selle.
+    # Rida „Töötlev tööstus kokku“ on alaharude kokkuvõte, see on valikus, aga joonisel on alaharud.
+    def ev_rida(liik, g, n, v):
+        return (f'<button type="button" class="ev-r" data-{liik}="{e(g)}" aria-pressed="false"><span class="ev-s">{e(n)}</span>'
+                f'<span class="ev-rada"><i style="width:{v:.1f}%"></i><b class="ev-k" style="left:{kokku:.1f}%"></b></span>'
+                f'<span class="ev-v">{pr(v, 0)}%</span></button>')
+    jalad = "".join(ev_rida("ala", g, n, v) for g, n, v in sorted(alad_, key=lambda r: -r[2]) if g != "C")
+    jsuur = "".join(ev_rida("suurus", g, n, v) for g, n, v in suur)
+    joonis = (f'<figure class="ev-joonis"><figcaption><span class="gt">Kui suur osa ettevõtetest kasutas tehisaru, {y}</span>'
+              f'<span class="gs">Pikkus on osa ettevõtetest, kriips on kõik ettevõtted ({pr(kokku, 0)}%). Klõpsa oma tegevusala või suurust.</span></figcaption>'
+              f'<h4 class="ev-alap">Tegevusala järgi</h4><div class="ev-read">{jalad}</div>'
+              f'<h4 class="ev-alap">Ettevõtte suuruse järgi</h4><div class="ev-read">{jsuur}</div></figure>')
+    sisu = (f'{joonis}<script type="application/json" id="ev-andmed">{js}</script>'
             f'<ul class="ma-edasi ev-edasi"><li><a href="laud-ettevotlus.html">Uued ettevõtted ja millisel alal neid tuleb</a> (töölaud)</li>'
             f'<li><a href="kasutus.html#tooandjad">Kuidas tööandjad tehisaru kasutada kavatsevad ja EIS-i toetus</a></li>'
             f'<li>{y}. aasta EIS-i toetuse voor on jagatud; <a href="{EESTIAI_KOKKUVOTE}">Eesti.ai kokkuvõtte</a> järgi kaalutakse 2027. aastal uusi voore.</li></ul>'
-            f'<details><summary>Kõik tegevusalad ja suurusklassid</summary><div class="tbl"><table><thead><tr><th>Tegevusala</th>'
+            f'<details><summary>Kõik tegevusalad ja suurusklassid tabelina</summary><div class="tbl"><table><thead><tr><th>Tegevusala</th>'
             f'<th class="v">Kasutas, %</th></tr></thead><tbody>{read}</tbody></table></div>'
             f'<div class="tbl"><table><thead><tr><th>Suurus</th><th class="v">Kasutas, %</th></tr></thead><tbody>{sread}</tbody></table></div></details>'
             f'<p class="allikas">Allikas: <a href="{SA.format("IT1490")}">Statistikaamet, IT1490</a> (EMTAK 2025), avaldatud {kp(R.kuup["IT1490"])}; '
@@ -1078,7 +1087,7 @@ def ettevotja_uks(A):
             f'sest valim läheb liiga väikeseks.</p>')
     return jaotis("ettevotja", "Kas minu ala ettevõtted kasutavad tehisaru?",
                   f'Tehisaru kasutas {y}. aastal <b>{pr(kokku, 0)}% ettevõtetest</b>, alal „{e(lo[1])}“ {pr(lo[2], 0)}%, '
-                  f'alal „{e(hi[1])}“ {pr(hi[2], 0)}%. Vali oma tegevusala ja suurus.',
+                  f'alal „{e(hi[1])}“ {pr(hi[2], 0)}%.',
                   sisu,
                   ei_naita=f"Milleks ettevõtted tehisaru kasutavad: Statistikaamet ei ole {y}. aasta otstarbe ridu veel avaldanud. "
                            "Alla 10 hõivatuga ettevõtteid küsitluses ei ole.")
