@@ -1093,6 +1093,77 @@ def ettevotja_uks(A):
                            "Alla 10 hõivatuga ettevõtteid küsitluses ei ole.")
 
 
+def ettevotete_suurus(A=None):
+    """Kui palju ja kui suuri ettevõtteid on, ka ühe inimese firmad (Kadri 15.12.2026: „I want to see small companies as
+    well, even if it's only one person …“ ja „how many and how big companies we have in Estonia“). Andmed:
+    sait/lae_ariregister.py → sisu/ettevotete-suurus.json (äriregistri majandusaasta aruanded). Statistikaamet ühe inimese
+    klassi ei avalda. Rida on nupp: klõps paneb vastuse pealkirja, teine klõps tühistab."""
+    import json
+    p = Path(__file__).resolve().parents[1] / "sait" / "sisu" / "ettevotete-suurus.json"
+    D = json.loads(p.read_text(encoding="utf-8"))
+    y, teg, kaive = D["aasta"], D["tegutsevad"], D["kaive"]
+    ta = lambda n: f"{n:,}".replace(",", " ")  # noqa: E731
+    osa = lambda x: pr(x, 1) if x < 10 else pr(x, 0)  # noqa: E731
+    euro = lambda m: f"{pr(m / 1e6, 1)} mln euro" if m >= 1e6 else f"{ta(int(round(m, -2)))} euro"  # noqa: E731
+    S = D["suurus"]
+    s1 = S[0]
+    p1, pk1 = 100 * s1["tegutsevad"] / teg, 100 * s1["kaive"] / kaive
+    h2algne = (f'Müügituluga ettevõtteid oli {y}. aastal {ta(teg)}. <b>{osa(p1)}% neist on kuni ühe töötajaga</b>, '
+               f'aga neil on {osa(pk1)}% kogu käibest.')
+    h = {}
+    rida1 = []
+    for r in S:
+        pf, pk = 100 * r["tegutsevad"] / teg, 100 * r["kaive"] / kaive
+        h["s" + r["g"]] = (f'{e(r["n"])}: {ta(r["tegutsevad"])} müügituluga ettevõtet ehk <b>{osa(pf)}% ettevõtetest</b> '
+                           f'ja {osa(pk)}% kogu käibest. Pooltel neist on käive alla {euro(r["mediaan_kaive"])}.')
+        rida1.append(f'<button type="button" class="es-r es-r2" data-es="s{e(r["g"])}" aria-pressed="false">'
+                     f'<span class="ev-s">{e(r["n"])}</span>'
+                     f'<span class="ev-rada"><i style="width:{pf:.1f}%"></i></span><span class="ev-v">{osa(pf)}%</span>'
+                     f'<span class="ev-rada es-k"><i style="width:{pk:.1f}%"></i></span><span class="ev-v">{osa(pk)}%</span></button>')
+    def alad(r):
+        a = r["alad"]
+        if len(a) < 3:
+            return ""
+        return f' Suurimad alad: {e(a[0][0])} {a[0][2]}%, {e(a[1][0])} {a[1][2]}%, {e(a[2][0])} {a[2][2]}%.'
+    def solo(liik, read, fraas):
+        mx = max(r["firmad"] for r in read)
+        out = []
+        for r in read:
+            h[liik + r["g"]] = fraas(r) + alad(r)
+            out.append(f'<button type="button" class="es-r" data-es="{liik}{e(r["g"])}" aria-pressed="false">'
+                       f'<span class="ev-s">{e(r["n"])}</span><span class="ev-rada"><i style="width:{100 * r["firmad"] / mx:.1f}%"></i></span>'
+                       f'<span class="ev-v">{ta(r["firmad"])}</span></button>')
+        return "".join(out)
+    jk = solo("k", D["solo_kaive"], lambda r: f'<b>{ta(r["firmad"])} kuni ühe töötajaga ettevõttel</b> oli käive {e(r["n"][0].lower() + r["n"][1:])}.')
+    ja = solo("a", D["solo_kasum"], lambda r: (f'<b>{ta(r["firmad"])} kuni ühe töötajaga ettevõtet</b> oli kahjumis.' if r["g"] == "kahjum"
+                                              else f'<b>{ta(r["firmad"])} kuni ühe töötajaga ettevõttel</b> oli ärikasum {e(r["n"][0].lower() + r["n"][1:])}.'))
+    solo_teg = s1["tegutsevad"]
+    js = json.dumps({"h": h}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    joonis1 = (f'<figure class="ev-joonis"><figcaption><span class="gt">Ettevõtted ja käive suuruse järgi, {y}</span>'
+               f'<span class="gs">Müügituluga ettevõtted. Suurus on töötajate keskmine arv täistööajale taandatult. Klõpsa rida.</span></figcaption>'
+               f'<div class="es-pais" aria-hidden="true"><span></span><span><i class="es-m"></i>Osa ettevõtetest</span><span><i class="es-m k"></i>Osa käibest</span></div>'
+               f'<div class="ev-read">{"".join(rida1)}</div></figure>')
+    joonis2 = (f'<figure class="ev-joonis"><figcaption><span class="gt">Kuni ühe töötajaga ettevõtted käibe ja ärikasumi järgi, {y}</span>'
+               f'<span class="gs">{ta(solo_teg)} müügituluga ettevõtet; veel {ta(D["solo_kaiveta"])} ettevõttel müügitulu ei olnud. '
+               f'Klõpsa rida, et näha, millistel aladel neid on.</span></figcaption>'
+               f'<h4 class="ev-alap">Käive</h4><div class="ev-read">{jk}</div>'
+               f'<h4 class="ev-alap">Ärikasum</h4><div class="ev-read">{ja}</div></figure>')
+    tab = "".join(f'<tr><td>{e(r["n"])}</td><td class="v">{ta(r["firmad"])}</td><td class="v">{ta(r["tegutsevad"])}</td>'
+                  f'<td class="v">{pr(r["kaive"] / 1e9, 1)}</td><td class="v">{pr(r["arikasum"] / 1e9, 2)}</td>'
+                  f'<td class="v">{ta(r["mediaan_kaive"])}</td></tr>' for r in S)
+    sisu = (f'{joonis1}{joonis2}<script type="application/json" id="es-andmed">{js}</script>'
+            f'<details><summary>Suurusklassid tabelina</summary><div class="tbl"><table><thead><tr><th>Suurus</th>'
+            f'<th class="v">Aruande esitanud</th><th class="v">Müügituluga</th><th class="v">Käive, mld €</th>'
+            f'<th class="v">Ärikasum, mld €</th><th class="v">Mediaankäive, €</th></tr></thead><tbody>{tab}</tbody></table></div></details>'
+            f'<p class="allikas">Allikas: <a href="{e(D["allikas"])}">äriregistri avaandmed</a>, {y}. aasta majandusaasta aruanded '
+            f'(seis {kp(D["seis"])}). Osaühingud, aktsiaseltsid, usaldus- ja täisühingud, konsolideerimata aruanne. '
+            f'Tegevusala on aruandes märgitud põhitegevusala.</p>')
+    return jaotis("suurus", "Kui palju ja kui suuri ettevõtteid on?", h2algne, sisu,
+                  ei_naita="Väikeettevõtte omanik maksab endale sageli dividendi, mitte palka. Siis on tema töötasu ärikasumi sees "
+                           "ja ta ise ei ole töötajate arvus. Kinnisvara- ja valdusfirmad hoiavad vara, see ei ole sama mis "
+                           "ühe inimese äri. Tehisaru kasutust alla 10 töötajaga ettevõtetes Statistikaamet ei mõõda.")
+
+
 def tana_leht(A, N, tana, vastused):
     """Avaleht kahe uksega (Kadri kaart „Ainult eelvaade O1+O2“, 15.12.2026): lugeja leiab kohe, kus ta seisab, töötajana
     (amet või tööliik) või ettevõtjana (tegevusala ja suurus). Viis küsimust on menüüs „Teemad“ all, uudised uudiste lehel;
@@ -1108,7 +1179,7 @@ def tana_leht(A, N, tana, vastused):
                '<button type="button" class="uks" data-uks="ettevotja" aria-controls="uks-ettevotja" aria-pressed="false">'
                '<span>Ettevõtjana</span><small>tegevusala ja suurus</small></button></div>')
     out.append(f'<div class="uks-paneel" id="uks-tootaja">{minu_amet(A, avaleht=True)}</div>'
-               f'<div class="uks-paneel" id="uks-ettevotja">{ettevotja_uks(A)}</div>')
+               f'<div class="uks-paneel" id="uks-ettevotja">{ettevotja_uks(A)}{ettevotete_suurus(A)}</div>')
 
     # Viimase 30 päeva otsused ja statistika uuendused (uudised on uudiste lehel)
     piir = (tana - datetime.timedelta(days=30)).isoformat()

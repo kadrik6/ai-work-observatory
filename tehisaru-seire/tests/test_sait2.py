@@ -664,3 +664,24 @@ def test_kontrolli_ring_a_vead_on_parandatud(ehitatud):
     assert "Math.max(0, kokku - piir)" in js
     css = (v / "v2.css").read_text(encoding="utf-8")
     assert "[hidden] { display: none !important; }" in css
+
+
+def test_ettevotete_suurus_ja_uhe_inimese_firmad(ehitatud):
+    """15.12.2026: ettevõtja uksel on ka firmade arv ja käive suuruse järgi ning ühe inimese firmad käibe ja kasumi
+    järgi (äriregistri aruanded). Rida on nupp, vastus on pealkirjas; firmade nimesid ega registrikoode lehel ei ole."""
+    import json
+    v, _, lehed = ehitatud
+    h = lehed["index.html"]
+    D = json.loads((Path(__file__).resolve().parents[1] / "sait" / "sisu" / "ettevotete-suurus.json").read_text(encoding="utf-8"))
+    assert [r["g"] for r in D["suurus"]] == ["1", "2-9", "10-49", "50-249", "250"]
+    assert sum(r["tegutsevad"] for r in D["suurus"]) == D["tegutsevad"]
+    assert sum(r["firmad"] for r in D["solo_kaive"]) == D["suurus"][0]["tegutsevad"]
+    assert sum(r["firmad"] for r in D["solo_kasum"]) == D["suurus"][0]["tegutsevad"]
+    assert 'id="suurus"' in h and 'id="es-andmed"' in h
+    assert h.count('class="es-r es-r2"') == 5
+    assert h.count('class="es-r"') == len(D["solo_kaive"]) + len(D["solo_kasum"])
+    andmed = json.loads(re.search(r'<script type="application/json" id="es-andmed">(.*?)</script>', h, re.S).group(1))
+    assert set(andmed["h"]) == {"s" + r["g"] for r in D["suurus"]} | {"k" + r["g"] for r in D["solo_kaive"]} | {"a" + r["g"] for r in D["solo_kasum"]}
+    assert "registrikood" not in json.dumps(D)
+    js = (v / "v2.js").read_text(encoding="utf-8")
+    assert "#ettevotja .ev-r" in js and "#suurus .es-r" in js
