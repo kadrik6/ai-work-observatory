@@ -473,6 +473,9 @@ def minu_amet(A, avaleht=False):
             # Kadri otsus O1 (15.12.2026): kaardil kuni neli plokki, igas üks lause ja üks number; plokk, millel andmeid pole,
             # jääb ära. Neljas plokk „Mida tööandjad küsivad“ tuleb alles siis, kui koguja seob kuulutused ametiga (O3).
             f'<article class="ma-kaart" id="ma-kaart" hidden aria-live="polite"><h3 id="ma-nimi">Vali amet</h3>'
+            # Aste mõõdab, mida tehisaru suudab ise teha, mitte kasutust (Kadri 15.12.2026: „see sõltub täiesti inimesest“)
+            f'<p class="ma-kasutus">Aste ei ütle, kui palju tehisaru selles töös kasutatakse. See sõltub inimesest ja töökohast: '
+            f'abivahendina saab seda kasutada ka madala astmega ametis.</p>'
             f'<div class="ma-plokk"><h4>Kui palju inimesi seda tööd teeb</h4><p id="ma-tootajad"></p></div>'
             # Koondamisteated nimetavad ainult laia töö liiki (juhid, müük), mitte ametirühma, seega firma nime ei seota
             # valitud ametiga (15.12.2026 kontroll: „Kokk“ näitas RMK-d, „Arst-juht“ Pipedrive'i). Kaardil on ainult link.
