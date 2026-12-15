@@ -284,3 +284,14 @@ li.lisa { border: 0; padding: 4px 0; }
 .ma-ryhmad .v2-ribad button.r.f .s, .ma-ryhmad .v2-ribad button.r.f .v { font-weight: 600; }
 @media (max-width: 560px) { .ma-ryhmad .v2-ribad button.r { grid-template-columns: 1fr 44px; } .ma-ryhmad .v2-ribad button.r .rada { grid-column: 1 / -1; grid-row: 2; } }
 
+/* Ameti otsingu valikute loend (Kadri 15.12.2026: kolmandast tähest valikud, kaart alles valikul) */
+.ma-kombo { position: relative; }
+.ma-valikud { list-style: none; margin: 4px 0 0; padding: 4px 0; max-height: min(26rem, 60svh); overflow-y: auto;
+  background: var(--panel, var(--page)); border: 1px solid var(--line-2); border-radius: var(--radius, 6px); }
+.ma-valikud li[role="option"] { min-height: 44px; box-sizing: border-box; padding: 8px 12px; cursor: pointer; }
+.ma-valikud li[role="option"][aria-selected="true"], .ma-valikud li[role="option"]:hover { background: var(--page); outline: 2px solid var(--signal); outline-offset: -2px; }
+.ma-valikud .ma-v-nimi { display: block; color: var(--ink); font-weight: 600; }
+.ma-valikud small { display: block; color: var(--ink-3); font-size: 13px; margin-top: 2px; }
+.ma-valikud li.ma-v-pea { padding: 10px 12px 4px; font-size: 14px; color: var(--ink-2, var(--ink)); border-top: 1px solid var(--line); }
+.ma-valikud li.ma-v-koik { border-top: 1px solid var(--line); }
+.ma-valikud li.ma-v-koik .ma-v-nimi { color: var(--signal); }

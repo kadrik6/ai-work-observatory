@@ -294,6 +294,28 @@ def test_ameti_otsing_leiab_ametinimetuse_ja_on_lehe_alguses(ehitatud):
     assert "ametinimed.json" in js and "ma-kimp" in js
 
 
+def test_ameti_otsing_pakub_valikuid_ja_avaliku_sektori_nimetusi(ehitatud):
+    """Kadri 15.12.2026: avaliku sektori nõunike rollid ei olnud leitavad; otsing peab kolmandast tähest pakkuma valikuid,
+    mitte tulemusi. Nimed tulevad ka Statistikaameti ametite klassifikaatorist; taseme („nõunik“) puhul pakub valdkondi."""
+    import json
+    v, _, lehed = ehitatud
+    sec = _jaotis(lehed["too.html"], "minu-amet")
+    D = json.loads(re.search(r'<script type="application/json" id="ma-andmed">(.*?)</script>', sec, re.S).group(1))
+    koodid = {a[0] for a in D["ametid"]}
+    nimed = {x[0]: x[1] for x in json.loads((v / "ametinimed.json").read_text(encoding="utf-8"))}
+    for n, k in (("õigusnõunik", "2619"), ("poliitikanõunik", "2422"), ("referent", "3343"), ("eelarve peaspetsialist", "2411")):
+        assert nimed.get(n) == k, n
+    assert sum("nõunik" in n for n in nimed) >= 30
+    assert "analüütikud" not in nimed and "analüütik" in nimed  # mitmus ei korda ainsust
+    assert "nõunik" in D["tasemed"] and "peaspetsialist" in D["tasemed"]
+    assert len(D["valdkonnad"]) >= 10 and all(vk[2] in koodid and vk[1] for vk in D["valdkonnad"])
+    # valikute loend: combobox + listbox, kaart avaneb alles valikul
+    assert 'role="combobox"' in sec and 'id="ma-valikud"' in sec and 'role="listbox"' in sec
+    js = (v / "v2.js").read_text(encoding="utf-8")
+    assert "naitaValikud" in js and "aria-activedescendant" in js and "ArrowDown" in js
+    assert "sis.addEventListener('input', function () { laeNimed(); naitaValikud(); });" in js
+
+
 def test_ameti_kaart_naitab_esco_pohioskusi(ehitatud):
     """Kadri otsused O1 ja O2 (15.12.2026): kaardil kuni neli plokki; ESCO põhioskused erialased ja üldised, nimed muutmata;
     ESCO nime valikul selle ameti oskused, ametirühma valikul rühma sagedasemad; link jätab ESCO nime alles."""

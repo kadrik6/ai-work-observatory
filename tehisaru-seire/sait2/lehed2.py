@@ -220,6 +220,51 @@ def ametinimed_andmed():
     return json.loads((Path(__file__).resolve().parent.parent / "sait" / "sisu" / "esco-ametinimetused.json").read_text(encoding="utf-8"))
 
 
+def ak_ametinimed_andmed():
+    """Statistikaameti ametite klassifikaatori (AK2008) eestikeelsed ametinimetused (sait/lae_ak_ametid.py).
+    Kadri 15.12.2026: avaliku sektori nõunike ja spetsialistide nimetused peavad olema leitavad."""
+    import json
+    return json.loads((Path(__file__).resolve().parent.parent / "sait" / "sisu" / "ak-ametinimetused.json").read_text(encoding="utf-8"))
+
+
+# Kadri 15.12.2026: „erinevad avaliku sektori nõuniku rollid ei ole absoluutselt leitavad“. Avalikus sektoris on nõunik,
+# peaspetsialist jms ametikoha tase, mitte amet: ametirühm sõltub valdkonnast. Kui lugeja kirjutab ainult taseme
+# („nõunik“, „ministri nõunik“), pakub otsing valdkondi; kui nimes on valdkond („õigusnõunik“, „IT-peaspetsialist“),
+# seob otsing selle ametirühmaga. Iga valdkonna ametirühm on võetud Statistikaameti ametite klassifikaatori nimetusest,
+# mis on toodud näiteks; ehitus peatub, kui näidet klassifikaatoris selle koodiga pole või koodi pole ametiloendis.
+AMETIKOHA_TASEMED = ("nõunik", "peaspetsialist", "juhtivspetsialist", "vanemspetsialist", "spetsialist", "ekspert",
+                     "vanemekspert", "juhtivekspert", "analüütik", "vanemanalüütik", "juhtivanalüütik", "peaanalüütik")
+VALDKONNAD = (  # (valdkond, nime tüved, ISCO-08 kood, näide AK2008-st)
+    ("poliitika ja strateegia", ("poliitika", "strateegia", "välissuhte", "rahvusvaheli", "kultuuri", "spordi"), "2422", "poliitikanõunik"),
+    ("õigus", ("õigus", "jurii", "jurist"), "2619", "õigusnõunik"),
+    ("riigihanked", ("hange", "hanke"), "2619", "riigihangete tippspetsialist"),
+    ("arendus ja projektid", ("arendus", "projekti", "organisatsiooni", "protsessi", "andmekaits"), "2421", "arendusnõunik"),
+    ("eelarve ja raamatupidamine", ("eelarve", "raamatupid"), "2411", "eelarve tippspetsialist"),
+    ("finantsid", ("finants",), "2412", "finantsnõunik"),
+    ("personal", ("personal", "värbami"), "2423", "personali tippspetsialist"),
+    ("kommunikatsioon", ("kommunikatsioon", "avalike suhete", "pressi", "meedia"), "2432", "kommunikatsioonispetsialist"),
+    ("andmed ja statistika", ("andme", "statisti"), "2120", "andmeanalüüsi tippspetsialist"),
+    ("IT ja digi", ("it-", "ikt", "digi", "infosüsteemi", "tarkvara"), "2511", "ikt projektijuht"),
+    ("infoturve", ("infoturbe", "küber", "turbe"), "2529", "infoturbeekspert"),
+    ("haridus", ("haridus", "õppe"), "2351", "haridusnõunik"),
+    ("sotsiaal ja lastekaitse", ("sotsiaal", "lastekaitse", "hoolekande"), "2635", "sotsiaalnõunik"),
+    ("keskkond", ("keskkonna", "kliima", "looduskaitse"), "2133", "keskkonnanõunik"),
+    ("järelevalve", ("järelevalve",), "3359", "kov järelevalvespetsialist"),
+    ("asjaajamine", ("asjaajami", "dokumendi"), "3341", "asjaajamise peaspetsialist"),
+)
+
+
+def ametikoha_valdkonnad(koodid):
+    """[[valdkond, [tüved], kood]] otsingu jaoks; kontrollib, et näide on klassifikaatoris sama koodiga ja kood ametiloendis."""
+    ak = {(n, k) for n, k in ak_ametinimed_andmed()["nimed"]}
+    for v, tyved, kood, naide in VALDKONNAD:
+        if (naide, kood) not in ak:
+            raise AndmeViga(f"Valdkond „{v}“: ametite klassifikaatoris pole nimetust „{naide}“ koodiga {kood}")
+        if kood not in koodid:
+            raise AndmeViga(f"Valdkond „{v}“: kood {kood} pole ametiloendis")
+    return [[v, list(t), k] for v, t, k, _ in VALDKONNAD]
+
+
 def esco_oskused_andmed():
     """ESCO ametite põhioskused ja oskuste taaskasutuse tase (sait/lae_esco_ametid.py; Kadri otsus O2 15.12.2026)."""
     import json
@@ -285,9 +330,19 @@ def ametinimed_json(seos=None):
     import minu_amet as M
     am = {a["kood"]: a["nimi"].lower() for a in M.ametid()}
     seos = seos if seos is not None else oskused_saidile()[1]
-    nn = [[n, k, seos.get((n, k), -1)] for n, k in ametinimed_andmed()["nimed"] if k in am and n != am[k]]
-    if not any(x[0] == "projektijuht" for x in nn):
-        raise AndmeViga("Ametinimed: „projektijuht“ ei seostu ühegi PA633 ametiga")
+    # ESCO ja Statistikaameti ametite klassifikaatori nimed kokku (Kadri 15.12.2026: avaliku sektori nimetused).
+    # ESCO mitmuse vorm jääb ära, kui sama ameti ainsus on olemas („analüütikud“ → „analüütik“).
+    koik = {(n, k) for n, k in ametinimed_andmed()["nimed"]} | {(n, k) for n, k in ak_ametinimed_andmed()["nimed"]}
+    ainsus = {}
+    for n, k in koik:
+        ainsus.setdefault((n[:-1], k), n)
+    # „analüütikud“ (analüütik), „tarkvarajuhid“ (tarkvarajuht): mitmus = ainsuse tüvi + kuni 2 tähte, lõpus „d“
+    mitmus = {(n, k) for n, k in koik if n.endswith("d") and any((n[:j], k) in ainsus and ainsus[(n[:j], k)] != n
+                                                                  for j in (len(n) - 2, len(n) - 3))}
+    nn = [[n, k, seos.get((n, k), -1)] for n, k in sorted(koik - mitmus) if k in am and n != am[k]]
+    for vaja in ("projektijuht", "poliitikanõunik", "õigusnõunik", "referent"):
+        if not any(x[0] == vaja for x in nn):
+            raise AndmeViga(f"Ametinimed: „{vaja}“ ei seostu ühegi PA633 ametiga")
     return json.dumps(nn, ensure_ascii=False, separators=(",", ":"))
 
 
@@ -318,6 +373,8 @@ def minu_amet(A):
         "astmed": {a: {"nimi": M.ASTE_NIMI[a], "osa": round(K["osa"][a], 1)} for a in ASTMED},
         "koondajad": [{"liik": liik, "isco": seos[liik], "firmad": ff} for liik, ff in firmad.items()],
         "alus": M.ALUS,
+        "tasemed": list(AMETIKOHA_TASEMED),
+        "valdkonnad": ametikoha_valdkonnad({a["kood"] for a in am}),
     }
     js = json.dumps(andmed, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     skaala = "".join(f'<li data-a="{a}"><span>{e(M.ASTE_NIMI[a])}</span></li>' for a in reversed(ASTMED))
@@ -339,9 +396,10 @@ def minu_amet(A):
                f'<div class="v2-ribad" role="group" aria-label="Ametirühmad avatud ametite osa järgi">{ryhm_nupud}</div></figure>')
     sisu = (f'<div class="kaks ma-ala"><div>'
             f'<div class="ma-otsi" hidden><label for="ma-sisend">Otsi oma ametit</label>'
-            f'<input id="ma-sisend" type="search" autocomplete="off" placeholder="nt projektijuht, raamatupidaja, õpetaja" aria-controls="ma-tulemused" aria-describedby="ma-abi">'
-            f'<p id="ma-abi" class="allikas">Kirjuta vähemalt kolm tähte. Otsing leiab Statistikaameti ametiloendi nimed ja ESCO eestikeelsed ametinimetused '
-            f'(nt projektijuht, tarkvaraarendaja) ning näitab, mis ametirühma amet kuulub.</p>'
+            f'<div class="ma-kombo"><input id="ma-sisend" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ma-valikud" placeholder="nt projektijuht, nõunik, õpetaja" aria-describedby="ma-abi">'
+            f'<ul id="ma-valikud" class="ma-valikud" role="listbox" aria-label="Ametinimetused" hidden></ul></div>'
+            f'<p id="ma-abi" class="allikas">Kirjuta vähemalt kolm tähte. Otsing pakub ametinimetusi Statistikaameti ametite klassifikaatorist ja ESCO-st '
+            f'(nt projektijuht, õigusnõunik, tarkvaraarendaja); vali oma ja näed selle ametirühma kaarti.</p>'
             f'<ul id="ma-tulemused" class="ma-tul" aria-live="polite"></ul></div>'
             f'<noscript><p class="allikas">Ameti otsing vajab JavaScripti. Ametirühmade kokkuvõte on allpool „Üksikasjad“ all.</p></noscript>'
             # Kadri otsus O1 (15.12.2026): kaardil kuni neli plokki, igas üks lause ja üks number; plokk, millel andmeid pole,

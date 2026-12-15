@@ -1,0 +1,17279 @@
+{
+"allikas": "Statistikaamet, Ametite klassifikaator 2008 aegpidev (AK2008)",
+"url": "https://klassifikaatorid.stat.ee/item/stat.ee/b8fdb2b9-8269-41ca-b29e-5454df555147/80",
+"loetud": "2026-12-15",
+"nimed": [
+[
+"aamissepp",
+"7522"
+],
+[
+"abiarst (üliõpilane)",
+"2211"
+],
+[
+"abibioanalüütik",
+"3212"
+],
+[
+"abidirigent",
+"2652"
+],
+[
+"abielunõustaja",
+"2635"
+],
+[
+"abihooldustöötaja hoolekandeasutuses",
+"5321"
+],
+[
+"abikasvataja",
+"5311"
+],
+[
+"abikokk",
+"5120"
+],
+[
+"abilinnapea",
+"1112"
+],
+[
+"abiloomaarst",
+"3240"
+],
+[
+"abimetsaülem",
+"3143"
+],
+[
+"abipagar",
+"7512"
+],
+[
+"abipastor",
+"2636"
+],
+[
+"abiprofessor",
+"2310"
+],
+[
+"abiprokurör",
+"2611"
+],
+[
+"abiradioloogiatehnik (üliõpilane)",
+"3211"
+],
+[
+"abitööline-käruvedaja",
+"9629"
+],
+[
+"abivallavanem",
+"1112"
+],
+[
+"abiämmaemand",
+"3222"
+],
+[
+"abiämmaemand (üliõpilane)",
+"2222"
+],
+[
+"abiõde",
+"3221"
+],
+[
+"abiõde (üliõpilane)",
+"2221"
+],
+[
+"abiõpetaja",
+"5312"
+],
+[
+"administraator",
+"4226"
+],
+[
+"administraatori assistent",
+"4226"
+],
+[
+"admiral",
+"0110"
+],
+[
+"advokaadi abi",
+"2611"
+],
+[
+"advokaat",
+"2611"
+],
+[
+"aednik",
+"6113"
+],
+[
+"aedvilja korjaja",
+"9211"
+],
+[
+"aedviljade ja puuvilja marineerija",
+"7514"
+],
+[
+"aedviljade ja puuviljade marineerija",
+"7514"
+],
+[
+"aedviljakorjaja",
+"9211"
+],
+[
+"aerofotograaf",
+"3431"
+],
+[
+"aeronautikainsener",
+"2144"
+],
+[
+"aeroobikainstruktor",
+"3423"
+],
+[
+"aerotehnik",
+"3115"
+],
+[
+"aerutaja",
+"3421"
+],
+[
+"agronoom",
+"2132"
+],
+[
+"agrotehnik",
+"3142"
+],
+[
+"ahjumeister",
+"7112"
+],
+[
+"aianduse lihttööline",
+"9214"
+],
+[
+"aiandustehnik",
+"3142"
+],
+[
+"aiasaaduste kasvataja",
+"6114"
+],
+[
+"ainemetoodik",
+"2351"
+],
+[
+"ainult oma tarbeks aedviljade kasvataja",
+"6310"
+],
+[
+"ainult oma tarbeks aiasaaduste kasvataja",
+"6310"
+],
+[
+"ainult oma tarbeks kalastaja",
+"6340"
+],
+[
+"ainult oma tarbeks küttija",
+"6340"
+],
+[
+"ainult oma tarbeks loomi pidav talunik",
+"6320"
+],
+[
+"ainult oma tarbeks metsasaaduste koguja",
+"6340"
+],
+[
+"ainult oma tarbeks põllusaadusi tootev talunik",
+"6310"
+],
+[
+"ainult oma tarbeks segakultuure kasvatav ja loomi pidav talunik",
+"6330"
+],
+[
+"ajaja (jahil)",
+"6224"
+],
+[
+"ajakirja peatoimetaja",
+"2642"
+],
+[
+"ajakirja tegevtoimetaja",
+"2642"
+],
+[
+"ajakirjanduseetika nõunik",
+"2642"
+],
+[
+"ajakirjandusülevaadete koostaja",
+"4419"
+],
+[
+"ajakirjanik",
+"2642"
+],
+[
+"ajakirjatoimetaja",
+"2642"
+],
+[
+"ajalehe peatoimetaja",
+"2642"
+],
+[
+"ajalehe tegevtoimetaja",
+"2642"
+],
+[
+"ajalehekioski pidaja",
+"5221"
+],
+[
+"ajalehemüüja",
+"9520"
+],
+[
+"ajalehepoiss",
+"9520"
+],
+[
+"ajalehereporter",
+"2642"
+],
+[
+"ajalehetoimetaja",
+"2642"
+],
+[
+"ajalehtede kättetoimetaja",
+"9621"
+],
+[
+"ajaline planeerija (materjalid)",
+"4322"
+],
+[
+"ajalise planeerimise ametnik (materjalid)",
+"4322"
+],
+[
+"ajaloolane",
+"2633"
+],
+[
+"ajurveda loodusravi spetsialist",
+"3230"
+],
+[
+"ajurveda terapeut",
+"2230"
+],
+[
+"akende koostaja",
+"8219"
+],
+[
+"aknapaigaldaja",
+"7115"
+],
+[
+"aknapesija",
+"9123"
+],
+[
+"akordionihäälestaja",
+"7312"
+],
+[
+"akordionimeister",
+"7312"
+],
+[
+"akordioniõpetaja (huvikoolid ja eratunnid)",
+"2354"
+],
+[
+"akrobaat",
+"2659"
+],
+[
+"aktsiamaakler",
+"3311"
+],
+[
+"aktsiisiametnik",
+"3352"
+],
+[
+"aktuaar",
+"2120"
+],
+[
+"aktuaari assistent",
+"3314"
+],
+[
+"akude koostaja",
+"8212"
+],
+[
+"alajaama dispetšer",
+"3113"
+],
+[
+"alevikuvanem",
+"1113"
+],
+[
+"alghariduse õpetaja",
+"2341"
+],
+[
+"algklasside õpetaja",
+"2341"
+],
+[
+"algklassiõpetaja",
+"2341"
+],
+[
+"alkoholidestilleerimise operaator",
+"8160"
+],
+[
+"allergoloog",
+"2212"
+],
+[
+"allergoloog-immunoloog",
+"2212"
+],
+[
+"allergoloog-immunoloog või allergoloog",
+"2212"
+],
+[
+"allergoloogia õde",
+"2221"
+],
+[
+"allergoloogia-immunoloogia resident",
+"2212"
+],
+[
+"allmaajaoskonna juhataja",
+"3121"
+],
+[
+"allveetöötaja",
+"7541"
+],
+[
+"alpinismiinstruktor",
+"3423"
+],
+[
+"alt",
+"2652"
+],
+[
+"alushariduse liikumisõpetaja",
+"2342"
+],
+[
+"alushariduse muusikaõpetaja",
+"2342"
+],
+[
+"alushariduse pedagoog",
+"2342"
+],
+[
+"alushariduse õpetaja",
+"2342"
+],
+[
+"ametiühingu esimees",
+"1114"
+],
+[
+"ametiühingu usaldusisik",
+"3412"
+],
+[
+"ammoniaagi külmutusseadmete masinist",
+"7127"
+],
+[
+"analüütik",
+"2120"
+],
+[
+"andekate laste õpetaja",
+"2352"
+],
+[
+"andme- ja sidekaablite paigaldaja",
+"7422"
+],
+[
+"andmeadministraator/haldur",
+"2521"
+],
+[
+"andmeanalüüsi spetsialist",
+"3314"
+],
+[
+"andmeanalüüsi tippspetsialist",
+"2120"
+],
+[
+"andmeanalüütik",
+"2120"
+],
+[
+"andmebaasi administraator",
+"2521"
+],
+[
+"andmebaasi analüütik",
+"2521"
+],
+[
+"andmebaasi arendaja",
+"2521"
+],
+[
+"andmebaasi arhitekt",
+"2521"
+],
+[
+"andmebaasi haldur",
+"2521"
+],
+[
+"andmehaldur",
+"2521"
+],
+[
+"andmekaevandaja",
+"2529"
+],
+[
+"andmekaitsespetsialist",
+"2421"
+],
+[
+"andmesisestaja",
+"4132"
+],
+[
+"andmesisestuse juht",
+"3341"
+],
+[
+"andmesisestuse töödejuhataja",
+"3341"
+],
+[
+"andmesisestusoperaator",
+"4132"
+],
+[
+"andmeteadur",
+"2120"
+],
+[
+"andmetoimingute juht",
+"1330"
+],
+[
+"andmetoimingute juht (juhatab alluvaid)",
+"1330"
+],
+[
+"andmetöötluse juht",
+"1330"
+],
+[
+"andmetöötluse juht (juhatab alluvaid)",
+"1330"
+],
+[
+"andmetöötlusosakonna juhataja",
+"1330"
+],
+[
+"androloog",
+"2212"
+],
+[
+"anesteesia tehnik",
+"3259"
+],
+[
+"anesteesia-intensiivraviõde",
+"2221"
+],
+[
+"anesteesiaõde",
+"2221"
+],
+[
+"anestesioloog",
+"2212"
+],
+[
+"anestesioloogia ja intensiivravi arst",
+"2212"
+],
+[
+"anestesioloogia ja intensiivravi resident",
+"2212"
+],
+[
+"anestesist",
+"2221"
+],
+[
+"animaator",
+"2166"
+],
+[
+"animatsioonide programmeerija",
+"2513"
+],
+[
+"ankrumähkimise operaator",
+"8212"
+],
+[
+"ankrute ehitaja",
+"7412"
+],
+[
+"ansambli juht",
+"2652"
+],
+[
+"antropoloog",
+"2632"
+],
+[
+"apteegi abitöötaja",
+"5329"
+],
+[
+"apteegi juht",
+"1420"
+],
+[
+"apteegi tehnik",
+"3213"
+],
+[
+"apteeker",
+"2262"
+],
+[
+"apteekri abiline",
+"5329"
+],
+[
+"arbitraažikohtunik",
+"2612"
+],
+[
+"arborist",
+"6113"
+],
+[
+"arendusdirektor",
+"1223"
+],
+[
+"arenduse tippspetsialist",
+"2421"
+],
+[
+"arendusjuht",
+"2421"
+],
+[
+"arendusnõunik",
+"2421"
+],
+[
+"arendusosakonna juhataja",
+"1223"
+],
+[
+"arendusprojektide koordinaator",
+"2421"
+],
+[
+"arendusprorektor",
+"1223"
+],
+[
+"arenduspuurija",
+"8113"
+],
+[
+"arendusrühma õpetaja",
+"2352"
+],
+[
+"arenguosakonna juhataja",
+"1223"
+],
+[
+"argioskuste õpetaja",
+"3412"
+],
+[
+"arheoloog",
+"2632"
+],
+[
+"arhiivi asedirektor",
+"1349"
+],
+[
+"arhiivi juhataja",
+"1349"
+],
+[
+"arhiivi juht",
+"1349"
+],
+[
+"arhiivi kuraator",
+"2621"
+],
+[
+"arhiivi osakonna juhataja",
+"1349"
+],
+[
+"arhiivi peaspetsialist",
+"2621"
+],
+[
+"arhiivi valdkonnajuht",
+"2621"
+],
+[
+"arhiivipedagoog",
+"2359"
+],
+[
+"arhiivispetsialist",
+"4415"
+],
+[
+"arhiivitöö assistent",
+"4415"
+],
+[
+"arhivaar",
+"2621"
+],
+[
+"armatuuri paigaldaja",
+"7114"
+],
+[
+"armeerija",
+"7114"
+],
+[
+"aroomiterapeut",
+"2230"
+],
+[
+"aroomteraapia spetsialist ( wellness spetsialist)",
+"3230"
+],
+[
+"arranžeerija",
+"2652"
+],
+[
+"arst õppejõud pediaatria erialal",
+"2212"
+],
+[
+"arst-juht",
+"1342"
+],
+[
+"arst-patoloog",
+"2212"
+],
+[
+"arst-õppejõud allergoloogia-immunoloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud anestesioloogia ja intensiivravi erialal",
+"2212"
+],
+[
+"arst-õppejõud dermatoveneroloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud endokrinoloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud erakorralise meditsiini erialal",
+"2212"
+],
+[
+"arst-õppejõud füsiaatria ja taastusravi erialal",
+"2212"
+],
+[
+"arst-õppejõud gastroenteroloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud hambaarstiteaduses",
+"2261"
+],
+[
+"arst-õppejõud hematoloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud infektsioonhaiguste erialal",
+"2212"
+],
+[
+"arst-õppejõud kardioloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud kardiovaskulaarkirurgia erialal",
+"2212"
+],
+[
+"arst-õppejõud kliinilise mikrobioloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud laboratoorse meditsiini erialal",
+"2212"
+],
+[
+"arst-õppejõud lastekirurgia erialal",
+"2212"
+],
+[
+"arst-õppejõud meditsiinigeneetika erialal",
+"2212"
+],
+[
+"arst-õppejõud nefroloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud neurokirurgia erialal",
+"2212"
+],
+[
+"arst-õppejõud neuroloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud oftalmoloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud onkoloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud ortodontia erialal",
+"2261"
+],
+[
+"arst-õppejõud ortopeedia erialal",
+"2212"
+],
+[
+"arst-õppejõud otorinolarüngoloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud patoloog-kohtuarsti erialal",
+"2212"
+],
+[
+"arst-õppejõud patoloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud peremeditsiini erialal",
+"2211"
+],
+[
+"arst-õppejõud plastika-ja rekonstruktiivkirurgia erialal",
+"2212"
+],
+[
+"arst-õppejõud psühhiaatria erialal",
+"2212"
+],
+[
+"arst-õppejõud pulmonoloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud radioloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud reumatoloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud sisehaiguste erialal",
+"2212"
+],
+[
+"arst-õppejõud suu- ja näolõualuukirurgia erialal",
+"2261"
+],
+[
+"arst-õppejõud sünnitusabi ja günekoloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud torakaalkirurgia erialal",
+"2212"
+],
+[
+"arst-õppejõud töötervishoiu erialal",
+"2212"
+],
+[
+"arst-õppejõud uroloogia erialal",
+"2212"
+],
+[
+"arst-õppejõud üldkirurgia erialal",
+"2212"
+],
+[
+"arvamusküsitleja",
+"4227"
+],
+[
+"arvamusuuringu küsitleja",
+"4227"
+],
+[
+"arveametnik",
+"4311"
+],
+[
+"arvuti kasutajatoe operaator",
+"3512"
+],
+[
+"arvuti riistvara insener",
+"2152"
+],
+[
+"arvuti süsteemianalüüsi assistent",
+"3512"
+],
+[
+"arvuti välisseadmete operaator",
+"3511"
+],
+[
+"arvutiandmebaasi assistent",
+"3512"
+],
+[
+"arvutiga juhitavate kiirtrükiseadmete operaator",
+"3511"
+],
+[
+"arvutihooldusspetsialist",
+"3512"
+],
+[
+"arvutikoolitaja",
+"2356"
+],
+[
+"arvutimängude kujundaja",
+"2166"
+],
+[
+"arvutimängude programmeerija",
+"2513"
+],
+[
+"arvutioperaator",
+"3511"
+],
+[
+"arvutiriistvara paigaldaja",
+"7422"
+],
+[
+"arvutiseadmete koostaja",
+"7422"
+],
+[
+"arvutiteadlane",
+"2511"
+],
+[
+"arvutitehnik",
+"3512"
+],
+[
+"arvutivõrgu administraator",
+"3513"
+],
+[
+"arvutivõrgu peaadministraator",
+"2522"
+],
+[
+"arvutivõrgu tehnik",
+"3513"
+],
+[
+"arvutiõpetaja",
+"2356"
+],
+[
+"asedirektor arenduse alal",
+"1223"
+],
+[
+"asekantsler",
+"1112"
+],
+[
+"asenduskodu juhataja",
+"1344"
+],
+[
+"asenduskodu kasvataja",
+"3412"
+],
+[
+"asfaldilaoturi juht",
+"8342"
+],
+[
+"asfalditootmismasina operaator",
+"8114"
+],
+[
+"asfaltbetoonsegu tootmismasina operaator",
+"8114"
+],
+[
+"asjaajaja",
+"3343"
+],
+[
+"asjaajaja õigusküsimustes",
+"3342"
+],
+[
+"asjaajamise peaspetsialist",
+"3341"
+],
+[
+"asjaajamise spetsialist",
+"3343"
+],
+[
+"assessor",
+"2636"
+],
+[
+"assistent (õppejõud)",
+"2310"
+],
+[
+"astroloog",
+"5161"
+],
+[
+"astronoom",
+"2111"
+],
+[
+"atesteeritud raamatupidaja",
+"2411"
+],
+[
+"audiitor",
+"2411"
+],
+[
+"audiitorbüroo juhataja",
+"1349"
+],
+[
+"audiitorettevõtte juht",
+"1349"
+],
+[
+"audiitorfirma juht",
+"1349"
+],
+[
+"audio-videoseadmete elektroonik-seadistaja",
+"7421"
+],
+[
+"audio-videotehnik",
+"7421"
+],
+[
+"audioloog",
+"2266"
+],
+[
+"audioloog või logopeed",
+"2266"
+],
+[
+"audiovisuaaloperaator",
+"3521"
+],
+[
+"aurumootori operaator",
+"8182"
+],
+[
+"austrikasvataja",
+"6221"
+],
+[
+"austripüüdja",
+"7541"
+],
+[
+"autoakende pesija",
+"9510"
+],
+[
+"autode valvaja",
+"9510"
+],
+[
+"autoelektrik",
+"7412"
+],
+[
+"autojuht-kiirabitehnik",
+"3258"
+],
+[
+"autojuht-parameedik",
+"3258"
+],
+[
+"autoklaasija",
+"7125"
+],
+[
+"autoklaavija",
+"5329"
+],
+[
+"autokooli juht",
+"1345"
+],
+[
+"autokraana juht",
+"8343"
+],
+[
+"autolukksepp",
+"7231"
+],
+[
+"automaaler",
+"7132"
+],
+[
+"automaatika peaspetsialist",
+"2152"
+],
+[
+"automaatikainsener",
+"2152"
+],
+[
+"automaatse koosteliini operaator",
+"3139"
+],
+[
+"automaatsete tellermasinate mehaanik",
+"7421"
+],
+[
+"automehaanik",
+"7231"
+],
+[
+"autopesija",
+"9122"
+],
+[
+"autopesija (käsitsi)",
+"9122"
+],
+[
+"autopesula operaator",
+"5245"
+],
+[
+"autoplekksepp",
+"7213"
+],
+[
+"autoremonditehnik",
+"7231"
+],
+[
+"autoremonditöökoja juht",
+"1439"
+],
+[
+"autoremonditöökoja meister",
+"1439"
+],
+[
+"autorongi juht",
+"8332"
+],
+[
+"autosportlane",
+"3421"
+],
+[
+"autosõiduõpetaja",
+"5165"
+],
+[
+"autotehnik",
+"3115"
+],
+[
+"autoveodispetšer",
+"4323"
+],
+[
+"autoõpetuse õpetaja",
+"2320"
+],
+[
+"avahooldusspetsialist",
+"3412"
+],
+[
+"avahooldustöötaja",
+"5322"
+],
+[
+"avalike suhete juht",
+"2432"
+],
+[
+"avalike suhete koordinaator",
+"2432"
+],
+[
+"avalike suhete peaspetsialist",
+"2432"
+],
+[
+"avalike suhete spetsialist",
+"2432"
+],
+[
+"avamerekalur",
+"6223"
+],
+[
+"avatäidete koostaja",
+"8219"
+],
+[
+"avatäidete paigaldaja",
+"7115"
+],
+[
+"avioonikamehaanik",
+"7421"
+],
+[
+"baari abiline",
+"9412"
+],
+[
+"baari vahetusevanem",
+"5132"
+],
+[
+"baariabi",
+"9412"
+],
+[
+"baaridaam",
+"5132"
+],
+[
+"baaripidaja",
+"1412"
+],
+[
+"baarmen",
+"5132"
+],
+[
+"bakterioloog",
+"2131"
+],
+[
+"bakterioloogiatehnik",
+"3141"
+],
+[
+"baleriin",
+"2653"
+],
+[
+"balletiartist",
+"2653"
+],
+[
+"balletilavastaja",
+"2653"
+],
+[
+"balletitantsija",
+"2653"
+],
+[
+"ballettmeister",
+"2653"
+],
+[
+"ballettmeistri assistent",
+"2653"
+],
+[
+"barista",
+"5132"
+],
+[
+"bariton",
+"2652"
+],
+[
+"bass",
+"2652"
+],
+[
+"basseinipuhastaja",
+"9129"
+],
+[
+"betooniabitööline (hooned)",
+"9313"
+],
+[
+"betooniauto juht",
+"8332"
+],
+[
+"betoonisarruse paigaldaja",
+"7114"
+],
+[
+"betoonitootmismasina operaator",
+"8114"
+],
+[
+"betoonivalaja",
+"7114"
+],
+[
+"betoontoodete valmistaja",
+"7114"
+],
+[
+"betoontoodete viimistleja",
+"7114"
+],
+[
+"bibliograaf",
+"2622"
+],
+[
+"bioanalüütik",
+"3212"
+],
+[
+"biofüüsikatehnik",
+"3141"
+],
+[
+"biogaasijaama operaator",
+"3131"
+],
+[
+"biokeemiatehnik",
+"3141"
+],
+[
+"biokeemik",
+"2131"
+],
+[
+"biolabori kvaliteedispetsialist",
+"2131"
+],
+[
+"bioloog",
+"2131"
+],
+[
+"biomeditsiiniinsener",
+"2149"
+],
+[
+"bioteaduste tehnik",
+"3141"
+],
+[
+"biotehnoloog",
+"2131"
+],
+[
+"biskviidivalmistaja",
+"7512"
+],
+[
+"bistroo juhataja",
+"3434"
+],
+[
+"bituumenitootmismasina operaator",
+"8114"
+],
+[
+"bituumenkatuste ehitaja",
+"7121"
+],
+[
+"blogija",
+"2642"
+],
+[
+"bonsa",
+"2636"
+],
+[
+"botaanik",
+"2131"
+],
+[
+"bridžiinstruktor",
+"3423"
+],
+[
+"brigaadikindral",
+"0110"
+],
+[
+"buldooserijuht",
+"8342"
+],
+[
+"bussi konduktor",
+"5112"
+],
+[
+"bussidispetšer",
+"4323"
+],
+[
+"bussijaama juht",
+"1324"
+],
+[
+"bussijuht",
+"8331"
+],
+[
+"bussimehaanik",
+"7231"
+],
+[
+"büroojuhataja",
+"3341"
+],
+[
+"büroojuht",
+"3341"
+],
+[
+"cateringi juht",
+"1412"
+],
+[
+"cnc puidutöötlemiskeskuse operaator",
+"7523"
+],
+[
+"curlingu mängija",
+"3421"
+],
+[
+"defektoskopist",
+"3119"
+],
+[
+"dekaan (ülikool)",
+"1345"
+],
+[
+"dekaani abi",
+"3343"
+],
+[
+"dekoratiivkrohvija",
+"7123"
+],
+[
+"dekoratiivvärvija",
+"7316"
+],
+[
+"dekoratsioonimaalija",
+"7131"
+],
+[
+"demineerija",
+"5411"
+],
+[
+"demograaf",
+"2120"
+],
+[
+"demonstraator",
+"5242"
+],
+[
+"dentist",
+"2261"
+],
+[
+"dermatoveneroloog",
+"2212"
+],
+[
+"dermatoveneroloogia resident",
+"2212"
+],
+[
+"desinfektor",
+"5329"
+],
+[
+"destilleerimisoperaator (nafta ja maagaasi rafineerimine)",
+"3134"
+],
+[
+"devops insener",
+"2512"
+],
+[
+"devsecops insener",
+"2512"
+],
+[
+"diabeediõde",
+"2221"
+],
+[
+"diakon",
+"2636"
+],
+[
+"diakoniss",
+"2636"
+],
+[
+"dieedi ja toitumise tippspetsialist",
+"2265"
+],
+[
+"dietoloog",
+"2265"
+],
+[
+"digireklaami spetsialist",
+"2431"
+],
+[
+"digitaalkriminalistika spetsialist",
+"2529"
+],
+[
+"digitaalkunstnik",
+"2166"
+],
+[
+"digitaalse trükipressi operaator",
+"7322"
+],
+[
+"digiteerija",
+"3433"
+],
+[
+"digiturunduse juht",
+"2431"
+],
+[
+"digiturunduse spetsialist",
+"3322"
+],
+[
+"diisel- ja külmutusseadmete tehnik-mehaanik",
+"3115"
+],
+[
+"diiselmootorite mehaanik (maanteetransport)",
+"7231"
+],
+[
+"diplomaatiline esindaja",
+"1112"
+],
+[
+"diplomeeritud raamatupidaja-revident",
+"2411"
+],
+[
+"direktori abi",
+"3343"
+],
+[
+"direktori asetäitja finantsalal",
+"1211"
+],
+[
+"direktori asetäitja haldusalal",
+"1219"
+],
+[
+"direktori asetäitja õppe- ja kasvatustöö alal",
+"1345"
+],
+[
+"direktori asetäitja õppealal",
+"1345"
+],
+[
+"dirigent",
+"2652"
+],
+[
+"dokker-mehhanisaator",
+"8343"
+],
+[
+"dokumendihaldur",
+"2622"
+],
+[
+"dokumendihalduse assistent",
+"4415"
+],
+[
+"dokumendihalduse spetsialist",
+"2622"
+],
+[
+"dokumentaalfilmi direktor",
+"2654"
+],
+[
+"dokumentaalfilmi režissöör",
+"2654"
+],
+[
+"dokumenteerija",
+"2622"
+],
+[
+"dokumentide kopeerija",
+"4415"
+],
+[
+"dotsent",
+"2310"
+],
+[
+"draamaõpetaja",
+"2355"
+],
+[
+"draamaõpetaja (huvikoolid ja eratunnid)",
+"2355"
+],
+[
+"dramaturg",
+"2641"
+],
+[
+"dresseerija",
+"2659"
+],
+[
+"droonijuht",
+"3153"
+],
+[
+"droonipiloot",
+"3153"
+],
+[
+"džoki",
+"3421"
+],
+[
+"e-poe juht",
+"1420"
+],
+[
+"e-poe konsultant",
+"5244"
+],
+[
+"e-poe müüja",
+"5244"
+],
+[
+"e-poe müüja-konsultant",
+"5244"
+],
+[
+"e-õppe spetsialist",
+"2359"
+],
+[
+"eakate hooldekodu juht",
+"1343"
+],
+[
+"eakate hoolekande peaspetsialist",
+"2635"
+],
+[
+"eakate küla koordinaator",
+"1343"
+],
+[
+"eelarve peaspetsialist",
+"2411"
+],
+[
+"eelarve tippspetsialist",
+"2411"
+],
+[
+"eelarvedirektor",
+"1211"
+],
+[
+"eelarvestaja",
+"3313"
+],
+[
+"eesti( pärimusmeditsiini) loodusterapeut",
+"2230"
+],
+[
+"eestkostespetsialist",
+"3412"
+],
+[
+"ehete koostaja",
+"8219"
+],
+[
+"ehhokardiograafia tehnik",
+"3211"
+],
+[
+"ehitisregistri spetsialist",
+"3411"
+],
+[
+"ehitus- ja remonditööline",
+"7111"
+],
+[
+"ehitusabitööline (hooned)",
+"9313"
+],
+[
+"ehitusarhitekt",
+"2161"
+],
+[
+"ehituse abitööline",
+"9312"
+],
+[
+"ehituse eelarvestaja",
+"3112"
+],
+[
+"ehituse elektrik-energeetik",
+"7411"
+],
+[
+"ehituse kuluarvestuse tehnik",
+"3119"
+],
+[
+"ehituse projektijuht",
+"1323"
+],
+[
+"ehituse töödejuhataja",
+"3123"
+],
+[
+"ehituselektrik",
+"7411"
+],
+[
+"ehitusettevõtja",
+"1323"
+],
+[
+"ehitusettevõtte juht",
+"1323"
+],
+[
+"ehitusfirma direktor",
+"1323"
+],
+[
+"ehitusgeoloogia tehnik",
+"3112"
+],
+[
+"ehitusinsener",
+"2142"
+],
+[
+"ehitusinspektor",
+"3112"
+],
+[
+"ehitusjoonestaja",
+"3118"
+],
+[
+"ehitusjuht",
+"1323"
+],
+[
+"ehitusjärelevalvaja",
+"3112"
+],
+[
+"ehitusjärelevalve spetsialist",
+"3112"
+],
+[
+"ehituskonstruktsioonitehnik",
+"3112"
+],
+[
+"ehituskonsultant",
+"3112"
+],
+[
+"ehituskoristustööline (hooned)",
+"9313"
+],
+[
+"ehituslihttööline (hooned)",
+"9313"
+],
+[
+"ehituslihttööline (rajatised)",
+"9312"
+],
+[
+"ehitusliku projekteerimise ettevõtte juht",
+"1349"
+],
+[
+"ehitusliku projekteerimise osakonna juhataja",
+"1349"
+],
+[
+"ehituslube väljastav ametnik",
+"3354"
+],
+[
+"ehitusmaaler",
+"7131"
+],
+[
+"ehitusmasinate mehaanik",
+"7233"
+],
+[
+"ehitusmaterjalide tehnoloog",
+"2142"
+],
+[
+"ehitusmeister",
+"7111"
+],
+[
+"ehitusnõunik",
+"2142"
+],
+[
+"ehitusosakonna juhataja",
+"1323"
+],
+[
+"ehitusplatsi koordinaator",
+"3123"
+],
+[
+"ehitusplokkide laduja",
+"7112"
+],
+[
+"ehitusprojekteerija",
+"3112"
+],
+[
+"ehituspuusepp",
+"7115"
+],
+[
+"ehitustehnik",
+"3112"
+],
+[
+"ehitustehnoloog",
+"2142"
+],
+[
+"ehtedisainer",
+"2163"
+],
+[
+"eksamijuht",
+"2351"
+],
+[
+"ekskavaatorijuht",
+"8342"
+],
+[
+"ekskursioonijuht",
+"5113"
+],
+[
+"ekspordijuht",
+"1324"
+],
+[
+"elamumajanduse ja hoonehalduse spetsialist",
+"3334"
+],
+[
+"elamumajanduse peaspetsialist",
+"3334"
+],
+[
+"elektri jaotusvõrgu tehnik",
+"3113"
+],
+[
+"elektriarvestite hoolduselektrik",
+"7412"
+],
+[
+"elektrienergia tootmise insener",
+"2151"
+],
+[
+"elektrigeneraatorite paigaldaja",
+"7412"
+],
+[
+"elektriinsener",
+"2151"
+],
+[
+"elektrijaama operaator",
+"3131"
+],
+[
+"elektrijuhtmete paigaldaja",
+"7413"
+],
+[
+"elektrikaablite ühendaja",
+"7413"
+],
+[
+"elektrikäidu juht",
+"3113"
+],
+[
+"elektrimontöör",
+"7411"
+],
+[
+"elektriravi spetsialist",
+"3255"
+],
+[
+"elektriseadmete hoolduselektrik",
+"7412"
+],
+[
+"elektriseadmete koostaja",
+"8212"
+],
+[
+"elektriseadmete laborant",
+"3113"
+],
+[
+"elektrisüsteemi operaator",
+"3131"
+],
+[
+"elektroenergeetik",
+"3113"
+],
+[
+"elektromehaanik",
+"7412"
+],
+[
+"elektromehaanikainsener",
+"2151"
+],
+[
+"elektromehaanikaseadmete koostaja",
+"8212"
+],
+[
+"elektronkirjastamise operaator",
+"7321"
+],
+[
+"elektroonik",
+"3114"
+],
+[
+"elektroonikainsener",
+"2152"
+],
+[
+"elektroonikamehaanik",
+"7421"
+],
+[
+"elektroonikaseadmete hooldaja",
+"7421"
+],
+[
+"elektroonikaseadmete koostaja",
+"8212"
+],
+[
+"elektroonikaseadmete mehaanik",
+"7421"
+],
+[
+"elektroonikatehnik",
+"3114"
+],
+[
+"elektroonilise trükiettevalmistuse tehnik",
+"7321"
+],
+[
+"elektrotehnik",
+"3113"
+],
+[
+"elektrotehnik-mehaanik",
+"3113"
+],
+[
+"elukestva õppe juht",
+"2424"
+],
+[
+"elukestva õppe keskuse juhataja",
+"2424"
+],
+[
+"eluruumide halduse spetsialist",
+"3334"
+],
+[
+"eluslinnu riputaja",
+"7511"
+],
+[
+"emailija (ehtekunst)",
+"7313"
+],
+[
+"endodont",
+"2261"
+],
+[
+"endokrinoloog",
+"2212"
+],
+[
+"endokrinoloogia resident",
+"2212"
+],
+[
+"endoskopist",
+"2212"
+],
+[
+"energeetika töödejuhataja",
+"3122"
+],
+[
+"energeetikaettevõtte juht",
+"1321"
+],
+[
+"energeetikaosakonna juhataja",
+"1321"
+],
+[
+"energiaaudiitor",
+"3112"
+],
+[
+"energiakasutuse modelleerija",
+"3112"
+],
+[
+"energiakaupleja",
+"3311"
+],
+[
+"energiamärgise väljastaja",
+"3112"
+],
+[
+"energiatõhususe spetsialist",
+"3112"
+],
+[
+"ennistuskunstnik",
+"2651"
+],
+[
+"ennustaja",
+"5161"
+],
+[
+"eradetektiiv",
+"3411"
+],
+[
+"erakonna esimees",
+"1114"
+],
+[
+"erakonna peasekretär",
+"1114"
+],
+[
+"erakorralise abi tippspetsialist",
+"2240"
+],
+[
+"erakorralise meditsiini arst",
+"2212"
+],
+[
+"erakorralise meditsiini resident",
+"2212"
+],
+[
+"erakorralise meditsiini tehnik",
+"3258"
+],
+[
+"erakorralise meditsiini vastutav õde",
+"2221"
+],
+[
+"erakorralise meditsiini õde",
+"2221"
+],
+[
+"eralaenuhaldur",
+"3312"
+],
+[
+"erialade juht",
+"2351"
+],
+[
+"erialainstruktor",
+"2310"
+],
+[
+"erialajuht",
+"2351"
+],
+[
+"erialaosakonna juhataja",
+"1345"
+],
+[
+"erialaosakonna juhataja asetäitja",
+"1345"
+],
+[
+"erialaosakonna koordinaator",
+"3343"
+],
+[
+"erialase spetsialiseerumiseta arst",
+"2211"
+],
+[
+"erialaõpetaja",
+"2320"
+],
+[
+"eriarst (sisehaigused)",
+"2212"
+],
+[
+"eriarst-resident",
+"2212"
+],
+[
+"eriefektide tehnik",
+"3435"
+],
+[
+"erikorrespondent",
+"2642"
+],
+[
+"eripedagoog",
+"2352"
+],
+[
+"eritööde puhastusteenindaja",
+"8189"
+],
+[
+"esg spetsialist",
+"2422"
+],
+[
+"esikopaga laaduri juht",
+"8342"
+],
+[
+"esimene tüürimees",
+"3152"
+],
+[
+"esitlusmüüja",
+"5243"
+],
+[
+"esmatasandi erakorralise abi tippspetsialist",
+"2240"
+],
+[
+"esseist",
+"2641"
+],
+[
+"etenduse juht",
+"3435"
+],
+[
+"etiketikleepija",
+"9321"
+],
+[
+"etnoloog",
+"2632"
+],
+[
+"ettekandja",
+"5131"
+],
+[
+"ettevõtluskeskuse juhataja",
+"2431"
+],
+[
+"ettevõtlusspetsialist",
+"2431"
+],
+[
+"ettevõtte planeerimisjuht",
+"1213"
+],
+[
+"farmaatsiatoodete valmistamise operaator",
+"8131"
+],
+[
+"farmakoloog",
+"2131"
+],
+[
+"farmakoloogiatehnik",
+"3141"
+],
+[
+"farmatseudiabi",
+"5329"
+],
+[
+"farmatseut",
+"3213"
+],
+[
+"farmatseut-tehnik",
+"3213"
+],
+[
+"farmi lihttööline",
+"9212"
+],
+[
+"farmijuhataja",
+"1311"
+],
+[
+"farmijuhataja",
+"6121"
+],
+[
+"fassaadikrohvija",
+"7123"
+],
+[
+"fassaadipuhastaja",
+"7133"
+],
+[
+"feldmarssal",
+"0110"
+],
+[
+"filiaali juhataja (haridus- ja koolitusvaldkond)",
+"1345"
+],
+[
+"filmi monteerija",
+"2654"
+],
+[
+"filmi tehniline konsultant",
+"3435"
+],
+[
+"filmidekoratsioonide maalija",
+"7131"
+],
+[
+"filmidirektor",
+"2654"
+],
+[
+"filmikriitik",
+"2642"
+],
+[
+"filmilt fotode trükkija",
+"8132"
+],
+[
+"filmioperaator",
+"3521"
+],
+[
+"filmioperaatori assistent",
+"3521"
+],
+[
+"filmiprodutsent",
+"2654"
+],
+[
+"filmitoimetaja",
+"2654"
+],
+[
+"filoloog",
+"2643"
+],
+[
+"filosoof",
+"2633"
+],
+[
+"finantsametnik",
+"4312"
+],
+[
+"finantsanalüütik",
+"2413"
+],
+[
+"finantsarvestuse juht",
+"2411"
+],
+[
+"finantsarvestuse spetsialist",
+"3313"
+],
+[
+"finantsdirektor",
+"1211"
+],
+[
+"finantshaldur",
+"2411"
+],
+[
+"finantsjuhi abi, finantsjuhi assistent",
+"3313"
+],
+[
+"finantsjuht",
+"1211"
+],
+[
+"finantskontroller",
+"2411"
+],
+[
+"finantsnõunik",
+"2412"
+],
+[
+"finantsnõustaja",
+"2412"
+],
+[
+"finantsosakonna juhataja",
+"1211"
+],
+[
+"finantsplaneerija",
+"2412"
+],
+[
+"finantsspetsialist",
+"3313"
+],
+[
+"finantsteenuseid osutava asutuse (sh panga) osakonna või filiaali juht",
+"1346"
+],
+[
+"finantsteenuseid osutava asutuse filiaali juht",
+"1346"
+],
+[
+"finantstöötaja",
+"4311"
+],
+[
+"fleksotrükimasina operaator",
+"7322"
+],
+[
+"florist",
+"7549"
+],
+[
+"floteerija",
+"8112"
+],
+[
+"folklorist",
+"2632"
+],
+[
+"foniaater",
+"2212"
+],
+[
+"fooliumtrükimasina operaator",
+"7323"
+],
+[
+"forvarderijuht",
+"8341"
+],
+[
+"forvarderioperaator",
+"8341"
+],
+[
+"fotoajakirjanik",
+"3431"
+],
+[
+"fotode ilmutusmasina operaator",
+"8132"
+],
+[
+"fotode suurendaja",
+"8132"
+],
+[
+"fotode suurendusmasina operaator",
+"8132"
+],
+[
+"fotode trükkija",
+"8132"
+],
+[
+"fotofilmi töötlusmasina operaator",
+"8132"
+],
+[
+"fotograaf",
+"3431"
+],
+[
+"fotograafia osakonna meister",
+"3431"
+],
+[
+"fotograafiaseadmete parandaja",
+"7311"
+],
+[
+"fotograafiaseadmete valmistaja",
+"7311"
+],
+[
+"fotograafiatoodete töötleja",
+"8132"
+],
+[
+"fotograveerija",
+"7321"
+],
+[
+"fotokorrespondent",
+"3431"
+],
+[
+"fotolitograaf",
+"7321"
+],
+[
+"fotosuurendusmasina operaator",
+"8132"
+],
+[
+"freesijuht",
+"8342"
+],
+[
+"ftisiaater",
+"2212"
+],
+[
+"fumigaator",
+"7544"
+],
+[
+"fumigeerija",
+"7544"
+],
+[
+"funktsionaaldiagnostika (vanem)arst",
+"2212"
+],
+[
+"füsiaater",
+"2212"
+],
+[
+"füsiaatria ja taastusravi resident",
+"2212"
+],
+[
+"füsioteraapia osakonna juht",
+"1342"
+],
+[
+"füsioteraapiatehnik",
+"3255"
+],
+[
+"füsioterapeut",
+"2264"
+],
+[
+"füsioterapeut (meditsiinilise kõrgema eriharidusega)",
+"2264"
+],
+[
+"füsioterapeut (tü kehalise kasvatuse baas)",
+"3255"
+],
+[
+"fütoteraapia spetsialist",
+"3230"
+],
+[
+"füüsik",
+"2111"
+],
+[
+"füüsikatehnik",
+"3111"
+],
+[
+"gaasiseadmete monteerija",
+"7126"
+],
+[
+"gaasitehase operaator",
+"3134"
+],
+[
+"gaasiturbiinitehnik",
+"3115"
+],
+[
+"galeriitehnik",
+"3433"
+],
+[
+"galerist",
+"2621"
+],
+[
+"galvaanimisoperaator",
+"8122"
+],
+[
+"garaaži tehnik-mehaanik",
+"3115"
+],
+[
+"garaažimehaanik",
+"7231"
+],
+[
+"garderoobihoidja",
+"9629"
+],
+[
+"garderoobitöötaja",
+"9629"
+],
+[
+"gastroenteroloog",
+"2212"
+],
+[
+"gastroenteroloogia resident",
+"2212"
+],
+[
+"genealoog",
+"2633"
+],
+[
+"generaatorijaama operaator",
+"3131"
+],
+[
+"geodeesia ettevõtte juht",
+"1349"
+],
+[
+"geodeesia osakonna juhataja",
+"1349"
+],
+[
+"geodeet",
+"2165"
+],
+[
+"geofüüsik",
+"2114"
+],
+[
+"geofüüsik-okeanograaf",
+"2114"
+],
+[
+"geograaf",
+"2632"
+],
+[
+"geoinformaatik (gis)",
+"2165"
+],
+[
+"geoinformaatika ettevõtte juht",
+"1349"
+],
+[
+"geoinformaatika osakonna juhataja",
+"1349"
+],
+[
+"geoinfospetsialist",
+"3112"
+],
+[
+"geoloog",
+"2114"
+],
+[
+"geoloog-okeanograaf",
+"2114"
+],
+[
+"geoloogiainsener",
+"2114"
+],
+[
+"geoloogiatehnik",
+"3111"
+],
+[
+"geomaatika büroo juhataja",
+"1349"
+],
+[
+"geomaatika ettevõtte juht",
+"1349"
+],
+[
+"geomaatika osakonna juhataja",
+"1349"
+],
+[
+"geotehnikainsener",
+"2142"
+],
+[
+"geriaater",
+"2212"
+],
+[
+"geriaatriaõde",
+"2221"
+],
+[
+"giid",
+"5113"
+],
+[
+"giid-reisisaatja",
+"5113"
+],
+[
+"golfimängija",
+"3421"
+],
+[
+"graafik",
+"2651"
+],
+[
+"graafikadisainer",
+"2166"
+],
+[
+"graafiline disainer",
+"2166"
+],
+[
+"grafiti eemaldaja",
+"9129"
+],
+[
+"grafitieemaldaja",
+"9129"
+],
+[
+"graniidilõikaja",
+"7113"
+],
+[
+"graveerimis-söövituskunstnik",
+"2651"
+],
+[
+"graveerimismasina operaator",
+"7316"
+],
+[
+"grimeerija",
+"5142"
+],
+[
+"groomer",
+"5164"
+],
+[
+"grupijuhendaja",
+"2359"
+],
+[
+"gümnaasiumi vanema astme õpetaja",
+"2330"
+],
+[
+"günekoloog",
+"2212"
+],
+[
+"haagisejuht",
+"8332"
+],
+[
+"haakeriistade koostaja",
+"8211"
+],
+[
+"habemeajaja",
+"5141"
+],
+[
+"haigla apteeker",
+"2262"
+],
+[
+"haigla assistent",
+"3256"
+],
+[
+"haigla vastuvõtuametnik",
+"4229"
+],
+[
+"haigla vastuvõtutöötaja",
+"4229"
+],
+[
+"haiglaapteeker farmatseudi kutsega",
+"2262"
+],
+[
+"haiglaapteeker proviisori kutsega",
+"2262"
+],
+[
+"haiglaosakonna sekretär",
+"3344"
+],
+[
+"haiglaõpetaja",
+"2352"
+],
+[
+"haiguste kodeerija",
+"3252"
+],
+[
+"haigusteregistri tehnik",
+"3252"
+],
+[
+"haldus- ja turvaosakonna juhataja",
+"1219"
+],
+[
+"haldusdirektor",
+"1219"
+],
+[
+"halduse abitööline",
+"9622"
+],
+[
+"haldusjuht",
+"1219"
+],
+[
+"haldusjurist",
+"2611"
+],
+[
+"halduskohtu kohtunik",
+"2612"
+],
+[
+"haldusosakonna juhataja",
+"1219"
+],
+[
+"haldusosakonna juht",
+"1219"
+],
+[
+"haldusprorektor",
+"1219"
+],
+[
+"haldusspetsialist",
+"5151"
+],
+[
+"haldusteenindaja",
+"9622"
+],
+[
+"haldusteenistuse juht",
+"1219"
+],
+[
+"haldusteenuse koordinaator",
+"5151"
+],
+[
+"haldustöötaja",
+"9622"
+],
+[
+"haljastusarhitekt",
+"2162"
+],
+[
+"haljastuse ja heakorraspetsialist",
+"3359"
+],
+[
+"haljastuse lihttööline",
+"9214"
+],
+[
+"haljastuse peaspetsialist",
+"2422"
+],
+[
+"haljastuse spetsialist",
+"3359"
+],
+[
+"haljastustööline",
+"9214"
+],
+[
+"hambaarst",
+"2261"
+],
+[
+"hambaarsti abiline",
+"5329"
+],
+[
+"hambaarsti assistent",
+"3251"
+],
+[
+"hambaarsti eriala praktikant (üliõpilane)",
+"3256"
+],
+[
+"hambaarstiteaduse resident",
+"2261"
+],
+[
+"hambakirurg",
+"2261"
+],
+[
+"hambakliiniku administraator",
+"4226"
+],
+[
+"hambaproteeside tehnik",
+"3214"
+],
+[
+"hambaproteeside valmistaja",
+"3214"
+],
+[
+"hambaravi abitöötaja",
+"5329"
+],
+[
+"hambaravi assistent",
+"3251"
+],
+[
+"hambaravi osakonna juht",
+"1342"
+],
+[
+"hambaravi vanemõde",
+"3251"
+],
+[
+"hambaraviasutuse sekretär",
+"3344"
+],
+[
+"hambaraviõde",
+"3251"
+],
+[
+"hambatehnik",
+"3214"
+],
+[
+"hamburgerivalmistaja",
+"9411"
+],
+[
+"hanekasvataja",
+"6122"
+],
+[
+"hankeametnik",
+"3323"
+],
+[
+"hankejuht",
+"1324"
+],
+[
+"hankespetsialist",
+"3323"
+],
+[
+"hariduse peaspetsialist",
+"2351"
+],
+[
+"hariduse projektijuht",
+"2359"
+],
+[
+"hariduse tugitalituse tippspetsialist",
+"2359"
+],
+[
+"hariduskuraator",
+"2359"
+],
+[
+"hariduslike erivajadustega õpilaste õppe koordinaator",
+"2359"
+],
+[
+"haridusnõunik",
+"2351"
+],
+[
+"haridusprogrammide kuraator",
+"2359"
+],
+[
+"haridusprojekti koordinaator",
+"2359"
+],
+[
+"haridustehnoloog",
+"2351"
+],
+[
+"haridustehnoloog",
+"2359"
+],
+[
+"harjameister",
+"7317"
+],
+[
+"harvesterioperaator",
+"8341"
+],
+[
+"hauakaevaja",
+"9312"
+],
+[
+"heakorra ja haljastuse korraldaja",
+"2422"
+],
+[
+"heakorratöötaja",
+"9613"
+],
+[
+"heakorratöötaja õpilasmalevas",
+"9629"
+],
+[
+"heaolukeskuse juht",
+"1439"
+],
+[
+"heegeldaja",
+"7318"
+],
+[
+"heitveepuhastusjaama operaator",
+"3132"
+],
+[
+"heitveetöötluse insener",
+"2143"
+],
+[
+"heitveetöötluse operaator",
+"3132"
+],
+[
+"heliisoleerija",
+"7124"
+],
+[
+"helikopterimehaanik",
+"7232"
+],
+[
+"helikujundaja",
+"3521"
+],
+[
+"helikujundaja assistent",
+"3521"
+],
+[
+"helilooja",
+"2652"
+],
+[
+"helioperaator",
+"3521"
+],
+[
+"helioperaatori assistent",
+"3521"
+],
+[
+"helirežissöör",
+"3521"
+],
+[
+"helirežissööri assistent",
+"3521"
+],
+[
+"helitehnik",
+"3521"
+],
+[
+"helitoimetaja",
+"3521"
+],
+[
+"hematoloog",
+"2212"
+],
+[
+"hematoloogia resident",
+"2212"
+],
+[
+"herbaariumitehnik",
+"3141"
+],
+[
+"hev koordinaator",
+"2359"
+],
+[
+"hiina loodusravi spetsialist",
+"3230"
+],
+[
+"hiina loodusterapeut",
+"2230"
+],
+[
+"hindaja",
+"3315"
+],
+[
+"hinduismi preester",
+"2636"
+],
+[
+"hingamiselundite ravi tehnik",
+"3259"
+],
+[
+"hingamisterapeut",
+"3230"
+],
+[
+"hingeabi nõustaja",
+"2634"
+],
+[
+"hinnainspektor",
+"3359"
+],
+[
+"hirudoteraapia spetsialist",
+"3230"
+],
+[
+"hiv nõustaja",
+"3259"
+],
+[
+"hobusekasvataja",
+"6121"
+],
+[
+"hobuserautaja",
+"7221"
+],
+[
+"hobusetaltsutaja",
+"5164"
+],
+[
+"hobusetreenija",
+"5164"
+],
+[
+"hobuveoki juht",
+"9332"
+],
+[
+"hokimängija",
+"3421"
+],
+[
+"holistiline terapeut",
+"2230"
+],
+[
+"hommikusöögiteenindaja",
+"5131"
+],
+[
+"homöopaat",
+"2230"
+],
+[
+"hooldaja (hoolekandeasutuses)",
+"5321"
+],
+[
+"hooldaja (kliinikus, haiglas, hooldekodus)",
+"5321"
+],
+[
+"hooldaja (kodus)",
+"5322"
+],
+[
+"hooldaja (tervishoiuasutuses)",
+"5321"
+],
+[
+"hooldaja hoolekandeasutuses",
+"5321"
+],
+[
+"hooldaja tervishoiuasutuses",
+"5321"
+],
+[
+"hooldekodu juhataja",
+"1343"
+],
+[
+"hooldekodu juht",
+"1343"
+],
+[
+"hooldekodu osakonnajuhataja",
+"1343"
+],
+[
+"hooldusasutuse järelevaataja",
+"3412"
+],
+[
+"hoolduselektrik",
+"7411"
+],
+[
+"hooldustööline",
+"9622"
+],
+[
+"hooldustöötaja abi",
+"5321"
+],
+[
+"hooldusõde (hoolekandeasutuses)",
+"5321"
+],
+[
+"hooldusõde (kodus)",
+"5322"
+],
+[
+"hooldusõde (tervishoiuasutuses)",
+"5321"
+],
+[
+"hoolekande abitöötaja",
+"3412"
+],
+[
+"hoolekandekeskuse juhataja",
+"1344"
+],
+[
+"hoolekandekeskuse juht",
+"1344"
+],
+[
+"hoolekandespetsialist",
+"3412"
+],
+[
+"hoonearhitekt",
+"2161"
+],
+[
+"hoonehooldustööline",
+"9313"
+],
+[
+"hoonelammutamise lihttööline",
+"9313"
+],
+[
+"hoonelammutuse lihttööline",
+"9313"
+],
+[
+"hoonete ehituse töödejuhataja",
+"3123"
+],
+[
+"hoonete ehitusinsener",
+"2142"
+],
+[
+"hoonete ehitusjuhid",
+"1323"
+],
+[
+"hoonete remondielektrik",
+"7411"
+],
+[
+"hostelijuht",
+"1411"
+],
+[
+"hotelli administraator",
+"4224"
+],
+[
+"hotelli jooksupoiss",
+"9621"
+],
+[
+"hotelli koristaja",
+"9112"
+],
+[
+"hotelli toateenija",
+"9112"
+],
+[
+"hotelli vastuvõtulaua teenindaja",
+"4224"
+],
+[
+"hotellijuht",
+"1411"
+],
+[
+"hotelliteenindaja",
+"4224"
+],
+[
+"hulgikaubanduse juht",
+"1420"
+],
+[
+"hulgimüügi juht",
+"1420"
+],
+[
+"huvijuht",
+"2359"
+],
+[
+"huvikooli direktor",
+"1345"
+],
+[
+"huvitegevuse koordinaator",
+"2359"
+],
+[
+"häirejuhtimiskeskuse operaator",
+"5414"
+],
+[
+"hääleseadja",
+"2354"
+],
+[
+"häältelugemiskomisjoni liige",
+"4419"
+],
+[
+"hõbesepp",
+"7313"
+],
+[
+"hõljutamisseadme operaator (maavarade töötlemine)",
+"8112"
+],
+[
+"hüdroelektrijaama operaator",
+"3131"
+],
+[
+"hüdrogeoloog",
+"2114"
+],
+[
+"hüdrograaf",
+"2165"
+],
+[
+"hüdrometeoroloog",
+"2112"
+],
+[
+"hüdrosõlme tehnik-mehaanik",
+"3115"
+],
+[
+"hüdrotehnikainsener",
+"2142"
+],
+[
+"hügieeniõde",
+"2221"
+],
+[
+"hülgekütt",
+"6224"
+],
+[
+"hüpnotisöör",
+"2659"
+],
+[
+"hüpoteegiametnik",
+"3312"
+],
+[
+"hüpoteegihaldur",
+"3312"
+],
+[
+"iguumen",
+"2636"
+],
+[
+"iguumenja",
+"2636"
+],
+[
+"ihukaitsja",
+"5414"
+],
+[
+"ikt ettevõtte juht",
+"1330"
+],
+[
+"ikt hooldustehnik",
+"7422"
+],
+[
+"ikt kasutajakogemuse disainer",
+"2513"
+],
+[
+"ikt müügispetsialist",
+"2434"
+],
+[
+"ikt peakasutaja",
+"2519"
+],
+[
+"ikt projektijuht",
+"2511"
+],
+[
+"ikt tootejuht",
+"2511"
+],
+[
+"ikt tooteomanik",
+"2511"
+],
+[
+"ikt turvalahenduste haldur",
+"2529"
+],
+[
+"ikt üksuse juht",
+"1330"
+],
+[
+"ikt-juht",
+"2522"
+],
+[
+"ikt-seadmete hooldaja",
+"7422"
+],
+[
+"ikt-seadmete paigaldaja",
+"7422"
+],
+[
+"ikt-seadmete remonditööline",
+"7422"
+],
+[
+"illusionist",
+"2659"
+],
+[
+"illustraator",
+"2166"
+],
+[
+"illustreerija",
+"2166"
+],
+[
+"ilmateadustaja",
+"2656"
+],
+[
+"ilmikjutlustaja",
+"3413"
+],
+[
+"ilukirurg",
+"2212"
+],
+[
+"ilusalongi administraator",
+"4226"
+],
+[
+"iluteeninduse õpetaja",
+"2320"
+],
+[
+"iluteenindusettevõtte juht",
+"1439"
+],
+[
+"iluteenindusosakonna juhataja",
+"1439"
+],
+[
+"imaam",
+"2636"
+],
+[
+"imiteerija",
+"2659"
+],
+[
+"immigratsiooniametnik",
+"3351"
+],
+[
+"infektsionist",
+"2212"
+],
+[
+"infektsioonhaiguste arst",
+"2212"
+],
+[
+"infektsioonhaiguste resident",
+"2212"
+],
+[
+"infektsioonikontrolli arst",
+"2212"
+],
+[
+"infektsioonikontrolliõde",
+"2221"
+],
+[
+"info- ja kommunikatsioonitehnoloogia arendusjuht",
+"1330"
+],
+[
+"info- ja kommunikatsioonitehnoloogia arendusjuht (juhatab alluvaid)",
+"1330"
+],
+[
+"infojuht",
+"1330"
+],
+[
+"infojuht (juhatab alluvaid)",
+"1330"
+],
+[
+"infopeaspetsialist",
+"2432"
+],
+[
+"infopunkti ametnik",
+"4225"
+],
+[
+"infopunkti klienditeenindaja",
+"4225"
+],
+[
+"informist",
+"4225"
+],
+[
+"infosekretär",
+"4225"
+],
+[
+"infospetsialist",
+"4225"
+],
+[
+"infosüsteemide analüütik",
+"2511"
+],
+[
+"infosüsteemide direktor",
+"1330"
+],
+[
+"infotehnoloog",
+"2522"
+],
+[
+"infotehnoloogiajuht",
+"1330"
+],
+[
+"infotehnoloogiajuht (juhatab alluvaid)",
+"1330"
+],
+[
+"infotelefoni operaator",
+"4222"
+],
+[
+"infoturbe analüütik",
+"2529"
+],
+[
+"infoturbeekspert",
+"2529"
+],
+[
+"infoturbejuht",
+"2529"
+],
+[
+"infoturbespetsialist",
+"2529"
+],
+[
+"inimõigusteorganisatsiooni peasekretär",
+"1114"
+],
+[
+"inkassaator",
+"4214"
+],
+[
+"inkassotöötaja",
+"4214"
+],
+[
+"inkubaatorioperaator",
+"6122"
+],
+[
+"innovatsioonijuht",
+"1223"
+],
+[
+"insener-tehnoloog",
+"2141"
+],
+[
+"inspitsient",
+"3435"
+],
+[
+"installatsioonitööde elektrik",
+"7411"
+],
+[
+"instituudi juhataja (haridus- ja koolitusvaldkond)",
+"1345"
+],
+[
+"instrumentaalmuusik",
+"2652"
+],
+[
+"intensiivkeelekursuse õpetaja",
+"2353"
+],
+[
+"intensiivraviarst",
+"2212"
+],
+[
+"intensiivraviõde",
+"2221"
+],
+[
+"intensiivõde",
+"2221"
+],
+[
+"interaktiivse meedia tekstide kirjutaja",
+"2641"
+],
+[
+"interneti arendaja",
+"2513"
+],
+[
+"internetimüüja",
+"5244"
+],
+[
+"investeerimisanalüütik",
+"2413"
+],
+[
+"investeerimiskonsultant",
+"2412"
+],
+[
+"investeerimisnõustaja",
+"2412"
+],
+[
+"isiklik abistaja (kodus)",
+"5322"
+],
+[
+"isiklik saatja",
+"5169"
+],
+[
+"isikuhooldaja (kodus)",
+"5322"
+],
+[
+"isikutuvastaja",
+"4225"
+],
+[
+"isoleerija",
+"7124"
+],
+[
+"istanduse juht",
+"1311"
+],
+[
+"istelifti operaator",
+"8343"
+],
+[
+"istikukasvataja",
+"6113"
+],
+[
+"it juht",
+"1330"
+],
+[
+"it kasutajatoe spetsialist",
+"3512"
+],
+[
+"it süsteemiadministraator",
+"2522"
+],
+[
+"it võrguspetsialist",
+"3513"
+],
+[
+"it-administraator",
+"3513"
+],
+[
+"it-hooldusinsener",
+"3512"
+],
+[
+"it-juht",
+"2522"
+],
+[
+"it-koordinaator",
+"2522"
+],
+[
+"it-osakonna juhataja",
+"1330"
+],
+[
+"it-spetsialist",
+"2522"
+],
+[
+"it-tugiisik",
+"3512"
+],
+[
+"jaamadispetšer",
+"4323"
+],
+[
+"jaamakorraldaja",
+"4323"
+],
+[
+"jaamaülem",
+"1324"
+],
+[
+"jaanalinnukasvataja",
+"6129"
+],
+[
+"jaemüügi juht",
+"1420"
+],
+[
+"jaemüügi juht (juhatab alluvaid)",
+"1420"
+],
+[
+"jahikapten",
+"3152"
+],
+[
+"jahimees",
+"6224"
+],
+[
+"jahinduse lihttööline",
+"9216"
+],
+[
+"jahindusnõunik",
+"2132"
+],
+[
+"jahutus- ja külmutusseadmete tehnik",
+"3115"
+],
+[
+"jahutustorni puhastaja",
+"9129"
+],
+[
+"jalahooldusspetsialist",
+"3259"
+],
+[
+"jalatsite masinliimija",
+"8156"
+],
+[
+"jalatsite masinõmbleja",
+"8153"
+],
+[
+"jalatsitootmismasina operaator",
+"8156"
+],
+[
+"jalatsivalmistaja",
+"7536"
+],
+[
+"jalgpallur",
+"3421"
+],
+[
+"jalgrataste koostaja",
+"8219"
+],
+[
+"jalgrattakuller",
+"9331"
+],
+[
+"jalgrattamehaanik",
+"7234"
+],
+[
+"jalgrattaparandaja",
+"7234"
+],
+[
+"jalgrattur",
+"3421"
+],
+[
+"jaoskonnakomisjoni liige",
+"4419"
+],
+[
+"jaotusvõrgu elektrik",
+"7412"
+],
+[
+"jaotusvõrgu operaator",
+"3131"
+],
+[
+"jooga juhendaja",
+"3230"
+],
+[
+"joogatreener",
+"3422"
+],
+[
+"jookide degusteerija",
+"7515"
+],
+[
+"jooksupoiss",
+"9510"
+],
+[
+"joonestaja",
+"3118"
+],
+[
+"joonisfilmi tegija",
+"2651"
+],
+[
+"jootja",
+"7212"
+],
+[
+"judokas",
+"3421"
+],
+[
+"juhataja",
+"1120"
+],
+[
+"juhatuse esimees",
+"1120"
+],
+[
+"juhi assistent",
+"3343"
+],
+[
+"juhiabi",
+"3343"
+],
+[
+"juhtimiskilbi operaator (tselluloos ja paber)",
+"3139"
+],
+[
+"juhtimiskonsultant",
+"2421"
+],
+[
+"juhtiv laboriarst",
+"1342"
+],
+[
+"juhtiv riigiprokurör",
+"1112"
+],
+[
+"juhtiv vanemlaborant",
+"1342"
+],
+[
+"juhtivraamatupidaja",
+"2411"
+],
+[
+"juhtivõpetaja",
+"2351"
+],
+[
+"juhtme- ja kaablitöötlemismasina operaator",
+"8189"
+],
+[
+"juhtõpetaja (kutseõpe)",
+"2351"
+],
+[
+"julgeolekuanalüütik",
+"2422"
+],
+[
+"julgeolekukonsultant",
+"2422"
+],
+[
+"julgestaja üritustel",
+"9629"
+],
+[
+"jumestaja",
+"5142"
+],
+[
+"jumestuskunstnik",
+"5142"
+],
+[
+"juriidiline nõustaja",
+"2619"
+],
+[
+"juriidilise osakonna juhtaja",
+"1349"
+],
+[
+"juriskonsult",
+"2619"
+],
+[
+"jurist",
+"2619"
+],
+[
+"juristiabi",
+"3411"
+],
+[
+"jutusaate juht",
+"2656"
+],
+[
+"juuksehoolduse spetsialist",
+"5141"
+],
+[
+"juuksepikenduste paigaldaja",
+"5141"
+],
+[
+"juuksur",
+"5141"
+],
+[
+"juuksur-koolitaja",
+"5141"
+],
+[
+"juurdelõikaja",
+"7532"
+],
+[
+"juurdelõikusmasina operaator",
+"8159"
+],
+[
+"juustumeister",
+"7513"
+],
+[
+"juveliir",
+"7313"
+],
+[
+"järelevalveametnik",
+"2635"
+],
+[
+"järelevalvespetsialist-menetleja",
+"3411"
+],
+[
+"järeltöötluse töödejuhataja",
+"3122"
+],
+[
+"järjepidaja",
+"3435"
+],
+[
+"jätkusuutlikkuse spetsialist",
+"2422"
+],
+[
+"jääger",
+"6224"
+],
+[
+"jäätisevalmistaja",
+"7513"
+],
+[
+"jäätmejaama operaator",
+"4321"
+],
+[
+"jäätmekoguja",
+"9611"
+],
+[
+"jäätmekäitlusettevõtte juht",
+"1321"
+],
+[
+"jäätmekäitlusettevõtte osakonnajuhataja",
+"1321"
+],
+[
+"jäätmepõletustehase operaator",
+"3132"
+],
+[
+"jõusaali treener",
+"3422"
+],
+[
+"kaablimontöör",
+"7413"
+],
+[
+"kaalu- ja mõõduinspektor",
+"3359"
+],
+[
+"kaaluja",
+"4321"
+],
+[
+"kaasprofessor",
+"2310"
+],
+[
+"kaevanduse direktor",
+"1322"
+],
+[
+"kaevanduse direktori asetäitja",
+"3121"
+],
+[
+"kaevanduse juht",
+"1322"
+],
+[
+"kaevanduse lihttööline",
+"9311"
+],
+[
+"kaevanduse mujal liigitamata töödejuhatajad",
+"3121"
+],
+[
+"kaevanduse ohutusinspektor",
+"3117"
+],
+[
+"kaevanduse ohutustehnika juhataja",
+"3121"
+],
+[
+"kaevanduse töödejuhataja",
+"3121"
+],
+[
+"kaevanduselektrik",
+"7411"
+],
+[
+"kaevandusinsener",
+"2146"
+],
+[
+"kaevandusinspektor",
+"3117"
+],
+[
+"kaevanduslifti operaator",
+"8343"
+],
+[
+"kaevandusmarkšeider",
+"2165"
+],
+[
+"kaevandusmasinate mehaanik",
+"7233"
+],
+[
+"kaevandusmetallurg",
+"2146"
+],
+[
+"kaevanduspuusepp",
+"7115"
+],
+[
+"kaevandusseadmete operaator",
+"8111"
+],
+[
+"kaevandustehnik",
+"3117"
+],
+[
+"kaevandusveoki operaator",
+"8111"
+],
+[
+"kaevukaevaja",
+"9312"
+],
+[
+"kaevumeister",
+"7126"
+],
+[
+"kaevur",
+"8111"
+],
+[
+"kahjuritõrjuja",
+"7544"
+],
+[
+"kahvellaaduri juht",
+"8344"
+],
+[
+"kahveltõstukijuht",
+"8344"
+],
+[
+"kaimadrus",
+"9333"
+],
+[
+"kaitseala juhataja",
+"2133"
+],
+[
+"kaitseala/rahvuspargi juhataja",
+"2133"
+],
+[
+"kajutiteenindaja",
+"5111"
+],
+[
+"kakaoubade purustaja",
+"7512"
+],
+[
+"kakaoubademassi valmistaja",
+"7512"
+],
+[
+"kalafileerija",
+"7511"
+],
+[
+"kalakasvanduse oskustöötaja",
+"6221"
+],
+[
+"kalakasvataja",
+"6221"
+],
+[
+"kalakasvatuse lihttööline",
+"9216"
+],
+[
+"kalalaeva kapten (süvameri)",
+"6223"
+],
+[
+"kalamarineerija",
+"7511"
+],
+[
+"kalandri operaator (tselluloos ja paber)",
+"8171"
+],
+[
+"kalanduse lihttööline",
+"9216"
+],
+[
+"kalandusinspektor",
+"3359"
+],
+[
+"kalandusnõunik",
+"2132"
+],
+[
+"kalandustööde juht",
+"1312"
+],
+[
+"kalarookija",
+"7511"
+],
+[
+"kalasoolaja",
+"7511"
+],
+[
+"kalasuitsutaja",
+"7511"
+],
+[
+"kalatöötleja",
+"7511"
+],
+[
+"kalatöötlemismasina operaator",
+"8160"
+],
+[
+"kalibreerija",
+"3119"
+],
+[
+"kalkunikasvataja",
+"6122"
+],
+[
+"kalmistuvaht",
+"5153"
+],
+[
+"kalur (rannikuvetes)",
+"6222"
+],
+[
+"kalur (sisevetes)",
+"6222"
+],
+[
+"kaminameister",
+"7112"
+],
+[
+"kamm-masina operaator",
+"8151"
+],
+[
+"kammerteener",
+"5162"
+],
+[
+"kanakasvataja",
+"6122"
+],
+[
+"kangapleegitusmasina operaator",
+"8154"
+],
+[
+"kangastelgede operaator",
+"8152"
+],
+[
+"kangur",
+"7318"
+],
+[
+"kantselei spetsialist",
+"4110"
+],
+[
+"kantseleijuhataja",
+"3341"
+],
+[
+"kantseleispetsialist",
+"3343"
+],
+[
+"kantsler",
+"1112"
+],
+[
+"kaplan",
+"2636"
+],
+[
+"kapral",
+"0310"
+],
+[
+"kapten",
+"0110"
+],
+[
+"kapten (maa- ja õhuvägi)",
+"0110"
+],
+[
+"kapteni abi",
+"3152"
+],
+[
+"kaptenleitnant",
+"0110"
+],
+[
+"kaptenmajor",
+"0110"
+],
+[
+"karastaja",
+"8121"
+],
+[
+"karastusjookide tootmise operaator",
+"8160"
+],
+[
+"karateka",
+"3421"
+],
+[
+"kardiokirurg",
+"2212"
+],
+[
+"kardioloog",
+"2212"
+],
+[
+"kardioloogia resident",
+"2212"
+],
+[
+"kardiovaskulaarkirurg",
+"2212"
+],
+[
+"kardiovaskulaarkirurg (veresoontekirurgia erialal)",
+"2212"
+],
+[
+"kardiovaskulaarkirurgia resident",
+"2212"
+],
+[
+"karikaturist",
+"2651"
+],
+[
+"kariloomade proovivõtutehnik",
+"3142"
+],
+[
+"karjafarmi tööline",
+"9212"
+],
+[
+"karjak",
+"9212"
+],
+[
+"karjalauda juhataja",
+"1311"
+],
+[
+"karjane",
+"9212"
+],
+[
+"karjatalitaja",
+"9212"
+],
+[
+"karjus",
+"9212"
+],
+[
+"karjääri juhataja",
+"1322"
+],
+[
+"karjääri lihttööline",
+"9311"
+],
+[
+"karjääri töödejuhataja",
+"3121"
+],
+[
+"karjääriinfo koordinaator",
+"2423"
+],
+[
+"karjäärikonsultant",
+"2423"
+],
+[
+"karjäärinõustaja",
+"2423"
+],
+[
+"karjääritööline",
+"8111"
+],
+[
+"kartograaf",
+"2165"
+],
+[
+"kartograafiatehnik",
+"3112"
+],
+[
+"kartoteegipidaja",
+"4415"
+],
+[
+"kartulikasvataja",
+"6111"
+],
+[
+"karusloomakasvataja",
+"6129"
+],
+[
+"karusnaha ettevalmistuse operaator",
+"8155"
+],
+[
+"karusnaha pügaja",
+"7535"
+],
+[
+"karusnahakütt",
+"6224"
+],
+[
+"karusnahaltoodete lõigete valmistaja",
+"7532"
+],
+[
+"karusnahatoodete lõigete valmistaja",
+"7532"
+],
+[
+"karusnahaviimistluse operaator",
+"8155"
+],
+[
+"karvaeemaldusmasina operaator",
+"8155"
+],
+[
+"kasiino juhataja",
+"1431"
+],
+[
+"kasiino juht",
+"1431"
+],
+[
+"kaskadöör",
+"3435"
+],
+[
+"kaskadööride koordinaator",
+"3435"
+],
+[
+"kassapidaja-klienditeenindaja",
+"5230"
+],
+[
+"kassiiride vahetuseülem",
+"5222"
+],
+[
+"kassikasvataja",
+"6121"
+],
+[
+"kastiehitaja",
+"8219"
+],
+[
+"kasvataja",
+"2359"
+],
+[
+"kasvataja abi",
+"5311"
+],
+[
+"kasvatuspedagoog",
+"3412"
+],
+[
+"kasvuhoone lihttööline",
+"9214"
+],
+[
+"kasvuhooneaednik",
+"6113"
+],
+[
+"kataloogija",
+"2622"
+],
+[
+"katastrimõõdistaja",
+"2165"
+],
+[
+"katastrimõõdistamise tehnik",
+"3112"
+],
+[
+"katelde ja torude isoleerija",
+"7124"
+],
+[
+"katelsepp",
+"7213"
+],
+[
+"katlakäitaja",
+"8182"
+],
+[
+"katlakütja",
+"8182"
+],
+[
+"katlamaja operaator",
+"8182"
+],
+[
+"katlaoperaator",
+"8182"
+],
+[
+"katlaseadmete masinist",
+"8182"
+],
+[
+"katuseklaasija",
+"7125"
+],
+[
+"katusepanija",
+"7121"
+],
+[
+"katuseparandaja",
+"7121"
+],
+[
+"kauba lähetaja-vastuvõtja",
+"4321"
+],
+[
+"kaubaarvete kirjutaja",
+"4311"
+],
+[
+"kaubabussi juht",
+"8322"
+],
+[
+"kaubahindaja",
+"3315"
+],
+[
+"kaubainventeerija",
+"4321"
+],
+[
+"kaubakäitleja",
+"9334"
+],
+[
+"kaubaladuja",
+"9334"
+],
+[
+"kaubalähetaja",
+"4321"
+],
+[
+"kaubamaakler",
+"3324"
+],
+[
+"kaubamärgiekspert",
+"3354"
+],
+[
+"kaubanduse kategooriajuht",
+"3323"
+],
+[
+"kaubanduse müügijuht",
+"1420"
+],
+[
+"kaubanduse osakonnajuhataja",
+"1420"
+],
+[
+"kaubanduse ostujuht",
+"1420"
+],
+[
+"kaubanduse tootejuht",
+"3323"
+],
+[
+"kaubareisija",
+"3322"
+],
+[
+"kaubarongi vagunisaatja",
+"8312"
+],
+[
+"kaubavaguni saatja",
+"8312"
+],
+[
+"kaugpiloot",
+"3153"
+],
+[
+"kaugside operaator",
+"3522"
+],
+[
+"kaugturunduse müüja",
+"5244"
+],
+[
+"kaugturundustöötaja",
+"5244"
+],
+[
+"kaupluse juhataja",
+"1420"
+],
+[
+"kaupluse juht",
+"1420"
+],
+[
+"kaupluse kassapidaja",
+"5230"
+],
+[
+"kaupluse kassiir",
+"5230"
+],
+[
+"kaupluse varustaja",
+"3323"
+],
+[
+"kedrusepesija",
+"9329"
+],
+[
+"keeleteadlane",
+"2643"
+],
+[
+"keeletoimetaja",
+"2642"
+],
+[
+"keeleõppe koordinaator",
+"2351"
+],
+[
+"keelpillimeister",
+"7312"
+],
+[
+"keeltekeskuse juht",
+"1345"
+],
+[
+"keemia laborant",
+"3111"
+],
+[
+"keemialaboritehnik",
+"3116"
+],
+[
+"keemiaseadmete ja -masinate operaatorid",
+"8131"
+],
+[
+"keemiatehnik",
+"3111"
+],
+[
+"keemiatehnoloog",
+"2145"
+],
+[
+"keemiatehnoloogia tehnik",
+"3116"
+],
+[
+"keemiatööstuse eelarvestaja",
+"3116"
+],
+[
+"keemiatööstuse protsessijuhtimistehnik",
+"3133"
+],
+[
+"keemiatööstuse tehnik",
+"3116"
+],
+[
+"keemiatööstuse ventilatsiooniseadmete operaator",
+"3133"
+],
+[
+"keemik",
+"2113"
+],
+[
+"keemik-tehnoloog",
+"2145"
+],
+[
+"keemilise puhastuse masina operaator",
+"8157"
+],
+[
+"keevitaja",
+"7212"
+],
+[
+"keevituskoordinaator",
+"7212"
+],
+[
+"kehamaalija",
+"3435"
+],
+[
+"kellassepp",
+"7311"
+],
+[
+"kelner",
+"5131"
+],
+[
+"kemikaalide destillaatori ja reaktori operaator",
+"3133"
+],
+[
+"kemikaalide destilleerija",
+"8131"
+],
+[
+"kemikaalide filtreerija",
+"8131"
+],
+[
+"kemikaalide filtreerimis- ja eraldamisseadmete operaator",
+"3133"
+],
+[
+"kemikaalide kuumtöötlusjaama operaator",
+"3133"
+],
+[
+"kemikaalide separeerija",
+"8131"
+],
+[
+"kemikaalide töötleja",
+"8131"
+],
+[
+"kemikaaliprotsessi tehnik",
+"3133"
+],
+[
+"kemikaalipurustaja",
+"8131"
+],
+[
+"kemikaalisegaja",
+"8131"
+],
+[
+"keraamik",
+"2651"
+],
+[
+"keraamikadekoraator",
+"7316"
+],
+[
+"keraamikatoodete valmistamise operaator",
+"8181"
+],
+[
+"keretööde mehaanik",
+"7213"
+],
+[
+"kergejõustiklane",
+"3421"
+],
+[
+"keskkonna mõjude hindaja",
+"2133"
+],
+[
+"keskkonnaanalüütik",
+"2143"
+],
+[
+"keskkonnaaudiitor",
+"2133"
+],
+[
+"keskkonnahariduse spetsialist",
+"2351"
+],
+[
+"keskkonnainsener",
+"2143"
+],
+[
+"keskkonnajuht",
+"1349"
+],
+[
+"keskkonnajärelevalve peaspetsialist",
+"2133"
+],
+[
+"keskkonnakaitse osakonnajuhataja",
+"1349"
+],
+[
+"keskkonnakaitse spetsialist",
+"3359"
+],
+[
+"keskkonnakaitseinspektor",
+"3359"
+],
+[
+"keskkonnakaitseorganisatsiooni peasekretär",
+"1114"
+],
+[
+"keskkonnakaitseuurija",
+"3355"
+],
+[
+"keskkonnakonsultant",
+"2133"
+],
+[
+"keskkonnanõunik",
+"2133"
+],
+[
+"keskkonnapuhastuse tippspetsialist",
+"2143"
+],
+[
+"keskkonnateadlane",
+"2133"
+],
+[
+"keskkonnatehnoloog",
+"2143"
+],
+[
+"keskkonnatervise spetsialist",
+"2263"
+],
+[
+"keskkonnatervise tippspetsialist",
+"2263"
+],
+[
+"keskkonnauuringute teadlane",
+"2133"
+],
+[
+"keskuse juht (haridus- ja koolitusvaldkond)",
+"1345"
+],
+[
+"ketassae operaator",
+"8172"
+],
+[
+"ketraja",
+"7318"
+],
+[
+"kihlvedude vahendaja",
+"4212"
+],
+[
+"kiirabi parameedik",
+"3258"
+],
+[
+"kiirabi välijuht",
+"3258"
+],
+[
+"kiirabiarst",
+"2212"
+],
+[
+"kiirabiautojuht",
+"8322"
+],
+[
+"kiirabitehnik",
+"3258"
+],
+[
+"kiirabitehnik-parameedik",
+"3258"
+],
+[
+"kiirabiõde",
+"2221"
+],
+[
+"kiirabiõde-brigaadijuht",
+"2221"
+],
+[
+"kiirguskaitse ekspert",
+"2263"
+],
+[
+"kiiritusravi tehnik",
+"3211"
+],
+[
+"kiirkirjutaja",
+"4131"
+],
+[
+"kiirreageerija",
+"5412"
+],
+[
+"kiirtoidu valmistaja",
+"9411"
+],
+[
+"kiirtoidutellimuste täitja",
+"9411"
+],
+[
+"kiirtoitlustuse abitööline",
+"9411"
+],
+[
+"kile- ja plastikkottide tootmisliini operaator",
+"8142"
+],
+[
+"kilpnäärmearst",
+"2212"
+],
+[
+"kindlustusagent",
+"3321"
+],
+[
+"kindlustusametnik",
+"4312"
+],
+[
+"kindlustusandja",
+"3321"
+],
+[
+"kindlustuse kontoritöötaja",
+"4312"
+],
+[
+"kindlustuse osakonnajuhataja",
+"1346"
+],
+[
+"kindlustushindaja",
+"3315"
+],
+[
+"kindlustusmaakler",
+"3321"
+],
+[
+"kindlustusmatemaatik",
+"2120"
+],
+[
+"kindlustusseltsi juht",
+"1346"
+],
+[
+"kindlustusstatistik",
+"2120"
+],
+[
+"kindral",
+"0110"
+],
+[
+"kindralleitnant",
+"0110"
+],
+[
+"kindralmajor",
+"0110"
+],
+[
+"kingituste pakkija",
+"9321"
+],
+[
+"kingsepp",
+"7536"
+],
+[
+"kinnaste juurdelõikaja",
+"7532"
+],
+[
+"kinnistusregistri ametnik",
+"3411"
+],
+[
+"kinnisvara arendaja",
+"1323"
+],
+[
+"kinnisvara müüja",
+"3334"
+],
+[
+"kinnisvara- ja katastribüroo juhataja",
+"1349"
+],
+[
+"kinnisvara- ja katastriosakonna juhataja",
+"1349"
+],
+[
+"kinnisvaraagent",
+"3334"
+],
+[
+"kinnisvarahaldur",
+"3334"
+],
+[
+"kinnisvarahindaja",
+"3315"
+],
+[
+"kinnisvarahooldaja",
+"9622"
+],
+[
+"kinnisvaramaakler",
+"3334"
+],
+[
+"kino juhataja",
+"1431"
+],
+[
+"kinojuht",
+"1431"
+],
+[
+"kioskimüüja",
+"5211"
+],
+[
+"kioskimüüja (kioskipidaja)",
+"5211"
+],
+[
+"kioskipidaja",
+"5211"
+],
+[
+"kipper",
+"3152"
+],
+[
+"kipsplaadi paigaldaja",
+"7123"
+],
+[
+"kipsplaadi viimistleja",
+"7123"
+],
+[
+"kirikuteener",
+"5153"
+],
+[
+"kirikuõpetaja",
+"2636"
+],
+[
+"kirjaabiline",
+"4414"
+],
+[
+"kirjakandja",
+"4412"
+],
+[
+"kirjandusagent",
+"3339"
+],
+[
+"kirjanduskriitik",
+"2642"
+],
+[
+"kirjandusteadlane",
+"2641"
+],
+[
+"kirjanik",
+"2641"
+],
+[
+"kirjanik/kirjutaja",
+"2641"
+],
+[
+"kirjaoskuse koduõpetaja (eratunnid)",
+"2359"
+],
+[
+"kirjastaja",
+"2641"
+],
+[
+"kirjavahetusametnik",
+"4419"
+],
+[
+"kirjavahetussekretär",
+"4419"
+],
+[
+"kiropraktik",
+"2269"
+],
+[
+"kirstutegija",
+"7522"
+],
+[
+"kirurg",
+"2212"
+],
+[
+"kirurgiliste instrumentide valmistaja",
+"7311"
+],
+[
+"kitarriõpetaja",
+"2354"
+],
+[
+"kitarriõpetaja (huvikoolid ja eratunnid)",
+"2354"
+],
+[
+"kitsekasvataja",
+"6121"
+],
+[
+"kiudkrohviga krohvija",
+"7123"
+],
+[
+"kiupesija",
+"9329"
+],
+[
+"kivigraveerimise operaator",
+"8114"
+],
+[
+"kivikatuste ehitaja",
+"7121"
+],
+[
+"kivilihvimismasina operaator",
+"8114"
+],
+[
+"kivilõikaja",
+"7113"
+],
+[
+"kivilõikamise operaator",
+"8114"
+],
+[
+"kivipõranda paigaldaja",
+"7122"
+],
+[
+"kiviraidur",
+"7113"
+],
+[
+"kivisillutise tegija",
+"7112"
+],
+[
+"kivitoodete käsitsi valmistaja",
+"7319"
+],
+[
+"kivitöötlusmasina operaator",
+"8112"
+],
+[
+"klaasi töötlemise operaator",
+"7315"
+],
+[
+"klaasi- ja keraamikatööstuse insener",
+"2141"
+],
+[
+"klaasiahju operaator",
+"8181"
+],
+[
+"klaasidekoraator",
+"7316"
+],
+[
+"klaasigraveerija",
+"7316"
+],
+[
+"klaasija",
+"7125"
+],
+[
+"klaasikeemik",
+"2113"
+],
+[
+"klaasikoja tööline",
+"7315"
+],
+[
+"klaasilihvija",
+"7315"
+],
+[
+"klaasilõikaja",
+"7315"
+],
+[
+"klaasipuhuja",
+"7315"
+],
+[
+"klaasipuhumismasina operaator",
+"8181"
+],
+[
+"klaasisegu segamismasina operaator",
+"8181"
+],
+[
+"klaasisöövitaja",
+"7316"
+],
+[
+"klaasitootmismasina operaator",
+"8181"
+],
+[
+"klaasiviimistleja",
+"7315"
+],
+[
+"klaasiviimistlusmasina operaator",
+"8181"
+],
+[
+"klaaskiudtoodete masina operaator",
+"8181"
+],
+[
+"klaasläätsede lihvija",
+"7315"
+],
+[
+"klaasläätsede vormija",
+"7315"
+],
+[
+"klahvpilliõpetaja (huvikoolid ja eratunnid)",
+"2354"
+],
+[
+"klassiõpetaja",
+"2341"
+],
+[
+"klaverihäälestaja",
+"7312"
+],
+[
+"klaverikeelestaja",
+"7312"
+],
+[
+"klaverisaatja",
+"2652"
+],
+[
+"klaveritisler",
+"7522"
+],
+[
+"klaveriõpetaja",
+"2354"
+],
+[
+"klaveriõpetaja (huvikoolid ja eratunnid)",
+"2354"
+],
+[
+"kliendiandmete ekspert",
+"2413"
+],
+[
+"kliendihaldur",
+"4225"
+],
+[
+"kliendisuhete juht",
+"2431"
+],
+[
+"klienditeeninduse koordinaator",
+"3341"
+],
+[
+"klienditeenindusjuht",
+"3341"
+],
+[
+"klienditeeninduskeskuse infotöötaja",
+"4222"
+],
+[
+"klienditeeninduskeskuse müüja",
+"5244"
+],
+[
+"klienditoe juht",
+"3341"
+],
+[
+"klienditoe konsultant",
+"4225"
+],
+[
+"kliimaseadmete mehaanik",
+"7127"
+],
+[
+"kliiniku direktor",
+"1342"
+],
+[
+"kliiniku juhataja",
+"1342"
+],
+[
+"kliiniku ämmaemandusjuht",
+"1342"
+],
+[
+"kliiniku/keskuse õendus- või ämmaemandusjuht",
+"1342"
+],
+[
+"kliiniline dietoloog",
+"2265"
+],
+[
+"kliiniline farmakoloog",
+"2212"
+],
+[
+"kliiniline füsioloog",
+"2212"
+],
+[
+"kliiniline mikrobioloog",
+"2212"
+],
+[
+"kliiniline neurofüsioloog",
+"2212"
+],
+[
+"kliiniline psühholoog",
+"2269"
+],
+[
+"kliiniline õde",
+"2221"
+],
+[
+"kliinilise mikrobioloogia resident",
+"2212"
+],
+[
+"kliiniliste uuringute tippspetsialist",
+"2131"
+],
+[
+"klimatoloog",
+"2112"
+],
+[
+"kloun",
+"2659"
+],
+[
+"klubi teenindaja",
+"5169"
+],
+[
+"klubi teenindaja (mees)",
+"5169"
+],
+[
+"klubi teenindaja (naine)",
+"5169"
+],
+[
+"kodeerija",
+"4413"
+],
+[
+"koduabiline",
+"9111"
+],
+[
+"koduhooldustöötaja",
+"5322"
+],
+[
+"kodukoristaja",
+"9111"
+],
+[
+"kodulinnukasvataja",
+"6122"
+],
+[
+"kodumajapidaja",
+"5152"
+],
+[
+"kodumajutusasutuse pidaja",
+"5152"
+],
+[
+"kodushooldaja",
+"5322"
+],
+[
+"kodusünnitusel abistaja",
+"5322"
+],
+[
+"koduteenija",
+"9111"
+],
+[
+"koduõde",
+"2221"
+],
+[
+"koekultuuride tehnik",
+"3141"
+],
+[
+"koerakasvataja",
+"6121"
+],
+[
+"koertehooldaja",
+"5164"
+],
+[
+"koertetreenija",
+"5164"
+],
+[
+"kogemusnõustaja",
+"2635"
+],
+[
+"koguduse abiõpetaja",
+"2636"
+],
+[
+"koguduse noorsootöö tegija",
+"3413"
+],
+[
+"kogudusevanem",
+"2636"
+],
+[
+"koguhoidja",
+"2621"
+],
+[
+"kogumismasina operaator",
+"7323"
+],
+[
+"kohaliku omavalitsuse ameti juht",
+"1112"
+],
+[
+"kohaliku omavalitsuse arendustöötaja",
+"3412"
+],
+[
+"kohaliku omavalitsuse osakonnajuhataja",
+"1112"
+],
+[
+"kohaliku omavalitsuse sotsiaalteenuste spetsialist",
+"3412"
+],
+[
+"kohaliku omavalitsuse teenistusejuhataja",
+"1112"
+],
+[
+"kohaliku omavalitsuse tervisedendaja",
+"3253"
+],
+[
+"kohaliku omavalitsuse tervishoiunõustaja",
+"3253"
+],
+[
+"kohaliku omavalitsuse tervishoiutöötaja",
+"3253"
+],
+[
+"kohanäitaja",
+"9629"
+],
+[
+"kohrutusmasina operaator",
+"7323"
+],
+[
+"kohtu esimees",
+"1112"
+],
+[
+"kohtuametnik",
+"3411"
+],
+[
+"kohtuarst",
+"2212"
+],
+[
+"kohtuarst-ekspert",
+"2212"
+],
+[
+"kohtuekspertiisi tehnik",
+"3119"
+],
+[
+"kohtujurist",
+"2611"
+],
+[
+"kohtunik",
+"2612"
+],
+[
+"kohtunõunik",
+"3411"
+],
+[
+"kohtupsühhiaater",
+"2212"
+],
+[
+"kohtusekretär",
+"3411"
+],
+[
+"kohtutäitur",
+"3411"
+],
+[
+"kohvidegusteerija",
+"7515"
+],
+[
+"kohviku juhataja",
+"1412"
+],
+[
+"kohviku juht",
+"1412"
+],
+[
+"kohviku letitöötaja",
+"5246"
+],
+[
+"kojamees",
+"9613"
+],
+[
+"koka abi",
+"9412"
+],
+[
+"kokk",
+"5120"
+],
+[
+"kokk-õppemeister",
+"5120"
+],
+[
+"kokkuvõtmismasina operaator",
+"7323"
+],
+[
+"koldepottsepp",
+"7112"
+],
+[
+"kolimistööline",
+"9333"
+],
+[
+"kolledži direktor",
+"1345"
+],
+[
+"kolmas tüürimees",
+"3152"
+],
+[
+"kolmerattalise mootorratta juht",
+"8321"
+],
+[
+"kolonel",
+"0110"
+],
+[
+"kolonelleitnant",
+"0110"
+],
+[
+"kolumnist",
+"2642"
+],
+[
+"komandant",
+"5153"
+],
+[
+"kombainijuht",
+"8341"
+],
+[
+"kommentaator",
+"2642"
+],
+[
+"kommertskunstnik",
+"2651"
+],
+[
+"kommodoor",
+"0110"
+],
+[
+"kommunikatsioonianalüütik (arvutid)",
+"2523"
+],
+[
+"kommunikatsioonijuht",
+"2432"
+],
+[
+"kommunikatsiooniosakonna juhataja",
+"1222"
+],
+[
+"kommunikatsioonispetsialist",
+"2432"
+],
+[
+"kompetentsijuht",
+"2351"
+],
+[
+"kompetentsikeskuse juht",
+"1223"
+],
+[
+"komplekteerija",
+"5249"
+],
+[
+"kompressorseadmete operaator",
+"3132"
+],
+[
+"kondiiter",
+"7512"
+],
+[
+"kondiiter-õppemeister",
+"7512"
+],
+[
+"kondiitritoodete valmistaja",
+"7512"
+],
+[
+"konditustaja",
+"7511"
+],
+[
+"konferansjee",
+"2656"
+],
+[
+"konservaator",
+"2621"
+],
+[
+"konstaabel",
+"5412"
+],
+[
+"konstruktor (rõivatööstus)",
+"2163"
+],
+[
+"konstruktor-modelleerija",
+"2163"
+],
+[
+"konsulent",
+"2132"
+],
+[
+"kontaktikeskuse juhataja",
+"1439"
+],
+[
+"kontaktikeskuse juht",
+"1439"
+],
+[
+"kontaktläätsede optik",
+"3254"
+],
+[
+"kontaktvõrgu hoolduselektrik",
+"7413"
+],
+[
+"kontori koristaja",
+"9112"
+],
+[
+"kontori tehniline töötaja",
+"4110"
+],
+[
+"kontori üldametnik",
+"4110"
+],
+[
+"kontoriabiline",
+"4110"
+],
+[
+"kontoriametnik",
+"4110"
+],
+[
+"kontorijuhataja",
+"3341"
+],
+[
+"kontradmiral",
+"0110"
+],
+[
+"kontserdiagent",
+"3339"
+],
+[
+"kontserdikorraldaja",
+"3332"
+],
+[
+"kontsertmeister",
+"2652"
+],
+[
+"konverentsi toitlustusteenindaja",
+"5131"
+],
+[
+"konverentsi- ja messikeskuse juht",
+"1439"
+],
+[
+"konverentside ja ürituste korraldaja",
+"3332"
+],
+[
+"konverentsikeskuse juhataja",
+"1439"
+],
+[
+"konverentsikorraldaja",
+"3332"
+],
+[
+"konverentsiteenuse juht",
+"1439"
+],
+[
+"kooliarst",
+"2211"
+],
+[
+"koolidirektor",
+"1345"
+],
+[
+"kooliinspektor",
+"2351"
+],
+[
+"koolinõunik",
+"2359"
+],
+[
+"koolinõustaja",
+"2359"
+],
+[
+"koolipsühholoog",
+"2634"
+],
+[
+"koolitaja",
+"2424"
+],
+[
+"koolitusametnik",
+"2424"
+],
+[
+"koolituskeskuse juhataja",
+"2424"
+],
+[
+"koolituskoordinaator",
+"2424"
+],
+[
+"koolitussekretär",
+"4120"
+],
+[
+"koolivälise aja lastehoiutöötaja",
+"5311"
+],
+[
+"kooliõde",
+"2221"
+],
+[
+"koolkodu perenaine",
+"5151"
+],
+[
+"koomiksijoonistaja",
+"2651"
+],
+[
+"koopiamasinate mehaanik",
+"7421"
+],
+[
+"koorijuht",
+"2652"
+],
+[
+"koorilaulja",
+"2652"
+],
+[
+"kooriõpetaja",
+"2652"
+],
+[
+"koormeister",
+"2652"
+],
+[
+"koostamislihttööline",
+"9329"
+],
+[
+"koostelukksepp",
+"7126"
+],
+[
+"koostöö koordinaator",
+"2422"
+],
+[
+"kopeerija",
+"4415"
+],
+[
+"kopsuarst",
+"2212"
+],
+[
+"kopsuhaiguste arst",
+"2212"
+],
+[
+"kordistusmasina operaator",
+"8151"
+],
+[
+"koreograaf",
+"2653"
+],
+[
+"koristaja (asutuses)",
+"9112"
+],
+[
+"korjandusetegija",
+"4214"
+],
+[
+"korrakaitseametnik",
+"5412"
+],
+[
+"korraldaja, edendaja",
+"3339"
+],
+[
+"korrektor",
+"4413"
+],
+[
+"korrespondent",
+"2642"
+],
+[
+"korrigeeriva kehakultuuri instruktor/spetsialist",
+"2264"
+],
+[
+"korstnaladuja",
+"7112"
+],
+[
+"korstnapühkija",
+"7133"
+],
+[
+"korterikoristaja",
+"9111"
+],
+[
+"korteripuhastaja",
+"9111"
+],
+[
+"korteriühistu esimees",
+"3334"
+],
+[
+"korteriühistu juhatuse liige",
+"3334"
+],
+[
+"korvipunuja",
+"7317"
+],
+[
+"korvmööbli valmistaja",
+"7317"
+],
+[
+"korvpallur",
+"3421"
+],
+[
+"kosmeetik",
+"5142"
+],
+[
+"kosmeetik-koolitaja",
+"5142"
+],
+[
+"kotitäitja",
+"9321"
+],
+[
+"kov järelevalveametnik",
+"3359"
+],
+[
+"kov järelevalvespetsialist",
+"3359"
+],
+[
+"kov tervisenõustaja",
+"3253"
+],
+[
+"kov valimiskomisjoni aseesimees",
+"1112"
+],
+[
+"kov valimiskomisjoni esimees",
+"1112"
+],
+[
+"kov valimiskomisjoni liige",
+"1112"
+],
+[
+"kov volikogu liige",
+"1111"
+],
+[
+"kraanajuht",
+"8343"
+],
+[
+"kraavikaevaja",
+"9312"
+],
+[
+"krediidihaldur",
+"3312"
+],
+[
+"krediidiühistu juht",
+"1346"
+],
+[
+"kremeerija",
+"5163"
+],
+[
+"kriisisekkumise spetsialist",
+"3412"
+],
+[
+"kriisispetsialist",
+"3359"
+],
+[
+"kriitik",
+"2642"
+],
+[
+"kriminaalhooldusametnik",
+"2635"
+],
+[
+"kriminaalõiguse jurist",
+"2611"
+],
+[
+"kriminoloog",
+"2632"
+],
+[
+"kristallilõikaja",
+"7316"
+],
+[
+"krohvija",
+"7123"
+],
+[
+"krupjee",
+"4212"
+],
+[
+"kuduja",
+"7318"
+],
+[
+"kudumismasina operaator",
+"8152"
+],
+[
+"kudumistelgede operaator",
+"8152"
+],
+[
+"kuivlasti dokker",
+"8343"
+],
+[
+"kujundaja",
+"2166"
+],
+[
+"kujur",
+"2651"
+],
+[
+"kujutav kunstnik",
+"2651"
+],
+[
+"kullapesija",
+"8112"
+],
+[
+"kullassepp",
+"7313"
+],
+[
+"kuller",
+"4412"
+],
+[
+"kultuuri- ja spordinõunik",
+"2422"
+],
+[
+"kultuurikeskuse juht",
+"1431"
+],
+[
+"kultuurikorraldaja",
+"2422"
+],
+[
+"kultuurilise kümbluse valdkonnajuht",
+"2422"
+],
+[
+"kultuurinõunik",
+"2422"
+],
+[
+"kultuuripärandi nõunik",
+"2632"
+],
+[
+"kultuuripärandi spetsialist",
+"2632"
+],
+[
+"kultuuripärandi valdkonna juht",
+"1349"
+],
+[
+"kultuurispetsialist",
+"2422"
+],
+[
+"kultuuriväärtuste peaspetsialist",
+"2422"
+],
+[
+"kuluarvestaja",
+"4311"
+],
+[
+"kulujuht",
+"2411"
+],
+[
+"kummikeemik",
+"2113"
+],
+[
+"kummipressimismasina operaator",
+"8141"
+],
+[
+"kummitoodete koostaja",
+"8219"
+],
+[
+"kummitoodete valmistamise operaator",
+"8141"
+],
+[
+"kummitööstuse tootmisliini ja seadmeoperaator",
+"8141"
+],
+[
+"kummivaltsimismasina operaator",
+"8141"
+],
+[
+"kummivormija",
+"8141"
+],
+[
+"kunstigalerii giid",
+"5113"
+],
+[
+"kunstigalerii juhataja",
+"1349"
+],
+[
+"kunstigalerii juht",
+"1349"
+],
+[
+"kunstigalerii kuraator",
+"2621"
+],
+[
+"kunstikriitik",
+"2642"
+],
+[
+"kunstiline juht (disain)",
+"2166"
+],
+[
+"kunstiline juht (film, teater jms)",
+"2654"
+],
+[
+"kunstimodell",
+"5241"
+],
+[
+"kunstiteadlane",
+"2651"
+],
+[
+"kunstiterapeut",
+"2269"
+],
+[
+"kunstliku seemenduse tehnik",
+"3240"
+],
+[
+"kunstnik",
+"2651"
+],
+[
+"kuraator-koguhoidja",
+"2621"
+],
+[
+"kurotorloog",
+"2212"
+],
+[
+"kursusejuhataja",
+"2359"
+],
+[
+"kursusejuhendaja",
+"2359"
+],
+[
+"kutseanalüütik",
+"2423"
+],
+[
+"kutseline hooldusõde",
+"3221"
+],
+[
+"kutsenõustaja",
+"2423"
+],
+[
+"kutseorganisatsiooni juht",
+"1114"
+],
+[
+"kutsesuunitluse nõustaja",
+"2423"
+],
+[
+"kutseõpetaja",
+"2320"
+],
+[
+"kutseõpetaja gümnaasiumis",
+"2320"
+],
+[
+"kutseõpetaja kutseõppeasutuses",
+"2320"
+],
+[
+"kutseõppe koolitusjuht",
+"2320"
+],
+[
+"kutseõppe osakonna juhataja",
+"1345"
+],
+[
+"kutseõppeinstruktor",
+"2320"
+],
+[
+"kuuldekabineti juhataja",
+"2352"
+],
+[
+"kuulmispuudega õpilaste õpetaja",
+"2352"
+],
+[
+"kvaliteedi tagamise analüütik (arvutid)",
+"2519"
+],
+[
+"kvaliteediinsener",
+"2141"
+],
+[
+"kvaliteediinspektor (v.a toidud ja joogid)",
+"7543"
+],
+[
+"kvaliteedijuht",
+"2421"
+],
+[
+"kvaliteedikontrolör (v.a toidud ja joogid)",
+"7543"
+],
+[
+"kvaliteedispetsialist",
+"2421"
+],
+[
+"käetark",
+"5161"
+],
+[
+"käiavormija",
+"7314"
+],
+[
+"käigukastide koostaja",
+"8211"
+],
+[
+"kämpingujuht",
+"1439"
+],
+[
+"kärnivalmistaja",
+"7211"
+],
+[
+"kärulükkaja",
+"9629"
+],
+[
+"kärupaigaldaja",
+"9629"
+],
+[
+"käsikirjatoimetaja",
+"2641"
+],
+[
+"käsipallur",
+"3421"
+],
+[
+"käsitsi nõudepesija",
+"9412"
+],
+[
+"käsitsi pesupesija",
+"9121"
+],
+[
+"käsitsi pressija",
+"9121"
+],
+[
+"käsitsipakkija",
+"9321"
+],
+[
+"käsitöö tekstiilimeister",
+"7318"
+],
+[
+"käskjalg",
+"9621"
+],
+[
+"käsnloomade püüdja",
+"7541"
+],
+[
+"kõhurääkija",
+"2659"
+],
+[
+"kõnekeele õpetaja",
+"2353"
+],
+[
+"kõnekeskuse juht",
+"1439"
+],
+[
+"kõnekeskuse müüja",
+"5244"
+],
+[
+"kõnekirjutaja",
+"2641"
+],
+[
+"kõnepatoloog",
+"2266"
+],
+[
+"kõnerepetiitor",
+"2654"
+],
+[
+"kõneterapeut",
+"2266"
+],
+[
+"kõrgahju operaator",
+"3135"
+],
+[
+"kõrgehitustööline",
+"7119"
+],
+[
+"kõrgepingetehnik",
+"3113"
+],
+[
+"kõrgkonstruktsioonide trossipaigaldaja",
+"7215"
+],
+[
+"kõrgkooli lektor",
+"2310"
+],
+[
+"kõrva-nina-kurguarst",
+"2212"
+],
+[
+"köietantsija",
+"2659"
+],
+[
+"köisraudtee operaator",
+"8343"
+],
+[
+"köissõiduki konduktor",
+"5112"
+],
+[
+"köissõiduki operaator",
+"8343"
+],
+[
+"köitekoja tööline",
+"7323"
+],
+[
+"köitemasina operaator",
+"7323"
+],
+[
+"köögi abitööline",
+"9412"
+],
+[
+"köögiabiline",
+"9412"
+],
+[
+"köögikäskjalg",
+"9412"
+],
+[
+"köögiteenija",
+"9412"
+],
+[
+"köögitööline",
+"9412"
+],
+[
+"köögivilja kvaliteedimääraja",
+"7515"
+],
+[
+"köögiviljade konserveerija",
+"7514"
+],
+[
+"köögiviljakasvataja",
+"6111"
+],
+[
+"köögiviljatöötluse operaator",
+"8160"
+],
+[
+"köösner",
+"7531"
+],
+[
+"kübaramasina operaator",
+"8159"
+],
+[
+"kübarategija",
+"7531"
+],
+[
+"küberturbe spetsialist",
+"2529"
+],
+[
+"küberturvalisuse konsultant",
+"2529"
+],
+[
+"külastusjuht",
+"5113"
+],
+[
+"külavanem",
+"1113"
+],
+[
+"küljendaja",
+"7321"
+],
+[
+"külmutus- ja kliimaseadmete elektrik",
+"7412"
+],
+[
+"külmutus- ja kliimaseadmete isoleerija",
+"7124"
+],
+[
+"külmutus- ja kliimaseadmete mehaanik",
+"7127"
+],
+[
+"külmutusseadmete mehaanik",
+"7127"
+],
+[
+"külmutusseadmete tehnik-mehaanik",
+"3115"
+],
+[
+"küsitleja",
+"4227"
+],
+[
+"küsitlusuuringu küsitleja",
+"4227"
+],
+[
+"kütte- ja jahutussüsteemi koostaja",
+"7126"
+],
+[
+"küttepuude ettevalmistaja",
+"9624"
+],
+[
+"küttepuude koguja",
+"9624"
+],
+[
+"kütusetehnoloog",
+"2145"
+],
+[
+"küünalde käsitsi valmistaja",
+"7319"
+],
+[
+"küünetehnik",
+"5142"
+],
+[
+"küünlatootmismasina operaator",
+"8131"
+],
+[
+"laadaplatsi töötaja",
+"9629"
+],
+[
+"laadija",
+"9333"
+],
+[
+"laadurijuht",
+"8342"
+],
+[
+"laama",
+"2636"
+],
+[
+"laborandi abi",
+"5329"
+],
+[
+"laborandi abiline",
+"5329"
+],
+[
+"laboratoorse meditsiini arst",
+"2212"
+],
+[
+"laboratoorse meditsiini resident",
+"2212"
+],
+[
+"laboriarst",
+"2212"
+],
+[
+"laborijuht",
+"1349"
+],
+[
+"laboriloomade kasvataja",
+"6129"
+],
+[
+"laduja",
+"7321"
+],
+[
+"laenuadministraator",
+"3312"
+],
+[
+"laenuametnik",
+"3312"
+],
+[
+"laenuassistent",
+"3312"
+],
+[
+"laenuhaldur",
+"3312"
+],
+[
+"laenuhalduse spetsialist",
+"3312"
+],
+[
+"laetoestaja (mäendus)",
+"8111"
+],
+[
+"laeva ehitus- või remondiettevõtte juht",
+"1321"
+],
+[
+"laeva ehitus- või remondiosakonna juhataja",
+"1321"
+],
+[
+"laeva raadiotehnik",
+"3522"
+],
+[
+"laeva taglastaja",
+"7215"
+],
+[
+"laeva tekimeeskonna mujal liigitamata liikmed jms töötajad",
+"8350"
+],
+[
+"laevaehitusinsener",
+"2144"
+],
+[
+"laevaelektrik",
+"7412"
+],
+[
+"laevainsener",
+"2144"
+],
+[
+"laevainspektor",
+"3115"
+],
+[
+"laevakapten",
+"3152"
+],
+[
+"laevakatla operaator",
+"8182"
+],
+[
+"laevakere värvija",
+"7131"
+],
+[
+"laevamasinate monteerija",
+"7233"
+],
+[
+"laevamasinate õlitaja ja määrija",
+"7233"
+],
+[
+"laevamehaanik",
+"3151"
+],
+[
+"laevamotorist",
+"7233"
+],
+[
+"laevapuusepp",
+"7115"
+],
+[
+"laevaremondi lukksepp",
+"7233"
+],
+[
+"laevatehnik",
+"3115"
+],
+[
+"lahingumoona koostaja",
+"8219"
+],
+[
+"lahingumoona tootmise insener",
+"2149"
+],
+[
+"lambakasvataja",
+"6121"
+],
+[
+"lambapügaja",
+"6121"
+],
+[
+"lammutuse oskustööline",
+"7119"
+],
+[
+"lammutuse oskustöötaja",
+"7119"
+],
+[
+"lammutustööline",
+"7119"
+],
+[
+"lammutustööline (hooned)",
+"9313"
+],
+[
+"langevarjurinstruktor",
+"3423"
+],
+[
+"laoametnik",
+"4321"
+],
+[
+"laoarvestuse mujal liigitamata kontoritöötajad",
+"4321"
+],
+[
+"laohoidja",
+"4321"
+],
+[
+"laojuhataja",
+"1324"
+],
+[
+"laojuht",
+"1324"
+],
+[
+"laooperaator",
+"4321"
+],
+[
+"laospetsialist",
+"4321"
+],
+[
+"laotööline",
+"9329"
+],
+[
+"lapse tugiisik",
+"5311"
+],
+[
+"lapsehoidja",
+"5311"
+],
+[
+"lapsehoidja (alushariduse seaduse mõistes)",
+"5312"
+],
+[
+"lapsehoiuteenuste juht",
+"1341"
+],
+[
+"lapsevankrite parandaja",
+"7234"
+],
+[
+"laskeinstruktor",
+"3423"
+],
+[
+"laskesuusataja",
+"3421"
+],
+[
+"laskur",
+"3421"
+],
+[
+"laste füsioterapeut",
+"2264"
+],
+[
+"laste- ja noorsoonõustaja",
+"2635"
+],
+[
+"laste- ja noorukitepsühhiaater",
+"2212"
+],
+[
+"lasteaia abiõpetaja",
+"5312"
+],
+[
+"lasteaia direktor",
+"1341"
+],
+[
+"lasteaia juht",
+"1341"
+],
+[
+"lasteaia muusikaõpetaja",
+"2342"
+],
+[
+"lasteaiaõpetaja",
+"2342"
+],
+[
+"lastearst",
+"2212"
+],
+[
+"lastehematoloog",
+"2212"
+],
+[
+"lastehoiukeskuse juht",
+"1341"
+],
+[
+"lastehoiutöötaja",
+"5311"
+],
+[
+"lastekaitse peaspetsialist",
+"2635"
+],
+[
+"lastekaitse tippspetsialist",
+"2635"
+],
+[
+"lastekaitsenõunik",
+"2635"
+],
+[
+"lastekaitsespetsialist",
+"3412"
+],
+[
+"lastekasvataja",
+"5311"
+],
+[
+"lastekirurg",
+"2212"
+],
+[
+"lastekirurgia resident",
+"2212"
+],
+[
+"lastekodu juhataja",
+"1344"
+],
+[
+"lasteneuroloog",
+"2212"
+],
+[
+"lasteonkoloog",
+"2212"
+],
+[
+"lasteortodont",
+"2261"
+],
+[
+"lasteõde",
+"2221"
+],
+[
+"lastija",
+"9333"
+],
+[
+"lateksitöötleja",
+"8141"
+],
+[
+"laudsepp",
+"7522"
+],
+[
+"laulja",
+"2652"
+],
+[
+"laulurepetiitor",
+"2652"
+],
+[
+"lauluõpetaja",
+"2354"
+],
+[
+"lauluõpetaja (huvikoolid ja eratunnid)",
+"2354"
+],
+[
+"lava- ja stuudioelektrik",
+"7411"
+],
+[
+"lavakujundaja",
+"3432"
+],
+[
+"lavameister",
+"3435"
+],
+[
+"lavastaja",
+"2654"
+],
+[
+"lavastaja assistent",
+"2654"
+],
+[
+"lavatehnik",
+"3435"
+],
+[
+"leeklõikaja",
+"7212"
+],
+[
+"lehtmetalli valtsija",
+"7213"
+],
+[
+"leinanõustaja",
+"2635"
+],
+[
+"leitnant",
+"0110"
+],
+[
+"leivaküpsetaja",
+"7512"
+],
+[
+"leivaküpsetusmasina operaator",
+"8160"
+],
+[
+"leivatootmise operaator",
+"8160"
+],
+[
+"leksikograaf",
+"2643"
+],
+[
+"lektor",
+"2310"
+],
+[
+"lemmikloomade groomer",
+"5164"
+],
+[
+"lendude korraldaja",
+"4323"
+],
+[
+"lendude planeerija",
+"4323"
+],
+[
+"lennuinstruktor",
+"3153"
+],
+[
+"lennujuht",
+"3154"
+],
+[
+"lennukielektrik",
+"7412"
+],
+[
+"lennukikapten",
+"3153"
+],
+[
+"lennukikonstruktor",
+"2144"
+],
+[
+"lennukikoostaja",
+"8211"
+],
+[
+"lennukimehaanik",
+"7232"
+],
+[
+"lennukimootori lukksepp",
+"7232"
+],
+[
+"lennukimootorite koostaja",
+"8211"
+],
+[
+"lennukite keremehaanik",
+"7232"
+],
+[
+"lennuliikluse ohutustehnik",
+"3155"
+],
+[
+"lennunduse hooldusmehaanik",
+"7232"
+],
+[
+"lennundusinsener",
+"2144"
+],
+[
+"lennundusohutusnõunik",
+"2421"
+],
+[
+"lennundustehnik",
+"3115"
+],
+[
+"lennuohutustehnik",
+"3155"
+],
+[
+"lennupiletite vahendaja",
+"4221"
+],
+[
+"lennusaatja",
+"5111"
+],
+[
+"lennuõpetaja",
+"3153"
+],
+[
+"liftimehaanik",
+"7412"
+],
+[
+"liha kvaliteedimääraja",
+"7515"
+],
+[
+"liha termotöötleja",
+"7511"
+],
+[
+"lihalõikaja",
+"7511"
+],
+[
+"lihamarineerija",
+"7511"
+],
+[
+"liharookija",
+"7511"
+],
+[
+"lihasoolaja",
+"7511"
+],
+[
+"lihasuitsutaja",
+"7511"
+],
+[
+"lihatoodete valmistamise operaator",
+"8160"
+],
+[
+"lihatöötleja",
+"7511"
+],
+[
+"lihatöötlemismasina operaator",
+"8160"
+],
+[
+"lihunik",
+"7511"
+],
+[
+"liiklusdispetšer",
+"4323"
+],
+[
+"liikluskorraldusvahendite paigaldaja",
+"7119"
+],
+[
+"liiklusplaneerija",
+"2164"
+],
+[
+"liikluspolitseinik",
+"5412"
+],
+[
+"liiklusreguleerija",
+"5419"
+],
+[
+"liikumisravi spetsialist",
+"2269"
+],
+[
+"liikumisraviterapeut",
+"2269"
+],
+[
+"liimköitemasina operaator",
+"7323"
+],
+[
+"liinielektrik",
+"7413"
+],
+[
+"liivjugapuhastusseadme operaator (hoonefassaadid)",
+"7133"
+],
+[
+"likööridegusteerija",
+"7515"
+],
+[
+"lilleseadja",
+"7549"
+],
+[
+"linakasvataja",
+"6111"
+],
+[
+"lingvist",
+"2643"
+],
+[
+"linnaarhitekt",
+"2161"
+],
+[
+"linnakohtu kohtunik",
+"2612"
+],
+[
+"linnaosa vanem",
+"1112"
+],
+[
+"linnapea",
+"1112"
+],
+[
+"linnaplaneerija",
+"2164"
+],
+[
+"linnasekretär",
+"1112"
+],
+[
+"linnatranspordi süsteemi juht",
+"1324"
+],
+[
+"linnavara peaspetsialist",
+"2422"
+],
+[
+"linnavara tippspetsialist",
+"2422"
+],
+[
+"linnavaraspetsialist",
+"3359"
+],
+[
+"linnavolikogu esimees",
+"1111"
+],
+[
+"linnuaretaja",
+"6122"
+],
+[
+"linnukasvataja",
+"6122"
+],
+[
+"linnukasvatustehnik",
+"3142"
+],
+[
+"linnuliha töötleja",
+"7511"
+],
+[
+"linnurookija",
+"7511"
+],
+[
+"linnutalitaja",
+"6122"
+],
+[
+"linoleumitootmise operaator",
+"8131"
+],
+[
+"lintsae operaator",
+"8172"
+],
+[
+"lipnik",
+"0110"
+],
+[
+"litsentsiametnik",
+"3354"
+],
+[
+"logistik",
+"4323"
+],
+[
+"logistikainsener",
+"1324"
+],
+[
+"logistikajuht",
+"1324"
+],
+[
+"logistikajuht (juhatab alluvaid)",
+"1324"
+],
+[
+"logistikaspetsialist",
+"4323"
+],
+[
+"logopeed",
+"2266"
+],
+[
+"looduskaitseametnik",
+"2133"
+],
+[
+"looduskaitseteadlane",
+"2133"
+],
+[
+"loomaaia talitaja",
+"5164"
+],
+[
+"loomaaiatalitaja",
+"5164"
+],
+[
+"loomaarst",
+"2250"
+],
+[
+"loomaarsti abi",
+"5164"
+],
+[
+"loomaarstiteaduse intern",
+"2250"
+],
+[
+"loomahooldaja",
+"5164"
+],
+[
+"loomakaitsetöötaja",
+"5419"
+],
+[
+"loomakasvataja",
+"6121"
+],
+[
+"loomakasvatusettevõtte juht",
+"1311"
+],
+[
+"loomakasvatusinspektor",
+"3359"
+],
+[
+"loomakasvatusjuht",
+"1311"
+],
+[
+"loomakasvatusnõunik",
+"2132"
+],
+[
+"loomakasvatustöötaja",
+"6121"
+],
+[
+"loomalabori töötaja",
+"6129"
+],
+[
+"loomanahkade sortija",
+"7535"
+],
+[
+"loomapatoloog",
+"2250"
+],
+[
+"loomapüüdja",
+"5419"
+],
+[
+"loomatalitaja",
+"5164"
+],
+[
+"loomataltsutaja",
+"2659"
+],
+[
+"loomavaktsineerija",
+"3240"
+],
+[
+"loominguline juht",
+"1431"
+],
+[
+"loomsete jäätmete töötleja",
+"7511"
+],
+[
+"loomveoki juht",
+"9332"
+],
+[
+"loots",
+"3152"
+],
+[
+"loovterapeut",
+"2269"
+],
+[
+"lugude jutustaja",
+"2655"
+],
+[
+"lukksepp",
+"7222"
+],
+[
+"lumesaha juht",
+"8342"
+],
+[
+"luuarst",
+"2212"
+],
+[
+"luude ja liigeste arst",
+"2212"
+],
+[
+"luuletaja",
+"2641"
+],
+[
+"luureametnik",
+"2422"
+],
+[
+"luureanalüütik",
+"2422"
+],
+[
+"luurekonsultant",
+"2422"
+],
+[
+"luureohvitser",
+"2422"
+],
+[
+"läveltmüüja",
+"5243"
+],
+[
+"lävemüüja",
+"5243"
+],
+[
+"läätselihvimise operaator",
+"8181"
+],
+[
+"lõbustuspargi juhataja",
+"1431"
+],
+[
+"lõbustuspargi juht",
+"1431"
+],
+[
+"lõbustuspargi korrapidaja",
+"9629"
+],
+[
+"lõhkaja",
+"7542"
+],
+[
+"lõhkeainete tootmise masina operaator",
+"8131"
+],
+[
+"lõhkemeister",
+"7542"
+],
+[
+"lõhketööde tehnik",
+"3117"
+],
+[
+"lõikuri operaator",
+"7323"
+],
+[
+"lõngavalmistaja",
+"7318"
+],
+[
+"lõõtsa- ja karmoškaõpetaja (huvikoolid ja eratunnid)",
+"2354"
+],
+[
+"löökpilliõpetaja (huvikoolid ja eratunnid)",
+"2354"
+],
+[
+"löökriistade parandaja",
+"7312"
+],
+[
+"lüpsja",
+"6121"
+],
+[
+"maadleja",
+"3421"
+],
+[
+"maag",
+"2659"
+],
+[
+"maakohtu kohtunik",
+"2612"
+],
+[
+"maakorraldaja",
+"2165"
+],
+[
+"maakorralduse peaspetsialist",
+"2165"
+],
+[
+"maakorraldusspetsialist",
+"3112"
+],
+[
+"maakorraldustehnik",
+"3112"
+],
+[
+"maaler",
+"7131"
+],
+[
+"maalikunstnik",
+"2651"
+],
+[
+"maalirestauraator",
+"2651"
+],
+[
+"maaliõpetaja",
+"2355"
+],
+[
+"maaliõpetaja (huvikoolid ja eratunnid)",
+"2355"
+],
+[
+"maamajanduse konsulent",
+"2132"
+],
+[
+"maamõõdutehnik",
+"3112"
+],
+[
+"maamõõtja",
+"2165"
+],
+[
+"maanteetööline",
+"9312"
+],
+[
+"maanteeveonduse dispetšer",
+"4323"
+],
+[
+"maanõunik",
+"2165"
+],
+[
+"maaparanduse peaspetsialist",
+"2142"
+],
+[
+"maaparandusinsener",
+"2142"
+],
+[
+"maaparandusmasina juht",
+"8342"
+],
+[
+"maastikuaednik",
+"6113"
+],
+[
+"maastikuarhitekt",
+"2162"
+],
+[
+"maastikukunstnik",
+"2651"
+],
+[
+"maat",
+"0210"
+],
+[
+"maavanem",
+"1112"
+],
+[
+"madratsivalmistaja",
+"7534"
+],
+[
+"madrus",
+"0310"
+],
+[
+"madrus",
+"8350"
+],
+[
+"madrus (merevägi)",
+"0310"
+],
+[
+"magistriprogrammi juht",
+"2351"
+],
+[
+"magnetresonantskuva tehnik",
+"3211"
+],
+[
+"mahladegusteerija",
+"7515"
+],
+[
+"mahlalaskja",
+"6112"
+],
+[
+"mahlategija",
+"7514"
+],
+[
+"maitseainete kvaliteedimääraja",
+"7515"
+],
+[
+"maitseainete tootmise operaator",
+"8160"
+],
+[
+"maiustusevalmistaja",
+"7512"
+],
+[
+"maiustustevalmistaja",
+"7512"
+],
+[
+"majaehitaja",
+"7111"
+],
+[
+"majahaldur",
+"3334"
+],
+[
+"majahoidja",
+"5153"
+],
+[
+"majakavaht",
+"8350"
+],
+[
+"majandusanalüütik",
+"2631"
+],
+[
+"majandusanalüütik (it)",
+"2511"
+],
+[
+"majandusdirektor",
+"1219"
+],
+[
+"majanduse abitööline",
+"9112"
+],
+[
+"majandusjuhataja",
+"1219"
+],
+[
+"majandusjuhataja",
+"5151"
+],
+[
+"majandusjuht",
+"5151"
+],
+[
+"majandusnõustaja",
+"2631"
+],
+[
+"majanduspoliitika nõunik",
+"2631"
+],
+[
+"majandusspetsialist",
+"5151"
+],
+[
+"majandusteadlane",
+"2631"
+],
+[
+"majandustöötaja",
+"5151"
+],
+[
+"majaperenaine",
+"5153"
+],
+[
+"majaperenaine (juhatab alluvaid)",
+"5151"
+],
+[
+"majapidaja",
+"5151"
+],
+[
+"majapidaja (hotellis)",
+"5151"
+],
+[
+"majavanem",
+"5153"
+],
+[
+"major",
+"0110"
+],
+[
+"majutusasutuse majapidamisjuht",
+"5151"
+],
+[
+"majutusasutuse perenaine",
+"5151"
+],
+[
+"majutusettevõtte teenindaja",
+"4224"
+],
+[
+"majutusjuht",
+"5151"
+],
+[
+"majutusosakonna juhataja",
+"1411"
+],
+[
+"majutustöötaja",
+"5151"
+],
+[
+"maksete sisestaja",
+"4132"
+],
+[
+"maksuametnik",
+"3352"
+],
+[
+"maksuinspektor",
+"3352"
+],
+[
+"maletaja",
+"3421"
+],
+[
+"mammograafi operaator",
+"3211"
+],
+[
+"maniküürija",
+"5142"
+],
+[
+"mao- ja sooltearst",
+"2212"
+],
+[
+"marjakasvataja",
+"6112"
+],
+[
+"marjakorjaja",
+"9211"
+],
+[
+"markeerija",
+"9321"
+],
+[
+"marmorkatete paigaldaja",
+"7122"
+],
+[
+"masinaehituse eelarvestaja",
+"3115"
+],
+[
+"masinaehitusinsener",
+"2144"
+],
+[
+"masinaehitustehnik",
+"3115"
+],
+[
+"masinaehitustehnik-mehaanik",
+"3115"
+],
+[
+"masinakirjutaja",
+"4131"
+],
+[
+"masinaoperaator (kivide raiumine või töötlemine)",
+"8112"
+],
+[
+"masinate ja seadmete paigaldus- ja remondiettevõtte juht",
+"1321"
+],
+[
+"masinate ja seadmete paigaldus- ja remondiosakonna juhataja",
+"1321"
+],
+[
+"masinate või seadmete rendi ettevõtte juht",
+"1439"
+],
+[
+"masinate või seadmete rendi osakonna juhataja",
+"1439"
+],
+[
+"masinatööstuse insener",
+"2141"
+],
+[
+"masinatööstuse tootmisjuht",
+"1321"
+],
+[
+"masinhaaratsi operaator",
+"8113"
+],
+[
+"masinõmbleja",
+"8153"
+],
+[
+"massaažiterapeut",
+"3255"
+],
+[
+"massažiõde",
+"2221"
+],
+[
+"massöör",
+"3255"
+],
+[
+"matemaatik",
+"2120"
+],
+[
+"matemaatika assistent",
+"3314"
+],
+[
+"matemaatikaõpetaja (eratunnid)",
+"2359"
+],
+[
+"materjali ja toodangu arvestaja",
+"4322"
+],
+[
+"materjaliinsener",
+"2149"
+],
+[
+"materjalitootmise insener",
+"2149"
+],
+[
+"materjalivedaja",
+"9329"
+],
+[
+"matusekorraldaja",
+"5163"
+],
+[
+"meditsiini- ja patoloogialabori abilaborant",
+"3212"
+],
+[
+"meditsiini- ja patoloogialabori laborant",
+"3212"
+],
+[
+"meditsiini- ja patoloogialabori laborispetsialist",
+"3212"
+],
+[
+"meditsiini- ja patoloogialabori vanemlaborant",
+"3212"
+],
+[
+"meditsiini- ja patoloogialabori vastutav laborant",
+"3212"
+],
+[
+"meditsiini- või patoloogialabori tehnik",
+"3212"
+],
+[
+"meditsiiniala sekretär",
+"3344"
+],
+[
+"meditsiinialal töötav transkribeerija",
+"3344"
+],
+[
+"meditsiiniasutuse juhataja",
+"1342"
+],
+[
+"meditsiiniasutuse sekretär-asjaajaja",
+"3344"
+],
+[
+"meditsiinifüüsik",
+"2111"
+],
+[
+"meditsiinigeneetik",
+"2212"
+],
+[
+"meditsiinigeneetika resident",
+"2212"
+],
+[
+"meditsiinilabori juhataja",
+"1342"
+],
+[
+"meditsiinilabori sekretär",
+"3344"
+],
+[
+"meditsiinilabori tehnik",
+"3212"
+],
+[
+"meditsiiniline assistent",
+"3256"
+],
+[
+"meditsiiniliste kuvamis- või raviseadmete tehnik",
+"3211"
+],
+[
+"meditsiiniliste kuvamisseadmete tehniku(te) assistent/abi (medical imaging assistant)",
+"3256"
+],
+[
+"meditsiiniliste proteeside tehnik",
+"3214"
+],
+[
+"meditsiiniosakonna juhataja",
+"1342"
+],
+[
+"meditsiiniregistrite ametnik",
+"3252"
+],
+[
+"meditsiiniregistrite analüütik",
+"3252"
+],
+[
+"meditsiiniregistrite tehnik",
+"3252"
+],
+[
+"meditsiiniregistrite töötaja",
+"3252"
+],
+[
+"meditsiiniseadmete elektroonik-seadistaja",
+"7421"
+],
+[
+"meditsiiniseadmete müügiesindaja",
+"2433"
+],
+[
+"meditsiinistenografist",
+"3344"
+],
+[
+"meditsiinitalituse juhataja",
+"1342"
+],
+[
+"meditsiiniteenistuse juhataja",
+"1342"
+],
+[
+"meditsiinitehnika insener",
+"2149"
+],
+[
+"meditsiiniõde",
+"2221"
+],
+[
+"meditsiiniülesvõtete protseduuride assistent",
+"3256"
+],
+[
+"meditsiiniülesvõtte protseduuride assistent",
+"5329"
+],
+[
+"meediaspetsialist",
+"4419"
+],
+[
+"meediatoimetaja",
+"2642"
+],
+[
+"meeskonna planeerija",
+"3119"
+],
+[
+"mehaanikainsener",
+"2144"
+],
+[
+"mehaaniliste seadmete koostaja",
+"8211"
+],
+[
+"mehhaniseerimistehnik",
+"3115"
+],
+[
+"mehhatroonik-tehnik",
+"3139"
+],
+[
+"meister-tehnoloog",
+"2320"
+],
+[
+"meisterflorist",
+"7549"
+],
+[
+"meisterõpetaja (kutseõpe)",
+"2351"
+],
+[
+"mentor",
+"2359"
+],
+[
+"mereandide kasvanduse oskustöötaja",
+"6221"
+],
+[
+"mereandide kasvataja",
+"6221"
+],
+[
+"merebioloog",
+"2131"
+],
+[
+"mereinspektor",
+"3359"
+],
+[
+"merelaeva kapten",
+"3152"
+],
+[
+"merepäästeinsener",
+"2149"
+],
+[
+"mereväe kaptenleitnant",
+"0110"
+],
+[
+"mereväekapten",
+"0110"
+],
+[
+"mesila lihttööline",
+"9212"
+],
+[
+"mesinik",
+"6123"
+],
+[
+"metalli katmismasina operaator",
+"8122"
+],
+[
+"metalli termtöötluse operaator",
+"8121"
+],
+[
+"metalli valuvormide valmistaja",
+"7211"
+],
+[
+"metalli- ja masinatööstuse insener",
+"2141"
+],
+[
+"metalli- ja masinatööstuse tehnoloog",
+"2141"
+],
+[
+"metallifreesija",
+"7223"
+],
+[
+"metallifreespingi operaator",
+"7223"
+],
+[
+"metallifreespingi seadistaja",
+"7223"
+],
+[
+"metallikatmise operaator",
+"8122"
+],
+[
+"metallilihvija",
+"7224"
+],
+[
+"metallilihvija (ketasinstrumendiga)",
+"7224"
+],
+[
+"metalliplaatimismasina operaator",
+"8122"
+],
+[
+"metallipoleerija",
+"7224"
+],
+[
+"metallipressimismasina operaator",
+"8121"
+],
+[
+"metallipuhastaja",
+"7224"
+],
+[
+"metallipuurpingi operaator",
+"7223"
+],
+[
+"metallisulatusahju operaator",
+"8121"
+],
+[
+"metalliteritaja",
+"7224"
+],
+[
+"metallitreial",
+"7223"
+],
+[
+"metallitreipingi seadistaja",
+"7223"
+],
+[
+"metallitööpingi operaator",
+"7223"
+],
+[
+"metallitööpingi seadistaja",
+"7223"
+],
+[
+"metallitööpingi seadistaja-operaator",
+"7223"
+],
+[
+"metallitööpinkide seadistaja",
+"7223"
+],
+[
+"metallitööstuse tootmisjuht",
+"1321"
+],
+[
+"metallitöötlemise cnc (apj) masina operaator",
+"7223"
+],
+[
+"metallitöötlemise cnc (apj) masina seadistaja",
+"7223"
+],
+[
+"metalliviimistleja",
+"7224"
+],
+[
+"metalliviimistleja",
+"8122"
+],
+[
+"metalliviimistlusmasina operaator",
+"8122"
+],
+[
+"metallivormija",
+"7221"
+],
+[
+"metallkonstruktsioonide ettevalmistaja",
+"7214"
+],
+[
+"metallkonstruktsioonide püstitaja",
+"7214"
+],
+[
+"metallmänguasjade valmistaja",
+"7319"
+],
+[
+"metallpuhkpillide valmistaja",
+"7312"
+],
+[
+"metalltarindite värvija",
+"7131"
+],
+[
+"metalltoodete koostaja (v.a mehaanilised tooted)",
+"8219"
+],
+[
+"metalltoodete valmistamise operaator",
+"7223"
+],
+[
+"metallurgiatehnik",
+"3117"
+],
+[
+"meteoroloog",
+"2112"
+],
+[
+"meteoroloogiatehnik",
+"3111"
+],
+[
+"meteoroloogiliste instrumentide parandaja",
+"7311"
+],
+[
+"meteoroloogiliste instrumentide valmistaja",
+"7311"
+],
+[
+"metroloogiainsener",
+"2152"
+],
+[
+"metroloogiatehnik",
+"3119"
+],
+[
+"metroorongijuht",
+"8311"
+],
+[
+"metropoliit",
+"2636"
+],
+[
+"metsaistutaja",
+"6210"
+],
+[
+"metsakasvatustehnik",
+"3143"
+],
+[
+"metsalangetaja",
+"6210"
+],
+[
+"metsamajandamise juht",
+"1311"
+],
+[
+"metsanduse lihttööline",
+"9215"
+],
+[
+"metsanduse nõuandja",
+"2132"
+],
+[
+"metsanduse oskustöötaja",
+"6210"
+],
+[
+"metsandusinspektor",
+"3359"
+],
+[
+"metsandusjuht",
+"1311"
+],
+[
+"metsandusnõunik",
+"2132"
+],
+[
+"metsandusteadlane",
+"2132"
+],
+[
+"metsandustehnik",
+"3143"
+],
+[
+"metsateadlane",
+"2132"
+],
+[
+"metsatööline",
+"6210"
+],
+[
+"metsatööline",
+"9215"
+],
+[
+"metsatöömasinate juht",
+"8341"
+],
+[
+"metsavaht",
+"3143"
+],
+[
+"metsaülem",
+"1311"
+],
+[
+"metsaülevaataja",
+"6210"
+],
+[
+"metslindude kasvataja",
+"6129"
+],
+[
+"metsnik",
+"6210"
+],
+[
+"metsosopran",
+"2652"
+],
+[
+"miim",
+"2655"
+],
+[
+"mikrobioloog",
+"2131"
+],
+[
+"mikrobioloogia laborant",
+"3141"
+],
+[
+"mikrobioloogiatehnik",
+"3141"
+],
+[
+"mikroelektroonikaseadmete koostaja",
+"8212"
+],
+[
+"mimanss",
+"2655"
+],
+[
+"mineraalitöötlusmasina operaator",
+"8112"
+],
+[
+"mineraloog",
+"2114"
+],
+[
+"ministeeriumi osakonnajuhataja",
+"1112"
+],
+[
+"minister",
+"1111"
+],
+[
+"mitšman",
+"0110"
+],
+[
+"modist",
+"7531"
+],
+[
+"moedisainer",
+"2163"
+],
+[
+"moemodell",
+"5241"
+],
+[
+"moenõustaja",
+"5142"
+],
+[
+"moereporter",
+"2642"
+],
+[
+"moetoimetaja",
+"2642"
+],
+[
+"molekulaarbioloog",
+"2131"
+],
+[
+"molekulaargeneetik",
+"2131"
+],
+[
+"montaažirežissöör",
+"3521"
+],
+[
+"monteerimise töödejuhataja",
+"3122"
+],
+[
+"moositegija",
+"7514"
+],
+[
+"mootoridiagnostik",
+"7231"
+],
+[
+"mootoripaigaldaja",
+"8211"
+],
+[
+"mootoripaigaldaja (mootorsõidukid)",
+"7231"
+],
+[
+"mootoriseadistaja",
+"7231"
+],
+[
+"mootorite tehnik-mehaanik",
+"3115"
+],
+[
+"mootoritehnik-mehaanik",
+"3115"
+],
+[
+"mootorratta juht",
+"8321"
+],
+[
+"mootorrattamehaanik",
+"7231"
+],
+[
+"mootorrikša juht",
+"8321"
+],
+[
+"mootorsõiduki tehnik-mehaanik",
+"3115"
+],
+[
+"mootorsõidukielektrik",
+"7412"
+],
+[
+"mootorsõidukite mootori ja kütusesüsteemi mehaanik",
+"7231"
+],
+[
+"mootorsõidukite tehnoülevaataja",
+"3115"
+],
+[
+"mootrorsõidukijuhi õpetaja",
+"5165"
+],
+[
+"morseoperaator",
+"3522"
+],
+[
+"mosaiikkatte paigaldaja",
+"7122"
+],
+[
+"motellijuht",
+"1411"
+],
+[
+"motokuller",
+"8321"
+],
+[
+"motosportlane",
+"3421"
+],
+[
+"muinsuskaitse nõunik",
+"3359"
+],
+[
+"muinsuskaitsespetsialist",
+"3359"
+],
+[
+"mulla",
+"2636"
+],
+[
+"mullateadlane",
+"2132"
+],
+[
+"mullatehnik",
+"3142"
+],
+[
+"mullatööline",
+"9312"
+],
+[
+"multimeedia programmeerija",
+"2513"
+],
+[
+"multimeediaarendaja",
+"2513"
+],
+[
+"multimeediadisainer",
+"2166"
+],
+[
+"munatootja",
+"6122"
+],
+[
+"munitsipaalpolitseinik",
+"5412"
+],
+[
+"munk",
+"3413"
+],
+[
+"muruniitja",
+"9214"
+],
+[
+"mustkunstnik",
+"2659"
+],
+[
+"muu tervishoiu tippspetsialist",
+"2269"
+],
+[
+"muu tervishoiuteenuseid osutava struktuuriüksuse juht",
+"1342"
+],
+[
+"muud fotograafiatoodete mujal liigitamata masinate operaatorid",
+"8132"
+],
+[
+"muud galeriide, muuseumide ja raamatukogude mujal liigitamata tehnilised töötajad",
+"3433"
+],
+[
+"muud hoonete mujal liigitamata haldajad",
+"5153"
+],
+[
+"muud jäätmepõletustehaste ja veepuhastusjaamade mujal liigitamata operaatorid",
+"3132"
+],
+[
+"muud karusnaha ja naha mujal liigitamata ettevalmistusmasinate operaatorid",
+"8155"
+],
+[
+"muud kliima- ja külmutusseadmete mujal liigitamata mehaanikud",
+"7127"
+],
+[
+"muud kontorite, hotellide jm asutuste mujal liigitamata koristus- ja majapidamistööde juhatajad",
+"5151"
+],
+[
+"muud kunsti- ja kultuurivaldkonna mujal liigitamata keskastme spetsialistid",
+"3435"
+],
+[
+"muud maavarade rikastamise seadmete ja kivitöötlusmasinate operaatorid",
+"8112"
+],
+[
+"muud mujal liigitamata klienditeenindajad",
+"4229"
+],
+[
+"muud mujal liigitamata koostajad",
+"8219"
+],
+[
+"muud mujal liigitamata kutseteenuste juhid",
+"1349"
+],
+[
+"muud mujal liigitamata lihttöölised",
+"9629"
+],
+[
+"muud mujal liigitamata loomakasvatuse oskustöölised",
+"6129"
+],
+[
+"muud mujal liigitamata oskus- ja käsitöölised",
+"7549"
+],
+[
+"muud mujal liigitamata seadme- ja masinaoperaatorid",
+"8189"
+],
+[
+"muud mujal liigitamata tarkvara ja rakenduste arendajad",
+"2519"
+],
+[
+"muud mujal liigitamata teenuste juhid",
+"1439"
+],
+[
+"muud mujal liigitamata turvatöötajad",
+"5419"
+],
+[
+"muud mujal liigitamata äriteenindus- ja haldusjuhid",
+"1219"
+],
+[
+"muud mujal liigitamata äriteenuste agendid",
+"3339"
+],
+[
+"muud mujal liigitamata üldehitustöölised",
+"7119"
+],
+[
+"muud raudtee mujal liigitamata liiklustöötajad",
+"8312"
+],
+[
+"muud tekstiil-, karusnahk- ja nahktoodete mujal liigitamata masinate operaatorid",
+"8159"
+],
+[
+"muud tervishoiu mujal liigitamata keskastme spetsialistid",
+"3259"
+],
+[
+"muud toitlustuse mujal liigitamata letitöötajad",
+"5246"
+],
+[
+"muud tööstuse mujal liigitamata protsessijuhtimistehnikud",
+"3139"
+],
+[
+"muud töötleva tööstuse mujal liigitamata lihttöölised",
+"9329"
+],
+[
+"muud valitsuse mujal liigitamata haldusalade ametnikud",
+"3359"
+],
+[
+"muukeelsete laste õpetaja",
+"2353"
+],
+[
+"muuseumi juhataja",
+"1349"
+],
+[
+"muuseumi juht",
+"1349"
+],
+[
+"muuseumi kuraator",
+"2621"
+],
+[
+"muuseumi osakonnajuhataja",
+"1349"
+],
+[
+"muuseumi valdkonnajuht",
+"1349"
+],
+[
+"muuseumipedagoog",
+"2359"
+],
+[
+"muuseumiteadur",
+"2621"
+],
+[
+"muuseumitehnik",
+"3433"
+],
+[
+"muuseumivalvur",
+"5414"
+],
+[
+"muuseumiõpetaja",
+"2359"
+],
+[
+"muusikajuhataja",
+"2652"
+],
+[
+"muusikakriitik",
+"2642"
+],
+[
+"muusikaline toimetaja",
+"2652"
+],
+[
+"muusikaloo õpetaja (huvikoolid ja eratunnid)",
+"2354"
+],
+[
+"muusikaravi instruktor",
+"2269"
+],
+[
+"muusikariistade häälestaja",
+"7312"
+],
+[
+"muusikastuudio õpetaja",
+"2354"
+],
+[
+"muusikateadlane",
+"2652"
+],
+[
+"muusikaterapeut",
+"2269"
+],
+[
+"muusikatoimetaja",
+"2652"
+],
+[
+"muusikaõpetaja",
+"2354"
+],
+[
+"mäeinsener",
+"2146"
+],
+[
+"mäetehnik",
+"3117"
+],
+[
+"mäetööstuse juht",
+"1322"
+],
+[
+"mähisekerija",
+"9329"
+],
+[
+"mängufilmi režissöör",
+"2654"
+],
+[
+"märgistamismasina operaator",
+"8183"
+],
+[
+"märgistusoperaator",
+"8183"
+],
+[
+"mõisa juhataja",
+"5151"
+],
+[
+"mõisa perenaine",
+"5151"
+],
+[
+"mõõteseadmete insener",
+"2152"
+],
+[
+"mölder",
+"8160"
+],
+[
+"mördikäru lükkaja (hooned)",
+"9313"
+],
+[
+"mööblipolsterdaja",
+"7534"
+],
+[
+"mööblitisler",
+"7522"
+],
+[
+"mööblitootmismasina operaator",
+"7523"
+],
+[
+"mööblitööstuse insener",
+"2141"
+],
+[
+"mööblitööstuse tehnoloog",
+"2141"
+],
+[
+"müügiassistent",
+"4311"
+],
+[
+"müügiautomaatidest rahakoguja",
+"9623"
+],
+[
+"müügiesindaja",
+"3322"
+],
+[
+"müügiesindaja (arvutid)",
+"2434"
+],
+[
+"müügiesindaja (kommunikatsioonitehnoloogia)",
+"2434"
+],
+[
+"müügiesindaja (meditsiini- ja farmaatsiatooted)",
+"2433"
+],
+[
+"müügiesindaja (tööstusseadmed)",
+"2433"
+],
+[
+"müügiesindaja (tööstustooted)",
+"2433"
+],
+[
+"müügijuht",
+"3322"
+],
+[
+"müügijuht (juhatab alluvaid)",
+"1221"
+],
+[
+"müügijärgse teeninduse konsultant",
+"3322"
+],
+[
+"müügiosakonna juhataja",
+"1221"
+],
+[
+"müügisekretär",
+"4311"
+],
+[
+"müügitoe osakonna juhataja",
+"1221"
+],
+[
+"müüja (hulgimüügiasutus)",
+"5223"
+],
+[
+"müüja (jaemüügiasutus)",
+"5223"
+],
+[
+"müüja-klienditeenindaja",
+"5223"
+],
+[
+"müüjate vahetuseülem",
+"5222"
+],
+[
+"müürsepa abiline (hooned)",
+"9313"
+],
+[
+"müürsepp",
+"7112"
+],
+[
+"nafta ja maagaasi ammutamise insener",
+"2146"
+],
+[
+"naftaprotsessi operaator",
+"3134"
+],
+[
+"naftatöötlemise operaator",
+"3134"
+],
+[
+"naha ettevalmistusmasina operaator",
+"8155"
+],
+[
+"naha- ja jalatsitööstuse tehnoloog",
+"2141"
+],
+[
+"naha- ja suguhaiguste arst",
+"2212"
+],
+[
+"nahameister",
+"7318"
+],
+[
+"nahaparkimismasina operaator",
+"8155"
+],
+[
+"nahapesija",
+"9329"
+],
+[
+"nahatöötluse operaator",
+"8155"
+],
+[
+"nahavärvimismasina operaator",
+"8155"
+],
+[
+"nahktoodete koostaja",
+"8219"
+],
+[
+"nahktoodete valmistaja",
+"7536"
+],
+[
+"naiste varjupaiga järelevaataja",
+"3412"
+],
+[
+"naiste varjupaiga korraldaja",
+"2635"
+],
+[
+"naistearst",
+"2212"
+],
+[
+"naisterätsep",
+"7531"
+],
+[
+"nakkushaiguste arst",
+"2212"
+],
+[
+"nakkuskontrolliõde",
+"2221"
+],
+[
+"nakkusseireõde",
+"2221"
+],
+[
+"nakkustõrjearst",
+"2212"
+],
+[
+"nakkustõrjeõde",
+"2221"
+],
+[
+"narkoloog",
+"2212"
+],
+[
+"narkoosiarst",
+"2212"
+],
+[
+"navigaator (lennu)",
+"3153"
+],
+[
+"navigatsiooniriistade parandaja",
+"7311"
+],
+[
+"navigatsiooniriistade valmistaja",
+"7311"
+],
+[
+"neeruarst",
+"2212"
+],
+[
+"neetija",
+"7214"
+],
+[
+"nefroloog",
+"2212"
+],
+[
+"nefroloogia resident",
+"2212"
+],
+[
+"neonatoloog",
+"2212"
+],
+[
+"neurofüsioloog",
+"2212"
+],
+[
+"neurokirurg",
+"2212"
+],
+[
+"neurokirurgia resident",
+"2212"
+],
+[
+"neuroloog",
+"2212"
+],
+[
+"neuroloogia resident",
+"2212"
+],
+[
+"niidi ja lõnga ketrusmasina operaator",
+"8151"
+],
+[
+"niidi ja lõnga korrutusmasina operaator",
+"8151"
+],
+[
+"niidi ja lõnga poolimismasina operaator",
+"8151"
+],
+[
+"niidi- ja lõngaketraja",
+"7318"
+],
+[
+"niisutustööline",
+"9211"
+],
+[
+"nimekorraldaja",
+"2422"
+],
+[
+"noateritaja",
+"7224"
+],
+[
+"nooremleitnant",
+"0110"
+],
+[
+"nooremlektor",
+"2310"
+],
+[
+"nooremmaat",
+"0210"
+],
+[
+"nooremseersant",
+"0210"
+],
+[
+"nooremveebel",
+"0210"
+],
+[
+"noorsoopolitseinik",
+"5412"
+],
+[
+"noorsooteenuste spetsialist",
+"3412"
+],
+[
+"noorsootöö peaspetsialist (noorsootöötaja)",
+"2635"
+],
+[
+"noorsootöö projektijuht",
+"2635"
+],
+[
+"noorsootöö spetsialist",
+"3412"
+],
+[
+"noorsootööasutuse juht",
+"1431"
+],
+[
+"noorsootööjuht",
+"2635"
+],
+[
+"noorsootöötaja",
+"2635"
+],
+[
+"noorte heaolu spetsialist",
+"2635"
+],
+[
+"noorte töömaleva malevlane",
+"9629"
+],
+[
+"noortehosteli juht",
+"1411"
+],
+[
+"noortejuht",
+"2635"
+],
+[
+"noortekeskuse juht",
+"1431"
+],
+[
+"normitehnik",
+"3119"
+],
+[
+"notar",
+"2619"
+],
+[
+"nugade koostaja",
+"8219"
+],
+[
+"nukleaarmeditsiini tehnik",
+"3211"
+],
+[
+"nukukunstnik",
+"2651"
+],
+[
+"nukunäitleja",
+"2655"
+],
+[
+"numeroloog",
+"5161"
+],
+[
+"nunn",
+"3413"
+],
+[
+"nuudlivalmistaja",
+"7512"
+],
+[
+"nägemispuudega õpilaste õpetaja",
+"2352"
+],
+[
+"näidufikseerija",
+"9623"
+],
+[
+"näitejuht",
+"2654"
+],
+[
+"näitekirjanik",
+"2641"
+],
+[
+"näitleja",
+"2655"
+],
+[
+"närimiskummivalmistaja",
+"7512"
+],
+[
+"närviarst",
+"2212"
+],
+[
+"nõuandeadvokaat",
+"2611"
+],
+[
+"nõudepesija",
+"9412"
+],
+[
+"nõuete hindaja",
+"3315"
+],
+[
+"nõuete inspektor",
+"3315"
+],
+[
+"objektijuht",
+"3123"
+],
+[
+"oftalmoloog",
+"2212"
+],
+[
+"oftalmoloogia optik",
+"2267"
+],
+[
+"oftalmoloogia resident",
+"2212"
+],
+[
+"ohutus-ja kvaliteedijuht",
+"2421"
+],
+[
+"ohutusinsener",
+"2149"
+],
+[
+"oksjonipidaja",
+"3339"
+],
+[
+"oma tarbeks aedviljade kasvataja",
+"6310"
+],
+[
+"oma tarbeks aiasaaduste kasvataja",
+"6310"
+],
+[
+"oma tarbeks kalastaja",
+"6340"
+],
+[
+"oma tarbeks küttija",
+"6340"
+],
+[
+"oma tarbeks loomi pidav talunik",
+"6320"
+],
+[
+"oma tarbeks metsasaaduste koguja",
+"6340"
+],
+[
+"oma tarbeks segapõllumajandusega tegelev talunik",
+"6330"
+],
+[
+"oma tarbeks taimekasvatusega tegelev talunik",
+"6310"
+],
+[
+"omandiõiguse jurist",
+"2611"
+],
+[
+"omandiõiguse määramise spetsialist",
+"3411"
+],
+[
+"omanikujärelvalve spetsialist",
+"3112"
+],
+[
+"onkokirurg",
+"2212"
+],
+[
+"onkoloog",
+"2212"
+],
+[
+"onkoloogia resident",
+"2212"
+],
+[
+"onkoloogiaõde",
+"2221"
+],
+[
+"operatiivjuht",
+"1120"
+],
+[
+"operatsioonitoa abiline",
+"5329"
+],
+[
+"operatsioonitoa tehnik",
+"5329"
+],
+[
+"operatsiooniõde",
+"2221"
+],
+[
+"optik",
+"3254"
+],
+[
+"optikainsener",
+"2149"
+],
+[
+"optikariistade parandaja",
+"7311"
+],
+[
+"optikariistade valmistaja",
+"7311"
+],
+[
+"optiliste kiudude tõmbaja",
+"8142"
+],
+[
+"optiliste läätsede viimistleja",
+"7549"
+],
+[
+"optiliste läätsede vormija",
+"7549"
+],
+[
+"optometrist",
+"3254"
+],
+[
+"orelihäälestaja",
+"7312"
+],
+[
+"orelimeister",
+"7312"
+],
+[
+"organisatsiooni arenduse peaspetsialist",
+"2421"
+],
+[
+"organisatsiooni ja meetodite analüütik",
+"2421"
+],
+[
+"organisatsioonipsühholoog",
+"2634"
+],
+[
+"organist",
+"2652"
+],
+[
+"orienteeruja",
+"3421"
+],
+[
+"orkestrant",
+"2652"
+],
+[
+"orkestrijuht",
+"2652"
+],
+[
+"ortodont",
+"2261"
+],
+[
+"ortodontia resident",
+"2261"
+],
+[
+"ortodontiliste proteeside tehnik",
+"3214"
+],
+[
+"ortooside valmistaja",
+"3214"
+],
+[
+"ortoositehnik",
+"3214"
+],
+[
+"ortootikatehnik",
+"3214"
+],
+[
+"ortopeed",
+"2212"
+],
+[
+"ortopeedia füsioterapeut",
+"2264"
+],
+[
+"ortopeedia resident",
+"2212"
+],
+[
+"ortopeediliste abivahendite polsterdaja",
+"7534"
+],
+[
+"ortopeediliste jalatsite valmistaja",
+"7536"
+],
+[
+"ortopist",
+"2267"
+],
+[
+"osakonna õendusjuht või ämmaemandusjuht",
+"1342"
+],
+[
+"osakonnajuhataja (haridus- ja koolitusvaldkond)",
+"1345"
+],
+[
+"osakonnajuhataja abi",
+"3343"
+],
+[
+"osavalla vanem",
+"1112"
+],
+[
+"osavallakeskuse juhataja",
+"2422"
+],
+[
+"osavallakogu aseesimees",
+"1111"
+],
+[
+"osavallakogu esimees",
+"1111"
+],
+[
+"osavallakogu liige",
+"1111"
+],
+[
+"osteoloog",
+"2212"
+],
+[
+"osteopaat",
+"2269"
+],
+[
+"ostu-müügijuht",
+"3322"
+],
+[
+"ostuagent",
+"3323"
+],
+[
+"ostuassistent",
+"3323"
+],
+[
+"ostudirektor",
+"1324"
+],
+[
+"ostujuht",
+"1324"
+],
+[
+"ostukeskuse juht",
+"1439"
+],
+[
+"ostukoordinaator",
+"1324"
+],
+[
+"ostuspetsialist",
+"3323"
+],
+[
+"ostuvaldkonna juht",
+"1324"
+],
+[
+"otorinolarüngoloog",
+"2212"
+],
+[
+"otorinolarüngoloogia resident",
+"2212"
+],
+[
+"paadimees",
+"8350"
+],
+[
+"paadimeister",
+"7115"
+],
+[
+"paakauto juht",
+"8332"
+],
+[
+"paberi ja tselluloosi rafineerimistehase operaator",
+"3139"
+],
+[
+"paberimassi rafineerimisliini operaator",
+"3139"
+],
+[
+"paberimassi rafineerimistehase operaator",
+"3139"
+],
+[
+"paberitootmisseadmete operaatorid",
+"8171"
+],
+[
+"paberkarpide masina operaator",
+"8143"
+],
+[
+"pabertoodete koostaja",
+"8219"
+],
+[
+"pabertoodete masina operaator",
+"8143"
+],
+[
+"pagar",
+"7512"
+],
+[
+"pagar-kondiiter",
+"7512"
+],
+[
+"pagar-kondiitri õppemeister",
+"7512"
+],
+[
+"pagar-õppemeister",
+"7512"
+],
+[
+"pagarikoja meister",
+"7512"
+],
+[
+"pagaritoodete masina operaator",
+"8160"
+],
+[
+"pagasi käsitleja",
+"9333"
+],
+[
+"pagasikäitleja",
+"9333"
+],
+[
+"pakiauto juht",
+"8322"
+],
+[
+"pakikandja",
+"9621"
+],
+[
+"pakikandja-portjee",
+"9621"
+],
+[
+"pakkemasina operaator",
+"8183"
+],
+[
+"pakkimismasina operaator",
+"8183"
+],
+[
+"pakkimisoperaator",
+"8183"
+],
+[
+"palgaarvestaja",
+"4313"
+],
+[
+"palgainspektor",
+"3359"
+],
+[
+"palgilõikamisseadmete operaator",
+"8172"
+],
+[
+"palgilõikusmasina operaator (metsas)",
+"8341"
+],
+[
+"palgimasina operaator (metsas)",
+"8341"
+],
+[
+"palgiveoki juht (metsas)",
+"8341"
+],
+[
+"paljundaja",
+"4415"
+],
+[
+"palkmajade ehitaja",
+"7111"
+],
+[
+"palsameerija",
+"5163"
+],
+[
+"pandimajapidaja",
+"4213"
+],
+[
+"panga kliendihaldur",
+"4211"
+],
+[
+"pangajuht",
+"1346"
+],
+[
+"panganduse osakonnajuhataja",
+"1346"
+],
+[
+"pangateller",
+"4211"
+],
+[
+"pankrotihaldur",
+"2411"
+],
+[
+"papjeemašee valmistaja",
+"8143"
+],
+[
+"papptoodete koostaja",
+"8219"
+],
+[
+"papptoodete masina operaator",
+"8143"
+],
+[
+"parafiinitehase operaator",
+"3134"
+],
+[
+"parafiinitootmisliini operaator",
+"8131"
+],
+[
+"parandusasutuse juht",
+"1349"
+],
+[
+"parandusteenuseid osutava ettevõtte juht",
+"1439"
+],
+[
+"parandusõppeõpetaja",
+"2352"
+],
+[
+"pardainsener",
+"3153"
+],
+[
+"pardamehaanik",
+"3153"
+],
+[
+"pardateenindaja",
+"5111"
+],
+[
+"pardikasvataja",
+"6122"
+],
+[
+"pargiaednik",
+"6113"
+],
+[
+"pargikoristaja",
+"9613"
+],
+[
+"parkal",
+"7535"
+],
+[
+"parketiladuja",
+"7122"
+],
+[
+"parketipaigaldaja",
+"7122"
+],
+[
+"parkimisautomaatidest rahakoguja",
+"9623"
+],
+[
+"parkimiskontrolör",
+"9629"
+],
+[
+"parklatöötaja",
+"9629"
+],
+[
+"parlamendisaadik",
+"1111"
+],
+[
+"partnerlussuhete juht",
+"2422"
+],
+[
+"parukategija",
+"7531"
+],
+[
+"parvlaeva madrus",
+"8350"
+],
+[
+"passiametnik (väljastamine)",
+"3354"
+],
+[
+"passikontrolliametnik",
+"3351"
+],
+[
+"pastor",
+"2636"
+],
+[
+"patendiekspert",
+"3354"
+],
+[
+"patendivolinik",
+"2611"
+],
+[
+"patoloog",
+"2212"
+],
+[
+"patoloog-kohtuarsti resident",
+"2212"
+],
+[
+"patoloogia resident",
+"2212"
+],
+[
+"patoloogialabori tehnik",
+"3212"
+],
+[
+"patoloogiasekretär",
+"3344"
+],
+[
+"patoloogiateenistuse assistent",
+"5329"
+],
+[
+"patrullpolitseinik",
+"5412"
+],
+[
+"patsiendihooldaja",
+"5321"
+],
+[
+"patsiendihoolduse sekretär",
+"3344"
+],
+[
+"peaarst",
+"1342"
+],
+[
+"peaballettmeister",
+"2653"
+],
+[
+"peadirektor (riigiasutus)",
+"1112"
+],
+[
+"peadirektori asetäitja (riigiasutus)",
+"1112"
+],
+[
+"peadirigent",
+"2652"
+],
+[
+"peadramaturg",
+"2641"
+],
+[
+"peafinantsist",
+"2411"
+],
+[
+"peakokk",
+"3434"
+],
+[
+"peakokk ettevõtte juhi ülesannetes",
+"3434"
+],
+[
+"peakonsul",
+"1112"
+],
+[
+"peakunstnik",
+"2651"
+],
+[
+"pealelööja (sepaabiline)",
+"9329"
+],
+[
+"peaminister",
+"1111"
+],
+[
+"peanäitejuht",
+"2654"
+],
+[
+"peaoperaator",
+"2654"
+],
+[
+"peapiiskop",
+"2636"
+],
+[
+"pearaamatupidaja",
+"2411"
+],
+[
+"peatreener",
+"3422"
+],
+[
+"peavarahoidja",
+"1349"
+],
+[
+"pedaalsõidukijuht (velotakso)",
+"9331"
+],
+[
+"pedagoogi abi",
+"5312"
+],
+[
+"pediaater",
+"2212"
+],
+[
+"pediaatria resident",
+"2212"
+],
+[
+"pediaatriaosakonna valvearst",
+"2212"
+],
+[
+"pediküürija",
+"5142"
+],
+[
+"pehme mööbli valmistaja",
+"7534"
+],
+[
+"pensioniametnik",
+"3353"
+],
+[
+"pereabi teenuste juht",
+"1344"
+],
+[
+"pereabi teenuste spetsialist",
+"3412"
+],
+[
+"perearst",
+"2211"
+],
+[
+"perekodu juhataja",
+"1344"
+],
+[
+"perekonnaseisutoimingute peaspetsialist",
+"2619"
+],
+[
+"perekonnaseisutoimingute spetsialist",
+"3342"
+],
+[
+"peremeditsiini resident",
+"2211"
+],
+[
+"perenõustaja",
+"2635"
+],
+[
+"pereplaneerimise nõustaja",
+"3259"
+],
+[
+"pereterapeut",
+"2635"
+],
+[
+"perevanem",
+"3412"
+],
+[
+"perevanema abiline",
+"3412"
+],
+[
+"pereõde",
+"2221"
+],
+[
+"periodontoloog",
+"2261"
+],
+[
+"personaalpanganduse haldur",
+"2412"
+],
+[
+"personali peaspetsialist",
+"2423"
+],
+[
+"personali tippspetsialist",
+"2423"
+],
+[
+"personaliarvestaja",
+"4416"
+],
+[
+"personaliekspert",
+"2423"
+],
+[
+"personalijuht",
+"1212"
+],
+[
+"personaliosakonna juhataja",
+"1212"
+],
+[
+"personalitöö assistent",
+"4416"
+],
+[
+"personalitöötaja",
+"4416"
+],
+[
+"personalivärbaja",
+"3333"
+],
+[
+"pesukorraldaja",
+"9121"
+],
+[
+"pesumaja tööline",
+"9121"
+],
+[
+"pesumasina operaator",
+"8157"
+],
+[
+"pesupesemise operaator",
+"8157"
+],
+[
+"pesupesija",
+"8157"
+],
+[
+"pesutriikimise operaator",
+"8157"
+],
+[
+"pettuste tõkestamise ekspert",
+"2421"
+],
+[
+"pianist",
+"2652"
+],
+[
+"pidevkaevandusseadme operaator",
+"8111"
+],
+[
+"pidurisüsteemide mehaanik",
+"7231"
+],
+[
+"piimakarja kasvataja",
+"6121"
+],
+[
+"piimandustehnik",
+"3142"
+],
+[
+"piimatoodete masina operaator",
+"8160"
+],
+[
+"piimatoodete valmistaja",
+"7513"
+],
+[
+"piimatöötlemismasina operaator",
+"8160"
+],
+[
+"piirivalveinspektor",
+"3351"
+],
+[
+"piirkonna sotsiaalhoolekande ametnik",
+"2635"
+],
+[
+"piirkonnavanem",
+"5412"
+],
+[
+"piiskop",
+"2636"
+],
+[
+"pikaajalisel kaitstud töö teenusel (pkt) abitööline",
+"9629"
+],
+[
+"pikapäevarühma kasvataja",
+"5311"
+],
+[
+"pikapäevarühma õpetaja",
+"2341"
+],
+[
+"pildiraamide tegija",
+"7522"
+],
+[
+"pildirestauraator",
+"2651"
+],
+[
+"piletikontrolör (teatris, kinos)",
+"9629"
+],
+[
+"piletikontrolör (ühistransport)",
+"5112"
+],
+[
+"piletimüüja (meelelahutus- ja spordisündmused)",
+"5230"
+],
+[
+"piletimüüja (meelelahutus-, spordisündmused jms)",
+"5230"
+],
+[
+"piletite kättetoimetaja",
+"9621"
+],
+[
+"piljardiinstruktor",
+"3423"
+],
+[
+"piljardisaali juhataja",
+"1431"
+],
+[
+"piljardisaali juht",
+"1431"
+],
+[
+"pillihäälestaja",
+"7312"
+],
+[
+"pillikogu spetsialist",
+"4411"
+],
+[
+"pilliroopunuja",
+"7317"
+],
+[
+"piloot",
+"3153"
+],
+[
+"piloot (õhusõiduki)",
+"3153"
+],
+[
+"pimikutehnik",
+"8132"
+],
+[
+"pingipaigaldaja (veokid)",
+"8211"
+],
+[
+"pinnase ettevalmistaja",
+"9312"
+],
+[
+"pitsavalmistaja",
+"9411"
+],
+[
+"pkt abitöötaja",
+"9629"
+],
+[
+"pkt lihttööline",
+"9629"
+],
+[
+"plaadiahju operaator",
+"8181"
+],
+[
+"plaadimontöör (siidtrükk)",
+"7321"
+],
+[
+"plaatija",
+"7122"
+],
+[
+"plaatkatuste ehitaja",
+"7121"
+],
+[
+"plakatikleepija",
+"9510"
+],
+[
+"plakatikunstnik",
+"2651"
+],
+[
+"planeerimise peaspetsialist",
+"2421"
+],
+[
+"planeerimistehnik",
+"3119"
+],
+[
+"planeeringuspetsialist",
+"3112"
+],
+[
+"plastika- ja rekonstruktiivkirurgia resident",
+"2212"
+],
+[
+"plastikakirurg",
+"2212"
+],
+[
+"plastikeemik",
+"2113"
+],
+[
+"plastipressimismasina operaator",
+"8142"
+],
+[
+"plastist kaablimantlite masina operaator",
+"8142"
+],
+[
+"plastitehnoloog",
+"2145"
+],
+[
+"plastivormija",
+"8142"
+],
+[
+"plastlaminaadi pressi operaator",
+"8142"
+],
+[
+"plastmänguasjade koostaja",
+"8219"
+],
+[
+"plastpaatide ehitaja",
+"8142"
+],
+[
+"plastpudelite puhumismasina operaator",
+"8142"
+],
+[
+"plasttoodete koostaja",
+"8219"
+],
+[
+"plasttoodete masina operaator",
+"8142"
+],
+[
+"pleegitusoperaator",
+"7521"
+],
+[
+"plekk-katuste ehitaja",
+"7121"
+],
+[
+"plekksepp",
+"7213"
+],
+[
+"pliiatsite koostaja",
+"8219"
+],
+[
+"pliiatsitootmise operaator",
+"8131"
+],
+[
+"plokktrüki mehaanik",
+"7322"
+],
+[
+"pneumo- ja hüdrosüsteemide mehaanik (õhusõidukid)",
+"7232"
+],
+[
+"podiaater",
+"2269"
+],
+[
+"podoloog",
+"3259"
+],
+[
+"poeet",
+"2641"
+],
+[
+"pokkerimängija",
+"3421"
+],
+[
+"poksija",
+"3421"
+],
+[
+"poliitika planeerimisjuht",
+"1213"
+],
+[
+"poliitikaanalüütik",
+"2422"
+],
+[
+"poliitikajuht",
+"1213"
+],
+[
+"poliitikanõunik",
+"2422"
+],
+[
+"poliitiline nõunik",
+"2422"
+],
+[
+"poliitiline nõustaja",
+"2422"
+],
+[
+"politoloog",
+"2633"
+],
+[
+"politseiinspektor",
+"3355"
+],
+[
+"politseinik",
+"5412"
+],
+[
+"politseiprefekt",
+"1112"
+],
+[
+"politseiuurija",
+"3355"
+],
+[
+"poognajärjestaja",
+"7323"
+],
+[
+"poognamasina operaator (tselluloos ja paber)",
+"8171"
+],
+[
+"poolija",
+"8151"
+],
+[
+"pootsman",
+"8350"
+],
+[
+"portfellihaldur",
+"2412"
+],
+[
+"portjee",
+"5153"
+],
+[
+"portreefotograaf",
+"3431"
+],
+[
+"portreemaalija",
+"2651"
+],
+[
+"posti kättetoimetaja",
+"4412"
+],
+[
+"postikontrollija",
+"4412"
+],
+[
+"postiljon",
+"4412"
+],
+[
+"postisorteerija",
+"4412"
+],
+[
+"postivahetuskorraldaja",
+"4323"
+],
+[
+"postkontori letitöötaja",
+"4211"
+],
+[
+"potisepp",
+"7314"
+],
+[
+"pottsepp",
+"7112"
+],
+[
+"praamijuht",
+"8350"
+],
+[
+"praksiseõde",
+"3221"
+],
+[
+"praktikainstruktor",
+"2320"
+],
+[
+"praktikajuhendaja",
+"2320"
+],
+[
+"praktikajuht",
+"2359"
+],
+[
+"praktikakoordinaator",
+"3343"
+],
+[
+"praktikakorraldaja",
+"3343"
+],
+[
+"praktikakorralduse juht",
+"2359"
+],
+[
+"praost",
+"2636"
+],
+[
+"preester",
+"2636"
+],
+[
+"prefekt",
+"1112"
+],
+[
+"presbüter",
+"2636"
+],
+[
+"president",
+"1111"
+],
+[
+"pressiesindaja",
+"2432"
+],
+[
+"prillipoe optik",
+"3254"
+],
+[
+"prilliraamide koostaja",
+"8219"
+],
+[
+"professor",
+"2310"
+],
+[
+"profiilmetalli tõmbaja ja pressija",
+"8121"
+],
+[
+"programmeerija-analüütik",
+"2512"
+],
+[
+"programmeerimisassistent",
+"3512"
+],
+[
+"programmikoordinaator (ringhääling)",
+"3435"
+],
+[
+"programmjuhtimispingi operaator (metall)",
+"7223"
+],
+[
+"programmjuhtimispingi seadistaja (metall)",
+"7223"
+],
+[
+"projekteerimisinsener",
+"2142"
+],
+[
+"prokurör",
+"2611"
+],
+[
+"promootor",
+"3339"
+],
+[
+"prorektori assistent",
+"3343"
+],
+[
+"proteesiarst",
+"2261"
+],
+[
+"proteeside valmistaja",
+"3214"
+],
+[
+"proteesitehnik",
+"3214"
+],
+[
+"protesist",
+"2261"
+],
+[
+"protokollija",
+"4131"
+],
+[
+"protseduuride õde",
+"2221"
+],
+[
+"protsesside spetsialist",
+"2421"
+],
+[
+"protsessihaldur",
+"2421"
+],
+[
+"proviisor",
+"2262"
+],
+[
+"proviisori assistent",
+"3213"
+],
+[
+"prügi ringlussevõtu tööline",
+"9612"
+],
+[
+"prügiauto juht",
+"8332"
+],
+[
+"prügikoguja",
+"9611"
+],
+[
+"prügilaadija",
+"9611"
+],
+[
+"prügisorteerija",
+"9612"
+],
+[
+"prügivedaja",
+"9611"
+],
+[
+"psühhiaater",
+"2212"
+],
+[
+"psühhiaatria resident",
+"2212"
+],
+[
+"psühhiaatriaõde",
+"2221"
+],
+[
+"psühhiaatriline abistaja",
+"5321"
+],
+[
+"psühholoog",
+"2634"
+],
+[
+"psühhoterapeut",
+"2634"
+],
+[
+"psühhoterapeut (kliinilise psühholoogi haridust eeldav)",
+"2269"
+],
+[
+"psühhoterapeut (psühhiaatri haridust eeldav)",
+"2212"
+],
+[
+"publikatsioonide kujundaja",
+"2166"
+],
+[
+"pudelipesu operaator",
+"8160"
+],
+[
+"pudelisorteerija tehases",
+"9329"
+],
+[
+"pudelite täitja",
+"8183"
+],
+[
+"puhastusteenindaja",
+"9112"
+],
+[
+"puhastusteenistuse juht",
+"1219"
+],
+[
+"puhastusteenistuse osakonnajuht",
+"1219"
+],
+[
+"puhastusteenistusettevõtte juht",
+"1219"
+],
+[
+"puhkekeskuse juhataja",
+"1431"
+],
+[
+"puhkekeskuse juht",
+"1431"
+],
+[
+"puhkpillide parandaja",
+"7312"
+],
+[
+"puhkpilliõpetaja (huvikoolid ja eratunnid)",
+"2354"
+],
+[
+"puhvetipidaja",
+"5246"
+],
+[
+"puidu ettevalmistaja",
+"7521"
+],
+[
+"puidu täppissaagija",
+"7523"
+],
+[
+"puidu- ja paberitehnoloog",
+"2141"
+],
+[
+"puidu- ja paberitööstuse insener",
+"2141"
+],
+[
+"puiduhakkeseadmete operaator (paberi tootmine)",
+"8171"
+],
+[
+"puidukeemia protsessijuhtimistehnik",
+"3133"
+],
+[
+"puidukuivataja",
+"7521"
+],
+[
+"puidukuivatioperaator",
+"7521"
+],
+[
+"puidukuivatusahju operaator",
+"7521"
+],
+[
+"puidumärgistaja",
+"6210"
+],
+[
+"puidumõõdistaja",
+"6210"
+],
+[
+"puidupainutaja",
+"7522"
+],
+[
+"puidupinkide seadistaja-operaator, puidutöötlemismasina seadistusoperaator",
+"7523"
+],
+[
+"puidurestauraator",
+"7522"
+],
+[
+"puidusorteerija",
+"7521"
+],
+[
+"puidutoodete koostaja",
+"8219"
+],
+[
+"puidutreial",
+"7523"
+],
+[
+"puidutreipingi operaator",
+"7523"
+],
+[
+"puidutöötleja",
+"7521"
+],
+[
+"puidutöötlemismasina operaator",
+"7523"
+],
+[
+"puidutöötlemismasina seadistaja",
+"7523"
+],
+[
+"puidutöötlemismasina seadistaja-operaator",
+"7523"
+],
+[
+"puidutöötlemismasina seadistusoperaator",
+"7523"
+],
+[
+"puidutöötlemisseadmete operaator",
+"8172"
+],
+[
+"puitmaja ehituse objektijuht",
+"3123"
+],
+[
+"puitmajade tootmisjuht",
+"1321"
+],
+[
+"puitmööbli koostaja/paigaldaja",
+"8219"
+],
+[
+"puitmööbli viimistleja",
+"7522"
+],
+[
+"puitpõranda paigaldaja",
+"7122"
+],
+[
+"puittoodete viimistleja",
+"7522"
+],
+[
+"puitšabloonide valmistaja",
+"7522"
+],
+[
+"puksiirijuht",
+"8350"
+],
+[
+"pulmakorraldaja",
+"3332"
+],
+[
+"pulmonoloog",
+"2212"
+],
+[
+"pulmonoloogia resident",
+"2212"
+],
+[
+"pulmonoloogiaõde",
+"2221"
+],
+[
+"pumbamasinist (v.a nafta ja maagaas)",
+"3132"
+],
+[
+"pumpla (nafta ja maagaas) operaator",
+"3139"
+],
+[
+"pumpla (v.a nafta ja maagaas) operaator",
+"3132"
+],
+[
+"punktimassaažiga ravitseja",
+"3255"
+],
+[
+"punumismasina operaator",
+"8152"
+],
+[
+"punutistemasina operaator",
+"8159"
+],
+[
+"purjetaja",
+"3421"
+],
+[
+"purjetamisinstruktor",
+"3423"
+],
+[
+"purusti operaator (maavarade või kivimite töötlemine)",
+"8112"
+],
+[
+"puudega isikute teenuste spetsialist",
+"3412"
+],
+[
+"puudega lapse tugiisik",
+"5311"
+],
+[
+"puuistutaja",
+"9215"
+],
+[
+"puukooli lihttööline",
+"9214"
+],
+[
+"puukooli töötaja",
+"6113"
+],
+[
+"puulõhkuja",
+"9624"
+],
+[
+"puulõhkumismasina operaator (metsas)",
+"8341"
+],
+[
+"puulõikemasina operaator",
+"7523"
+],
+[
+"puunikerdaja",
+"7522"
+],
+[
+"puupuhkpillimeister",
+"7312"
+],
+[
+"puur- ja mäetööde tehnik-mehaanik",
+"3117"
+],
+[
+"puuraidur",
+"6210"
+],
+[
+"puurimisülema abi",
+"8113"
+],
+[
+"puurplatvormi operaator",
+"8113"
+],
+[
+"puurseadmete operaator",
+"8113"
+],
+[
+"puurseadmete tehnik-mehaanik",
+"3115"
+],
+[
+"puurtorni operaator",
+"8113"
+],
+[
+"puurtornitööline",
+"8113"
+],
+[
+"puusöepõletaja",
+"6210"
+],
+[
+"puutoodete valmistaja",
+"7317"
+],
+[
+"puuvilja korjaja",
+"9211"
+],
+[
+"puuvilja kvaliteedimääraja",
+"7515"
+],
+[
+"puuviljade konserveerija",
+"7514"
+],
+[
+"puuviljakasvataja",
+"6112"
+],
+[
+"puuviljakorjaja",
+"9211"
+],
+[
+"puuviljasegude valmistaja",
+"7514"
+],
+[
+"puuviljatöötluse operaator",
+"8160"
+],
+[
+"puuviljelustehnik",
+"3142"
+],
+[
+"päevahoiu töötaja",
+"5311"
+],
+[
+"päevakeskuse juht",
+"1344"
+],
+[
+"päikeseelektrijaama operaator",
+"3131"
+],
+[
+"päikesevarjude koostaja",
+"8219"
+],
+[
+"pärilikkusearst",
+"2212"
+],
+[
+"pärlikasvataja",
+"6221"
+],
+[
+"päästeala ekspert",
+"2149"
+],
+[
+"päästeala spetsialist",
+"3359"
+],
+[
+"päästeala tippspetsialist",
+"2149"
+],
+[
+"päästeala üksuse juhataja",
+"1349"
+],
+[
+"päästekeskuse juht",
+"1112"
+],
+[
+"päästetuuker",
+"7541"
+],
+[
+"päästetöötaja",
+"5411"
+],
+[
+"päästja",
+"5411"
+],
+[
+"põetaja (hoolekandeasutuses)",
+"5321"
+],
+[
+"põetaja (kodus)",
+"5322"
+],
+[
+"põetaja (tervishoiuasutuses)",
+"5321"
+],
+[
+"põhiõpetaja",
+"2351"
+],
+[
+"põllukultuuride viljeluse tehnik",
+"3142"
+],
+[
+"põllumajandus- ja tööstusmasinate hooldaja",
+"7233"
+],
+[
+"põllumajandus- ja tööstusmasinate seadistaja",
+"7233"
+],
+[
+"põllumajanduse nõuandja",
+"2132"
+],
+[
+"põllumajanduse oskustöötaja (karjakasvatus)",
+"6121"
+],
+[
+"põllumajanduse oskustöötaja (põllukultuurid)",
+"6111"
+],
+[
+"põllumajanduse oskustöötaja (segakultuurid)",
+"6114"
+],
+[
+"põllumajanduse oskustöötaja (segapõllumajandus)",
+"6130"
+],
+[
+"põllumajandusettevõtte juht",
+"1311"
+],
+[
+"põllumajandusinspektor",
+"3359"
+],
+[
+"põllumajandusmasinate juht",
+"8341"
+],
+[
+"põllumajandusmasinate remondimehaanik",
+"7233"
+],
+[
+"põllumajandusmasinate remondimehaanik-õppemeister",
+"7233"
+],
+[
+"põllumajandusteadlane",
+"2132"
+],
+[
+"põllusaaduste ja loomakasvatuse lihttööline",
+"9213"
+],
+[
+"põllutööline",
+"9211"
+],
+[
+"pühapäevakooli õpetaja",
+"3413"
+],
+[
+"raadio saatejuht",
+"2656"
+],
+[
+"raadiodiktor",
+"2656"
+],
+[
+"raadiolavastaja",
+"2654"
+],
+[
+"raadiolokatsiooni tehnik",
+"3522"
+],
+[
+"raadiomontöör",
+"7421"
+],
+[
+"raadionavigatsiooni tehnik",
+"3522"
+],
+[
+"raadionavigatsiooni tehnik-mehaanik",
+"3115"
+],
+[
+"raadioparandaja",
+"7421"
+],
+[
+"raadioprodutsent",
+"2654"
+],
+[
+"raadiotehnik",
+"3114"
+],
+[
+"raadiotoimetaja",
+"2642"
+],
+[
+"raamatukogu assistent",
+"4411"
+],
+[
+"raamatukogu juhataja",
+"1349"
+],
+[
+"raamatukogu juht",
+"1349"
+],
+[
+"raamatukogu kartoteegipidaja",
+"4411"
+],
+[
+"raamatukogu kataloogija",
+"4411"
+],
+[
+"raamatukogu laenutustöötaja",
+"4411"
+],
+[
+"raamatukogu osakonnajuhataja",
+"1349"
+],
+[
+"raamatukogu spetsialist",
+"4411"
+],
+[
+"raamatukogu tugispetsialist",
+"4411"
+],
+[
+"raamatukoguhoidja",
+"2622"
+],
+[
+"raamatukogutehnik",
+"3433"
+],
+[
+"raamatukogutöö mujal liigitamata assistendid",
+"4411"
+],
+[
+"raamatukogutöötaja",
+"4411"
+],
+[
+"raamatukohrutaja",
+"7323"
+],
+[
+"raamatukriitik",
+"2642"
+],
+[
+"raamatuköitja",
+"7323"
+],
+[
+"raamatupidaja, raamatupidaja assistent, raamatupidaja abi",
+"3313"
+],
+[
+"raamatupidamis- ja maksualase nõustamisettevõtte juht",
+"1349"
+],
+[
+"raamatupidamisametnik",
+"4311"
+],
+[
+"raamatupidamisarvestuse pidaja",
+"3313"
+],
+[
+"raamatupidamise spetsialist",
+"3313"
+],
+[
+"raamatupidamisettevõtte juht",
+"1349"
+],
+[
+"raamatupidamisosakonna juhataja",
+"1349"
+],
+[
+"raamatupidamistöötaja",
+"4311"
+],
+[
+"raamatutoimetaja",
+"2641"
+],
+[
+"raamatuviimistleja",
+"7323"
+],
+[
+"raamatuõmbleja",
+"7323"
+],
+[
+"raba lihttööline",
+"9211"
+],
+[
+"raba lihttööline",
+"9311"
+],
+[
+"rabi",
+"2636"
+],
+[
+"radarielektroonik-seadistaja",
+"7421"
+],
+[
+"radaritehnik",
+"3114"
+],
+[
+"radioloog",
+"2212"
+],
+[
+"radioloogia abiline",
+"5329"
+],
+[
+"radioloogia resident",
+"2212"
+],
+[
+"radioloogiatehnik",
+"3211"
+],
+[
+"radioloogiatehnik (-õde) hambaravis",
+"3211"
+],
+[
+"radioloogiaõde",
+"3211"
+],
+[
+"radist",
+"3521"
+],
+[
+"rafineerimisprotsessi insener",
+"2145"
+],
+[
+"rafineerimisprotsessi tehnik",
+"3134"
+],
+[
+"rahalaenaja",
+"4213"
+],
+[
+"rahanduse kontoritöötaja",
+"4312"
+],
+[
+"rahandusosakonna juhataja",
+"1211"
+],
+[
+"rahanduspoliitika nõunik",
+"2631"
+],
+[
+"rahapesu tõkestamise ekspert",
+"2413"
+],
+[
+"rahatöötleja",
+"4311"
+],
+[
+"rahavahetaja",
+"4211"
+],
+[
+"rahvamaja juhataja",
+"1431"
+],
+[
+"rahvamaja juht",
+"1431"
+],
+[
+"rahvameditsiini kasutav ämmaemand",
+"3222"
+],
+[
+"rahvastikutoimingute peaspetsialist",
+"2619"
+],
+[
+"rahvastikutoimingute spetsialist",
+"3342"
+],
+[
+"rahvastikutoimingute tippspetsialist",
+"2619"
+],
+[
+"rahvatervise jms nõunik",
+"2263"
+],
+[
+"rahvuspargi juhataja",
+"2133"
+],
+[
+"rahvusvahelise koostöö juht",
+"1349"
+],
+[
+"rahvusvahelise koostöö koordinaator",
+"2422"
+],
+[
+"rahvusvahelise koostöö nõunik",
+"2422"
+],
+[
+"rahvusvaheliste suhete juht",
+"2422"
+],
+[
+"rahvusvaheliste suhete nõunik",
+"2422"
+],
+[
+"rahvusvaheliste suhete projektijuht",
+"2422"
+],
+[
+"rahvusvaheliste suhete spetsialist",
+"2422"
+],
+[
+"rahvusvaheliste vedude autojuht",
+"8332"
+],
+[
+"raietööline",
+"6210"
+],
+[
+"rajatiste haldur",
+"1219"
+],
+[
+"rakenduse administraator (it)",
+"2514"
+],
+[
+"rakenduste programmeerija",
+"2514"
+],
+[
+"raketimootorite osade mehaanik",
+"7232"
+],
+[
+"rakiselukksepp",
+"7222"
+],
+[
+"rakugeneetik",
+"2131"
+],
+[
+"rammnuia juht",
+"8342"
+],
+[
+"rannavalvur",
+"5419"
+],
+[
+"rannikupüügilaeva juht",
+"6222"
+],
+[
+"rasterdaja",
+"7321"
+],
+[
+"ratassepp",
+"7522"
+],
+[
+"ratastooliparandaja",
+"7234"
+],
+[
+"ratsutaja",
+"3421"
+],
+[
+"ratsutamisinstruktor",
+"3423"
+],
+[
+"ratsutamiskooli juhataja",
+"1431"
+],
+[
+"ratsutamiskooli juht",
+"1431"
+],
+[
+"raudtee eriveeremi juht",
+"8311"
+],
+[
+"raudtee pidurdusseadmete operaator",
+"8312"
+],
+[
+"raudtee pöörmeseadja",
+"8312"
+],
+[
+"raudtee signaliseerija",
+"8312"
+],
+[
+"raudteejaama juht",
+"1324"
+],
+[
+"raudteeremondi tööline",
+"9312"
+],
+[
+"raudteevaht",
+"8312"
+],
+[
+"ravijuht",
+"1342"
+],
+[
+"ravikehakultuuri õpetaja",
+"2264"
+],
+[
+"ravikehakultuuriõpetaja assistent",
+"3255"
+],
+[
+"ravikindlustuse arvelduste sekretär",
+"3344"
+],
+[
+"ravimassöör",
+"3255"
+],
+[
+"ravimifirma apteeker",
+"2262"
+],
+[
+"ravimite ja hügieenitarvete masinate operaatorid",
+"8131"
+],
+[
+"ravipuhkuse spetsialist",
+"2269"
+],
+[
+"ravivõimlemise instruktor",
+"2264"
+],
+[
+"reaktiivmootorite mehaanik",
+"7232"
+],
+[
+"reamees",
+"0310"
+],
+[
+"referent",
+"3343"
+],
+[
+"registraator",
+"4312"
+],
+[
+"registreerimisleti (check-in’i) ametnik",
+"4221"
+],
+[
+"registreerimisleti (check-in’i) töötaja",
+"4221"
+],
+[
+"registreeritud õde",
+"3221"
+],
+[
+"registrisekretär",
+"4415"
+],
+[
+"registritöötaja",
+"4415"
+],
+[
+"rehvipaigaldaja",
+"8141"
+],
+[
+"rehviparandaja",
+"8141"
+],
+[
+"rehvitehnik",
+"7231"
+],
+[
+"rehvivahetaja",
+"7231"
+],
+[
+"rehvivalmistaja",
+"8141"
+],
+[
+"reisibüroo ametnik",
+"4221"
+],
+[
+"reisibüroo juhataja",
+"1439"
+],
+[
+"reisibüroo juht",
+"1439"
+],
+[
+"reisibüroo klienditeenindaja",
+"4221"
+],
+[
+"reisibüroo töötaja",
+"4221"
+],
+[
+"reisijuht",
+"5113"
+],
+[
+"reisikonsultant",
+"4221"
+],
+[
+"reisikorraldaja",
+"4221"
+],
+[
+"reisikottide viimistleja",
+"8219"
+],
+[
+"reklaami tippspetsialist",
+"2431"
+],
+[
+"reklaamiagent",
+"3339"
+],
+[
+"reklaamifotograaf",
+"3431"
+],
+[
+"reklaamijuht",
+"1222"
+],
+[
+"reklaamijuht (juhatab alluvaid)",
+"1222"
+],
+[
+"reklaamikampaaniate spetsialist",
+"2431"
+],
+[
+"reklaamikirjutaja",
+"2431"
+],
+[
+"reklaamikonsultant",
+"2431"
+],
+[
+"reklaamimodell",
+"5241"
+],
+[
+"reklaamimüüja",
+"3339"
+],
+[
+"reklaamiosakonna töötaja",
+"4419"
+],
+[
+"reklaamispetsialist",
+"2431"
+],
+[
+"reklaamlehtede jagaja",
+"9510"
+],
+[
+"reklaamlehtede kättetoimetaja",
+"9621"
+],
+[
+"rekreatsioonikorraldaja",
+"3423"
+],
+[
+"rektori nõunik",
+"2421"
+],
+[
+"rekvisiitor",
+"3435"
+],
+[
+"rekvisiitor (ringhääling)",
+"3435"
+],
+[
+"religioonivaldkonna mujal liigitamata keskastme spetsialistid",
+"3413"
+],
+[
+"relvasepp",
+"7222"
+],
+[
+"relvur",
+"5414"
+],
+[
+"remondi abitööline",
+"9622"
+],
+[
+"remondi- ja hoolduselektrik",
+"7411"
+],
+[
+"remondielektrik",
+"7411"
+],
+[
+"remondilukksepp",
+"7233"
+],
+[
+"remondipuusepp",
+"7115"
+],
+[
+"reoveepuhastusjaama operaator",
+"3132"
+],
+[
+"repetiitor",
+"2653"
+],
+[
+"reporter",
+"2642"
+],
+[
+"ressursiplaneerija-analüütik",
+"2423"
+],
+[
+"restauratiivse hambaravi arst",
+"2261"
+],
+[
+"restaureerimiskunstnik",
+"2651"
+],
+[
+"restorani juhataja",
+"1412"
+],
+[
+"restorani juht",
+"1412"
+],
+[
+"reumaarst",
+"2212"
+],
+[
+"reumatoloog",
+"2212"
+],
+[
+"reumatoloogia resident",
+"2212"
+],
+[
+"revident",
+"2411"
+],
+[
+"režissööri assistent",
+"2654"
+],
+[
+"režissööri assistent (ringhääling)",
+"3435"
+],
+[
+"riidehoidja",
+"9629"
+],
+[
+"riidehoiutöötaja",
+"9629"
+],
+[
+"riidekuduja",
+"7318"
+],
+[
+"riidepressi operaator",
+"8157"
+],
+[
+"riidevärvimismasina operaator",
+"8154"
+],
+[
+"riigiarhivaar",
+"1112"
+],
+[
+"riigiarhivaari asetäitja",
+"1112"
+],
+[
+"riigihangete spetsialist",
+"3411"
+],
+[
+"riigihangete tippspetsialist",
+"2619"
+],
+[
+"riigikogu esimees",
+"1111"
+],
+[
+"riigikogu liige",
+"1111"
+],
+[
+"riigikohtu liige",
+"2612"
+],
+[
+"riigikohtunik",
+"2612"
+],
+[
+"riigikontrolör",
+"1112"
+],
+[
+"riigiprokurör",
+"1112"
+],
+[
+"riigisekretär",
+"1112"
+],
+[
+"riiklik lepitaja",
+"1112"
+],
+[
+"rikastusmasina operaator (maavarad)",
+"8112"
+],
+[
+"rikšajuht",
+"9331"
+],
+[
+"rikšavedaja",
+"9331"
+],
+[
+"rindkerekirurg",
+"2212"
+],
+[
+"ringhäälingu ettevõtte juht",
+"1330"
+],
+[
+"ringhäälingu osakonna juhataja",
+"1330"
+],
+[
+"ringhäälinguinsener",
+"2153"
+],
+[
+"ringhäälinguseadmete operaator",
+"3521"
+],
+[
+"ringhäälingutehnik",
+"3521"
+],
+[
+"ringijuht",
+"2359"
+],
+[
+"ringijuht (keeled)",
+"2353"
+],
+[
+"ringijuht (kunst)",
+"2355"
+],
+[
+"ringijuht (muusika)",
+"2354"
+],
+[
+"ringijuht (sport)",
+"3422"
+],
+[
+"ringkonnakohtu kohtunik",
+"2612"
+],
+[
+"ringkonnakohtunik",
+"2612"
+],
+[
+"ripsmetehnik",
+"5142"
+],
+[
+"riski tippspetsialist",
+"2422"
+],
+[
+"riskijuht",
+"2422"
+],
+[
+"robootika ringijuht",
+"2359"
+],
+[
+"robotioperaator",
+"3139"
+],
+[
+"robotitehnik",
+"3119"
+],
+[
+"romaanikirjanik",
+"2641"
+],
+[
+"rongi konduktor",
+"5112"
+],
+[
+"rongide remondiettevõtte juht",
+"1321"
+],
+[
+"rongide remondiosakonna juhataja",
+"1321"
+],
+[
+"rongijuhi abi",
+"8311"
+],
+[
+"rongijuht",
+"8311"
+],
+[
+"rongikoostaja",
+"8312"
+],
+[
+"rongikoostaja abi",
+"8312"
+],
+[
+"rongimootorite mehaanik",
+"7233"
+],
+[
+"roog- või õlgkatuste ehitaja",
+"7121"
+],
+[
+"roogkatuste ehitaja",
+"7121"
+],
+[
+"roosikasvataja",
+"6113"
+],
+[
+"rulltrükimasina operaator",
+"7322"
+],
+[
+"rätsep",
+"7531"
+],
+[
+"rõivadisainer",
+"2163"
+],
+[
+"rõivalõigete valmistaja",
+"7532"
+],
+[
+"rõivapuhastaja",
+"9121"
+],
+[
+"rõivaste konstruktor",
+"2163"
+],
+[
+"röntgenoloog",
+"2212"
+],
+[
+"rühmajuhataja",
+"2359"
+],
+[
+"rühmajuhendaja",
+"2359"
+],
+[
+"rümbatükeldaja",
+"7511"
+],
+[
+"saadetiste lähetaja-vastuvõtja",
+"4412"
+],
+[
+"saadik",
+"1112"
+],
+[
+"saapapuhastaja",
+"9510"
+],
+[
+"saapaviksija",
+"9510"
+],
+[
+"saarevaht",
+"5153"
+],
+[
+"saatedokumentide vormistaja",
+"4311"
+],
+[
+"sadamadispetšer",
+"4323"
+],
+[
+"sadamaehitusinsener",
+"2142"
+],
+[
+"sadamakapten",
+"3152"
+],
+[
+"sadamaterminali inspektor-järelevaataja",
+"4323"
+],
+[
+"sadamatõstuki juht",
+"8343"
+],
+[
+"sadamatööline",
+"9333"
+],
+[
+"sadamavaht",
+"5153"
+],
+[
+"sadulsepp",
+"7536"
+],
+[
+"saeteritaja",
+"7224"
+],
+[
+"saeveski operaator",
+"8172"
+],
+[
+"saeveski servahöövelpingi operaator",
+"8172"
+],
+[
+"saeveskihöövli operaator",
+"8172"
+],
+[
+"sahvrihoidja",
+"9412"
+],
+[
+"salatileti töötaja",
+"5246"
+],
+[
+"salenemiskonsultant",
+"5142"
+],
+[
+"sanitaarinspektor",
+"3257"
+],
+[
+"sanitaartehnik",
+"7126"
+],
+[
+"sanitar-pesija",
+"5329"
+],
+[
+"satelliitside tehnik",
+"3522"
+],
+[
+"savi- ja portselanikoja meister",
+"7314"
+],
+[
+"savi- ja portselantoodete masina operaator",
+"8181"
+],
+[
+"savi- ja portselantoodete valaja",
+"7314"
+],
+[
+"savi- ja portselantoodete vormija",
+"7314"
+],
+[
+"saviahju operaator",
+"8181"
+],
+[
+"savisegamismasina operaator",
+"8181"
+],
+[
+"seakasvataja",
+"6121"
+],
+[
+"seebivormimise operaator",
+"8131"
+],
+[
+"seemnekasvataja",
+"6113"
+],
+[
+"seenekasvataja",
+"6113"
+],
+[
+"seersant",
+"0210"
+],
+[
+"segakultuuride kasvataja",
+"6114"
+],
+[
+"segamisoperaator (nafta ja maagaasi rafineerimine)",
+"3134"
+],
+[
+"segapõllumajanduse lihttööline",
+"9213"
+],
+[
+"segatoodete koostaja",
+"8219"
+],
+[
+"seiklusraja giid",
+"3423"
+],
+[
+"seirespetsialist",
+"2529"
+],
+[
+"sekretär",
+"4120"
+],
+[
+"sekretär-asjaajaja",
+"3343"
+],
+[
+"sekretär-juhiabi",
+"3343"
+],
+[
+"sekretär-masinakirjutaja",
+"4120"
+],
+[
+"seksuaalrünnaku ohvrite nõustaja",
+"2635"
+],
+[
+"seljaköitemasina operaator",
+"7323"
+],
+[
+"seltsidaam",
+"5162"
+],
+[
+"seltsiline",
+"5162"
+],
+[
+"seo juht",
+"2431"
+],
+[
+"sepp",
+"7221"
+],
+[
+"seroloogiatehnik",
+"3141"
+],
+[
+"sessioonõppe juht",
+"2351"
+],
+[
+"shiatsuteraapia spetsialist",
+"3255"
+],
+[
+"side elektrotehnik-mehaanik",
+"3522"
+],
+[
+"sideassistent (ikt)",
+"3512"
+],
+[
+"sidedispetšer",
+"3522"
+],
+[
+"sideinsener",
+"2153"
+],
+[
+"sideseadmete mehaanik",
+"7422"
+],
+[
+"sidetehnik",
+"3522"
+],
+[
+"sidetehnoloog",
+"2153"
+],
+[
+"sidetehnoloogia hooldaja",
+"7422"
+],
+[
+"sigala abitööline",
+"9212"
+],
+[
+"sigaretitootmismasina operaator",
+"8160"
+],
+[
+"sigaretivalmistaja",
+"7516"
+],
+[
+"sigaritootmismasina operaator",
+"8160"
+],
+[
+"sigarivalmistaja",
+"7516"
+],
+[
+"signalisatsioonielektrik",
+"7412"
+],
+[
+"sihipuurija",
+"8113"
+],
+[
+"siidiussikasvataja",
+"6123"
+],
+[
+"siidtrükimasina operaator",
+"7322"
+],
+[
+"siidtrükkal",
+"7322"
+],
+[
+"sildimaalija",
+"7316"
+],
+[
+"silikoonlaastude tootmismasina operaator",
+"8189"
+],
+[
+"sillaehituseinsener",
+"2142"
+],
+[
+"silmaarst",
+"2212"
+],
+[
+"silmaarsti assistent",
+"3256"
+],
+[
+"silmakirurg",
+"2212"
+],
+[
+"silmaproteesiarst",
+"2212"
+],
+[
+"silmuskuduja",
+"7318"
+],
+[
+"sisearhitekt",
+"2161"
+],
+[
+"siseaudiitor",
+"2421"
+],
+[
+"sisedekoraator",
+"3432"
+],
+[
+"sisehaiguste arst",
+"2212"
+],
+[
+"sisehaiguste resident",
+"2212"
+],
+[
+"sisekontrolör",
+"2421"
+],
+[
+"sisekujundaja",
+"3432"
+],
+[
+"sisseostja",
+"3323"
+],
+[
+"skulptor",
+"2651"
+],
+[
+"skulptuuriõpetaja",
+"2355"
+],
+[
+"skulptuuriõpetaja (huvikoolid ja eratunnid)",
+"2355"
+],
+[
+"smirgelpoleerija",
+"7224"
+],
+[
+"soengutegija",
+"5141"
+],
+[
+"solfedžoõpetaja (huvikoolid ja eratunnid)",
+"2354"
+],
+[
+"solist",
+"2652"
+],
+[
+"sommeljee",
+"5131"
+],
+[
+"sonograafi operaator",
+"3211"
+],
+[
+"soojuselektrijaama operaator",
+"3131"
+],
+[
+"soojuselektrijaama operaator",
+"8182"
+],
+[
+"soojusenergia ettevõtte juht",
+"1321"
+],
+[
+"soojusisoleerija",
+"7124"
+],
+[
+"soojustaja",
+"7124"
+],
+[
+"soojustehnik",
+"3115"
+],
+[
+"sooltetöötleja",
+"7511"
+],
+[
+"sopran",
+"2652"
+],
+[
+"sorteermäe korraldaja",
+"4323"
+],
+[
+"sotsiaalabi ametnik",
+"3353"
+],
+[
+"sotsiaalhooldaja (hoolekandeasutuses)",
+"5321"
+],
+[
+"sotsiaalhooldaja (kodus)",
+"5322"
+],
+[
+"sotsiaalhooldaja (tervishoiuasutuses)",
+"5321"
+],
+[
+"sotsiaalhoolekande juht",
+"1344"
+],
+[
+"sotsiaalkindlustuse nõuete ametnik",
+"3353"
+],
+[
+"sotsiaalkindlustusspetsialist",
+"3353"
+],
+[
+"sotsiaalkonsultant",
+"3412"
+],
+[
+"sotsiaalmaja juht",
+"1344"
+],
+[
+"sotsiaalmeedia sisulooja",
+"2431"
+],
+[
+"sotsiaalmeediaspetsialist",
+"3322"
+],
+[
+"sotsiaalnõunik",
+"2635"
+],
+[
+"sotsiaalpedagoog",
+"2635"
+],
+[
+"sotsiaaltöö mujal liigitamata keskastme spetsialistid",
+"3412"
+],
+[
+"sotsiaaltöö spetsialist",
+"3412"
+],
+[
+"sotsiaaltöö valdkonna juhtumikorraldaja",
+"2635"
+],
+[
+"sotsiaaltöö valdkonna järelevalveametnik",
+"2635"
+],
+[
+"sotsiaaltöö valdkonna projektijuht",
+"2635"
+],
+[
+"sotsiaaltööjuht",
+"2635"
+],
+[
+"sotsiaaltöötaja",
+"2635"
+],
+[
+"sotsioloog",
+"2632"
+],
+[
+"spaakeskuse peremees",
+"5142"
+],
+[
+"spaakeskuse perenaine",
+"5142"
+],
+[
+"spaateenindaja",
+"5142"
+],
+[
+"spetsialiseerunud õde",
+"2221"
+],
+[
+"spooni höövelkoorimismasina operaator",
+"8172"
+],
+[
+"spooni ringkoorimismasina operaator",
+"8172"
+],
+[
+"spoonikuivataja",
+"7521"
+],
+[
+"spordiagent",
+"3339"
+],
+[
+"spordiajakirjanik",
+"2642"
+],
+[
+"spordialaliidu juht",
+"1431"
+],
+[
+"spordiametnik",
+"3422"
+],
+[
+"spordiarst",
+"2212"
+],
+[
+"spordidiktor",
+"2656"
+],
+[
+"spordiinstruktor",
+"3423"
+],
+[
+"spordikeskuse juhataja",
+"1431"
+],
+[
+"spordikeskuse juht",
+"1431"
+],
+[
+"spordiklubi juht",
+"1431"
+],
+[
+"spordikohtunik",
+"3422"
+],
+[
+"spordikommentaator",
+"2642"
+],
+[
+"spordimetoodik",
+"3422"
+],
+[
+"spordinõunik",
+"2422"
+],
+[
+"spordipsühholoog",
+"2634"
+],
+[
+"spordirajatiste administraator",
+"4226"
+],
+[
+"spordireporter",
+"2642"
+],
+[
+"spordisaali administraator",
+"4226"
+],
+[
+"sporditoimetaja",
+"2642"
+],
+[
+"sportlane",
+"3421"
+],
+[
+"staabiveebel",
+"0210"
+],
+[
+"staadioni juhataja",
+"1431"
+],
+[
+"stand-up žanri koomik",
+"2659"
+],
+[
+"stantsija",
+"7221"
+],
+[
+"stantsisepp",
+"7221"
+],
+[
+"stantsivalmistaja",
+"7222"
+],
+[
+"statist",
+"2659"
+],
+[
+"statistik",
+"2120"
+],
+[
+"statistika assistent",
+"3314"
+],
+[
+"statistikaametnik",
+"4312"
+],
+[
+"statistilise arvestuse kontoritöötaja",
+"4312"
+],
+[
+"statsionaarsete mootorite monteerija",
+"7233"
+],
+[
+"stenografist",
+"4131"
+],
+[
+"sterilisatsiooni tehnik",
+"5329"
+],
+[
+"sterilisatsiooniõde",
+"5329"
+],
+[
+"steriliseerija",
+"5329"
+],
+[
+"steriliseerija abiline",
+"5329"
+],
+[
+"stilist",
+"5142"
+],
+[
+"stividor",
+"4323"
+],
+[
+"stomatokirurg",
+"2261"
+],
+[
+"stomatoloog",
+"2261"
+],
+[
+"stomatoloogiaosakonna assistent",
+"5329"
+],
+[
+"stomatoloogiaõde",
+"3251"
+],
+[
+"stomatoortopeed",
+"2261"
+],
+[
+"stomatoproteesiarst",
+"2261"
+],
+[
+"strateegiajuht",
+"1213"
+],
+[
+"strateegianõunik",
+"2422"
+],
+[
+"strateegiate väljatöötaja",
+"2422"
+],
+[
+"strateegilise planeerimise juht",
+"1213"
+],
+[
+"stsenaariumiinspektor",
+"3435"
+],
+[
+"stsenaariumitoimetaja",
+"2641"
+],
+[
+"stsenarist",
+"2641"
+],
+[
+"stukk-krohvija",
+"7123"
+],
+[
+"subtitreerija",
+"2643"
+],
+[
+"suflöör",
+"3435"
+],
+[
+"suhkrupeedikasvataja",
+"6111"
+],
+[
+"suhkrutootmise operaator",
+"8160"
+],
+[
+"suhtekorraldaja",
+"2432"
+],
+[
+"suhtekorralduse pressiagent",
+"2432"
+],
+[
+"suhtekorraldusjuht",
+"1222"
+],
+[
+"suhtekorraldusjuht (juhatab alluvaid)",
+"1222"
+],
+[
+"sukeldumisinstruktor",
+"3423"
+],
+[
+"sularahaautomaatide mehaanik",
+"7421"
+],
+[
+"sularahakäitleja",
+"4311"
+],
+[
+"sulgpallur",
+"3421"
+],
+[
+"supermarketi juhataja",
+"1420"
+],
+[
+"supermarketi juht",
+"1420"
+],
+[
+"supermarketi kassiir",
+"5230"
+],
+[
+"supermarketi müüjate vahetuseülem",
+"5222"
+],
+[
+"surnumatja",
+"5163"
+],
+[
+"suu ja näo-lõualuude kirurg",
+"2261"
+],
+[
+"suu- ja näolõualuukirurg",
+"2261"
+],
+[
+"suu- ja näolõualuukirurgia resident",
+"2261"
+],
+[
+"suuhügienist",
+"3251"
+],
+[
+"suurettevõtete mujal liigitamata tippjuhid",
+"1120"
+],
+[
+"suurettevõtte divisjonijuht",
+"1120"
+],
+[
+"suurettevõtte juht",
+"1120"
+],
+[
+"suurettevõtte tegevdirektor",
+"1120"
+],
+[
+"suurettevõtte tegevjuht",
+"1120"
+],
+[
+"suuri paberilaide kasutava trükimasina operaator",
+"7322"
+],
+[
+"suurkliendihaldur",
+"2431"
+],
+[
+"suurpuuri operaator",
+"8111"
+],
+[
+"suursaadik",
+"1112"
+],
+[
+"suusataja",
+"3421"
+],
+[
+"suusatamistreener",
+"3422"
+],
+[
+"suusatõstuki operaator",
+"8343"
+],
+[
+"suuõõnekirurg",
+"2261"
+],
+[
+"suuõõnepatoloog",
+"2261"
+],
+[
+"säilitaja",
+"3433"
+],
+[
+"sõiduautojuht",
+"8322"
+],
+[
+"sõiduinstruktor",
+"5165"
+],
+[
+"sõidukielektrik",
+"7412"
+],
+[
+"sõidukiklaasija",
+"7125"
+],
+[
+"sõidukikoostaja",
+"8211"
+],
+[
+"sõidukimehaanik",
+"7231"
+],
+[
+"sõidukimootorite koostaja",
+"8211"
+],
+[
+"sõidukipargi inspektor-järelevaataja",
+"4323"
+],
+[
+"sõidukiparkija",
+"8322"
+],
+[
+"sõidukipesija (käsitsi)",
+"9122"
+],
+[
+"sõidukipoleerija (käsitsi)",
+"9122"
+],
+[
+"sõidukipolsterdaja",
+"7534"
+],
+[
+"sõidukite elektromehaaniliste osade mehaanik",
+"7231"
+],
+[
+"sõidukite remondimehaanik",
+"7231"
+],
+[
+"sõidukivärvija",
+"7132"
+],
+[
+"sõidusoodustuse menetleja",
+"4132"
+],
+[
+"sõiduõpetaja",
+"5165"
+],
+[
+"sõimetöötaja",
+"5311"
+],
+[
+"sõltuvusnõustaja",
+"2635"
+],
+[
+"sõnakunstnik",
+"2655"
+],
+[
+"sõudja",
+"3421"
+],
+[
+"söepesija",
+"8112"
+],
+[
+"söeproovide koguja",
+"9311"
+],
+[
+"söökla juhataja",
+"3434"
+],
+[
+"söökla letitöötaja",
+"5246"
+],
+[
+"söökla saalitöötaja",
+"9412"
+],
+[
+"söökla teenindaja",
+"5246"
+],
+[
+"südamearst",
+"2212"
+],
+[
+"südamekirurg",
+"2212"
+],
+[
+"sügavtrükimasina operaator",
+"7322"
+],
+[
+"sünkroontõlk",
+"2643"
+],
+[
+"sünnitusabi ja günekoloogia resident",
+"2212"
+],
+[
+"sünnitusabiline (kliinikus või haiglas)",
+"5321"
+],
+[
+"sünoptik",
+"2112"
+],
+[
+"süsteemiadministraator",
+"3513"
+],
+[
+"süsteemiadministraator (haldur)",
+"2522"
+],
+[
+"süsteemianalüütik (arvutid)",
+"2511"
+],
+[
+"süsteemianalüütik (it)",
+"2511"
+],
+[
+"süsteemiarhitekt",
+"2511"
+],
+[
+"süsteemide kujundaja (it)",
+"2511"
+],
+[
+"süsteemide testija",
+"2519"
+],
+[
+"süsteemidisainer (it)",
+"2511"
+],
+[
+"süsteemikonsultant",
+"2511"
+],
+[
+"taastusarst",
+"2212"
+],
+[
+"taastuskeskuse juht",
+"1342"
+],
+[
+"taastusraviarst",
+"2212"
+],
+[
+"taastusravitehnik",
+"3255"
+],
+[
+"taastusraviõde",
+"2221"
+],
+[
+"taatleja",
+"3119"
+],
+[
+"taglastaja",
+"7215"
+],
+[
+"taimekasvataja",
+"6114"
+],
+[
+"taimekasvatusinspektor",
+"3359"
+],
+[
+"taimekasvatusjuht",
+"2132"
+],
+[
+"taimekasvatustalunik",
+"6114"
+],
+[
+"taimekooli kasvataja",
+"6113"
+],
+[
+"taimepatoloog",
+"2131"
+],
+[
+"tainasegaja",
+"7512"
+],
+[
+"taksaator",
+"3315"
+],
+[
+"taksidermist",
+"3433"
+],
+[
+"taksojuht",
+"8322"
+],
+[
+"tallitööline",
+"9212"
+],
+[
+"talupidaja (segapõllumajandus)",
+"6130"
+],
+[
+"tammide hooldustööline",
+"9312"
+],
+[
+"tammitööline",
+"9312"
+],
+[
+"tanklakassiir",
+"5230"
+],
+[
+"tanklatöötaja",
+"5245"
+],
+[
+"tantsija",
+"2653"
+],
+[
+"tantsu- ja liikumisterapeut",
+"2269"
+],
+[
+"tantsupartner",
+"5169"
+],
+[
+"tantsuringi juhendaja",
+"2355"
+],
+[
+"tantsuõpetaja",
+"2355"
+],
+[
+"tantsuõpetaja (huvikoolid ja eratunnid)",
+"2355"
+],
+[
+"tapeetija",
+"7131"
+],
+[
+"tarbeesemete rendi ettevõtte juht",
+"1439"
+],
+[
+"tarbeesemete rendi osakonna juhataja",
+"1439"
+],
+[
+"tarbijakaitse inspektor",
+"3359"
+],
+[
+"tarbijakaitse nõustaja",
+"3359"
+],
+[
+"tarbimisefikseerija",
+"9623"
+],
+[
+"tarindusinsener",
+"2142"
+],
+[
+"tarkvara arendaja",
+"2512"
+],
+[
+"tarkvara arendusjuht",
+"1330"
+],
+[
+"tarkvara arendusjuht (juhatab alluvaid)",
+"1330"
+],
+[
+"tarkvara arhitekt",
+"2512"
+],
+[
+"tarkvara insener",
+"2512"
+],
+[
+"tarkvara kujundaja",
+"2512"
+],
+[
+"tarkvara kvaliteedispetsialist",
+"2519"
+],
+[
+"tarkvara testija",
+"2519"
+],
+[
+"tarkvaraarendaja",
+"2512"
+],
+[
+"tarkvaradisainer",
+"2512"
+],
+[
+"tarkvarainsener",
+"2512"
+],
+[
+"tarkvarakoolitaja",
+"2356"
+],
+[
+"tarne- ja turustusjuht",
+"1324"
+],
+[
+"tarneahela juht",
+"1324"
+],
+[
+"tarneahela juht (juhatab alluvaid)",
+"1324"
+],
+[
+"tasemeõppe juhtivspetsialist",
+"2351"
+],
+[
+"tasustamise valdkonna analüütik",
+"2423"
+],
+[
+"tasustamise valdkonna juht",
+"2423"
+],
+[
+"tasustamise valdkonna protsessijuht",
+"2423"
+],
+[
+"tasuta ajalehtede jagaja",
+"9510"
+],
+[
+"teabejuht",
+"2432"
+],
+[
+"teadur-koguhoidja",
+"2621"
+],
+[
+"teadus- ja arendusosakonna juhataja",
+"1223"
+],
+[
+"teadusasutuse juht",
+"1223"
+],
+[
+"teadusdirektor",
+"1223"
+],
+[
+"teadusfotograaf",
+"3431"
+],
+[
+"teaduskonna juhataja",
+"1345"
+],
+[
+"teadustaja",
+"2656"
+],
+[
+"teadustoimetaja",
+"2641"
+],
+[
+"teatri kirjandusjuhataja",
+"2641"
+],
+[
+"teatri kirjandustoimetaja",
+"2641"
+],
+[
+"teatri kostümeerija",
+"3435"
+],
+[
+"teatri osakonna juhataja",
+"1431"
+],
+[
+"teatri tehniline direktor",
+"2654"
+],
+[
+"teatriagent",
+"3339"
+],
+[
+"teatridekoratsioonide trossipaigaldaja",
+"7215"
+],
+[
+"teatrielektrik",
+"7411"
+],
+[
+"teatrijuht",
+"1431"
+],
+[
+"teatrikriitik",
+"2642"
+],
+[
+"teatrikunstnik",
+"3435"
+],
+[
+"teatrilavastaja",
+"2654"
+],
+[
+"teatriprodutsent",
+"2654"
+],
+[
+"teatripuusepp",
+"7115"
+],
+[
+"teatritehnik",
+"3435"
+],
+[
+"tee degusteerija",
+"7515"
+],
+[
+"tee-ehituse insener",
+"2142"
+],
+[
+"tee-ehituse lihttööline",
+"9312"
+],
+[
+"tee-ehitusinsener",
+"2142"
+],
+[
+"teede peaspetsialist",
+"2164"
+],
+[
+"teede spetsialist",
+"3112"
+],
+[
+"teede tippspetsialist",
+"2164"
+],
+[
+"teedeinsener",
+"2142"
+],
+[
+"teedespetsialist",
+"2142"
+],
+[
+"teehooldusmasina juht",
+"8342"
+],
+[
+"teehöövli juht",
+"8342"
+],
+[
+"teekasvataja",
+"6112"
+],
+[
+"teemantpuurija ja -saagija",
+"7113"
+],
+[
+"teemapargi juhataja",
+"1431"
+],
+[
+"teemapargi juht",
+"1431"
+],
+[
+"teemeister",
+"3123"
+],
+[
+"teener",
+"5162"
+],
+[
+"teenija",
+"5162"
+],
+[
+"teenindaja (kinnisvara)",
+"5153"
+],
+[
+"teenistuskoerte koolituse instruktor",
+"5164"
+],
+[
+"teenistuskoerte koolituse spetsialist",
+"5164"
+],
+[
+"teenuste määramise küsitleja",
+"4229"
+],
+[
+"teenuste määramise spetsialist",
+"4229"
+],
+[
+"teeremonditööline",
+"9312"
+],
+[
+"teerullijuht",
+"8342"
+],
+[
+"tegelusjuhendaja",
+"3412"
+],
+[
+"tegevtoimetaja",
+"2641"
+],
+[
+"tegevusjuhendaja",
+"3412"
+],
+[
+"tegevuslube väljastav ametnik",
+"3354"
+],
+[
+"tegevusterapeut",
+"2269"
+],
+[
+"tehase abitööline",
+"9329"
+],
+[
+"tehase juht",
+"1321"
+],
+[
+"tehisintellektiinsener",
+"2511"
+],
+[
+"tehnikahooldusinsener",
+"7233"
+],
+[
+"tehnikajuht",
+"1321"
+],
+[
+"tehnikaseadmete müügiesindaja",
+"2433"
+],
+[
+"tehniline disainer (rõivatööstus)",
+"2163"
+],
+[
+"tehniline illustraator",
+"3118"
+],
+[
+"tehniline kirjutaja",
+"2641"
+],
+[
+"tehniline kommunikaator",
+"2641"
+],
+[
+"tehniline konsultant teatris",
+"3435"
+],
+[
+"tehnilise teenistuse juht (kalandus)",
+"1312"
+],
+[
+"tehniliste süsteemide spetsialist",
+"7421"
+],
+[
+"tehnoloogia ringijuht",
+"2359"
+],
+[
+"tehnopesija",
+"9329"
+],
+[
+"tehnovõrkude peaspetsialist, vkkv insener, kütte-, ventilatsiooni- ja jahutusinsener, veevarustuse- ja kanalisatsiooniinsener",
+"2142"
+],
+[
+"tehnovõrkude spetsialist",
+"3112"
+],
+[
+"tehnovõrkude tippspetsialist",
+"2142"
+],
+[
+"teimimisettevõtte juht",
+"1349"
+],
+[
+"teimimisosakonna juhataja",
+"1349"
+],
+[
+"teine tüürimees",
+"3152"
+],
+[
+"teise keele õpetaja",
+"2353"
+],
+[
+"tekiohvitser",
+"3152"
+],
+[
+"tekstiilikeemik",
+"2113"
+],
+[
+"tekstiilimeister",
+"7318"
+],
+[
+"tekstiilimustrite masina operaator",
+"8159"
+],
+[
+"tekstiilitehnoloog",
+"2141"
+],
+[
+"tekstiilitrükkal",
+"7322"
+],
+[
+"tekstiilkiu ettevalmistaja",
+"7318"
+],
+[
+"tekstiilkiu ettevalmistusmasina operaator",
+"8151"
+],
+[
+"tekstiilkiudude kammija",
+"7318"
+],
+[
+"tekstiilkiudude kraasija",
+"7318"
+],
+[
+"tekstiilkiudude tõmbaja",
+"7318"
+],
+[
+"tekstiilkiuvärvimise operaator",
+"8154"
+],
+[
+"tekstiiltoodete konstruktor",
+"2163"
+],
+[
+"tekstiiltoodete koostaja",
+"8219"
+],
+[
+"tekstiiltoodete valmistaja",
+"7318"
+],
+[
+"tekstilise rollita näitleja",
+"3435"
+],
+[
+"tekstitöötleja",
+"4131"
+],
+[
+"tele- ja raadiouudiste reporter",
+"2642"
+],
+[
+"telefoni(tsi)müüja",
+"5244"
+],
+[
+"telefonikoostaja",
+"8212"
+],
+[
+"telefoniküsitleja",
+"4227"
+],
+[
+"telefonimüügi agent",
+"5244"
+],
+[
+"telefonipaigaldaja",
+"7422"
+],
+[
+"telefoniraamatu koostaja",
+"4419"
+],
+[
+"telefonitehnik",
+"3522"
+],
+[
+"telefonivahendusjaama operaator",
+"4223"
+],
+[
+"telegraafi- ja telefoniseadmete mehaanik",
+"7422"
+],
+[
+"telegraafi- ja telefoniseadmete paigaldaja",
+"7422"
+],
+[
+"telekommunikatsiooni insener",
+"2153"
+],
+[
+"telemüügi spetsialist",
+"5244"
+],
+[
+"teleprodutsent",
+"2654"
+],
+[
+"teletoimetaja",
+"2642"
+],
+[
+"teleuudiste toimetaja",
+"2642"
+],
+[
+"televiisorikoostaja",
+"8212"
+],
+[
+"televisiooni või raadio tehniline direktor",
+"2654"
+],
+[
+"televisioonidiktor",
+"2656"
+],
+[
+"televisioonilavastaja",
+"2654"
+],
+[
+"televisioonioperaator",
+"3521"
+],
+[
+"televisioonioperaatori assistent",
+"3521"
+],
+[
+"televisioonisaatejuht",
+"2656"
+],
+[
+"televisioonitehnik",
+"3522"
+],
+[
+"televisioonitehnika parandaja",
+"7421"
+],
+[
+"teleülekandeoperaator",
+"3522"
+],
+[
+"telgivalmistusmasina operaator",
+"8159"
+],
+[
+"tellingupaigaldaja",
+"7119"
+],
+[
+"tellise- ja plaadiahju operaator",
+"8181"
+],
+[
+"telliseahju operaator",
+"8181"
+],
+[
+"tennisemängija",
+"3421"
+],
+[
+"tennisist",
+"3421"
+],
+[
+"tenor",
+"2652"
+],
+[
+"teokasvataja",
+"6129"
+],
+[
+"terasesulatusahju operaator",
+"8121"
+],
+[
+"terasevaltsija",
+"8121"
+],
+[
+"teraviljakasvataja",
+"6111"
+],
+[
+"teraviljatöötluse operaator",
+"8160"
+],
+[
+"teritaja",
+"7224"
+],
+[
+"terminalijuht",
+"1324"
+],
+[
+"termoisoleerija",
+"7124"
+],
+[
+"termospudelite koostaja",
+"8219"
+],
+[
+"terratsopõranda ehitaja",
+"7114"
+],
+[
+"terviseedenduse spetsialist",
+"3253"
+],
+[
+"tervisekaitse, töötervishoiu või tööhügieeni tippspetsialist",
+"2263"
+],
+[
+"tervisekaitseinspektor",
+"3257"
+],
+[
+"tervisekaitsespetsialist",
+"3257"
+],
+[
+"tervisespordiinstruktor",
+"3423"
+],
+[
+"terviseteabe ametnik",
+"3252"
+],
+[
+"terviseteabe töötaja",
+"3252"
+],
+[
+"terviseõde",
+"2221"
+],
+[
+"tervishoiuasutuse juhataja",
+"1342"
+],
+[
+"tervishoiuasutuse majapidamisjuht",
+"5151"
+],
+[
+"tervishoiuasutuse tegevdirektor või tippjuht",
+"1120"
+],
+[
+"tervishoiuasutuse õendusjuht",
+"1342"
+],
+[
+"tervishoiutöötaja (parameditsiin)",
+"2240"
+],
+[
+"tibukasvataja",
+"6122"
+],
+[
+"tikkija",
+"7533"
+],
+[
+"tikkimismasina operaator",
+"8153"
+],
+[
+"tisler",
+"7522"
+],
+[
+"toidu kvaliteedimääraja",
+"7515"
+],
+[
+"toiduainete jms toodete masina seadistaja",
+"8160"
+],
+[
+"toiduainete sanitaar- ja ohutusinspektor",
+"3257"
+],
+[
+"toiduainetetööstuse insener",
+"2141"
+],
+[
+"toidudegusteerija",
+"7515"
+],
+[
+"toidujagaja",
+"9412"
+],
+[
+"toiduohutuse spetsialist",
+"3257"
+],
+[
+"toiduosakonna juhataja",
+"1420"
+],
+[
+"toidutehnoloog",
+"2145"
+],
+[
+"toimetaja",
+"2641"
+],
+[
+"toimetaja asetäitja",
+"2642"
+],
+[
+"toimetaja asetätija",
+"2642"
+],
+[
+"toimetusametnik",
+"4419"
+],
+[
+"toitlustuse klienditeenindaja",
+"5246"
+],
+[
+"toitlustuse letitöötaja",
+"5246"
+],
+[
+"toitlustuse saaliteenindaja",
+"5131"
+],
+[
+"toitlustuse teenindusjuht",
+"5131"
+],
+[
+"toitlustuse vahetusevanem",
+"5131"
+],
+[
+"toitlustuse õppemeister",
+"5131"
+],
+[
+"toitlustusettevõtte juht",
+"1412"
+],
+[
+"toitlustusjuht",
+"3434"
+],
+[
+"toitlustuskompleksi juhataja",
+"3434"
+],
+[
+"toitlustusosakonna juhataja",
+"1412"
+],
+[
+"toitlustusteeninduse dietoloog",
+"2265"
+],
+[
+"toitumise tippspetsialist",
+"2265"
+],
+[
+"toitumise tippspetsialist rahvatervise alal",
+"2265"
+],
+[
+"toitumise tippspetsialist spordi alal",
+"2265"
+],
+[
+"toitumisnõustaja",
+"2265"
+],
+[
+"toitumisspetsialist",
+"2265"
+],
+[
+"tolliametnik",
+"3351"
+],
+[
+"tollideklarant",
+"3331"
+],
+[
+"tolliinspektor",
+"3351"
+],
+[
+"tolliküsimuste eest vastutav isik",
+"3331"
+],
+[
+"tollimaakler",
+"3331"
+],
+[
+"tolliteenuse juht",
+"1324"
+],
+[
+"toodangu väljastaja",
+"4321"
+],
+[
+"toodete väljapaneku spetsialist",
+"3432"
+],
+[
+"toorainefutuuride diiler",
+"3324"
+],
+[
+"toorainefutuuride vahendaja",
+"3324"
+],
+[
+"toorainemaakler",
+"3324"
+],
+[
+"tootearendusjuht",
+"1223"
+],
+[
+"tootedisainer",
+"2163"
+],
+[
+"tootelakkija",
+"7132"
+],
+[
+"tooteohutuse inspektor",
+"3257"
+],
+[
+"tootepaigutaja",
+"9334"
+],
+[
+"tootesortija",
+"7543"
+],
+[
+"tootetutvustaja",
+"5242"
+],
+[
+"tootevärvija",
+"7132"
+],
+[
+"tootmisdispetšer",
+"4322"
+],
+[
+"tootmise ja tööde juht (töötlev tööstus)",
+"1321"
+],
+[
+"tootmise joonestaja",
+"3118"
+],
+[
+"tootmise kvaliteedijuht",
+"2141"
+],
+[
+"tootmise meister",
+"3122"
+],
+[
+"tootmise planeerija",
+"3122"
+],
+[
+"tootmise töödejuhataja",
+"3122"
+],
+[
+"tootmisefektiivsuse insener",
+"2141"
+],
+[
+"tootmisefektiivsuse tehnik",
+"3119"
+],
+[
+"tootmisenergeetik",
+"3113"
+],
+[
+"tootmishoone koristaja",
+"9613"
+],
+[
+"tootmisinsener",
+"2141"
+],
+[
+"tootmisjuht (kaevandus)",
+"1322"
+],
+[
+"tootmisjuht (karjäär)",
+"1322"
+],
+[
+"tootmisjuht (meedia)",
+"3521"
+],
+[
+"tootmisjuht (töötlev tööstus)",
+"1321"
+],
+[
+"tootmisjuht vesiviljeluses",
+"1312"
+],
+[
+"tootmisjärelevalve inspektor (tööstus)",
+"3122"
+],
+[
+"tootmispindade koristaja",
+"9613"
+],
+[
+"tootmisruumide koristaja",
+"9613"
+],
+[
+"tootmisruumide puhastusteenindaja",
+"9613"
+],
+[
+"tootmistehnik",
+"3119"
+],
+[
+"tootmistehnoloog",
+"2141"
+],
+[
+"topisetegija",
+"3433"
+],
+[
+"topograaf",
+"2165"
+],
+[
+"topograafiatehnik",
+"3112"
+],
+[
+"torakaalkirurg",
+"2212"
+],
+[
+"torakaalkirurgia resident",
+"2212"
+],
+[
+"tornkraana juht",
+"8343"
+],
+[
+"torulukksepp",
+"7126"
+],
+[
+"torustikumonteerija",
+"7126"
+],
+[
+"torustikupaigaldaja",
+"7126"
+],
+[
+"traadimähkimismasina operaator",
+"8212"
+],
+[
+"traaleri kapten (süvameri)",
+"6223"
+],
+[
+"traaleriteenistuse juht",
+"1312"
+],
+[
+"traallaevakalur",
+"6223"
+],
+[
+"traktorist",
+"8341"
+],
+[
+"trammi konduktor",
+"5112"
+],
+[
+"trammielektrik",
+"7412"
+],
+[
+"trammijuht",
+"8331"
+],
+[
+"transfusioloog",
+"2212"
+],
+[
+"transkribeerija",
+"2652"
+],
+[
+"transpordi lihttööline",
+"9333"
+],
+[
+"transpordi tehnikajuht",
+"2144"
+],
+[
+"transpordiametnik",
+"4323"
+],
+[
+"transpordiettevõtte juht",
+"1324"
+],
+[
+"transpordifirma juht",
+"1324"
+],
+[
+"transpordijuht",
+"1324"
+],
+[
+"transpordikoordinaator",
+"2164"
+],
+[
+"transpordiosakonna juhataja",
+"1324"
+],
+[
+"transporditehnika töökoja meister",
+"7231"
+],
+[
+"transporditehnika õppetöökoja meister",
+"7231"
+],
+[
+"transpordivahendite remonditehnik-mehaanik",
+"3115"
+],
+[
+"transpordivaldkonna mujal liigitamata kontoritöötajad",
+"4323"
+],
+[
+"traumatoloog",
+"2212"
+],
+[
+"treener",
+"3422"
+],
+[
+"triatlonist",
+"3421"
+],
+[
+"triikija",
+"9121"
+],
+[
+"triikimismasina operaator",
+"8157"
+],
+[
+"trollibussi juht",
+"8331"
+],
+[
+"trollibussijuht",
+"8331"
+],
+[
+"troppija",
+"7215"
+],
+[
+"trossi- ja köiejätkaja",
+"7215"
+],
+[
+"trossi- ja köiejätkamismasina operaator",
+"8189"
+],
+[
+"trummimeister",
+"7312"
+],
+[
+"trükiladuja",
+"7321"
+],
+[
+"trükimasina operaator",
+"7322"
+],
+[
+"trükimasina seadistaja",
+"7321"
+],
+[
+"trükimasina sööturi operaator",
+"7322"
+],
+[
+"trükindusettevõtte juht",
+"1321"
+],
+[
+"trükindusosakonna juhataja",
+"1321"
+],
+[
+"trükiplaatide valmistaja",
+"7321"
+],
+[
+"trükisekretär",
+"4120"
+],
+[
+"trükiste toimetaja (v.a perioodika)",
+"2641"
+],
+[
+"trükkal",
+"7322"
+],
+[
+"trükkija",
+"7322"
+],
+[
+"tselluloosi keetmise operaator",
+"3139"
+],
+[
+"tselluloosi- ja paberipeenesti operaator",
+"8171"
+],
+[
+"tsemendiviimistleja",
+"7114"
+],
+[
+"tsementtoodete valmistamise operaator",
+"8114"
+],
+[
+"tsiviilõiguse jurist",
+"2611"
+],
+[
+"tsütoloogiatehnik",
+"3212"
+],
+[
+"tualetiteenindaja",
+"9112"
+],
+[
+"tubaka kvaliteedimääraja",
+"7516"
+],
+[
+"tubakatoodete valmistamise operaator",
+"8160"
+],
+[
+"tubakatöötleja",
+"7516"
+],
+[
+"tuberkuloosiarst",
+"2212"
+],
+[
+"tugiisik koolis",
+"5312"
+],
+[
+"tugiisikuteenuse spetsialist",
+"3412"
+],
+[
+"tugiõppe õpetaja",
+"2352"
+],
+[
+"tulekahju uurija",
+"3119"
+],
+[
+"tuleohutuse spetsialist",
+"3112"
+],
+[
+"tuleohutusinspektor",
+"3112"
+],
+[
+"tuletõrjeinspektor",
+"3112"
+],
+[
+"tuletõrjeprofülaktika instruktor",
+"3112"
+],
+[
+"tuletõrjeside dispetšer",
+"3522"
+],
+[
+"tuletõrjuja",
+"5411"
+],
+[
+"tuletõrjuja-päästja",
+"5411"
+],
+[
+"tunniplaanikoostaja",
+"3341"
+],
+[
+"turbiinide koostaja",
+"8211"
+],
+[
+"turismiinfo ametnik",
+"4221"
+],
+[
+"turismiinfo töötaja",
+"4221"
+],
+[
+"turismirühma juht",
+"5113"
+],
+[
+"turu-uuringute analüütik",
+"2431"
+],
+[
+"turu-uuringute küsitleja",
+"4227"
+],
+[
+"turuhaldur",
+"5151"
+],
+[
+"turumüüja",
+"5211"
+],
+[
+"turundusassistent",
+"3322"
+],
+[
+"turunduse loovjuht",
+"2431"
+],
+[
+"turunduse peaspetsialist",
+"2431"
+],
+[
+"turunduse projektijuht",
+"2431"
+],
+[
+"turunduse tippspetsialist",
+"2431"
+],
+[
+"turundusjuht",
+"1221"
+],
+[
+"turundusjuht (juhatab alluvaid)",
+"1221"
+],
+[
+"turunduskampaaniate spetsialist",
+"2431"
+],
+[
+"turunduskoordinaator",
+"2431"
+],
+[
+"turundusosakonna juhataja",
+"1221"
+],
+[
+"turundusspetsialist",
+"3322"
+],
+[
+"turvajuht",
+"5414"
+],
+[
+"turvakodu administraator",
+"5153"
+],
+[
+"turvamees",
+"5414"
+],
+[
+"turvanõunik",
+"2422"
+],
+[
+"turvaosakonna juhataja",
+"1349"
+],
+[
+"turvaspetsialist",
+"5414"
+],
+[
+"turvaspetsialist (ikt)",
+"2529"
+],
+[
+"turvateenuseid osutava ettevõtte juht",
+"1349"
+],
+[
+"turvatöötaja",
+"5414"
+],
+[
+"tuulejõujaama operaator",
+"3131"
+],
+[
+"tuumaelektrijaama operaator",
+"3131"
+],
+[
+"tuumaenergeetika insener",
+"2149"
+],
+[
+"tuumafüüsik",
+"2111"
+],
+[
+"täienduskoolituse juht",
+"2424"
+],
+[
+"täienduskoolituse koordinaator",
+"2424"
+],
+[
+"täienduskoolituse spetsialist",
+"2424"
+],
+[
+"täiendusõppe juht",
+"2424"
+],
+[
+"täiendusõppe koolitusjuht",
+"2424"
+],
+[
+"täiendusõppe spetsialist",
+"2424"
+],
+[
+"täiendusõppe valdkonnajuht",
+"2424"
+],
+[
+"täiendusõppekeskuse juhataja",
+"2424"
+],
+[
+"täiendusõppeosakonna juhataja",
+"2424"
+],
+[
+"täiendõppe koolitusjuht",
+"2424"
+],
+[
+"täiendõppe koolitusspetsialist",
+"2424"
+],
+[
+"täiskasvanu tugiisik",
+"5322"
+],
+[
+"tänavakaubitseja",
+"9520"
+],
+[
+"tänavakaupleja (toit)",
+"5212"
+],
+[
+"tänavakaupmees",
+"9520"
+],
+[
+"tänaval jms kohtades mujal liigitamata teenuse osutajad",
+"9510"
+],
+[
+"tänaval toidu müüja",
+"5212"
+],
+[
+"tänavamuusik",
+"2652"
+],
+[
+"tänavamüüja (v.a toit)",
+"5211"
+],
+[
+"tänavapühkija",
+"9613"
+],
+[
+"täppisriistade kalibreerija",
+"7311"
+],
+[
+"täppisriistade parandaja",
+"7311"
+],
+[
+"täppisriistade valmistaja",
+"7311"
+],
+[
+"tätoveerija",
+"3435"
+],
+[
+"tõlk",
+"2643"
+],
+[
+"tõlkija",
+"2643"
+],
+[
+"tõlkija-toimetaja",
+"2643"
+],
+[
+"tõsteseadmete montöör",
+"7215"
+],
+[
+"tõsteseadmete tehnik-mehaanik",
+"3115"
+],
+[
+"tõsteseadmete trossimehaanik",
+"7215"
+],
+[
+"tõstja",
+"3421"
+],
+[
+"tõstukauto juht",
+"8344"
+],
+[
+"tõstukijuht",
+"8344"
+],
+[
+"tõuaretustehnik",
+"3142"
+],
+[
+"töö-ökonomist",
+"2631"
+],
+[
+"tööanalüütik",
+"2423"
+],
+[
+"tööandjate liidu tegevdirektor",
+"1114"
+],
+[
+"tööhõive spetsialist",
+"3333"
+],
+[
+"tööhõive- ja järelõppekeskuse juhataja",
+"2635"
+],
+[
+"tööhõiveagentuuri juht",
+"1212"
+],
+[
+"tööhõiveametnik",
+"3333"
+],
+[
+"tööhügieenik",
+"2263"
+],
+[
+"tööjõu planeerija",
+"3119"
+],
+[
+"tööjõurendi ettevõtte juht",
+"1212"
+],
+[
+"töökeskkonna peaspetsialist",
+"2263"
+],
+[
+"töökeskkonnaspetsialist",
+"3257"
+],
+[
+"töökohapõhise õppe koordinaator",
+"3343"
+],
+[
+"töökoja juht",
+"1439"
+],
+[
+"töölerakendamise ekspert",
+"2423"
+],
+[
+"tööriistaelektrik",
+"7412"
+],
+[
+"tööriistaelektroonik-seadistaja",
+"7421"
+],
+[
+"tööriistalukksepp",
+"7222"
+],
+[
+"tööriistatehnik",
+"3115"
+],
+[
+"tööriistateritaja",
+"7224"
+],
+[
+"tööstusdisainer",
+"2163"
+],
+[
+"tööstuse joonestaja",
+"3118"
+],
+[
+"tööstuse valdkonnakoordinaator",
+"3122"
+],
+[
+"tööstusfotograaf",
+"3431"
+],
+[
+"tööstusinsener",
+"2141"
+],
+[
+"tööstuslike teemantide lihvimismasina operaator",
+"8114"
+],
+[
+"tööstusliku teemantlihvimismasina operaator",
+"8114"
+],
+[
+"tööstusrobotite eest vastutav töötaja",
+"3139"
+],
+[
+"tööstusseadmete elektroonik-seadistaja",
+"7421"
+],
+[
+"tööstusseadmete insener",
+"2141"
+],
+[
+"töösuhete juht",
+"1212"
+],
+[
+"töötajate täiendõppe tippspetsialist",
+"2424"
+],
+[
+"töötajate usaldusisik",
+"3412"
+],
+[
+"töötervishoiu ja tööohutuse inspektor",
+"3257"
+],
+[
+"töötervishoiu ja tööohutuse nõunik",
+"2263"
+],
+[
+"töötervishoiu resident",
+"2212"
+],
+[
+"töötervishoiuarst",
+"2212"
+],
+[
+"töötervishoiuõde",
+"2221"
+],
+[
+"töötleva tööstuse ettevõtte juht",
+"1321"
+],
+[
+"töövahendaja",
+"3333"
+],
+[
+"töövahenduskonsultant",
+"3333"
+],
+[
+"tüflopedagoog",
+"2352"
+],
+[
+"tüürimees",
+"3152"
+],
+[
+"uisutaja",
+"3421"
+],
+[
+"ujuja",
+"3421"
+],
+[
+"ujula juhataja",
+"1431"
+],
+[
+"ujumistreener",
+"3422"
+],
+[
+"uksehoidja",
+"5414"
+],
+[
+"ukselt uksele käiv müüja",
+"5243"
+],
+[
+"uksepaigaldaja",
+"7115"
+],
+[
+"ultraheliarst",
+"2212"
+],
+[
+"ultraheliõde",
+"3211"
+],
+[
+"umbrohutõrjuja",
+"7544"
+],
+[
+"uroloog",
+"2212"
+],
+[
+"uroloogia resident",
+"2212"
+],
+[
+"usaldusisik",
+"3412"
+],
+[
+"uste koostaja",
+"8219"
+],
+[
+"usuga tervendaja",
+"3413"
+],
+[
+"usuorganisatsiooni juht",
+"1114"
+],
+[
+"utmisahju operaator",
+"8131"
+],
+[
+"uudisteankur",
+"2656"
+],
+[
+"uudistekommentaator",
+"2642"
+],
+[
+"uudistelugeja",
+"2656"
+],
+[
+"ux/ui disainer",
+"2513"
+],
+[
+"vaateakende dekoraator",
+"3432"
+],
+[
+"vaatleja",
+"2642"
+],
+[
+"vabaaja tegevuse korraldaja",
+"3423"
+],
+[
+"vagunihaakija",
+"8312"
+],
+[
+"vagunipidurdaja",
+"8312"
+],
+[
+"vagunisaatja",
+"5112"
+],
+[
+"vahekohtunik",
+"2612"
+],
+[
+"vahendusametnik",
+"4312"
+],
+[
+"vahetuseülem (turvateenused)",
+"5414"
+],
+[
+"vahitüürimees",
+"3152"
+],
+[
+"vaibakuduja",
+"7318"
+],
+[
+"vaibakudumismasina operaator",
+"8152"
+],
+[
+"vaibameister",
+"7318"
+],
+[
+"vaibapaigaldaja",
+"7122"
+],
+[
+"vaibapuhastaja",
+"9129"
+],
+[
+"vaibapuhastuse operaator",
+"8154"
+],
+[
+"vaimse tervise ala abitöötaja",
+"3412"
+],
+[
+"vaimse tervise õde",
+"2221"
+],
+[
+"vaimulik",
+"2636"
+],
+[
+"valatud betoontoodete masina operaator",
+"8114"
+],
+[
+"valatud kivitoodete masina operaator",
+"8114"
+],
+[
+"valdkonna juhataja (kutseõpe)",
+"1345"
+],
+[
+"valdkonnajuht (kutseõpe)",
+"1345"
+],
+[
+"valgustehnik",
+"3435"
+],
+[
+"valgustuselektrik",
+"7411"
+],
+[
+"valgustustehnik",
+"3521"
+],
+[
+"valimiste jaoskonnakomisjoni liige",
+"4419"
+],
+[
+"valla piirkonnajuht",
+"2422"
+],
+[
+"valla- või linnavalitsuse liige",
+"1112"
+],
+[
+"vallaarhitekt",
+"2161"
+],
+[
+"vallaplaneerija",
+"2164"
+],
+[
+"vallasekretär",
+"1112"
+],
+[
+"vallavalitsuse liige",
+"1112"
+],
+[
+"vallavanem",
+"1112"
+],
+[
+"vallavara peaspetsialist",
+"2422"
+],
+[
+"vallavaraspetsialist",
+"3359"
+],
+[
+"vallavolikogu esimees",
+"1111"
+],
+[
+"valmisdetailidest ehitiste koostaja",
+"7119"
+],
+[
+"valmistoidu tootmise operaator",
+"8160"
+],
+[
+"valtsimismasina operaator",
+"3135"
+],
+[
+"valukopa operaator",
+"8121"
+],
+[
+"valuraviõde",
+"2221"
+],
+[
+"valutoodete viimistleja",
+"7224"
+],
+[
+"valutsehhi operaator",
+"3135"
+],
+[
+"valuutamaakler",
+"3311"
+],
+[
+"valuutavahetaja",
+"4211"
+],
+[
+"valvelaua administraator",
+"4226"
+],
+[
+"valvepolitseinik",
+"5412"
+],
+[
+"valvespetsialist",
+"5414"
+],
+[
+"valvetöötaja",
+"5414"
+],
+[
+"valveõde",
+"2221"
+],
+[
+"valveüksuslane (kaitseliit)",
+"5414"
+],
+[
+"valvur",
+"9629"
+],
+[
+"valvur-riidehoidja",
+"9629"
+],
+[
+"vanapaberi ümbertöötluse operaator",
+"8171"
+],
+[
+"vandeadvokaadi abi",
+"2611"
+],
+[
+"vandeadvokaadi vanemabi",
+"2611"
+],
+[
+"vandeadvokaat",
+"2611"
+],
+[
+"vandetõlk",
+"2643"
+],
+[
+"vanemametnik",
+"3341"
+],
+[
+"vanemarst (administratsioonis)",
+"1342"
+],
+[
+"vanemassistent",
+"5329"
+],
+[
+"vanembioanalüütik",
+"3212"
+],
+[
+"vanemfüsioterapeut (meditsiinilise kõrgema eriharidusega)",
+"2264"
+],
+[
+"vanemhambatehnik",
+"3214"
+],
+[
+"vanemkeemik",
+"2113"
+],
+[
+"vanemkokk",
+"3434"
+],
+[
+"vanemleitnant",
+"0110"
+],
+[
+"vanemlektor",
+"2310"
+],
+[
+"vanemmaat",
+"0210"
+],
+[
+"vanemmadrs",
+"0310"
+],
+[
+"vanemmadrus",
+"8350"
+],
+[
+"vanemmadrus (merevägi)",
+"0310"
+],
+[
+"vanempuhastusteenindaja",
+"5151"
+],
+[
+"vanemraamatupidaja",
+"2411"
+],
+[
+"vanemseersant",
+"0210"
+],
+[
+"vanemsteriliseerija",
+"5329"
+],
+[
+"vanemtüürimees",
+"3152"
+],
+[
+"vanemveebel",
+"0210"
+],
+[
+"vangivalvur",
+"5413"
+],
+[
+"vangla direktor",
+"1349"
+],
+[
+"vangla inspektor-kontaktisik",
+"5413"
+],
+[
+"vangla järelevalveinspektor",
+"5413"
+],
+[
+"vangla korrapidaja",
+"5413"
+],
+[
+"vankriehitaja",
+"7522"
+],
+[
+"vanurite füsioterapeut",
+"2264"
+],
+[
+"vanurite hooldekodu juhataja",
+"1343"
+],
+[
+"varahalduse planeerija",
+"2412"
+],
+[
+"varahoidja",
+"2621"
+],
+[
+"varjupaiga administraator",
+"5153"
+],
+[
+"varuja",
+"3323"
+],
+[
+"varustaja",
+"3323"
+],
+[
+"varustusagent",
+"3323"
+],
+[
+"varustusametnik",
+"3323"
+],
+[
+"varustusjuht",
+"1420"
+],
+[
+"vasarasepp",
+"7221"
+],
+[
+"vaskpillide parandaja",
+"7312"
+],
+[
+"vasksepp",
+"7213"
+],
+[
+"vaskulaarkirurg",
+"2212"
+],
+[
+"vastamisteenuse operaator",
+"4223"
+],
+[
+"vastavuskontrolli tippspetsialist",
+"2422"
+],
+[
+"vastutav allergoloog-immunoloog",
+"2212"
+],
+[
+"vastutav anesteesia-intensiivraviõde",
+"2221"
+],
+[
+"vastutav anestesioloog",
+"2212"
+],
+[
+"vastutav bioanalüütik",
+"3212"
+],
+[
+"vastutav dermatoveneroloog",
+"2212"
+],
+[
+"vastutav diabeediõde",
+"2221"
+],
+[
+"vastutav endokrinoloog",
+"2212"
+],
+[
+"vastutav erakorralise meditsiini arst",
+"2212"
+],
+[
+"vastutav gastroenteroloog",
+"2212"
+],
+[
+"vastutav geriaatriaõde",
+"2221"
+],
+[
+"vastutav günekoloog",
+"2212"
+],
+[
+"vastutav hematoloog",
+"2212"
+],
+[
+"vastutav infektsioonhaiguste arst",
+"2212"
+],
+[
+"vastutav kardioloog",
+"2212"
+],
+[
+"vastutav kardiovaskulaarkirurg",
+"2212"
+],
+[
+"vastutav kliiniline mikrobioloog",
+"2212"
+],
+[
+"vastutav koduõde",
+"2221"
+],
+[
+"vastutav kohtuarst-ekspert",
+"2212"
+],
+[
+"vastutav kooliõde",
+"2221"
+],
+[
+"vastutav laboriarst",
+"2212"
+],
+[
+"vastutav lastekirurg",
+"2212"
+],
+[
+"vastutav lasteõde",
+"2221"
+],
+[
+"vastutav meditsiinigeneetik",
+"2212"
+],
+[
+"vastutav nakkustõrjeõde",
+"2221"
+],
+[
+"vastutav nefroloog",
+"2212"
+],
+[
+"vastutav neurokirurg",
+"2212"
+],
+[
+"vastutav neuroloog",
+"2212"
+],
+[
+"vastutav onkoloog",
+"2212"
+],
+[
+"vastutav onkoloogiaõde",
+"2221"
+],
+[
+"vastutav operatsiooniõde",
+"2221"
+],
+[
+"vastutav ortopeed",
+"2212"
+],
+[
+"vastutav otorinolarüngoloog",
+"2212"
+],
+[
+"vastutav patoloog",
+"2212"
+],
+[
+"vastutav pediaater",
+"2212"
+],
+[
+"vastutav pereõde",
+"2221"
+],
+[
+"vastutav personaliametnik",
+"3341"
+],
+[
+"vastutav personalitöötaja",
+"3341"
+],
+[
+"vastutav plastikakirurg",
+"2212"
+],
+[
+"vastutav psühhiaater",
+"2212"
+],
+[
+"vastutav psühhiaatriaõde",
+"2221"
+],
+[
+"vastutav pulmonoloog",
+"2212"
+],
+[
+"vastutav pulmonoloogiaõde",
+"2221"
+],
+[
+"vastutav radioloog",
+"2212"
+],
+[
+"vastutav radioloogiatehnik (-õde)",
+"3211"
+],
+[
+"vastutav radioloogiatehnik (-õde) hambaravis",
+"3211"
+],
+[
+"vastutav registriametnik",
+"3341"
+],
+[
+"vastutav registritöötaja",
+"3341"
+],
+[
+"vastutav reumatoloog",
+"2212"
+],
+[
+"vastutav silmaarst",
+"2212"
+],
+[
+"vastutav sisehaiguste arst",
+"2212"
+],
+[
+"vastutav taastusarst",
+"2212"
+],
+[
+"vastutav taastusraviõde",
+"2221"
+],
+[
+"vastutav torakaalkirurg",
+"2212"
+],
+[
+"vastutav töötervishoiuarst",
+"2212"
+],
+[
+"vastutav töötervishoiuõde",
+"2221"
+],
+[
+"vastutav uroloog",
+"2212"
+],
+[
+"vastutav ämmaemand",
+"2222"
+],
+[
+"vastutav õde",
+"2221"
+],
+[
+"vastutav üldkirurg",
+"2212"
+],
+[
+"vastuvõtu- ja teenindusjuht",
+"3341"
+],
+[
+"vedelate jäätmete käitlusjaama operaator",
+"3132"
+],
+[
+"vedellasti dokker",
+"3139"
+],
+[
+"veduri katlaoperaator",
+"8182"
+],
+[
+"vedurielektrik",
+"7412"
+],
+[
+"vedurijuhi abi",
+"8311"
+],
+[
+"vedurijuht",
+"8311"
+],
+[
+"vedurlaeva madrus",
+"8350"
+],
+[
+"vee-ettevõtte juht",
+"1321"
+],
+[
+"vee-ettevõtte osakonnajuhataja",
+"1321"
+],
+[
+"veebel",
+"0210"
+],
+[
+"veebiarendaja",
+"2513"
+],
+[
+"veebidisainer",
+"2166"
+],
+[
+"veebihaldur",
+"3514"
+],
+[
+"veebikonstaabel",
+"5412"
+],
+[
+"veebikujundaja",
+"2166"
+],
+[
+"veebilehe arendaja",
+"2513"
+],
+[
+"veebilehe arhitekt",
+"2513"
+],
+[
+"veebisaidi arendaja",
+"2513"
+],
+[
+"veebisaidi arhitekt",
+"2513"
+],
+[
+"veebisaidi haldur",
+"3514"
+],
+[
+"veebisaidi tehnik",
+"3514"
+],
+[
+"veebmeister",
+"3514"
+],
+[
+"veehoidla operaator",
+"3132"
+],
+[
+"veekandja",
+"9624"
+],
+[
+"veekvaliteedi analüüsija",
+"2133"
+],
+[
+"veepuhastusjaama operaator",
+"3132"
+],
+[
+"veevärgi ja kanalisatsioonisüsteemi koostaja",
+"7126"
+],
+[
+"vehkleja",
+"3421"
+],
+[
+"veinidegusteerija",
+"7515"
+],
+[
+"veisekasvataja",
+"6121"
+],
+[
+"ventilatsiooniinsener",
+"2144"
+],
+[
+"ventilatsioonisüsteemi koostaja",
+"7126"
+],
+[
+"veoauto juht",
+"8332"
+],
+[
+"veokorraldaja",
+"4323"
+],
+[
+"veokorraldusjuht",
+"4323"
+],
+[
+"veoliini operaator (mäendus)",
+"8111"
+],
+[
+"veoteenuste dispetšer",
+"4323"
+],
+[
+"veoteenuste kontrolliametnik",
+"4323"
+],
+[
+"veoteenuste kontrollija",
+"4323"
+],
+[
+"verehaiguste arst",
+"2212"
+],
+[
+"verekabineti tehnik",
+"3212"
+],
+[
+"vereproovide võtja",
+"5329"
+],
+[
+"veresoontekirurg",
+"2212"
+],
+[
+"vesijugapuhastusseadme tööline",
+"9129"
+],
+[
+"vesiravi spetsialist",
+"3255"
+],
+[
+"vestlussaate juht",
+"2656"
+],
+[
+"vetelpäästja",
+"5419"
+],
+[
+"veterinaar",
+"2250"
+],
+[
+"veterinaararst",
+"2250"
+],
+[
+"veterinaarepidemioloog",
+"2250"
+],
+[
+"veterinaarkirurg",
+"2250"
+],
+[
+"veterinaarvelsker",
+"3240"
+],
+[
+"veterinaarõde",
+"3240"
+],
+[
+"vetikakasvataja",
+"6221"
+],
+[
+"vibulaskja",
+"3421"
+],
+[
+"videograaf",
+"3521"
+],
+[
+"videooperaator",
+"3521"
+],
+[
+"videotehnik",
+"3521"
+],
+[
+"vihmavarjuõmbleja",
+"7533"
+],
+[
+"viinamarjakasvataja",
+"6112"
+],
+[
+"viipekeele tõlk",
+"2643"
+],
+[
+"viitseadmiral",
+"0110"
+],
+[
+"viiulimeister",
+"7312"
+],
+[
+"viiuliõpetaja",
+"2354"
+],
+[
+"viiuliõpetaja (huvikoolid ja eratunnid)",
+"2354"
+],
+[
+"vikaar",
+"2636"
+],
+[
+"viljapuude kasvataja",
+"6113"
+],
+[
+"villaliigitaja",
+"7543"
+],
+[
+"villapügaja",
+"6121"
+],
+[
+"villimismasina operaator",
+"8183"
+],
+[
+"villimisoperaator",
+"8183"
+],
+[
+"vineeripressi operaator",
+"8172"
+],
+[
+"vineeritreipingi operaator",
+"8172"
+],
+[
+"virgats",
+"9621"
+],
+[
+"viroloogiatehnik",
+"3141"
+],
+[
+"vitspunuja",
+"7317"
+],
+[
+"vokaaltreener",
+"2354"
+],
+[
+"volikogu aseesimees",
+"1111"
+],
+[
+"volikogu esimees",
+"1111"
+],
+[
+"volikogu komisjoni aseesimees",
+"1111"
+],
+[
+"volikogu komisjoni esimees",
+"1111"
+],
+[
+"volikogu komisjoni liige",
+"1111"
+],
+[
+"volikogu liige",
+"1111"
+],
+[
+"volikogu nõunik",
+"2421"
+],
+[
+"voltimismasina operaator",
+"7323"
+],
+[
+"voorimees",
+"9332"
+],
+[
+"vorstitegija",
+"7511"
+],
+[
+"vulkaniseerija",
+"8141"
+],
+[
+"vähiarst",
+"2212"
+],
+[
+"väikeaiapidaja",
+"6113"
+],
+[
+"väikelaeva juht",
+"3152"
+],
+[
+"väikelaevasadama töötaja",
+"5245"
+],
+[
+"väikemootorite mehaanik",
+"7231"
+],
+[
+"väikepoepidaja",
+"5221"
+],
+[
+"väikepoodnik",
+"5221"
+],
+[
+"väikese köitekoja tööline",
+"7323"
+],
+[
+"väikese trükipressi operaator",
+"7322"
+],
+[
+"välimüüja (v.a toidud ja joogid)",
+"9520"
+],
+[
+"välissuhete juht",
+"2422"
+],
+[
+"välissuhete koordinaator",
+"2422"
+],
+[
+"välissuhete spetsialist",
+"2422"
+],
+[
+"välistoimetaja",
+"2642"
+],
+[
+"väljapanekute dekoraator",
+"3432"
+],
+[
+"väljapanekute juht",
+"3432"
+],
+[
+"väravavalvur",
+"9629"
+],
+[
+"värbamisjuht",
+"1212"
+],
+[
+"värbamiskonsultant",
+"2423"
+],
+[
+"värbamisspetsialist",
+"2423"
+],
+[
+"värvifilmi ilmutaja",
+"8132"
+],
+[
+"vääriskivide lõikaja-lihvija",
+"7313"
+],
+[
+"vääriskivide paigaldaja",
+"7313"
+],
+[
+"väärteomenetleja",
+"3411"
+],
+[
+"väärtpaberiala kontoritöötaja",
+"4312"
+],
+[
+"väärtpaberiametnik",
+"4312"
+],
+[
+"väärtpaberikonsultant",
+"2413"
+],
+[
+"väärtpaberimaakler",
+"3311"
+],
+[
+"võidusõitja",
+"3421"
+],
+[
+"võileiva valmistaja",
+"9411"
+],
+[
+"võimeister",
+"7513"
+],
+[
+"võimleja",
+"3421"
+],
+[
+"võlahaldur",
+"4214"
+],
+[
+"võlakirjade analüütik",
+"2413"
+],
+[
+"võlanõuete spetsialist",
+"3411"
+],
+[
+"võlanõustaja",
+"2412"
+],
+[
+"võlgade sissenõudja",
+"4214"
+],
+[
+"võrguadministraator (haldur)",
+"2522"
+],
+[
+"võrguanalüütik",
+"2523"
+],
+[
+"võrgukuduja",
+"7318"
+],
+[
+"võrgukudumismasina operaator",
+"8152"
+],
+[
+"võrgupunuja",
+"7318"
+],
+[
+"võrgutoe tehnik",
+"3513"
+],
+[
+"võrkpallur",
+"3421"
+],
+[
+"võsalõikaja",
+"9215"
+],
+[
+"võtmekliendihaldur",
+"2431"
+],
+[
+"võõrandamisametnik",
+"3411"
+],
+[
+"vürtsitootmisliini operaator",
+"8160"
+],
+[
+"wellness- ja medispa juht",
+"1439"
+],
+[
+"wellnessijuht",
+"1439"
+],
+[
+"zooloog",
+"2131"
+],
+[
+"zooloogiatehnik",
+"3141"
+],
+[
+"ämmaemand",
+"2222"
+],
+[
+"ämmaemanda abiline",
+"3222"
+],
+[
+"ärianalüütik (it)",
+"2511"
+],
+[
+"ärijuht",
+"1213"
+],
+[
+"ärikliendihaldur",
+"2431"
+],
+[
+"ärikonsultant",
+"2421"
+],
+[
+"ärinõustaja",
+"2421"
+],
+[
+"äriprotsesside spetsialist",
+"2421"
+],
+[
+"äriregistri sekretär",
+"2619"
+],
+[
+"äriregistri tehniline sekretär",
+"3411"
+],
+[
+"äriteeninduse juht",
+"1219"
+],
+[
+"õde",
+"2221"
+],
+[
+"õde (osakonnas/teenistuses/kabinetis)",
+"2221"
+],
+[
+"õde-brigaadijuht",
+"2221"
+],
+[
+"õde-nõustaja",
+"2221"
+],
+[
+"õe abiline",
+"5329"
+],
+[
+"õendusabi osakonna juhataja",
+"1342"
+],
+[
+"õendusjuht",
+"1342"
+],
+[
+"õenduskvaliteedi või õendustöö koordineerija/korraldaja",
+"1342"
+],
+[
+"õhkija",
+"7542"
+],
+[
+"õhtujuht",
+"2656"
+],
+[
+"õhuakrobaat",
+"2659"
+],
+[
+"õhuliini elektrik",
+"7413"
+],
+[
+"õhusaaste analüütik",
+"2133"
+],
+[
+"õhusaaste kontrolli insener",
+"2143"
+],
+[
+"õhusõiduki hooldusmehaanik",
+"7421"
+],
+[
+"õhusõiduki koristaja",
+"9112"
+],
+[
+"õhusõidukite hooldusmehaanik",
+"7232"
+],
+[
+"õhusõidukite restaureerija",
+"7232"
+],
+[
+"õigushariduseta juristiabi",
+"3411"
+],
+[
+"õiguskantsler",
+"1112"
+],
+[
+"õigusnõunik",
+"2619"
+],
+[
+"õigusnõunik (v.a haldusjurist)",
+"2619"
+],
+[
+"õigusnõustaja",
+"2619"
+],
+[
+"õigusosakonna juhataja",
+"1349"
+],
+[
+"õigusteenuseid osutava asutuse juht",
+"1349"
+],
+[
+"õigusvaldkonna mujal liigitamata keskastme spetsialistid",
+"3411"
+],
+[
+"õlgkatuse ehitaja",
+"7121"
+],
+[
+"õlgtoodete valmistaja",
+"7317"
+],
+[
+"õli kvaliteedimääraja",
+"7515"
+],
+[
+"õlipressija",
+"7514"
+],
+[
+"õllepruulija",
+"8160"
+],
+[
+"õmbleja",
+"7533"
+],
+[
+"õmblusmasina operaator",
+"8153"
+],
+[
+"õmblustööstuse tehnoloog",
+"2141"
+],
+[
+"õpetaja (erikool)",
+"2352"
+],
+[
+"õpetaja (eripedagoog)",
+"2352"
+],
+[
+"õpetaja (kutseõpe)",
+"2320"
+],
+[
+"õpetaja (põhiharidus)",
+"2341"
+],
+[
+"õpetaja (üldharidusained kutseõppeasutuses)",
+"2330"
+],
+[
+"õpetaja abi",
+"5312"
+],
+[
+"õpetaja assistent",
+"5312"
+],
+[
+"õpetaja-metoodik",
+"2351"
+],
+[
+"õpiabirühma õpetaja",
+"2352"
+],
+[
+"õpiabiõpetaja",
+"2352"
+],
+[
+"õpilase tugiisik",
+"5312"
+],
+[
+"õpilaskodu administraator",
+"5153"
+],
+[
+"õpilaskodu juhataja",
+"5151"
+],
+[
+"õpilaskodu kasvataja (erikool)",
+"3412"
+],
+[
+"õpilaskodu kasvataja (v.a erikool)",
+"5311"
+],
+[
+"õpilaskodu korrapidaja",
+"5153"
+],
+[
+"õpilaskodu perenaine",
+"5151"
+],
+[
+"õpilasmalevlane",
+"9629"
+],
+[
+"õpilaste nõustaja",
+"2359"
+],
+[
+"õpiraskustega laste erikooli õpetaja",
+"2352"
+],
+[
+"õppeala assistent",
+"4120"
+],
+[
+"õppealajuhataja",
+"1345"
+],
+[
+"õppedirektor",
+"1345"
+],
+[
+"õppedisainer",
+"2359"
+],
+[
+"õppedistsipliini spetsialist",
+"3343"
+],
+[
+"õppegruppide juhataja",
+"2359"
+],
+[
+"õppeinfo spetsialist",
+"3343"
+],
+[
+"õppeinfosüsteemi spetsialist",
+"3343"
+],
+[
+"õppejuht",
+"1345"
+],
+[
+"õppejõud-õpetaja",
+"2310"
+],
+[
+"õppekava juht",
+"2351"
+],
+[
+"õppekava koordinaator",
+"2351"
+],
+[
+"õppekava väljatöötaja",
+"2351"
+],
+[
+"õppekavahoidja",
+"2351"
+],
+[
+"õppekavarühma juht",
+"1345"
+],
+[
+"õppekoha juhataja",
+"1345"
+],
+[
+"õppekoha koordinaator",
+"1345"
+],
+[
+"õppekorraldaja",
+"3343"
+],
+[
+"õppekorralduse spetsialist",
+"3343"
+],
+[
+"õppemajandi juht",
+"6113"
+],
+[
+"õppemetoodik",
+"2351"
+],
+[
+"õppenõustaja",
+"2359"
+],
+[
+"õppeosakonna juhataja",
+"1345"
+],
+[
+"õppeosakonna sekretär",
+"3343"
+],
+[
+"õppeosakonna spetsialist",
+"3343"
+],
+[
+"õppeprorektor",
+"1345"
+],
+[
+"õppesekretär",
+"3343"
+],
+[
+"õppesuuna juht",
+"2351"
+],
+[
+"õppesuundade juht",
+"1345"
+],
+[
+"õppesõiduinstruktor",
+"5165"
+],
+[
+"õppesõidumeister",
+"5165"
+],
+[
+"õppetalituse juhataja",
+"1345"
+],
+[
+"õppetalu juhataja",
+"6130"
+],
+[
+"õppeteenistuse juhataja",
+"1345"
+],
+[
+"õppetooli juhataja",
+"1345"
+],
+[
+"õppetooli sekretär",
+"3343"
+],
+[
+"õppetöö arendusjuht",
+"2359"
+],
+[
+"õppetöö koordinaator",
+"3343"
+],
+[
+"õppetöö korraldaja",
+"3343"
+],
+[
+"õppetööjuht",
+"3343"
+],
+[
+"õppetöökoja juhataja",
+"7521"
+],
+[
+"õppetööstuse töötaja",
+"7513"
+],
+[
+"õppevahendite hooldemeister",
+"7312"
+],
+[
+"õppevahendite tippspetsialist",
+"2351"
+],
+[
+"öine kaubaladuja",
+"9334"
+],
+[
+"ökoloog",
+"2133"
+],
+[
+"ökonometrist",
+"2631"
+],
+[
+"ökonomist",
+"2631"
+],
+[
+"ökonomisti abi",
+"3313"
+],
+[
+"öökasvataja",
+"5311"
+],
+[
+"öökorrapidaja",
+"5153"
+],
+[
+"öövalvur",
+"9629"
+],
+[
+"ühiselamu administraator",
+"5153"
+],
+[
+"üldainete osakonna juhataja",
+"1345"
+],
+[
+"üldarst",
+"2211"
+],
+[
+"üldarst-resident",
+"2211"
+],
+[
+"üldhariduskooli vanema astme õpetaja",
+"2330"
+],
+[
+"üldhariduskoolide vanema astme õpetaja",
+"2330"
+],
+[
+"üldkirurg",
+"2212"
+],
+[
+"üldkirurg (kirurg)",
+"2212"
+],
+[
+"üldkirurgia resident",
+"2212"
+],
+[
+"üldosakonna juhataja",
+"1219"
+],
+[
+"üldosakonna juhataja asetäitja",
+"1219"
+],
+[
+"üldsekretär",
+"4120"
+],
+[
+"üldtööline",
+"9622"
+],
+[
+"üldõde",
+"2221"
+],
+[
+"üldõpingute juht",
+"1345"
+],
+[
+"üldõpingute osakonna juhataja",
+"1345"
+],
+[
+"ülekäigukoha valvur",
+"5419"
+],
+[
+"ülemarst",
+"1342"
+],
+[
+"ülemkelner",
+"5131"
+],
+[
+"ülemkokk",
+"3434"
+],
+[
+"ülemlaborant (administratsioonis, tervishoid)",
+"1342"
+],
+[
+"ülemteener",
+"5152"
+],
+[
+"ülemveebel",
+"0210"
+],
+[
+"ülemõde",
+"1342"
+],
+[
+"ülikooli koolitusjuht",
+"2310"
+],
+[
+"ülikooli koolitusspetsialist",
+"2310"
+],
+[
+"ülikooli lektor",
+"2310"
+],
+[
+"ülikooli rektor",
+"1120"
+],
+[
+"üliõpilaskodu administraator",
+"5153"
+],
+[
+"üliõpilaskodu juhataja",
+"5151"
+],
+[
+"ümbrike ja paberkottide valmistamise masina operaator",
+"8143"
+],
+[
+"üüritehingute vahendaja",
+"5249"
+],
+[
+"šabloonilukksepp",
+"7222"
+],
+[
+"šokolaadimasina operaator",
+"8160"
+],
+[
+"šokolaadivalaja",
+"7512"
+],
+[
+"šokolaadivalmistaja",
+"7512"
+],
+[
+"šokolaadivormija",
+"7512"
+],
+[
+"žonglöör",
+"2659"
+]
+]
+}

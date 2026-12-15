@@ -50,7 +50,7 @@
     esco = [];
     fetch('ametinimed.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (nn) {
       esco = nn.map(function (x) { return { n: x[0], nimi: x[0], kood: x[1], fte: fte[x[1]] || 0, esco: true, occ: x[2] }; });
-      if (sis.value.trim().length >= 3) naitaVasted(false);
+      if (sis.value.trim().length >= 3 && document.activeElement === sis) naitaValikud();
       ootel.splice(0).forEach(function (f) { f(); });
     }).catch(function () {});
   }
@@ -186,8 +186,108 @@
       li.appendChild(b); tul.appendChild(li);
     }
   }
-  sis.addEventListener('focus', laeNimed);
-  sis.addEventListener('input', function () { laeNimed(); naitaVasted(false); });
+  // Valikute loend (15.12.2026: „it should offer me the most relevant options starting from third letter … options
+  // what to pick, not the results“). Kolmandast tähest pakub otsing kuni 8 ametinimetust: täpne nimi, siis nimed, mis
+  // algavad kirjutatuga, siis sõna algus nime sees, siis liitsõna osa (vähemalt 4 tähte, „nõunik“ → „õigusnõunik“).
+  // Kaart avaneb alles valikul. Kui nimed jagunevad mitme
+  // ametirühma vahel, on loendi lõpus „Kõik vasted“, mis näitab rühmade kimbu. Avaliku sektori taseme („nõunik“,
+  // „peaspetsialist“) puhul pakub loend valdkondi, sest ametirühm sõltub valdkonnast (lehed2.VALDKONNAD).
+  var val = document.getElementById('ma-valikud'), MAXV = 8, aktiivne = -1, valikud = [];
+  var TASE = {}; (D.tasemed || []).forEach(function (t) { TASE[t] = 1; });
+  function suurAlgus(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  // üks sõna („projektijuht“) on põhinimi ja tuleb enne pikemaid nimesid („programmeerija-analüütik“); sama tasemega
+  // nimedest on lühem eespool (põhinimi enne täpsustusi), siis suurema ametirühma nimi
+  function yks(o) { return /[\s\-,(]/.test(o.n) ? 1 : 0; }
+  function jarjesta(q, leitud) {
+    var ss = q.split(/\s+/).filter(Boolean);
+    function klass(o) {
+      if (o.n === q) return 0;
+      if (o.n.indexOf(q) === 0) return 1;
+      return 5 - Math.min(3, Math.round(skoor(o.n, ss) / ss.length));
+    }
+    return leitud.map(function (o) { return [klass(o), o]; })
+      .sort(function (a, b) { return a[0] - b[0] || yks(a[1]) - yks(b[1]) || a[1].n.length - b[1].n.length || b[1].fte - a[1].fte; })
+      .map(function (a) { return a[1]; });
+  }
+  // taseme sõna nime lõpus või eraldi sõnana: „õigusnõunik“, „ministri nõunik“, „it-peaspetsialist“
+  function taseOsa(q) {
+    var sonad = q.split(/[\s\-]+/), viimane = sonad[sonad.length - 1];
+    for (var t in TASE) { if (viimane === t || (viimane.length > t.length && viimane.slice(-t.length) === t)) return { t: t, ees: q.slice(0, q.length - t.length) }; }
+    return null;
+  }
+  function valdkond(ees) {
+    for (var i = 0; i < (D.valdkonnad || []).length; i++) {
+      var v = D.valdkonnad[i];
+      if (v[1].some(function (ty) { return ees.indexOf(ty) >= 0; })) return v;
+    }
+    return null;
+  }
+  function sulge() { val.hidden = true; val.innerHTML = ''; sis.setAttribute('aria-expanded', 'false'); sis.removeAttribute('aria-activedescendant'); aktiivne = -1; valikud = []; }
+  function tosta(i) {
+    var oo = val.querySelectorAll('[role="option"]');
+    if (!oo.length) return;
+    aktiivne = (i + oo.length) % oo.length;
+    oo.forEach(function (o, j) { o.setAttribute('aria-selected', j === aktiivne ? 'true' : 'false'); });
+    sis.setAttribute('aria-activedescendant', oo[aktiivne].id);
+    oo[aktiivne].scrollIntoView({ block: 'nearest' });
+  }
+  function vali(i) {
+    var v = valikud[i];
+    if (!v) return;
+    sulge();
+    if (v.koik) { naitaVasted(true); return; }
+    if (v.tase) { sis.value = suurAlgus(v.tase); naitaValikud(); sis.focus(); return; }
+    tul.innerHTML = '';
+    sis.value = suurAlgus(v.silt);
+    naita(v.kood, true, v.silt.toLowerCase() === (nimi[v.kood] || '').toLowerCase() ? null : v.silt.toLowerCase(), v.occ);
+  }
+  function lisa(v, alam) {
+    var i = valikud.length, li = document.createElement('li');
+    li.id = 'ma-v-' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
+    if (v.pea) { li.className = 'ma-v-pea'; li.removeAttribute('role'); li.removeAttribute('aria-selected'); li.removeAttribute('id'); li.textContent = v.pea; val.appendChild(li); return; }
+    if (v.koik) li.className = 'ma-v-koik';
+    var b = document.createElement('span'); b.className = 'ma-v-nimi'; b.textContent = v.koik ? v.koik : suurAlgus(v.silt); li.appendChild(b);
+    if (alam) { var sm = document.createElement('small'); sm.textContent = alam; li.appendChild(sm); }
+    li.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+    li.addEventListener('click', function () { vali(i); });
+    valikud.push(v); val.appendChild(li);
+  }
+  function naitaValikud() {
+    var q = sis.value.trim().toLowerCase().replace(/\s+/g, ' ');
+    sulge();
+    if (q.length < 3) return;
+    tul.innerHTML = '';
+    var leitud = jarjesta(q, vasted(q)), nahtud = {}, koodid = {}, n = 0;
+    var ts = taseOsa(q), ees = ts ? ts.ees.replace(/[\s\-]+$/, '') : '', vk = ees ? valdkond(ees + '-') : null;
+    var tapne = leitud.length && leitud[0].n === q, ainultTase = ts && !vk && TASE[q.split(' ').pop()] !== undefined;
+    var max = ainultTase ? 5 : MAXV;
+    // „nõu“, „peas“: kui kirjutatu on avaliku sektori taseme algus, pakub loend kõigepealt taset (valikul tulevad valdkonnad)
+    if (!ts) Object.keys(TASE).filter(function (t) { return t !== q && t.indexOf(q) === 0; }).slice(0, 2).forEach(function (t) {
+      lisa({ tase: t, silt: t }, 'avaliku sektori ametikoha tase · vali valdkond'); n++; nahtud[t] = 1;
+    });
+    if (vk && !tapne) {  // „õigusnõunik“, „IT-peaspetsialist“: lugeja enda nimi, valdkonna ametirühm
+      lisa({ silt: q, kood: vk[2], occ: -1 }, 'valdkond ' + vk[0] + ' · ametirühm: ' + nimi[vk[2]]); n++; nahtud[q] = 1;
+    }
+    leitud.forEach(function (o) {
+      koodid[o.kood] = 1;
+      if (n >= max || nahtud[o.n]) return;
+      nahtud[o.n] = 1; n++;
+      lisa({ silt: o.nimi, kood: o.kood, occ: o.occ }, o.esco ? 'ametirühm: ' + nimi[o.kood] : astmeSilt(o.kood));
+    });
+    var kk = Object.keys(koodid).length;
+    if (ainultTase) {  // ainult tase või „ministri nõunik“: vali valdkond
+      lisa({ pea: 'Avalikus sektoris on „' + ts.t + '“ ametikoha tase. Vali oma valdkond:' });
+      D.valdkonnad.forEach(function (v) { lisa({ silt: q + ' (' + v[0] + ')', kood: v[2], occ: -1 }, 'ametirühm: ' + nimi[v[2]]); });
+    }
+    if (kk >= 3) lisa({ koik: 'Kõik vasted: ' + kk + ' ametirühma', kood: null }, 'kokkuvõte töötajate arvu ja avatuse järgi');
+    if (!valikud.length) {
+      lisa({ pea: 'Sellist ametinimetust ei leidnud. Proovi lühemat sõna, näiteks „õpeta“ või „juht“, või vali ametirühm.' });
+    }
+    val.hidden = false; sis.setAttribute('aria-expanded', 'true');
+  }
+  sis.addEventListener('focus', function () { laeNimed(); if (sis.value.trim().length >= 3 && val.hidden && kaart.hidden) naitaValikud(); });
+  sis.addEventListener('input', function () { laeNimed(); naitaValikud(); });
+  sis.addEventListener('blur', function () { setTimeout(sulge, 150); });
   // Ametirühma valik: rühma ametid töötajate arvu järgi, 12 nähtaval, ülejäänud nupu taga
   var NAHT = 12;
   function naitaRyhm(g, koik_) {
@@ -207,11 +307,16 @@
   document.querySelectorAll('.ma-ryhmad button[data-g]').forEach(function (b) {
     b.addEventListener('click', function () {
       document.querySelectorAll('.ma-ryhmad button[data-g]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      sis.value = ''; naitaRyhm(b.getAttribute('data-g'), false); tul.scrollIntoView({ block: 'nearest' });
+      sis.value = ''; sulge(); naitaRyhm(b.getAttribute('data-g'), false); tul.scrollIntoView({ block: 'nearest' });
     });
   });
   sis.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Enter') { var b = tul.querySelector('button'); if (b) { ev.preventDefault(); b.click(); } }
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      if (val.hidden) naitaValikud();
+      ev.preventDefault(); tosta(aktiivne + (ev.key === 'ArrowDown' ? 1 : -1));
+    } else if (ev.key === 'Enter') {
+      if (!val.hidden && valikud.length) { ev.preventDefault(); vali(aktiivne >= 0 ? aktiivne : 0); }
+    } else if (ev.key === 'Escape') { sulge(); }
   });
   var m = location.hash.match(/^#amet-(\d{4})(?:-(.+))?$/);
   if (m) {
