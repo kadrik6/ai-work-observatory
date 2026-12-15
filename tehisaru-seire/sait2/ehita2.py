@@ -206,6 +206,8 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
     # Atom-voog (uurimus 12.12.2026): samad read mis uudiste lehel, uusimad ees
     (valjund / "uudised.xml").write_text(
         V.atom(A["uudised"], tana, L.kysimus_uudisele, {k: m for k, _, m, _ in L.KYSIMUSED}), encoding="utf-8")
+    # Ameti otsingu ametinimetused (Kadri 14.12.2026), laaditakse alles otsingu kasutamisel
+    (valjund / "ametinimed.json").write_text(L.ametinimed_json(), encoding="utf-8")
     sisu, _ = L.numbrid_leht(A, N, tana)
     tehtud["numbrid.html"] = ("Numbrid ja allikad · Tehisaru seire", sisu)
     sisu, _ = L.saidist_leht(A, N, tana)

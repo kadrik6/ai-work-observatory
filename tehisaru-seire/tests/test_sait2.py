@@ -271,6 +271,29 @@ def test_ameti_otsing_on_too_lehel(ehitatud):
     assert 'id="koondamised"' in lehed["too.html"]  # kaardi link „Koondamised“ viib samale lehele
 
 
+def test_ameti_otsing_leiab_ametinimetuse_ja_on_lehe_alguses(ehitatud):
+    """Kadri 14.12.2026: „projektijuht“ ei leidnud, kolm tähte ei andnud midagi, „õpetaja“ andis pika segase loendi;
+    otsing ja ametirühmade pilt peavad olema lehe alguses kõrvuti."""
+    import json
+    v, _, lehed = ehitatud
+    too = lehed["too.html"]
+    sec = _jaotis(too, "minu-amet")
+    D = json.loads(re.search(r'<script type="application/json" id="ma-andmed">(.*?)</script>', sec, re.S).group(1))
+    koodid = {a[0] for a in D["ametid"]}
+    nimed = json.loads((v / "ametinimed.json").read_text(encoding="utf-8"))
+    assert all(k in koodid for _, k in nimed)  # iga ametinimetus viib ametile, millel on kaart
+    assert [k for n, k in nimed if n == "projektijuht"]
+    assert len({k for n, k in nimed if "õpetaja" in n}) >= 3  # õpetajad on mitu ametit: otsing näitab kimpu
+    # esimene jaotis kohe lehe pea all, ka enne uudiseid; rühmade pilt on otsingu kõrval
+    assert re.findall(r'<section class="jaotis" id="([^"]+)"', too)[0] == "minu-amet"
+    assert too.index('id="minu-amet"') < too.index('id="h-uus"')
+    assert sec.index('id="ma-sisend"') < sec.index('class="ma-ryhmad"') and 'class="kaks ma-ala"' in sec
+    assert sec.count('data-g="') == 9 and sec.count('class="r f"') == 1  # üks fookus: kontoritöötajad (h2)
+    js = (v / "v2.js").read_text(encoding="utf-8")
+    assert "Math.min(3, viimane.length)" in js and "Math.max(4" not in js  # kolm tähte otsib
+    assert "ametinimed.json" in js and "ma-kimp" in js
+
+
 def test_hangete_head_naited_on_reeglite_lehel(ehitatud):
     _, _, lehed = ehitatud
     H = andmekiht.lae()["hanked_leht"]

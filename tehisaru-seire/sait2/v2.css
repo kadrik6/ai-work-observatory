@@ -249,3 +249,26 @@ li.lisa { border: 0; padding: 4px 0; }
 .ma-sk li.on { color: var(--ink); font-weight: 600; border-top-color: var(--signal); }
 .ma-edasi { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid var(--line); }
 @media (max-width: 680px) { .ma-sk li span { display: none; } .ma-kaart { padding: 16px; } }
+/* 14.12.2026 (Kadri): otsing ja ametirühmade pilt kõrvuti lehe alguses; kimp mitme vaste korral; rühma klõps */
+.ma-ala { margin-top: 8px; }
+.ma-ala .ma-otsi { margin-top: 0; }
+.ma-tul button small { display: block; color: var(--ink-3); text-decoration: none; font-size: 13px; margin-top: 2px; }
+.ma-tul button[data-a]::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; background: var(--line-2); vertical-align: 0; }
+.ma-tul button[data-a="4"]::before, .ma-tul button[data-a="3"]::before { background: var(--signal); }
+.ma-tul button[data-a="2"]::before, .ma-tul button[data-a="1"]::before { background: var(--mark); }
+.ma-tul li.ma-kimp, .ma-tul li.ma-ryhm-pea { padding: 10px 4px 12px; font-size: 15px; line-height: 1.5; }
+.ma-kimp-riba { display: flex; height: 10px; margin-top: 8px; border-radius: 2px; overflow: hidden; background: var(--line); }
+.ma-kimp-riba i { display: block; height: 100%; background: var(--line-2); }
+.ma-kimp-riba i[data-a="4"], .ma-kimp-riba i[data-a="3"] { background: var(--signal); }
+.ma-kimp-riba i[data-a="2"], .ma-kimp-riba i[data-a="1"] { background: var(--mark); }
+.ma-tul button.ma-veel { color: var(--signal); font-weight: 600; text-decoration: none; }
+.ma-kaart h3 small { display: block; font: 400 14px var(--font-body, inherit); color: var(--ink-3); margin-top: 4px; }
+.ma-ryhmad { margin: 0; }
+.ma-ryhmad .v2-ribad button.r { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(110px, 44%) 1fr 48px;
+  gap: 10px; align-items: center; font-size: 15px; min-height: 44px; padding: 2px 4px; cursor: pointer; border-radius: 2px; }
+.ma-ryhmad .v2-ribad button.r:hover { background: var(--page); }
+.ma-ryhmad .v2-ribad button.r:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; }
+.ma-ryhmad .v2-ribad button.r[aria-pressed="true"] { background: var(--page); box-shadow: inset 3px 0 0 var(--signal); }
+.ma-ryhmad .v2-ribad button.r.f .t { background: var(--signal); }
+.ma-ryhmad .v2-ribad button.r.f .s, .ma-ryhmad .v2-ribad button.r.f .v { font-weight: 600; }
+@media (max-width: 560px) { .ma-ryhmad .v2-ribad button.r { grid-template-columns: 1fr 44px; } .ma-ryhmad .v2-ribad button.r .rada { grid-column: 1 / -1; grid-row: 2; } }
