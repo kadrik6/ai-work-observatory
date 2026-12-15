@@ -2,6 +2,8 @@
    paigutus ja komponendid. Üks fookusvärv vaate kohta (--signal). */
 
 * { box-sizing: border-box; }
+/* hidden peidab alati, ka siis, kui komponendi reegel annab display (15.12.2026: „Näita veel (-17)“ jäi nähtavale) */
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--fs-body)/1.6 var(--font-sans); }
 a { color: var(--signal); text-underline-offset: 2px; }

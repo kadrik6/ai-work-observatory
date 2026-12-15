@@ -407,7 +407,6 @@ def minu_amet(A, avaleht=False):
     am = M.ametid()
     R = M.ryhmad(am)
     TL = tooliigid(am)
-    seos, firmad = M.koondajad()
     ESCO = ametinimed_andmed()
     OSK = esco_oskused_andmed()
     K = A["kokkupuude"]
@@ -417,7 +416,6 @@ def minu_amet(A, avaleht=False):
         "ryhmad": {g: {"nimi": r["nimi"], "avatud": round(r["avatud"], 1), "k0": round(r["k0"], 1), "k1": round(r["k1"], 1), "muutus": M._muutus(r["m"]),
                        "periood": r["periood"]} for g, r in R.items()},
         "astmed": {a: {"nimi": M.ASTE_NIMI[a], "osa": round(K["osa"][a], 1)} for a in ASTMED},
-        "koondajad": [{"liik": liik, "isco": seos[liik], "firmad": ff} for liik, ff in firmad.items()],
         "alus": M.ALUS,
         "tasemed": list(AMETIKOHA_TASEMED),
         "valdkonnad": ametikoha_valdkonnad({a["kood"] for a in am}),
@@ -475,8 +473,11 @@ def minu_amet(A, avaleht=False):
             # Kadri otsus O1 (15.12.2026): kaardil kuni neli plokki, igas üks lause ja üks number; plokk, millel andmeid pole,
             # jääb ära. Neljas plokk „Mida tööandjad küsivad“ tuleb alles siis, kui koguja seob kuulutused ametiga (O3).
             f'<article class="ma-kaart" id="ma-kaart" hidden aria-live="polite"><h3 id="ma-nimi">Vali amet</h3>'
-            f'<div class="ma-plokk"><h4>Kui palju inimesi seda tööd teeb</h4><p id="ma-tootajad"></p><p id="ma-ryhm"></p></div>'
-            f'<div class="ma-plokk"><h4>Koondamised</h4><p id="ma-koond"></p></div>'
+            f'<div class="ma-plokk"><h4>Kui palju inimesi seda tööd teeb</h4><p id="ma-tootajad"></p></div>'
+            # Koondamisteated nimetavad ainult laia töö liiki (juhid, müük), mitte ametirühma, seega firma nime ei seota
+            # valitud ametiga (15.12.2026 kontroll: „Kokk“ näitas RMK-d, „Arst-juht“ Pipedrive'i). Kaardil on ainult link.
+            f'<div class="ma-plokk"><h4>Koondamised</h4><p>Koondamisteated nimetavad ainult laia töö liiki, mitte ametit. '
+            f'<a href="{"too.html" if avaleht else ""}#koondamised">Vaata, kes on koondanud</a>.</p></div>'
             f'<div class="ma-plokk" id="ma-oskused" hidden><h4>Mida see töö nõuab</h4><p id="ma-osk-alam"></p>'
             f'<div class="ma-osk"><div><h5>Erialased oskused</h5><ul id="ma-osk-e"></ul></div><div><h5>Üldised oskused</h5><ul id="ma-osk-u"></ul></div></div>'
             f'<button type="button" class="ma-veel" id="ma-osk-veel" hidden></button>'

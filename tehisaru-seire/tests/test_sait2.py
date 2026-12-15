@@ -366,7 +366,7 @@ def test_ameti_otsing_pakub_valikuid_ja_avaliku_sektori_nimetusi(ehitatud):
     assert 'role="combobox"' in sec and 'id="ma-valikud"' in sec and 'role="listbox"' in sec
     js = (v / "v2.js").read_text(encoding="utf-8")
     assert "naitaValikud" in js and "aria-activedescendant" in js and "ArrowDown" in js
-    assert "sis.addEventListener('input', function () { laeNimed(); naitaValikud(); });" in js
+    assert "sis.addEventListener('input', function () {" in js and "naitaValikud();\n  });" in js
 
 
 def test_ameti_kaart_naitab_esco_pohioskusi(ehitatud):
@@ -629,3 +629,28 @@ def test_avaleht_kahe_uksega_tootaja_ja_ettevotja(ehitatud):
     js = (v / "v2.js").read_text(encoding="utf-8")
     assert "data-uks" in js and "#ettevotja" in js and "D.tooliigid[t]" in js and "ev-andmed" in js
 
+
+
+def test_kontrolli_ring_a_vead_on_parandatud(ehitatud):
+    import json
+    """Põhjalik kontroll 15.12.2026: koondamiste vale seos, otsingu järjestus, uudiste negatiivne arv, surnud link,
+    vana kaart, ainsus/mitmus ja pearühma rida."""
+    v, _, lehed = ehitatud
+    for leht, link in (("index.html", 'href="too.html#koondamised"'), ("too.html", 'href="#koondamised"')):
+        sec = _jaotis(lehed[leht], "minu-amet")
+        assert link in sec, leht
+        D = json.loads(re.search(r'<script type="application/json" id="ma-andmed">(.*?)</script>', sec, re.S).group(1))
+        assert "koondajad" not in D  # firma nime ei seota ametiga
+        assert 'id="ma-ryhm"' not in sec and 'id="ma-koond"' not in sec
+    assert 'id="koondamised"' in lehed["too.html"]
+    js = (v / "v2.js").read_text(encoding="utf-8")
+    i = js.index("(function minuAmet()")
+    ma = js[i:js.index("\n(function", i + 10)]
+    assert "koondajad" not in ma and "'ma-ryhm'" not in ma
+    assert "function samaNimi" in ma and "!samaNimi(silt, r[1])" in ma
+    assert "function ryhmas" in ma and "eraldi(o.n, q, true)" in ma  # nimi algab sõnaga, siis rühma nimi, siis suurus
+    assert "kaart.hidden = true; kaart.removeAttribute('data-kood')" in ma  # uus otsing peidab vana kaardi
+    assert "scrollIntoView()" not in ma
+    assert "Math.max(0, kokku - piir)" in js
+    css = (v / "v2.css").read_text(encoding="utf-8")
+    assert "[hidden] { display: none !important; }" in css
