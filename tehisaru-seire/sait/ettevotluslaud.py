@@ -182,9 +182,9 @@ IT1490_SUURUSED = {"10-19": "10–19 hõivatut", "20-49": "20–49 hõivatut", "
                    "100-249": "100–249 hõivatut", "GE250": "250 ja rohkem hõivatut"}
 
 
-def minu_ala(A):
-    """„Sinu tegevusala ja suurus“: kaks valikut ja kaks lauset (v2.js). Ilma skriptita on all tabel."""
-    from kes_mida_teeb import SA, Ryhmad
+def minu_ala_andmed(A):
+    """IT1490 tegevusala ja suuruse kaupa: (R, aasta, kokku, alad, suurused). Kasutab ka uue saidi avalehe ettevõtja uks."""
+    from kes_mida_teeb import Ryhmad
     R = Ryhmad(A)
     y = R.aasta["IT1490"]
     kokku = R.vaja("IT1490", "E_AI_TANY", "tegevusala", "TOTAL")
@@ -192,12 +192,14 @@ def minu_ala(A):
     suur = [(g, n, v) for g, n in IT1490_SUURUSED.items() if (v := R.v("IT1490", "E_AI_TANY", "suurus", g)) is not None]
     if len(alad_) < 15 or len(suur) < 5:
         raise AndmeViga(f"ryhmad.csv: IT1490 tegevusalasid {len(alad_)}, suurusklasse {len(suur)}; käivita sait/lae_ryhmad.py")
-    lo, hi = min(alad_, key=lambda r: r[2]), max(alad_, key=lambda r: r[2])
     if any(R.v("IT1490", n, "tegevusala", "TOTAL") is not None for n in ("E_AI_PMS", "E_AI_PBAM", "E_AI_PFIN")):
         # Kui Statistikaamet avaldab 2026. aasta otstarbe read, peab see paneel näitama ka „milleks“ (otsus O4).
         raise AndmeViga("IT1490: otstarbe read on avaldatud; lisa ettevõtja vaatesse sinu ala kolm sagedamat otstarvet")
-    andmed = {"alad": {g: [n, v] for g, n, v in alad_}, "suurus": {g: [n, v] for g, n, v in suur}, "kokku": kokku, "aasta": y}
-    js = json.dumps(andmed, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return R, y, kokku, alad_, suur
+
+
+def ala_valikud(alad_, suur):
+    """Tegevusala ja suuruse <option>-read: töötleva tööstuse harud on oma rühmas."""
     tooted = [r for r in alad_ if r[0].startswith("C") and r[0] != "C"]
     muud = [r for r in alad_ if not r[0].startswith("C") or r[0] == "C"]
     valik_ala = ('<option value="">Vali tegevusala</option>'
@@ -206,6 +208,17 @@ def minu_ala(A):
                  + "".join(f'<option value="{g}">{e(n)}</option>' for g, n, _ in [r for r in muud if r[0] == "C"] + tooted)
                  + "</optgroup>")
     valik_suur = '<option value="">Vali suurus</option>' + "".join(f'<option value="{g}">{e(n)}</option>' for g, n, _ in suur)
+    return valik_ala, valik_suur
+
+
+def minu_ala(A):
+    """„Sinu tegevusala ja suurus“: kaks valikut ja kaks lauset (v2.js). Ilma skriptita on all tabel."""
+    from kes_mida_teeb import SA
+    R, y, kokku, alad_, suur = minu_ala_andmed(A)
+    lo, hi = min(alad_, key=lambda r: r[2]), max(alad_, key=lambda r: r[2])
+    andmed = {"alad": {g: [n, v] for g, n, v in alad_}, "suurus": {g: [n, v] for g, n, v in suur}, "kokku": kokku, "aasta": y}
+    js = json.dumps(andmed, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    valik_ala, valik_suur = ala_valikud(alad_, suur)
     read = "".join(f'<tr><td>{e(n)}</td><td class="v">{pr(v)}%</td></tr>' for _, n, v in sorted(alad_, key=lambda r: -r[2]))
     sread = "".join(f'<tr><td>{e(n)}</td><td class="v">{pr(v)}%</td></tr>' for _, n, v in suur)
     sisu = (f'<form class="ev-minu" hidden onsubmit="return false"><label>Tegevusala<select id="ev-ala">{valik_ala}</select></label>'

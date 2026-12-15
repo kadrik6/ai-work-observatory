@@ -127,19 +127,39 @@ def test_pildid_logod_ja_teemaluliti_nagu_praegusel_saidil(ehitatud):
     assert 'url("pilt/avaleht.jpg")' in css and 'url("pilt/avaleht-tume.jpg")' in css
 
 
-def test_uudised_on_avalehe_esimesel_ekraanil_ja_igal_kusimusel(ehitatud):
-    """Kadri 11.12.2026: uudised on saidi tõmbenumber. Avalehel on uudisvoog vastuste kõrval; värske täpp ainult 48 h uudistel."""
-    _, _, lehed = ehitatud
-    s = lehed["index.html"]
-    assert s.index('class="uudisvoog"') < s.index('id="h-uus"')
-    voog = s[s.index('class="uudisvoog"'):s.index("</section>", s.index('class="uudisvoog"'))]
-    for li in re.findall(r"<li[^>]*>.*?</li>", voog, re.S):
-        d = re.search(r'datetime="([\d-]+)"', li).group(1)
-        varske = (TANA - datetime.date.fromisoformat(d)).days * 24 < 48
-        assert ('class="tapp"' in li) == varske, d
+def test_uudised_on_ainult_uudiste_lehel_uusimad_ees_kokkuvottega(ehitatud):
+    """Kadri 15.12.2026: uudised ühes kohas (uudiste leht), uusimad ees, suur uudis märgitud, kokkuvõte kahel real ja
+    klõpsuga lahti; sama asja ei näidata vaates kaks korda (ka menüü loeb)."""
+    import lehed2 as L
+    v, _, lehed = ehitatud
+    A = andmekiht.lae()
+    for f, s in lehed.items():
+        if f == "uudised.html" or f.startswith("laud-"):
+            continue
+        assert 'class="u-rida"' not in s and "Uudised ja otsused" not in s and "Kõik uudised" not in s, f
+        # uudiserida (uudise_rida) on ainult uudiste lehel; koondamisteadete register ja riigi otsuste loend on
+        # oma lehe sisu (andmed), mitte uudisvoog
+        assert '<li data-k="' not in s and 'class="uudisvoog"' not in s, f
+    s = lehed["uudised.html"]
+    loend = s[s.index('id="u-loend"'):s.index("</ul>", s.index('id="u-loend"'))]
+    read = re.findall(r"<li[^>]*>.*?</li>", loend, re.S)
+    assert len(read) == len(A["uudised"])
+    kuup = [re.search(r'datetime="([\d-]+)"', li).group(1) for li in read]
+    assert kuup == sorted(kuup, reverse=True)  # uusimad ees
+    for li, u in zip(read, sorted(A["uudised"], key=lambda u: (u["kuupaev"], bool(u.get("suur"))), reverse=True)):
+        assert ("suur uudis</span>" in li) == bool(u.get("suur"))
+        assert ('class="tapp"' in li) == ((TANA - datetime.date.fromisoformat(u["kuupaev"])).days * 24 < 48)
+    assert sum('class="u-k"' in li for li in read) >= 0.9 * len(read)  # kokkuvõte peaaegu igal real
+    assert not re.search(r"tehisaru nimetati|nimetas tehisaru", loend, re.I)  # ring 8
     assert 'class="silt">uudis<' not in s  # tavaline uudis ei saa silti
-    for f in ("too.html", "kasutus.html", "suund.html", "suudab.html", "reeglid.html"):
-        assert "Uudised ja otsused, viimased 30 päeva" in lehed[f]
+    filtrid = re.findall(r'class="u-f" data-k="([^"]*)"', s)
+    assert filtrid[0] == "" and {"too", "suudab"} <= set(filtrid)
+    nupud = re.findall(r'class="u-f"[^>]*>([^<]+)<', s)
+    assert not set(nupud) & {k[2] for k in L.KYSIMUSED}  # filtri nimed ei korda menüüd
+    js = (v / "v2.js").read_text(encoding="utf-8")
+    assert "getElementById('u-loend')" in js and "aria-expanded" in js and "'Näita veel ('" in js
+    css = (v / "v2.css").read_text(encoding="utf-8")
+    assert ".uudised li[hidden] { display: none; }" in css and "-webkit-line-clamp: 2" in css
 
 
 def test_toolaud_hoiab_tehnilise_pildi_alles(ehitatud):
@@ -178,7 +198,10 @@ def test_uudiste_voog_on_korrektne_atom(ehitatud):
     assert not any("päevakord" in k.find("a:title", ns).text.lower() for k in kirjed)
     assert not ehita2.NIMI.search(tekst)
     assert all('type="application/atom+xml"' in s for s in lehed.values())
-    assert 'href="uudised.xml"' in lehed["uudised.html"]
+    # Kadri 15.12.2026: brauseris avatud voog tundus katkine; lehel nähtavat linki pole, voolugeja leiab voo päisest
+    assert not any('<a href="uudised.xml"' in s for s in lehed.values())
+    kokk = [k.find("a:summary", ns).text or "" for k in kirjed]
+    assert sum(len(x) > 60 for x in kokk) >= len(kokk) * 0.8  # kokkuvõte ütleb sisu, mitte ainult allika nime
 
 
 def test_laudade_andmed_csv_na(ehitatud):
@@ -284,14 +307,41 @@ def test_ameti_otsing_leiab_ametinimetuse_ja_on_lehe_alguses(ehitatud):
     assert all(x[1] in koodid for x in nimed)  # iga ametinimetus viib ametile, millel on kaart
     assert [x[1] for x in nimed if x[0] == "projektijuht"]
     assert len({x[1] for x in nimed if "õpetaja" in x[0]}) >= 3  # õpetajad on mitu ametit: otsing näitab kimpu
-    # esimene jaotis kohe lehe pea all, ka enne uudiseid; rühmade pilt on otsingu kõrval
+    # esimene jaotis kohe lehe pea all; rühmade pilt on otsingu kõrval
     assert re.findall(r'<section class="jaotis" id="([^"]+)"', too)[0] == "minu-amet"
-    assert too.index('id="minu-amet"') < too.index('id="h-uus"')
     assert sec.index('id="ma-sisend"') < sec.index('class="ma-ryhmad"') and 'class="kaks ma-ala"' in sec
-    assert sec.count('data-g="') == 9 and sec.count('class="r f"') == 1  # üks fookus: kontoritöötajad (h2)
+    assert sec.count('data-t="') == 12 and sec.count('class="r f"') == 1  # 12 tööliiki (otsus O2), üks fookus (h2)
+    import lehed2 as L
+    am = [{"kood": a[0], "nimi": a[1], "fte": a[2], "aste": a[3]} for a in D["ametid"]]
+    assert sum(len(t["koodid"]) for t in D["tooliigid"].values()) == len(koodid)  # iga amet täpselt ühes tööliigis
+    assert {L.tooliik_koodile(k) for k in ("2422", "2421", "2512", "1112", "2341")} == {"oigus", "finants", "it", "juhid", "haridus"}
+    TL = L.tooliigid(am)
+    assert [t["avatud"] for t in TL] == sorted((t["avatud"] for t in TL), reverse=True)
     js = (v / "v2.js").read_text(encoding="utf-8")
     assert "Math.min(3, viimane.length)" in js and "Math.max(4" not in js  # kolm tähte otsib
     assert "ametinimed.json" in js and "ma-kimp" in js
+
+
+def test_ameti_otsing_pakub_valikuid_ja_avaliku_sektori_nimetusi(ehitatud):
+    """Kadri 15.12.2026: avaliku sektori nõunike rollid ei olnud leitavad; otsing peab kolmandast tähest pakkuma valikuid,
+    mitte tulemusi. Nimed tulevad ka Statistikaameti ametite klassifikaatorist; taseme („nõunik“) puhul pakub valdkondi."""
+    import json
+    v, _, lehed = ehitatud
+    sec = _jaotis(lehed["too.html"], "minu-amet")
+    D = json.loads(re.search(r'<script type="application/json" id="ma-andmed">(.*?)</script>', sec, re.S).group(1))
+    koodid = {a[0] for a in D["ametid"]}
+    nimed = {x[0]: x[1] for x in json.loads((v / "ametinimed.json").read_text(encoding="utf-8"))}
+    for n, k in (("õigusnõunik", "2619"), ("poliitikanõunik", "2422"), ("referent", "3343"), ("eelarve peaspetsialist", "2411")):
+        assert nimed.get(n) == k, n
+    assert sum("nõunik" in n for n in nimed) >= 30
+    assert "analüütikud" not in nimed and "analüütik" in nimed  # mitmus ei korda ainsust
+    assert "nõunik" in D["tasemed"] and "peaspetsialist" in D["tasemed"]
+    assert len(D["valdkonnad"]) >= 10 and all(vk[2] in koodid and vk[1] for vk in D["valdkonnad"])
+    # valikute loend: combobox + listbox, kaart avaneb alles valikul
+    assert 'role="combobox"' in sec and 'id="ma-valikud"' in sec and 'role="listbox"' in sec
+    js = (v / "v2.js").read_text(encoding="utf-8")
+    assert "naitaValikud" in js and "aria-activedescendant" in js and "ArrowDown" in js
+    assert "sis.addEventListener('input', function () { laeNimed(); naitaValikud(); });" in js
 
 
 def test_ameti_kaart_naitab_esco_pohioskusi(ehitatud):
@@ -535,3 +585,22 @@ def test_toolaua_sellel_lehel_rida_kleepub_paise_alla(ehitatud):
     assert "querySelector('header.top, header.v2top')" in js and "querySelector('header.top')" not in js
     laud = lehed["laud-arendajad.html"]
     assert '<header class="v2top">' in laud and 'class="lehel lehel-rida"' in laud
+
+
+def test_avaleht_kahe_uksega_tootaja_ja_ettevotja(ehitatud):
+    """Kadri kaart „Ainult eelvaade O1+O2“ (15.12.2026): avalehel leiab kohe, kus sa seisad: töötajana (amet või
+    tööliik) või ettevõtjana (tegevusala ja suurus). Viis küsimust on menüüs, uudised uudiste lehel: avalehel neid ei ole."""
+    import json
+    v, _, lehed = ehitatud
+    s = lehed["index.html"]
+    assert re.search(r"<h1>Kus sa seisad\? <b>\d+% hõivatutest</b>", s)
+    assert s.count('class="uks"') == 2 and 'aria-controls="uks-tootaja" aria-pressed="true"' in s
+    t, ev = s.index('id="uks-tootaja"'), s.index('id="uks-ettevotja"')
+    assert t < ev and 'id="ma-sisend"' in s[t:ev] and s[t:ev].count('data-t="') == 12
+    assert "laud-ettevotlus.html#l-minu-ala" not in s[t:ev]  # ettevõtja tee on oma uks, mitte teist korda link
+    D = json.loads(re.search(r'<script type="application/json" id="ev-andmed">(.*?)</script>', s, re.S).group(1))
+    assert len(D["alad"]) >= 15 and len(D["suurus"]) == 5 and 'id="ev-ala"' in s[ev:] and 'id="ev-suurus"' in s[ev:]
+    assert 'class="kysimused"' not in s and "<details class=\"uus avaleht-uus\">" in s  # menüü küsimusi teist korda ei ole
+    js = (v / "v2.js").read_text(encoding="utf-8")
+    assert "data-uks" in js and "#ettevotja" in js and "D.tooliigid[t]" in js and "ev-andmed" in js
+

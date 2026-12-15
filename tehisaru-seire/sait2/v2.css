@@ -125,9 +125,9 @@ td small { display: block; color: var(--ink-3); }
 tr.f td { background: var(--signal-soft); }
 
 /* Avalehe küsimused */
-/* Avaleht: vasakul viis vastust, paremal uudisvoog (Kadri 11.12.2026: uudised on saidi tõmbenumber) */
+/* Avaleht: viis vastust (15.12.2026: uudised on ainult uudiste lehel) */
 .avaleht { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; margin: 28px 0 0; align-items: start; }
-@media (max-width: 1000px) { .avaleht { grid-template-columns: 1fr; gap: 28px; } .uudisvoog { order: -1; } }
+@media (max-width: 1000px) { .avaleht { grid-template-columns: 1fr; gap: 28px; } }
 .avaleht h2 { font-size: 17px; font-weight: 600; margin: 0 0 6px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .avaleht h2 small { font-weight: 400; font-size: 14px; color: var(--ink-3); }
 .kysimused { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -208,18 +208,10 @@ main[data-leht="uudised"] > .pea::after { content: ""; position: absolute; left:
 .tapp { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--uudis); margin-right: 7px; vertical-align: 2px; flex: none; }
 .uv-mark { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--uudis); box-shadow: 0 0 0 3px var(--uudis-soft); align-self: center; }
 .abi-nav .tapp { margin: 0 0 0 5px; vertical-align: 1px; position: static; }
-.uudisvoog { border-top: 2px solid var(--uudis); padding-top: 10px; }
-.uudisvoog ul { list-style: none; margin: 0; padding: 0; }
-.uudisvoog li { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
-.uudisvoog li a:not(.kysimus) { font-weight: 500; }
-.uudisvoog time { color: var(--ink-3); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 1px; }
-.uudisvoog .katvus { margin: 10px 0 0; font-size: 15px; }
 .uus h2 { display: flex; align-items: center; gap: 8px; }
 .silt.arvamus { border-style: dashed; }
 .silt.eksitav { border-color: var(--uudis); color: var(--uudis-text); }
 li.lisa { border: 0; padding: 4px 0; }
-@media (max-width: 560px) { .uudisvoog li { grid-template-columns: 1fr; gap: 0; } }
-
 /* Oskuste kaart: kolm kihti kõrvuti, telefonis üksteise all. Fookus esimesel kihil (puudutab peaaegu kõiki). */
 .kihid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 @media (max-width: 900px) { .kihid { grid-template-columns: 1fr; gap: 24px; } }
@@ -284,3 +276,60 @@ li.lisa { border: 0; padding: 4px 0; }
 .ma-ryhmad .v2-ribad button.r.f .s, .ma-ryhmad .v2-ribad button.r.f .v { font-weight: 600; }
 @media (max-width: 560px) { .ma-ryhmad .v2-ribad button.r { grid-template-columns: 1fr 44px; } .ma-ryhmad .v2-ribad button.r .rada { grid-column: 1 / -1; grid-row: 2; } }
 
+/* Ameti otsingu valikute loend (Kadri 15.12.2026: kolmandast tähest valikud, kaart alles valikul) */
+.ma-kombo { position: relative; }
+.ma-valikud { list-style: none; margin: 4px 0 0; padding: 4px 0; max-height: min(26rem, 60svh); overflow-y: auto;
+  background: var(--panel, var(--page)); border: 1px solid var(--line-2); border-radius: var(--radius, 6px); }
+.ma-valikud li[role="option"] { min-height: 44px; box-sizing: border-box; padding: 8px 12px; cursor: pointer; }
+.ma-valikud li[role="option"][aria-selected="true"], .ma-valikud li[role="option"]:hover { background: var(--page); outline: 2px solid var(--signal); outline-offset: -2px; }
+.ma-valikud .ma-v-nimi { display: block; color: var(--ink); font-weight: 600; }
+.ma-valikud small { display: block; color: var(--ink-3); font-size: 13px; margin-top: 2px; }
+.ma-valikud li.ma-v-pea { padding: 10px 12px 4px; font-size: 14px; color: var(--ink-2, var(--ink)); border-top: 1px solid var(--line); }
+.ma-valikud li.ma-v-koik { border-top: 1px solid var(--line); }
+.ma-valikud li.ma-v-koik .ma-v-nimi { color: var(--signal); }
+/* Uudiste leht (15.12.2026): üks loend, uusimad ees; kokkuvõte kahel real, klõps avab */
+.avaleht.yks { grid-template-columns: minmax(0, 1fr); }
+.silt.suur { border-color: var(--uudis); background: var(--uudis-soft); color: var(--uudis-text); font-weight: 600; }
+.uudised li.suur > span > a { font-weight: 600; }
+.u-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.u-f { font: inherit; font-size: 14px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: none; color: var(--ink-2); cursor: pointer; }
+.u-f[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.u-f:focus-visible, .u-veel button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.uudised .u-k { margin: 3px 0 2px; font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+.uudised .u-k b { font-weight: 600; color: var(--ink); }
+.uudised .u-k.kinni { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.uudised .u-k.voib { cursor: pointer; }
+.uudised .u-k.voib:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.uudised li[hidden] { display: none; }
+.u-veel { margin: 12px 0 0; }
+.u-veel button { font: inherit; font-size: 15px; min-height: 36px; padding: 4px 14px; border: 1px solid var(--line-2); border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
+@media (max-width: 560px) { .u-f { min-height: 44px; } }
+.uus.uudised { border-top: 0; padding-top: 0; }
+@media (max-width: 560px) { .u-filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 10px; padding: 0 16px 4px; } .u-f { flex: none; } }
+
+/* Avalehe kaks ust (eelvaade O1+O2, 15.12.2026): kaks võrdset valikut, valitud on täidetud; paneel on kohe all */
+.uksed { display: flex; gap: 12px; margin: 24px 0 4px; flex-wrap: wrap; }
+.uks { font: inherit; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 44px; padding: 8px 18px;
+  border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); color: var(--ink); cursor: pointer; text-align: left; }
+.uks span { font-weight: 600; font-size: 16px; }
+.uks small { font-size: 13.6px; color: var(--ink-3); }
+.uks[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.uks[aria-pressed="true"] small { color: inherit; opacity: .8; }
+.uks:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.uks-paneel > .jaotis { margin-top: 12px; }
+.uks-paneel[hidden] { display: none; }
+@media (max-width: 560px) { .uks { flex: 1 1 0; padding: 8px 12px; } }
+details.avaleht-uus > summary { font-size: 17px; font-weight: 600; cursor: pointer; }
+details.avaleht-uus[open] > summary { margin-bottom: 8px; }
+
+/* Ettevõtja uks: sama vorm mis töölaual (sait/stiil.css), v2 lehel oma koopia */
+.ev-minu { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 8px 0 4px; }
+.ev-minu[hidden] { display: none; }
+.ev-minu label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 14px; flex: 1 1 16rem; max-width: 26rem; min-width: 0; }
+.ev-minu select { min-height: 44px; padding: 6px 10px; font: inherit; font-size: 16px; font-weight: 400; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius); width: 100%; max-width: 100%; }
+.ev-vastus:empty { display: none; }
+.ev-vastus { margin: 12px 0; }
+.ev-vastus p { margin: 0 0 6px; max-width: 46rem; }
+.ev-vastus b { color: var(--signal-strong, var(--signal)); }
+.ev-edasi { max-width: 46rem; }
