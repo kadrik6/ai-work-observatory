@@ -10,6 +10,8 @@ import shutil
 import tempfile
 from pathlib import Path
 
+from aadressid import SAMA, VANAD
+
 SAIDI_AADRESS = "https://www.tehisaruseire.ee/"
 
 # uus fail, praeguse saidi fail, nimi menüüs, küsimus põhivaates (või None)
@@ -63,6 +65,12 @@ def _lingid(html):
         fail, _, ankur = h.partition("#")
         if fail in VANA_UUS:
             uus = VANA_UUS[fail]
+        elif fail in VANAD:
+            # 15.12.2026: vana lehe uus koht samal saidil (aadressid.VANAD), mitte päris saidi suunamine ringiga
+            uus, _, uus_ankur = VANAD[fail].partition("#")
+            ankur = uus_ankur or ankur
+        elif fail in SAMA:
+            uus = fail
         else:
             uus = SAIDI_AADRESS + ("" if fail == "index.html" else fail.removesuffix(".html"))
         return f'{attr}="{uus}{"#" + ankur if ankur else ""}"'

@@ -220,16 +220,81 @@ def ametinimed_andmed():
     return json.loads((Path(__file__).resolve().parent.parent / "sait" / "sisu" / "esco-ametinimetused.json").read_text(encoding="utf-8"))
 
 
-def ametinimed_json():
-    """Fail ametinimed.json, mille otsing laadib esimesel kasutusel: [[nimi, isco4]] ainult ametitele, mis on
-    Statistikaameti ametiloendis (PA633); nimi, mis kordab loendi enda nime, jääb välja."""
+def esco_oskused_andmed():
+    """ESCO ametite põhioskused ja oskuste taaskasutuse tase (sait/lae_esco_ametid.py; Kadri otsus O2 15.12.2026)."""
+    import json
+    return json.loads((Path(__file__).resolve().parent.parent / "sait" / "sisu" / "esco-oskused.json").read_text(encoding="utf-8"))
+
+
+OSKUSI_RYHMAS = 10  # rühma vaates sagedasemad põhioskused kummaski liigis
+OSKUSI_AMETIL = 10  # ameti vaates kummaski liigis kuni nii palju; fail oskused.json on siis umbes 490 KB (gzip 140 KB), laaditakse kaardi avamisel
+ERIALANE = ("v", "a", "")  # ESCO tase: valdkonna- või ametipõhine (tundmatu tase loetakse erialaseks)
+
+
+def oskused_saidile():
+    """(oskused.json sisu, {(nimi, isco4): ameti indeks}). Ainult PA633 ametid. Ameti oskused on järjestatud selle järgi,
+    kui paljudes sama ametirühma ESCO ametites oskus on põhioskus (rühma tuum enne ameti erioskusi); ESCO ise oskusi ei
+    järjesta. Rühma vaade = rühma ametite sagedasemad põhioskused, kummaski liigis kuni OSKUSI_RYHMAS."""
+    from collections import Counter
+    import minu_amet as M
+    am = {a["kood"] for a in M.ametid()}
+    O = esco_oskused_andmed()
+    S = O["oskused"]
+    ametid = [x for x in O["ametid"] if x[1] in am]
+    sagedus = {}
+    for _, k, ii in ametid:
+        sagedus.setdefault(k, Counter()).update(set(ii))
+    uus, kasut = {}, []
+
+    def idx(i):
+        if i not in uus:
+            uus[i] = len(kasut)
+            kasut.append([S[i][0], "e" if S[i][1] in ERIALANE else "u"])
+        return uus[i]
+
+    def jaga(ii, c, n):
+        jrk = sorted(set(ii), key=lambda i: (-c[i], S[i][0]))
+        return [[idx(i) for i in [i for i in jrk if S[i][1] in ERIALANE][:n]],
+                [idx(i) for i in [i for i in jrk if S[i][1] not in ERIALANE][:n]]]
+
+    a_, seos = [], {}
+    for nn, k, ii in ametid:
+        for n in nn:
+            seos.setdefault((n, k), len(a_))
+        a_.append(jaga(ii, sagedus[k], OSKUSI_AMETIL))
+    g = {}
+    for k, c in sagedus.items():
+        # 15.12.2026 ülevaade (O2): rühma vaates tulid kitsa ESCO ameti oskused („jalatsi osad“ laoarvestuses, Freinet' põhimõtted
+        # lasteaiaõpetajatel), kui oskus oli ainult ühes ametis. Vähemalt kolme ESCO ametiga rühmas peab oskus olema põhioskus
+        # vähemalt kahes ja vähemalt viiendikus rühma ametitest.
+        n_am = sum(1 for x in ametid if x[1] == k)
+        piir = max(2, -(-n_am // 5)) if n_am >= 3 else 1
+        e_, u_ = jaga([i for i in c if c[i] >= piir], c, OSKUSI_RYHMAS)
+        g[k] = [e_, u_, n_am]
+    pm = next((seos[("projektijuht", k)] for (n, k) in seos if n == "projektijuht"), None)
+    if pm is None or not a_[pm][0] or not a_[pm][1]:
+        raise AndmeViga("ESCO oskused: projektijuhil pole erialaseid ja üldiseid põhioskusi; käivita sait/lae_esco_ametid.py")
+    return {"s": kasut, "a": a_, "g": g, "loetud": O["loetud"], "url": O["url"]}, seos
+
+
+def ametinimed_json(seos=None):
+    """Fail ametinimed.json, mille otsing laadib esimesel kasutusel: [[nimi, isco4, ESCO ameti indeks]] ainult ametitele,
+    mis on Statistikaameti ametiloendis (PA633); nimi, mis kordab loendi enda nime, jääb välja. Indeks viitab faili
+    oskused.json ametile (või -1)."""
     import json
     import minu_amet as M
     am = {a["kood"]: a["nimi"].lower() for a in M.ametid()}
-    nn = [[n, k] for n, k in ametinimed_andmed()["nimed"] if k in am and n != am[k]]
-    if not any(n == "projektijuht" for n, _ in nn):
+    seos = seos if seos is not None else oskused_saidile()[1]
+    nn = [[n, k, seos.get((n, k), -1)] for n, k in ametinimed_andmed()["nimed"] if k in am and n != am[k]]
+    if not any(x[0] == "projektijuht" for x in nn):
         raise AndmeViga("Ametinimed: „projektijuht“ ei seostu ühegi PA633 ametiga")
     return json.dumps(nn, ensure_ascii=False, separators=(",", ":"))
+
+
+def oskused_json():
+    import json
+    o, seos = oskused_saidile()
+    return json.dumps(o, ensure_ascii=False, separators=(",", ":")), ametinimed_json(seos)
 
 
 def minu_amet(A):
@@ -243,6 +308,7 @@ def minu_amet(A):
     R = M.ryhmad(am)
     seos, firmad = M.koondajad()
     ESCO = ametinimed_andmed()
+    OSK = esco_oskused_andmed()
     K = A["kokkupuude"]
     ilo = A["uuringud"]["ilo2025"]
     andmed = {
@@ -278,12 +344,24 @@ def minu_amet(A):
             f'(nt projektijuht, tarkvaraarendaja) ning näitab, mis ametirühma amet kuulub.</p>'
             f'<ul id="ma-tulemused" class="ma-tul" aria-live="polite"></ul></div>'
             f'<noscript><p class="allikas">Ameti otsing vajab JavaScripti. Ametirühmade kokkuvõte on allpool „Üksikasjad“ all.</p></noscript>'
+            # Kadri otsus O1 (15.12.2026): kaardil kuni neli plokki, igas üks lause ja üks number; plokk, millel andmeid pole,
+            # jääb ära. Neljas plokk „Mida tööandjad küsivad“ tuleb alles siis, kui koguja seob kuulutused ametiga (O3).
             f'<article class="ma-kaart" id="ma-kaart" hidden aria-live="polite"><h3 id="ma-nimi">Vali amet</h3>'
-            f'<ol class="ma-sk" aria-hidden="true">{skaala}</ol><p id="ma-aste"></p><p id="ma-tootajad"></p><p id="ma-ryhm"></p><p id="ma-koond"></p>'
+            f'<div class="ma-plokk"><h4>Kui avatud on amet tehisarule</h4>'
+            f'<ol class="ma-sk" aria-hidden="true">{skaala}</ol><p id="ma-aste"></p></div>'
+            f'<div class="ma-plokk"><h4>Kui palju inimesi seda tööd teeb</h4><p id="ma-tootajad"></p><p id="ma-ryhm"></p><p id="ma-koond"></p></div>'
+            f'<div class="ma-plokk" id="ma-oskused" hidden><h4>Mida see töö nõuab</h4><p id="ma-osk-alam"></p>'
+            f'<div class="ma-osk"><div><h5>Erialased oskused</h5><ul id="ma-osk-e"></ul></div><div><h5>Üldised oskused</h5><ul id="ma-osk-u"></ul></div></div>'
+            f'<button type="button" class="ma-veel" id="ma-osk-veel" hidden></button>'
+            f'<p class="allikas">Allikas: <a href="{ESCO["url"]}">ESCO</a> põhioskused (Euroopa Komisjon), loetud {kp(OSK["loetud"])}; '
+            f'nimed on ESCO eestikeelsed, muutmata. Erialane on ESCO järgi valdkonna- või ametipõhine oskus, üldine on üldoskus või '
+            f'sektoriülene oskus. See on ekspertide loend, mitte tööandjate praegune ootus, ega ütle, mis on kõige tähtsam.</p></div>'
             f'<p id="ma-it" hidden>Arendaja töövahendid muutuvad kiiresti: <a href="laud-arendajad.html">Arendajate tööriistad töölauas</a>.</p>'
-            f'<p class="ma-edasi"><b>Kust edasi?</b> Millistes valdkondades on töötajaid tulevikus vaja, näitab <a href="{M.OSKA_URL}">OSKA tööjõuvajaduse prognoos</a>. '
-            f'Töötukassa <a href="{M.TK_NOUSTAMINE}">karjäärinõustamine</a> on tasuta kõigile, ka töötavale inimesele; '
-            f'koondamise korral vaata <a href="{M.TK_KOONDAMINE}">Töötukassa juhendit</a>.</p>'
+            f'<ul class="ma-edasi"><li><a id="ma-oppida" href="suund.html#kiht-koik">Mida õppida</a></li>'
+            f'<li><a href="laud-ettevotlus.html#l-minu-ala">Oled ettevõtja? Vaata oma tegevusala</a></li>'
+            f'<li>Töötukassa <a href="{M.TK_NOUSTAMINE}">karjäärinõustamine</a> on tasuta kõigile, ka töötavale inimesele; '
+            f'koondamise korral vaata <a href="{M.TK_KOONDAMINE}">Töötukassa juhendit</a>.</li>'
+            f'<li>Millistes valdkondades on töötajaid tulevikus vaja: <a href="{M.OSKA_URL}">OSKA tööjõuvajaduse prognoos</a>.</li></ul>'
             f'<p class="allikas"><a id="ma-link" href="#minu-amet">Link sellele ametile</a></p></article>'
             f'</div>{ryhmad_}</div>'
             f'<script type="application/json" id="ma-andmed">{js}</script>'
@@ -395,8 +473,12 @@ def too(A, N, tana):
 # ---------------------------------------------------------------- Kuidas töö muutub?
 
 VANUS = {"Y16_24": "16–24", "Y25_34": "25–34", "Y35_44": "35–44", "Y45_54": "45–54", "Y55_64": "55–64", "Y65_74": "65–74"}
-ALAD = {"K": "Finants ja kindlustus", "ICT": "Info ja side (IKT)", "N": "Haldus- ja abitegevused", "J": "Kirjastamine, ringhääling",
-        "M": "Kutse-, teadus- ja tehnikaalane", "I": "Majutus ja toitlustus", "O": "Avalik haldus"}
+# Statistikaameti IT1490 tegevusalad (EMTAK 2025). 15.12.2026 parandus: siin olid EMTAK 2008 nimed (K = „Finants ja
+# kindlustus“), aga EMTAK 2025 K on side ja programmeerimine, N kutse- ja teadustegevus, M kinnisvara, O haldus- ja
+# abitegevused. Valik näitab vahemikku kõige suuremast kõige väiksemani; IKT kokku jääb välja, sest see liidab K, J jt.
+ALAD = {"K": "Side, programmeerimine ja infoalane tegevus", "N": "Kutse-, teadus- ja tehnikaalane tegevus",
+        "J": "Kirjastamine, ringhääling ja sisu tootmine", "M": "Kinnisvara", "G": "Hulgi- ja jaekaubandus", "F": "Ehitus",
+        "E": "Vesi ja jäätmed"}
 
 
 def oppijad_ja_tootud(A, k):
@@ -455,8 +537,13 @@ def kasutus(A, N, tana):
                                 "Ka seda, kas tehisaru kasutati töö otsimiseks: küsitlus seda ei küsi.")))
 
     alad = sorted(((ALAD[a], x) for a, x in ett.lisa["alad"].items() if a in ALAD), key=lambda r: -r[1])
+    # vastus ütleb „kõige rohkem“ ja „kõige vähem“: need peavad olema kõigi põhialade (üks täht) suurim ja väikseim
+    pohi = {a: x for a, x in ett.lisa["alad"].items() if len(a) == 1}
+    if {max(pohi, key=pohi.get), min(pohi, key=pohi.get)} - set(ALAD):
+        raise AndmeViga("IT1490: suurim või väikseim tegevusala ei ole joonise valikus (lehed2.ALAD); vali read uuesti")
     out.append(jaotis("ettevotted", "Kas ettevõtted kasutavad?",
-                      f'Vähemalt 10 hõivatuga ettevõtetest kasutas tehisaru <b>{ett.tekst}</b>; kõige rohkem finants- ja IKT-ettevõtted.',
+                      f'Vähemalt 10 hõivatuga ettevõtetest kasutas tehisaru <b>{ett.tekst}</b>; kõige rohkem alal „{e(alad[0][0].lower())}“ '
+                      f'({pr(alad[0][1], 0)}%), kõige vähem alal „{e(alad[-1][0].lower())}“ ({pr(alad[-1][1], 0)}%).',
                       f'<div class="kaks">{figuur("Kasutas tehisaru, % ettevõtetest", f"Eesti, {ett.periood}, tegevusala järgi (valik)", J.ribad([(n, x, "") for n, x in alad] + [("Kõik ettevõtted", ett.vaartus, "")], 100, "Ettevõtete kasutus tegevusalati", fookus=len(alad)), [(ett.allikas, ett.url, "")])}'
                       f'<div>{nr_kast(ett)}</div></div>',
                       ei_naita="Kas kasutus on tootmises või katsetuses. Küsitlus loeb igasuguse kasutuse."))

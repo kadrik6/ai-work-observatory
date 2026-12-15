@@ -2715,3 +2715,13 @@ html[data-t] .lp-plokk .pn-h h3, html[data-t] .lp-plokk > header h3 { font-size:
 /* Värske märk statistika kõrval (ettevõtete leht, EIS-i toetus) */
 .eis-mark { margin-top: 24px; max-width: 72ch; }
 .eis-mark p { margin: 0 0 6px; }
+
+/* Ettevõtja vaade ettevõtluse laual (otsus O4, 15.12.2026); töölaual on ainult stiil.css */
+.ev-minu { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 8px 0 4px; }
+.ev-minu label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 14px; flex: 1 1 16rem; max-width: 26rem; min-width: 0; }
+.ev-minu select { min-height: 44px; padding: 6px 10px; font: inherit; font-size: 16px; font-weight: 400; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius); width: 100%; max-width: 100%; }
+.ev-vastus:empty { display: none; }
+.ev-vastus { margin: 12px 0; }
+.ev-vastus p { margin: 0 0 6px; max-width: 46rem; }
+.ev-vastus b { color: var(--signal-strong, var(--signal)); }

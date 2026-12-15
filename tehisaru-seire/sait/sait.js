@@ -1021,3 +1021,24 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 })();
+
+// Ettevõtja vaade ettevõtluse laual (otsus O4, 15.12.2026): tegevusala ja suuruse valik, kaks lauset. Ilma skriptita jääb tabel.
+// Töölaual laaditakse ainult see fail (sait.js), mitte v2.js.
+(function minuAla() {
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', minuAla); return; }
+  var a = document.getElementById('ev-andmed');
+  if (!a) return;
+  var D = JSON.parse(a.textContent), vorm = document.querySelector('.ev-minu'), out = document.getElementById('ev-vastus');
+  var ala = document.getElementById('ev-ala'), suur = document.getElementById('ev-suurus');
+  vorm.hidden = false;
+  var nf = function (x) { return x.toFixed(1).replace('.', ','); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var vrd = function (v) { var d = v - D.kokku; return Math.abs(d) < 2 ? 'umbes sama palju kui kõigis ettevõtetes' : (d > 0 ? 'rohkem' : 'vähem') + ' kui kõigis ettevõtetes (' + nf(D.kokku) + '%)'; };
+  function naita() {
+    var rr = [];
+    if (ala.value) { var x = D.alad[ala.value]; rr.push('<p>Tegevusalal „' + esc(x[0]) + '“ kasutas tehisaru ' + D.aasta + '. aastal <b>' + nf(x[1]) + '%</b> ettevõtetest, ' + vrd(x[1]) + '.</p>'); }
+    if (suur.value) { var y = D.suurus[suur.value]; rr.push('<p>Ettevõtetest, kus on ' + esc(y[0]) + ', kasutas tehisaru <b>' + nf(y[1]) + '%</b>, ' + vrd(y[1]) + '.</p>'); }
+    out.innerHTML = rr.join('');
+  }
+  ala.addEventListener('change', naita); suur.addEventListener('change', naita);
+})();

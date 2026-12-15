@@ -300,3 +300,30 @@ def test_it_kuulutuste_tehisaru_arv_on_sama_mis_oskuste_real(tmp_path):
     oskus = sum(x["kuulutusi"] for x in d["oskused"]["oskused"] if x["nimi"] == "Tehisaru")
     assert oskus == T["ai_mainib_loetav"]["kuulutusi"]
     assert T["ai_reegel"] == 3 and T["ajalugu"][-1]["ai_reegel"] == 3
+
+
+def test_ai_tood_salvestab_pealkirjad_ainult_kaks_nadalat(tmp_path):
+    """Kadri otsus O3 (15.12.2026): kõigi kuulutuste pealkirjad kaheks nädalaks, ilma tööandja ja tekstita."""
+    import importlib.util
+    from datetime import date, timedelta
+    spec = importlib.util.spec_from_file_location("ai_tood_pealkirjad", UUENDUS / "ai_tood.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    fail = tmp_path / "p.json"
+    algus = date(2026, 12, 15)
+    k = [{"id": 1, "positionTitle": " Projektijuht ", "employerName": "X", "positionContent": "salajane tekst", "categories": [2]},
+         {"id": 2, "positionTitle": "", "employerName": "Y"}]
+    assert m.salvesta_pealkirjad(k, {2: "Juhtimine"}, algus, fail) == 1
+    d = json.loads(fail.read_text())
+    assert d["pealkirjad"] == {"1": {"pealkiri": "Projektijuht", "nahtud": "2026-12-15", "valdkonnad": ["Juhtimine"]}}
+    assert "salajane" not in fail.read_text() and "X" not in json.dumps(d["pealkirjad"])
+    assert d["lopp"] == "2026-12-28"
+    # Uus kuulutus 13. päeval tuleb juurde, vana esimese nägemise päev jääb.
+    k.append({"id": 3, "positionTitle": "Data Engineer"})
+    assert m.salvesta_pealkirjad(k, None, algus + timedelta(days=13), fail) == 2
+    assert json.loads(fail.read_text())["pealkirjad"]["1"]["nahtud"] == "2026-12-15"
+    # 15. päeval proov lõpeb ja fail jääb puutumata.
+    enne = fail.read_text()
+    k.append({"id": 4, "positionTitle": "Õpetaja"})
+    assert m.salvesta_pealkirjad(k, None, algus + timedelta(days=14), fail) is None
+    assert fail.read_text() == enne
