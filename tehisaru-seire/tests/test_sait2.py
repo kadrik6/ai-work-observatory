@@ -307,7 +307,13 @@ def test_ameti_otsing_leiab_ametinimetuse_ja_on_lehe_alguses(ehitatud):
     # esimene jaotis kohe lehe pea all; rühmade pilt on otsingu kõrval
     assert re.findall(r'<section class="jaotis" id="([^"]+)"', too)[0] == "minu-amet"
     assert sec.index('id="ma-sisend"') < sec.index('class="ma-ryhmad"') and 'class="kaks ma-ala"' in sec
-    assert sec.count('data-g="') == 9 and sec.count('class="r f"') == 1  # üks fookus: kontoritöötajad (h2)
+    assert sec.count('data-t="') == 12 and sec.count('class="r f"') == 1  # 12 tööliiki (otsus O2), üks fookus (h2)
+    import lehed2 as L
+    am = [{"kood": a[0], "nimi": a[1], "fte": a[2], "aste": a[3]} for a in D["ametid"]]
+    assert sum(len(t["koodid"]) for t in D["tooliigid"].values()) == len(koodid)  # iga amet täpselt ühes tööliigis
+    assert {L.tooliik_koodile(k) for k in ("2422", "2421", "2512", "1112", "2341")} == {"oigus", "finants", "it", "juhid", "haridus"}
+    TL = L.tooliigid(am)
+    assert [t["avatud"] for t in TL] == sorted((t["avatud"] for t in TL), reverse=True)
     js = (v / "v2.js").read_text(encoding="utf-8")
     assert "Math.min(3, viimane.length)" in js and "Math.max(4" not in js  # kolm tähte otsib
     assert "ametinimed.json" in js and "ma-kimp" in js
@@ -576,3 +582,22 @@ def test_toolaua_sellel_lehel_rida_kleepub_paise_alla(ehitatud):
     assert "querySelector('header.top, header.v2top')" in js and "querySelector('header.top')" not in js
     laud = lehed["laud-arendajad.html"]
     assert '<header class="v2top">' in laud and 'class="lehel lehel-rida"' in laud
+
+
+def test_avaleht_kahe_uksega_tootaja_ja_ettevotja(ehitatud):
+    """Kadri kaart „Ainult eelvaade O1+O2“ (15.12.2026): avalehel leiab kohe, kus sa seisad: töötajana (amet või
+    tööliik) või ettevõtjana (tegevusala ja suurus). Viis küsimust on menüüs, uudised uudiste lehel: avalehel neid ei ole."""
+    import json
+    v, _, lehed = ehitatud
+    s = lehed["index.html"]
+    assert re.search(r"<h1>Kus sa seisad\? <b>\d+% hõivatutest</b>", s)
+    assert s.count('class="uks"') == 2 and 'aria-controls="uks-tootaja" aria-pressed="true"' in s
+    t, ev = s.index('id="uks-tootaja"'), s.index('id="uks-ettevotja"')
+    assert t < ev and 'id="ma-sisend"' in s[t:ev] and s[t:ev].count('data-t="') == 12
+    assert "laud-ettevotlus.html#l-minu-ala" not in s[t:ev]  # ettevõtja tee on oma uks, mitte teist korda link
+    D = json.loads(re.search(r'<script type="application/json" id="ev-andmed">(.*?)</script>', s, re.S).group(1))
+    assert len(D["alad"]) >= 15 and len(D["suurus"]) == 5 and 'id="ev-ala"' in s[ev:] and 'id="ev-suurus"' in s[ev:]
+    assert 'class="kysimused"' not in s and "<details class=\"uus avaleht-uus\">" in s  # menüü küsimusi teist korda ei ole
+    js = (v / "v2.js").read_text(encoding="utf-8")
+    assert "data-uks" in js and "#ettevotja" in js and "D.tooliigid[t]" in js and "ev-andmed" in js
+

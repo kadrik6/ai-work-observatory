@@ -306,3 +306,30 @@ li.lisa { border: 0; padding: 4px 0; }
 @media (max-width: 560px) { .u-f { min-height: 44px; } }
 .uus.uudised { border-top: 0; padding-top: 0; }
 @media (max-width: 560px) { .u-filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 10px; padding: 0 16px 4px; } .u-f { flex: none; } }
+
+/* Avalehe kaks ust (eelvaade O1+O2, 15.12.2026): kaks võrdset valikut, valitud on täidetud; paneel on kohe all */
+.uksed { display: flex; gap: 12px; margin: 24px 0 4px; flex-wrap: wrap; }
+.uks { font: inherit; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 44px; padding: 8px 18px;
+  border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); color: var(--ink); cursor: pointer; text-align: left; }
+.uks span { font-weight: 600; font-size: 16px; }
+.uks small { font-size: 13.6px; color: var(--ink-3); }
+.uks[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.uks[aria-pressed="true"] small { color: inherit; opacity: .8; }
+.uks:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.uks-paneel > .jaotis { margin-top: 12px; }
+.uks-paneel[hidden] { display: none; }
+@media (max-width: 560px) { .uks { flex: 1 1 0; padding: 8px 12px; } }
+details.avaleht-uus > summary { font-size: 17px; font-weight: 600; cursor: pointer; }
+details.avaleht-uus[open] > summary { margin-bottom: 8px; }
+
+/* Ettevõtja uks: sama vorm mis töölaual (sait/stiil.css), v2 lehel oma koopia */
+.ev-minu { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 8px 0 4px; }
+.ev-minu[hidden] { display: none; }
+.ev-minu label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 14px; flex: 1 1 16rem; max-width: 26rem; min-width: 0; }
+.ev-minu select { min-height: 44px; padding: 6px 10px; font: inherit; font-size: 16px; font-weight: 400; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius); width: 100%; max-width: 100%; }
+.ev-vastus:empty { display: none; }
+.ev-vastus { margin: 12px 0; }
+.ev-vastus p { margin: 0 0 6px; max-width: 46rem; }
+.ev-vastus b { color: var(--signal-strong, var(--signal)); }
+.ev-edasi { max-width: 46rem; }

@@ -288,26 +288,30 @@
   sis.addEventListener('focus', function () { laeNimed(); if (sis.value.trim().length >= 3 && val.hidden && kaart.hidden) naitaValikud(); });
   sis.addEventListener('input', function () { laeNimed(); naitaValikud(); });
   sis.addEventListener('blur', function () { setTimeout(sulge, 150); });
-  // Ametirühma valik: rühma ametid töötajate arvu järgi, 12 nähtaval, ülejäänud nupu taga
+  // Tööliigi valik (otsus O2, 15.12.2026): tööliigi ametid töötajate arvu järgi, 12 nähtaval, ülejäänud nupu taga
   var NAHT = 12;
-  function naitaRyhm(g, koik_) {
-    var rr = D.ametid.filter(function (x) { return x[0].charAt(0) === g; });
+  function naitaRyhm(t, koik_) {
+    var T = D.tooliigid[t], kk = {};
+    T.koodid.forEach(function (k) { kk[k] = 1; });
+    var rr = D.ametid.filter(function (x) { return kk[x[0]]; });
     tul.innerHTML = '';
     var pea = document.createElement('li'); pea.className = 'ma-ryhm-pea';
-    pea.textContent = D.ryhmad[g].nimi + ': ' + rr.length + ' ametit, suurimad ees. ' + nf(D.ryhmad[g].avatud) + '% rühma töötajatest on avatud ametis.';
+    pea.textContent = T.nimi + ': ' + rr.length + ' ametit, suurimad ees. ' + nf(T.avatud) + '% töötajatest on ametis, kus tehisaru saab teha osa ülesandeid, ' +
+      nf(T.korge) + '% kõige avatumates ametites (aste 3–4). Vali amet, et näha selle kaarti.';
     tul.appendChild(pea);
     rr.slice(0, koik_ ? rr.length : NAHT).forEach(function (x) { tul.appendChild(nupp({ nimi: x[1], kood: x[0] }, astmeSilt(x[0]))); });
     if (!koik_ && rr.length > NAHT) {
       var li = document.createElement('li'), b = document.createElement('button');
       b.type = 'button'; b.className = 'ma-veel'; b.textContent = 'Näita kõiki (' + rr.length + ')';
-      b.addEventListener('click', function () { naitaRyhm(g, true); });
+      b.addEventListener('click', function () { naitaRyhm(t, true); });
       li.appendChild(b); tul.appendChild(li);
     }
   }
-  document.querySelectorAll('.ma-ryhmad button[data-g]').forEach(function (b) {
+  document.querySelectorAll('.ma-ryhmad button[data-t]').forEach(function (b) {
+    b.setAttribute('aria-pressed', 'false');
     b.addEventListener('click', function () {
-      document.querySelectorAll('.ma-ryhmad button[data-g]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      sis.value = ''; sulge(); naitaRyhm(b.getAttribute('data-g'), false); tul.scrollIntoView({ block: 'nearest' });
+      document.querySelectorAll('.ma-ryhmad button[data-t]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      sis.value = ''; sulge(); kaart.hidden = true; naitaRyhm(b.getAttribute('data-t'), false); tul.scrollIntoView({ block: 'nearest' });
     });
   });
   sis.addEventListener('keydown', function (ev) {
@@ -378,4 +382,42 @@
   naita();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', uudised); else uudised();
+})();
+
+// Avalehe kaks ust (eelvaade O1+O2, 15.12.2026): töötajana või ettevõtjana. Ilma skriptita on mõlemad paneelid lahti.
+// Aadressi lõpp #ettevotja avab teise ukse; ameti link (#amet-…) jääb töötaja uksele.
+(function uksed() {
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', uksed); return; }
+  var nupud = document.querySelectorAll('.uksed button[data-uks]');
+  if (!nupud.length) return;
+  function ava(u, kirjuta) {
+    nupud.forEach(function (b) {
+      var see = b.getAttribute('data-uks') === u;
+      b.setAttribute('aria-pressed', see ? 'true' : 'false');
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !see;
+    });
+    if (kirjuta && history.replaceState) history.replaceState(null, '', u === 'ettevotja' ? '#ettevotja' : location.pathname + location.search);
+  }
+  nupud.forEach(function (b) { b.addEventListener('click', function () { ava(b.getAttribute('data-uks'), true); }); });
+  ava(location.hash === '#ettevotja' ? 'ettevotja' : 'tootaja', false);
+})();
+
+// Ettevõtja uks: tegevusala ja suuruse valik, kaks lauset (sama loogika mis töölaua sait.js-is; töölaud v2.js-i ei laadi).
+(function minuAla() {
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', minuAla); return; }
+  var a = document.getElementById('ev-andmed');
+  if (!a) return;
+  var D = JSON.parse(a.textContent), vorm = document.querySelector('.ev-minu'), out = document.getElementById('ev-vastus');
+  var ala = document.getElementById('ev-ala'), suur = document.getElementById('ev-suurus');
+  vorm.hidden = false;
+  var nf = function (x) { return x.toFixed(1).replace('.', ','); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var vrd = function (v) { var d = v - D.kokku; return Math.abs(d) < 2 ? 'umbes sama palju kui kõigis ettevõtetes' : (d > 0 ? 'rohkem' : 'vähem') + ' kui kõigis ettevõtetes (' + nf(D.kokku) + '%)'; };
+  function naita() {
+    var rr = [];
+    if (ala.value) { var x = D.alad[ala.value]; rr.push('<p>Tegevusalal „' + esc(x[0]) + '“ kasutas tehisaru ' + D.aasta + '. aastal <b>' + nf(x[1]) + '%</b> ettevõtetest, ' + vrd(x[1]) + '.</p>'); }
+    if (suur.value) { var y = D.suurus[suur.value]; rr.push('<p>Ettevõtetest, kus on ' + esc(y[0]) + ', kasutas tehisaru <b>' + nf(y[1]) + '%</b>, ' + vrd(y[1]) + '.</p>'); }
+    out.innerHTML = rr.join('');
+  }
+  ala.addEventListener('change', naita); suur.addEventListener('change', naita);
 })();
