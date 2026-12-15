@@ -71,7 +71,9 @@ def _oskustega(A):
     }
     T = K["it_toovahendid"]
     T.update(it_loetavaid=T["it_kuulutusi"] - 10, it_loetavate_tooandjaid=T["it_tooandjaid"] - 5,
-             ai_mainib_loetav={"kuulutusi": T["ai_mainib"]["kuulutusi"] - 1, "tooandjaid": T["ai_mainib"]["tooandjaid"] - 1},
+             # Sama reegliga koguja (ai_reegel 3) annab IT tehisaru arvuks sama arvu mis oskuste rida (80, vt üleval); muidu
+             # peatab kooskõla kontroll ehituse päeval, mil päris faili kuupäevad klapivad (sisu_maini.sh 15.12.2026)
+             ai_mainib_loetav={"kuulutusi": 80, "tooandjaid": T["ai_mainib"]["tooandjaid"] - 1},
              ai_toovahend_nimega_loetav=dict(T["ai_toovahend_nimega"]))
     for k in T.get("kuulutused", []):
         k["loetav"] = True

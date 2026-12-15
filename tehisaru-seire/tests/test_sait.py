@@ -2835,8 +2835,9 @@ def test_koondajate_avatus_seos_mitte_pohjus(A, sait):
     sig = [f for f, x in F.items() if (x.get("koondab_ja_palkab") or {}).get("signaal")]
     for f in korge:
         assert html.escape(f) in rida, f
-    # käänded: „Neljal koondajal“, mitte „Neli koondajal“; mitu firmat „otsivad“
-    assert not re.search(r"\b(Kaks|Kolm|Neli|Viis|Kuus|Seitse|Kaheksa) koondaja", rida), rida
+    # käänded: „Neljal koondajal“, mitte „Neli koondajal“; mitu firmat „otsivad“. „Kaheksa koondaja puhul“ on õige:
+    # kaheksa omastav on sama sõna (nagu üheksa); keelatud on ainult vormid, mille omastav erineb
+    assert not re.search(r"\b(Kaks|Kolm|Neli|Viis|Kuus|Seitse) koondaja", rida), rida
     if len([f for f in sig if f in rida]) > 1:
         assert "otsivad samal ajal" in rida
     # tabelis: igal avatusega firmal oma märge, signaal ainult signaaliga firmadel
