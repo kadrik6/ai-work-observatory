@@ -31,9 +31,24 @@
   var otsi = document.querySelector('.ma-otsi'), sis = document.getElementById('ma-sisend'),
       tul = document.getElementById('ma-tulemused'), kaart = document.getElementById('ma-kaart');
   otsi.hidden = false;
-  // Vastus (ametite loend ja kaart) tuleb sinna, kust lugeja valis: otsingu alla või tööliikide alla (15.12.2026)
-  var vastus = document.querySelector('.ma-vastus'), fig = document.querySelector('.ma-ryhmad');
-  function paiguta(ylal) { if (!vastus || !fig) return; if (ylal) otsi.parentNode.insertBefore(vastus, fig); else fig.parentNode.insertBefore(vastus, fig.nextSibling); }
+  // Valik ei keri lehte ega muuda aadressi (15.12.2026: leht hüppas ja uuesti laadides algas keskelt). Valiku tulemus
+  // on kohe näha pealkirjas ja redelil; ametite loend ja kaart on nende all.
+  var h2 = document.querySelector('#minu-amet > h2'), h2algne = h2 ? h2.innerHTML : '', h2q = h2 ? h2.querySelector('.q') : null;
+  function pealkiri(html) { if (h2) h2.innerHTML = (h2q ? h2q.outerHTML : '') + html; }
+  var JRK_A = ['4', '3', '2', '1', 'minimaalne', 'ei'];
+  function esile(koodid, noot) {
+    document.querySelectorAll('.rd i[data-k]').forEach(function (i) { i.classList.toggle('on', !!koodid[i.getAttribute('data-k')]); });
+    document.querySelectorAll('.rd-r').forEach(function (r) {
+      var n = r.querySelector('.rd-noot'), on = r.querySelector('i.on');
+      r.classList.toggle('on', !!on);
+      if (!n) return;
+      if (!noot || !on) { n.textContent = ''; n.style.paddingLeft = ''; n.classList.remove('par'); return; }
+      var t = r.querySelector('.rd-t'), rr = r.querySelector('.rd-rada').getBoundingClientRect(), ir = on.getBoundingClientRect();
+      var x = rr.width ? (ir.left + ir.width / 2 - rr.left) / rr.width * 100 : 0;
+      n.textContent = '▲ ' + noot; n.classList.toggle('par', x > 55);
+      n.style.paddingLeft = x > 55 ? '' : Math.max(0, x - 1) + '%'; n.style.paddingRight = x > 55 ? Math.max(0, 99 - x) + '%' : '';
+    });
+  }
   var nf = function (x, k) {
     var o = x.toFixed(k || 0).split('.');
     return o[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (o[1] ? ',' + o[1] : '');
@@ -70,7 +85,8 @@
     el('ma-osk-alam', alam);
     var n = koik_ ? 999 : OSK_NAHT;
     [['ma-osk-e', ll[0]], ['ma-osk-u', ll[1]]].forEach(function (p) {
-      el(p[0], p[1].length ? p[1].slice(0, n).map(function (i) { return '<li>' + esc(osk.s[i][0]) + '</li>'; }).join('') : '<li>ESCO ei nimeta</li>');
+      el(p[0], p[1].slice(0, n).map(function (i) { return '<li>' + esc(osk.s[i][0]) + '</li>'; }).join(''));
+      document.getElementById(p[0]).parentNode.hidden = !p[1].length;  // tühja veergu ei näidata (15.12.2026)
     });
     var kokku = ll[0].length + ll[1].length, veel = document.getElementById('ma-osk-veel');
     veel.hidden = koik_ || (ll[0].length <= OSK_NAHT && ll[1].length <= OSK_NAHT);
@@ -103,14 +119,19 @@
     var r = D.ametid.filter(function (x) { return x[0] === kood; })[0];
     if (!r) return;
     var g = D.ryhmad[kood[0]], s = D.astmed[r[3]], avatud = ['1', '2', '3', '4'].indexOf(r[3]) >= 0;
-    el('ma-nimi', silt && silt.toLowerCase() !== r[1].toLowerCase()
-      ? esc(silt.charAt(0).toUpperCase() + silt.slice(1)) + '<small>Statistikas: ' + esc(r[1]) + '</small>' : esc(r[1]));
-    kaart.querySelectorAll('.ma-sk li').forEach(function (li) { li.classList.toggle('on', li.getAttribute('data-a') === r[3]); });
-    el('ma-aste', '<b>' + esc(LIHT[r[3]].charAt(0).toUpperCase() + LIHT[r[3]].slice(1)) + '</b> (ILO: ' + esc(s.nimi) + '). ' +
-      'Samas astmes töötab ' + nf(s.osa, 1) + '% Eesti töötajatest.');
-    el('ma-tootajad', '<b>Umbes ' + nf(r[2]) + ' töötajat</b> Eestis (oktoober 2022, täistööajale taandatult).');
-    el('ma-ryhm', 'Ametirühm <b>' + esc(g.nimi.toLowerCase()) + '</b>: hõive ' + esc(g.muutus) + ' (' + D.alus + '. aastal keskmiselt ' +
-      nf(g.k0, 1) + ' tuhat, ' + esc(g.periood) + ' ' + nf(g.k1, 1) + ' tuhat).');
+    var eri = silt && silt.toLowerCase() !== r[1].toLowerCase(), pealk = eri ? silt.charAt(0).toUpperCase() + silt.slice(1) : r[1];
+    el('ma-nimi', eri ? esc(pealk) + '<small>Statistikas kuulub rühma „' + esc(r[1]) + '“</small>' : esc(r[1]));
+    // Statistika loendab ametirühmi, mitte ametinimetusi (15.12.2026: „Professor 1 984“ oli kogu õppejõudude rühm)
+    el('ma-tootajad', eri
+      ? 'Seda ametinimetust statistika eraldi ei loenda. Kogu rühmas töötab <b>umbes ' + nf(r[2]) + ' inimest</b> (oktoober 2022, täistööajale taandatult).'
+      : '<b>Umbes ' + nf(r[2]) + ' inimest</b> (oktoober 2022, täistööajale taandatult).');
+    el('ma-ryhm', 'Kõik ' + esc(g.nimi.toLowerCase()) + ' kokku: ' + nf(g.k0, 1) + ' tuhat (' + D.alus + '), ' + nf(g.k1, 1) + ' tuhat (' + esc(g.periood) + '); hõive ' + esc(g.muutus) + '.');
+    var yle = 0; JRK_A.slice(0, JRK_A.indexOf(r[3])).forEach(function (a) { yle += D.astmed[a].osa; });
+    pealkiri(esc(pealk) + ': <b>' + esc(LIHT[r[3]]) + '</b>. ' + (r[3] === '4'
+      ? 'See on kõige avatum aste, kus töötab ' + nf(s.osa, 0) + '% Eesti töötajatest.'
+      : 'Avatumas ametis töötab ' + nf(yle, 0) + '% Eesti töötajatest.'));
+    var kk_ = {}; kk_[kood] = 1; esile(kk_, pealk + ', ' + nf(r[2]) + ' inimest');
+    document.querySelectorAll('.ma-ryhmad button[data-t]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
     var kk = D.koondajad.filter(function (k) { return k.isco.some(function (p) { return kood.indexOf(p) === 0; }); });
     var ff = [];
     kk.forEach(function (k) { k.firmad.forEach(function (f) { if (ff.indexOf(f) < 0) ff.push(f); }); });
@@ -127,8 +148,7 @@
     var h = '#amet-' + kood + (silt && silt.toLowerCase() !== r[1].toLowerCase() ? '-' + encodeURIComponent(silt) : '');
     document.getElementById('ma-link').href = h;
     kaart.hidden = false;
-    if (location.hash !== h) history.replaceState(null, '', h);
-    if (keri) kaart.scrollIntoView({ block: 'nearest' });
+
   }
   function nupp(o, alam) {
     var li = document.createElement('li'), b = document.createElement('button');
@@ -139,8 +159,8 @@
     li.appendChild(b); return li;
   }
   // Lihtsas keeles (15.12.2026: liiga palju teksti oli raske lugeda); ILO aste on kaardil
-  var LIHT = { '4': 'tehisaru saab teha palju ülesandeid', '3': 'tehisaru saab teha palju ülesandeid', '2': 'tehisaru saab teha osa ülesandeid',
-    '1': 'tehisaru saab teha osa ülesandeid', minimaalne: 'tehisaru puudutab üksikuid ülesandeid', ei: 'tehisaru ülesandeid ei puuduta' };
+  var LIHT = { '4': 'tehisaru saab teha kõige rohkem ülesandeid', '3': 'tehisaru saab teha palju ülesandeid', '2': 'tehisaru saab teha osa ülesandeid',
+    '1': 'tehisaru saab teha vähe ülesandeid', minimaalne: 'tehisaru puudutab üksikuid ülesandeid', ei: 'tehisaru ülesandeid ei puuduta' };
   function astmeSilt(kood) {
     var r = D.ametid.filter(function (x) { return x[0] === kood; })[0];
     return r ? LIHT[r[3]] + ' · ' + nf(r[2]) + ' töötajat' : '';
@@ -151,7 +171,6 @@
   var AVATUD = { '1': 1, '2': 1, '3': 1, '4': 1 };
   var rida = {}; D.ametid.forEach(function (x) { rida[x[0]] = x; });
   function naitaVasted(koik_) {
-    paiguta(true);
     var q = sis.value.trim().toLowerCase();
     tul.innerHTML = '';
     if (q.length < 3) return;
@@ -159,6 +178,7 @@
     if (!leitud.length) { tul.innerHTML = '<li class="allikas">Sellist ametit ei leidnud. Proovi lühemat sõna, näiteks „õpeta“ või „juht“, või vali ametirühm.</li>'; return; }
     var kood = {}, jarg = [];
     leitud.forEach(function (o) { if (!kood[o.kood]) { kood[o.kood] = o; jarg.push(o.kood); } });
+    kaart.hidden = true; esile(kood, null);
     if (jarg.length < 3) {
       jarg.forEach(function (k) { var o = kood[k]; tul.appendChild(nupp(o, o.esco ? 'ametirühm: ' + nimi[k] : astmeSilt(k))); });
       return;
@@ -241,7 +261,7 @@
     sulge();
     if (v.koik) { naitaVasted(true); return; }
     if (v.tase) { sis.value = suurAlgus(v.tase); naitaValikud(); sis.focus(); return; }
-    paiguta(true); tul.innerHTML = '';
+    tul.innerHTML = '';
     sis.value = suurAlgus(v.silt);
     naita(v.kood, true, v.silt.toLowerCase() === (nimi[v.kood] || '').toLowerCase() ? null : v.silt.toLowerCase(), v.occ);
   }
@@ -313,10 +333,17 @@
   document.querySelectorAll('.ma-ryhmad button[data-t]').forEach(function (b) {
     b.setAttribute('aria-pressed', 'false');
     b.addEventListener('click', function () {
+      var t = b.getAttribute('data-t'), T = D.tooliigid[t], kk = {};
+      T.koodid.forEach(function (k) { kk[k] = 1; });
+      sis.value = ''; sulge(); kaart.hidden = true; naitaRyhm(t, false); esile(kk, null);
       document.querySelectorAll('.ma-ryhmad button[data-t]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      sis.value = ''; sulge(); kaart.hidden = true; paiguta(false); naitaRyhm(b.getAttribute('data-t'), false); tul.scrollIntoView({ block: 'nearest' });
+      pealkiri('Tööliigis „' + esc(T.nimi) + '“ on <b>' + nf(T.avatud, 0) + '% töötajatest</b> ametis, kus tehisaru saab teha osa tööst.');
     });
   });
+  document.querySelectorAll('.rd i[data-k]').forEach(function (i) {
+    i.addEventListener('click', function () { var k = i.getAttribute('data-k'); tul.innerHTML = ''; sulge(); sis.value = nimi[k] || ''; naita(k, false); });
+  });
+  window.addEventListener('resize', function () { var k = kaart.hidden ? null : kaart.getAttribute('data-kood'); if (k) { var o = {}; o[k] = 1; esile(o, (document.getElementById('ma-nimi').firstChild || {}).textContent + ', ' + nf(fte[k]) + ' inimest'); } });
   sis.addEventListener('keydown', function (ev) {
     if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
       if (val.hidden) naitaValikud();
@@ -329,7 +356,7 @@
   if (m) {
     var hs = null;
     try { hs = m[2] ? decodeURIComponent(m[2]).toLowerCase() : null; } catch (err) { hs = null; }
-    paiguta(true); naita(m[1], false, hs);
+    naita(m[1], false, hs);
     document.getElementById('minu-amet').scrollIntoView();
     if (hs) laeNimed(function () { var o = esco.filter(function (x) { return x.n === hs && x.kood === m[1]; })[0]; if (o) naita(m[1], false, hs, o.occ); });
   }
