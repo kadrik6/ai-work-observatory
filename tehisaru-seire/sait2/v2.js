@@ -327,3 +327,55 @@
     if (hs) laeNimed(function () { var o = esco.filter(function (x) { return x.n === hs && x.kood === m[1]; })[0]; if (o) naita(m[1], false, hs, o.occ); });
   }
 })();
+
+// Uudiste leht: kokkuvõte on kahel real ja klõps (või Enter) näitab kogu teksti; filter teema järgi; „Näita veel“.
+// Aadressi #too, #suudab jne valib sama teema (vanad lingid uudised.html#teema töötavad edasi).
+(function () {
+  function uudised() {
+  var ul = document.getElementById('u-loend');
+  if (!ul) return;
+  // Mõõdame alles siis, kui stiilid on laetud ja rida on nähtav (peidetud real pole kõrgust).
+  var laetud = document.readyState === 'complete';
+  function seadista(p) {
+    if (!laetud || p.getAttribute('data-m') || !p.offsetParent) return;
+    p.setAttribute('data-m', '1');
+    p.classList.add('kinni');
+    if (p.scrollHeight <= p.clientHeight + 2) { p.classList.remove('kinni'); return; }
+    p.classList.add('voib');
+    p.setAttribute('tabindex', '0');
+    p.setAttribute('role', 'button');
+    p.setAttribute('aria-expanded', 'false');
+    p.setAttribute('title', 'Näita kogu kokkuvõtet');
+    function vaheta() { var k = p.classList.toggle('kinni'); p.setAttribute('aria-expanded', k ? 'false' : 'true'); }
+    p.addEventListener('click', vaheta);
+    p.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); vaheta(); } });
+  }
+  function nahtavad() { ul.querySelectorAll('li:not([hidden]) p.u-k').forEach(seadista); }
+  if (!laetud) window.addEventListener('load', function () { laetud = true; nahtavad(); });
+  var NAHA = parseInt(ul.getAttribute('data-naha'), 10) || 25, piir = NAHA, teema = '';
+  var nupud = document.querySelectorAll('.u-filter .u-f'), veel = document.getElementById('u-veel');
+  function naita() {
+    var n = 0, kokku = 0;
+    ul.querySelectorAll('li').forEach(function (li) {
+      var sobib = !teema || li.getAttribute('data-k') === teema;
+      if (sobib) kokku++;
+      li.hidden = !(sobib && n++ < piir);
+    });
+    nupud.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-k') === teema ? 'true' : 'false'); });
+    veel.parentNode.hidden = kokku <= piir;
+    veel.textContent = 'Näita veel (' + (kokku - piir) + ')';
+    nahtavad();
+  }
+  nupud.forEach(function (b) {
+    b.addEventListener('click', function () {
+      teema = b.getAttribute('data-k'); piir = NAHA; naita();
+      try { history.replaceState(null, '', teema ? '#' + teema : location.pathname); } catch (err) { /* sandbox */ }
+    });
+  });
+  veel.addEventListener('click', function () { piir += NAHA; naita(); });
+  var h = location.hash.slice(1);
+  if (h && document.querySelector('.u-filter .u-f[data-k="' + h + '"]')) teema = h;
+  naita();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', uudised); else uudised();
+})();

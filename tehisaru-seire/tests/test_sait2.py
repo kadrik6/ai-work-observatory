@@ -127,19 +127,39 @@ def test_pildid_logod_ja_teemaluliti_nagu_praegusel_saidil(ehitatud):
     assert 'url("pilt/avaleht.jpg")' in css and 'url("pilt/avaleht-tume.jpg")' in css
 
 
-def test_uudised_on_avalehe_esimesel_ekraanil_ja_igal_kusimusel(ehitatud):
-    """Kadri 11.12.2026: uudised on saidi tõmbenumber. Avalehel on uudisvoog vastuste kõrval; värske täpp ainult 48 h uudistel."""
-    _, _, lehed = ehitatud
-    s = lehed["index.html"]
-    assert s.index('class="uudisvoog"') < s.index('id="h-uus"')
-    voog = s[s.index('class="uudisvoog"'):s.index("</section>", s.index('class="uudisvoog"'))]
-    for li in re.findall(r"<li[^>]*>.*?</li>", voog, re.S):
-        d = re.search(r'datetime="([\d-]+)"', li).group(1)
-        varske = (TANA - datetime.date.fromisoformat(d)).days * 24 < 48
-        assert ('class="tapp"' in li) == varske, d
+def test_uudised_on_ainult_uudiste_lehel_uusimad_ees_kokkuvottega(ehitatud):
+    """Kadri 15.12.2026: uudised ühes kohas (uudiste leht), uusimad ees, suur uudis märgitud, kokkuvõte kahel real ja
+    klõpsuga lahti; sama asja ei näidata vaates kaks korda (ka menüü loeb)."""
+    import lehed2 as L
+    v, _, lehed = ehitatud
+    A = andmekiht.lae()
+    for f, s in lehed.items():
+        if f == "uudised.html" or f.startswith("laud-"):
+            continue
+        assert 'class="u-rida"' not in s and "Uudised ja otsused" not in s and "Kõik uudised" not in s, f
+        # uudiserida (uudise_rida) on ainult uudiste lehel; koondamisteadete register ja riigi otsuste loend on
+        # oma lehe sisu (andmed), mitte uudisvoog
+        assert '<li data-k="' not in s and 'class="uudisvoog"' not in s, f
+    s = lehed["uudised.html"]
+    loend = s[s.index('id="u-loend"'):s.index("</ul>", s.index('id="u-loend"'))]
+    read = re.findall(r"<li[^>]*>.*?</li>", loend, re.S)
+    assert len(read) == len(A["uudised"])
+    kuup = [re.search(r'datetime="([\d-]+)"', li).group(1) for li in read]
+    assert kuup == sorted(kuup, reverse=True)  # uusimad ees
+    for li, u in zip(read, sorted(A["uudised"], key=lambda u: (u["kuupaev"], bool(u.get("suur"))), reverse=True)):
+        assert ("suur uudis</span>" in li) == bool(u.get("suur"))
+        assert ('class="tapp"' in li) == ((TANA - datetime.date.fromisoformat(u["kuupaev"])).days * 24 < 48)
+    assert sum('class="u-k"' in li for li in read) >= 0.9 * len(read)  # kokkuvõte peaaegu igal real
+    assert not re.search(r"tehisaru nimetati|nimetas tehisaru", loend, re.I)  # ring 8
     assert 'class="silt">uudis<' not in s  # tavaline uudis ei saa silti
-    for f in ("too.html", "kasutus.html", "suund.html", "suudab.html", "reeglid.html"):
-        assert "Uudised ja otsused, viimased 30 päeva" in lehed[f]
+    filtrid = re.findall(r'class="u-f" data-k="([^"]*)"', s)
+    assert filtrid[0] == "" and {"too", "suudab"} <= set(filtrid)
+    nupud = re.findall(r'class="u-f"[^>]*>([^<]+)<', s)
+    assert not set(nupud) & {k[2] for k in L.KYSIMUSED}  # filtri nimed ei korda menüüd
+    js = (v / "v2.js").read_text(encoding="utf-8")
+    assert "getElementById('u-loend')" in js and "aria-expanded" in js and "'Näita veel ('" in js
+    css = (v / "v2.css").read_text(encoding="utf-8")
+    assert ".uudised li[hidden] { display: none; }" in css and "-webkit-line-clamp: 2" in css
 
 
 def test_toolaud_hoiab_tehnilise_pildi_alles(ehitatud):
@@ -284,9 +304,8 @@ def test_ameti_otsing_leiab_ametinimetuse_ja_on_lehe_alguses(ehitatud):
     assert all(x[1] in koodid for x in nimed)  # iga ametinimetus viib ametile, millel on kaart
     assert [x[1] for x in nimed if x[0] == "projektijuht"]
     assert len({x[1] for x in nimed if "õpetaja" in x[0]}) >= 3  # õpetajad on mitu ametit: otsing näitab kimpu
-    # esimene jaotis kohe lehe pea all, ka enne uudiseid; rühmade pilt on otsingu kõrval
+    # esimene jaotis kohe lehe pea all; rühmade pilt on otsingu kõrval
     assert re.findall(r'<section class="jaotis" id="([^"]+)"', too)[0] == "minu-amet"
-    assert too.index('id="minu-amet"') < too.index('id="h-uus"')
     assert sec.index('id="ma-sisend"') < sec.index('class="ma-ryhmad"') and 'class="kaks ma-ala"' in sec
     assert sec.count('data-g="') == 9 and sec.count('class="r f"') == 1  # üks fookus: kontoritöötajad (h2)
     js = (v / "v2.js").read_text(encoding="utf-8")
