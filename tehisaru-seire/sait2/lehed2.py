@@ -393,6 +393,10 @@ def tooliigid(am):
     return sorted(out, key=lambda r: -r["avatud"])
 
 
+REDELI_SILT = {"4": "Kõige rohkem ülesandeid", "3": "Palju ülesandeid", "2": "Osa ülesandeid", "1": "Vähe ülesandeid",
+               "minimaalne": "Üksikuid ülesandeid", "ei": "Ei puuduta"}
+
+
 def minu_amet(A, avaleht=False):
     """Ameti otsing (Kadri „jah kõik“ 13.12.2026: päris saidi leht „Minu amet“ tuleb lehele „Kas töö kaob?“).
     Andmed ja arvutus on samad mis päris saidil (sait/minu_amet.py); otsing ja kaart on v2.js-is. Ilma skriptita jääb
@@ -421,44 +425,58 @@ def minu_amet(A, avaleht=False):
                       for t in TL},
     }
     js = json.dumps(andmed, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    skaala = "".join(f'<li data-a="{a}"><span>{e(M.ASTE_NIMI[a])}</span></li>' for a in reversed(ASTMED))
     jr = sorted(R.values(), key=lambda r: -r["avatud"])
     read = "".join(f'<tr{" class=f" if i == 0 else ""}><td>{e(r["nimi"])}</td><td class="v">{pr(r["avatud"], 0)}%</td>'
                    f'<td class="v">{pr(r["k0"])}</td><td class="v">{pr(r["k1"])}</td><td>{e(M._muutus(r["m"]))}</td></tr>'
                    for i, r in enumerate(jr))
     per = jr[0]["periood"]
-    # Kadri 15.12.2026 („should be more visual … a lot of text … weirdly used spaces“): üks veerg. Otsing on lai ja kohe
-    # üleval, selle all 12 tööliiki kahes veerus (üks rida tööliigi kohta), tulp jaguneb: tumedam osa = kõige avatumad
-    # ametid (aste 3–4), heledam = aste 1–2. Tööliigi ametid ja ameti kaart tulevad sinna, kust lugeja valis (v2.js).
+    # Kadri 15.12.2026 kaks korda: plokk peab olema pilt, mitte tekst, ja otsing ei tohi võtta kogu laiust. Eeskuju: ONS-i
+    # automatiseerimise tõenäosuse joonis (kõik ametid ühel pildil, oma ameti valik tõstab selle esile). Vasakul otsing ja
+    # 12 tööliiki, paremal „redel“: iga rida on ILO aste, rea pikkus = osa Eesti töötajatest, iga lõik = üks amet
+    # (laius = töötajad). Valitud amet või tööliik on sinine; muu on hall (üks fookus).
     def _w(x):
         return max(0.0, min(x, 100))
     ryhm_nupud = "".join(
-        f'<button type="button" class="r{" f" if i == 0 else ""}" data-t="{t["id"]}" aria-controls="ma-tulemused" '
+        f'<button type="button" class="r" data-t="{t["id"]}" aria-controls="ma-tulemused" '
         f'aria-label="{e(t["nimi"])}: {pr(t["avatud"], 0)}% töötajatest avatud ametis, {pr(t["korge"], 0)}% kõige avatumas">'
         f'<span class="s">{e(t["nimi"])}</span>'
         f'<span class="rada" aria-hidden="true"><span class="t k" style="width:{_w(t["korge"]):.1f}%"></span>'
         f'<span class="t o" style="left:{_w(t["korge"]):.1f}%;width:{_w(t["avatud"] - t["korge"]):.1f}%"></span></span>'
         f'<span class="v" aria-hidden="true">{pr(t["avatud"], 0)}%</span></button>'
-        for i, t in enumerate(TL))
-    ryhmad_ = (f'<figure class="ma-ryhmad"><figcaption><span class="gt">Või vali tööliik</span>'
-               f'<span class="ma-legend" aria-hidden="true"><span><i class="k"></i>tehisaru saab teha palju ülesandeid (aste 3–4)</span>'
-               f'<span><i class="o"></i>osa ülesandeid (aste 1–2)</span></span></figcaption>'
+        for t in TL)
+    ryhmad_ = (f'<figure class="ma-ryhmad"><figcaption><span class="gt">või vali tööliik</span>'
+               f'<span class="ma-legend" aria-hidden="true"><span><i class="k"></i>aste 3–4</span><span><i class="o"></i>aste 1–2</span>'
+               f'<span>% = töötajad avatud ametis</span></span></figcaption>'
                f'<div class="v2-ribad ma-12" role="group" aria-label="Tööliigid: töötajate osa ametites, kus tehisaru saab teha osa tööst">{ryhm_nupud}</div>'
                f'</figure>')
-    sisu = (f'<div class="ma-ala">'
-            f'<div class="ma-otsi" hidden><label for="ma-sisend">Otsi oma ametit</label>'
-            f'<div class="ma-kombo"><input id="ma-sisend" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ma-valikud" placeholder="Kirjuta ameti nimi, nt projektijuht, nõunik, õpetaja" aria-describedby="ma-abi">'
-            f'<ul id="ma-valikud" class="ma-valikud" role="listbox" aria-label="Ametinimetused" hidden></ul></div>'
-            f'<p id="ma-abi" class="ma-abi">Valikud tulevad kolmandast tähest.</p></div>'
+    suurim = max(K["osa"][a] for a in ASTMED)
+    redel_read = []
+    for a in ASTMED:
+        rea = sorted((x for x in am if x["aste"] == a), key=lambda x: -x["fte"])
+        kokku_ = sum(x["fte"] for x in rea) or 1
+        # Väga kitsas lõik (alla 0,4% reast) jääb ilma valge eraldusjooneta, muidu muutub rea saba triibuliseks
+        lõigud = "".join(f'<i data-k="{x["kood"]}"{" class=p" if x["fte"] / kokku_ < 0.004 else ""} style="flex-grow:{x["fte"]}" '
+                         f'title="{e(x["nimi"])}: {pr(x["fte"], 0)} töötajat"></i>' for x in rea)
+        redel_read.append(
+            f'<div class="rd-r" data-a="{a}"><span class="rd-s">{e(REDELI_SILT[a])}<small>{e(M.ASTE_NIMI[a])}</small></span>'
+            f'<span class="rd-rada"><span class="rd-t" style="width:{100 * K["osa"][a] / suurim:.1f}%">{lõigud}</span></span>'
+            f'<span class="rd-v">{pr(K["osa"][a], 0)}%</span><span class="rd-noot" aria-live="polite"></span></div>')
+    redel = (f'<figure class="ma-redel"><figcaption><span class="gt">Mida tehisaru saab Eesti ametites teha</span>'
+             f'<span class="gs">Rida on ILO aste, pikkus on osa Eesti töötajatest, iga lõik on üks amet. Klõpsa lõiku või otsi oma amet.</span></figcaption>'
+             f'<div class="rd" role="img" aria-label="Eesti töötajad ILO astmete järgi: '
+             + "; ".join(f'{M.ASTE_NIMI[a]} {pr(K["osa"][a], 0)}%' for a in ASTMED) + f'">{"".join(redel_read)}</div></figure>')
+    sisu = (f'<div class="ma-ala"><div class="ma-yla"><div class="ma-vasak">'
+            f'<div class="ma-otsi" hidden><label for="ma-sisend">Leia oma amet</label>'
+            f'<div class="ma-kombo"><input id="ma-sisend" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ma-valikud" placeholder="nt projektijuht, nõunik, õpetaja">'
+            f'<ul id="ma-valikud" class="ma-valikud" role="listbox" aria-label="Ametinimetused" hidden></ul></div></div>'
             f'<noscript><p class="allikas">Ameti otsing vajab JavaScripti. Ametirühmade kokkuvõte on allpool „Ametirühmad tabelina“ all.</p></noscript>'
-            f'{ryhmad_}'
+            f'{ryhmad_}</div>{redel}</div>'
             f'<div class="ma-vastus"><ul id="ma-tulemused" class="ma-tul" aria-live="polite"></ul>'
             # Kadri otsus O1 (15.12.2026): kaardil kuni neli plokki, igas üks lause ja üks number; plokk, millel andmeid pole,
             # jääb ära. Neljas plokk „Mida tööandjad küsivad“ tuleb alles siis, kui koguja seob kuulutused ametiga (O3).
             f'<article class="ma-kaart" id="ma-kaart" hidden aria-live="polite"><h3 id="ma-nimi">Vali amet</h3>'
-            f'<div class="ma-plokk"><h4>Kui avatud on amet tehisarule</h4>'
-            f'<ol class="ma-sk" aria-hidden="true">{skaala}</ol><p id="ma-aste"></p></div>'
-            f'<div class="ma-plokk"><h4>Kui palju inimesi seda tööd teeb</h4><p id="ma-tootajad"></p><p id="ma-ryhm"></p><p id="ma-koond"></p></div>'
+            f'<div class="ma-plokk"><h4>Kui palju inimesi seda tööd teeb</h4><p id="ma-tootajad"></p><p id="ma-ryhm"></p></div>'
+            f'<div class="ma-plokk"><h4>Koondamised</h4><p id="ma-koond"></p></div>'
             f'<div class="ma-plokk" id="ma-oskused" hidden><h4>Mida see töö nõuab</h4><p id="ma-osk-alam"></p>'
             f'<div class="ma-osk"><div><h5>Erialased oskused</h5><ul id="ma-osk-e"></ul></div><div><h5>Üldised oskused</h5><ul id="ma-osk-u"></ul></div></div>'
             f'<button type="button" class="ma-veel" id="ma-osk-veel" hidden></button>'
@@ -482,10 +500,11 @@ def minu_amet(A, avaleht=False):
               f'<th class="v">{e(per)}, tuh</th><th>Hõive</th></tr></thead><tbody>{read}</tbody></table></div>'
               f'<p class="allikas">„Avatud ametites“ on rühma töötajate osa 2022. aastal ametites, mida ILO peab generatiivsele tehisarule avatuks (aste 1–4). '
               f'Hõive on nelja kvartali keskmine; alla 5% muutust ei tõlgendata, sest tööjõu-uuring on valim.</p>')
-    # Pealkiri on vastus, mitte juhend ega loendi pikkus (Kadri 2.12.2026): kõige avatum tööliik ja selle osa.
-    top = TL[0]
+    # Pealkiri on vastus (Kadri 2.12.2026) ja ei korda avalehe h1-te (aste 1–4): kõige avatumate astmete osa.
+    # Valik muudab pealkirja (v2.js), et see räägiks valitud ametist või tööliigist.
+    korge = K["osa"]["3"] + K["osa"]["4"]
     return jaotis("minu-amet", "Kui avatud on minu amet?",
-                  f'Tööliigis „{e(top["nimi"])}“ on <b>{pr(top["avatud"], 0)}% töötajatest</b> ametis, kus tehisaru saab teha osa tööst.',
+                  f'Kõige avatumates ametites (aste 3–4) töötab <b>{pr(korge, 0)}% Eesti töötajatest</b>.',
                   sisu,
                   ei_naita="Kas sinu töö kaob. Aste ütleb, kui suure osa ameti ülesannetest saab generatiivne tehisaru teha; sama nimega ametis on eri ülesandeid.",
                   lisa=tabel_, lisa_pealkiri="Ametirühmad tabelina")

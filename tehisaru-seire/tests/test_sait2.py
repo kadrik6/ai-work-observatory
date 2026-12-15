@@ -311,7 +311,7 @@ def test_ameti_otsing_leiab_ametinimetuse_ja_on_lehe_alguses(ehitatud):
     assert re.findall(r'<section class="jaotis" id="([^"]+)"', too)[0] == "minu-amet"
     assert sec.index('id="ma-sisend"') < sec.index('class="ma-ryhmad"') < sec.index('class="ma-vastus"') and 'class="ma-ala"' in sec
     assert 'class="v2-ribad ma-12"' in sec and sec.count('class="t k"') == 12  # 12 tööliiki, jagatud riba
-    assert sec.count('data-t="') == 12 and sec.count('class="r f"') == 1  # 12 tööliiki (otsus O2), üks fookus (h2)
+    assert sec.count('data-t="') == 12 and 'class="r f"' not in sec  # 12 tööliiki (otsus O2); sinine on ainult lugeja valik
     import lehed2 as L
     am = [{"kood": a[0], "nimi": a[1], "fte": a[2], "aste": a[3]} for a in D["ametid"]]
     assert sum(len(t["koodid"]) for t in D["tooliigid"].values()) == len(koodid)  # iga amet täpselt ühes tööliigis
@@ -321,6 +321,30 @@ def test_ameti_otsing_leiab_ametinimetuse_ja_on_lehe_alguses(ehitatud):
     js = (v / "v2.js").read_text(encoding="utf-8")
     assert "Math.min(3, viimane.length)" in js and "Math.max(4" not in js  # kolm tähte otsib
     assert "ametinimed.json" in js and "ma-kimp" in js
+
+
+def test_ameti_redel_naitab_koiki_ameteid_ja_leht_ei_hyppa(ehitatud):
+    """Kadri 15.12.2026: „Professor 1 984“ oli vale (see on kogu õppejõudude rühm), visuaale oli vähe, otsing võttis liiga
+    palju ruumi ja navigatsioon läks paigast (päis läks laiemal ekraanil üle, valik keris lehte, aadressi ankur keris uuesti
+    laadides). Redel: rida = ILO aste, lõik = amet; iga amet on täpselt üks lõik."""
+    import json
+    v, _, lehed = ehitatud
+    for leht in ("too.html", "index.html"):
+        sec = _jaotis(lehed[leht], "minu-amet")
+        D = json.loads(re.search(r'<script type="application/json" id="ma-andmed">(.*?)</script>', sec, re.S).group(1))
+        assert sec.count('class="rd-r"') == 6
+        lõigud = re.findall(r'<i data-k="(\d{4})"', sec)
+        assert sorted(lõigud) == sorted(a[0] for a in D["ametid"])  # iga amet üks lõik
+        h2 = re.search(r"<h2[^>]*>(.*?)</h2>", sec, re.S).group(1)
+        assert "aste 3–4" in h2 and "hõivatutest" not in h2  # ei korda avalehe h1-te
+    js = (v / "v2.js").read_text(encoding="utf-8")
+    i = js.index("(function minuAmet()")
+    ma = js[i:js.index("\n(function", i + 10)]
+    assert "replaceState" not in ma and "kaart.scrollIntoView" not in ma and "tul.scrollIntoView" not in ma  # valik ei keri
+    assert "statistika eraldi ei loenda" in ma  # ametinimetuse arv ei ole rühma arv
+    css = (v / "v2.css").read_text(encoding="utf-8")
+    assert re.search(r"\.ma-valikud \{ position: absolute;", css)  # valikud ei lükka lehte alla
+    assert ".abi-nav .pikk { display: none; }" in css  # päis mahub igal laiusel
 
 
 def test_ameti_otsing_pakub_valikuid_ja_avaliku_sektori_nimetusi(ehitatud):
