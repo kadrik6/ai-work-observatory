@@ -847,7 +847,7 @@ def avalik_sektor(A, vaade, vaated=None):
 <section class="jaotis" id="lehter" aria-labelledby="h-lehter">
   <header>
     <h2 id="h-lehter">Olulisimatest uuendustest rakendati {pr(v("rakendati"), 0)}%, <b>laiendati {pr(v("laiendati"), 0)}%</b> ¦ arvestatud on olulisimad uuendused</h2>
-    <p class="alam">Avalikud teenistujad ja asutuste juhid nimetasid oma olulisima uuenduse ja etapi, kuhu see jõudis. Küsitlus oli detsember 2025 kuni veebruar 2026.</p>
+    <p class="alam">Avalikud teenistujad ja asutuste juhid nimetasid oma olulisima uuenduse ja etapi, kuhu see jõudis. Küsitlus tehti 2025. aasta detsembrist 2026. aasta veebruarini.</p>
   </header>
   <div class="kaks">
     <figure aria-labelledby="g-lehter">
@@ -973,7 +973,7 @@ def avalik_sektor(A, vaade, vaated=None):
     nimed = {"klaster-eesliin": ("Eestvedajad", "k-a"), "klaster-enamus": ("Piiratud enamus", "k-b"),
              "klaster-vaikesed": ("Väikesed katsetajad", "k-c")}
     o_read = [(nimed[k["id"]][0], int(k["vaartus"]), nimed[k["id"]][1],
-               f'{e(k["mida"].split(" (")[0].replace("asutust on ", ""))}. {e(k["markus"])}') for k in kl]
+               f'asutust („{e(k["mida"].split(" (")[0].replace("asutust on ", ""))}“). {e(k["markus"])}') for k in kl]
     sec_kiirus = f"""
 <section class="jaotis" id="kiirused" aria-labelledby="h-kiirused">
   <header>
@@ -1007,7 +1007,7 @@ def avalik_sektor(A, vaade, vaated=None):
     U = A["uuringud"]
     # 28.11.2026 (ring 2, B7): „Kus uuendus pidama jääb?“ on juba nähtav plokk; üksikasjad küsivad muud
     sec_andmed = tm.andmesakid("avalik-sektor", tm.kys("Mida näitavad teised OECD andmed?", "Uuendusraha tuleb peamiselt ELilt ja mõju mõõdetakse vähe"),
-                               "Kõik numbrid on OECD avalikust raportist (2026), küsitlus detsember 2025 kuni veebruar 2026. "
+                               "Kõik numbrid on OECD avalikust raportist (2026), küsitlus 2025. aasta detsembrist 2026. aasta veebruarini. "
                                "Sakkides on rakendamine, uuenduse liik, tehisaru, rahastus, asutuste rühmad ja OECD soovitused.", [
         ("lehter", "Rakendamine", sec_lehter),
         ("liigid", "Uuenduse liik ja mõju", sec_liigid),

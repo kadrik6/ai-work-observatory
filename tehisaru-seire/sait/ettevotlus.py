@@ -159,7 +159,7 @@ def osad(T):
     N = D["nyyd"]
     if N:
         sama = abs(N["osa"] - N["osa_eel"]) < 0.05
-        gt1 = (f'{N["aasta"]}. aasta {KV_ARV[len(N["kv"])]} keskmine on {pr(N["osa"])}% hõivatutest ehk {_arvt(round(N["arv"], -2))} inimest; '
+        gt1 = (f'Palgatöötajateta ettevõtjaid oli {N["aasta"]}. aasta {KV_ARV[len(N["kv"])]} keskmisena {pr(N["osa"])}% hõivatutest ehk {_arvt(round(N["arv"], -2))} inimest; '
                + ("aasta varem samal ajal oli osa sama" if sama else f'aasta varem samal ajal {pr(N["osa_eel"])}%'))
         m1 = (f'Joonisel on aasta keskmised {a0}–{a1}. '
               + ("Osa aastast ei ole terve aastaga võrreldav: IV kvartalis on üksi töötavaid ettevõtjaid vähem. " if N["iv_vaiksem"] else "")

@@ -35,7 +35,7 @@ KOOD = {"Revenue": "tulu", "TotalProfitLoss": "ak", "AverageNumberOfEmployeesInF
 # Suurusklass täistööajale taandatud töötajate järgi. Piirid on Statistikaameti klassidega samad (alla 10, 10–49 …),
 # ainult alla 10 on jagatud kaheks.
 SUURUS = [("1", "Kuni 1 töötaja", 0, 1), ("2-9", "2–9 töötajat", 1, 10), ("10-49", "10–49 töötajat", 10, 50),
-          ("50-249", "50–249 töötajat", 50, 250), ("250", "250 või enam töötajat", 250, 10 ** 9)]
+          ("50-249", "50–249 töötajat", 50, 250), ("250", "250 ja rohkem töötajat", 250, 10 ** 9)]
 KAIVE = [("lt10k", "Alla 10 000 €", 0, 1e4), ("10-100k", "10 000 – 99 999 €", 1e4, 1e5),
          ("100k-1m", "100 000 – 999 999 €", 1e5, 1e6), ("1-5m", "1 – 4,9 mln €", 1e6, 5e6), ("5m", "Vähemalt 5 mln €", 5e6, 1e18)]
 KASUM = [("kahjum", "Kahjum", -1e18, 0), ("0-10k", "0 – 9 999 €", 0, 1e4), ("10-50k", "10 000 – 49 999 €", 1e4, 5e4),

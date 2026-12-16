@@ -685,3 +685,18 @@ def test_ettevotete_suurus_ja_uhe_inimese_firmad(ehitatud):
     assert "registrikood" not in json.dumps(D)
     js = (v / "v2.js").read_text(encoding="utf-8")
     assert "#ettevotja .ev-r" in js and "#suurus .es-r" in js
+
+
+def test_kuu_nimi_lauses_kaandub_ja_kui_lause_ees_on_koma(ehitatud):
+    """Keeletoimetus 16.12.2026: „Registreeritud töötuid oli oktoober 2026 37 567“ oli käändeviga (kuu nimi lauses
+    nimetavas) ja allikarida „uueneb kui EL muudab“ jättis kõrvallause koma ära. Sildis jääb „oktoober 2026“ õigeks."""
+    from komponendid import kuu_om, kuus
+    assert kuus("oktoober 2026") == "2026. aasta oktoobris" and kuus("2026-05") == "2026. aasta mais"
+    assert kuu_om("2026-11") == "2026. aasta novembri"
+    _, _, lehed = ehitatud
+    kuud = "jaanuar|veebruar|märts|aprill|mai|juuni|juuli|august|september|oktoober|november|detsember"
+    for nimi, html in lehed.items():
+        tekst = re.sub(r"<[^>]+>", "", html)
+        assert not re.search(rf"\b(?:oli|lõim on) (?:{kuud}) 20\d\d\b", tekst, re.I), nimi
+        assert not re.search(r"uueneb kui\b|uueneb ühekordne|Küsitlus oli (?:" + kuud + ")", tekst), nimi
+    assert re.search(r"\d{4}\. aasta \w+s oli registreeritud töötuid", re.sub(r"<[^>]+>", "", lehed["too.html"]))

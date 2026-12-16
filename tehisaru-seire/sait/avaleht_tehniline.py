@@ -88,7 +88,7 @@ def numbrid(A):
          a(rn["url"], "JetBrains Developer Ecosystem 2026")),
         ("Agendi alustatud PR-id", f"üle {pr(p1, 0)}%", "GitHubis, september 2026", f"märtsis {pr(p0, 0)}%",
          a(rp["url"], "GitHub Octoverse 2026")),
-        ("Claude Code tööl", f"{pr(cc1, 0)}%", "arendajatest, mai–juuli 2026", f"kevadel 2025 umbes {pr(cc0, 0)}%",
+        ("Claude Code tööl", f"{pr(cc1, 0)}%", "arendajatest, mai–juuli 2026", f"2025. aasta kevadel umbes {pr(cc0, 0)}%",
          a(rc["url"], "JetBrains")),
     ]
     return numbririda(rida)

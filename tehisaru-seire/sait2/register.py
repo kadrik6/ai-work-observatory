@@ -281,7 +281,7 @@ def koosta(A, tana=None):
 
     lisa(Nr("wef-ee-koolitus", "suund.html", "tooandjad", "Töötajad, kes vajavad tööandja hinnangul 2032. aastaks koolitust",
             f"{we['koolitust_vajab_pr']} / 100", "ootus aastaks 2032 (küsitlus 2026)",
-            f"neist {we['koolitus_100']['jaab_ilma']} jääb tõenäoliselt ilma", "küsitlus",
+            f"neist {we['koolitus_100']['jaab_ilma']} jääb tõenäoliselt koolituseta", "küsitlus",
             f"WEF, Future of Jobs Report 2027, lk {we['lk']}", W["pdf"], W["avaldatud"], "umbes iga kahe aasta järel",
             we["koolitust_vajab_pr"], WEF_MARGE, dict(W=W)))
 
@@ -316,7 +316,7 @@ def koosta(A, tana=None):
             str(h1["ai_andmed"]), f"{h1['aasta']} (seis {kp(A['hanked_leht']['seis']['kuupaev'])})",
             f"{pr(h1['ai_andmed_osakaal'])}% kõigist hangetest; {H[-2]['aasta']}: {H[-2]['ai_andmed']}", "loendus",
             "Riigihangete register (eForms), seire loendus", "https://riigihanked.riik.ee/", A["hanked_leht"]["seis"]["kuupaev"],
-            "käsitsi käivitatav", h1["ai_andmed"], "Hange loetakse tehisaru- või andmehankeks märksõnade järgi."))
+            "käsitsi", h1["ai_andmed"], "Hange loetakse tehisaru- või andmehankeks märksõnade järgi."))
 
     gk = A["avalik"]["genai-kesk"]
     lisa(Nr("avalik-genai", "reeglid.html", "riik", "Keskvalitsuse uuendajatest kasutas generatiivset tehisaru",

@@ -231,7 +231,7 @@ def minu_ala(A):
             f'<p>Milleks sinu ala ettevõtted tehisaru kasutavad, tuleb siia, kui Statistikaamet avaldab {y}. aasta otstarbe read. '
             f'Tehisaru toetuse {y}. aasta voor on jagatud (<a href="ettevotted.html">Kas ettevõtted kasutavad?</a>); uue vooru '
             f'tingimusi ei ole. {a(EESTIAI_KOKKUVOTE, "Eesti.ai kokkuvõtte")} järgi kaalutakse 2027. aastal lisaraha olemasolul uusi voore, '
-            f'võimalik et kitsama sihtrühma ja tööstuse fookusega.</p>')
+            f'võimalik, et kitsama sihtrühma ja tööstuse fookusega.</p>')
     return paneel("l-minu-ala", 12, f"Tehisaru kasutab {pr(lo[2], 0)}–{pr(hi[2], 0)}% ettevõtetest, olenevalt tegevusalast",
                   f"Eesti, {y}, vähemalt 10 hõivatuga ettevõtted",
                   sisu,
