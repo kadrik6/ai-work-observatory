@@ -1,25 +1,25 @@
 {
- "viimane_kontroll": "2026-12-15T18:05:00+02:00",
+ "viimane_kontroll": "2026-12-16T07:55:00+02:00",
  "allikad": [
   {
    "nimi": "ERR uudised (RSS)",
    "ok": true,
-   "markus": "15.12 õhtu: lisatud riigiasutuste kiirendatud üleminek kvantkindlatele algoritmidele (jätkulugu)"
+   "markus": "16.12 hommik: lisatud piiripunktide sulgemise koondamised ja Eleringi andmekeskuste jätkulugu"
   },
   {
    "nimi": "ERR News (RSS)",
    "ok": true,
-   "markus": "15.12 hommik: voog paistab vana, uut asjakohast pole"
+   "markus": "16.12 hommik: uut asjakohast pole"
   },
   {
    "nimi": "Uudisteotsing (Eesti)",
    "ok": true,
-   "markus": "15.12 õhtu: lisatud ETAG-i arutelu tehisarust ja eesti keelest; uut koondamist pole"
+   "markus": "16.12 hommik: lisatud Tiivase intervjuu (Delfi), Bogdanovi intervjuu (Postimees), OSKA analüütiku arvamus (Äritehnoloogia)"
   },
   {
    "nimi": "Uudisteotsing (maailm)",
    "ok": true,
-   "markus": "15.12 õhtu: lisatud Taiwani tööministeeriumi tehisaru juhend; Goldman ja Deloitte kordused"
+   "markus": "16.12 hommik: ILO 24% on 2025. aasta raporti kordus (AFP), Goldman kordus; uut pole"
   },
   {
    "nimi": "Challenger kuuaruanne",
@@ -29,22 +29,22 @@
   {
    "nimi": "Arenguseire Keskus (RSS)",
    "ok": true,
-   "markus": "15.12 hommik: uut pole"
+   "markus": "16.12 hommik: uut pole"
   },
   {
    "nimi": "Eesti.ai uudised",
    "ok": true,
-   "markus": "14.12 hommik: uut pole (viimane 11.12)"
+   "markus": "16.12 hommik: uusim 11.12 (juba olemas)"
   },
   {
    "nimi": "Statistikaamet uudised",
    "ok": true,
-   "markus": "14.12 hommik: T&A kulutused +10% (11.12), mitte tehisaru/andmete/töö teema"
+   "markus": "16.12 hommik: tehisaru või IKT kohta uut pole"
   },
   {
    "nimi": "Riigi otsingud (site: ja uudised)",
    "ok": true,
-   "markus": "15.12 õhtu: kvantkindla krüpteerimise jätkulugu (ERR); muud uut pole"
+   "markus": "16.12 hommik: uut riigi teadet pole; KONTROLL 5/7"
   },
   {
    "nimi": "OECD uudised (otsing)",

@@ -1,6 +1,42 @@
 {
  "kandidaadid": [
   {
+   "id": "uttv-44503",
+   "allikas": "uttv",
+   "pealkiri": "Delta Trends Day 2026",
+   "avaldatud": "2026-12-17",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44503",
+   "leitud": "2026-12-16",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "sKb41AM4Odk",
+   "allikas": "ilo",
+   "pealkiri": "Advancing the Organisation of Domestic, Care and Community Services Employers in Tanzania",
+   "avaldatud": "2026-12-15",
+   "url": "https://www.youtube.com/watch?v=sKb41AM4Odk",
+   "leitud": "2026-12-16",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "WBbUEhtpVt0",
+   "allikas": "ilo",
+   "pealkiri": "International Migrants Day 2026: Honouring the Contributions of Migrants and Respecting Their Rights",
+   "avaldatud": "2026-12-15",
+   "url": "https://www.youtube.com/watch?v=WBbUEhtpVt0",
+   "leitud": "2026-12-16",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44502",
+   "allikas": "uttv",
+   "pealkiri": "INAUGURATSIOONILOENG&nbsp;&bdquo;Revolutsioon tööstuses &ndash; aatom aatomi haaval. Kuidas elektrokeemia aitab kujundada kestlikku maailma&ldquo; Nadežda Kongi,&nbsp;Tartu Ülikooli elektrokatalüüsi professor",
+   "avaldatud": "2026-12-15",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44502",
+   "leitud": "2026-12-16",
+   "olek": "teemaväline"
+  },
+  {
    "id": "mrBcZcrDP6A",
    "allikas": "ilo",
    "pealkiri": "How can employment services better reach young people in Jordan?",
@@ -3981,46 +4017,6 @@
    "olek": "vana"
   },
   {
-   "id": "lex-fridman-charles-isbell",
-   "allikas": "lex-fridman",
-   "pealkiri": "#135 – Charles Isbell: Computing, Interactive AI, and Race in America",
-   "avaldatud": "2020-11-02",
-   "url": "https://lexfridman.com/charles-isbell/",
-   "tekst_url": "https://lexfridman.com/charles-isbell/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-eric-weinstein-3",
-   "allikas": "lex-fridman",
-   "pealkiri": "#134 – Eric Weinstein: On the Nature of Good and Evil, Genius and Madness",
-   "avaldatud": "2020-10-30",
-   "url": "https://lexfridman.com/eric-weinstein-3/",
-   "tekst_url": "https://lexfridman.com/eric-weinstein-3/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-manolis-kellis-3",
-   "allikas": "lex-fridman",
-   "pealkiri": "#133 – Manolis Kellis: Biology of Disease",
-   "avaldatud": "2020-10-25",
-   "url": "https://lexfridman.com/manolis-kellis-3/",
-   "tekst_url": "https://lexfridman.com/manolis-kellis-3/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-george-hotz-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#132 – George Hotz: Hacking the Simulation & Learning to Drive with Neural Nets",
-   "avaldatud": "2020-10-22",
-   "url": "https://lexfridman.com/george-hotz-2/",
-   "tekst_url": "https://lexfridman.com/george-hotz-2/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
    "id": "mindscape-ama-december-2026",
    "allikas": "mindscape",
    "pealkiri": "AMA | December 2026",
@@ -4994,10 +4990,10 @@
   "oecd-ai": "UCl4praikeBNNxiSVpAvxwkA",
   "ilo": "UCrlcu5KChYyHwXlIeD7oLUg",
   "stanford-hai": "UChugFTK0KyrES9terTid8vA",
-  "uttv": 44482,
+  "uttv": 44503,
   "tds": "UC9ptGynkOPe3vFRW6otoI3g"
  },
- "uuendatud": "2026-12-14",
+ "uuendatud": "2026-12-16",
  "vead": [],
  "nahtud_vanad": [
   "-1xJ1vQXH6M",

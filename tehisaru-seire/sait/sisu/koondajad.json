@@ -55,7 +55,7 @@
     ],
     "markus": "Kaotatud ametiliikide kõrgeim ILO 2025 tehisarule avatuse skoor (0–1).",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-15"
+    "arvutatud": "2026-12-16"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -63,8 +63,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-14) ja koondajad.json otsib",
-    "arvutatud": "2026-12-15"
+    "allikas": "ai_tookuulutused.json (2026-12-15) ja koondajad.json otsib",
+    "arvutatud": "2026-12-16"
    }
   },
   "Coolbet (VG Estonia)": {
@@ -92,7 +92,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-15"
+    "arvutatud": "2026-12-16"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -100,8 +100,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-14) ja koondajad.json otsib",
-    "arvutatud": "2026-12-15"
+    "allikas": "ai_tookuulutused.json (2026-12-15) ja koondajad.json otsib",
+    "arvutatud": "2026-12-16"
    }
   },
   "Swedbank": {
@@ -152,7 +152,7 @@
     ],
     "markus": "Kaotatud ametiliikide kõrgeim ILO 2025 tehisarule avatuse skoor (0–1).",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-15"
+    "arvutatud": "2026-12-16"
    },
    "koondab_ja_palkab": {
     "signaal": true,
@@ -160,8 +160,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 3,
     "tekst": "Koondab tehisarule avatud ameteid ja otsib samal ajal 3 IT- või analüütikatöötajat (oma tööpakkumiste leht).",
-    "allikas": "ai_tookuulutused.json (2026-12-14) ja koondajad.json otsib",
-    "arvutatud": "2026-12-15"
+    "allikas": "ai_tookuulutused.json (2026-12-15) ja koondajad.json otsib",
+    "arvutatud": "2026-12-16"
    }
   },
   "Telia Eesti": {
@@ -189,7 +189,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-15"
+    "arvutatud": "2026-12-16"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -197,8 +197,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-14) ja koondajad.json otsib",
-    "arvutatud": "2026-12-15"
+    "allikas": "ai_tookuulutused.json (2026-12-15) ja koondajad.json otsib",
+    "arvutatud": "2026-12-16"
    },
    "juhtumid": {
     "telia-2026-01": {
@@ -227,7 +227,7 @@
         "tase": "madal"
        }
       ],
-      "arvutatud": "2026-12-15"
+      "arvutatud": "2026-12-16"
      }
     },
     "telia-2026-10": {
@@ -243,7 +243,7 @@
       "tase": "teadmata",
       "skoor_max": null,
       "liigid": [],
-      "arvutatud": "2026-12-15"
+      "arvutatud": "2026-12-16"
      }
     }
    },
@@ -292,7 +292,7 @@
     ],
     "markus": "Kaotatud ametiliikide kõrgeim ILO 2025 tehisarule avatuse skoor (0–1).",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-15"
+    "arvutatud": "2026-12-16"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -300,8 +300,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-14) ja koondajad.json otsib",
-    "arvutatud": "2026-12-15"
+    "allikas": "ai_tookuulutused.json (2026-12-15) ja koondajad.json otsib",
+    "arvutatud": "2026-12-16"
    }
   },
   "RMK": {
@@ -352,7 +352,7 @@
     ],
     "markus": "Kaotatud ametiliikide kõrgeim ILO 2025 tehisarule avatuse skoor (0–1).",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-15"
+    "arvutatud": "2026-12-16"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -360,8 +360,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 2,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-14) ja koondajad.json otsib",
-    "arvutatud": "2026-12-15"
+    "allikas": "ai_tookuulutused.json (2026-12-15) ja koondajad.json otsib",
+    "arvutatud": "2026-12-16"
    }
   },
   "Guestjoy OÜ (SiteMinder)": {
@@ -389,7 +389,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-15"
+    "arvutatud": "2026-12-16"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -397,8 +397,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-14) ja koondajad.json otsib",
-    "arvutatud": "2026-12-15"
+    "allikas": "ai_tookuulutused.json (2026-12-15) ja koondajad.json otsib",
+    "arvutatud": "2026-12-16"
    }
   },
   "Limestone Factories of Estonia": {
@@ -426,7 +426,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-15"
+    "arvutatud": "2026-12-16"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -434,8 +434,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-14) ja koondajad.json otsib",
-    "arvutatud": "2026-12-15"
+    "allikas": "ai_tookuulutused.json (2026-12-15) ja koondajad.json otsib",
+    "arvutatud": "2026-12-16"
    }
   },
   "Finesta Baltic": {
@@ -463,7 +463,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-15"
+    "arvutatud": "2026-12-16"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -471,8 +471,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-14) ja koondajad.json otsib",
-    "arvutatud": "2026-12-15"
+    "allikas": "ai_tookuulutused.json (2026-12-15) ja koondajad.json otsib",
+    "arvutatud": "2026-12-16"
    }
   },
   "Barona Eesti": {
@@ -517,7 +517,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-15"
+    "arvutatud": "2026-12-16"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -525,8 +525,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-14) ja koondajad.json otsib",
-    "arvutatud": "2026-12-15"
+    "allikas": "ai_tookuulutused.json (2026-12-15) ja koondajad.json otsib",
+    "arvutatud": "2026-12-16"
    }
   },
   "Makron": {
@@ -554,7 +554,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-15"
+    "arvutatud": "2026-12-16"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -562,8 +562,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-14) ja koondajad.json otsib",
-    "arvutatud": "2026-12-15"
+    "allikas": "ai_tookuulutused.json (2026-12-15) ja koondajad.json otsib",
+    "arvutatud": "2026-12-16"
    }
   },
   "Registrite ja Infosüsteemide Keskus (RIK)": {
@@ -603,7 +603,7 @@
     ],
     "markus": "Kaotatud ametiliikide kõrgeim ILO 2025 tehisarule avatuse skoor (0–1).",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-15"
+    "arvutatud": "2026-12-16"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -611,8 +611,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-14) ja koondajad.json otsib",
-    "arvutatud": "2026-12-15"
+    "allikas": "ai_tookuulutused.json (2026-12-15) ja koondajad.json otsib",
+    "arvutatud": "2026-12-16"
    }
   },
   "Eesti Töötukassa": {
@@ -640,7 +640,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-15"
+    "arvutatud": "2026-12-16"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -648,8 +648,45 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-14) ja koondajad.json otsib",
-    "arvutatud": "2026-12-15"
+    "allikas": "ai_tookuulutused.json (2026-12-15) ja koondajad.json otsib",
+    "arvutatud": "2026-12-16"
+   }
+  },
+  "Maksu- ja Tolliamet": {
+   "sektor": "avalik sektor: maksu- ja tollihaldus",
+   "firma_liik": "valitsusasutus (Rahandusministeeriumi haldusala)",
+   "omand": "riik",
+   "kaotatud": [
+    "muu"
+   ],
+   "kaotatud_tekst": "Narva, Koidula ja Luhamaa piiripunktide tolliametnike ametikohad (103 ametnikku, neist 61 Kagu-Eestis); rotatsioonikohti on umbes 80%-le, ülejäänuid ootab koondamine.",
+   "kaotatud_allikas": "https://www.err.ee/1610225518/piiripunktide-sulgemise-jarel-ootab-paljusid-ametnikke-koondamine",
+   "koondab_ee": {
+    "arv": null,
+    "tekst": "Piiripunktide sulgemine puudutab MTA-s 103 ametnikku; umbes 80% saab rotatsioonikoha, koondatavate täpset arvu amet ei öelnud (ERR 15.12.2026). Samas loos koondab PTA 5 töötajat."
+   },
+   "otsib": {
+    "kontrollitud": "2026-12-16",
+    "ametid": [],
+    "tekst": "Kontroll ebaõnnestus: MTA karjäärileht blokeeris automaatse lugemise.",
+    "url": "https://www.emta.ee/meist/karjaar/tule-toole-maksu-ja-tolliametisse"
+   },
+   "avatus": {
+    "tase": "teadmata",
+    "skoor_max": null,
+    "liigid": [],
+    "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
+    "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
+    "arvutatud": "2026-12-16"
+   },
+   "koondab_ja_palkab": {
+    "signaal": false,
+    "ai_ja_andmekuulutusi_cv": 0,
+    "naited": [],
+    "otsib_it_voi_analuutikat": 0,
+    "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
+    "allikas": "ai_tookuulutused.json (2026-12-15) ja koondajad.json otsib",
+    "arvutatud": "2026-12-16"
    }
   }
  }
