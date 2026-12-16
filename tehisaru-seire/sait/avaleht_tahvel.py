@@ -256,7 +256,7 @@ def _eesti_pealkiri(r):
 
 
 def tulevad_tahtajad(A, tana):
-    """ELi tehisaru määruse tähtajad (otsused) ja Eesti tehisaru tähtajad (uudised, teema riik), tänasest edasi.
+    """ELi tehisintellekti määruse tähtajad (otsused) ja Eesti tehisaru tähtajad (uudised, teema riik), tänasest edasi.
     Neljas väli ütleb, keda tähtaeg puudutab (Kadri 28.11.2026: lugeja peab aru saama, mida infoga peale hakata).
     Viies väli on kuupäev nii täpselt, kui allikas annab: kuu täpsusega tähtaeg kuvatakse kuuna, mitte kuu 1. päevana.
     Uudistest tulevad ainult Eesti asutuste tehisaru tähtajad: ELi reeglid on otsuste failis ja uudis, mis neid kordab,

@@ -70,7 +70,7 @@ def koik_sundmused(A, tana):
     for o in A.get("otsused", []):
         p, umbes = _paev(o["kuupaev"])
         S.append({"p": p, "umbes": umbes, "liik": "reg", "seos": "reg", "tekst": o["nimi"], "silt": LYHI.get(o["id"], ""),
-                  "lisa": "ELi tehisaru määrus" + (f'; puudutab: {o["kelle_jaoks"]}' if o.get("kelle_jaoks") else "")})
+                  "lisa": "ELi tehisintellekti määrus" + (f'; puudutab: {o["kelle_jaoks"]}' if o.get("kelle_jaoks") else "")})
     for iso, nimi, kelle, kd, _ in tulevad_tahtajad(A, tana):
         if kelle == "ee":
             p, umbes = _paev(iso)

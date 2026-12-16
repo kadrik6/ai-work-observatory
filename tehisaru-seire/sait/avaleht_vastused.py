@@ -145,7 +145,7 @@ def viimati_loend(read):
 # ---------------------------------------------------------------- 5. Kuidas siia jõudsime
 
 MINEVIK = {  # otsuste faili nimed on tuleviku vormis („jõustub“); möödunud tähtaeg saab mineviku lause
-    "ai-maarus-joustub": "ELi tehisaru määrus jõustus",
+    "ai-maarus-joustub": "ELi tehisintellekti määrus jõustus",
     "ai-keelud-kirjaoskus": "Keelatud kasutusviisid ja tehisaru kirjaoskuse kohustus hakkasid kehtima",
     "ai-uldmudelid": "Hakkasid kehtima üldotstarbeliste mudelite (näiteks ChatGPT aluseks olevate) reeglid",
     "ai-omnibus": "Määruse lihtsustus (omnibuss) jõustus",
@@ -186,13 +186,13 @@ def ajalugu(A, tana):
     for o in A["otsused"]:
         if len(o["kuupaev"]) == 10 and o["kuupaev"] <= tana.isoformat() and int(o["kuupaev"][:4]) >= ALGUS:
             lause = MINEVIK.get(o["id"], f'Kehtima hakkas: {o["nimi"][0].lower()}{o["nimi"][1:]}')
-            lisa(int(o["kuupaev"][:4]), f'{kp(o["kuupaev"])} {e(lause)}', "ELi tehisaru määrus", o["kuupaev"])
+            lisa(int(o["kuupaev"][:4]), f'{kp(o["kuupaev"])} {e(lause)}', "ELi tehisintellekti määrus", o["kuupaev"])
     read = "".join(
         f'<li><b class="aj-a">{a_}</b><ul>' + "".join(f'<li>{t}<small>{e(s)}</small></li>' for _, t, s in sorted(P[a_])) + "</ul></li>"
         for a_ in sorted(P, reverse=True))
     esimene, viimane = eb_eu[0], eb_eu[-1]
     h2 = (f'<span class="kys">Kuidas siia jõudsime?</span> <b>Ettevõtete tehisaru kasutus kasvas {pr(esimene["vaartus"])}%-lt ({esimene["aasta"]}) '
-          f'{pr(viimane["vaartus"])}%-le ({viimane["aasta"]})</b> ¦ ELi tehisaru määrus jõustus 2024. aastal ja selle reeglid hakkavad kehtima osade kaupa kuni 2028. aastani')
+          f'{pr(viimane["vaartus"])}%-le ({viimane["aasta"]})</b> ¦ ELi tehisintellekti määrus jõustus 2024. aastal ja selle reeglid hakkavad kehtima osade kaupa kuni 2028. aastani')
     return h2, f'<ol class="aj-l">{read}</ol>'
 
 
@@ -202,5 +202,5 @@ def ajaloo_jaotis(A, tana, vaated):
 <section class="pn sp12" id="ajalugu" aria-labelledby="h-ajalugu">
   <div class="pn-h"><h2 id="h-ajalugu">{h2}</h2></div>
   {loend}
-  <p class="allikas">Numbrid on Eurostati ja Statistikaameti tabelitest, tähtajad ELi tehisaru määrusest. Uuem aasta on üleval. Eurostati ja Statistikaameti numbreid ei panda ühele teljele, kui need pole võrreldavad. {link(vaated, "kuidas", "Kuidas numbreid lugeda")} · {link(vaated, "reeglid", "Reeglid ja otsused")}</p>
+  <p class="allikas">Numbrid on Eurostati ja Statistikaameti tabelitest, tähtajad ELi tehisintellekti määrusest. Uuem aasta on üleval. Eurostati ja Statistikaameti numbreid ei panda ühele teljele, kui need pole võrreldavad. {link(vaated, "kuidas", "Kuidas numbreid lugeda")} · {link(vaated, "reeglid", "Reeglid ja otsused")}</p>
 </section>"""

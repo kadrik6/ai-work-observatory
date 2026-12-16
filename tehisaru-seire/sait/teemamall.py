@@ -79,7 +79,7 @@ def viidete_plokk(A, vaated, tid, teema_jargi, reegli_ids, tana=None):
             kuup = o["kuupaev"] + ("-01" if o.get("tapsus") == "kuu" else "")
             millal = kp(o["kuupaev"]) if len(o["kuupaev"]) == 10 else e(o["kuupaev"])
             osad.append(f'<b>{e(o["nimi"])}</b> ({"kehtib alates" if kuup < tana else "hakkab kehtima"} {millal})')
-        read.append(("Reeglid", f"Seda teemat puudutab ELi tehisaru määrusest: {'; '.join(osad)}. "
+        read.append(("Reeglid", f"Seda teemat puudutab ELi tehisintellekti määrusest: {'; '.join(osad)}. "
                      + link(vaated, "reeglid", "Mida reegel tähendab ja kõik tähtajad", "tahtajad")))
     if not read:
         return ""

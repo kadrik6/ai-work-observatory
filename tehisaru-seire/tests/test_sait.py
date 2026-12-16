@@ -451,7 +451,7 @@ def test_avaleht_viis_vastust(A, sait):
     aj = _jaotis(h, "ajalugu")
     aastad = [int(x) for x in re.findall(r'<b class="aj-a">(\d{4})</b>', aj)]
     assert aastad == sorted(aastad, reverse=True) and aastad[-1] >= av.ALGUS
-    assert "Eurostati numbritega seda otse ei võrrelda" in aj and "ELi tehisaru määrus jõustus" in aj
+    assert "Eurostati numbritega seda otse ei võrrelda" in aj and "ELi tehisintellekti määrus jõustus" in aj
     assert "jõustub" not in aj.split('class="aj-l"')[1]  # möödunud tähtaeg on minevikus
 
 

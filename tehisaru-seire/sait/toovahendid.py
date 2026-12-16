@@ -314,7 +314,7 @@ def ajastud(U):
   </header>
   <ol class="ajastud">
     {veerg("2018–2022", "Ühine redaktor", "Arendajad koonduvad ühte tasuta redaktorisse. Tehisaru on koodi kirjutamisel alles katsetus.",
-           [(f"{pr(vs18, 0)}% → {pr(vs22, 0)}%", "kasutas VS Code'i (Stack Overflow)")])}
+           [(f"{pr(vs18, 0)}% → {pr(vs22, 0)}%", "kasutas VS Code'i, 2018 → 2022 (Stack Overflow)")])}
     {veerg("2023–2024", "Vestlusaken ja automaatne lõpetamine", "Arendaja küsib vestlusaknas ja tehisaru pakub koodireale jätku. Koodi kirjutab arendaja ise.",
            [(f"{pr(ai23, 0)}%", "kasutas tehisaru arendustöös, 2023"), (f"{pr(gpt23, 0)}%", "tehisaruga otsijatest kasutas ChatGPT-d"),
             (f"{pr(cp23, 0)}%", "tehisaru arendustööriistade kasutajatest kasutas Copilotit")])}

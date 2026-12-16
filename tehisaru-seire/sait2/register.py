@@ -306,7 +306,7 @@ def koosta(A, tana=None):
     if not ees:
         raise AndmeViga("Register: otsuste failis pole ühtegi tulevast tähtaega")
     o = ees[0]
-    lisa(Nr("jargmine-tahtaeg", "reeglid.html", "maarus", "ELi tehisaru määruse järgmine tähtaeg",
+    lisa(Nr("jargmine-tahtaeg", "reeglid.html", "maarus", "ELi tehisintellekti määruse järgmine tähtaeg",
             kp(o["kuupaev"]), o["nimi"], "", "tähtaeg", o["allikas"].split(",")[0], o["url"], tana.isoformat(),
             "kui EL muudab", 0, "", dict(o=o)))
 

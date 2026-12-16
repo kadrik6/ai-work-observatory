@@ -475,7 +475,8 @@
   // klõps valib tegevusala või suuruse, teine klõps tühistab. Vastus on pealkirjas, esiletõst joonisel.
   var D = JSON.parse(a.textContent), ala = '', suur = '';
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var nf0 = function (x) { return x.toFixed(0); };
+  // üks komakoht nagu Statistikaameti tabelis ja kasutuse lehel (keeletoimetus 16.12.2026: 34% ja 34,1% sama numbri kohta)
+  var nf0 = function (x) { return x.toFixed(1).replace('.', ','); };
   var h2 = document.querySelector('#ettevotja > h2'), h2algne = h2 ? h2.innerHTML : '', h2q = h2 ? h2.querySelector('.q') : null;
   var nupud = document.querySelectorAll('#ettevotja .ev-r');
   function naita() {

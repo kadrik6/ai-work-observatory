@@ -183,7 +183,7 @@ def osad(T):
     v3 = _vordlus(f'<p class="ps">Palgatöötajad, kelle teine töö on ettevõtja, % hõivatutest: ELis {pr(D["el_osa"][t1])}% ({t1}), '
                   f'{a0}. aastal {pr(D["el_osa"][a0])}%.</p>' + joon([("Eesti", D["ee_osa"], True), ("EL", D["el_osa"], False)])) if a0 in D["el_osa"] else ""
 
-    tv1 = (f'Kuni 9 töötajaga ettevõtetes töötab {pr(osa("EE", s1))}% hõivatutest ({s1}); hõive kasv {s0}–{s1} tuli peaaegu täielikult '
+    tv1 = (f'Kuni 9 hõivatuga ettevõtetes töötab {pr(osa("EE", s1))}% hõivatutest ({s1}); hõive kasv {s0}–{s1} tuli peaaegu täielikult '
            f'neist ({_arvt(D["d_mikro"])} inimest {_arvt(D["d_koik"])}-st)')
     tv3 = f'Palgatöö kõrvalt on ettevõtja {_arvt(tv["EE_sal_self"] * 1000)} inimest ehk {pr(D["ee_osa"][t1])}% hõivatutest ({t1}); {a0}. aastal {_arvt(te[a0]["EE_sal_self"] * 1000)}'
     konto = (f'Lisaks kasutas ettevõtluskontot {ETTEVOTLUSKONTO["seis"]} seisuga {_arvt(ETTEVOTLUSKONTO["arv"])} inimest, neist {ETTEVOTLUSKONTO["noori"]} '

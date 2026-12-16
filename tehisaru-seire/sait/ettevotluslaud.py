@@ -36,7 +36,7 @@ _arvt = ev._arvt
 SIGNAALID = (
     # Töötukassa enda lehte siin ei lingita: toetuste tegevuslingid on ainult „Kus on võimalus?“ lehtedel (test_voimalus)
     ("2026-04-01", "Töötukassa ettevõtluse alustamise toetus (kuni 6000 eurot) lõppes; valitsuse teate järgi kasutas seda 0,4% töötutest. "
-                   "Alustajaid toetab edaspidi Ettevõtluse ja Innovatsiooni Sihtasutus.", "Lõunaeestlane, 15.1.2026",
+                   "Alustajaid toetab edaspidi Ettevõtluse ja Innovatsiooni Sihtasutus.", "Lõunaeestlane, 15.01.2026",
      "https://lounaeestlane.ee/aprillis-lopetab-tootukassa-ettevotlustoe-dubleerimise"),
     ("2025-11-06", f"Ettevõtluskontot kasutas {ev.ETTEVOTLUSKONTO['seis']} seisuga {_arvt(ev.ETTEVOTLUSKONTO['arv'])} inimest, neist "
                    f"{ev.ETTEVOTLUSKONTO['noori']} olid 21–30-aastased.", "Maksu- ja Tolliamet", ev.ETTEVOTLUSKONTO["url"]),
@@ -228,7 +228,7 @@ def minu_ala(A):
             f'<details><summary>Kõik tegevusalad ja suurusklassid</summary><div class="tbl"><table><thead><tr><th>Tegevusala</th>'
             f'<th class="v">Kasutas, %</th></tr></thead><tbody>{read}</tbody></table></div>'
             f'<div class="tbl"><table><thead><tr><th>Suurus</th><th class="v">Kasutas, %</th></tr></thead><tbody>{sread}</tbody></table></div></details>'
-            f'<p>Milleks sinu ala ettevõtted tehisaru kasutavad, tuleb siia, kui Statistikaamet avaldab {y}. aasta otstarbe read. '
+            f'<p>Milleks sinu ala ettevõtted tehisaru kasutavad, tuleb siia, kui Statistikaamet avaldab {y}. aasta andmed selle kohta. '
             f'Tehisaru toetuse {y}. aasta voor on jagatud (<a href="ettevotted.html">Kas ettevõtted kasutavad?</a>); uue vooru '
             f'tingimusi ei ole. {a(EESTIAI_KOKKUVOTE, "Eesti.ai kokkuvõtte")} järgi kaalutakse 2027. aastal lisaraha olemasolul uusi voore, '
             f'võimalik, et kitsama sihtrühma ja tööstuse fookusega.</p>')
@@ -238,7 +238,7 @@ def minu_ala(A):
                   vastus=f"Vali oma tegevusala ja ettevõtte suurus. Kõigist vähemalt 10 hõivatuga ettevõtetest kasutas tehisaru {pr(kokku)}%; "
                          f"kõige vähem alal „{e(lo[1])}“ ({pr(lo[2])}%), kõige rohkem alal „{e(hi[1])}“ ({pr(hi[2])}%).",
                   allikas=f"Allikas: {a(SA.format('IT1490'), 'Statistikaamet, IT1490')} (EMTAK 2025), avaldatud "
-                          f"{kp(R.kuup['IT1490'])}. Küsitlus loeb igasuguse kasutuse; alla 10 hõivatuga ettevõtteid küsitluses ei ole. "
+                          f"{kp(R.kuup['IT1490'])}. Küsitluses loetakse kasutajaks iga ettevõte, kes tehisaru kuidagi kasutas; alla 10 hõivatuga ettevõtteid küsitluses ei ole. "
                           f"Tegevusala ja suuruse koosmõju ei näidata, sest valim läheb liiga väikeseks. {y}. aasta numbrit ei võrrelda "
                           f"varasemate aastatega, sest tegevusalade liigitus muutus.")
 

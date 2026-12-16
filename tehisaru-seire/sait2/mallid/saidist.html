@@ -6,7 +6,7 @@
 
 {%- set sisu -%}
 <div class="kaks"><ul class="loend">
-{%- for k in kysimused %}<li><a href="{{ k.fail }}"><b>{{ k.tais }}</b></a><small>{{ k.nimi }}</small></li>{% endfor -%}
+{%- for k in kysimused %}<li><a href="{{ k.fail }}"><b>{{ k.tais }}</b></a></li>{% endfor -%}
 </ul><ul class="loend">
 {%- for a in abi %}<li><a href="{{ a.fail }}"><b>{{ a.nimi }}</b></a><small>{{ a.selgitus }}</small></li>{% endfor -%}
 </ul></div>

@@ -310,6 +310,8 @@ def allikarida(osad):
     for tekst, url, lisa in osad:
         if not url:
             raise AndmeViga(f"Allikal „{tekst}“ puudub link")
+        # sulud sulgudes ei ole loetavad: „(1. peatükk, joonis 1.5 (lk 22))“ → „(1. peatükk, joonis 1.5, lk 22)“
+        lisa = re.sub(r" \(([^()]*)\)", r", \1", lisa) if lisa else lisa
         jupid.append(f'<a href="{e(url)}">{e(tekst)}</a>' + (f" ({e(lisa)})" if lisa else ""))
     return '<p class="allikas">Allikas: ' + "; ".join(jupid) + ".</p>"
 

@@ -570,7 +570,7 @@ def test_kest_ja_saidist_tulevad_mallist(ehitatud):
     assert "Ava uus teema (issue)" in leht and leht.count("<h1>") == 1
     # escape: & andmetes läheb lehele kujul &amp; (mallis pole käsitsi escape'i vaja)
     proov = mall.renderda("saidist.html", pea=lambda *a, **k: "", jaotis=lambda i, k, v, s, **kw: s, h1="", repo="",
-                          issues="", kysimused=[{"fail": "x.html", "nimi": "<i>", "tais": "A & B"}], abi=[], liigid="",
+                          issues="", kysimused=[{"fail": "x.html", "nimi": "x", "tais": "A & B <i>"}], abi=[], liigid="",
                           asutused=[])
     assert "A &amp; B" in proov and "&lt;i&gt;" in proov
 
