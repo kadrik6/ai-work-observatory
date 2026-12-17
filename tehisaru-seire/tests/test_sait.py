@@ -1497,7 +1497,7 @@ def test_a1_kujundus_kogu_saidil(A, sait):
     # ring 10 (Kadri 2.12.2026, „A: töö tehnika ette“): pealkiri on Eesti IT-kuulutustest; jagaja on loetava tekstiga kuulutuste tööandjad
     import avaleht_tehniline as atn
     n, N, _ = atn.kuulutused(A)["osa"]
-    assert re.fullmatch(rf"<b>{n} Eesti IT-tööandjat {N}\u2011st</b> mainib kuulutustes agente või muid tehisaru vahendeid", h1), h1
+    assert re.fullmatch(rf"<b>{n} Eesti IT-tööandjat {N}\u2011st</b> mainib kuulutustes tehisaru vahendeid, ka agente", h1), h1
     # ring 11: allikarida on pealkirja all (.hero-a), lead on saidi tutvustus
     allikas = tekst(re.search(r'<p class="hero-a">(.*?)</p>', sait["index.html"], re.S).group(1))
     assert "CV.ee Infotehnoloogia kuulutused" in allikas and "LinkedIn ei ole sees" in allikas, allikas

@@ -66,7 +66,7 @@ def h1(A):
         raise AndmeViga("Avaleht: ai-tookuulutused.json ei sisalda IT-kuulutuste loendit; käivita tooelu-seire koguja")
     n, N, loetav = T["osa"]
     # „34‑st“: sidekriips ei murra rida (telefonis jäi „st“ eraldi reale)
-    return (f"**{n} Eesti IT-tööandjat {N}\u2011st** mainib kuulutustes agente või muid tehisaru vahendeid ¦ "
+    return (f"**{n} Eesti IT-tööandjat {N}\u2011st** mainib kuulutustes tehisaru vahendeid, ka agente ¦ "
             f"CV.ee Infotehnoloogia kuulutused{', mille teksti saab lugeda' if loetav else ''}, {kp(T['kuupaev'])}. "
             "Teised portaalid ja LinkedIn ei ole sees.")
 

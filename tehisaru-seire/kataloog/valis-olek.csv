@@ -18,7 +18,7 @@ tk-icte,viga,4,2025,2026-11-24,https://pxdata.stat.fi/PxWeb/api/v1/en/StatFin/ic
 tk-sutivi,ok,1,2025,2026-12-16,
 cbs-ict,ok,6,2026,2026-12-16,
 statcan-csbc,ok,3,2026,2026-12-16,
-ons-bics,viga,4,2026,2026-12-10,https://www.ons.gov.uk/file?uri=/economy/economicoutputandproductivity/output/datasets/businessinsightsandimpactontheukeconomy/bicswave165/bicswave1652final.xlsx: curl: (22) The requested URL returned error: 429
+ons-bics,ok,4,2026,2026-12-16,
 eurostat-rd-e-gerdtot,ok,88,2025,2026-12-16,
 uis-gerd,ok,70,2024,2026-12-16,
 uis-gerd-muud,ok,61,2025,2026-12-16,
