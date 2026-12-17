@@ -1,6 +1,60 @@
 {
  "kandidaadid": [
   {
+   "id": "0gCsCjr086s",
+   "allikas": "ilo",
+   "pealkiri": "A safer ride: A bus driver's journey to formal employment in Georgia",
+   "avaldatud": "2026-12-17",
+   "url": "https://www.youtube.com/watch?v=0gCsCjr086s",
+   "leitud": "2026-12-17",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "BJsj4JON_RM",
+   "allikas": "ilo",
+   "pealkiri": "Robert McCorquodale (UN Working Group on Business & Human Rights) at 12th ILO GBDN global conference",
+   "avaldatud": "2026-12-17",
+   "url": "https://www.youtube.com/watch?v=BJsj4JON_RM",
+   "leitud": "2026-12-17",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "ggkUtqwwxao",
+   "allikas": "ilo",
+   "pealkiri": "Towards a more inclusive and socially protected Timor-Leste",
+   "avaldatud": "2026-12-17",
+   "url": "https://www.youtube.com/watch?v=ggkUtqwwxao",
+   "leitud": "2026-12-17",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "S0Wr31DbgIA",
+   "allikas": "ilo",
+   "pealkiri": "A more secure future for informal workers in Timor-Leste",
+   "avaldatud": "2026-12-17",
+   "url": "https://www.youtube.com/watch?v=S0Wr31DbgIA",
+   "leitud": "2026-12-17",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "f-K5Vq2-uzE",
+   "allikas": "ilo",
+   "pealkiri": "Promoting women’s empowerment, social protection and decent work in Timor-Leste",
+   "avaldatud": "2026-12-17",
+   "url": "https://www.youtube.com/watch?v=f-K5Vq2-uzE",
+   "leitud": "2026-12-17",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "IcRf5HiSK3w",
+   "allikas": "oecd",
+   "pealkiri": "Ukraine becomes 47th Party to the Anti-Bribery Convention",
+   "avaldatud": "2026-12-16",
+   "url": "https://www.youtube.com/watch?v=IcRf5HiSK3w",
+   "leitud": "2026-12-17",
+   "olek": "teemaväline"
+  },
+  {
    "id": "uttv-44503",
    "allikas": "uttv",
    "pealkiri": "Delta Trends Day 2026",
@@ -3955,66 +4009,6 @@
    "olek": "vana"
   },
   {
-   "id": "lex-fridman-john-clarke",
-   "allikas": "lex-fridman",
-   "pealkiri": "#143 – John Clarke: The Art of Fighting and the Pursuit of Excellence",
-   "avaldatud": "2020-12-06",
-   "url": "https://lexfridman.com/john-clarke/",
-   "tekst_url": "https://lexfridman.com/john-clarke/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-manolis-kellis-4",
-   "allikas": "lex-fridman",
-   "pealkiri": "#142 – Manolis Kellis: Meaning of Life, the Universe, and Everything",
-   "avaldatud": "2020-11-30",
-   "url": "https://lexfridman.com/manolis-kellis-4/",
-   "tekst_url": "https://lexfridman.com/manolis-kellis-4/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-erik-brynjolfsson",
-   "allikas": "lex-fridman",
-   "pealkiri": "#141 – Erik Brynjolfsson: Economics of AI, Social Networks, and Technology",
-   "avaldatud": "2020-11-25",
-   "url": "https://lexfridman.com/erik-brynjolfsson/",
-   "tekst_url": "https://lexfridman.com/erik-brynjolfsson/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-lisa-feldman-barrett-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#140 – Lisa Feldman Barrett: Love, Evolution, and the Human Brain",
-   "avaldatud": "2020-11-20",
-   "url": "https://lexfridman.com/lisa-feldman-barrett-2/",
-   "tekst_url": "https://lexfridman.com/lisa-feldman-barrett-2/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-andrew-huberman",
-   "allikas": "lex-fridman",
-   "pealkiri": "#139 – Andrew Huberman: Neuroscience of Optimal Performance",
-   "avaldatud": "2020-11-16",
-   "url": "https://lexfridman.com/andrew-huberman/",
-   "tekst_url": "https://lexfridman.com/andrew-huberman/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-yaron-brook",
-   "allikas": "lex-fridman",
-   "pealkiri": "#138 – Yaron Brook: Ayn Rand and the Philosophy of Objectivism",
-   "avaldatud": "2020-11-13",
-   "url": "https://lexfridman.com/yaron-brook/",
-   "tekst_url": "https://lexfridman.com/yaron-brook/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
    "id": "mindscape-ama-december-2026",
    "allikas": "mindscape",
    "pealkiri": "AMA | December 2026",
@@ -4991,7 +4985,7 @@
   "uttv": 44503,
   "tds": "UC9ptGynkOPe3vFRW6otoI3g"
  },
- "uuendatud": "2026-12-16",
+ "uuendatud": "2026-12-17",
  "vead": [],
  "nahtud_vanad": [
   "-1xJ1vQXH6M",
