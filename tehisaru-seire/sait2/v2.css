@@ -425,7 +425,26 @@ details.avaleht-uus[open] > summary { margin-bottom: 8px; }
 .ev-v { text-align: right; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--ink-2); }
 .ev-r[aria-pressed="true"] .ev-rada i { background: var(--signal); }
 .ev-r[aria-pressed="true"] .ev-s, .ev-r[aria-pressed="true"] .ev-v { font-weight: 600; color: var(--ink); }
+/* Ettevõtete suurus (15.12.2026): sama rida mis tegevusaladel, ühe inimese firmade arv vajab laiemat numbriveergu */
+.es-r { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 64px; column-gap: 12px; align-items: center; min-height: 30px;
+  width: 100%; padding: 2px 4px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: 4px; }
+.es-r:hover { background: var(--page); }
+.es-r2, .es-pais { grid-template-columns: 12rem minmax(0, 1fr) 44px minmax(0, 1fr) 44px; }
+.es-pais { display: grid; column-gap: 12px; padding: 0 4px; font-size: 13px; color: var(--ink-3); }
+.es-pais span:nth-child(2) { grid-column: 2 / 4; } .es-pais span:nth-child(3) { grid-column: 4 / 6; }
+.es-k i, .es-m.k { background: var(--ink-3); }
+.es-m { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: var(--line-2); vertical-align: -1px; }
+.es-r[aria-pressed="true"] .ev-rada i { background: var(--signal); }
+.es-r[aria-pressed="true"] .es-k i { background: var(--ink); }
+.es-r[aria-pressed="true"] .ev-s, .es-r[aria-pressed="true"] .ev-v { font-weight: 600; color: var(--ink); }
 @media (max-width: 40rem) {
   .ev-r { grid-template-columns: minmax(0, 1fr) 40px; row-gap: 2px; min-height: 44px; }
   .ev-rada { grid-column: 1 / -1; grid-row: 2; }
+  .es-r { grid-template-columns: minmax(0, 1fr) 64px; row-gap: 2px; min-height: 44px; }
+  .es-r2 { grid-template-columns: minmax(0, 1fr) 44px; }
+  .es-r2 .ev-s { grid-column: 1 / -1; }
+  .es-r2 .ev-rada { grid-column: 1; grid-row: 2; } .es-r2 .ev-rada + .ev-v { grid-column: 2; grid-row: 2; }
+  .es-r2 .es-k { grid-row: 3; } .es-r2 .es-k + .ev-v { grid-row: 3; }
+  .es-pais { grid-template-columns: auto auto; justify-content: start; column-gap: 16px; }
+  .es-pais span:first-child { display: none; } .es-pais span:nth-child(2), .es-pais span:nth-child(3) { grid-column: auto; }
 }

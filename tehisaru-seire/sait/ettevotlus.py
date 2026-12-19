@@ -159,7 +159,7 @@ def osad(T):
     N = D["nyyd"]
     if N:
         sama = abs(N["osa"] - N["osa_eel"]) < 0.05
-        gt1 = (f'{N["aasta"]}. aasta {KV_ARV[len(N["kv"])]} keskmine on {pr(N["osa"])}% hõivatutest ehk {_arvt(round(N["arv"], -2))} inimest; '
+        gt1 = (f'Palgatöötajateta ettevõtjaid oli {N["aasta"]}. aasta {KV_ARV[len(N["kv"])]} keskmisena {pr(N["osa"])}% hõivatutest ehk {_arvt(round(N["arv"], -2))} inimest; '
                + ("aasta varem samal ajal oli osa sama" if sama else f'aasta varem samal ajal {pr(N["osa_eel"])}%'))
         m1 = (f'Joonisel on aasta keskmised {a0}–{a1}. '
               + ("Osa aastast ei ole terve aastaga võrreldav: IV kvartalis on üksi töötavaid ettevõtjaid vähem. " if N["iv_vaiksem"] else "")
@@ -183,7 +183,7 @@ def osad(T):
     v3 = _vordlus(f'<p class="ps">Palgatöötajad, kelle teine töö on ettevõtja, % hõivatutest: ELis {pr(D["el_osa"][t1])}% ({t1}), '
                   f'{a0}. aastal {pr(D["el_osa"][a0])}%.</p>' + joon([("Eesti", D["ee_osa"], True), ("EL", D["el_osa"], False)])) if a0 in D["el_osa"] else ""
 
-    tv1 = (f'Kuni 9 töötajaga ettevõtetes töötab {pr(osa("EE", s1))}% hõivatutest ({s1}); hõive kasv {s0}–{s1} tuli peaaegu täielikult '
+    tv1 = (f'Kuni 9 hõivatuga ettevõtetes töötab {pr(osa("EE", s1))}% hõivatutest ({s1}); hõive kasv {s0}–{s1} tuli peaaegu täielikult '
            f'neist ({_arvt(D["d_mikro"])} inimest {_arvt(D["d_koik"])}-st)')
     tv3 = f'Palgatöö kõrvalt on ettevõtja {_arvt(tv["EE_sal_self"] * 1000)} inimest ehk {pr(D["ee_osa"][t1])}% hõivatutest ({t1}); {a0}. aastal {_arvt(te[a0]["EE_sal_self"] * 1000)}'
     konto = (f'Lisaks kasutas ettevõtluskontot {ETTEVOTLUSKONTO["seis"]} seisuga {_arvt(ETTEVOTLUSKONTO["arv"])} inimest, neist {ETTEVOTLUSKONTO["noori"]} '

@@ -47,7 +47,7 @@
       "marksona": "Tehisaru teeb teadustööd", "kes_luhike": "Kokotajlo",
       "kes": "Daniel Kokotajlo", "roll": "AI Futures Projecti juht",
       "oeldud": "2026-11-10",
-      "mida": "Tehisaru, mis teeb tehisaruettevõttes teadustööd nii hästi, et ettevõte eelistaks loobuda kõigist inimteaduritest, jõuab kohale 2027. aasta maiks. Augustis oli tema hinnang detsember 2028.",
+      "mida": "Tehisaru, mis teeb tehisaruettevõttes teadustööd nii hästi, et ettevõte eelistaks loobuda kõigist inimteaduritest, jõuab kohale 2027. aasta maiks. Augustis pakkus ta tähtajaks 2028. aasta detsembri.",
       "toenaosus": "50% (mediaan)",
       "tahtaeg": "2027-05", "tahtaeg_y": 2027.375,
       "pohjendus": "Sama METR-i raport. Lisaks on tema sõnul testitulemuste kasv kiirenenud ja tulu kasvanud umbes kuus korda. Ta lisab, et ei usalda raportit täielikult.",
@@ -171,7 +171,7 @@
     "url": "https://blog.redwoodresearch.org/p/plans-a-b-c-and-d-for-misalignment",
     "eeldus": "Hinnangud eeldavad, et ilma sekkumiseta jõuaks tehisaru enne 2035. aastat peaaegu kõiges tippekspertide tasemele. Autor nimetab neid ise mitte väga hästi läbimõeldud oletusteks.",
     "eeldus_tsitaat": "conditioning on a trajectory where by default (in the absence of active intervention) we would have reached AIs that beat top experts at ~everything prior to 2035, here are my not-very-well-considered guesses",
-    "markus": "Kaht numbrit ei tohi korrutada: autori sõnul ei tule nii tema üldine risk, sest riskinumbrid eeldavad mõistlikku tegutsemist ja kehtivad iga plaani keskmisele versioonile.",
+    "markus": "Neid kahte numbrit ei tohi korrutada: autori sõnul ei saa nii tema üldist riski, sest riskinumbrid eeldavad mõistlikku tegutsemist ja kehtivad iga plaani keskmisele versioonile.",
     "jareldus": "Autor ise keskendub plaanidele C ja D, sest need on tema hinnangul kõige tõenäolisemad. Seepärast peab ta oluliseks, mida tehisaruettevõtete juhid ja töötajad ohutusest arvavad.",
     "jareldus_tsitaat": "Given these probabilities and levels of risk, I’m inclined to focus substantially on helping with Plans C and D.",
     "read": [

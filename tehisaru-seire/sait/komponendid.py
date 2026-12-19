@@ -39,6 +39,34 @@ def pr(x, k=1):
     return f"{d:.{k}f}".replace(".", ",").replace("-", "−")
 
 
+KUUD_SEES = ["jaanuaris", "veebruaris", "märtsis", "aprillis", "mais", "juunis", "juulis", "augustis", "septembris",
+             "oktoobris", "novembris", "detsembris"]
+KUUD_OM = ["jaanuari", "veebruari", "märtsi", "aprilli", "mai", "juuni", "juuli", "augusti", "septembri", "oktoobri",
+           "novembri", "detsembri"]
+
+
+def _kuu_aasta(x):
+    """„2026-10“ või „oktoober 2026“ → (10, „2026“)"""
+    x = str(x).strip()
+    if "-" in x:
+        a, k = x.split("-")[:2]
+        return int(k), a
+    k, a = x.lower().split()
+    return KUUD.index(k) + 1, a
+
+
+def kuus(x):
+    """Kuu lause sees, nt „2026. aasta oktoobris“ (16.12.2026: „oli oktoober 2026 37 567“ oli käändeviga)."""
+    k, a = _kuu_aasta(x)
+    return f"{a}. aasta {KUUD_SEES[k - 1]}"
+
+
+def kuu_om(x):
+    """→ "2026. aasta novembri" (omastav, nt „… kohta“)"""
+    k, a = _kuu_aasta(x)
+    return f"{a}. aasta {KUUD_OM[k - 1]}"
+
+
 def kp(iso):
     """2026-09-16 → 16.09.2026; 2026-06 → juuni 2026"""
     osad = str(iso).split("-")
@@ -282,6 +310,8 @@ def allikarida(osad):
     for tekst, url, lisa in osad:
         if not url:
             raise AndmeViga(f"Allikal „{tekst}“ puudub link")
+        # sulud sulgudes ei ole loetavad: „(1. peatükk, joonis 1.5 (lk 22))“ → „(1. peatükk, joonis 1.5, lk 22)“
+        lisa = re.sub(r" \(([^()]*)\)", r", \1", lisa) if lisa else lisa
         jupid.append(f'<a href="{e(url)}">{e(tekst)}</a>' + (f" ({e(lisa)})" if lisa else ""))
     return '<p class="allikas">Allikas: ' + "; ".join(jupid) + ".</p>"
 

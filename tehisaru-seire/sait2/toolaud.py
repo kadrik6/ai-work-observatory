@@ -29,7 +29,7 @@ LAUAD = [
 # Kui laua pealkiri on ainult nimi (numbrita), ütleb töölaua loend, mis laual on.
 KIRJELDUS = {
     "laud-tooriistad.html": "Tööriistade kasutus maailmas ja Eesti IT-kuulutustes kõrvuti; ELi riikide pingeread aastate kaupa",
-    "laud-ettevotlus.html": "Uued ettevõtted ja e-residentide ettevõtted, kes alustab ning kuidas Eesti ELis paistab",
+    "laud-ettevotlus.html": "Tehisaru kasutus tegevusala järgi, uued ettevõtted, kes alustab ja kuidas Eesti ELis paistab",
     "laud-avalik.html": "Avaliku sektori uuendajate tehisaru kasutus, ametnike juhendid ja asutuste kord",
 }
 VANA_UUS = {vana: uus for uus, vana, _, _ in LAUAD}

@@ -58,7 +58,9 @@ OSKUS_VALDKONNAS = 2  # valdkonna tabelis on oskus, mida nimetab vähemalt kaks 
 
 
 def _arvt(n):
-    return f"{int(round(n)):,}".replace(",", " ")
+    # neljakohalist arvu tekstis ei liigendata (R36; keeletoimetus 16.12.2026: 2250 ja 2 250 eri lehtedel)
+    n = int(round(n))
+    return f"{n:,}".replace(",", " ") if abs(n) >= 10000 else str(n)
 
 
 def _csv(nimi):
@@ -459,11 +461,12 @@ def ai_valdkonniti(O, min_n=SUUR_VALDKOND):
 
 
 def ai_valdkonniti_lause(AV, paks=False):
-    """„Tehisaru nimetab 67% IT-kuulutustest, teistes suurtes valdkondades 0–5%“ (h1, alla 80 märgi)."""
+    """„IT-kuulutustest 67% nimetab tehisaru, teistes suurtes valdkondades 0–5%“ (h1, alla 80 märgi)."""
     a, b = pr(AV["min_pr"], 0), pr(AV["max_pr"], 0)
     vahemik = f"{a}%" if a == b else f"{a}–{b}%"
-    it = f"{pr(AV['it_pr'], 0)}% IT-kuulutustest"
-    return f"Tehisaru nimetab {'**' + it + '**' if paks else it}, teistes suurtes valdkondades {vahemik}"
+    it = f"{pr(AV['it_pr'], 0)}% nimetab tehisaru"
+    # sõnajärg: „Tehisaru nimetab 72% …“ võis lugeda nii, et tehisaru nimetab (keeletoimetus 16.12.2026)
+    return f"IT-kuulutustest {'**' + it + '**' if paks else it}, teistes suurtes valdkondades {vahemik}"
 
 
 def oskuste_vastus(O):

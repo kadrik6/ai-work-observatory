@@ -19,6 +19,12 @@ EB = "ettevotete-tehisaru-kasutus"
 EUROSTAT = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table"
 
 
+
+def _silt_maha(t):
+    """„Eesmärk: miks uuendatakse“ → „Miks uuendatakse“: silt on juba paksus kirjas ees (keeletoimetus 16.12.2026)."""
+    t = t.split(": ", 1)[-1]
+    return t[:1].upper() + t[1:]
+
 def _risk(A, liik, naitaja, sisaldab=""):
     for r in A["riskid"]:
         if r["liik"] == liik and r["naitaja"] == naitaja and sisaldab in r["pealkiri"]:
@@ -814,7 +820,7 @@ def _too_reeglid(A, vaated):
     if o is None:
         raise AndmeViga("Töö lehe reeglirida vajab otsuste failis rida ai-korge-risk-iii")
     return (f'<p class="ps too-reegel"><b>Tööandjale:</b> tehisaru kasutamine värbamisel ja töötajate juhtimisel on ELi '
-            f'tehisaru määruse järgi suure riskiga kasutus; range kohustus kehtib alates {kp(o["kuupaev"])}. '
+            f'tehisintellekti määruse järgi suure riskiga kasutus; range kohustus kehtib alates {kp(o["kuupaev"])}. '
             f'{link(vaated, "reeglid", "Reeglid ja otsused →", "tahtajad")}</p>')
 
 
@@ -847,7 +853,7 @@ def avalik_sektor(A, vaade, vaated=None):
 <section class="jaotis" id="lehter" aria-labelledby="h-lehter">
   <header>
     <h2 id="h-lehter">Olulisimatest uuendustest rakendati {pr(v("rakendati"), 0)}%, <b>laiendati {pr(v("laiendati"), 0)}%</b> ¦ arvestatud on olulisimad uuendused</h2>
-    <p class="alam">Avalikud teenistujad ja asutuste juhid nimetasid oma olulisima uuenduse ja etapi, kuhu see jõudis. Küsitlus oli detsember 2025 kuni veebruar 2026.</p>
+    <p class="alam">Avalikud teenistujad ja asutuste juhid nimetasid oma olulisima uuenduse ja etapi, kuhu see jõudis. Küsitlus tehti 2025. aasta detsembrist 2026. aasta veebruarini.</p>
   </header>
   <div class="kaks">
     <figure aria-labelledby="g-lehter">
@@ -899,7 +905,7 @@ def avalik_sektor(A, vaade, vaated=None):
     ix = lambda m, k: f'{_o(A, f"indeks-{m}-{k}")["vaartus"].replace(".", ",")}'  # noqa: E731
     if max(v(f"indeks-moju-max"), 0) >= min(v(f"indeks-{m}-min") for _, m in mootmed[:3]):
         raise AndmeViga("OECD indeks: mõju ei ole enam kõigist teistest mõõtmetest madalam")
-    m_read = [[f'<b>{n}</b><small>{e(_o(A, f"indeks-{m}-min")["markus"].split(". ")[0].rstrip("."))}.</small>', f"{ix(m, 'min')}–{ix(m, 'max')}"] for n, m in mootmed]
+    m_read = [[f'<b>{n}</b><small>{e(_silt_maha(_o(A, f"indeks-{m}-min")["markus"].split(". ")[0].rstrip(".")))}.</small>', f"{ix(m, 'min')}–{ix(m, 'max')}"] for n, m in mootmed]
     sec_liigid = f"""
 <section class="jaotis" id="liigid" aria-labelledby="h-liigid">
   <header>
@@ -973,7 +979,7 @@ def avalik_sektor(A, vaade, vaated=None):
     nimed = {"klaster-eesliin": ("Eestvedajad", "k-a"), "klaster-enamus": ("Piiratud enamus", "k-b"),
              "klaster-vaikesed": ("Väikesed katsetajad", "k-c")}
     o_read = [(nimed[k["id"]][0], int(k["vaartus"]), nimed[k["id"]][1],
-               f'{e(k["mida"].split(" (")[0].replace("asutust on ", ""))}. {e(k["markus"])}') for k in kl]
+               f'asutust („{e(k["mida"].split(" (")[0].replace("asutust on ", ""))}“). {e(k["markus"])}') for k in kl]
     sec_kiirus = f"""
 <section class="jaotis" id="kiirused" aria-labelledby="h-kiirused">
   <header>
@@ -1007,7 +1013,7 @@ def avalik_sektor(A, vaade, vaated=None):
     U = A["uuringud"]
     # 28.11.2026 (ring 2, B7): „Kus uuendus pidama jääb?“ on juba nähtav plokk; üksikasjad küsivad muud
     sec_andmed = tm.andmesakid("avalik-sektor", tm.kys("Mida näitavad teised OECD andmed?", "Uuendusraha tuleb peamiselt ELilt ja mõju mõõdetakse vähe"),
-                               "Kõik numbrid on OECD avalikust raportist (2026), küsitlus detsember 2025 kuni veebruar 2026. "
+                               "Kõik numbrid on OECD avalikust raportist (2026), küsitlus 2025. aasta detsembrist 2026. aasta veebruarini. "
                                "Sakkides on rakendamine, uuenduse liik, tehisaru, rahastus, asutuste rühmad ja OECD soovitused.", [
         ("lehter", "Rakendamine", sec_lehter),
         ("liigid", "Uuenduse liik ja mõju", sec_liigid),
@@ -1072,7 +1078,7 @@ def reeglid(A, vaade, vaated=None, tana=None):
 <section class="jaotis" id="tahtajad" aria-labelledby="h-tahtajad">
   <header>
     <h2 id="h-tahtajad"><span class="kys">Millal määruse reeglid jõustuvad?</span> Tehisaru määruse {SEESTYTLEV.get(len(O), str(len(O)))} tähtajast <b>{ARVSONAD.get(len(moodas), str(len(moodas)))} on möödas</b>, {ARVSONAD.get(len(ees), str(len(ees)))} on veel ees</h2>
-    {vastavus("jah", f"Määruse ametlik nimi on tehisintellekti määrus (EL) 2024/1689, siin nimetame seda lühidalt tehisaru määruseks. Tähtajad on kontrollitud Euroopa Komisjoni määruse lehelt {kp(kontroll)}.")}
+    {vastavus("jah", f"Määruse ametlik nimi on tehisintellekti määrus (EL) 2024/1689. Tähtajad on kontrollitud Euroopa Komisjoni määruse lehelt {kp(kontroll)}.")}
   </header>
   <div class="kaks vordne">
     <div>
@@ -1210,7 +1216,7 @@ def eesti_otsused(A, vaade, vaated, tana):
   <header>
     <h2 id="h-eesti-otsused"><span class="kys">Mida Eesti on otsustanud?</span> {e(viimane)} ¦ {len(U)} kirjet: {e(kokku)}</h2>
     <p class="alam">Kirjed tulevad igapäevasest uudistekogumisest (riigi asutuste lehed ja uudisteotsing), mitte käsitsi. Iga kirje juures on algallika link.</p>
-    {vastavus("osaliselt", "Kogumine leiab avalikult teatatud otsuseid. Eelnõude infosüsteemi kogumine ei loe, nii et kõik eelnõud ei pruugi siia jõuda.")}
+    {vastavus("osaliselt", "Kogumine leiab avalikult teatatud otsuseid. Kogumine ei vaata eelnõude infosüsteemi, nii et kõik eelnõud ei pruugi siia jõuda.")}
   </header>
   {ees_html}
   <details class="kokku"><summary>Näita kõiki {len(U)} kirjet, uusimad eespool</summary>{loend(U)}</details>

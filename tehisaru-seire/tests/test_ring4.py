@@ -217,7 +217,7 @@ def test_oskuste_pealkiri_on_osakaal_valdkonna_kaupa():
                          {"nimi": "Müük", "loetavaid": 100, "oskused": osk(5)},
                          {"nimi": "Pangandus", "loetavaid": 20, "oskused": osk(9)}]}  # väike valdkond jääb välja
     AV = kv.ai_valdkonniti(O)
-    assert kv.ai_valdkonniti_lause(AV) == "Tehisaru nimetab 67% IT-kuulutustest, teistes suurtes valdkondades 1–5%"
+    assert kv.ai_valdkonniti_lause(AV) == "IT-kuulutustest 67% nimetab tehisaru, teistes suurtes valdkondades 1–5%"
     assert AV["suurim"] == ("Müük", 5, 100) and len(kv.ai_valdkonniti_lause(AV)) <= 80
     assert kv.ai_valdkonniti({"valdkonniti": O["valdkonniti"][:1]}) is None  # ainult IT: võrdlust pole
     assert kv.ai_valdkonniti({"valdkonniti": [{**O["valdkonniti"][0], "loetavaid": 50}] + O["valdkonniti"][1:]}) is None
