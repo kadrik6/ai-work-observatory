@@ -315,5 +315,37 @@
 "leid": "Enamikus OECD riikides on generatiivset tehisaru kasutanud 60–75% täiskasvanutest, kuid tööl kasutab seda iga päev keskmiselt ainult 6% ja oma põhiülesannetes 20% töötajatest. Rohkem kasutavad noored, kõrgharitud ja tehisarule avatud ametite töötajad. Tootlikkuse lisa 0,2–0,6 protsendipunkti aastas on hinnang, mitte mõõdetud tulemus.",
 "lisatud": "2026-12-12",
 "seire_kinnitatud": "2026-12-12"
+},
+{
+"id": "nyfedsce2026",
+"autorid": "Johnson, Kosar, Lee, Montalbano, van der Klaauw (New Yorgi Föderaalreserv)",
+"aasta": 2026,
+"pealkiri": "AI Exposure and the Rise of Labor Market Pessimism",
+"kanal": "Liberty Street Economics (New Yorgi Föderaalreservi blogi)",
+"retsenseeritud": false,
+"url": "https://libertystreeteconomics.newyorkfed.org/2026/12/ai-exposure-and-the-rise-of-labor-market-pessimism",
+"avaldatud": "2026-12-16",
+"meetod": "kusitlus",
+"kus": "USA",
+"valim": "New Yorgi Föderaalreservi tarbijaootuste küsitlus (SCE), jaanuar 2013 – juuni 2026; ametid seotud tehisarule avatuse skooriga",
+"leid": "Tehisarule keskmisest rohkem avatud ametite töötajad pidasid 2026. aasta juunis oma töökaotust aasta jooksul umbes 3 protsendipunkti (28%) tõenäolisemaks kui vähem avatud töötajad. Töötuse tõusu pidasid nad 16 protsendipunkti (53%) tõenäolisemaks. Vahe tekkis 2024. aastal ja kasvas pärast Claude Code'i ilmumist. Uuring mõõdab ootusi, mitte tegelikku töökaotust.",
+"lisatud": "2026-12-17",
+"seire_kinnitatud": "2026-12-17"
+},
+{
+"id": "dorn2026",
+"autorid": "Dorn, Etingin-Frati, Klaeui, Mueller, Siegenthaler (Zürichi Ülikool, KOF ETH Zürich)",
+"aasta": 2026,
+"pealkiri": "Generative AI and Unemployment",
+"kanal": "URPP Equality of Opportunity Discussion Paper No. 105 (Zürichi Ülikool)",
+"retsenseeritud": false,
+"url": "https://www.urpp-equality.uzh.ch/dam/jcr%3Ac3eb31e1-95cf-40d9-91d2-8b696fcb51a9/105_DEKMS-Unemployment.pdf",
+"avaldatud": "2026-12-11",
+"meetod": "registriandmed",
+"kus": "Šveits",
+"valim": "Šveitsi töötuskindlustuse registriandmed ametite ja harude kaupa, november 2017 – oktoober 2026; ametite võrdlus samas harus enne ja pärast ChatGPT ilmumist",
+"leid": "Ametites, mis on tehisarule kõige rohkem avatud, kasvas töötus novembrist 2022 oktoobrini 2026 44% rohkem kui kõige vähem avatud ametites. Mõju on kõigis vanuserühmades, kõige suurem kõrgharidusega töötajatel ja harudes, kus tehisaru on enim kasutusel. Autorite hinnangul tõstis tehisaru töötuse määra 0,8 protsendipunkti ehk üle poole erasektori töötuse kasvust, kuid see eeldab, et tehisaru ei mõjutanud harusid, kus seda ei kasutata. Töödokument, retsenseerimata.",
+"lisatud": "2026-12-20",
+"seire_kinnitatud": "2026-12-20"
 }
 ]
