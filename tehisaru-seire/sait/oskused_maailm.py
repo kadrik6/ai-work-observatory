@@ -20,7 +20,7 @@ from pathlib import Path
 
 import lae_indeed
 from andmekiht import AndmeViga
-from komponendid import allikarida, e, kp, muutus, pr
+from komponendid import allikarida, e, kp, kuu_om, muutus, pr
 
 SISU = Path(__file__).resolve().parent / "sisu"
 NB = " "
@@ -287,7 +287,7 @@ def vordlus_hn(A):
     <ul class="kmt-piir">
       <li><b>Eestis on tööandjaid vähe.</b> {E["n"]} tööandja juures muudab üks firma osa umbes {pr(100 / E["n"], 0)} protsendipunkti.</li>
       <li><b>Postituse vorm on erinev.</b> HN-i postitused on lühikesed ja nimetavad tehnoloogiaid; Eesti kuulutused on pikad töökuulutused. Seepärast ei ole siin töökorralduse sõnu (Jira, Agile): Eesti kuulutustes on neid palju, HN-i postitustes peaaegu mitte kunagi.</li>
-      <li><b>Kaks eri aega.</b> HN-i lõim on {kp(H["kuu"])} kohta, Eesti arvud on ühe päeva ({kp(E["kuupaev"])}) kuulutustest.</li>
+      <li><b>Kaks eri aega.</b> HN-i lõim on {kuu_om(H["kuu"])} kohta, Eesti arvud on ühe päeva ({kp(E["kuupaev"])}) kuulutustest.</li>
       <li><b>HN-i loendus on tehtud üks kord.</b> {e(H["valja_jaetud"])} Postituste teksti seire ei hoia, ainult loendust.</li>
     </ul>
     {allikarida([("Hacker News, „Ask HN: Who is hiring?“", H["url"], f"{kp(H['kuu'])}, loetud {kp(H['loetud'])}"), ("CV.ee, valdkond Infotehnoloogia", "https://www.cv.ee/et/search", kp(E["kuupaev"]))])}

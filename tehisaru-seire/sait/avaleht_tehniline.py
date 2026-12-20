@@ -66,7 +66,7 @@ def h1(A):
         raise AndmeViga("Avaleht: ai-tookuulutused.json ei sisalda IT-kuulutuste loendit; käivita tooelu-seire koguja")
     n, N, loetav = T["osa"]
     # „34‑st“: sidekriips ei murra rida (telefonis jäi „st“ eraldi reale)
-    return (f"**{n} Eesti IT-tööandjat {N}\u2011st** mainib kuulutustes agente või muid tehisaru vahendeid ¦ "
+    return (f"**{n} Eesti IT-tööandjat {N}\u2011st** mainib kuulutustes tehisaru vahendeid, ka agente ¦ "
             f"CV.ee Infotehnoloogia kuulutused{', mille teksti saab lugeda' if loetav else ''}, {kp(T['kuupaev'])}. "
             "Teised portaalid ja LinkedIn ei ole sees.")
 
@@ -88,7 +88,7 @@ def numbrid(A):
          a(rn["url"], "JetBrains Developer Ecosystem 2026")),
         ("Agendi alustatud PR-id", f"üle {pr(p1, 0)}%", "GitHubis, september 2026", f"märtsis {pr(p0, 0)}%",
          a(rp["url"], "GitHub Octoverse 2026")),
-        ("Claude Code tööl", f"{pr(cc1, 0)}%", "arendajatest, mai–juuli 2026", f"kevadel 2025 umbes {pr(cc0, 0)}%",
+        ("Claude Code tööl", f"{pr(cc1, 0)}%", "arendajatest, mai–juuli 2026", f"2025. aasta kevadel umbes {pr(cc0, 0)}%",
          a(rc["url"], "JetBrains")),
     ]
     return numbririda(rida)

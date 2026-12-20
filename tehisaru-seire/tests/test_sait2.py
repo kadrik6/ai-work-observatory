@@ -570,7 +570,7 @@ def test_kest_ja_saidist_tulevad_mallist(ehitatud):
     assert "Ava uus teema (issue)" in leht and leht.count("<h1>") == 1
     # escape: & andmetes läheb lehele kujul &amp; (mallis pole käsitsi escape'i vaja)
     proov = mall.renderda("saidist.html", pea=lambda *a, **k: "", jaotis=lambda i, k, v, s, **kw: s, h1="", repo="",
-                          issues="", kysimused=[{"fail": "x.html", "nimi": "<i>", "tais": "A & B"}], abi=[], liigid="",
+                          issues="", kysimused=[{"fail": "x.html", "nimi": "x", "tais": "A & B <i>"}], abi=[], liigid="",
                           asutused=[])
     assert "A &amp; B" in proov and "&lt;i&gt;" in proov
 
@@ -664,3 +664,39 @@ def test_kontrolli_ring_a_vead_on_parandatud(ehitatud):
     assert "Math.max(0, kokku - piir)" in js
     css = (v / "v2.css").read_text(encoding="utf-8")
     assert "[hidden] { display: none !important; }" in css
+
+
+def test_ettevotete_suurus_ja_uhe_inimese_firmad(ehitatud):
+    """15.12.2026: ettevõtja uksel on ka firmade arv ja käive suuruse järgi ning ühe inimese firmad käibe ja kasumi
+    järgi (äriregistri aruanded). Rida on nupp, vastus on pealkirjas; firmade nimesid ega registrikoode lehel ei ole."""
+    import json
+    v, _, lehed = ehitatud
+    h = lehed["index.html"]
+    D = json.loads((Path(__file__).resolve().parents[1] / "sait" / "sisu" / "ettevotete-suurus.json").read_text(encoding="utf-8"))
+    assert [r["g"] for r in D["suurus"]] == ["1", "2-9", "10-49", "50-249", "250"]
+    assert sum(r["tegutsevad"] for r in D["suurus"]) == D["tegutsevad"]
+    assert sum(r["firmad"] for r in D["solo_kaive"]) == D["suurus"][0]["tegutsevad"]
+    assert sum(r["firmad"] for r in D["solo_kasum"]) == D["suurus"][0]["tegutsevad"]
+    assert 'id="suurus"' in h and 'id="es-andmed"' in h
+    assert h.count('class="es-r es-r2"') == 5
+    assert h.count('class="es-r"') == len(D["solo_kaive"]) + len(D["solo_kasum"])
+    andmed = json.loads(re.search(r'<script type="application/json" id="es-andmed">(.*?)</script>', h, re.S).group(1))
+    assert set(andmed["h"]) == {"s" + r["g"] for r in D["suurus"]} | {"k" + r["g"] for r in D["solo_kaive"]} | {"a" + r["g"] for r in D["solo_kasum"]}
+    assert "registrikood" not in json.dumps(D)
+    js = (v / "v2.js").read_text(encoding="utf-8")
+    assert "#ettevotja .ev-r" in js and "#suurus .es-r" in js
+
+
+def test_kuu_nimi_lauses_kaandub_ja_kui_lause_ees_on_koma(ehitatud):
+    """Keeletoimetus 16.12.2026: „Registreeritud töötuid oli oktoober 2026 37 567“ oli käändeviga (kuu nimi lauses
+    nimetavas) ja allikarida „uueneb kui EL muudab“ jättis kõrvallause koma ära. Sildis jääb „oktoober 2026“ õigeks."""
+    from komponendid import kuu_om, kuus
+    assert kuus("oktoober 2026") == "2026. aasta oktoobris" and kuus("2026-05") == "2026. aasta mais"
+    assert kuu_om("2026-11") == "2026. aasta novembri"
+    _, _, lehed = ehitatud
+    kuud = "jaanuar|veebruar|märts|aprill|mai|juuni|juuli|august|september|oktoober|november|detsember"
+    for nimi, html in lehed.items():
+        tekst = re.sub(r"<[^>]+>", "", html)
+        assert not re.search(rf"\b(?:oli|lõim on) (?:{kuud}) 20\d\d\b", tekst, re.I), nimi
+        assert not re.search(r"uueneb kui\b|uueneb ühekordne|Küsitlus oli (?:" + kuud + ")", tekst), nimi
+    assert re.search(r"\d{4}\. aasta \w+s oli registreeritud töötuid", re.sub(r"<[^>]+>", "", lehed["too.html"]))

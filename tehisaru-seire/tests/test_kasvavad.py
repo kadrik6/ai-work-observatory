@@ -351,12 +351,12 @@ def test_oskuste_plokk_ja_jagajad_uue_koguja_andmetel(A, sait_oskustega):
     assert "Loendus on märksõna järgi" in t and "Nimetamine ei ole nõue" in t and "Üks portaal, üks päev" in t
     assert "80 kuulutust, aga need tulevad 21 nimega tööandjalt" in t
     # pealkiri ja tahvli esimene rida räägivad oskustest
-    assert re.search(r"<h1>Tehisaru nimetab <b>62% IT-kuulutustest</b>, teistes suurtes valdkondades 0%</h1>", h)
+    assert re.search(r"<h1>IT-kuulutustest <b>62% nimetab tehisaru</b>, teistes suurtes valdkondades 0%</h1>", h)
     assert "Seire loeb 5 oskust ja tööriista; üldoskusi" in t and "ainult nimestiku piires" in t
     # Kadri 2.12.2026: keeli ja juhiluba saidil ei ole, ka siis, kui koguja vanem väljund neid sisaldab
     assert not re.search(r"juhilu|keel(?:t|i|ed|te)\b|Inglise keel|Vene keel", t)
     # ring 10: avalehel on oskuste lause esimesel uksel („Kus on võimalus?“), sest samas ametis lehe pealkiri on see lause
-    assert "Tehisaru nimetab 62% IT-kuulutustest, teistes suurtes valdkondades 0%" in tekst(sait_oskustega["index.html"].split('id="uksed"')[1])
+    assert "IT-kuulutustest 62% nimetab tehisaru, teistes suurtes valdkondades 0%" in tekst(sait_oskustega["index.html"].split('id="uksed"')[1])
     ank, ids = set(re.findall(r'href="#([^"]+)"', h)), set(re.findall(r'id="([^"]+)"', h))
     assert ank <= ids, ank - ids
     # „Kui paljud kuulutused mainivad tehisaru?“: lugeja ja jagaja on loetava tekstiga kuulutused

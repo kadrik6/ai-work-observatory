@@ -1118,7 +1118,8 @@ def palkamine(A):
 # ---------------------------------------------------------------- Töö: tööportaalide kuulutused
 
 def _arvt(n):
-    return f"{n:,}".replace(",", " ")
+    # neljakohalist arvu tekstis ei liigendata (R36; sama mis kasvavad._arvt, keeletoimetus 16.12.2026)
+    return f"{n:,}".replace(",", " ") if abs(n) >= 10000 else str(n)
 
 
 # Tööportaalide plokk „Mitu tööpakkumist on portaalides täna?“ on ära (Kadri 2.12.2026).

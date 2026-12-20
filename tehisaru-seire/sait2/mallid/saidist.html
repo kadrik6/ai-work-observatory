@@ -1,12 +1,12 @@
 {#- Saidist (Kadri „jah kõik“ 13.12.2026): mida sait teeb, kust andmed tulevad, kuidas see uueneb ja kuidas tagasisidet
     anda. Autori nime lehel ei ole (Kadri 27.11.2026); ehitus kukub, kui see sinna satub (ehita2.NIMI).
     pea() ja jaotis() on Pythoni komponendid (lehed2.py): need kontrollivad h1 pikkust, numbrit ja lausete arvu. -#}
-{{ pea(h1, 'Sait koondab ametliku statistika, uuringud ja värsked märgid viie lugeja küsimuse alla. '
+{{ pea(h1, 'Sait koondab ametliku statistika, uuringud ja värsked märgid lugeja viie küsimuse alla. '
           'Iga number on avalikust allikast koos lingi ja kuupäevaga.', [("Lähtekood ja andmed", repo, "")]) | safe -}}
 
 {%- set sisu -%}
 <div class="kaks"><ul class="loend">
-{%- for k in kysimused %}<li><a href="{{ k.fail }}"><b>{{ k.tais }}</b></a><small>{{ k.nimi }}</small></li>{% endfor -%}
+{%- for k in kysimused %}<li><a href="{{ k.fail }}"><b>{{ k.tais }}</b></a></li>{% endfor -%}
 </ul><ul class="loend">
 {%- for a in abi %}<li><a href="{{ a.fail }}"><b>{{ a.nimi }}</b></a><small>{{ a.selgitus }}</small></li>{% endfor -%}
 </ul></div>

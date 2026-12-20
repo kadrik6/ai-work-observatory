@@ -69,7 +69,7 @@ def andmestikud(N, fail):
     oma kodulehel; avalehel on WebSite ja DataCatalog, mis loetleb kõik. Tekst tuleb registrist, mitte käsitsi."""
     def ds(n):
         d = {"@type": "Dataset", "@id": f"{K.aadress(n.kodu)}#{n.ankur}", "url": f"{K.aadress(n.kodu)}#{n.ankur}",
-             "name": n.mis, "description": f"{n.mis}: {n.tekst}, {n.periood}. Allikas: {n.allikas}; uueneb {n.sagedus}.",
+             "name": n.mis, "description": f"{n.mis}: {n.tekst}, {n.periood}. Allikas: {n.allikas}; {L.uueneb(n.sagedus)}.",
              "isBasedOn": n.url, "creator": {"@type": "Organization", "name": re.split(r",| \(", n.allikas)[0].strip()},
              "temporalCoverage": n.periood, "inLanguage": "et", "isAccessibleForFree": True}
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}", n.uuendatud):

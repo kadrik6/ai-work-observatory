@@ -180,7 +180,7 @@ TUTVUS = ("Tehisaru muudab meie igapäevaelu ja kõige kiiremini tööd: agendid
           "ja mudelid suudavad üha pikemaid ülesandeid. Praegu oleme kõik jälgijad. See sait mõõdab, mis Eestis muutub, "
           "nii kaua, kui see on oluline. Iga number on allikaga.")
 
-KOOPIA_KES = {"ma-": "ELi tehisaru määrus"}
+KOOPIA_KES = {"ma-": "ELi tehisintellekti määrus"}
 
 
 def fakt(lbl, big, per, src, kes="Eesti"):

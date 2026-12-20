@@ -451,7 +451,7 @@ def test_avaleht_viis_vastust(A, sait):
     aj = _jaotis(h, "ajalugu")
     aastad = [int(x) for x in re.findall(r'<b class="aj-a">(\d{4})</b>', aj)]
     assert aastad == sorted(aastad, reverse=True) and aastad[-1] >= av.ALGUS
-    assert "Eurostati numbritega seda otse ei võrrelda" in aj and "ELi tehisaru määrus jõustus" in aj
+    assert "Eurostati numbritega seda otse ei võrrelda" in aj and "ELi tehisintellekti määrus jõustus" in aj
     assert "jõustub" not in aj.split('class="aj-l"')[1]  # möödunud tähtaeg on minevikus
 
 
@@ -1497,7 +1497,7 @@ def test_a1_kujundus_kogu_saidil(A, sait):
     # ring 10 (Kadri 2.12.2026, „A: töö tehnika ette“): pealkiri on Eesti IT-kuulutustest; jagaja on loetava tekstiga kuulutuste tööandjad
     import avaleht_tehniline as atn
     n, N, _ = atn.kuulutused(A)["osa"]
-    assert re.fullmatch(rf"<b>{n} Eesti IT-tööandjat {N}\u2011st</b> mainib kuulutustes agente või muid tehisaru vahendeid", h1), h1
+    assert re.fullmatch(rf"<b>{n} Eesti IT-tööandjat {N}\u2011st</b> mainib kuulutustes tehisaru vahendeid, ka agente", h1), h1
     # ring 11: allikarida on pealkirja all (.hero-a), lead on saidi tutvustus
     allikas = tekst(re.search(r'<p class="hero-a">(.*?)</p>', sait["index.html"], re.S).group(1))
     assert "CV.ee Infotehnoloogia kuulutused" in allikas and "LinkedIn ei ole sees" in allikas, allikas

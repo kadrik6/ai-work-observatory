@@ -475,9 +475,10 @@
   // klõps valib tegevusala või suuruse, teine klõps tühistab. Vastus on pealkirjas, esiletõst joonisel.
   var D = JSON.parse(a.textContent), ala = '', suur = '';
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var nf0 = function (x) { return x.toFixed(0); };
+  // üks komakoht nagu Statistikaameti tabelis ja kasutuse lehel (keeletoimetus 16.12.2026: 34% ja 34,1% sama numbri kohta)
+  var nf0 = function (x) { return x.toFixed(1).replace('.', ','); };
   var h2 = document.querySelector('#ettevotja > h2'), h2algne = h2 ? h2.innerHTML : '', h2q = h2 ? h2.querySelector('.q') : null;
-  var nupud = document.querySelectorAll('.ev-r');
+  var nupud = document.querySelectorAll('#ettevotja .ev-r');
   function naita() {
     nupud.forEach(function (b) {
       var on = (b.hasAttribute('data-ala') && b.getAttribute('data-ala') === ala) || (b.hasAttribute('data-suurus') && b.getAttribute('data-suurus') === suur);
@@ -497,6 +498,25 @@
       if (g !== null) ala = ala === g ? '' : g;
       if (s0 !== null) suur = suur === s0 ? '' : s0;
       naita();
+    });
+  });
+})();
+
+// Ettevõtete suurus ja ühe inimese firmad (15.12.2026: „how many one-person companies … raising a lot of profit“):
+// rida on valik, vastuse lause tuleb ehitusest (es-andmed), teine klõps taastab algse pealkirja.
+(function suurus() {
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', suurus); return; }
+  var a = document.getElementById('es-andmed');
+  if (!a) return;
+  var H = JSON.parse(a.textContent).h, valik = '';
+  var h2 = document.querySelector('#suurus > h2'), h2algne = h2 ? h2.innerHTML : '', h2q = h2 ? h2.querySelector('.q') : null;
+  var nupud = document.querySelectorAll('#suurus .es-r');
+  nupud.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-es');
+      valik = valik === k ? '' : k;
+      nupud.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-es') === valik ? 'true' : 'false'); });
+      if (h2) h2.innerHTML = valik && H[valik] ? (h2q ? h2q.outerHTML : '') + H[valik] : h2algne;
     });
   });
 })();

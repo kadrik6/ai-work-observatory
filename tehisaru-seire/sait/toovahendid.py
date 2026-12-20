@@ -216,7 +216,7 @@ def tahvli_read(U):
              mrk="GitHubi enda mõõtmine: muudatusettepanekud, mille esimese mustandi tegi tuvastatav agent. See on alampiir: agenti, mis end ei märgi, ei loeta.",
              liik="mõõdetud", allikas="GitHub Octoverse 2026", kuup="28.10.2026"),
         dict(kys="Milline tööriist on tööl kõige levinum?", ank="agendid", ava="Vaata kõiki tööriistu",
-             sona=levinuim, arv=f"{pr(juuli['Claude Code'], 0)}%", all=f"kasutab tööl; kevadel 2025 umbes {pr(cc0, 0)}%",
+             sona=levinuim, arv=f"{pr(juuli['Claude Code'], 0)}%", all=f"kasutab tööl; 2025. aasta kevadel umbes {pr(cc0, 0)}%",
              pilt=_kalle([("Claude Code", jaan["Claude Code"], juuli["Claude Code"], True), ("Codex", jaan["Codex"], juuli["Codex"], False)]),
              mrk=(f"Claude Code'i kasutatakse tööl kaks korda sagedamini kui GitHub Copilotit ({pr(juuli['Copilot'], 0)}%). "
                   f"Suhteliselt kasvas kõige kiiremini OpenAI Codex: jaanuaris {pr(jaan['Codex'], 0)}%, mai–juulis {pr(juuli['Codex'], 0)}%. "
@@ -232,7 +232,7 @@ def tahvli_read(U):
              sona="Ei, neid kasutatakse kõrvuti" if min(ag, ve) > 50 else "Osaliselt",
              arv=f"{pr(ag, 0)}% ja {pr(ve, 0)}%", all="kasutab koodiagenti ja vestlusrobotit, 2026",
              pilt=_kaks(ve, ag, "vestlus", "agent"),
-             mrk=f"Stack Overflow 2026, kõik vastajad (n {_tuh(_v(U, 'Kasutab koodiassistenti või koodiagenti', SO, '2026')[1]['valim_kusimusele'])}). Üks inimene võib kasutada mõlemat.",
+             mrk=f"Stack Overflow 2026, kõik vastajad (n = {_tuh(_v(U, 'Kasutab koodiassistenti või koodiagenti', SO, '2026')[1]['valim_kusimusele'])}). Üks inimene võib kasutada mõlemat.",
              liik="mõõdetud", allikas="Stack Overflow Developer Survey 2026", kuup="kogutud 23.06.–05.08.2026"),
         dict(kys="Millises programmis koodi kirjutatakse?", ank="ide", ava="Vaata redaktorite muutust",
              sona="VS Code", arv=f"{pr(vs25, 0)}%", all=f"vastajatest 2025; 2018. aastal {pr(vs18, 0)}%",
@@ -314,7 +314,7 @@ def ajastud(U):
   </header>
   <ol class="ajastud">
     {veerg("2018–2022", "Ühine redaktor", "Arendajad koonduvad ühte tasuta redaktorisse. Tehisaru on koodi kirjutamisel alles katsetus.",
-           [(f"{pr(vs18, 0)}% → {pr(vs22, 0)}%", "kasutas VS Code'i (Stack Overflow)")])}
+           [(f"{pr(vs18, 0)}% → {pr(vs22, 0)}%", "kasutas VS Code'i, 2018 → 2022 (Stack Overflow)")])}
     {veerg("2023–2024", "Vestlusaken ja automaatne lõpetamine", "Arendaja küsib vestlusaknas ja tehisaru pakub koodireale jätku. Koodi kirjutab arendaja ise.",
            [(f"{pr(ai23, 0)}%", "kasutas tehisaru arendustöös, 2023"), (f"{pr(gpt23, 0)}%", "tehisaruga otsijatest kasutas ChatGPT-d"),
             (f"{pr(cp23, 0)}%", "tehisaru arendustööriistade kasutajatest kasutas Copilotit")])}
@@ -393,12 +393,12 @@ def too_sisu(U):
     <section class="pn sp6" aria-label="Kuidas kontrollitakse">
       <h3 class="gt">Kuidas tehisaru väljundit kontrollitakse</h3>
       {lihtribad(k, 100, 20, fookus=0)}
-      {allikarida([("Stack Overflow 2026", r_k["url"], f"n {_tuh(r_k['valim_kusimusele'])}")])}
+      {allikarida([("Stack Overflow 2026", r_k["url"], f"n = {_tuh(r_k['valim_kusimusele'])}")])}
     </section>
     <section class="pn sp6" aria-label="Milleks kasutatakse">
       <h3 class="gt">Tehisaru kasutatakse kõige sagedamini koodi kirjutamiseks ({pr(u[0][1], 0)}%), tootmissüsteemide käituseks {pr(u[-1][1], 0)}%</h3>
       {lihtribad(u, 100, 20, fookus=4)}
-      {allikarida([("Stack Overflow 2026", r_u["url"], f"n {_tuh(r_u['valim_kusimusele'])}"), ("JetBrains 2026", r_a["url"], "koodi osa")])}
+      {allikarida([("Stack Overflow 2026", r_u["url"], f"n = {_tuh(r_u['valim_kusimusele'])}"), ("JetBrains 2026", r_a["url"], "koodi osa")])}
     </section>
   </div>
 </section>"""
@@ -489,8 +489,8 @@ def redaktorid(U):
   </header>
   {muutus(read, min(-10, (min(r[2] for r in read) // 10) * 10), -(-max(r[2] for r in read) // 5) * 5, 10, uhik="pp", fookus=0)}
   <p class="ps">Uued: terminalis töötav Neovim tõusis {pr(nv0, 0)}%-lt (2021) {pr(nv1, 0)}%-le (2025). Tehisaruga redaktorit Cursor, mis oli 2025. aastal küsitluses esimest korda, kasutas {pr(cu, 0)}%.</p>
-  {allikarida([("Stack Overflow Developer Survey 2018", n18["url"], f"n {_tuh(n18['valim_kusimusele'])}"),
-               ("2025", n25["url"], f"n {_tuh(n25['valim_kusimusele'])}")])}
+  {allikarida([("Stack Overflow Developer Survey 2018", n18["url"], f"n = {_tuh(n18['valim_kusimusele'])}"),
+               ("2025", n25["url"], f"n = {_tuh(n25['valim_kusimusele'])}")])}
   <p class="allikas">Vastajad valivad end ise, nii et need ei ole kõik arendajad. 2025. aastal lisandusid nimekirja tehisaruga redaktorid.</p>
 </section>"""
 
