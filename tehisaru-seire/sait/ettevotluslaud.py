@@ -296,7 +296,7 @@ def vordlus(A):
             # sama näitaja, eri töötlus: Eesti vaates on Statistikaameti arv
             lisa = (f" Statistikaameti tabelis TT217 on {y1}. aasta osa {pr(tt[str(y1)]['SELF_NS_pc'])}%; erinevus tuleb ümardamisest ja "
                     "andmete töötlusest (põhjust pole kontrollitud).")
-        joonis = kaart_ja_pingerida(nid, g, y1, piirid, "% hõivatutest", viide=el_v, viite_nimi=f"EL keskmine {pr(el_v)}%")
+        joonis = kaart_ja_pingerida(nid, g, y1, piirid, "% hõivatutest", viide=el_v, viite_nimi=f"ELi keskmine {pr(el_v)}%")
         paneelid.append(paneel(pid, 12, pealk_f(k, y1), f"koht aastate kaupa, {y0}–{y1}",
                                f'{joonis}<details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>',
                                vastus=f"{mis} {y1}: Eesti <b>{pr(ee_v)}%</b>, ELi keskmine {pr(el_v)}%. {koha_lause(k, aastad)} Klõpsa real, et see esile tõsta.",

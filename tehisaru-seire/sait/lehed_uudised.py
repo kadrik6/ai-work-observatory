@@ -847,7 +847,7 @@ def hanked(A, vaade, vaated=None):
 </div>"""
 
     # 6. Kui täpne
-    nimed = {"marksonaloend": "märksõnaloend", "mudel": "mudel üksi", "mudel_voi_marksona": "mudel või märksõna", "oecd_laadne": "OECD-laadne märksõnad"}
+    nimed = {"marksonaloend": "märksõnaloend", "mudel": "mudel üksi", "mudel_voi_marksona": "mudel või märksõna", "oecd_laadne": "OECD-laadsed märksõnad"}
     t_rows = []
     for k, t in hind["hindamine"]["tulemused"].items():
         t_rows.append(f'<tr{" class=fookus" if k == val else ""}><td>{e(nimed.get(k, k))}{" (kasutusel)" if k == val else ""}</td>'

@@ -336,7 +336,7 @@ def sec_maailm(A):
     <li><b>Kasutus ei ole nõudlus.</b> Kuulutustes nimetatakse tööriista nime harva, seepärast ei saa kuulutustest pingerida teha.{puudub}</li>
     <li><b>Kes selle koostas.</b> Selle jaotise ehitas Claude, mis on Anthropicu mudel. Numbrid on Stack Overflow tabelitest muutmata.</li>
   </ul>
-  {allikarida([("Stack Overflow Developer Survey 2026", S["url"], f"loetud {kp(S['loetud'])}")] + ([("CV.ee avalik otsing", "https://www.cv.ee/et/search", f"alates {kp(T['algus'])}")] if T else []) + [("Logod: Simple Icons", "https://simpleicons.org", "CC0; kaubamärgid kuuluvad omanikele")])}
+  {allikarida([("Stack Overflow Developer Survey 2026", S["url"], f"loetud {kp(S['loetud'])}")] + ([("CV.ee avalik otsing", "https://www.cv.ee/et/search", f"alates {kp(T['algus'])}")] if T else []) + [("logod: Simple Icons", "https://simpleicons.org", "CC0; kaubamärgid kuuluvad omanikele")])}
 </section>"""
 
 
@@ -434,7 +434,7 @@ def sec_umberjaotus():
     r0, rr = U["read"][0], U["read"][1:]
     kasv = max(rr, key=lambda r: r["nyyd"] - r["enne"])
     lopp = -(-max(max(r["enne"], r["nyyd"]) for r in U["read"]) // 10) * 10
-    read = [("Keegi: uus töö / automatiseeritud", r0["enne"], r0["nyyd"], f"{r0['enne']} / {r0['nyyd']}")]
+    read = [("Mitte keegi: uus töö / automatiseeritud", r0["enne"], r0["nyyd"], f"{r0['enne']} / {r0['nyyd']}")]
     read += [(r["roll"], r["enne"], r["nyyd"], f"{r['enne']} → {r['nyyd']}") for r in rr]
     kirjeldus = "; ".join(f"{s}: enne {a}, nüüd {b}" for s, a, b, _ in read)
     return f"""

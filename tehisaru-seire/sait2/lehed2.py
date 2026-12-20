@@ -209,7 +209,7 @@ def wef_vordlus(W):
     rows = "".join(f'<tr><td>{e(n)}</td><td class="v">{a}{u}</td><td class="v">{b}{u}</td></tr>' for n, a, b, u in read)
     return (f'<div class="tbl"><table><thead><tr><th>Suurettevõtete ootus aastaks 2032</th><th class="v">Eesti</th>'
             f'<th class="v">Maailm</th></tr></thead><tbody>{rows}</tbody></table></div>'
-            f'<p>Maailmas ootavad {wm["vastajaid"]} suurettevõtet 55 riigist, et aastaks 2032 tekib {wm["loodavad_mln"]} miljonit '
+            f'<p>Maailmas ootab {wm["vastajaid"]} suurettevõtet 55 riigist, et aastaks 2032 tekib {wm["loodavad_mln"]} miljonit '
             f'ja kaob {wm["kaovad_mln"]} miljonit töökohta. Tehisaru loob nende hinnangul umbes {wm["tehisaru_loob_mln"]} ja kaotab '
             f'{wm["tehisaru_kaotab_mln"]} miljonit. Kõige rohkem kahanevad kontori- ja klienditööd, aga ka veebiarendajate '
             f'({mtekst(wm["veebiarendajad_pr"])}) ja tarkvaratestijate ({mtekst(wm["tarkvaratestijad_pr"])}) töökohad.</p>'
@@ -464,7 +464,7 @@ def minu_amet(A, avaleht=False):
         kokku_ = sum(x["fte"] for x in rea) or 1
         # Väga kitsas lõik (alla 0,4% reast) jääb ilma valge eraldusjooneta, muidu muutub rea saba triibuliseks
         lõigud = "".join(f'<i data-k="{x["kood"]}"{" class=p" if x["fte"] / kokku_ < 0.004 else ""} style="flex-grow:{x["fte"]}" '
-                         f'title="{e(x["nimi"])}: {pr(x["fte"], 0)} töötajat"></i>' for x in rea)
+                         f'title="{e(x["nimi"])}: {arv(x["fte"]) if x["fte"] >= 10000 else pr(x["fte"], 0)} töötajat"></i>' for x in rea)
         redel_read.append(
             f'<div class="rd-r" data-a="{a}"><span class="rd-s">{e(REDELI_SILT[a])}<small>{e(M.ASTE_NIMI[a])}</small></span>'
             f'<span class="rd-rada"><span class="rd-t" style="width:{100 * K["osa"][a] / suurim:.1f}%">{lõigud}</span></span>'
@@ -565,7 +565,7 @@ def too(A, N, tana):
     rr = reg.lisa["rida"]
     out.append(jaotis("tootus", "Kas töötuid on rohkem?",
                       f'{kuus(reg.periood)} oli registreeritud töötuid <b>{reg.tekst}</b>, aasta varem {arv(next(n for k, n in rr if k == rr[-13][0]))}. Töötuse määr oli {une.tekst}.',
-                      f'<div class="kaks">{figuur("Registreeritud töötud kuu lõpus", f"{kp(rr[0][0])} – {kp(rr[-1][0])}", J.joon(rr, f"Registreeritud töötuid {reg.tekst}, aasta varem vähem/rohkem", x_silt=kp, y_silt=arv), [(reg.allikas, reg.url, "")])}'
+                      f'<div class="kaks">{figuur("Registreeritud töötud kuu lõpus", f"{kp(rr[0][0])} – {kp(rr[-1][0])}", J.joon(rr, f"Registreeritud töötuid {reg.tekst}, aasta varem {arv(next(n for k, n in rr if k == rr[-13][0]))}", x_silt=kp, y_silt=arv), [(reg.allikas, reg.url, "")])}'
                       f'<div>{nr_kast(reg, True)}{nr_kast(une)}{nr_kast(vab)}</div></div>',
                       ei_naita="Seda, kas keegi kaotas töö tehisaru tõttu. Töötus sõltub kogu majandusest."))
 
@@ -872,7 +872,7 @@ def suund(A, N, tana):
                       f'Hõivatutest jättis tehisaru kasutamata oskuse puudumise tõttu <b>{puud.tekst}</b>, vajaduse puudumise tõttu {puud.vordlus.split()[-1]}.',
                       f'<div class="kaks"><div>{nr_kast(puud, True)}</div><div>'
                       + vaidlus("Kas tehisaru tuleb õppida nagu tööriista?",
-                                "Lex Fridmani külalistest seitse (Steinberger, Huang, DHH, Hassabis, Sweeney, Tao, Andreessen) soovitavad õppida tööriistu ise kasutama ja harjutada.",
+                                "Lex Fridmani külalistest seitse (Steinberger, Huang, DHH, Hassabis, Sweeney, Tao, Andreessen) soovitab õppida tööriistu ise kasutama ja harjutada.",
                                 f"Eesti andmed: oskuse puudust nimetas {puud.tekst} hõivatutest; sagedasem põhjus oli, et vajadust ei olnud.")
                       + "</div></div>",
                       ei_naita="Kas kasutajad oskavad tehisaru hästi kasutada. Küsitlus küsib ainult mittekasutajatelt põhjust."))
@@ -926,7 +926,7 @@ def suudab(A, N, tana):
                       f'{e(v["nimi"])} lahendas pooltel kordadel ülesande, mis võtab asjatundjal <b>{e(mudelid.kestus(v["min"]))}</b>.',
                       f'<div class="kaks">{figuur("Ülesande pikkus, mida mudel lahendab pooltel kordadel", "Iga punkt on mudel, mis oli ilmumisel METR-i mõõdetutest parim; logaritmiline skaala", J.metr(K["mud"], "Ülesande pikkus kasvab ühtlases tempos"), [(M["allikas"], M["url"], f"CC BY 4.0, loetud {loetud}")])}'
                       f'<div>{nr_kast(m, True)}</div></div>',
-                      ei_naita=f'Kas mudel teeb sama töö töökohal. Üle {mudelid.kestus(K["ebakindel"])} pikkuste ülesannete mõõtmist peab METR ise ebakindlaks.'))
+                      ei_naita=f'Kas mudel teeb sama töö töökohal. Üle {round(K["ebakindel"] / 60)} tunni pikkuste ülesannete mõõtmist peab METR ise ebakindlaks.'))
 
     p = pv.lisa["pohj"]
     read = sorted(((POHJUS[kk], x, "") for kk, x in p.items()), key=lambda r: -r[1])

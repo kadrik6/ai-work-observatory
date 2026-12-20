@@ -11,7 +11,7 @@
  "markus": "Arvud on joonise sõlmede siltidelt (loetud käsitsi 1.12.2026); mõlema poole summa on 175. Joonis näitab ainult summasid, mitte seda, kust kuhu ülesanne liikus. Esimene rida: enne = ülesanded, mida varem polnud (uus töö); nüüd = ülesanded, mida enam keegi ei tee (automatiseeritud).",
  "read": [
   {
-   "roll": "Keegi (uus töö / automatiseeritud)",
+   "roll": "Mitte keegi (uus töö / automatiseeritud)",
    "enne": 68,
    "nyyd": 37
   },

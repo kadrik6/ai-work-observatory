@@ -13,7 +13,7 @@ from andmekiht import EL, JUUR, VORRELDAVAD, AndmeViga
 
 RIIGID = {
     "EE": "Eesti", "FI": "Soome", "SE": "Rootsi", "DK": "Taani", "NO": "Norra", "DE": "Saksamaa", "NL": "Holland",
-    EL: "EL keskmine", "UK": "Ühendkuningriik", "US": "USA", "CA": "Kanada",
+    EL: "ELi keskmine", "UK": "Ühendkuningriik", "US": "USA", "CA": "Kanada",
     "AT": "Austria", "BE": "Belgia", "BG": "Bulgaaria", "CY": "Küpros", "CZ": "Tšehhi", "EL": "Kreeka",
     "ES": "Hispaania", "FR": "Prantsusmaa", "HR": "Horvaatia", "HU": "Ungari", "IE": "Iirimaa", "IT": "Itaalia",
     "LT": "Leedu", "LU": "Luksemburg", "LV": "Läti", "MT": "Malta", "PL": "Poola", "PT": "Portugal",

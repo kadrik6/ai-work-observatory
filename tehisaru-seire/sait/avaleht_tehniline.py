@@ -17,6 +17,7 @@ MARGI_NIMI = {"AI-agendid": "agendid", "ChatGPT/OpenAI": "OpenAI / Codex", "vekt
 OSASTAV = {"AI-agendid": "agente", "Claude": "Claude'i", "Cursor": "Cursorit", "GitHub Copilot": "Copilotit",
            "ChatGPT/OpenAI": "OpenAI tööriistu", "Gemini": "Geminit", "LLM": "LLM-e", "RAG": "RAG-i", "MCP": "MCP-d",
            "evals": "evals'e", "vektorotsing": "vektorotsingut", "fine-tuning": "fine-tuningut"}
+MITMUSES = {"AI-agendid", "ChatGPT/OpenAI", "LLM", "evals"}  # osastav on mitmuses: „neid nimetab“, mitte „seda nimetab“
 TOORIISTAD = ("Claude", "Cursor", "GitHub Copilot", "ChatGPT/OpenAI", "Gemini")
 NAHTAV = 6  # Kadri 29.11.2026: loend ei tohi kõrval pikaks venida; ülejäänu klõpsu taga
 
@@ -113,7 +114,8 @@ def sec_kuulutused(T, avalehel=False):
         if m not in OSASTAV:
             raise AndmeViga(f"Avaleht: märgil {m} puudub osastav (avaleht_tehniline.OSASTAV)")
     tipp = [OSASTAV[m] for m in jarjestus if M[m] == suurim]
-    vastus = (f"Kõige sagedamini {_nimed(tipp)}: {'kumbagi' if len(tipp) == 2 else 'igaüht' if len(tipp) > 2 else 'seda'} "
+    uks = "neid" if jarjestus[0] in MITMUSES else "seda"
+    vastus = (f"Kõige sagedamini {_nimed(tipp)}: {'kumbagi' if len(tipp) == 2 else 'igaüht' if len(tipp) > 2 else uks} "
               f"nimetab {suurim} tööandjat")
     lopp = max(5, suurim)
     ribad = lihtribad([(margi_nimi(m), M[m], str(M[m])) for m in jarjestus], lopp, samm=1 if lopp <= 6 else 2, uhik="",

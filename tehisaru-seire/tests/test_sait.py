@@ -168,7 +168,7 @@ def test_kaardil_on_koik_27_riiki_oige_varviga(A, sait):
         assert re.search(rf'<path class="k{k}( fookus)?" d="[^"]+" data-n="{nimi}" data-v="{komponendid.pr(v["vaartus"])}%"', graafik), g
     # Kadri 11.11.2026: Eesti eraldi silti kaardil pole; number tuleb hõljudes ja kõrvaltabelist
     assert 'class="k2 fookus"' in graafik and 'data-n="Eesti" data-v="23,4%"' in graafik and "kaart-silt" not in graafik
-    assert "EL keskmine 20,0%" in tekst(graafik)
+    assert "ELi keskmine 20,0%" in tekst(graafik)
 
 
 # ------------------------------------------------------------------ uued vaated (5.11.2026)

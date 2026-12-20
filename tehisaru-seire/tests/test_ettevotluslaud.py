@@ -105,7 +105,7 @@ def test_pingeread_ja_eli_keskmine(sait):
         pn = _paneel(m, pid)
         kaart_osa = pn.split('<div class="ekb-kaart">')[1].split('<div class="ekb-bump">')[0]
         assert len(re.findall(r'<path class="k\d', kaart_osa)) == 27 and 'class="k' in kaart_osa and " fookus" in kaart_osa, nid
-        assert f"{y}, % hõivatutest" in kaart_osa and "EL keskmine" in kaart_osa, nid
+        assert f"{y}, % hõivatutest" in kaart_osa and "ELi keskmine" in kaart_osa, nid
         assert '<svg class="bump lai" viewBox="0 0 640 ' in pn.split('<div class="ekb-bump">')[1], nid
         assert 'viewBox="0 0 640 592"' in pn or 'viewBox="0 0 640 252"' in pn, nid  # 40 + N·20 + 12
 

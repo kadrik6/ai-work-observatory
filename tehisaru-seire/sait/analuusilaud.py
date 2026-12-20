@@ -465,7 +465,7 @@ def _el_viide(A, nid, aasta):
         v = andmed.leia(A, EB, EL, aasta)["vaartus"]
     except AndmeViga:
         return {}
-    return dict(viide=v, viite_nimi=f"EL keskmine {pr(v)}%")
+    return dict(viide=v, viite_nimi=f"ELi keskmine {pr(v)}%")
 
 
 # ---------------------------------------------------------------- leht

@@ -221,7 +221,7 @@ def tahvli_read(U):
              mrk=(f"Claude Code'i kasutatakse tööl kaks korda sagedamini kui GitHub Copilotit ({pr(juuli['Copilot'], 0)}%). "
                   f"Suhteliselt kasvas kõige kiiremini OpenAI Codex: jaanuaris {pr(jaan['Codex'], 0)}%, mai–juulis {pr(juuli['Codex'], 0)}%. "
                   "Üks arendaja võib kasutada mitut tööriista."),
-             liik="mõõdetud", allikas="JetBrains AI Pulse (jaanuar 2026) ja Developer Ecosystem 2026", kuup="jaanuar – juuli 2026"),
+             liik="mõõdetud", allikas="JetBrains AI Pulse (jaanuar 2026) ja Developer Ecosystem 2026", kuup="jaanuar–juuli 2026"),
         dict(kys="Mis taandub?", ank="agendid", ava="Vaata kõiki tööriistu",
              sona=" ja ".join(taandub), arv=" ja ".join(f"{pr(juuli[k], 0)}%" for k in taandub),
              all="kasutab tööl; varem " + " ja ".join(f"{pr(algus[k], 0)}%" for k in taandub),
@@ -283,9 +283,9 @@ def tahvel(U, A=None):
             liik="arvutatud", allikas="Seire arvutus CV.ee kuulutustest", kuup=kp(T["kuupaev"])))
     html = tt.vastustahvel("tv-tahvel", "Mis arendajate töövahendites muutub?",
                            "Iga rida on ühest allikast ja oma skaalal; eri ridade numbreid ei võrrelda. Kõik numbrid on kogu maailma kohta.", read)
-    ee = ("Eesti arendajate tööriistade kasutust ei mõõda ükski uuring (Stack Overflow 2026 vastas Eestist 35 inimest); "
+    ee = ("Eesti arendajate tööriistade kasutust ei mõõda ükski uuring (Stack Overflow 2026. aasta küsitlusele vastas Eestist 35 inimest); "
           "CV.ee kuulutused näitavad ainult, mida tööandjad küsivad." if T else
-          "Eesti arendajate kohta eraldi numbrit ei ole (Stack Overflow 2026 vastas Eestist 35 inimest).")
+          "Eesti arendajate kohta eraldi numbrit ei ole (Stack Overflow 2026. aasta küsitlusele vastas Eestist 35 inimest).")
     ei_tea = (f'<p class="allikas"><b>Mida me ei tea:</b> {ee} Oma arvutis töötavate mudelite kasutuse kohta pole '
               'esinduslikku numbrit.</p>')
     i = html.rindex("</section>")
@@ -357,7 +357,7 @@ def sec_agendid(U):
                ("JetBrains Developer Ecosystem 2026", r_n["url"], "mai–juuli 2026")])}
 </section>
 <section class="pn sp6" id="agendi-pr" aria-labelledby="h-agendi-pr">
-  <div class="pn-h"><h2 id="h-agendi-pr">GitHubis alustas agent pool aastaga <b>{pr(pr0, 0)}%-lt üle {pr(pr1, 0)}%-ni</b> uutest koodimuudatustest</h2></div>
+  <div class="pn-h"><h2 id="h-agendi-pr">GitHubis kasvas agendi alustatud koodimuudatuste osa poole aastaga <b>{pr(pr0, 0)}%-lt üle {pr(pr1, 0)}%</b></h2></div>
   <p class="ps">Osa GitHubi muudatusettepanekutest (PR), mille esimese mustandi tegi tuvastatav agent. See on platvormi enda mõõtmine ja alampiir: agenti, mis end ei märgi, ei loeta.</p>
   {gh}
   {allikarida([("GitHub Octoverse 2026", r_pr["url"], "")])}
@@ -525,7 +525,7 @@ def uksikasjad(U, L, A=None, ette=()):
 </ul>"""
     ei_tea = """
 <ul>
-<li><b>Eesti arendajate tööriistade kasutuse kohta eraldi numbrit ei ole:</b> Stack Overflow 2026 vastas Eestist 35 inimest ja JetBrains Eesti jaotust ei avalda.@EESTI@</li>
+<li><b>Eesti arendajate tööriistade kasutuse kohta eraldi numbrit ei ole:</b> Stack Overflow 2026. aasta küsitlusele vastas Eestist 35 inimest ja JetBrains Eesti jaotust ei avalda.@EESTI@</li>
 <li><b>Kui suur osa tööst käib terminalis ja kui suur arenduskeskkonnas, ei mõõda keegi otse.</b> Allalaadimised näitavad suunda, mitte kasutajate arvu.</li>
 <li><b>Küsitlustele vastavad need, kes ise tahavad.</b> Stack Overflow ja JetBrainsi vastajad ei ole kõigi arendajate juhuvalim; JetBrains kaalub tulemusi, Stack Overflow mitte.</li>
 <li><b>Allikaid ei liideta.</b> Stack Overflow ja JetBrainsi numbreid ei panda ühte aegritta, sest küsimus ja vastajad on erinevad.</li>
