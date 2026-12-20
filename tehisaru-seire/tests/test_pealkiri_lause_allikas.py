@@ -69,6 +69,29 @@ def test_pealkiri_lause_ja_allikas(sait, fail):
         assert not [s for s in VOORAD if s in t or s in tekst(h1)], (fail, "pealkirja all on teise riigi number", t)
 
 
+def test_samas_ametis_pealkiri_ka_siis_kui_it_kuulutusi_on_liiga_vahe(tmp_path):
+    """20.12.2026: loetavaid IT-kuulutusi oli 99 (piir 100) ja igapäevane ehitus kukkus. Pealkiri, lause ja allikas
+    peavad siis samuti olema paigas; lause ütleb, miks valdkondade osa ei ole."""
+    import copy
+    import kasvavad
+    A = copy.deepcopy(andmekiht.lae())
+    O = A["ai_kuulutused"]["oskused"]
+    it = next(f for f in O["valdkonniti"] if f["nimi"] == "Infotehnoloogia")
+    it["loetavaid"] = kasvavad.SUUR_VALDKOND - 1
+    for r in it["oskused"]:
+        r["kuulutusi"] = min(r["kuulutusi"], it["loetavaid"])
+    assert kasvavad.ai_valdkonniti(kasvavad.oskused(A)) is None
+    ehita.ehita(tmp_path, A)
+    osad = pea((tmp_path / "voimalus-samas-ametis.html").read_text(encoding="utf-8"))
+    assert osad, "pealkirja all peab olema lause ja selle all allikarida"
+    h1, lause, allikas = osad
+    assert len(tekst(h1)) <= 80 and "<b>" in h1 and re.search(ARVSONA, tekst(h1)), tekst(h1)
+    t = tekst(lause)
+    assert lauseid(t) <= 2 and len(t) <= 230, (lauseid(t), len(t), t)
+    assert f"Loetavaid IT-kuulutusi oli {it['loetavaid']}" in t and "Katsetes" not in t, t
+    assert allikas.startswith("Allikas: ") and "cv.ee" in allikas, allikas
+
+
 def test_allikarida_on_enne_sakke(sait):
     """Alamlehtede sakid tulevad pärast allikarida, mitte lause ja allika vahele."""
     for fail in LEHED:

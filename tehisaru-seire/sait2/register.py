@@ -257,12 +257,26 @@ def koosta(A, tana=None):
     # ---------------------------------------------------------------- Mida õppida? (suund.html)
     O = kasvavad.oskused(A)
     V = kasvavad.ai_valdkonniti(O)
-    lisa(Nr("it-kuulutused-ai", "suund.html", "kuulutused", "IT-kuulutused, mis nimetavad tehisaru, % loetavatest",
-            f"{pr(V['it_pr'], 0)}%", kp(O["kuupaev"]),
-            f"teistes suurtes valdkondades {pr(V['min_pr'], 0)}–{pr(V['max_pr'], 0)}%", "loendus", "CV.ee kuulutused, seire loendus",
-            CV_URL, O["kuupaev"], "iga päev", V["it_pr"],
-            f"{V['it'][0]} kuulutust {V['it'][1]}-st, mille teksti saab lugeda. Märksõnade loendus, käsitsi kontrollimata.",
-            dict(V=V, O=O)))
+    if V is not None:
+        lisa(Nr("it-kuulutused-ai", "suund.html", "kuulutused", "IT-kuulutused, mis nimetavad tehisaru, % loetavatest",
+                f"{pr(V['it_pr'], 0)}%", kp(O["kuupaev"]),
+                f"teistes suurtes valdkondades {pr(V['min_pr'], 0)}–{pr(V['max_pr'], 0)}%", "loendus", "CV.ee kuulutused, seire loendus",
+                CV_URL, O["kuupaev"], "iga päev", V["it_pr"],
+                f"{V['it'][0]} kuulutust {V['it'][1]}-st, mille teksti saab lugeda. Märksõnade loendus, käsitsi kontrollimata.",
+                dict(V=V, O=O)))
+    else:
+        # 20.12.2026: pühapäeval oli loetavaid IT-kuulutusi 99 (piir kasvavad.SUUR_VALDKOND = 100) ja ehitus kukkus.
+        # Piiri ei langetata: siis näitab leht kõigi kuulutuste osa ja ütleb, et IT-kuulutusi oli eraldi osakaaluks liiga vähe.
+        it = next((f for f in O.get("valdkonniti") or [] if f["nimi"] == "Infotehnoloogia"), None)
+        tehis = next(s for s in O["oskused"] if s["ruhm"] == "tehisaru")
+        koik = tehis["kuulutusi"] / O["loetavaid"] * 100
+        n_it = it.get("loetavaid", 0) if it else 0
+        lisa(Nr("kuulutused-ai", "suund.html", "kuulutused", "Kuulutused, mis nimetavad tehisaru, % loetavatest",
+                f"{pr(koik, 0)}%", kp(O["kuupaev"]),
+                f"IT-kuulutusi oli loetavaid {n_it}, eraldi osakaaluks on vaja vähemalt {kasvavad.SUUR_VALDKOND}",
+                "loendus", "CV.ee kuulutused, seire loendus", CV_URL, O["kuupaev"], "iga päev", koik,
+                f"{tehis['kuulutusi']} kuulutust {O['loetavaid']}-st, mille teksti saab lugeda. Märksõnade loendus, käsitsi kontrollimata.",
+                dict(V=None, O=O, n_it=n_it)))
 
     puud = _ryhm(A, "IT72", "I_IUAIR_2", "SAL_SELF_FAM")
     vaj = _ryhm(A, "IT72", "I_IUAIR_0", "SAL_SELF_FAM")
