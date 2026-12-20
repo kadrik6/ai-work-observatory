@@ -239,12 +239,14 @@ def test_oskuste_plokk_utleb_et_jarjestus_kehtib_nimestiku_piires(A, sait):
         assert f"Seire loeb {n} oskust ja tööriista; üldoskusi, nagu suhtlemisoskus ja meeskonnatöö, nende seas ei ole" in k
     assert "kehtib järjestus ainult nimestiku piires" in k
     # pealkirjad ei väida järjestust kõigi oskuste seas
+    # 20.12.2026: kui loetavaid IT-kuulutusi on alla kv.SUUR_VALDKOND, ei ole IT osakaalu pealkirjas (vana pealkiri jääb)
+    it_ees = "IT-kuulutustest" if kv.ai_valdkonniti(kv.oskused(A)) else "Tehisaru mainib"
     for f in (SAMAS,):  # 2.12.2026: ülevaateleht kadus
         h1 = tekst(re.search(r"<h1>(.*?)</h1>", sait[f], re.S).group(1))
-        assert "älgitud oskus" not in h1 and "IT-kuulutustest" in h1, f
+        assert "älgitud oskus" not in h1 and it_ees in h1, f
     # ring 10: avalehel on suuna pealkiri esimesel uksel („Kus on võimalus?“)
     uks = tekst(sait["index.html"].split('id="uksed"')[1].split("</li>")[0])
-    assert "älgitud oskus" not in uks and "IT-kuulutustest" in uks
+    assert "älgitud oskus" not in uks and it_ees in uks
 
 
 # ------------------------------------------------------------------ laiendatud nimestik: keeled ja üldoskused eraldi

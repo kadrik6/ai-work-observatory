@@ -700,3 +700,22 @@ def test_kuu_nimi_lauses_kaandub_ja_kui_lause_ees_on_koma(ehitatud):
         assert not re.search(rf"\b(?:oli|lõim on) (?:{kuud}) 20\d\d\b", tekst, re.I), nimi
         assert not re.search(r"uueneb kui\b|uueneb ühekordne|Küsitlus oli (?:" + kuud + ")", tekst), nimi
     assert re.search(r"\d{4}\. aasta \w+s oli registreeritud töötuid", re.sub(r"<[^>]+>", "", lehed["too.html"]))
+
+
+def test_suund_ehitub_ka_siis_kui_it_kuulutusi_on_liiga_vahe(tmp_path):
+    """20.12.2026: pühapäeval oli loetavaid IT-kuulutusi 99 (piir 100) ja igapäevane ehitus kukkus register.py-s.
+    Piir jääb samaks; leht näitab siis kõigi kuulutuste osa ja ütleb, et IT-kuulutusi oli eraldi osakaaluks liiga vähe."""
+    import copy
+    import kasvavad
+    A = copy.deepcopy(andmekiht.lae())
+    O = A["ai_kuulutused"]["oskused"]
+    it = next(f for f in O["valdkonniti"] if f["nimi"] == "Infotehnoloogia")
+    it["loetavaid"] = kasvavad.SUUR_VALDKOND - 1
+    for r in it["oskused"]:
+        r["kuulutusi"] = min(r["kuulutusi"], it["loetavaid"])
+    v, N = ehita2.ehita(tmp_path / "s", tana=TANA, A=A)
+    assert "it-kuulutused-ai" not in N and N["kuulutused-ai"].vordlus.startswith(f"IT-kuulutusi oli loetavaid {it['loetavaid']}")
+    s = (v / "suund.html").read_text(encoding="utf-8")
+    assert re.search(r"<h1>Loetavatest kuulutustest <b>\d+% nimetab tehisaru</b></h1>", s)
+    assert f"IT-kuulutusi oli sel päeval loetavaid {it['loetavaid']}, eraldi osakaaluks on seda liiga vähe." in s
+    assert ">Infotehnoloogia<" not in s.split('id="kuulutused"')[1].split("</section>")[0]

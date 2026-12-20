@@ -18,6 +18,7 @@ sys.path.insert(0, str(SIIN))
 
 import joonised as J  # noqa: E402
 import mudelid  # noqa: E402
+import kasvavad  # noqa: E402
 from andmekiht import AndmeViga  # noqa: E402
 from komponendid import e, kp, kuus, pr  # noqa: E402
 from register import LIIGID, REPO, TT2109_URL, _csv, arv, mtekst, oskuste_kaart, tuhat, wef  # noqa: E402
@@ -778,11 +779,14 @@ def oppida(K):
 
 
 def suund(A, N, tana):
-    kk, puud, am = N["it-kuulutused-ai"], N["oskuse-puudus"], N["kasvavad-ametid"]
+    kk, puud, am = N.get("it-kuulutused-ai") or N["kuulutused-ai"], N["oskuse-puudus"], N["kasvavad-ametid"]
     V, O = kk.lisa["V"], kk.lisa["O"]
     tehis = next(s for s in O["oskused"] if s["ruhm"] == "tehisaru")
     koik_pr = tehis["kuulutusi"] / O["loetavaid"] * 100
-    h1 = f'IT-kuulutustest <b>{pr(V["it_pr"], 0)}% nimetab tehisaru</b>, kõigist kuulutustest {pr(koik_pr, 0)}%'
+    if V:
+        h1 = f'IT-kuulutustest <b>{pr(V["it_pr"], 0)}% nimetab tehisaru</b>, kõigist kuulutustest {pr(koik_pr, 0)}%'
+    else:  # IT-kuulutusi oli eraldi osakaaluks liiga vähe (register.py, 20.12.2026)
+        h1 = f'Loetavatest kuulutustest <b>{pr(koik_pr, 0)}% nimetab tehisaru</b>'
     lause = (f'Need on CV.ee kuulutused, mille teksti saab lugeda ({kp(O["kuupaev"])}). '
              f'Hõivatutest jättis tehisaru kasutamata oskuse puudumise tõttu {puud.tekst}.')
     out = [pea(h1, lause, [("CV.ee kuulutused, seire loendus", kk.url, kp(O["kuupaev"])), (puud.allikas, puud.url, "")], kys("suund")[3])]
@@ -798,11 +802,21 @@ def suund(A, N, tana):
                             f'<p class="allikas">Allikad: {", ".join(_allikalink(K, a) for a in ("oska", "eestiai", "digcomp", "oecd"))}.</p>'),
                       lisa_pealkiri="Kust kaart tuleb"))
 
-    valdk = [(V["it"] and "Infotehnoloogia", V["it_pr"], f'{V["it"][0]} / {V["it"][1]}')] + \
-            sorted(((n, a / b * 100, f"{a} / {b}") for n, a, b in V["muud"]), key=lambda r: -r[1])
-    min_n = V["min_n"]
+    if V:
+        valdk = [(V["it"] and "Infotehnoloogia", V["it_pr"], f'{V["it"][0]} / {V["it"][1]}')] + \
+                sorted(((n, a / b * 100, f"{a} / {b}") for n, a, b in V["muud"]), key=lambda r: -r[1])
+        min_n = V["min_n"]
+        k_vastus = f'IT-kuulutustest <b>{pr(V["it_pr"], 0)}%</b> nimetab tehisaru, teistes suurtes valdkondades {pr(V["min_pr"], 0)}–{pr(V["max_pr"], 0)}%.'
+    else:
+        min_n = kasvavad.SUUR_VALDKOND
+        ai = lambda f: next((r["kuulutusi"] for r in f["oskused"] if r["nimi"] == "Tehisaru"), 0)  # noqa: E731
+        suured = [f for f in O.get("valdkonniti") or [] if f.get("loetavaid", 0) >= min_n]
+        valdk = sorted(((f["nimi"], ai(f) / f["loetavaid"] * 100, f'{ai(f)} / {f["loetavaid"]}') for f in suured), key=lambda r: -r[1])
+        osad = [r[1] for r in valdk] or [0]
+        k_vastus = (f'Valdkondades, kus on vähemalt {min_n} loetavat kuulutust, nimetab tehisaru {pr(min(osad), 0)}–{pr(max(osad), 0)}% kuulutustest. '
+                    f'IT-kuulutusi oli sel päeval loetavaid {kk.lisa["n_it"]}, eraldi osakaaluks on seda liiga vähe.')
     out.append(jaotis("kuulutused", "Kas minu valdkonnas küsitakse tehisaru?",
-                      f'IT-kuulutustest <b>{pr(V["it_pr"], 0)}%</b> nimetab tehisaru, teistes suurtes valdkondades {pr(V["min_pr"], 0)}–{pr(V["max_pr"], 0)}%.',
+                      k_vastus,
                       f'<div class="kaks">{figuur("Kuulutused, mis nimetavad tehisaru, %", f"CV.ee, valdkonnad, kus on vähemalt {min_n} loetavat kuulutust", J.ribad(valdk, 100, "Tehisaru nimetavate kuulutuste osa valdkonniti", fookus=0), [(kk.allikas, kk.url, kp(O["kuupaev"]))])}'
                       f'<div>{nr_kast(kk, True)}</div></div>',
                       ei_naita="Kas tööandja päriselt eeldab tehisaru oskust. Loendus otsib märksõnu; „tehisaru“ võib olla ka ettevõtte tutvustuses."))

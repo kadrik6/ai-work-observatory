@@ -144,6 +144,14 @@ def samas_h1(A):
                 f"Arvesse läksid kuulutused, mille teksti saab lugeda: IT-s {it_k} kuulutust {it_n}-st. "
                 f"IT arvus võivad olla ka tehisaru- ja andmeametite kuulutused, nii et teiste IT-ametite osa võib olla väiksem. ¶ "
                 f'[CV.ee avalik otsing](https://www.cv.ee/et/search), {kp(O["kuupaev"])}')
+    if O is not None:
+        # 20.12.2026: loetavaid IT-kuulutusi oli 99 (piir kv.SUUR_VALDKOND); pealkiri ütleb kõigi kuulutuste arvu ja
+        # lause ütleb, miks valdkondade osa ei ole. Üks allikas (CV.ee), seega katsete kiirus siia ei tule.
+        it = next((f for f in O.get("valdkonniti") or [] if f["nimi"] == "Infotehnoloogia"), None)
+        return (f"Tehisaru mainib **{K['mainib']} kuulutust** väljaspool tehisaru- ja andmeameteid ¦ "
+                f"{kokku_l} Loetavaid IT-kuulutusi oli {it.get('loetavaid', 0) if it else 0}, "
+                f"valdkonna osakaaluks on vaja vähemalt {kv.SUUR_VALDKOND}. ¶ "
+                f"[CV.ee avalik otsing](https://www.cv.ee/et/search), {kp(K['kuup'])}")
     return (f"Tehisaru mainib **{K['mainib']} kuulutust** väljaspool tehisaru- ja andmeameteid ¦ "
             f"{kokku_l} Katsetes tehti ülesanne tehisaruga kuni {pr(Z['max'], 0)}% kiiremini.{neg_l}")
 

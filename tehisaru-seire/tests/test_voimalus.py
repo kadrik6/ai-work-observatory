@@ -227,4 +227,6 @@ def test_avalehe_neli_ust_on_menuu_kusimused(A, sait):
     assert 'class="tn-rida"' not in sait["index.html"]
     import kasvavad
     if kasvavad.oskused(A) is not None:
-        assert uksed[0][0] == YLD and "IT-kuulutustest" in tekst(uksed[0][2]) and "jälgitud" not in tekst(uksed[0][2])
+        # 20.12.2026: alla kasvavad.SUUR_VALDKOND loetava IT-kuulutusega päeval on uksel vana pealkiri
+        it_ees = "IT-kuulutustest" if kasvavad.ai_valdkonniti(kasvavad.oskused(A)) else "Tehisaru mainib"
+        assert uksed[0][0] == YLD and it_ees in tekst(uksed[0][2]) and "jälgitud" not in tekst(uksed[0][2])
