@@ -1,7 +1,7 @@
 {
  "allikas": "Stack Overflow Developer Survey 2026, https://survey.stackoverflow.co/2026/ai/data ja /technology/data",
  "loetud": "2026-12-01",
- "valim": "30 903 kehtivat vastust 169 riigist, küsitlus 23.06–5.08.2026; ise valitud",
+ "valim": "30 903 kehtivat vastust 169 riigist, küsitlus 23.06–5.08.2026; vastajad osalesid omal soovil",
  "protsendi_alus": "rühma küsimusele vastanud (Used · n)",
  "ryhmad": [
   {
@@ -187,6 +187,6 @@
    ]
   }
  ],
- "puudub": "Vektorandmebaase 2026. aasta küsitlus ei küsinud.",
+ "puudub": "Vektorandmebaaside kohta 2026. aasta küsitluses ei küsitud.",
  "url": "https://survey.stackoverflow.co/2026/ai/data"
 }

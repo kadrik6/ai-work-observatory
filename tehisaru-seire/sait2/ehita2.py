@@ -236,7 +236,7 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
         if siia:
             title, sisu = tehtud[fail]
             lingid = ", ".join(f'<a href="{f}">{e(n)}</a>' for f, n in siia)
-            tehtud[fail] = (title, sisu + f'<p class="laud-viide">Kogu tehniline pilt töölauas: {lingid}.</p>')
+            tehtud[fail] = (title, sisu + f'<p class="laud-viide">Kogu tehniline pilt Töölaual: {lingid}.</p>')
     kys_kirjeldus = {f: taisk for _, f, _, taisk in L.KYSIMUSED}
     for fail, (title, sisu) in tehtud.items():
         kirj = (kys_kirjeldus[fail] + " " + KIRJELDUS) if fail in kys_kirjeldus else KIRJELDUS

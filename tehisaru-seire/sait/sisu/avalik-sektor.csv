@@ -6,8 +6,8 @@ hindamine-vfm-juhid,35,,,"hindamistest kasutas raha väärtuse (VfM) hindamist, 
 hindamine-vfm-tootajad,23,,,"hindamistest kasutas raha väärtuse (VfM) hindamist, töötajate järgi","6. peatükk, joonis 6.3 (lk 132)",
 hindamine-protsess-juhid,40,,,"hindamistest oli protsessi hindamine, juhtide järgi","6. peatükk, joonis 6.4 (lk 133)",
 hindamine-protsess-tootajad,48,,,"hindamistest oli protsessi hindamine, töötajate järgi","6. peatükk, joonis 6.3 (lk 132)",
-genai-kesk,28,48,170,keskvalitsuse innovaatoritest kasutas oma uuenduses generatiivset tehisaru,"7. peatükk, joonis 7.2","Küsiti ainult neilt, kes tegid 24 kuu jooksul uuenduse. Ei ole kõigi teenistujate osakaal."
-genai-kov,27,19,71,omavalitsuste innovaatoritest kasutas oma uuenduses generatiivset tehisaru,"7. peatükk, joonis 7.2",
+genai-kesk,28,48,170,keskvalitsuse uuendajatest kasutas oma uuenduses generatiivset tehisaru,"7. peatükk, joonis 7.2","Küsiti ainult neilt, kes tegid 24 kuu jooksul uuenduse. See ei ole kõigi teenistujate osakaal."
+genai-kov,27,19,71,omavalitsuste uuendajatest kasutas oma uuenduses generatiivset tehisaru,"7. peatükk, joonis 7.2",
 klaster-eesliin,27,,73,asutust on võimestatud eestvedajad (empowered front-runners),4. peatükk,"Kõige rohkem uuendusi ja tulemusi, kõrgeim psühholoogiline turvalisus ja riskivalmidus."
 klaster-enamus,40,,73,asutust on piiratud võimalustega enamus (constrained majority),4. peatükk,"Suurim rühm. Veidi alla keskmise peaaegu kõigis näitajates; OECD kirjeldab seda inertsina, mitte vastuseisuna."
 klaster-vaikesed,6,,73,asutust on väikesed iseseisvad kasutuselevõtjad (disconnected adopters),4. peatükk,"Väga väikesed asutused (keskmiselt umbes 4 töötajat). Generatiivse tehisaru kasutuses teistest rühmadest ees. Väike rühm, üldistada ettevaatlikult."
@@ -40,9 +40,9 @@ oskus-strateegia,28,,417,vastustest nimetas strateegilise juhtimise ja teenused,
 oskus-suhtlus,11,,417,vastustest nimetas suhtluse ja mõjutamise,"7. peatükk, joonis 7.8 (lk 162)",
 oskus-digi,9,,417,vastustest nimetas digi- ja andmeoskused,"7. peatükk, joonis 7.8 (lk 162)",
 oskus-andmeotsused,8,,417,vastustest nimetas andmepõhised otsused,"7. peatükk, joonis 7.8 (lk 162)",
-oskus-arendus,8,,417,vastustest nimetas tehisaruoskuste arendamise,"7. peatükk, joonis 7.8 (lk 162)","OECD hoiatab, et kui tehisaru tööriistu ostetakse ilma oma projektijuhtimise oskuseta, jäävad need töösse sidumata (lk 161–162)."
+oskus-arendus,8,,417,vastustest nimetas tehisaruoskuste arendamise,"7. peatükk, joonis 7.8 (lk 162)","OECD hoiatab, et kui tehisarutööriistu ostetakse ilma oma projektijuhtimise oskuseta, jäävad need töösse sidumata (lk 161–162)."
 usaldus,35,,,"eestlastest usub, et riik kasutab tehisaru teenuste paremaks kohandamiseks","7. peatükk (lk 154), OECD usalduse uuring",Eestlased suhtuvad riigi tehisaru kasutusse vähem positiivselt kui OECD riikides keskmiselt.
 raha-el,83,,,keskvalitsuse eelmise eelarveaasta uuendusrahast (umbes 6 mln eurot) tuli ELilt,2. peatükk (lk 38),Enamik uuendusi tehakse asutuse sisemiste arendusvahenditega.
 hanked-innovatsioon,1.9,,,hangete eelarvest läheb teadus- ja arendustööle või uuenduslikele lahendustele (alla 1% hangete arvust),"2. peatükk (lk 41), andmed Põllu (2026)","Riigi siht on, et innovatsioonihanked oleksid 2% kõigist hangetest aastaks 2027 ja 5% aastaks 2035 (OECD aruanne, lk 41 ja 49)."
-hanked-pole,88,,,vastanud asutustest ei teinud ühtegi innovatsioonihanget,"2. peatükk, joonis 2.9 (lk 42)","Valim on väike: joonisel on n = 16. Joonise märkuse järgi on n hangete arv, seepärast ei näita me asutuste arvu."
+hanked-pole,88,,,vastanud asutustest ei teinud ühtegi innovatsioonihanget,"2. peatükk, joonis 2.9 (lk 42)","Valim on väike: joonisel on n = 16. Joonise märkuse järgi on n hangete arv, seepärast seire asutuste arvu ei näita."
 innovatsioonifond,60,,,Riigikantselei avaliku sektori innovatsioonifond aastatel 2023–2029 (ELi raha),"2. peatükk, kast 2.2 (lk 39)","Fond toetab katsetamist, mitte laiendamist. Aruande ühes peatükis on kirjas, et fond on lõpetamisel (lk 134); kokkuvõttes soovitab OECD seda jätkata ja tugevdada."

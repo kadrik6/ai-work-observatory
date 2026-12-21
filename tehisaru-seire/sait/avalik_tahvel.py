@@ -17,7 +17,7 @@ ET = [("Uurimine", "etapp-uurimine"), ("Ideed", "etapp-ideed"), ("Prototüüp", 
       ("Hindamine", "etapp-hindamine"), ("Otsus", "etapp-otsus")]
 MO = [("Eesmärk", "eesmark"), ("Potentsiaal", "potentsiaal"), ("Võimekus", "voimekus"), ("Mõju", "moju")]
 HM = [("Protsess", "hindamine-protsess-tootajad"), ("Tasuvus", "hindamine-vfm-tootajad"), ("Teooriapõhine", "hindamine-teooria-tootajad"),
-      ("Kulud ja tulud", "hindamine-cba-tootajad"), ("Katse (RCT)", "hindamine-rct-tootajad"), ("Kvaasikatse", "hindamine-kvaasi-tootajad")]
+      ("Kulud ja tulud", "hindamine-cba-tootajad"), ("Juhuslikustatud katse", "hindamine-rct-tootajad"), ("Kvaasikatse", "hindamine-kvaasi-tootajad")]
 OSK = [("Tehisaru kasutuselevõtt", "oskus-kasutuselevott"), ("Strateegiline juhtimine", "oskus-strateegia"), ("Suhtlus", "oskus-suhtlus"),
        ("Digi- ja andmeoskused", "oskus-digi"), ("Andmepõhised otsused", "oskus-andmeotsused"), ("Tehisaruoskuste arendamine", "oskus-arendus")]
 
@@ -59,15 +59,17 @@ class Andmed:
         return float(self.O[i]["vaartus"])
 
 
-def kaks_riba(read, skaala=100, w=150, h=34):
-    """Kaks horisontaalset riba samal skaalal ja samal alusel (sama küsitlus). read: [(silt, väärtus, fookus)]."""
+def kaks_riba(read, skaala=100, w=150, h=34, nimed=None):
+    """Kaks horisontaalset riba samal skaalal ja samal alusel (sama küsitlus). read: [(silt, väärtus, fookus)].
+    nimed: ridade täisnimed ekraanilugejale, kui silt joonisel on lühend (keeletoimetus 20.12.2026)."""
     out = []
     for i, (silt, val, f) in enumerate(read):
         y = 2 + i * 14
         out.append(f'<rect class="tv-bg" x="0" y="{y}" width="{w - 34}" height="8" rx="2"/>'
                    f'<rect class="{"tv-v" if f else "tt-jr m"}" x="0" y="{y}" width="{min(val, skaala) / skaala * (w - 34):.1f}" height="8" rx="2"/>'
                    f'<text class="tt-t{" b" if f else ""}" x="{w - 30}" y="{y + 8}">{e(silt)}</text>')
-    aria = "; ".join(f"{s} {pr(x, 0)}%" for s, x, _ in read)
+    nimed = nimed or [silt for silt, _, _ in read]
+    aria = ", ".join(f"{nimi} {pr(x, 0)}%" for nimi, (_, x, _) in zip(nimed, read))
     return f'<svg class="tt-svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{aria}">{"".join(out)}</svg>'
 
 
@@ -102,19 +104,19 @@ def read(D):
              liik="mõõdetud", allikas="OECD küsitlus", kuup="12.2025–02.2026"),
         dict(kys="Kui paljud uuendused jõuavad laiendamiseni?", ank="teekond", ava="Vaata uuenduse teekonda", sona=tt.sona_osa(v("laiendati")),
              arv=f'{pr(v("laiendati"), 0)}%', all=f'olulisimatest uuendustest; rakendati {pr(v("rakendati"), 0)}%',
-             pilt=kaks_riba([("rak.", v("rakendati"), False), ("laiend.", v("laiendati"), True)]),
+             pilt=kaks_riba([("rak.", v("rakendati"), False), ("laiend.", v("laiendati"), True)], nimed=["rakendamine", "laiendamine"]),
              mrk=f'Projektidest jõuab hindamiseni {pr(v("etapp-hindamine"), 0)}%, otsuseni {pr(v("etapp-otsus"), 0)}%.',
              liik="mõõdetud", allikas="OECD küsitlus", kuup="12.2025–02.2026"),
         dict(kys="Kui paljud uuendajad kasutavad tehisaru?", ank="tehisaru", ava="Ava tehisaru uuendustes", sona=tt.sona_osa(gk["vaartus"]),
              arv=f'{gk["vaartus"]}%', all=f'keskvalitsuse uuendajatest ({gk["lugeja"]}/{gk["nimetaja"]})',
-             pilt=kaks_riba([("kesk", v("genai-kesk"), True), ("KOV", v("genai-kov"), False)], 50),
+             pilt=kaks_riba([("kesk", v("genai-kesk"), True), ("KOV", v("genai-kov"), False)], 50, nimed=["keskvalitsus", "kohalik omavalitsus"]),
              mrk=f'Omavalitsustes {gl["vaartus"]}% ({gl["lugeja"]}/{gl["nimetaja"]}). Küsiti ainult uuenduse teinutelt.',
              liik="mõõdetud", allikas="OECD küsitlus", kuup="12.2025–02.2026"),
         dict(kys="Kas uuenduste mõju mõõdetakse?", ank="moju", ava="Ava indeks valitsemisalade kaupa",
              # Kadri 26.11.2026 (nõrgad numbrid): nähtav arv on osakaal, mida saab lugeda (katsete osa hindamistest).
              # OECD mõjuskoor 0–1 on koondhinnang ilma loetava ühikuta; see jääb märkusesse ja plokki.
              sona=sona_katse(v("hindamine-rct-tootajad")),
-             arv=f'{pr(v("hindamine-rct-tootajad"), 0)}%', all="hindamistest oli juhuvalikuga katse",
+             arv=f'{pr(v("hindamine-rct-tootajad"), 0)}%', all="hindamistest oli juhuslikustatud katse (RCT)",
              pilt=osariba(v("hindamine-rct-tootajad"), 100, silt=f'{pr(v("hindamine-rct-tootajad"), 0)}%'),
              mrk=(f'OECD mõjuskoor (0–1, kas uuenduste tulemusi mõõdetakse) on valitsemisalati {pr(v("indeks-moju-min"), 2)}–{pr(v("indeks-moju-max"), 2)}, '
                   f'võimekuse skoor {pr(v("indeks-voimekus-min"), 2)}–{pr(v("indeks-voimekus-max"), 2)}. Skoor on koondhinnang, mitte osakaal. '
@@ -166,7 +168,7 @@ def sec_teekond(D):
         if i < len(vals) - 1:
             o.append(f'<path class="av-pr" d="M{x + bw - 18:.1f},{Y(p):.1f} L{x + bw:.1f},{Y(vals[i + 1][1]):.1f}" fill="none"/>')
     xm = 40 + s * bw + bw - 9
-    o.append(f'<text class="tt-t b f" x="{xm:.1f}" y="{Y(vals[s][1]) - 30:.1f}" text-anchor="middle" style="font-size:14px">−{D.langus} p</text>')
+    o.append(f'<text class="tt-t b f" x="{xm:.1f}" y="{Y(vals[s][1]) - 30:.1f}" text-anchor="middle" style="font-size:14px">−{D.langus} pp</text>')
     aria = "Uuendusprojektid etappide kaupa: " + ", ".join(f"{n} {pr(p, 0)}%" for n, p, _ in vals)
     svg = f'<svg class="tt-svg tt-sc-lai" viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="{aria}">{"".join(o)}</svg>'
     kw, rh = 340, 40
@@ -177,12 +179,12 @@ def sec_teekond(D):
         ko.append(f'<text class="tt-t tt-as" x="0" y="{y + 13}" style="font-size:13px">{e(n)}</text><text class="tt-t" x="0" y="{y + 28}">{cnt} projekti</text>'
                   f'<rect class="{"tv-v" if f else "tt-jr m"}" x="92" y="{y + 4}" width="{XK(p) - 92:.1f}" height="18" rx="3"/>'
                   f'<text class="tt-t b{" f" if f else ""}" x="{XK(p) + 6:.1f}" y="{y + 18}" style="font-size:14px">{pr(p, 0)}%</text>')
-    ko.append(f'<text class="tt-t b f" x="{kw}" y="{8 + (s + 1) * rh - 2}" text-anchor="end" style="font-size:13px">−{D.langus} p</text>')
+    ko.append(f'<text class="tt-t b f" x="{kw}" y="{8 + (s + 1) * rh - 2}" text-anchor="end" style="font-size:13px">−{D.langus} pp</text>')
     svg += f'<svg class="tt-svg tt-sc-kitsas" viewBox="0 0 {kw} {8 + len(vals) * rh}" width="100%" role="img" aria-label="{aria}">{"".join(ko)}</svg>'
     return f"""
 <section class="jaotis" id="teekond" aria-labelledby="h-teekond">
   <header><h2 id="h-teekond"><span class="kys">Kus uuendus pidama jääb?</span> <b>Prototüübist hindamiseni jõuab {D.langus} protsendipunkti vähem projekte</b> ¦ otsuseni jõuab veerand projektidest</h2>
-  <p class="alam">Uuendusprojektide osa, mis jõudis etapini; vastajad kirjeldasid oma projekte. Olulisimatest uuendustest rakendati {pr(D.v("rakendati"), 0)}% ja laiendati {pr(D.v("laiendati"), 0)}%. Tehisaru projekte eraldi ei loendata.</p></header>
+  <p class="alam">Uuendusprojektide osa, mis jõudis etapini; vastajad kirjeldasid oma projekte. Olulisimatest uuendustest rakendati {pr(D.v("rakendati"), 0)}% ja laiendati {pr(D.v("laiendati"), 0)}%. Tehisaruprojekte eraldi ei loendata.</p></header>
   <div class="av-kaks">
     <figure class="av-fig">{svg}</figure>
     <div><p class="gt">Kuidas hinnatakse? % töötajate kirjeldatud hindamistest</p>{_mini([(n, D.v(k)) for n, k in HM], 2)}
@@ -196,13 +198,13 @@ def sec_asutused(D):
     """C: 48 asutust Riigikontrolli küsitlusest, üks ruut = üks asutus; kõrval teenistujate soovitud oskused."""
     n, k, kr, rk, O = D.n, D.k, D.kr, D.rk, D.O
     ruudud = "".join(f'<i class="av-q {"a" if i < kr else "b" if i < k else "c"}"></i>' for i in range(n))
-    lisa = " ".join(lause for lause in re.split(r"(?<=\.) ", rk["markus"]) if "ChatGPT" in lause or "Ei ole kõigi" in lause)
+    lisa = " ".join(lause for lause in re.split(r"(?<=\.) ", rk["markus"]) if "ChatGPT" in lause or "kõigi Eesti asutuste" in lause)
     if "ChatGPT" not in lisa:
         raise AndmeViga("Riigikontrolli leiu märkuses puudub ChatGPT ja Copiloti arv")
     hoiatus = O["oskus-arendus"]["markus"]
     return f"""
 <section class="jaotis" id="asutused" aria-labelledby="h-asutused">
-  <header><h2 id="h-asutused"><span class="kys">Kas tehisaru kasutus on asutustes korraldatud?</span> <b>{k} asutusest, kes kasutas tehisaru valmislahendusi, oli oma kord {k - kr}-l</b> ¦ töötajad tahavad kõige rohkem õppida just kasutuselevõttu</h2>
+  <header><h2 id="h-asutused"><span class="kys">Kas tehisaru kasutus on asutustes korraldatud?</span> <b>{k} asutusest, kes kasutas tehisaru valmislahendusi, oli oma kord {k - kr}-l</b> ¦ töötajad tahavad kõige rohkem õppida kasutuselevõttu</h2>
   <p class="alam">Riigikontrolli küsitlus {rk["aasta"]}: vastas {n} ministeeriumi ja suuremat asutust. Üks ruut on üks asutus.</p></header>
   <div class="av-kaks">
     <div><div class="av-qq" role="img" aria-label="{n} asutust: {kr} kasutas ilma korrata, {k - kr} korraga, {n - k} ei kasutanud">{ruudud}</div>

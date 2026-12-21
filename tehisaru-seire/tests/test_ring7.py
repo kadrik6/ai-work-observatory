@@ -143,7 +143,7 @@ def test_stack_overflow_nimed_on_koguja_nimestikus():
 def test_anthropicu_uuringu_summad():
     U = om.uuring()
     assert U["muutusi"] == sum(r["enne"] for r in U["read"]) == sum(r["nyyd"] for r in U["read"])
-    assert U["read"][0]["roll"].startswith("Keegi")
+    assert U["read"][0]["roll"].startswith("Mitte keegi")
 
 
 def test_hn_fail_ei_hoia_postituste_teksti():

@@ -63,7 +63,9 @@
   }
   var nf = function (x, k) {
     var o = x.toFixed(k || 0).split('.');
-    return o[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (o[1] ? ',' + o[1] : '');
+    // neljakohaline arv jääb rühmitamata (1473), alates viiest numbrist tühikuga (15 166)
+    var t = o[0].replace('-', '').length > 4 ? o[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : o[0];
+    return t + (o[1] ? ',' + o[1] : '');
   };
   var el = function (id, html) { document.getElementById(id).innerHTML = html; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };

@@ -14,7 +14,7 @@ from pathlib import Path
 
 import oskused_maailm
 from andmekiht import AndmeViga
-from komponendid import allikarida, e, kp, lihtribad, muutus, pr, tabel
+from komponendid import allikarida, e, kp, kuus, lihtribad, muutus, pr, tabel
 
 SISU = Path(__file__).resolve().parent / "sisu"
 NPM_API = "https://api.npmjs.org/downloads/range/{alg}:{lopp}/{pakett}"
@@ -91,7 +91,8 @@ def _arvu(n):
 
 
 def _tuh(s):
-    return f"{int(s):,}".replace(",", "\u00a0") if str(s).isdigit() else s
+    # neljakohaline arv rühmitamata (R36, keeletoimetus 20.12.2026)
+    return (f"{int(s):,}".replace(",", "\u00a0") if int(s) >= 10000 else str(int(s))) if str(s).isdigit() else s
 
 
 def h1(U):
@@ -187,6 +188,9 @@ def tahvli_read(U):
         raise AndmeViga(f"Arendajate tahvel: tööl on kõige levinum nüüd {levinuim}; kirjuta rida ümber")
     if not 1.75 <= juuli["Claude Code"] / juuli["Copilot"] <= 2.25:
         raise AndmeViga("Arendajate tahvel: märkus ütleb, et Claude Code'i kasutatakse kaks korda sagedamini kui Copilotit")
+    # C4 (keeletoimetus 20.12.2026): 39% ja 21% suhe on 1,86, seega „ligi kaks korda“; sõna järgib suhet
+    cc_suhe = juuli["Claude Code"] / juuli["Copilot"]
+    cc_kordi = "ligi kaks korda" if cc_suhe < 1.95 else "kaks korda" if cc_suhe <= 2.05 else "üle kahe korra"
     # Suhteline kasv (Kadri 28.11.2026): protsendipunktides kasvas enim Claude Code, kordades Codex
     suht = max(jaan, key=lambda k: juuli[k] / jaan[k])
     if suht != "Codex":
@@ -213,15 +217,15 @@ def tahvli_read(U):
         dict(kys="Kui suure osa koodimuudatustest alustab agent?", ank="agendi-pr", ava="Vaata GitHubi andmeid",
              sona=tt.sona_muutus(p1 - p0, 3, "Kasvab kiiresti", "Kahaneb", "Püsib"), arv=f"üle {pr(p1, 0)}%",
              all=f"septembris 2026, märtsis {pr(p0, 0)}%", pilt=_kaks(p0, p1, "märts", "sept"),
-             mrk="GitHubi enda mõõtmine: muudatusettepanekud, mille esimese mustandi tegi tuvastatav agent. See on alampiir: agenti, mis end ei märgi, ei loeta.",
+             mrk="GitHubi enda mõõtmine: muudatusettepanekud, mille esimese mustandi tegi tuvastatav agent. See on alampiir: agenti, mis end ei märgi, ei loendata.",
              liik="mõõdetud", allikas="GitHub Octoverse 2026", kuup="28.10.2026"),
         dict(kys="Milline tööriist on tööl kõige levinum?", ank="agendid", ava="Vaata kõiki tööriistu",
              sona=levinuim, arv=f"{pr(juuli['Claude Code'], 0)}%", all=f"kasutab tööl; 2025. aasta kevadel umbes {pr(cc0, 0)}%",
              pilt=_kalle([("Claude Code", jaan["Claude Code"], juuli["Claude Code"], True), ("Codex", jaan["Codex"], juuli["Codex"], False)]),
-             mrk=(f"Claude Code'i kasutatakse tööl kaks korda sagedamini kui GitHub Copilotit ({pr(juuli['Copilot'], 0)}%). "
+             mrk=(f"Claude Code’i kasutatakse tööl {cc_kordi} sagedamini kui GitHub Copilotit ({pr(juuli['Copilot'], 0)}%). "
                   f"Suhteliselt kasvas kõige kiiremini OpenAI Codex: jaanuaris {pr(jaan['Codex'], 0)}%, mai–juulis {pr(juuli['Codex'], 0)}%. "
                   "Üks arendaja võib kasutada mitut tööriista."),
-             liik="mõõdetud", allikas="JetBrains AI Pulse (jaanuar 2026) ja Developer Ecosystem 2026", kuup="jaanuar – juuli 2026"),
+             liik="mõõdetud", allikas="JetBrains AI Pulse (jaanuar 2026) ja Developer Ecosystem 2026", kuup="jaanuar–juuli 2026"),
         dict(kys="Mis taandub?", ank="agendid", ava="Vaata kõiki tööriistu",
              sona=" ja ".join(taandub), arv=" ja ".join(f"{pr(juuli[k], 0)}%" for k in taandub),
              all="kasutab tööl; varem " + " ja ".join(f"{pr(algus[k], 0)}%" for k in taandub),
@@ -233,11 +237,11 @@ def tahvli_read(U):
              arv=f"{pr(ag, 0)}% ja {pr(ve, 0)}%", all="kasutab koodiagenti ja vestlusrobotit, 2026",
              pilt=_kaks(ve, ag, "vestlus", "agent"),
              mrk=f"Stack Overflow 2026, kõik vastajad (n = {_tuh(_v(U, 'Kasutab koodiassistenti või koodiagenti', SO, '2026')[1]['valim_kusimusele'])}). Üks inimene võib kasutada mõlemat.",
-             liik="mõõdetud", allikas="Stack Overflow Developer Survey 2026", kuup="kogutud 23.06.–05.08.2026"),
+             liik="mõõdetud", allikas="Stack Overflow Developer Survey 2026", kuup="kogutud 23.06–5.08.2026"),
         dict(kys="Millises programmis koodi kirjutatakse?", ank="ide", ava="Vaata redaktorite muutust",
              sona="VS Code", arv=f"{pr(vs25, 0)}%", all=f"vastajatest 2025; 2018. aastal {pr(vs18, 0)}%",
              pilt=_kalle([("VS Code", vs18, vs25, True)]),
-             mrk=f"Siin on 2025, sest 2026. aastal muutus küsimus ja vastajaid oli umbes poole vähem (2026: {pr(vs26, 0)}%).",
+             mrk=f"Siin on 2025. aasta number, sest 2026. aastal muutus küsimus ja vastajaid oli umbes poole vähem (2026: {pr(vs26, 0)}%).",
              liik="mõõdetud", allikas="Stack Overflow Developer Survey", kuup="2018–2025"),
     ]
     return read
@@ -255,7 +259,7 @@ def kogemuse_rida(K, U):
                 mrk=(f"Koodiassistenti või koodiagenti kasutab {pr(a['1–5'], 0)}% 1–5, {pr(a['6–15'], 0)}% 6–15 ja "
                      f"{pr(a['16+'], 0)}% üle 15 aasta staažiga vastajatest. Stack Overflow ei avalda seda staaži järgi; arvutatud "
                      "toorandmetest, kõigi vastajate arv klapib avaldatud arvuga."),
-                liik="arvutatud", allikas="Stack Overflow Developer Survey 2026, toorandmed", kuup="kogutud 23.06.–05.08.2026")
+                liik="arvutatud", allikas="Stack Overflow Developer Survey 2026, toorandmed", kuup="kogutud 23.06–5.08.2026")
 
 
 def tahvel(U, A=None):
@@ -274,18 +278,18 @@ def tahvel(U, A=None):
             all=(f"mainib tehisaru IT-kuulutuses, mille teksti saab lugeda; tööriista nimetab {nim_t}" if loetav
                  else f"mainib tehisaru IT-kuulutuses; tööriista nimetab {nim_t}"),
             pilt=jaotusriba([("s", nim_t / n * 100), ("m", (ai_t - nim_t) / n * 100)],
-                            f"Tehisaru tööriista nimetab {nim_t}, tehisaru mainib kokku {ai_t} tööandjat {n}-st"),
+                            f"Tehisarutööriista nimetab {nim_t}, tehisaru mainib kokku {ai_t} tööandjat {n}-st"),
             mrk=(f"CV.ee Infotehnoloogia kuulutused {kp(T['kuupaev'])}, märksõnad, käsitsi kontrollimata. "
-                 + (f"IT-kuulutusi oli {T['it_kuulutusi']}; teksti saab lugeda {T['it_loetavaid']} kuulutusel {n} nimega tööandjalt, ülejäänud on pildina. " if loetav else "")
-                 + "Tume osa: nimetab tehisaru "
-                 f"tööriista; hele: mainib tehisaru muul moel. Näitab, mida tööandja kuulutuses nimetab, mitte mida arendajad kasutavad."
+                 + (f"IT-kuulutusi oli {T['it_kuulutusi']}; neist {T['it_loetavaid']} on loetava tekstiga ({n} nimega tööandjalt), ülejäänud on pildina. " if loetav else "")
+                 + "Tume osa: nimetab "
+                 f"tehisarutööriista; hele: mainib tehisaru muul moel. Näitab, mida tööandja kuulutuses nimetab, mitte mida arendajad kasutavad."
                  + (" Koodiredaktoreid ei nimetanud ükski kuulutus." if red0 else "")),
             liik="arvutatud", allikas="Seire arvutus CV.ee kuulutustest", kuup=kp(T["kuupaev"])))
     html = tt.vastustahvel("tv-tahvel", "Mis arendajate töövahendites muutub?",
                            "Iga rida on ühest allikast ja oma skaalal; eri ridade numbreid ei võrrelda. Kõik numbrid on kogu maailma kohta.", read)
-    ee = ("Eesti arendajate tööriistade kasutust ei mõõda ükski uuring (Stack Overflow 2026 vastas Eestist 35 inimest); "
-          "CV.ee kuulutused näitavad ainult, mida tööandjad küsivad." if T else
-          "Eesti arendajate kohta eraldi numbrit ei ole (Stack Overflow 2026 vastas Eestist 35 inimest).")
+    ee = ("Eesti arendajate tööriistade kasutust ei mõõda ükski uuring (Stack Overflow 2026. aasta küsitlusele vastas Eestist 35 inimest); "
+          "CV.ee kuulutused näitavad ainult, mida tööandjad nimetavad." if T else
+          "Eesti arendajate kohta eraldi numbrit ei ole (Stack Overflow 2026. aasta küsitlusele vastas Eestist 35 inimest).")
     ei_tea = (f'<p class="allikas"><b>Mida me ei tea:</b> {ee} Oma arvutis töötavate mudelite kasutuse kohta pole '
               'esinduslikku numbrit.</p>')
     i = html.rindex("</section>")
@@ -314,7 +318,7 @@ def ajastud(U):
   </header>
   <ol class="ajastud">
     {veerg("2018–2022", "Ühine redaktor", "Arendajad koonduvad ühte tasuta redaktorisse. Tehisaru on koodi kirjutamisel alles katsetus.",
-           [(f"{pr(vs18, 0)}% → {pr(vs22, 0)}%", "kasutas VS Code'i, 2018 → 2022 (Stack Overflow)")])}
+           [(f"{pr(vs18, 0)}% → {pr(vs22, 0)}%", "kasutas VS Code’i, 2018 → 2022 (Stack Overflow)")])}
     {veerg("2023–2024", "Vestlusaken ja automaatne lõpetamine", "Arendaja küsib vestlusaknas ja tehisaru pakub koodireale jätku. Koodi kirjutab arendaja ise.",
            [(f"{pr(ai23, 0)}%", "kasutas tehisaru arendustöös, 2023"), (f"{pr(gpt23, 0)}%", "tehisaruga otsijatest kasutas ChatGPT-d"),
             (f"{pr(cp23, 0)}%", "tehisaru arendustööriistade kasutajatest kasutas Copilotit")])}
@@ -352,13 +356,13 @@ def sec_agendid(U):
   <div class="pn-h"><h2 id="h-agendid">Claude Code tõusis aastaga <b>umbes {pr(cc0, 0)}%-lt {pr(seeriad[0][1][-1][1], 0)}%-le</b> arendajatest, Copilot ja Cursor langesid</h2></div>
   <p class="ps">Osa professionaalsetest arendajatest, kes kasutab tööriista tööl, %. Kolm JetBrainsi küsitlust, iga laine üle 10 000 vastaja, kaalutud sama moodi. Üks inimene võib kasutada mitut tööriista, nii et summa on üle 100%. {pr(nadal, 0)}% vastanutest kasutas mõnda agenti vähemalt kord nädalas.</p>
   {joonis}
-  {allikarida([("JetBrains Developer Ecosystem 2025", r_cc0["url"], "aprill–juuni 2025, tsiteeritud AI Pulse'is"),
+  {allikarida([("JetBrains Developer Ecosystem 2025", r_cc0["url"], "aprill–juuni 2025, tsiteeritud AI Pulse’is"),
                ("JetBrains AI Pulse, aprill 2026", _v(U, "Claude Code kasutus tööl", JBP, "2026")[1]["url"], "jaanuar 2026"),
                ("JetBrains Developer Ecosystem 2026", r_n["url"], "mai–juuli 2026")])}
 </section>
 <section class="pn sp6" id="agendi-pr" aria-labelledby="h-agendi-pr">
-  <div class="pn-h"><h2 id="h-agendi-pr">GitHubis alustas agent pool aastaga <b>{pr(pr0, 0)}%-lt üle {pr(pr1, 0)}%-ni</b> uutest koodimuudatustest</h2></div>
-  <p class="ps">Osa GitHubi muudatusettepanekutest (PR), mille esimese mustandi tegi tuvastatav agent. See on platvormi enda mõõtmine ja alampiir: agenti, mis end ei märgi, ei loeta.</p>
+  <div class="pn-h"><h2 id="h-agendi-pr">GitHubis kasvas agendi alustatud koodimuudatuste osa poole aastaga <b>{pr(pr0, 0)}%-lt üle {pr(pr1, 0)}%</b></h2></div>
+  <p class="ps">Osa GitHubi muudatusettepanekutest (PR), mille esimese mustandi tegi tuvastatav agent. See on platvormi enda mõõtmine ja alampiir: agenti, mis end ei märgi, ei loendata.</p>
   {gh}
   {allikarida([("GitHub Octoverse 2026", r_pr["url"], "")])}
 </section>
@@ -372,7 +376,7 @@ def too_sisu(U):
            ("Dokumentatsioon", "Kontrollib AI väljundit: loeb ametlikku dokumentatsiooni"), ("Ei kontrolli", "Kasutab AI väljundit kontrollimata")]
     ul = [("Kood tuttavas valdkonnas", "Kasutab AI-d: kood tuttavas valdkonnas"), ("Vigade otsing", "Kasutab AI-d: vigade otsimine ja ümberkirjutamine"),
           ("Testid", "Kasutab AI-d: testide kirjutamine"), ("Koodi ülevaatus", "Kasutab AI-d: koodi ülevaatus"),
-          ("Tootmise käitus", "Kasutab AI-d: tootmissüsteemide käitus")]
+          ("Tootmissüsteemide käitamine", "Kasutab AI-d: tootmissüsteemide käitus")]
     k = [(s, _v(U, n, SO, "2026")[0], None) for s, n in kon]
     u = [(s, _v(U, n, SO, "2026")[0], None) for s, n in ul]
     if not (k[0][1] > 50 > k[-1][1]):
@@ -386,7 +390,7 @@ def too_sisu(U):
     return f"""
 <section class="jaotis" id="too-sisu" aria-labelledby="h-too-sisu">
   <header>
-    <h2 id="h-too-sisu"><span class="kys">Mida see arendaja tööle tähendab?</span> <b>Tehisaru koodi kontrollitakse</b>: {pr(k[0][1], 0)}% käivitab selle enne kasutamist ise, kontrollimata kasutab {pr(k[-1][1], 0)}%</h2>
+    <h2 id="h-too-sisu"><span class="kys">Mida see arendaja tööle tähendab?</span> <b>Tehisaru kirjutatud koodi kontrollitakse</b>: {pr(k[0][1], 0)}% käivitab selle enne kasutamist ise, kontrollimata kasutab {pr(k[-1][1], 0)}%</h2>
     <p class="alam">Stack Overflow 2026, % küsimusele vastanutest, mitu valikut. JetBrainsi küsitluses hindasid arendajad, et agent kirjutas eelmisel kuul keskmiselt {pr(agent, 0)}% nende töökoodist täielikult ise ja {pr(kasitsi, 0)}% kirjutati täiesti käsitsi. See on enesehinnang, mitte mõõtmine.</p>
   </header>
   <div class="g12">
@@ -396,7 +400,7 @@ def too_sisu(U):
       {allikarida([("Stack Overflow 2026", r_k["url"], f"n = {_tuh(r_k['valim_kusimusele'])}")])}
     </section>
     <section class="pn sp6" aria-label="Milleks kasutatakse">
-      <h3 class="gt">Tehisaru kasutatakse kõige sagedamini koodi kirjutamiseks ({pr(u[0][1], 0)}%), tootmissüsteemide käituseks {pr(u[-1][1], 0)}%</h3>
+      <h3 class="gt">Tehisaru kasutatakse kõige sagedamini koodi kirjutamiseks ({pr(u[0][1], 0)}%), tootmissüsteemide käitamiseks {pr(u[-1][1], 0)}%</h3>
       {lihtribad(u, 100, 20, fookus=4)}
       {allikarida([("Stack Overflow 2026", r_u["url"], f"n = {_tuh(r_u['valim_kusimusele'])}"), ("JetBrains 2026", r_a["url"], "koodi osa")])}
     </section>
@@ -422,14 +426,14 @@ def sec_kasurida(L):
                  silt=f"{nimi}: allalaadimised kuus, miljonites")
         tipp_k, tipp = max(rr, key=lambda r: r[1])
         lopp_k, lopp = rr[-1]
-        tipp_lause = "" if tipp_k == lopp_k else f" Suurim kuu {tipp_k[5:]}.{tipp_k[:4]}: {_arvu(tipp)}."
+        tipp_lause = "" if tipp_k == lopp_k else f" Tipp oli {kuus(tipp_k)}: {_arvu(tipp)}."
         aasta_k = f"{int(lopp_k[:4]) - 1}{lopp_k[4:]}"
         varem = dict(rr).get(aasta_k)
-        vrd = (f"aasta varem {_arvu(varem)}" if varem else f"esimene täis kuu {rr[0][0][5:]}.{rr[0][0][:4]}: {_arvu(rr[0][1])}")
+        vrd = (f"aasta varem {_arvu(varem)}" if varem else f"esimene täis kuu oli {kp(rr[0][0])}: {_arvu(rr[0][1])}")
         paneelid.append(f"""
 <section class="pn sp3 cli" aria-label="{e(nimi)}">
   <h3 class="gt">{e(nimi)}</h3>
-  <p class="ps"><b>{_arvu(lopp)}</b> allalaadimist {lopp_k[5:]}.{lopp_k[:4]}, {vrd}.{tipp_lause}</p>
+  <p class="ps"><b>{_arvu(lopp)}</b> allalaadimist {kuus(lopp_k)}, {vrd}.{tipp_lause}</p>
   {g}
   {allikarida([(f"{t['register']}, {t['pakett']}", t["url"], f"laaditud {kp(t['laaditud'])}")])}
 </section>""")
@@ -445,14 +449,14 @@ def sec_kasurida(L):
     a = L.get("Aider")
     aider = ""
     if a:
-        aider = (f'<p class="ps">Pythoni käsurea agent Aider: {_arvu(a["read"][0][1])} allalaadimist {a["read"][0][0][5:]}.{a["read"][0][0][:4]}, '
-                 f'{_arvu(a["read"][-1][1])} {a["read"][-1][0][5:]}.{a["read"][-1][0][:4]} '
+        aider = (f'<p class="ps">Pythoni käsurea agent Aider: {_arvu(a["read"][0][1])} allalaadimist {kuus(a["read"][0][0])}, '
+                 f'{_arvu(a["read"][-1][1])} {kuus(a["read"][-1][0])} '
                  f'(<a href="{e(a["url"])}">PyPI, pypistats</a>; varasemad kuud pole saadaval).</p>')
     return f"""
 <div id="kasurida">
-  <p class="ps"><b>Käsurea agente laaditakse alla {"kümneid kuni sadu" if max(viimane.values()) >= 1e8 else "kümneid"} miljoneid kordi kuus</b>. Allalaadimised kuus {cc_k[5:]}.{cc_k[:4]}: {", ".join(f"{n} {_arvu(v)}" for n, v in sorted(viimane.items(), key=lambda x: -x[1]))}. Claude Code'i laaditi aasta varem {_arvu(cc_0)} korda. Käsurea agent on tööriist, millele arendaja kirjutab terminalis ülesande ja mis loeb ning muudab koodi ise. Allalaadimised kuus, miljonites, täis kuud. Igal graafikul on oma skaala.</p>
+  <p class="ps"><b>Käsurea agente laaditakse alla {"miljoneid kordi kuus, mõnda üle saja miljoni korra" if max(viimane.values()) >= 1e8 else "miljoneid kuni kümneid miljoneid kordi kuus"}</b>. Allalaadimised {kuus(cc_k)}: {", ".join(f"{n} {_arvu(v)}" for n, v in sorted(viimane.items(), key=lambda x: -x[1]))}. Claude Code’i laaditi aasta varem {_arvu(cc_0)} korda. Käsurea agent on tööriist, millele arendaja kirjutab terminalis ülesande ja mis loeb ning muudab koodi ise. Allalaadimised kuus, miljonites, täis kuud. Igal graafikul on oma skaala.</p>
   <div class="g12">{"".join(paneelid)}</div>
-  <p class="allikas"><b>Allalaadimine ei ole kasutaja.</b> Arvu kasvatavad automaatsed uuendused, testserverid ja robotid. Tööriistu saab paigaldada ka ilma npm-ita (näiteks oma paigaldaja või rakendusega), seepärast ei saa tööriistu nende arvude järgi omavahel võrrelda: vaata ainult iga joone suunda. Codexi mai 2026 hüppe põhjust ei ole teada. Arvud on kogu maailma kohta, Eesti oma ei ole eraldi saadaval.</p>
+  <p class="allikas"><b>Allalaadimine ei ole kasutaja.</b> Arvu kasvatavad automaatsed uuendused, testserverid ja robotid. Tööriistu saab paigaldada ka ilma npm-ita (näiteks oma paigaldaja või rakendusega), seepärast ei saa tööriistu nende arvude järgi omavahel võrrelda: vaata ainult iga joone suunda. Codexi 2026. aasta mai hüppe põhjus ei ole teada. Arvud on kogu maailma kohta, Eesti oma ei ole eraldi saadaval.</p>
   {aider}
 </div>"""
 
@@ -480,18 +484,18 @@ def redaktorid(U):
     cu, _ = _v(U, "Cursor kasutajad", SO, "2025")
     n18 = _v(U, "VS Code kasutajad", SO, "2018")[1]
     n25 = _v(U, "VS Code kasutajad", SO, "2025")[1]
-    pool_t = " ja ".join(pool).replace("Eclipse", "Eclipse'i").replace("Sublime Text", "Sublime Texti")
+    pool_t = " ja ".join(pool).replace("Eclipse", "Eclipse’i").replace("Sublime Text", "Sublime Texti")
     return f"""
 <section class="jaotis" id="ide" aria-labelledby="h-ide">
   <header>
-    <h2 id="h-ide"><span class="kys">Millised redaktorid kasvasid ja millised kahanesid?</span> <b>VS Code kasvas {pr(vv[0][2] - vv[0][1], 0)} protsendipunkti</b>, {pool_t} kasutajate osa vähenes üle poole</h2>
+    <h2 id="h-ide"><span class="kys">Millised redaktorid kasvasid ja millised kahanesid?</span> <b>VS Code’i kasutajate osa kasvas {pr(vv[0][2] - vv[0][1], 0)} protsendipunkti</b>, {pool_t} oma vähenes üle poole</h2>
     <p class="alam">Redaktor ehk arenduskeskkond on programm, milles koodi kirjutatakse. Muutus protsendipunktides, Stack Overflow 2018 → 2025, kõik vastajad. 2026 jääb välja, sest küsimus muutus ja vastajaid oli umbes poole vähem.</p>
   </header>
   {muutus(read, min(-10, (min(r[2] for r in read) // 10) * 10), -(-max(r[2] for r in read) // 5) * 5, 10, uhik="pp", fookus=0)}
   <p class="ps">Uued: terminalis töötav Neovim tõusis {pr(nv0, 0)}%-lt (2021) {pr(nv1, 0)}%-le (2025). Tehisaruga redaktorit Cursor, mis oli 2025. aastal küsitluses esimest korda, kasutas {pr(cu, 0)}%.</p>
   {allikarida([("Stack Overflow Developer Survey 2018", n18["url"], f"n = {_tuh(n18['valim_kusimusele'])}"),
                ("2025", n25["url"], f"n = {_tuh(n25['valim_kusimusele'])}")])}
-  <p class="allikas">Vastajad valivad end ise, nii et need ei ole kõik arendajad. 2025. aastal lisandusid nimekirja tehisaruga redaktorid.</p>
+  <p class="allikas">Vastajad osalesid omal soovil, nii et tulemus ei esinda kõiki arendajaid. 2025. aastal lisandusid nimekirja tehisaruga redaktorid.</p>
 </section>"""
 
 
@@ -505,7 +509,7 @@ def uksikasjad(U, L, A=None, ette=()):
     ai = [(y, _v(U, "Kasutab AI-tööriistu arendustöös", SO, y)[0]) for y in ("2023", "2024", "2025")]
     v26, r26 = _v(U, "Kasutab mõnda AI-tööriista", SO, "2026")
     kasutus = f"""
-<p class="ps">Stack Overflow küsitluses ütles tehisaru arendustöös kasutavat {ai[0][0]}. aastal {pr(ai[0][1])}% vastajatest, {", ".join(f"{y}. aastal {pr(v)}%" for y, v in ai[1:-1])}{" ja " if len(ai) > 2 else ""}{ai[-1][0]}. aastal {pr(ai[-1][1])}%. 2026. aastal küsiti teisiti (tööriistaliikide kaupa): mõnda tehisaru tööriista kasutas {pr(v26)}%. Seda ei panda eelmistega ühte ritta.</p>
+<p class="ps">Stack Overflow’ küsitluses ütles tehisaru arendustöös kasutavat {ai[0][0]}. aastal {pr(ai[0][1])}% vastajatest, {", ".join(f"{y}. aastal {pr(v)}%" for y, v in ai[1:-1])}{" ja " if len(ai) > 2 else ""}{ai[-1][0]}. aastal {pr(ai[-1][1])}%. 2026. aastal küsiti teisiti (tööriistaliikide kaupa): mõnda tehisarutööriista kasutas {pr(v26)}%. Seda ei panda eelmistega ühte ritta.</p>
 {lihtribad([(f"{y}", v, None) for y, v in ai], 100, 20, fookus=2, k=0)}
 {allikarida([(f"Stack Overflow {y}", _v(U, "Kasutab AI-tööriistu arendustöös", SO, y)[1]["url"], "") for y, _ in ai] + [("2026", r26["url"], "teine küsimus")])}
 """
@@ -518,30 +522,30 @@ def uksikasjad(U, L, A=None, ette=()):
     ollama, r_ol = _v(U, "Ollama agentide raamistikuna", SO, "2025")
     avatud, r_av = _v(U, "Avatud kaaludega mudelite osa tokenitest", OR, "2025")
     lokaal = f"""
-<p class="ps"><b>Kui palju arendajad kasutavad oma arvutis töötavaid mudeleid, ei ole hästi mõõdetud.</b> Esinduslikku numbrit ei leidnud. Kaks kaudset märki:</p>
+<p class="ps"><b>Kui palju arendajad kasutavad oma arvutis töötavaid mudeleid, ei ole hästi mõõdetud.</b> Esinduslikku numbrit seire ei leidnud. Kaks kaudset märki:</p>
 <ul>
-<li>Stack Overflow 2025: neist, kes ehitavad või kasutavad AI-agente, nimetas {pr(ollama)}% lokaalsete mudelite tööriista Ollama. See on väike alamhulk, mitte kõik arendajad (<a href="{e(r_ol["url"])}">allikas</a>).</li>
+<li>Stack Overflow 2025: neist, kes ehitavad või kasutavad AI-agente, nimetas {pr(ollama)}% oma arvutis töötavate mudelite tööriista Ollama. See on väike alamhulk, mitte kõik arendajad (<a href="{e(r_ol["url"])}">allikas</a>).</li>
 <li>OpenRouteris oli 2025. aasta lõpus avatud kaaludega mudelite osa tokenitest umbes {pr(avatud, 0)}%. Need töötavad pilves, mitte arendaja arvutis (<a href="{e(r_av["url"])}">allikas</a>).</li>
 </ul>"""
     ei_tea = """
 <ul>
-<li><b>Eesti arendajate tööriistade kasutuse kohta eraldi numbrit ei ole:</b> Stack Overflow 2026 vastas Eestist 35 inimest ja JetBrains Eesti jaotust ei avalda.@EESTI@</li>
+<li><b>Eesti arendajate tööriistade kasutuse kohta eraldi numbrit ei ole:</b> Stack Overflow 2026. aasta küsitlusele vastas Eestist 35 inimest ja JetBrains Eesti jaotust ei avalda.@EESTI@</li>
 <li><b>Kui suur osa tööst käib terminalis ja kui suur arenduskeskkonnas, ei mõõda keegi otse.</b> Allalaadimised näitavad suunda, mitte kasutajate arvu.</li>
-<li><b>Küsitlustele vastavad need, kes ise tahavad.</b> Stack Overflow ja JetBrainsi vastajad ei ole kõigi arendajate juhuvalim; JetBrains kaalub tulemusi, Stack Overflow mitte.</li>
-<li><b>Allikaid ei liideta.</b> Stack Overflow ja JetBrainsi numbreid ei panda ühte aegritta, sest küsimus ja vastajad on erinevad.</li>
+<li><b>Küsitlustele vastavad need, kes ise tahavad.</b> Stack Overflow’ ja JetBrainsi vastajad ei ole kõigi arendajate juhuvalim; JetBrains kaalub tulemusi, Stack Overflow mitte.</li>
+<li><b>Allikaid ei liideta.</b> Stack Overflow’ ja JetBrainsi numbreid ei panda ühte aegritta, sest küsimus ja vastajad on erinevad.</li>
 </ul>"""
     T = ee_kuulutused(A)
     ei_tea = ei_tea.replace("@EESTI@", " Eesti kohta on ainult CV.ee kuulutuste märksõnad (vt tahvel)." if T else "")
     ee = ""
     if T:
-        loetav_l = (f' Teksti saab lugeda {T["it_loetavaid"]} kuulutusel {T["osa"]["n"]} nimega tööandjalt; tahvli rida loeb ainult neid '
+        loetav_l = (f' Loetava tekstiga kuulutusi on {T["it_loetavaid"]}, need on {T["osa"]["n"]} nimega tööandjalt; tahvli rida arvestab ainult neid '
                     f'({T["osa"]["ai"]} tööandjat {T["osa"]["n"]}-st). Tabelis on kõik IT-kuulutused, ka need, kus tehisaru on ainult pealkirjas.'
                     if T["osa"]["loetav"] else "")
         ee = f"""
-<p class="ps">CV.ee valdkonna Infotehnoloogia kuulutused {kp(T["kuupaev"])}: {T["it_kuulutusi"]} kuulutust, {T["it_tooandjaid"]} tööandjat. Loeme tööandjaid, sest üks tööandja võib anda kümneid kuulutusi.{loetav_l} Märksõnad pealkirjas ja tekstis, käsitsi kontrollimata. See näitab, mida tööandja kuulutuses nimetab, mitte mida arendajad tööl kasutavad. Andmeid kogutakse edaspidi iga päev.</p>
+<p class="ps">CV.ee valdkonna Infotehnoloogia kuulutused {kp(T["kuupaev"])}: {T["it_kuulutusi"]} kuulutust, {T["it_tooandjaid"]} tööandjat. Loendatakse tööandjaid, sest üks tööandja võib anda kümneid kuulutusi.{loetav_l} Märksõnad pealkirjas ja tekstis, käsitsi kontrollimata. See näitab, mida tööandja kuulutuses nimetab, mitte mida arendajad tööl kasutavad. Andmeid kogutakse iga päev.</p>
 {tabel(["Mida kuulutus nimetab", "Tööandjaid", "Kuulutusi"],
        [["<b>Tehisaru, kokku</b>", str(T["ai_mainib"]["tooandjaid"]), str(T["ai_mainib"]["kuulutusi"])],
-        ["<b>Tehisaru tööriist, kokku</b>", str(T["ai_toovahend_nimega"]["tooandjaid"]), str(T["ai_toovahend_nimega"]["kuulutusi"])]]
+        ["<b>Tehisarutööriist, kokku</b>", str(T["ai_toovahend_nimega"]["tooandjaid"]), str(T["ai_toovahend_nimega"]["kuulutusi"])]]
        + [[e(v["nimi"]), str(v["tooandjaid"]), str(v["kuulutusi"])] for v in sorted(T["vahendid"], key=lambda v: (-v["tooandjaid"], -v["kuulutusi"]))],
        pealdis="CV.ee IT-kuulutused, mis nimetavad tehisaru või tööriista", tel="1:40%")}
 {allikarida([("CV.ee, valdkond Infotehnoloogia", "https://www.cv.ee/et/search", f"loetud {kp(T['kuupaev'])}")])}"""
@@ -606,12 +610,12 @@ def sec_kogemus(K, U):
 <section class="jaotis" id="kogemus" aria-labelledby="h-kogemus">
   <header>
     <h2 id="h-kogemus"><span class="kys">Kas kogenud arendajad kasutavad teisi tööriistu?</span> <b>Kogenumad kasutavad koodiagente sagedamini</b>: {pr(a[1]["osa"], 0)}% 6–15-aastase ja {pr(a[0]["osa"], 0)}% alla kuueaastase staažiga</h2>
-    <p class="alam">Stack Overflow 2026, kõik vastajad, % igas staažirühmas. Staaž on aastad tööl, mitte ametinimetus (näiteks senior). Toorandmetest arvutanud seire; kõigi vastajate arvud klapivad Stack Overflow' avaldatud arvudega.</p>
+    <p class="alam">Stack Overflow 2026, kõik vastajad, % igas staažirühmas. Staaž on aastad tööl, mitte ametinimetus (näiteks senior). Arvutused on seire tehtud toorandmetest; kõigi vastajate arvud klapivad Stack Overflow’ avaldatud arvudega.</p>
   </header>
   {ribad}
   <div class="g12">
     <section class="pn sp6" aria-label="Koodiagendid staaži järgi">
-      <h3 class="gt">Claude Code'i kasutab {pr(cc[0], 0)}% alla kuueaastase ja {pr(min(cc[1:]), 0)}–{pr(max(cc[1:]), 0)}% pikema staažiga arendajatest</h3>
+      <h3 class="gt">Claude Code’i kasutab {pr(cc[0], 0)}% alla kuueaastase ja {pr(min(cc[1:]), 0)}–{pr(max(cc[1:]), 0)}% pikema staažiga arendajatest</h3>
       <p class="ps">% koodiagendi kasutajatest. Copiloti ja Codexi kasutus staažist peaaegu ei sõltu.</p>
       {agendid}
     </section>
@@ -621,8 +625,8 @@ def sec_kogemus(K, U):
       {ide}
     </section>
   </div>
-  {allikarida([("Stack Overflow Developer Survey 2026, toorandmed", o("AISelect", pea, "kõik")["url"], "kogutud 23.06.–05.08.2026")])}
-  <p class="allikas">Tehisaru tööriistade küsimusele vastas {va("AISelect", pea)}. Vastajad valivad end ise ja tulemusi ei kaaluta. Eestist vastas 35 inimest, seepärast Eesti jaotust ei näidata. Teised uuringud kogemuse kohta: JetBrainsi 2026. aasta küsitluses peab tehisaru lahendust enda omast paremaks 60% 1–2 aasta ja 47% 16+ aasta kogemusega arendajatest (<a href="{JB_2026}">JetBrains</a>); SlashData Q1 2026 järgi hoiab tehisaru kordusülesannetelt aega kokku 62%-l 16+ aasta ja 42%-l 0–2 aasta kogemusega arendajatest (<a href="{SLASHDATA}">SlashData</a>).</p>
+  {allikarida([("Stack Overflow Developer Survey 2026, toorandmed", o("AISelect", pea, "kõik")["url"], "kogutud 23.06–5.08.2026")])}
+  <p class="allikas">Tehisarutööriistade küsimusele vastas {va("AISelect", pea)}. Vastajad osalesid omal soovil ja tulemusi ei kaaluta. Eestist vastas 35 inimest, seepärast Eesti jaotust ei näidata. Teised uuringud kogemuse kohta: JetBrainsi 2026. aasta küsitluses peab tehisarulahendust enda omast paremaks 60% 1–2 aasta ja 47% 16+ aasta kogemusega arendajatest (<a href="{JB_2026}">JetBrains</a>); SlashData 2026. aasta I kvartali uuringu järgi hoiab tehisaru kordusülesannetelt aega kokku 62%-l 16+ aasta ja 42%-l 0–2 aasta kogemusega arendajatest (<a href="{SLASHDATA}">SlashData</a>).</p>
 </section>"""
 
 

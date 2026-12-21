@@ -702,6 +702,27 @@ def test_kuu_nimi_lauses_kaandub_ja_kui_lause_ees_on_koma(ehitatud):
     assert re.search(r"\d{4}\. aasta \w+s oli registreeritud töötuid", re.sub(r"<[^>]+>", "", lehed["too.html"]))
 
 
+def test_keeletoimetuse_majareeglid(ehitatud):
+    """Keeletoimetus 20.12.2026, majareeglid: neljakohaline arv lauses on rühmitamata (rühmitus algab viiekohalisest),
+    „Mida see ei näita“ algab sõnaga „Seda, …“ ja Töölaua leht kasutab pealkirjas ning lingitekstis lehe praegust nime.
+    Kontrollitakse ainult malli teksti: uudiste pealkirjad tulevad kogujast ja neid see test ei puuduta."""
+    assert register.arv(8595) == "8595" and register.arv(9999) == "9999"
+    assert register.arv(37893) == "37\u202f893" and register.arv(158800) == "158\u202f800"
+    _, _, lehed = ehitatud
+    for nimi, html in lehed.items():
+        tekst = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+        m = re.search(r"Mida see ei näita\.\s*(?:Kas|Kui|Mis|Kes|Kuidas|Miks|Milleks) |töölauas\b", tekst)
+        assert not m, (nimi, m.group(0))
+    for nimi in ("laud-tooriistad.html", "laud-ettevotlus.html", "laud-oskused.html"):
+        m = re.search(r">(?:Minu amet|Kes mida teeb\?|Analüüsilaud|Ettevõtluse laud)<", lehed[nimi])
+        assert not m, (nimi, m.group(0))
+    assert "<h1>Tööriistad ja ELi pingeread</h1>" in lehed["laud-tooriistad.html"]
+    assert "<h1>Ettevõtlus</h1>" in lehed["laud-ettevotlus.html"]
+    assert "„Kas töö kaob?“</a>" in lehed["laud-oskused.html"]
+    # leht ei lingi vana nimega iseendale
+    assert 'href="laud-ettevotlus.html">Oma ettevõte<' not in lehed["laud-ettevotlus.html"]
+
+
 def test_suund_ehitub_ka_siis_kui_it_kuulutusi_on_liiga_vahe(tmp_path):
     """20.12.2026: pühapäeval oli loetavaid IT-kuulutusi 99 (piir 100) ja igapäevane ehitus kukkus register.py-s.
     Piir jääb samaks; leht näitab siis kõigi kuulutuste osa ja ütleb, et IT-kuulutusi oli eraldi osakaaluks liiga vähe."""
@@ -716,6 +737,6 @@ def test_suund_ehitub_ka_siis_kui_it_kuulutusi_on_liiga_vahe(tmp_path):
     v, N = ehita2.ehita(tmp_path / "s", tana=TANA, A=A)
     assert "it-kuulutused-ai" not in N and N["kuulutused-ai"].vordlus.startswith(f"IT-kuulutusi oli loetavaid {it['loetavaid']}")
     s = (v / "suund.html").read_text(encoding="utf-8")
-    assert re.search(r"<h1>Loetavatest kuulutustest <b>\d+% nimetab tehisaru</b></h1>", s)
+    assert re.search(r"<h1>Kuulutustest, mille teksti saab lugeda, <b>nimetab tehisaru \d+%</b></h1>", s)
     assert f"IT-kuulutusi oli sel päeval loetavaid {it['loetavaid']}, eraldi osakaaluks on seda liiga vähe." in s
     assert ">Infotehnoloogia<" not in s.split('id="kuulutused"')[1].split("</section>")[0]

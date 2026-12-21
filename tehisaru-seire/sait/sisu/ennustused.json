@@ -47,7 +47,7 @@
       "marksona": "Tehisaru teeb teadustööd", "kes_luhike": "Kokotajlo",
       "kes": "Daniel Kokotajlo", "roll": "AI Futures Projecti juht",
       "oeldud": "2026-11-10",
-      "mida": "Tehisaru, mis teeb tehisaruettevõttes teadustööd nii hästi, et ettevõte eelistaks loobuda kõigist inimteaduritest, jõuab kohale 2027. aasta maiks. Augustis pakkus ta tähtajaks 2028. aasta detsembri.",
+      "mida": "Tehisaru, mis teeb tehisaruettevõttes teadustööd nii hästi, et ettevõte eelistaks loobuda kõigist inimteaduritest, jõuab kohale 2027. aasta maiks. 2026. aasta augustis pakkus ta tähtajaks 2028. aasta detsembri.",
       "toenaosus": "50% (mediaan)",
       "tahtaeg": "2027-05", "tahtaeg_y": 2027.375,
       "pohjendus": "Sama METR-i raport. Lisaks on tema sõnul testitulemuste kasv kiirenenud ja tulu kasvanud umbes kuus korda. Ta lisab, et ei usalda raportit täielikult.",
@@ -140,7 +140,7 @@
     {
       "id": "grace-hlmi",
       "marksona": "Iga ülesanne paremini kui inimene", "kes_luhike": "teadlaste küsitlus",
-      "kes": "2 778 tehisaruteadlast", "roll": "Grace jt küsitlus 2023. aastal",
+      "kes": "2778 tehisaruteadlast", "roll": "Grace jt küsitlus 2023. aastal",
       "oeldud": "2024-01-05",
       "mida": "Masinad teevad ilma inimese abita iga ülesande paremini kui inimesed: 10% tõenäosusega 2027. aastaks, 50% tõenäosusega 2047. aastaks.",
       "toenaosus": "50% (vastuste koond)",
@@ -153,7 +153,7 @@
     {
       "id": "grace-ametid",
       "marksona": "Kõik ametid automatiseeritud", "kes_luhike": "teadlaste küsitlus",
-      "kes": "2 778 tehisaruteadlast", "roll": "Grace jt küsitlus 2023. aastal",
+      "kes": "2778 tehisaruteadlast", "roll": "Grace jt küsitlus 2023. aastal",
       "oeldud": "2024-01-05",
       "mida": "Kõik ametid on täielikult automatiseeritavad: 10% tõenäosusega 2037. aastaks, 50% tõenäosusega 2116. aastaks.",
       "toenaosus": "50% (vastuste koond)",
@@ -197,7 +197,7 @@
     },
     {
       "id": "grace-risk",
-      "kes": "2 778 tehisaruteadlast", "roll": "Grace jt küsitlus",
+      "kes": "2778 tehisaruteadlast", "roll": "Grace jt küsitlus",
       "oeldud": "2024-01-05",
       "mida": "38–51% vastajatest andis vähemalt 10% tõenäosuse, et arenenud tehisaru viib inimkonna väljasuremisega võrreldava halva tulemuseni. 68,3% pidas üliinimliku tehisaru head tulemust tõenäolisemaks kui halba.",
       "allikas": "Grace jt (2025), Journal of Artificial Intelligence Research 84:9", "url": "https://doi.org/10.1613/jair.1.19087"
