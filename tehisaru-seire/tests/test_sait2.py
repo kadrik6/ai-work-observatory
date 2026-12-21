@@ -340,7 +340,12 @@ def test_ameti_redel_naitab_koiki_ameteid_ja_leht_ei_hyppa(ehitatud):
     js = (v / "v2.js").read_text(encoding="utf-8")
     i = js.index("(function minuAmet()")
     ma = js[i:js.index("\n(function", i + 10)]
-    assert "replaceState" not in ma and "kaart.scrollIntoView" not in ma and "tul.scrollIntoView" not in ma  # valik ei keri
+    # Valik ei keri lehte. Kaardini kerib ainult lugeja enda klõps real „Ameti kaart …“ otsingu all (ring A1, 21.12.2026)
+    # ja jagatud lingi esimene avamine; uuesti laadides ja tagasi tulles ei kerita.
+    assert "replaceState" not in ma and "tul.scrollIntoView" not in ma
+    assert ma.count("kaart.scrollIntoView") == 1 and ma.index("alla.addEventListener('click'") < ma.index("kaart.scrollIntoView")
+    naita = ma[ma.index("  function naita("):ma.index("\n  function ", ma.index("  function naita(") + 10)]
+    assert "scroll" not in naita and "nav.type !== 'reload' && nav.type !== 'back_forward'" in ma
     assert "statistika eraldi ei loenda" in ma  # ametinimetuse arv ei ole rühma arv
     css = (v / "v2.css").read_text(encoding="utf-8")
     assert re.search(r"\.ma-valikud \{ position: absolute;", css)  # valikud ei lükka lehte alla
@@ -370,13 +375,14 @@ def test_ameti_otsing_pakub_valikuid_ja_avaliku_sektori_nimetusi(ehitatud):
 
 
 def test_ameti_kaart_naitab_esco_pohioskusi(ehitatud):
-    """Kadri otsused O1 ja O2 (15.12.2026): kaardil kuni neli plokki; ESCO põhioskused erialased ja üldised, nimed muutmata;
-    ESCO nime valikul selle ameti oskused, ametirühma valikul rühma sagedasemad; link jätab ESCO nime alles."""
+    """Kadri otsused O1 ja O2 (15.12.2026): ESCO põhioskused erialased ja üldised, nimed muutmata; ESCO nime valikul selle
+    ameti oskused, ametirühma valikul rühma sagedasemad; link jätab ESCO nime alles. Kaardi kolm nuppu ja plokid (ring A1,
+    21.12.2026) on failis test_ameti_kaart.py."""
     import json
     v, _, lehed = ehitatud
     sec = _jaotis(lehed["too.html"], "minu-amet")
     kaart = sec[sec.index('id="ma-kaart"'):sec.index("</article>")]
-    assert 3 <= kaart.count('class="ma-plokk"') <= 4 and "Mida see töö nõuab" in kaart and "ESCO" in kaart
+    assert "Mida see töö nõuab" in kaart and "ESCO" in kaart
     nimed = json.loads((v / "ametinimed.json").read_text(encoding="utf-8"))
     O = json.loads((v / "oskused.json").read_text(encoding="utf-8"))
     assert all(len(x) == 3 and -1 <= x[2] < len(O["a"]) for x in nimed)
@@ -391,7 +397,8 @@ def test_ameti_kaart_naitab_esco_pohioskusi(ehitatud):
         assert f'id="{ankur}"' in lehed[leht], ankur
     assert 'href="laud-ettevotlus.html#l-minu-ala"' in kaart
     js = (v / "v2.js").read_text(encoding="utf-8")
-    assert "oskused.json" in js and "#amet-(\\d{4})(?:-(.+))?$" in js and "encodeURIComponent(silt)" in js
+    assert "oskused.json" in js and "encodeURIComponent(silt)" in js
+    assert "/^#amet-(\\d{4})(?:-([^\\/]+))?(?:\\/(oppida|praegu|liikuda))?$/" in js  # nimi ja lahtine plokk on aadressis
 
 
 def test_ettevotja_vaade_toolaual(ehitatud):
@@ -654,7 +661,9 @@ def test_kontrolli_ring_a_vead_on_parandatud(ehitatud):
     assert "koondajad" not in ma and "'ma-ryhm'" not in ma
     assert "function samaNimi" in ma and "!samaNimi(silt, r[1])" in ma
     assert "function ryhmas" in ma and "eraldi(o.n, q, true)" in ma  # nimi algab sõnaga, siis rühma nimi, siis suurus
-    assert "kaart.hidden = true; kaart.removeAttribute('data-kood')" in ma  # uus otsing peidab vana kaardi
+    # uus otsing peidab vana kaardi ja rea, mis kaardini viib
+    assert "function sulgeKaart() { kaart.hidden = true; alla.hidden = true; kaart.removeAttribute('data-kood');" in ma
+    assert "if (!kaart.hidden || kaart.getAttribute('data-kood')) sulgeKaart();" in ma
     assert "scrollIntoView()" not in ma
     # ametinimetuse kõrval ei ole rühma arvu kui selle nimetuse arvu (15.12.2026: professor ja pea 2000 inimest)
     assert "' kuulub rühma „'" in ma and "'Kogu rühm: ' + nf(r[2])" in ma

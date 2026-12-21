@@ -38,6 +38,7 @@ jobs:
           python sait/lae_tootus.py || echo "HOIATUS töötuse kuurida jäi eelmise seisuga"
           python sait/lae_ee_kvartal.py || echo "HOIATUS ametirühmade hõive jäi eelmise seisuga"
           python sait/lae_reg_tootud.py || echo "HOIATUS registreeritud töötud jäid eelmise seisuga"
+          python sait/lae_ikt_ope.py || echo "HOIATUS IKT õppe ja vanuserühmade read jäid eelmise seisuga"
           python sait/lae_ettevotlus.py || echo "HOIATUS ettevõtluse andmed jäid eelmise seisuga"
           python sait/lae_e_residentsus.py || echo "HOIATUS e-residentsuse andmelaud jäi eelmise seisuga"
           python sait/lae_ryhmad.py || echo "HOIATUS rühmade kaupa kasutus jäi eelmise seisuga"
@@ -71,6 +72,7 @@ jobs:
                   tehisaru-seire/sait/sisu/ee-hoive-ametid-aastad.csv \
                   tehisaru-seire/sait/sisu/toopakkumised-valdkonnad.csv \
                   tehisaru-seire/sait/sisu/reg-tootud-kuud.csv tehisaru-seire/sait/sisu/tabelite-uuendused.csv \
+                  tehisaru-seire/sait/sisu/ikt-ope.csv \
                   tehisaru-seire/sait/sisu/ettevotlus.json tehisaru-seire/sait/sisu/e-residentsus.json \
                   tehisaru-seire/sait/sisu/it-naitajad.json tehisaru-seire/sait/sisu/mudelite-voimekus.json \
                   tehisaru-seire/sait/sisu/indeed-ai-osakaal.csv tehisaru-seire/sait/sisu/indeed-tarkvara.csv

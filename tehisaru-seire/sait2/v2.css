@@ -89,6 +89,12 @@ details[open] > summary { color: var(--ink); }
 .liik { font-size: 12px; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: var(--radius-btn); padding: 0 6px; margin-left: 4px; white-space: nowrap; }
 .liik.loendus, .liik.hinnang { border-style: dashed; }
 .viide { font-size: 15px; color: var(--ink-2); }
+a.viide { font-size: inherit; color: var(--signal); }
+a.viide:hover { color: var(--signal-strong); }
+/* „Kas IT-d tasub õppida?“: joonis ja number vasakul, viis rida paremal, et plokk mahuks sülearvutis ühele ekraanile */
+@media (min-width: 901px) { .it-kaks { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+.it-kaks figure { margin-bottom: 12px; }
+.it-neli li:first-child { padding-top: 0; }
 
 /* Vaidlus: arvamused lahku, vastus Eesti andmetest */
 .vaidlus { margin: 18px 0 0; padding: 12px 16px; background: var(--page); border-radius: var(--radius); font-size: 15px; }
@@ -268,7 +274,7 @@ li.lisa { border: 0; padding: 4px 0; }
 .ma-kimp-riba i[data-a="4"], .ma-kimp-riba i[data-a="3"] { background: var(--signal); }
 .ma-kimp-riba i[data-a="2"], .ma-kimp-riba i[data-a="1"] { background: var(--mark); }
 .ma-tul button.ma-veel { color: var(--signal); font-weight: 600; text-decoration: none; }
-.ma-kaart h3 small { display: block; font: 400 14px var(--font-body, inherit); color: var(--ink-3); margin-top: 4px; }
+.ma-kaart h3 small { display: block; font-family: var(--font-body, inherit); font-weight: 400; font-size: 14px; color: var(--ink-3); margin-top: 2px; }
 .ma-ryhmad { margin: 0; }
 .ma-ryhmad .v2-ribad button.r { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(110px, 44%) 1fr 48px;
   gap: 10px; align-items: center; font-size: 15px; min-height: 44px; padding: 2px 4px; cursor: pointer; border-radius: 2px; }
@@ -383,17 +389,56 @@ details.avaleht-uus[open] > summary { margin-bottom: 8px; }
 .ma-tul button[data-a] small, .ma-tul button small { padding-left: 18px; }
 .ma-tul button { text-decoration: none; }
 .ma-tul button .nm { text-decoration: underline; text-underline-offset: 2px; }
-.ma-vastus .ma-kaart { max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
-.ma-vastus .ma-kaart > h3, .ma-vastus .ma-kaart > .ma-kasutus, .ma-vastus .ma-kaart > #ma-it, .ma-vastus .ma-kaart > .ma-edasi, .ma-vastus .ma-kaart > .allikas { grid-column: 1 / -1; }
-.ma-vastus .ma-kaart > #ma-oskused { grid-column: span 1; }
-.ma-vastus .ma-kaart > .ma-plokk { border-top: 0; margin-top: 0; padding-top: 0; }
-.ma-vastus .ma-kaart .ma-osk { grid-template-columns: minmax(0, 1fr); }
+/* Ameti kaart töövooks (21.12.2026): ülal nimi ja inimeste arv, all kolm nuppu; korraga on lahti üks plokk. */
+.ma-vastus .ma-kaart { max-width: none; }
+.ma-kaart { scroll-margin-top: 72px; }
+.ma-pea { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; margin: 0 0 8px; }
+.ma-kaart .ma-pea h3, .ma-kaart .ma-pea p { margin: 0; }
+.ma-alla { margin: 6px 0 0; min-height: 28px; }
+.ma-alla button { all: unset; cursor: pointer; color: var(--signal); font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 2px; }
+.ma-alla button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.ma-nupud { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.ma-n { font: inherit; font-size: 15px; font-weight: 600; min-height: 36px; padding: 4px 14px; border: 1px solid var(--line-2); border-radius: 6px;
+  background: none; color: var(--ink); cursor: pointer; }
+.ma-n::after { content: " +"; color: var(--ink-3); font-weight: 400; }
+.ma-n[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.ma-n[aria-expanded="true"]::after { content: " −"; color: inherit; }
+.ma-n:focus-visible, .ma-li button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.ma-paneel { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.ma-paneel h4 { font: 600 16px var(--font-display); margin: 0 0 6px; }
+.ma-paneel h4 + p, .ma-paneel > p:first-child { margin-top: 0; }
+.ma-paneel .allikas { font-size: 13.6px; }
+.ma-kolm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+.ma-kolm .ma-plokk { border-top: 0; margin-top: 0; padding-top: 0; }
+.ma-signaal { font-size: 15px; color: var(--ink-2); }
+.ma-paneel .ma-osk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ma-li { list-style: none; margin: 8px 0 0; padding: 0; }
+.ma-li li { display: grid; grid-template-columns: minmax(0, 5fr) 7rem 14.5rem minmax(0, 7fr); gap: 2px 20px; align-items: baseline;
+  padding: 6px 0; border-top: 1px solid var(--line); }
+.ma-li button { all: unset; cursor: pointer; color: var(--signal); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.ma-li span { color: var(--ink-2); font-size: 14px; }
+.ma-li .l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ma-li li.ma-li-pea { border-top: 0; padding: 0 0 4px; }
+.ma-li li.ma-li-pea span { font-weight: 600; font-size: 13.6px; }
+.ma-kuidas { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+.ma-kuidas summary { cursor: pointer; color: var(--ink); min-height: 28px; }
+.ma-kuidas p { margin: 4px 0 0; }
+.ma-paneel .ei { margin-top: 8px; font-size: 15px; }
+.ma-paneel .ma-edasi { margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); font-size: 15px; }
+.ma-kaart #ma-nimi:focus { outline: none; }
+.u-ala { margin: 0 0 10px; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: 6px; font-size: 15px; }
+.u-ala button { font: inherit; font-size: 14px; min-height: 32px; margin-left: 6px; padding: 4px 12px; border: 1px solid var(--line-2); border-radius: 999px;
+  background: none; color: var(--ink); cursor: pointer; }
+.u-ala button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 #ma-osk-veel { all: unset; cursor: pointer; color: var(--signal); font-weight: 600; font-size: 15px; margin-top: 8px; min-height: 32px; display: inline-flex; align-items: center; }
 #ma-osk-veel:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 @media (max-width: 900px) { .ma-vastus .ma-tul { grid-template-columns: minmax(0, 1fr); }
-  .ma-vastus .ma-kaart { grid-template-columns: minmax(0, 1fr); }
-  .ma-vastus .ma-kaart > .ma-plokk { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
-  .ma-vastus .ma-kaart > .ma-plokk:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; } }
+  .ma-kolm, .ma-li li { grid-template-columns: minmax(0, 1fr); }
+  .ma-li li.ma-li-pea { display: none; } .ma-li .l { position: static; width: auto; height: auto; clip-path: none; white-space: normal; color: var(--ink-3); }
+  .ma-kolm .ma-plokk { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+  .ma-kolm .ma-plokk:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; } }
+@media (max-width: 560px) { .ma-n, .u-ala button { min-height: 44px; } .ma-alla { min-height: 44px; } .ma-alla button { min-height: 44px; display: inline-flex; align-items: center; }
+  .ma-li button { min-height: 44px; display: inline-flex; align-items: center; } .ma-kuidas summary { min-height: 44px; } .ma-paneel .ma-osk { grid-template-columns: minmax(0, 1fr); } }
 /* Kitsal ekraanil: otsing, siis redel (valiku tulemus on kohe näha), siis tööliigid */
 @media (max-width: 63.99rem) { .ma-vasak { display: contents; } .ma-otsi { order: 1; } .ma-redel { order: 2; } .ma-ryhmad { order: 3; margin-top: 0; } }
 @media (max-width: 560px) {
@@ -407,7 +452,7 @@ details.avaleht-uus[open] > summary { margin-bottom: 8px; }
 }
 
 /* aste ei ole kasutus (15.12.2026) */
-.ma-kaart > .ma-kasutus { margin: 0 0 16px; color: var(--ink-2); font-size: 15px; }
+.ma-kaart > .ma-kasutus { margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14px; }
 
 /* Ettevõtja joonis (15.12.2026): kõik tegevusalad ja suurusklassid, rida on nupp, valitud rida on fookusvärviga */
 .ev-joonis { margin: 8px 0 20px; max-width: 52rem; }

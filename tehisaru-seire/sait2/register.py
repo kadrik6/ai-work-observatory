@@ -45,6 +45,7 @@ IT1490_URL = SA + "majandus__infotehnoloogia__infotehnoloogia-ettevettes/IT1490"
 TT2109_URL = kasvavad.TT2109_URL
 TT065_URL = SA + "sotsiaalelu__tooturg__registreeritud-tootus/TT065"
 PAV011_URL = SA + "majandus__palk-ja-toojeukulu__vabad-ametikohad/PAV011"
+HT301_URL = SA + "sotsiaalelu__haridus__kergharidus/HT301"
 EUROSTAT = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table"
 CV_URL = "https://www.cv.ee/et/search"
 REPO = "https://github.com/kadrik6/ai-work-observatory/blob/main/"
@@ -111,6 +112,34 @@ def kord_aastas(tabel, tana):
 def _csv(nimi):
     with open(SISU / nimi, encoding="utf-8") as f:
         return list(csv.DictReader(f))
+
+
+def ikt_ope():
+    """IKT õpe ja IKT-spetsialistid vanuse järgi (sait/lae_ikt_ope.py → sisu/ikt-ope.csv). Kaks allikat, mida ei liideta:
+    Statistikaamet HT301 (kõrghariduse lõpetajad ja vastuvõetud IKT õppevaldkonnas) ja Eurostat isoc_sks_itspa
+    (hõivatud IKT-spetsialistid vanuses 15–34 ja 35–74, tuhandetes; Eurostati määratlus on laiem kui TT2109 ametirühm 25)."""
+    read = _csv("ikt-ope.csv")
+
+    def rida(naitaja, ryhm, tase="kokku"):
+        return {int(r["aasta"]): float(r["vaartus"]) for r in read
+                if (r["naitaja"], r["ryhm"], r["tase"]) == (naitaja, ryhm, tase)}
+
+    def uuendatud(tabel):
+        return max(r["uuendatud"] for r in read if r["tabel"] == tabel)
+
+    lop = rida("lopetajad", "ikt")
+    if len(lop) < 2:
+        raise AndmeViga("ikt-ope.csv: IKT lõpetajate reas on alla kahe aasta")
+    y = max(lop)
+    tasemed = {t: rida("lopetajad", "ikt", t).get(y, 0) for t in ("bakalaureus", "magister", "rakendus", "integreeritud", "doktor")}
+    if round(sum(tasemed.values())) != round(lop[y]):  # siis jääb õppetasemete lause lehelt ära, ehitus ei kuku
+        tasemed = None
+    vanus = {a: {int(r["aasta"]): (float(r["vaartus"]), r["marge"]) for r in read
+                 if r["naitaja"] == "hoivatud" and r["ryhm"] == a} for a in ("Y15-34", "Y35-74")}
+    return dict(lopetajad=lop, vastuvoetud=rida("vastuvoetud", "ikt"), tasemed=tasemed,
+                koik_lopetajad=rida("lopetajad", "koik").get(y), ht_uuendatud=uuendatud("HT301"),
+                noored=vanus["Y15-34"], vanemad=vanus["Y35-74"],
+                es_uuendatud=uuendatud("isoc_sks_itspa") if vanus["Y15-34"] else "")
 
 
 def arv(n):
@@ -291,6 +320,16 @@ def koosta(A, tana=None):
                 "loendus", "CV.ee kuulutused, seire loendus", CV_URL, O["kuupaev"], "iga päev", koik,
                 f"{tehis['kuulutusi']} kuulutust {O['loetavaid']}-st, mille teksti saab lugeda. Märksõnade loendus, käsitsi kontrollimata.",
                 dict(V=None, O=O, n_it=n_it)))
+
+    ope = ikt_ope()
+    lop, vv = ope["lopetajad"], ope["vastuvoetud"]
+    l1 = max(lop)
+    vv_tekst = f"; vastuvõetuid {max(vv)}/{max(vv) + 1}. õppeaastal {arv(vv[max(vv)])}" if vv else ""
+    lisa(Nr("ikt-lopetajad", "suund.html", "it", "Kõrghariduse lõpetajad IKT õppevaldkonnas",
+            arv(lop[l1]), f"{l1 - 1}/{l1}. õppeaasta", f"aasta varem {arv(lop[l1 - 1])}{vv_tekst}",
+            "statistika", "Statistikaamet, HT301", HT301_URL, ope["ht_uuendatud"], "kord aastas", lop[l1],
+            "Kõik õppetasemed kokku, ka magistri- ja doktoriõpe. Arv ei näita, kui paljud lõpetajad asusid erialasele tööle.",
+            dict(ope=ope)))
 
     puud = _ryhm(A, "IT72", "I_IUAIR_2", "SAL_SELF_FAM")
     vaj = _ryhm(A, "IT72", "I_IUAIR_0", "SAL_SELF_FAM")
