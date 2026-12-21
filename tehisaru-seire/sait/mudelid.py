@@ -200,7 +200,7 @@ def h1(A):
     K, M = kokkuvote(D), D["metr"]
     return (f'Mudeli lahendatava ülesande pikkus kahekordistus {K["esimene"]["ilmus"][:4]}–{K["viimane"]["ilmus"][:4]} **umbes iga {pr(K["kuid"], 0)} kuu järel** ¦ '
             f'Pikkus on aeg, mis kulub samale ülesandele asjatundjal; mudel lahendab selle pooltel kordadel. '
-            f'Test mõõdab katset, mitte seda, mida mudel töökohal muudab. ¶ '
+            f'Test mõõdab tulemust katses, mitte seda, mida mudel töökohal muudab. ¶ '
             f'[{M["allikas"]}]({M["url"]}), viimane mõõtmine lisatud {kp(M["viimane_mootmine_lisatud"])}')
 
 
@@ -221,12 +221,12 @@ def jaotis(A):
 <section class="jaotis" id="horisont" aria-labelledby="h-horisont">
   <header>
     <h2 id="h-horisont"><span class="kys">Kui pika ülesande teeb mudel üksi lõpuni?</span> <b>{esim["ilmus"][:4]}. aastal {kestus(esim["min"])}, {ilmus} {kestus(viim["min"])}</b></h2>
-    <p class="alam">{e(esim["nimi"])} ({esim["ilmus"][:4]}) lahendas pooltel kordadel ülesande, mis võtab asjatundjalt {kestus(esim["min"])}. Viimasel mõõdetud mudelil, mis ilmus {ilmus}, oli see {kestus(viim["min"])}{", aga nii pika ülesande mõõtmine on METR-i sõnul ebakindel" if K["yle_piiri"] else ""}. METR lõpetas selle rea uuendamise {kp(M["ei_uuene_alates"])}.</p>
+    <p class="alam">{e(esim["nimi"])} ({esim["ilmus"][:4]}) lahendas pooltel kordadel ülesande, mis võtab asjatundjalt {kestus(esim["min"]).replace(" min", " minutit")}. Viimasel mõõdetud mudelil, mis ilmus {ilmus}, oli see {kestus(viim["min"])}{", aga nii pika ülesande mõõtmine on METR-i sõnul ebakindel" if K["yle_piiri"] else ""}. METR lõpetas selle rea uuendamise {kp(M["ei_uuene_alates"])}.</p>
   </header>
   <div class="kaks">
   <figure aria-labelledby="g-horisont">
     <figcaption><span class="gt" id="g-horisont">Ülesande pikkus, mille mudel lahendab pooltel kordadel</span>
-      <span class="gs">Pikkus on inimeksperdi tööaeg, mitte mudeli tööaeg. Tarkvara-, masinõppe- ja küberturbeülesanded. Telg on logaritmiline: iga samm üles on mitu korda pikem ülesanne. Püstkriips on usaldusvahemik, hall ala on aeg, mille kohta mõõtmist ei ole.</span></figcaption>
+      <span class="gs">Pikkus on asjatundja tööaeg, mitte mudeli tööaeg. Tarkvara-, masinõppe- ja küberturbeülesanded. Telg on logaritmiline: iga samm üles on mitu korda pikem ülesanne. Püstkriips on usaldusvahemik, hall ala on aeg, mille kohta mõõtmist ei ole.</span></figcaption>
     {_kaks(lai, kits)}
     {_viide(M, f'viimane mõõtmine lisatud {kp(M["viimane_mootmine_lisatud"])}, loetud {kp(M["loetud"])}')}
   </figure>
@@ -243,9 +243,9 @@ def jaotis(A):
 
     n_p = len(K["parast"])
     if n_p:
-        vastus = f'Jah: teise testi rekord on pärast seda uuenenud {n_p} {"kord" if n_p == 1 else "korda"}, viimati {kp(nyyd["ilmus"])}'
+        vastus = f'Jah: teise mõõdiku, Epoch AI koondindeksi rekord on pärast seda uuenenud {n_p} {"kord" if n_p == 1 else "korda"}, viimati {kp(nyyd["ilmus"])}'
     else:
-        vastus = "Teise testi rekord ei ole pärast seda uuenenud"
+        vastus = "Teise mõõdiku, Epoch AI koondindeksi rekord ei ole pärast seda uuenenud"
     kinni = [r for r in K["rek"] if r["alumine"] is None]   # Epoch AI kinnitatud võrdluspunktid (usaldusvahemikku ei ole)
     ankrud = (": " + " ja ".join(f'{e(r["nimi"])} on {pr(r["eci"], 0)}' for r in kinni)) if kinni else ""
     e_tabel = tabel(["Mudel", "Arendaja", "Ilmus", "Koondindeks", "Usaldusvahemik"],
@@ -269,7 +269,7 @@ def jaotis(A):
   </header>
   <div class="kaks">
   <figure aria-labelledby="g-koondindeks">
-    <figcaption><span class="gt" id="g-koondindeks">Kõrgeim koondindeks sel päeval ilmunud mudelite seas</span>
+    <figcaption><span class="gt" id="g-koondindeks">Kõrgeim koondindeks selleks päevaks ilmunud mudelite seas</span>
       <span class="gs">Punkt on mudel, mis ilmudes ületas kõik varasemad. Hall ala on aeg, mille kohta METR-i mõõtmist ei ole. Indeksi arv üksi ei tähenda midagi; võrrelda saab mudeleid omavahel.</span></figcaption>
     {_kaks(eci_svg(K, 660, False), eci_svg(K, 330, True))}
     {_viide(E, f'{E["mudeleid"]} mudelit, loetud {kp(E["loetud"])}')}
@@ -288,7 +288,7 @@ def jaotis(A):
     sec_aa = f"""
 <section class="jaotis" id="hind" aria-labelledby="h-hind">
   <header>
-    <h2 id="h-hind"><span class="kys">Kust näeb mudelite hinda ja kiirust?</span> <b>Seda võrdleb {e(AA["nimi"])}</b></h2>
+    <h2 id="h-hind"><span class="kys">Kust näeb mudelite hinda ja kiirust?</span> <b>Neid võrdleb {e(AA["nimi"])}</b></h2>
     <p class="alam"><a href="{e(AA["url"])}">{e(AA["nimi"])}</a> mõõdab mudelite hinda, kiirust ja testitulemusi. Seire nende numbreid ei näita, sest lehe kasutustingimused ei luba neid kopeerida.</p>
   </header>
 </section>"""

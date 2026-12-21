@@ -35,7 +35,9 @@ def _lopu_ette(html, lisa):
 
 
 def _arvt(n):
-    return f"{int(round(n)):,}".replace(",", "\u00a0")  # sidumistühik: arv ei murdu kahele reale
+    # sidumistühik: arv ei murdu kahele reale; neljakohaline arv rühmitamata (R36, keeletoimetus 20.12.2026)
+    n = int(round(n))
+    return f"{n:,}".replace(",", "\u00a0") if abs(n) >= 10000 else str(n)
 
 
 def kuulutused(A):
@@ -134,7 +136,7 @@ def samas_h1(A):
     neg = Z["neg"][0] if Z["neg"] else None
     neg_l = (f" {neg['nimi']} tegid tööd aga {pr(abs(neg['kiiremini']), 0)}% aeglasemalt." if neg else "")
     kokku_l = (f"CV.ee-s oli {kp(K['kuup'])} kokku {_arvt(K['kokku'])} kuulutust"
-               + (f", millest {_arvt(K['tekstiga'])} teksti saab lugeda" if K["tekstiga"] else "") + ".")
+               + (f", neist {_arvt(K['tekstiga'])} kuulutuse teksti saab lugeda" if K["tekstiga"] else "") + ".")
     O = kv.oskused(A)
     AV = kv.ai_valdkonniti(O) if O is not None else None
     if AV:  # Kadri 2.12.2026 11:44: pealkiri ütleb osakaalu valdkonna kaupa, mitte järjestust seire nimestikus
@@ -212,7 +214,7 @@ def voimalus(A, vaade, vaated):
         "samas-ametis", tm.kys("Samas ametis edasi", e(
             (kv.ai_valdkonniti_lause(AV1) if AV1
              else f"Tehisaru mainib {K['mainib']} muu ameti kuulutust") + f"; katsetes tehti ülesanne kuni {pr(Z['max'], 0)}% kiiremini")),
-        f'Mis oskusi kuulutused küsivad, mis on katsetes toiminud ja mis tööriistad levivad. <a href="{F_SAMAS}">Ava suuna leht →</a>', read1)
+        f'Milliseid oskusi kuulutused nimetavad, mis on katsetes toiminud ja mis tööriistad levivad. <a href="{F_SAMAS}">Ava suuna leht →</a>', read1)
 
     # ------------------------------------------------ suund 2: teine amet või valdkond
     vrida = next(r for r in too_tahvel.read(D) if r["kys"] == "Kas tööandjad otsivad vähem?")
@@ -271,7 +273,7 @@ def voimalus(A, vaade, vaated):
     <li>Lehed ei anna nõu. Need näitavad, mida andmed iga suuna kohta ütlevad; otsus jääb lugejale.</li>
     <li>Kuulutused on ühest portaalist ja liigitatud märksõna järgi, käsitsi kontrollimata.</li>
     <li>Ametirühma kasv ei näita põhjust ega seda, kas kasv jätkub. Aastaarvud lõpevad {AR["uusim"]}. aastaga.</li>
-    <li>Oskuste loendus kuulutustest on märksõna järgi ja näitab, mida tööandjad praegu nimetavad, mitte seda, mis oskused aasta pärast loevad.</li>
+    <li>Oskuste loendus kuulutustest on märksõna järgi ja näitab, mida tööandjad praegu nimetavad, mitte seda, mis oskused on aasta pärast olulised.</li>
     <li>Vabad ametikohad ja tehisaru kasutus tegevusalal ei näita, keda palgatakse.</li>
     <li>Katsed mõõdavad kitsaid ülesandeid. Kiirem ülesanne ei tähenda veel kiiremat tööd tervikuna.</li>
     <li>Ettevõtte registreerimine ei tähenda tegutsemist ja registreerimisel ei küsita põhjust.</li>

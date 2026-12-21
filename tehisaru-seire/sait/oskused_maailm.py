@@ -61,6 +61,11 @@ RIIK_SEES = {"DE": "Saksamaal", "US": "USA-s", "GB": "Ühendkuningriigis", "CA":
              "AU": "Austraalias", "FR": "Prantsusmaal", "IT": "Itaalias", "NL": "Hollandis"}
 
 
+# Kuvatav rühmanimi (keeletoimetus 20.12.2026): andmefailides ja kogujas jääb võti samaks, sest koguja ja küsitluse
+# väljavõte seotakse rühma nime järgi.
+RYHMA_NIMI = {"No-code ja AI-ehitajad": "Koodivabad ja tehisaruga ehitajad"}
+
+
 def _arvt(n):
     # neljakohalist arvu tekstis ei liigendata (R36, sama mis eresidendid._arvt)
     return f"{n:,.0f}".replace(",", NB) if abs(n) >= 10000 else f"{n:.0f}"
@@ -234,7 +239,7 @@ def _a3(E, H):
         ai_l = f"tehisaru mainib Eestis {pr(ai[1], 0)}% ja HN-is {pr(ai[2], 0)}% tööandjatest"
     pealkiri = (f"Eesti IT-kuulutused nimetavad sagedamini {_oskus(pluss[0])}, HN-i postitused {_oskus(miinus[0])}; {ai_l}")
     kirjeldus = "; ".join(f"{n}: Eesti {pr(a, 0)}%, HN {pr(b, 0)}%" for n, a, b in read)
-    return pealkiri, muutus(rr, -piir, piir, 10, "punkti"), kirjeldus
+    return pealkiri, muutus(rr, -piir, piir, 10, "pp"), kirjeldus
 
 
 def _oskus(nimi):
@@ -257,7 +262,7 @@ def _b3(M, H):
                    for _, n, m, p, (s, u) in MOISTED)
     sk = SKILLS
     sona += (f'<li><b>{sk[0]}</b> ({e(sk[1])}): {e(sk[2])} <span class="om-src">Määratlus: <a href="{e(sk[3][1])}">{e(sk[3][0])}</a>. '
-             f'Kuulutustes ei loendata, sest sõna „skills“ on kuulutustes üldine.</span></li>')
+             f'Seda ei loendata, sest sõna „skills“ on kuulutustes tavaline.</span></li>')
     kirjeldus = "; ".join(f"{n}: Eesti {pr(a, 0)}%, HN {pr(b, 0)}%" for n, a, b in read)
     return pealkiri, joonis, sona, kirjeldus
 
@@ -273,7 +278,7 @@ def vordlus_hn(A):
     p_b, j_b, sona, k_b = _b3(M, H)
     return f"""
   <details class="ev-vrd om-vrd" id="kuulutused-vrd"><summary>Võrdlus maailmaga: Hacker Newsi tööpakkumiste lõim, {kp(H["kuu"])}</summary>
-    <p class="ps">Hacker Newsi „Who is hiring?“ on peamiselt USA ja kaugtöö tehnoloogiafirmade tööpakkumiste lõim, mitte kogu maailma tööturg. Ühik on mõlemal pool tööandja: lõimes on {N} tööandja postitust, Eestis {E["n"]} nimega tööandjat, kelle IT-kuulutuse teksti saab lugeda ({kp(E["kuupaev"])}). Mõlemal pool on loetud samade märksõnareeglitega.</p>
+    <p class="ps">Hacker Newsi „Who is hiring?“ on peamiselt USA ja kaugtöö tehnoloogiafirmade tööpakkumiste lõim, mitte kogu maailma tööturg. Ühik on mõlemal pool tööandja: lõimes on {N} tööandja postitust, Eestis {E["n"]} nimega tööandjat, kelle IT-kuulutuse teksti saab lugeda ({kp(E["kuupaev"])}). Mõlemal pool on loendatud samade märksõnareeglitega.</p>
     <h3 class="gt">{e(p_a)}</h3>
     <p class="gs">Eesti osa miinus HN-i osa, protsendipunktides. Rea all on mõlemad osad.</p>
     {j_a}
@@ -285,7 +290,7 @@ def vordlus_hn(A):
     <details class="ev-uks om-sona"><summary>Mida need sõnad tähendavad</summary><ul>{sona}</ul>
       <p class="ps">Kolm määratlust viiest on Anthropicult, kelle tooted neid kasutavad; MCP ja Skills on Anthropicu algatatud avatud standardid.</p></details>
     <ul class="kmt-piir">
-      <li><b>Eestis on tööandjaid vähe.</b> {E["n"]} tööandja juures muudab üks firma osa umbes {pr(100 / E["n"], 0)} protsendipunkti.</li>
+      <li><b>Eestis on tööandjaid vähe.</b> Kui tööandjaid on {E["n"]}, muudab üks firma osa umbes {pr(100 / E["n"], 0)} protsendipunkti võrra.</li>
       <li><b>Postituse vorm on erinev.</b> HN-i postitused on lühikesed ja nimetavad tehnoloogiaid; Eesti kuulutused on pikad töökuulutused. Seepärast ei ole siin töökorralduse sõnu (Jira, Agile): Eesti kuulutustes on neid palju, HN-i postitustes peaaegu mitte kunagi.</li>
       <li><b>Kaks eri aega.</b> HN-i lõim on {kuu_om(H["kuu"])} kohta, Eesti arvud on ühe päeva ({kp(E["kuupaev"])}) kuulutustest.</li>
       <li><b>HN-i loendus on tehtud üks kord.</b> {e(H["valja_jaetud"])} Postituste teksti seire ei hoia, ainult loendust.</li>
@@ -313,13 +318,13 @@ def sec_maailm(A):
     def ryhm(g):
         read = "".join(f'<li><span class="om-nr">{i}.</span><span class="om-t">{_logo(t, L)}<span>{e(t)}</span></span>'
                        f'<span class="om-pc">{pr(v)}%</span>{ee_l(t)}</li>' for i, (t, v) in enumerate(g["top"], 1))
-        return (f'<div class="om-ryhm"><h3>{e(g["ryhm"])} <span>n = {_arvt(g["n"])}</span></h3>'
+        return (f'<div class="om-ryhm"><h3>{e(RYHMA_NIMI.get(g["ryhm"], g["ryhm"]))} <span>n = {_arvt(g["n"])}</span></h3>'
                 f'<ol class="om-loend{" om-ilma" if T is None else ""}">{read}</ol></div>')
 
     m, k = G[0], G[1]
-    pealkiri = (f"Arendajad kasutavad enim {e(_om(m['top'][0][0]))} ja {e(_om(m['top'][1][0]))} mudeleid ning "
+    pealkiri = (f"Enim {e(_om(m['top'][0][0]))} ja {e(_om(m['top'][1][0]))} mudeleid ning "
                 f"koodiagentidest {e(_part(k['top'][0][0]))}")
-    ee_alam = (f" Paremal on Eesti nimega tööandjate arv, kelle kuulutus on tööriista nime nimetanud alates {kp(T['algus'])} (CV.ee, "
+    ee_alam = (f" Paremal on nende Eesti nimega tööandjate arv, kelle kuulutus on tööriista nimetanud alates {kp(T['algus'])} (CV.ee, "
                f"loetava tekstiga kuulutused; seis {kp(T['kuupaev'])})." if T else "")
     veel = "".join(ryhm(g) for g in G[F2_NAHA:])
     puudub = f" {e(S['puudub'])}" if S.get("puudub") else ""
@@ -331,21 +336,21 @@ def sec_maailm(A):
   <details class="ev-uks om-veel"><summary>Näita ülejäänud {len(G) - F2_NAHA} rühma</summary><div class="om-ryhmad">{veel}</div></details>
   {_d2(T, L)}
   <ul class="kmt-piir">
-    <li><b>Valim on ise valitud.</b> Vastasid Stack Overflow kasutajad, kes tahtsid vastata ({e(S["valim"])}). See on suurim avalik arendajaküsitlus, aga mitte kõigi arendajate juhuvalim.</li>
+    <li><b>Vastajad osalesid omal soovil.</b> Vastasid Stack Overflow’ kasutajad, kes tahtsid vastata ({e(S["valim"].split(";")[0])}). See on suurim avalik arendajaküsitlus, aga mitte kõigi arendajate juhuvalim.</li>
     <li><b>Alus on teine kui tahvlil.</b> Tahvli rida „Milline tööriist on tööl kõige levinum?“ tuleb JetBrainsi küsitlusest, kus alus on kõik vastajad. Siin on alus ainult rühma küsimusele vastanud, seepärast on protsendid suuremad.</li>
-    <li><b>Kasutus ei ole nõudlus.</b> Kuulutustes nimetatakse tööriista nime harva, seepärast ei saa kuulutustest pingerida teha.{puudub}</li>
-    <li><b>Kes selle koostas.</b> Selle jaotise ehitas Claude, mis on Anthropicu mudel. Numbrid on Stack Overflow tabelitest muutmata.</li>
+    <li><b>Kasutus ei ole nõudlus.</b> Kuulutustes nimetatakse tööriistu harva, seepärast ei saa kuulutustest pingerida teha.{puudub}</li>
+    <li><b>Kes selle koostas.</b> Selle jaotise ehitas Claude, mis on Anthropicu mudel. Numbrid on võetud Stack Overflow’ tabelitest muutmata kujul.</li>
   </ul>
   {allikarida([("Stack Overflow Developer Survey 2026", S["url"], f"loetud {kp(S['loetud'])}")] + ([("CV.ee avalik otsing", "https://www.cv.ee/et/search", f"alates {kp(T['algus'])}")] if T else []) + [("logod: Simple Icons", "https://simpleicons.org", "CC0; kaubamärgid kuuluvad omanikele")])}
 </section>"""
 
 
 def _om(nimi):
-    return {"Anthropic": "Anthropicu", "OpenAI": "OpenAI", "Google AI": "Google'i", "Microsoft": "Microsofti", "DeepSeek": "DeepSeeki"}.get(nimi, nimi)
+    return {"Anthropic": "Anthropicu", "OpenAI": "OpenAI", "Google AI": "Google’i", "Microsoft": "Microsofti", "DeepSeek": "DeepSeeki"}.get(nimi, nimi)
 
 
 def _part(nimi):
-    return {"Claude Code": "Claude Code'i", "GitHub Copilot": "GitHub Copilotit", "OpenAI Codex": "OpenAI Codexit",
+    return {"Claude Code": "Claude Code’i", "GitHub Copilot": "GitHub Copilotit", "OpenAI Codex": "OpenAI Codexit",
             "Cursor": "Cursorit"}.get(nimi, nimi)
 
 
@@ -367,7 +372,7 @@ def _d2(T, L):
     lisa = (f"; neist {e(esimene[0])} üksi nimetab {len(esimene[1])} tööriista" if len(read) > 1 and len(esimene[1]) >= 2 * len(read[1][1]) else "")
     return f"""
   <h3 class="om-h3">Kes Eestis neid tööriistu nimetab? Alates {kp(T["algus"])} on seda teinud {_tooandja(len(read))}{lisa}</h3>
-  <p class="gs">Rida on tööandja, number näitab, mitu jälgitud tööriista tema kuulutused on nimetanud. Loetakse kõiki CV.ee kuulutusi, mille teksti saab lugeda; viimasel päeval oli selliseid nimega tööandjaid {_arvt(T["loetavate_tooandjaid"])}. Märksõnad on käsitsi kontrollimata.</p>
+  <p class="gs">Rida on tööandja, number näitab, mitu jälgitud tööriista tema kuulutused on nimetanud. Arvesse lähevad kõik loetava tekstiga CV.ee kuulutused; viimasel päeval oli selliste kuulutustega nimega tööandjaid {_arvt(T["loetavate_tooandjaid"])}. Märksõnad on käsitsi kontrollimata.</p>
   <div class="om-kesloend">{rr}</div>"""
 
 
@@ -392,7 +397,7 @@ def vordlus_riigid(A):
     lahim = min(I, key=lambda r: abs(r["osakaal"] - ee))
     kasv = all(r["aasta_varem"] is not None and r["osakaal"] > r["aasta_varem"] for r in I)
     pealkiri = (f"Teistes riikides mainib tehisaru Indeedi andmetel {pr(I[-1]['osakaal'])}–{pr(I[0]['osakaal'])}% kuulutustest; "
-                + (f"Eestis on see umbes sama suur kui {RIIK_SEES[lahim['riik']]}" if abs(lahim["osakaal"] - ee) < 0.5 else f"Eestile lähim on {RIIK[lahim['riik']]}") + ("; aastaga on osa kasvanud kõigis üheksas riigis" if kasv else ""))
+                + (f"Eestis on osa umbes sama suur kui {RIIK_SEES[lahim['riik']]}" if abs(lahim["osakaal"] - ee) < 0.5 else f"Eestile lähim on {RIIK[lahim['riik']]}") + ("; aastaga on osa kasvanud kõigis üheksas riigis" if kasv else ""))
     kirjeldus = "; ".join(f"{n} {t}" for n, _, _, t, _ in read)
     return f"""
   <details class="ev-vrd om-vrd" id="oskused-vrd"><summary>Võrdlus teiste riikidega: tehisaru osa kõigist kuulutustest</summary>
@@ -401,8 +406,8 @@ def vordlus_riigid(A):
     {_punktid(read, lopp, 5, k=0, legend=(f"{kp(paev)} (Eesti {kp(O['kuupaev'])})", "aasta varem"))}
     <p class="peidus">{e(kirjeldus)}.</p>
     <ul class="kmt-piir">
-      <li><b>Ligikaudne võrdlus.</b> Märksõnade nimekiri ja portaal on erinevad (Indeed ja CV.ee). Indeed loeb muu hulgas sõnu „Machine Learning“ ja „Data Science“.</li>
-      <li><b>Eesti rida algas {kp(loenduse_algus(O))}.</b> Aasta varasemat punkti Eesti kohta ei ole. CV.ee pildina kuulutused jäävad välja, Indeed loeb kõiki oma kuulutusi.</li>
+      <li><b>Ligikaudne võrdlus.</b> Märksõnade nimekiri ja portaal on erinevad (Indeed ja CV.ee). Indeed loendab muu hulgas sõnu „Machine Learning“ ja „Data Science“.</li>
+      <li><b>Eesti rida algas {kp(loenduse_algus(O))}.</b> Aasta varasemat punkti Eesti kohta ei ole. CV.ee pildina avaldatud kuulutused jäävad välja, Indeed loendab kõiki oma kuulutusi.</li>
       {_jarsk(I)}
     </ul>
     {allikarida([("Indeed Hiring Lab, AI Tracker", lae_indeed.LEHT, f"CC BY 4.0, seis {kp(paev)}"), ("CV.ee avalik otsing", "https://www.cv.ee/et/search", kp(O["kuupaev"]))])}
@@ -447,7 +452,7 @@ def sec_umberjaotus():
   <p class="gs">Esimene rida: vasakul ülesanded, mida enne polnud (uus töö); paremal ülesanded, mida enam keegi ei tee (automatiseeritud).</p>
   <ul class="kmt-piir">
     <li><b>Ei ole esinduslik.</b> Autorid ütlevad ise, et ettevõtted valiti mitmekesisuse järgi, mitte juhuvalimiga, ja et see on kvalitatiivne uuring. Kõik on USA ettevõtted.</li>
-    <li><b>Loeb kirjeldatud muutusi, mitte töökohti ega töötunde.</b> Üks muutus on üks intervjuus kirjeldatud ülesanne.</li>
+    <li><b>Uuring loendab kirjeldatud muutusi, mitte töökohti ega töötunde.</b> Üks muutus on üks intervjuus kirjeldatud ülesanne.</li>
     <li><b>Kõik ettevõtted on uuringu tegija Anthropicu kliendid.</b> Eesti kohta sarnast andmestikku ei ole.</li>
     <li><b>Joonis näitab ainult summasid.</b> Kust kuhu ülesanne liikus, ei anna avaldatud tekst arvudena. Arvud on joonise siltidelt.</li>
   </ul>

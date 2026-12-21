@@ -26,7 +26,7 @@ B_ALGUS = 2021  # katselehe variant B: kvartalid alates 2021
 PROGRAMM = {"url": "https://www.e-resident.gov.ee/blog/posts/e-residents-generated-record-state-revenue-2025/", "kuup": "2026-02-06"}
 
 RIIK = {"Spain": "Hispaania", "Ukraine": "Ukraina", "Germany": "Saksamaa", "Turkey": "Türgi", "France": "Prantsusmaa", "Italy": "Itaalia",
-        "Russia": "Venemaa", "United Kingdom": "Suurbritannia", "India": "India", "Finland": "Soome", "United States": "USA",
+        "Russia": "Venemaa", "United Kingdom": "Ühendkuningriik", "India": "India", "Finland": "Soome", "United States": "USA",
         "Latvia": "Läti", "China": "Hiina", "Poland": "Poola", "Netherlands": "Holland", "Japan": "Jaapan", "Portugal": "Portugal",
         "Brazil": "Brasiilia", "Belarus": "Valgevene", "Sweden": "Rootsi", "Lithuania": "Leedu", "Romania": "Rumeenia",
         "Greece": "Kreeka", "Hungary": "Ungari", "Belgium": "Belgia", "Switzerland": "Šveits", "Canada": "Kanada",
@@ -151,7 +151,7 @@ def joonis_a(X, T):
     hinnang = (f'<b>Seire hinnang:</b> e-residentide ettevõtteid on {uus["a"]}. aasta {KV_OM[X["n"]]} registreerimiste seas umbes '
                f'{pr(uus["osa"], 0)}% ({X["read"][0]["a"]}. aastal umbes {pr(X["read"][0]["osa"], 0)}%)'
                + (f' ja aastasest kasvust umbes {pr(X["kasvu_osa"], 0)}%' if X["kasvu_osa"] is not None else "")
-               + '. Kaks allikat loevad ettevõtteid eri moodi, mistõttu on see suurusjärk, mitte täpne osakaal. '
+               + '. Kaks allikat loendavad ettevõtteid erinevalt, mistõttu on see suurusjärk, mitte täpne osakaal. '
                f'Programmi enda sõnul asutavad e-residendid aastas iga viienda uue Eesti ettevõtte '
                f'(<a href="{PROGRAMM["url"]}">e-residentsuse programm, {kp(PROGRAMM["kuup"])}</a>).')
     return f"""

@@ -98,7 +98,7 @@ def test_tooriistade_vaade_maailm_ja_eesti_kohe_korvuti(sait):
     ry = tr.split('id="l-ryhmad"')[1].split("</section>")[0]
     S = om.so()
     for g in S["ryhmad"]:
-        assert e_(g["ryhm"]) in ry, g["ryhm"]
+        assert e_(om.RYHMA_NIMI.get(g["ryhm"], g["ryhm"])) in ry, g["ryhm"]  # kuvatav rühmanimi (keeletoimetus 20.12.2026)
         for nimi, _ in g["top"]:
             assert f'<span class="n">{e_(nimi)}</span>' in ry, nimi
     # iga rida: nimi, maailma tulp või kriipsjoon, maailma %, Eesti arv
@@ -206,7 +206,7 @@ def test_tooriistade_muutus_igas_ruhmas_uks_allikas(sait):
     pais = re.findall(r'<p class="mt-h">.*?<small>([^<]+)</small></p>', p)
     assert pais == ["JetBrains", "GitHub", "npm", "Stack Overflow"]
     h3 = _tekst(re.search(r"<h3[^>]*>(.*?)</h3>", p, re.S).group(1))
-    assert re.match(r"\S.* tõusis tööl \d+%-lt \d+%-le, .* langes \d+%-lt \d+%-le", h3), h3
+    assert re.match(r"Tööriista \S.* kasutajate osa tööl tõusis \d+%-lt \d+%-le, tööriista .* oma langes \d+%-lt \d+%-le", h3), h3
     assert "2018 → 2025" in _tekst(p) and "2026 jääb välja" in p
     # iga rida: algus ja lõpp, lõpp on tõusu korral fookusvärvis
     for r in re.findall(r'<div class="mt-r">(.*?)</div>', p):

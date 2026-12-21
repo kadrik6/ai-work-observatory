@@ -554,22 +554,22 @@ def sec_oskused(A):
             if taga else "")
     return f"""
 <section class="jaotis" id="oskused" aria-labelledby="h-oskused">
-  <header><h2 id="h-oskused">{tm.kys("Mis oskusi kuulutused küsivad?", e(V["lause"]))}</h2>
-  <p class="alam">CV.ee, {kp(O["kuupaev"])}. Jagaja on {_arvt(n)} kuulutust, mille teksti saab lugeda; ülejäänud {_arvt(O["kuulutusi"] - n)} on enamasti pildina ja nende nõudeid seire ei näe. Üks kuulutus võib nimetada mitut oskust, seega ridu ei liideta. Seire loeb {V["n"]} oskust ja tööriista{" ning eraldi " + V["eraldi"] if V["uldoskused"] else "; üldoskusi, nagu suhtlemisoskus ja meeskonnatöö, nende seas ei ole"}.</p></header>
+  <header><h2 id="h-oskused">{tm.kys("Milliseid oskusi kuulutused nimetavad?", e(V["lause"]))}</h2>
+  <p class="alam">CV.ee, {kp(O["kuupaev"])}. Jagaja on {_arvt(n)} kuulutust, mille teksti saab lugeda; ülejäänud {_arvt(O["kuulutusi"] - n)} on enamasti pildina ja nende nõudeid seire ei näe. Üks kuulutus võib nimetada mitut oskust, seega ridu ei liideta. Seire loendab {V["n"]} oskust ja tööriista{" ning eraldi " + V["eraldi"] if V["uldoskused"] else "; üldoskusi, nagu suhtlemisoskus ja meeskonnatöö, nende seas ei ole"}.</p></header>
   <figure aria-labelledby="g-oskused">
     <figcaption><span class="gt" id="g-oskused">Oskused ja tööriistad: {len(tipud)} enim nimetatut {V["n"]} jälgitu seast, % loetava tekstiga kuulutustest, CV.ee, {kp(O["kuupaev"])}</span>
       <span class="gs">Sulgudes kuulutuste arv. Jagaja: {_arvt(n)} kuulutust.</span></figcaption>
     {graafik}
     <p class="peidus">{kirjeldus(tipud)}.</p>
   </figure>{joonis_yld}
-  <h3>Mis oskusi nimetab iga valdkond?</h3>
-  <p class="alam">Iga valdkonna kuni viis sagedasemat oskust, mida nimetab vähemalt {MITMES_KUULUTUSES[OSKUS_VALDKONNAS]} kuulutust{"; " + V["eraldi_nim"] + " on eraldi veerus, sest need on ees peaaegu igal pool" if V["uldoskused"] else ""}. Üleval on valdkonnad, kus kõige suurem osa kuulutustest nimetab valdkonna sagedasemat oskust. Valdkond on CV.ee enda liigitus; mitme valdkonnaga kuulutus on iga valdkonna all. Näidatud on valdkonnad, kus loetavaid kuulutusi on vähemalt {O.get("valdkonna_miinimum", 25)}.</p>
+  <h3>Milliseid oskusi nimetab iga valdkond?</h3>
+  <p class="alam">Iga valdkonna kuni viis kõige sagedasemat oskust, mida nimetab vähemalt {MITMES_KUULUTUSES[OSKUS_VALDKONNAS]} kuulutust{"; " + V["eraldi_nim"] + " on eraldi veerus, sest need on ees peaaegu igal pool" if V["uldoskused"] else ""}. Üleval on valdkonnad, kus suurim osa kuulutustest nimetab valdkonna kõige sagedasemat oskust. Valdkond on CV.ee enda liigitus; mitme valdkonnaga kuulutus on iga valdkonna all. Näidatud on valdkonnad, kus loetavaid kuulutusi on vähemalt {O.get("valdkonna_miinimum", 25)}.</p>
   {tabel_(ees, "Oskused kuulutustes valdkonna järgi")}
   {veel}
   <ul class="kmt-piir">
-    <li><b>Loendus on märksõna järgi.</b> Seire nimestikus on {V["n"]} oskust ja tööriista{", lisaks " + V["eraldi_nim"] if V["uldoskused"] else ""}. Oskus, mida nimestikus pole, jääb lugemata, seega kehtib järjestus ainult nimestiku piires. Käsitsi ei ole kuulutusi kontrollitud.</li>
+    <li><b>Loendus on märksõna järgi.</b> Seire nimestikus on {V["n"]} oskust ja tööriista{", lisaks " + V["eraldi_nim"] if V["uldoskused"] else ""}. Oskus, mida nimestikus pole, jääb loendamata, seega kehtib järjestus ainult nimestiku piires. Käsitsi ei ole kuulutusi kontrollitud.</li>
     <li><b>Nimetamine ei ole nõue.</b> Kuulutus võib oskust nimetada kohustusena, soovina või ettevõtte tutvustuses. Tehisaru real on sees ka kuulutused, kus tehisaru on ainult tööandja üldises lauses.{" Üldoskus, näiteks klienditeenindus, on kuulutuses sageli töö kirjeldus, mitte nõue." if V["uldoskused"] else ""}</li>{yks}
-    <li><b>Üks portaal, üks päev.</b> Kuulutused näitavad, mida tööandjad praegu otsivad, mitte seda, mis oskused aasta pärast loevad. Loendus algas {kp(loenduse_algus(O))}; muutust saab näidata, kui rida on pikem.</li>
+    <li><b>Üks portaal, üks päev.</b> Kuulutused näitavad, mida tööandjad praegu otsivad, mitte seda, mis oskused on aasta pärast olulised. Loendus algas {kp(loenduse_algus(O))}; muutust saab näidata, kui rida on pikem.</li>
   </ul>
   {allikarida([("CV.ee avalik otsing", "https://www.cv.ee/et/search", "kõik kuulutused, " + kp(O["kuupaev"]))])}
 </section>"""
@@ -581,7 +581,7 @@ def oskuste_rida(A, leht=""):
         return None
     V = oskuste_vastus(O)
     r = V["koik"][0]
-    return dict(kys="Mis oskusi kuulutused küsivad?", ank="oskused", leht=leht, ava="Ava oskused valdkonna järgi",
+    return dict(kys="Milliseid oskusi kuulutused nimetavad?", ank="oskused", leht=leht, ava="Ava oskused valdkonna järgi",
                 sona=_ja([x["nimi"] if i == 0 else _oskus(x["nimi"]) for i, x in enumerate(V["koik"])]),
                 arv=f'{pr(r["kuulutusi"] / O["loetavaid"] * 100)}%',
                 all=f'{_oskus(r["nimi"])}: {r["kuulutusi"]} kuulutust {_arvt(O["loetavaid"])}-st, mille teksti saab lugeda' + (f'; {V["eraldi_nim"]} on eraldi' if V["uldoskused"] else ""),

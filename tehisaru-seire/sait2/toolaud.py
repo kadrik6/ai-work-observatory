@@ -29,10 +29,14 @@ LAUAD = [
 # Kui laua pealkiri on ainult nimi (numbrita), ütleb töölaua loend, mis laual on.
 KIRJELDUS = {
     "laud-tooriistad.html": "Tööriistade kasutus maailmas ja Eesti IT-kuulutustes kõrvuti; ELi riikide pingeread aastate kaupa",
-    "laud-ettevotlus.html": "Tehisaru kasutus tegevusala järgi, uued ettevõtted, kes alustab ja kuidas Eesti ELis paistab",
+    "laud-ettevotlus.html": "Tehisaru kasutus tegevusala järgi, uued ettevõtted, alustajad ja Eesti koht ELis",
     "laud-avalik.html": "Avaliku sektori uuendajate tehisaru kasutus, ametnike juhendid ja asutuste kord",
 }
 VANA_UUS = {vana: uus for uus, vana, _, _ in LAUAD}
+# Keeletoimetus 20.12.2026 (R6, R19). Praeguse saidi lehenimed, mida selle saidi menüüs enam ei ole: lingi tekstiks saab
+# sihtlehe praegune nimi. Kui praeguse saidi pealkiri on ainult laua vana nimi, on Töölaual pealkirjaks menüü nimi.
+VANAD_LINGITEKSTID = ("Minu amet", "Kes mida teeb?")
+VANAD_PEALKIRJAD = ("Analüüsilaud", "Ettevõtluse laud")
 # Uurimus 12.12.2026: iga laua all andmed CSV-na (Our World in Data ja Epoch AI tava). Ainult failid, mida laua kood loeb.
 ANDMED = {
     "laud-tooriistad.html": ["el-jarjestus.csv", "cli-allalaadimised.csv", "indeed-tarkvara.csv"],
@@ -77,6 +81,15 @@ def _lingid(html):
     return re.sub(r'(href)="([^"]*)"', asenda, html)
 
 
+def _lingitekstid(sisu, uus, kysimused):
+    """Vana lehenimi lingi tekstina → sihtlehe praegune nimi jutumärkides; link lehelt iseendale (vana nimega) kaob."""
+    nimed = {f: m for _, f, m, _ in kysimused}
+    muster = (r'<a href="(' + "|".join(map(re.escape, nimed)) + r')(#[^"]*)?">(?:'
+              + "|".join(map(re.escape, VANAD_LINGITEKSTID)) + r")</a>")
+    sisu = re.sub(muster, lambda m: f'<a href="{m.group(1)}{m.group(2) or ""}">„{nimed[m.group(1)]}“</a>', sisu)
+    return re.sub(r'\s*<a href="' + re.escape(uus) + r'">[^<]*</a>', "", sisu)
+
+
 def laua_sisu(lahe_html, uus, kysimused):
     """<main> sisu ja atribuudid praeguse saidi lehelt; asukohariba ja laudade vahetus on töölaua omad."""
     m = re.search(r"<main([^>]*)>(.*)</main>", lahe_html, re.S)
@@ -90,13 +103,16 @@ def laua_sisu(lahe_html, uus, kysimused):
             f' · põhivaates <a href="{kys}">{kys_nimi}</a></p></nav>')
     # Praeguse saidi menüüosa alamlehtede rida ja laudade vahetus: töölaual on oma laudade rida.
     sisu = re.sub(r'<nav class="(laud-vahetus|alam)".*?</nav>', "", sisu, flags=re.S)
-    sisu = _lingid(sisu)
+    sisu = _lingitekstid(_lingid(sisu), uus, kysimused)
     uus_rada = rada + f'<nav class="laud-vahetus" aria-label="Töölauad">{vahetus}</nav>'
     if '<nav class="rada"' in sisu:
         sisu = re.sub(r'<nav class="rada".*?</nav>', lambda _: uus_rada, sisu, count=1, flags=re.S)
     else:
         sisu = uus_rada + sisu
     h1 = re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", sisu, re.S).group(1)).strip()
+    if h1 in VANAD_PEALKIRJAD:
+        sisu = re.sub(r"(<h1[^>]*>).*?(</h1>)", lambda m: m.group(1) + nimi + m.group(2), sisu, count=1, flags=re.S)
+        h1 = nimi
     return (teema.group(1) if teema else "laud"), sisu, h1
 
 
@@ -108,7 +124,7 @@ def indeks(lauad_h1, e):
     read = "".join(f'<li><a class="kysimus" href="{f}"><span class="q">{e(n)}</span><span class="a">{e(vastus(f))}</span></a></li>' for f, _, n, _ in LAUAD)
     return (f'<div class="pea"><h1>Töölaud</h1>'
             f'<p class="lead">Kogu tehniline pilt ühes kohas: tööriistad, kuulutuste oskused, mudelid, ettevõtlus, riigihanked ja avalik sektor. '
-            f'Lauad uuenevad samade andmetega nagu põhivaade; põhivaade näitab neist ainult vastuse.</p></div>'
+            f'Lauad uuenevad samade andmetega mis põhivaade; see näitab neist ainult vastuse.</p></div>'
             f'<section class="jaotis laudade-loend" aria-label="Lauad"><ul class="kysimused">{read}</ul></section>')
 
 

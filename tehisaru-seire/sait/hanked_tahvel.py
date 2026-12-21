@@ -12,10 +12,13 @@ import teema_tahvel as tt
 from too_tahvel import jaotusriba
 
 G = [("tehisaru ja andmed", "ai_andmed"), ("muud IT-hanked", "it_muud"), ("kõik hanked", "koik")]
+# Tahvli kolme riba täisnimed ekraanilugejale; joonisel on lühikesed sildid „need“, „IT“ ja „kõik“.
+HANKE_NIMED = ["tehisaru- ja andmehanked", "muud IT-hanked", "kõik hanked"]
 
 
 def _arv(n):
-    return f"{n:,}".replace(",", " ")
+    # neljakohaline arv rühmitamata (R36, keeletoimetus 20.12.2026)
+    return f"{n:,}".replace(",", " ") if abs(n) >= 10000 else str(n)
 
 
 class Andmed:
@@ -83,12 +86,12 @@ def read(D):
              liik="arvutatud", allikas="Riigihangete register", kuup=kp(D.seis)),
         dict(kys="Kas hinnatakse ka kvaliteeti?", ank="kuidas", ava="Vaata, kuidas hangitakse", sona=tt.sona_osa(kv["ai_andmed"]) + " hangetest",
              arv=f'{pr(kv["ai_andmed"], 0)}%', all=f"hangetest {D.p0}–{D.p1}",
-             pilt=kaks_riba([("need", kv["ai_andmed"], True), ("IT", kv["it_muud"], False), ("kõik", kv["koik"], False)], h=44),
+             pilt=kaks_riba([("need", kv["ai_andmed"], True), ("IT", kv["it_muud"], False), ("kõik", kv["koik"], False)], h=44, nimed=HANKE_NIMED),
              mrk=f'Teistes IT-hangetes {pr(kv["it_muud"], 0)}%, kõigis hangetes {pr(kv["koik"], 0)}%. Ülejäänutes oli ainus kriteerium hind.',
              liik="mõõdetud", allikas="Riigihangete register", kuup=f"{D.p0}–{D.p1}"),
         dict(kys="Kui sageli tuleb ainult üks pakkumus?", ank="kuidas", ava="Vaata, kuidas hangitakse", sona=tt.sona_osa(uk["ai_andmed"]) + " hangetest",
              arv=f'{pr(uk["ai_andmed"], 0)}%', all=f'{V["ai_andmed"]["pakkumusi_teada"]} hankest, mille pakkumuste arv on teada',
-             pilt=kaks_riba([("need", uk["ai_andmed"], True), ("IT", uk["it_muud"], False), ("kõik", uk["koik"], False)], h=44),
+             pilt=kaks_riba([("need", uk["ai_andmed"], True), ("IT", uk["it_muud"], False), ("kõik", uk["koik"], False)], h=44, nimed=HANKE_NIMED),
              mrk=f'Teistes IT-hangetes {pr(uk["it_muud"], 0)}%, kõigis {pr(uk["koik"], 0)}%. Pakkumuste arv on teada '
                  f'{V["ai_andmed"]["pakkumusi_teada"]} hankel {V["ai_andmed"]["hankeid"]}-st.',
              liik="mõõdetud", allikas="Riigihangete register", kuup=f"{D.p0}–{D.p1}"),
@@ -113,7 +116,7 @@ def read(D):
 
 
 def tahvel(D):
-    return tt.vastustahvel("tahvel", "Mida riik tehisaru ja andmete kohta hangib?",
+    return tt.vastustahvel("tahvel", "Mida riik tehisaru ja andmete vallas hangib?",
                            "Hanked leidis klassifikaator. Iga rida on oma alusel (hanked, hankijad); eri ridade numbreid ei võrrelda.", read(D))
 
 
@@ -163,13 +166,13 @@ def sec_kuidas(D, allikas_a):
            f'<li><svg width="14" height="14" aria-hidden="true"><rect class="hk-ko" x="3" y="3" width="8" height="8" transform="rotate(45 7 7)"/></svg>kõik hanked ({_arv(V["koik"]["hankeid"])})</li></ul>')
     return f"""
 <section class="jaotis" id="kuidas" aria-labelledby="h-kuidas">
-  <header><h2 id="h-kuidas"><span class="kys">Kuidas tehisaru ja andmeid hangitakse?</span> <b>Kvaliteeti hinnatakse {pr(kv["ai_andmed"], 0)}% hangetest, teistes IT-hangetes {pr(kv["it_muud"], 0)}%</b> ¦ ühe pakkumuse sai {pr(uk["ai_andmed"], 0)}%, teistes IT-hangetes {pr(uk["it_muud"], 0)}%</h2>
+  <header><h2 id="h-kuidas"><span class="kys">Kuidas tehisaru ja andmeid hangitakse?</span> <b>Kvaliteeti hinnatakse {pr(kv["ai_andmed"], 0)}%-s hangetest, teistes IT-hangetes {pr(kv["it_muud"], 0)}%-s</b> ¦ ühe pakkumuse sai {pr(uk["ai_andmed"], 0)}%, teistes IT-hangetes {pr(uk["it_muud"], 0)}%</h2>
   <p class="alam">Hanked {D.p0}–{D.p1}. Iga rida on osa hangetest, kus see juhtus; rühmad on eri suurusega. Pakkumuste arv on teada {V["ai_andmed"]["pakkumusi_teada"]} tehisaru- ja andmehankel {V["ai_andmed"]["hankeid"]}-st, {D.p1}. aasta pakkumusi avaandmetes pole.</p></header>
   <div class="av-kaks">
     <figure class="av-fig">{leg}{_kuidas_svg(D, 720, False)}{_kuidas_svg(D, 340, True)}</figure>
     <div><p class="gt">Kui kvaliteeti hinnati, oli selle kaal</p>
       <p class="hk-suur"><b>{pr(V["ai_andmed"]["kvaliteedi_kaal_mediaan"], 1)}%</b> mediaan, {V["ai_andmed"]["kvaliteedi_kaal_n"]} hanget</p>
-      <p class="allikas">Teistes IT-hangetes {pr(V["it_muud"]["kvaliteedi_kaal_mediaan"], 0)}%, kõigis {pr(V["koik"]["kvaliteedi_kaal_mediaan"], 0)}%. Pakkumusi oli mediaanis {pr(V["ai_andmed"]["pakkumusi_mediaan"], 0)}, kõigis hangetes {pr(V["koik"]["pakkumusi_mediaan"], 0)}.</p></div>
+      <p class="allikas">Teistes IT-hangetes {pr(V["it_muud"]["kvaliteedi_kaal_mediaan"], 0)}%, kõigis {pr(V["koik"]["kvaliteedi_kaal_mediaan"], 0)}%. Pakkumuste mediaan oli {pr(V["ai_andmed"]["pakkumusi_mediaan"], 0)}, kõigis hangetes {pr(V["koik"]["pakkumusi_mediaan"], 0)}.</p></div>
   </div>
   <p class="allikas">{allikas_a}, seisuga {kp(D.seis)}. Hanked leidis klassifikaator; {KS["n"]} hanget on käsitsi üle vaadatud.</p>
 </section>"""
@@ -190,7 +193,7 @@ def sec_naited(D):
     return f"""
 <section class="jaotis" id="naited-kokku" aria-labelledby="h-naited-kokku">
   <header><h2 id="h-naited-kokku"><span class="kys">Kust leida hea näide?</span> <b>{D.hea} hanget {n}-st</b>: hinnati kvaliteeti, pakkumusi oli vähemalt kaks ja hange ei katkenud ¦ pakkumuste arv on teadmata {n - D.pk2 - D.pk1} hankel</h2>
-  <p class="alam">Kõik klassifikaatori leitud hanked {D.a0}–{D.a1}. Hea näide: kvaliteeti hinnati, pakkumusi oli vähemalt kaks ja hange ei katkenud. Kui väärtus on teadmata, loetakse tingimus täitmata.</p></header>
+  <p class="alam">Kõik klassifikaatori leitud hanked {D.a0}–{D.a1}. Hea näide: kvaliteeti hinnati, pakkumusi oli vähemalt kaks ja hange ei katkenud. Kui väärtus on teadmata, loetakse tingimus täitmata jäänuks.</p></header>
   <div class="av-kaks">
     <div><ul class="hk-leg"><li><i class="av-q b hk-l"></i>täidetud</li><li><i class="av-q hk-m hk-l"></i>täitmata</li><li><i class="av-q c hk-l"></i>teadmata</li></ul>
       <div class="hk-cc">{"".join(out)}</div></div>

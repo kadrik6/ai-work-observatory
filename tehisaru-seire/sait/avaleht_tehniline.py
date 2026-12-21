@@ -145,7 +145,7 @@ def sec_kuulutused(T, avalehel=False):
     return f"""
 <section class="pn sp12" id="kuulutused" aria-labelledby="h-kuulutused">
   <header>
-    <h2 id="h-kuulutused"><span class="kys">Mida Eesti kuulutused küsivad?</span> <b>{e(vastus)}</b></h2>
+    <h2 id="h-kuulutused"><span class="kys">Mida Eesti kuulutused nimetavad?</span> <b>{e(vastus)}</b></h2>
     <p class="alam">CV.ee Infotehnoloogia, {kp(T["kuupaev"])}: {T["it_kuulutusi"]} kuulutust, {T["it_tooandjaid"]} tööandjat. Tööriistu, agente või LLM-süsteeme nimetab {len(T["kuulutused"])} kuulutust{"." if avalehel else f' {T["tooandjaid_nimega"]} tööandjalt.'}{"" if avalehel else f' Teksti saab lugeda {T["it_loetavaid"]} IT-kuulutusel {T["osa"][1]} nimega tööandjalt; ülejäänud on pildina.' if T["osa"][2] else ""} Tulp näitab tööandjate arvu, sest üks tööandja võib anda kümneid kuulutusi.</p>
   </header>
   <div class="ik">

@@ -234,9 +234,9 @@ def test_oskuste_plokk_utleb_et_jarjestus_kehtib_nimestiku_piires(A, sait):
     assert V["n"] == n and "loetavatest kuulutustest" in V["lause"] and "jälgitud" not in V["lause"]
     k = tekst(sait[SAMAS].split('id="oskused"')[1].split("</section>")[0])
     if V["uldoskused"]:
-        assert f"Seire loeb {n} oskust ja tööriista ning eraldi {V['eraldi']}" in k
+        assert f"Seire loendab {n} oskust ja tööriista ning eraldi {V['eraldi']}" in k
     else:  # kuni koguja üldoskusi ei loe, ütleb plokk, mida nimestikus ei ole
-        assert f"Seire loeb {n} oskust ja tööriista; üldoskusi, nagu suhtlemisoskus ja meeskonnatöö, nende seas ei ole" in k
+        assert f"Seire loendab {n} oskust ja tööriista; üldoskusi, nagu suhtlemisoskus ja meeskonnatöö, nende seas ei ole" in k
     assert "kehtib järjestus ainult nimestiku piires" in k
     # pealkirjad ei väida järjestust kõigi oskuste seas
     # 20.12.2026: kui loetavaid IT-kuulutusi on alla kv.SUUR_VALDKOND, ei ole IT osakaalu pealkirjas (vana pealkiri jääb)
@@ -288,7 +288,7 @@ def test_uldoskused_on_eraldi_joonisel_ja_keeli_ei_ole(A, tmp_path):
     assert j2.index("Suhtlemisoskus") < j2.index("Meeskonnatöö") and "Tehisaru" not in j2 and "Eesti keel" not in j2
     assert "Üldoskused" in tekst(j2) and "oma skaala" in tekst(j2)
     t = tekst(plokk)
-    assert f"Seire loeb {V['n']} oskust ja tööriista ning eraldi üldoskusi." in t
+    assert f"Seire loendab {V['n']} oskust ja tööriista ning eraldi üldoskusi." in t
     assert "nende seas ei ole" not in t and "sageli töö kirjeldus, mitte nõue" in t and "ET, kõne" not in t
     assert '<th scope="col">Üldoskused</th>' in plokk and not re.search(r"juhilu|eesti keel", t, re.I)
     ava = (tmp_path / "index.html").read_text(encoding="utf-8")

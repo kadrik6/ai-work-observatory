@@ -89,7 +89,7 @@
           ]
         },
         {
-          "nimi": "Oma töösse sidumine",
+          "nimi": "Oma töös rakendamine",
           "mis": "Leia ülesanded, kus tehisaru aitab, ja need, kus mitte.",
           "toend": "eksperdid",
           "allikad": [
@@ -169,7 +169,7 @@
         },
         {
           "nimi": "Alusoskused",
-          "mis": "SQL, Python ja pilv on IT-kuulutustes sagedasemad kui tehisaru tööriistad.",
+          "mis": "SQL, Python ja pilv on IT-kuulutustes sagedasemad kui tehisarutööriistad.",
           "toend": "loendus",
           "allikad": [
             "cv"
@@ -186,7 +186,7 @@
     },
     {
       "kes": "Becker jt, METR 2025",
-      "valim": "16 kogenud avatud koodi arendajat, katse",
+      "valim": "16 kogenud avatud lähtekoodiga tarkvara arendajat, katse",
       "tulemus": "19% aeglasemalt, kuigi nad ise arvasid, et 20% kiiremini",
       "url": "https://arxiv.org/abs/2507.09089"
     },
@@ -203,14 +203,14 @@
     {
       "kes": "Maier jt 2026",
       "valim": "metaanalüüs, 23 uuringut",
-      "tulemus": "tootlikkus kasvas, õppimise mõju ei olnud statistiliselt oluline"
+      "tulemus": "tootlikkus kasvas, mõju õppimisele ei olnud statistiliselt oluline"
     }
   ],
   "oppida": [
     {
       "nimi": "„Kõige AI-targem rahvas“",
       "kes": "Riigikantselei",
-      "mis": "Tasuta töötoad tööealistele; eesmärk on 2027. aasta lõpuks jõuda 100 000 elanikuni.",
+      "mis": "Tasuta töötoad tööealistele.",
       "url": "https://eesti.ai/projektid"
     },
     {

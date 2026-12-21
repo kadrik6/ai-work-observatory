@@ -100,8 +100,8 @@ def _csv(nimi):
 
 
 def arv(n):
-    """37567 → „37 567“ (kitsas tühik)."""
-    return f"{round(n):,}".replace(",", " ")
+    """37567 → „37 567“ (kitsas tühik); neljakohaline arv jääb rühmitamata: 8595 (R36, keeletoimetus 20.12.2026)."""
+    return f"{round(n):,}".replace(",", " ") if abs(round(n)) >= 10000 else str(round(n))
 
 
 def tuhat(x):
@@ -164,7 +164,7 @@ def koosta(A, tana=None):
             tuhat(aeg[a1]["avatud"]), str(a1), f"{a0}: {tuhat(g[a0]['avatud'])}; muutus {mtekst(av, 1)}, teistes ametites {mtekst(mu, 1)}",
             "statistika", "Eurostat, lfsa_egai2d, ja ILO avatuse hinnang", EUROSTAT.format("lfsa_egai2d"),
             "2026-10-30", "kord aastas", aeg[a1]["avatud"],
-            "Avatus on ILO hinnang ametile, mitte mõõdetud muutus. Tööjõu-uuringus on mõne protsendi suurune muutus valimiviga.",
+            "Avatus on ILO hinnang ametile, mitte mõõdetud muutus. Tööjõu-uuringus jääb mõne protsendi suurune muutus valimivea piiresse.",
             dict(a0=a0, a1=a1, av=av, mu=mu, osa=aeg[a1]["avatud"] / aeg[a1]["kokku"] * 100,
                  korge=aeg[a1]["korge"] / aeg[a1]["kokku"] * 100)))
 
@@ -194,13 +194,13 @@ def koosta(A, tana=None):
     vab.sort(key=lambda r: (r["periood"][:4], r["periood"]))
     v1 = vab[-1]
     v0 = next(r for r in vab if r["periood"] == f"{int(v1['periood'][:4]) - 1}{v1['periood'][4:]}")
-    lisa(Nr("vabad-kohad", "too.html", "tootus", "Vabad ametikohad", arv(int(v1["vaartus"])), v1["periood"],
+    lisa(Nr("vabad-kohad", "too.html", "tootus", "Vabad ametikohad", arv(int(v1["vaartus"])), re.sub(r"^(\d{4}) ", r"\1. aasta ", v1["periood"]),
             f"aasta varem {arv(int(v0['vaartus']))} ({mtekst(muutus_pr(int(v0['vaartus']), int(v1['vaartus'])))})",
             "statistika", "Statistikaamet, PAV011", PAV011_URL, v1["uuendatud"], "kord kvartalis", int(v1["vaartus"])))
 
     J = [j for j in A["koondamised"]["juhtumid"] if j["kuupaev"][:4] == str(tana.year)]
     lisa(Nr("koondamisteated", "too.html", "koondamised", f"Eesti koondamisteated meedias {tana.year}. aastal",
-            str(len(J)), f"1.01.–{kp(tana.isoformat())}", "", "loendus", "Seire uudiste loendus",
+            str(len(J)), f"1.01–{kp(tana.isoformat())}", "", "loendus", "Seire uudiste loendus",
             REPO + "tooelu-seire/koondamised_ee.json", max(j["kuupaev"] for j in J), "iga päev", len(J),
             "Loendus ei ole täielik. Statistikasse jõuavad need koondamised 2027. aastal.", dict(juhtumid=J)))
 
@@ -215,14 +215,14 @@ def koosta(A, tana=None):
     wp = _ryhm(A, "IT71", "I_IUAIWP", "SAL_SELF_FAM")
     y1 = max(wp)
     lisa(Nr("tooalane-kasutus", "kasutus.html", "tool", "Kasutas tööl tehisaru, % hõivatutest (16–74)",
-            f"{pr(wp[y1])}%", f"{y1} II kvartal", f"aasta varem {pr(wp[y1 - 1])}%", "statistika", "Statistikaamet, IT71",
+            f"{pr(wp[y1])}%", f"{y1}. aasta II kvartal", f"aasta varem {pr(wp[y1 - 1])}%", "statistika", "Statistikaamet, IT71",
             IT71_URL, _uuendatud(A, "IT71"), "kord aastas (septembris)", wp[y1],
-            "Küsitlus küsib, kas inimene kasutas tehisaru viimase kolme kuu jooksul, mitte kui palju.", dict(rida=sorted(wp.items()))))
+            "Küsitluses uuritakse, kas inimene kasutas tehisaru viimase kolme kuu jooksul, mitte seda, kui palju.", dict(rida=sorted(wp.items()))))
 
     koik = _ryhm(A, "IT71", "I_IUAI", "IND_TOTAL")
     vanus = {r: _ryhm(A, "IT71", "I_IUAI", r)[y1] for r in ("Y16_24", "Y25_34", "Y35_44", "Y45_54", "Y55_64", "Y65_74")}
     lisa(Nr("kasutus-koik", "kasutus.html", "kes", "Kasutas tehisaru üldse, % 16–74-aastastest", f"{pr(koik[y1], 0)}%",
-            f"{y1} II kvartal", f"aasta varem {pr(koik[y1 - 1])}%", "statistika", "Statistikaamet, IT71", IT71_URL,
+            f"{y1}. aasta II kvartal", f"aasta varem {pr(koik[y1 - 1])}%", "statistika", "Statistikaamet, IT71", IT71_URL,
             _uuendatud(A, "IT71"), "kord aastas (septembris)", koik[y1], "", dict(vanus=vanus)))
 
     ict = _ryhm(A, "isoc_ai_iaiu", "I_IUAIWP", "ISCO_ICT")
@@ -238,7 +238,7 @@ def koosta(A, tana=None):
     lisa(Nr("ettevotted", "kasutus.html", "ettevotted", "Kasutas tehisaru, % vähemalt 10 hõivatuga ettevõtetest",
             f"{pr(ett['TOTAL'])}%", str(y1), "", "statistika", "Statistikaamet, IT1490", IT1490_URL,
             _uuendatud(A, "IT1490"), "kord aastas (septembris)", ett["TOTAL"],
-            f"{y1}. aastal muutus tegevusalade liigitus (EMTAK 2025), seepärast ei ole eelmise aastaga otse võrreldav.",
+            f"{y1}. aastal muutus tegevusalade liigitus (EMTAK 2025), seepärast ei saa seda eelmise aastaga otse võrrelda.",
             dict(alad=ett)))
 
     gh = [r for r in _csv("it-toovahendid.csv") if r["allikas"] == "GitHub Octoverse" and r["naitaja"] == "Agendi alustatud PR-id GitHubis"]
@@ -281,7 +281,7 @@ def koosta(A, tana=None):
     puud = _ryhm(A, "IT72", "I_IUAIR_2", "SAL_SELF_FAM")
     vaj = _ryhm(A, "IT72", "I_IUAIR_0", "SAL_SELF_FAM")
     lisa(Nr("oskuse-puudus", "suund.html", "oskus", "Ei kasutanud tehisaru, sest puudus oskus, % hõivatutest",
-            f"{pr(puud[y1])}%", f"{y1} II kvartal", f"ei vajanud {pr(vaj[y1])}%", "statistika", "Statistikaamet, IT72",
+            f"{pr(puud[y1])}%", f"{y1}. aasta II kvartal", f"ei vajanud {pr(vaj[y1])}%", "statistika", "Statistikaamet, IT72",
             IT72_URL, _uuendatud(A, "IT72"), "kord aastas (septembris)", puud[y1],
             "Põhjust küsiti ainult neilt, kes tehisaru ei kasutanud; protsent on kõigist hõivatutest."))
 
@@ -306,12 +306,12 @@ def koosta(A, tana=None):
             f"{pr(MK['kuid'], 0)} kuud", f"{MK['esimene']['ilmus'][:4]}–{MK['viimane']['ilmus'][:4]}",
             f"vahemik {pr(MK['kuid_alumine'], 0)}–{pr(MK['kuid_ulemine'], 0)} kuud", "hinnang", "METR, Time Horizons",
             M["url"], M["viimane_mootmine_lisatud"], "kui METR uue mudeli mõõdab", MK["kuid"],
-            "Pikkus on aeg, mis kulub samale ülesandele asjatundjal; mudel lahendab selle pooltel kordadel. Test on tarkvaraülesannetest.",
+            "Pikkus on aeg, mis kulub samale ülesandele asjatundjal; mudel lahendab selle pooltel kordadel. Test koosneb tarkvaraülesannetest.",
             dict(K=MK)))
 
     pohj = {k: _ryhm(A, "IT72", k, "IND_TOTAL")[y1] for k in ("I_IUAIR_0", "I_IUAIR_2", "I_IUAIR_3", "I_IUAIR_1", "I_IUAIR_4")}
     lisa(Nr("privaatsus", "suudab.html", "usaldus", "Ei kasutanud tehisaru privaatsuse või turvalisuse mure tõttu, % 16–74-aastastest",
-            f"{pr(pohj['I_IUAIR_3'])}%", f"{y1} II kvartal", f"ei vajanud {pr(pohj['I_IUAIR_0'])}%", "statistika",
+            f"{pr(pohj['I_IUAIR_3'])}%", f"{y1}. aasta II kvartal", f"ei vajanud {pr(pohj['I_IUAIR_0'])}%", "statistika",
             "Statistikaamet, IT72", IT72_URL, _uuendatud(A, "IT72"), "kord aastas (septembris)", pohj["I_IUAIR_3"],
             "Küsiti ainult neilt, kes tehisaru ei kasutanud. Kasutajate usaldust see ei mõõda.", dict(pohj=pohj)))
 

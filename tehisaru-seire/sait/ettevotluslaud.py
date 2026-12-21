@@ -228,8 +228,8 @@ def minu_ala(A):
             f'<details><summary>Kõik tegevusalad ja suurusklassid</summary><div class="tbl"><table><thead><tr><th>Tegevusala</th>'
             f'<th class="v">Kasutas, %</th></tr></thead><tbody>{read}</tbody></table></div>'
             f'<div class="tbl"><table><thead><tr><th>Suurus</th><th class="v">Kasutas, %</th></tr></thead><tbody>{sread}</tbody></table></div></details>'
-            f'<p>Milleks sinu ala ettevõtted tehisaru kasutavad, tuleb siia, kui Statistikaamet avaldab {y}. aasta andmed selle kohta. '
-            f'Tehisaru toetuse {y}. aasta voor on jagatud (<a href="ettevotted.html">Kas ettevõtted kasutavad?</a>); uue vooru '
+            f'<p>Milleks sinu ala ettevõtted tehisaru kasutavad, lisandub siia, kui Statistikaamet avaldab {y}. aasta andmed selle kohta. '
+            f'Tehisarutoetuse {y}. aasta raha on jagatud (vt <a href="ettevotted.html">„Kas ettevõtted kasutavad?“</a>); uue vooru '
             f'tingimusi ei ole. {a(EESTIAI_KOKKUVOTE, "Eesti.ai kokkuvõtte")} järgi kaalutakse 2027. aastal lisaraha olemasolul uusi voore, '
             f'võimalik, et kitsama sihtrühma ja tööstuse fookusega.</p>')
     return paneel("l-minu-ala", 12, f"Tehisaru kasutab {pr(lo[2], 0)}–{pr(hi[2], 0)}% ettevõtetest, olenevalt tegevusalast",
@@ -294,7 +294,7 @@ def vordlus(A):
         lisa = ""
         if nid == "uksi-tootavad" and str(y1) in tt:
             # sama näitaja, eri töötlus: Eesti vaates on Statistikaameti arv
-            lisa = (f" Statistikaameti tabelis TT217 on {y1}. aasta osa {pr(tt[str(y1)]['SELF_NS_pc'])}%; erinevus tuleb ümardamisest ja "
+            lisa = (f" Statistikaameti tabelis TT217 on {y1}. aasta osa {pr(tt[str(y1)]['SELF_NS_pc'])}%; erinevus tuleb tõenäoliselt ümardamisest ja "
                     "andmete töötlusest (põhjust pole kontrollitud).")
         joonis = kaart_ja_pingerida(nid, g, y1, piirid, "% hõivatutest", viide=el_v, viite_nimi=f"ELi keskmine {pr(el_v)}%")
         paneelid.append(paneel(pid, 12, pealk_f(k, y1), f"koht aastate kaupa, {y0}–{y1}",
@@ -344,7 +344,7 @@ def laud(A, vaade, vaated):
   <div class="laud-p">
     <h1>{taida(vaade["h1"], A)}</h1>
     {vahetus("ettevotluslaud.html")}
-    <div class="laud-top"><p class="alam">Seis {kp(seis)}. Kas oma ettevõte on Eestis praegu reaalne suund ja kes seda teevad. ELi riikide pingeread on eraldi vaates.</p>
+    <div class="laud-top"><p class="alam">Seis {kp(seis)}. Kas oma ettevõte on Eestis praegu reaalne suund ja kes on alustajad. ELi riikide pingeread on eraldi vaates.</p>
       <div class="lseg" role="group" aria-label="Vaade" hidden>{nupud}</div></div>
     {alad_}
   </div>

@@ -21,7 +21,7 @@
 },
 {
 "siht": "Erwachsene ab 16, die sich sicher im Umgang mit KI-Tools fühlen",
-"eesti": "täiskasvanud, kes tunnevad end tehisaru tööriistadega kindlalt",
+"eesti": "täiskasvanud, kes tunnevad end tehisarutööriistadega kindlalt",
 "vaartus": "≥ 60%",
 "aasta": 2030,
 "id": "G.3",
@@ -66,7 +66,7 @@
 },
 {
 "siht": "Beschäftigte mit regelmäßigen KI-Weiterbildungsangeboten des Arbeitgebers",
-"eesti": "töötajad, kellele tööandja pakub regulaarselt tehisaru koolitust",
+"eesti": "töötajad, kellele tööandja pakub regulaarselt tehisarukoolitust",
 "vaartus": "≥ 65%",
 "aasta": 2030,
 "id": "T.1",
@@ -83,7 +83,7 @@
 "liik": "majandus"
 }
 ],
-"markus": "Paljud sihid on küsitluse põhised hoiakud (nt kas töötaja näeb kasu), mitte kasutuse mõõtmine. Kasutuse sihid (A.2, A.3, A.9) ei ole otse võrreldavad Eurostati ettevõtete tehisaru kasutusega, sest mõõtmisviis pole dokumendis määratud.",
+"markus": "Paljud sihid on küsitluspõhised hoiakud (nt kas töötaja näeb kasu), mitte kasutuse mõõtmine. Kasutuse sihid (A.2, A.3, A.9) ei ole otse võrreldavad Eurostati ettevõtete tehisaru kasutusega, sest mõõtmisviis pole dokumendis määratud.",
 "kontrollitud": "2026-11-10",
 "lisatud": "2026-11-10"
 },
@@ -108,7 +108,7 @@
 },
 {
 "siht": "3,000+ AI professionals in the market",
-"eesti": "vähemalt 3000 tehisaru spetsialisti",
+"eesti": "tehisaruspetsialistid tööturul",
 "vaartus": "≥ 3000",
 "aasta": 2032,
 "id": "1.5 edukuse mõõdikud",
@@ -126,7 +126,7 @@
 },
 {
 "siht": "50% of its medical workforce to be trained in AI-enabled practices",
-"eesti": "pool meditsiinitöötajatest on saanud tehisaru koolituse",
+"eesti": "meditsiinitöötajad, kes on saanud tehisarukoolituse",
 "vaartus": "50%",
 "aasta": 2032,
 "id": "tervis, siht",
@@ -135,7 +135,7 @@
 },
 {
 "siht": "Recommended 15% productivity improvement relative to baseline trajectory",
-"eesti": "tootlikkus 15% üle baastrajektoori (soovituslik stsenaarium)",
+"eesti": "tootlikkus üle baastrajektoori (soovituslik stsenaarium)",
 "vaartus": "+15%",
 "aasta": 2032,
 "id": "1.5 edukuse mõõdikud",
@@ -159,8 +159,8 @@
 "sihid": [
 {
 "siht": "Sweden aims to be among the top ten AI nations in the world",
-"eesti": "Rootsi on maailma kümne parima tehisarumaa hulgas",
-"vaartus": "top 10",
+"eesti": "Rootsi koht maailma tehisarumaade seas",
+"vaartus": "esikümme",
 "aasta": null,
 "id": "poliitika eesmärk",
 "lk": 7,
@@ -210,7 +210,7 @@
 },
 {
 "siht": "gyventojų, turinčių bent bazinius skaitmeninius įgūdžius, dalis",
-"eesti": "elanikud, kel on vähemalt baasilised digioskused (2025: 53%)",
+"eesti": "elanikud, kel on vähemalt baastasemel digioskused (2025: 53%)",
 "vaartus": "80%",
 "aasta": 2030,
 "id": "1.1",
@@ -219,7 +219,7 @@
 },
 {
 "siht": "IRT specialistų darbo rinkoje dalis",
-"eesti": "IKT spetsialistide osa tööturul (2025: 5,3%)",
+"eesti": "IKT-spetsialistide osa tööturul (2025: 5,3%)",
 "vaartus": "6,9%",
 "aasta": 2030,
 "id": "1.2",
@@ -228,7 +228,7 @@
 },
 {
 "siht": "viešojo sektoriaus darbuotojų, turinčių bent bazines DI kompetencijas (AI Awareness), dalis",
-"eesti": "avaliku sektori töötajad, kel on vähemalt baasilised tehisaruoskused",
+"eesti": "avaliku sektori töötajad, kel on vähemalt baastasemel tehisaruoskused",
 "vaartus": "60%",
 "aasta": 2030,
 "id": "3.x (lk 27)",
@@ -245,7 +245,7 @@
 "liik": "hanked"
 }
 ],
-"markus": "Ettevõtete siht viitab Leedu riigi andmeagentuurile ja ELi digikümnendi 75% sihile; 2025 baas 21,3% erineb dokumendis samal leheküljel toodud 2024. aasta 8,76%-st, seega mõõtmisviis on ilmselt muutunud (dokument ei selgita). Mitu sihti on Oxford Insightsi indeksi osad (% G7 keskmisest) ega ole Eurostatiga võrreldavad. Leheküljed PDF-i tekstist, võivad ±1 erineda.",
+"markus": "Ettevõtete siht viitab Leedu riigi andmeagentuurile ja ELi digikümnendi 75% sihile; 2025. aasta baas 21,3% erineb dokumendis samal leheküljel toodud 2024. aasta 8,76%-st, seega mõõtmisviis on ilmselt muutunud (dokument ei selgita). Mitu sihti on Oxford Insightsi indeksi osad (% G7 keskmisest) ega ole Eurostatiga võrreldavad. Leheküljed PDF-i tekstist, võivad ±1 erineda.",
 "kontrollitud": "2026-11-11",
 "lisatud": "2026-11-11"
 }

@@ -130,7 +130,7 @@ def test_pealkirjade_numbrid_tulevad_andmetest(A, sait):
     D = too_tahvel.Andmed(A)
     K = voimalus.kuulutused(A)
     _, _, kasv = voimalus.alustajad()
-    vabu = f"{int(round(D.v_n)):,}".replace(",", " ")
+    vabu = voimalus._arvt(D.v_n)  # neljakohaline arv on rühmitamata (keeletoimetus 20.12.2026)
     # 1.12.2026 (otsus O1): kui koguja loeb oskusi, algab pealkiri oskustest; vabad ametikohad ja uued ettevõtted on
     # samas pealkirjas või juhtlõigus. Numbrid tulevad ikka andmetest.
     import kasvavad

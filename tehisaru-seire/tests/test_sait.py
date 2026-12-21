@@ -495,7 +495,7 @@ def test_hangete_aastaid_ei_vorrelda_enne_inimese_kontrolli(sait):
     # Kadri otsus 5 (6.11.2026): ainult viimase aasta arv sildiga „katseline“, kuni 100 hanget on pimesi märgistatud
     osa = _jaotis(sait["hanked.html"], "aastad")
     # Kadri 8.11.2026 16:29: pimeülevaatus tehtud, „katseline“ ära; aastaid ikka ei võrrelda enne klassifikaatori uuendust
-    assert "katseline" not in osa and "pimesi" in osa and "tulbad2" not in osa
+    assert "katseline" not in osa and "pimehindamise" in osa and "tulbad2" not in osa
     # 27.11.2026: hanked on avalehel rida „Riik ja Eesti“ ainult viimase arvuga, aastaid ei võrrelda
     rida = _jaotis(sait["uudised.html"], "teemad").split('class="ps tv-riik"')[1].split("</p>")[0]
     assert "hanget" in rida and not re.search(r"20\d\d[–-]20\d\d", tekst(rida)) and "aastatulbad" not in sait["uudised.html"]
@@ -1102,7 +1102,7 @@ def test_kpi_plaadid_jargivad_lukustatud_valikut_ver1(sait):
         assert ('class="tekst"' in pl) == ("tekst" in osad), pid
     # 8.11.2026 (Kadri: vähem teksti): legend on märk + sõna, mitte „oranž/tume kriips:“
     assert "ELi siht 80% (2030)" in h  # tahvli siht
-    assert 'aria-label="kesk 28%; KOV 27%"' in sait["avalik-sektor.html"]  # 17.11.2026: plaadi asemel tahvli rida
+    assert 'aria-label="keskvalitsus 28%, kohalik omavalitsus 27%"' in sait["avalik-sektor.html"]  # 17.11.2026: plaadi asemel tahvli rida
     assert "kriips:" not in "".join(sait.values())
 
 
@@ -1653,7 +1653,7 @@ def test_ligipaasu_taust_teised_riigid_ja_uuringud(sait, A):
         assert osa.count("<tr>") == len(read) + 1
         for r in read:
             assert r["url"].startswith("https://") and f'href="{r["url"]}"' in osa
-    assert {r["riik"] for r in K["riigid"]} == {"Soome", "Holland", "Ühendkuningriik", "USA (föderaal)"}
+    assert {r["riik"] for r in K["riigid"]} == {"Soome", "Holland", "Ühendkuningriik", "USA (föderaalvalitsus)"}
     assert "Tõendi liik" in sec and "eeltrükk, väike valim" in sec
     assert "värav" not in tekst(sec).lower()
     # kriitiku läbivaatus 9.11.2026: pealkiri ei üldista „teisi riike“; tööriistakeelu vastunäide on algallikaga
@@ -2434,14 +2434,14 @@ def test_avalik_sektor_on_tahvel_teekond_ja_asutused(A, sait):
     for svg in tk.split('class="tt-svg tt-sc-')[1:]:
         svg = svg.split("</svg>")[0]
         assert svg.count('<rect class="tv-v"') == 2 and svg.count('<rect class="tt-jr m"') == 3
-    assert "Prototüübist hindamiseni jõuab 22 protsendipunkti vähem projekte" in tekst(tk) and "Katse (RCT)" in tk
+    assert "Prototüübist hindamiseni jõuab 22 protsendipunkti vähem projekte" in tekst(tk) and "Juhuslikustatud katse" in tk
     # asutused: üks ruut = üks vastanud asutus; korrata asutused on kasutajate hulgas
     asu = _jaotis(h, "asutused")
     R = {r["ruhm"]: int(r["vaartus"]) for r in A["leiud_arvud"] if r["leid"] == "rk-ai-kord"}
     assert asu.count('<i class="av-q a"></i>') == R["korrata"] + 1  # + legend
     assert asu.count('<i class="av-q b"></i>') == R["kasutab"] - R["korrata"] + 1
     assert asu.count('<i class="av-q c"></i>') == R["vastas"] - R["kasutab"] + 1
-    assert "Ei ole kõigi Eesti asutuste kohta" in asu and "riigikontroll.ee" in asu
+    assert "Arvud ei käi kõigi Eesti asutuste kohta" in asu and "riigikontroll.ee" in asu
     # sama joonis pole kaks korda: etapid ja oskused on ainult tahvli all
     assert 'id="etapid"' not in h and 'id="oskused"' not in h and 'id="g-hindamine"' not in h
     for sid in ("andmed", "ametnikud", "lopp"):
@@ -2484,7 +2484,7 @@ def test_hanked_on_tahvel_kuidas_ja_head_naited(A, sait):
     V = H["hankimise_viis"]
     ku = _jaotis(h, "kuidas")
     assert ku.count('class="tt-svg tt-sc-') == 2 and ku.count('<circle class="tv-pf"') == 2 * 3 + 1  # + legend
-    assert f'Kvaliteeti hinnatakse {100 - V["ai_andmed"]["ainult_hind_osakaal"]:.0f}% hangetest' in tekst(ku)
+    assert f'Kvaliteeti hinnatakse {100 - V["ai_andmed"]["ainult_hind_osakaal"]:.0f}%-s hangetest' in tekst(ku)
     assert 'id="viis"' not in h and "Hindas ka kvaliteeti, %" not in h
     # head näited: kolm tingimust; täidetud + täitmata + teadmata = kõik hanked; link näidete lehele
     L = H["loend"]
@@ -2886,7 +2886,7 @@ def test_toovahendid_o1_o6(sait):
     assert aj.count('<li class="aj') == 3 and aj.count('<li class="aj f"') == 1
     # O3: kontroll ja ülesanded Stack Overflow 2026 andmetest; JetBrainsi koodiosa on enesehinnang
     ts = tekst(_jaotis(h, "too-sisu"))
-    assert "Tehisaru koodi kontrollitakse" in ts and "enesehinnang" in ts
+    assert "Tehisaru kirjutatud koodi kontrollitakse" in ts and "enesehinnang" in ts
     # O4: redaktorid protsendipunktides 2018 → 2025; 2026 jääb välja
     ide = _jaotis(h, "ide")
     assert "protsendipunkti" in tekst(ide) and 'class="ribad muutus"' in ide and "/2026/" not in ide
@@ -2896,7 +2896,7 @@ def test_toovahendid_o1_o6(sait):
     assert 'id="h-kasurida"' not in h
     # Keel: „umbes“ ühe korra; Claude Code'i 2025. aasta number on JetBrainsi 2025. aasta küsitlusest
     assert "umbes aastaga" not in tekst(h) and "JetBrains Developer Ecosystem 2025" in _jaotis(h, "agendid")
-    assert "Claude Code'i kasutab" in tekst(_jaotis(h, "kogemus"))
+    assert "Claude Code’i kasutab" in tekst(_jaotis(h, "kogemus"))
     # O6: kaart Töö avalehel, link Minu ameti kaardil (ISCO 25)
     assert 'class="lk-kaart"><a href="too-toovahendid.html">' in sait["too.html"]
     assert 'id="ma-it" hidden' in sait["too-minu-amet.html"]

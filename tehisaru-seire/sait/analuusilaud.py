@@ -42,7 +42,7 @@ def koha_lause(k, aastad, silt="Eesti koht"):
     """Eesti koht pingerea esimesel aastal, telefonivaate esimesel aastal (viimased 6) ja viimasel aastal.
     Kadri 2.12.2026 12:40: lause „2015. aastal oli Eesti 8. kohal“ ei klappinud telefoni joonisega, mis algab 2020."""
     yy = sorted({aastad[0], aastad[-6] if len(aastad) >= 6 else aastad[0], aastad[-1]})
-    return f"{silt}: " + ", ".join(f"{y} <b>{k[y]}.</b>" if y == aastad[-1] else f"{y} {k[y]}." for y in yy if y in k)
+    return f"{silt}: " + ", ".join(f"{y}: <b>{k[y]}.</b>" if y == aastad[-1] else f"{y}: {k[y]}." for y in yy if y in k)
 
 
 def paneel(pid, laius, pealkiri, allikas_lyhike, sisu, vastus="", allikas=""):
@@ -121,6 +121,7 @@ def tooriistad(A, vaated):
     import avaleht_tehniline as atn
     import mudelid as md
     import oskused_maailm as om
+    from oskused_maailm import RYHMA_NIMI, _arvt
     import toovahendid as tv
     T = atn.kuulutused(A)
     if T is None:
@@ -160,8 +161,8 @@ def tooriistad(A, vaated):
         for t in ee_g.get(g["ryhm"], []):
             if t["it_tooandjaid"] and t["nimi"] not in nahtud:
                 rr.append(_rida(t["nimi"], None, t["it_tooandjaid"]))
-        nn = f'{g["n"]:,}'.replace(",", " ")
-        plokid.append(f'<div class="tr-g"><p class="tr-r tr-h"><span class="n">{e(g["ryhm"])} <small>maailm, n {nn}</small></span>'
+        nn = _arvt(g["n"])
+        plokid.append(f'<div class="tr-g"><p class="tr-r tr-h"><span class="n">{e(RYHMA_NIMI.get(g["ryhm"], g["ryhm"]))} <small>maailm, n {nn}</small></span>'
                       f'<span class="ee">Eesti</span></p>' + "".join(rr) + "</div>")
     pais = ""
     ryhmad = paneel("l-ryhmad", 12, "Tööriistad rühmade kaupa: maailm ja Eesti", f"Stack Overflow 2026 ja CV.ee, {kp(MT['kuupaev'])}",
@@ -199,8 +200,8 @@ def tooriistad(A, vaated):
         raise AndmeViga("Analüüsilaud vajab faili sisu/mudelite-voimekus.json")
     Km = md.kokkuvote(D)
     (lai, _), (kits, _) = md.horisont_svg(Km, 1040, False), md.horisont_svg(Km, 330, True)
-    metr = paneel("l-metr", 12, "Tarkvaraülesande pikkus, mida mudel lahendab", "METR, maailm", md._kaks(lai, kits),
-                  vastus=f"Ülesande pikkus, mille mudel lahendab pooltel kordadel, <b>kahekordistub umbes iga {pr(Km['kuid'], 0)} kuu järel</b>. "
+    metr = paneel("l-metr", 12, "Kui pika tarkvaraülesande mudel lahendab", "METR, maailm", md._kaks(lai, kits),
+                  vastus=f"Pooltel kordadel lahendatava ülesande pikkus <b>kahekordistub umbes iga {pr(Km['kuid'], 0)} kuu järel</b>. "
                          "Ülesanded on tarkvaraarenduse, masinõppe ja küberturbe tööd. Logaritmiline telg.",
                   allikas=md._viide(D["metr"], f'loetud {kp(D["metr"]["loetud"])}').removeprefix('<p class="allikas">').removesuffix("</p>")
                   + ' Test ei ütle, et mudel teeb ära tööpäeva jagu tööd. <a href="mudelid.html">Mudelid →</a>')
@@ -263,7 +264,7 @@ def _minijoon(g, koik, tark, y1, w=320, h=150):
     ya, yb = y(a) + 4, y(b) + 4
     if abs(ya - yb) < 12:  # sildid ei kattu
         ya, yb = (ya - 6, yb + 6) if a > b else (ya + 6, yb - 6)
-    silt = f"{INDEED_RIIK[g]}: tarkvaraarenduse kuulutused {pr(b, 0)}, kõik kuulutused {pr(a, 0)} (1.2.2020 = 100)"
+    silt = f"{INDEED_RIIK[g]}: tarkvaraarenduse kuulutused {pr(b, 0)}, kõik kuulutused {pr(a, 0)} (1.02.2020 = 100)"
     return (f'<figure class="it-m"><figcaption>{INDEED_RIIK[g]}</figcaption>'
             f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{e(silt)}">{"".join(jooned)}'
             f'<path class="it-k" d="{tee(koik)}"/><path class="it-s" d="{tee(tark)}"/>'
@@ -308,8 +309,8 @@ def turud():
     tbl = tabel(["Riik", "Tarkvaraarendus", "aasta varem", "Kõik kuulutused"],
                 [[INDEED_RIIK[g], f'<b>{pr(D[g]["tarkvara"][-1][1], 0)}</b>',
                   pr(_aasta_tagasi(D[g]["tarkvara"]), 0) if _aasta_tagasi(D[g]["tarkvara"]) else "–", pr(D[g]["koik"][-1][1], 0)] for g in jarj],
-                pealdis=f"Indeed Job Postings Index, {kp(paev.isoformat())}, 1.2.2020 = 100", tel="1:34%")
-    return paneel("l-turud", 12, pealk, f"Indeed, 1.2.2020 = 100, {kp(paev.isoformat())}",
+                pealdis=f"Indeed Job Postings Index, {kp(paev.isoformat())}, 1.02.2020 = 100", tel="1:34%")
+    return paneel("l-turud", 12, pealk, f"Indeed, 1.02.2020 = 100, {kp(paev.isoformat())}",
                   f'<div class="it-mm">{mm}</div><details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>',
                   vastus=lause + " Värviline joon: tarkvaraarenduse kuulutused; hall: kõik kuulutused samas riigis. Kõigil riikidel on sama telg.",
                   allikas=f'Allikas: <a href="{lit.LEHT}">Indeed Hiring Lab, Job Postings Index</a> (CC BY 4.0), valdkond „Software Development“ ja kõik '
@@ -323,8 +324,8 @@ def palgalisa_kpi():
     from pathlib import Path
     P = json.loads((Path(__file__).resolve().parent / "sisu" / "pwc-palgalisa.json").read_text(encoding="utf-8"))
     return ("Palgalisa kuulutuses, mis nõuab tehisaruoskust", f'{P["koik_sektorid"]}%',
-            f'{P["riike"]} riiki, {P["aasta"]}; tehnoloogia ja telekom {P["tehnoloogia_meedia_telekom"]}%; eelmises raportis {P["eelmine_raport"]}%. '
-            "Haridust, kogemust ega asukohta ei arvesta.",
+            f'{P["riike"]} riiki, {P["aasta"]}; tehnoloogia ja telekom {P["tehnoloogia_meedia_telekom"]}%; eelmises aruandes {P["eelmine_raport"]}%. '
+            "Haridust, kogemust ega asukohta ei arvestata.",
             f'<a href="{e(P["url"])}">PwC AI Jobs Barometer 2026</a>', False)
 
 
@@ -385,7 +386,7 @@ def muutus_tooriistad():
                    [_hantel(n, a, b, n_lopp, kv(f"{int(kuu[:4]) - 1}{kuu[4:]}"), kv(kuu), uhik="", k=1) for n, a, b in npm])
             + ryhm("Redaktori kasutajad, % vastajatest <small>Stack Overflow</small>",
                    [_hantel(n, a, b, 100, sa, sb) for n, a, b, sa, sb in so]))
-    return paneel("l-muutus", 12, f"{tous[0]} tõusis tööl {pr(tous[1], 0)}%-lt {pr(tous[2], 0)}%-le, {lang[0]} langes {pr(lang[1], 0)}%-lt {pr(lang[2], 0)}%-le",
+    return paneel("l-muutus", 12, f"Tööriista {tous[0]} kasutajate osa tööl tõusis {pr(tous[1], 0)}%-lt {pr(tous[2], 0)}%-le, tööriista {lang[0]} oma langes {pr(lang[1], 0)}%-lt {pr(lang[2], 0)}%-le",
                   "JetBrains, GitHub, npm, Stack Overflow; maailm", f'<div class="mt">{sisu}</div>',
                   vastus="Iga rühm on ühest allikast ja oma skaalal; rühmi omavahel ei võrrelda. Rõngas: varem; värviline täpp: tõusis, must täpp: langes. "
                          "Allalaadimine ei ole kasutaja: arvu kasvatavad automaatsed uuendused ja testserverid.",
@@ -451,7 +452,7 @@ def _uldised_pingeread(A):
                                + f'<details><summary>Näita andmetabelit</summary><div>{tbl}</div></details>',
                                vastus=f"{mis} {koha_lause(k, aastad, 'Eesti koht kõrgeima töötuse järgi' if nid == 'tootuse-maar' else 'Eesti koht')} Klõpsa real, et see esile tõsta.",
                                allikas=f"Allikas: {a(all[1], 'Eurostat ' + all[0])}, uuendatud {kp(uuendatud)}. {link_}"))
-    html = ('<p class="ala-mrk" id="l-uldised"><b>Kogu Eesti: ettevõtted ja töötus.</b> Samad ELi pingeread kogu Eesti kohta, mitte ainult IT; '
+    html = ('<p class="ala-mrk" id="l-uldised"><b>Kogu Eesti: ettevõtted ja töötus.</b> Samad ELi pingeread kogu Eesti kohta, mitte ainult IT kohta; '
             'need on ka teemalehtedel.</p><div class="lgrid">' + "".join(joonega) + "</div>")
     return html, [("l-uldised", "Ettevõtted ja töötus")]
 
@@ -486,7 +487,7 @@ def laud(A, vaade, vaated):
     seis = datetime.date.today().isoformat()
     return f"""
 <div class="laud">
-  <nav class="kylg" aria-label="Analüüsilaua osad">{"".join(kyl)}
+  <nav class="kylg" aria-label="Laua osad">{"".join(kyl)}
     <p class="kylg-alt">Andmed uuenevad iga päev. {link(vaated, "kuidas", "Kuidas lugeda")}</p></nav>
   <div class="laud-p">
     <h1>{taida(vaade["h1"], A)}</h1>

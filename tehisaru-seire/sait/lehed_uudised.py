@@ -69,7 +69,8 @@ def _vaja(A, voti, fail):
 
 
 def _arv(n):
-    return f"{n:,}".replace(",", " ")
+    # neljakohaline arv rühmitamata (R36, keeletoimetus 20.12.2026)
+    return f"{n:,}".replace(",", " ") if abs(n) >= 10000 else str(n)
 
 
 def _eur(v):
@@ -596,7 +597,7 @@ KASITSI = {"n": 100, "valim": 782, "kuupaev": "2026-11-08", "kokku": 83, "kappa"
            "kasitsi": 91, "kappa_kasitsi": "0,66", "viide": {"ei": 83, "andmed": 15, "ai": 2}, "ootel": 0}
 KASITSI_LAUSE = (f'{KASITSI["n"]} hanget vaadati käsitsi pimesi üle ja neile pandi lõplik viitemärgend ({kp(KASITSI["kuupaev"])}). '
                  f'Masinmärgendid langevad viitega kokku {KASITSI["kokku"]}% (kappa {KASITSI["kappa"]}). Klassifikaatorit uuendatakse; '
-                 'kuni selleni on arvud masinmärgistus.')
+                 'seni põhinevad arvud masinmärgistusel.')
 
 LITS_SISSE = re.compile(r"litsents|licen[cs]|kasutusõigus|tarkvarateenus|tarkvara\w* (?:soet|ost|rent|hankimine)"
                         r"|tableau|snowflake|vertica|veeam|cohesity", re.I)
@@ -610,7 +611,7 @@ LITS_EESM = [("Andmeanalüüs ja aruanded", r"tableau|qlik|ärianalüüs|analü�
              ("Andmeladu", r"snowflake|vertica|andmela"),
              ("Andmehaldus ja -kvaliteet", r"accurity|andmekataloog|andmehaldus|andmekvaliteet|kvaliteeditarkvara"),
              ("Majandustarkvara", r"\bsap\b"),
-             ("Tehisaru rakendus", r"tehisintellekt")]
+             ("Tehisarurakendus", r"tehisintellekt")]
 
 
 def litsentsid(loend):
@@ -672,7 +673,7 @@ def hanked(A, vaade, vaated=None):
     # KPI-plaadid hk-* läksid 19.11.2026 ära: leht algab tahvliga (Kadri valis näidistest „A ja C koos“)
     lead = ("Tehisaru = "
             "pealkirjas või kirjelduses on tehisaru märksõna; andmed = andmeladu, -haldus, -analüüs jms. "
-            "Tehisaru uuringute ja mõjuanalüüside hankeid eraldi veel ei loeta.")
+            "Tehisaru-uuringute ja mõjuanalüüside hankeid eraldi veel ei loendata.")
 
     # 1. Ainult viimane aasta (sisuloogika 6.11.2026, Kadri otsus 5): aastate võrdlust ei näidata, kuni vähemalt
     # 100 hanget on inimese pimesi märgistatud (lõplik viitevalim 8.11.2026).
@@ -680,7 +681,7 @@ def hanked(A, vaade, vaated=None):
     sec_aastad = f"""
 <section class="pn sp5" id="aastad" aria-labelledby="h-aastad">
   <div class="pn-h"><h2 id="h-aastad">Klassifikaator leidis {u["aasta"]}. aastal <b>{u["ai_andmed"]} tehisaru- ja andmehanget</b> ¦ {"seisuga " + kp(seis) + "; " if poolik else ""}see on {pr(u["ai_andmed_osakaal"])}% kõigist hangetest</h2></div>
-  <p class="ps">Neist {u["ai_marksonaga"]} on tehisaru märksõnaga ja {u["ai_andmed"] - u["ai_marksonaga"]} andmehanked. Aastate võrdlust ei näidata enne, kui klassifikaator on uuendatud pärast seda, kui 100 hanget oli pimesi üle vaadatud.</p>
+  <p class="ps">Neist {u["ai_marksonaga"]} on tehisaru märksõnaga ja {u["ai_andmed"] - u["ai_marksonaga"]} andmehanked. Aastate võrdlust ei näidata enne, kui klassifikaator on 100 hanke pimehindamise põhjal uuendatud.</p>
   {_viis_rida(f"Klassifikaatori leitud hanked {u['aasta']}, arv", [("tehisaru", u["ai_marksonaga"], True), ("andmed", u["ai_andmed"] - u["ai_marksonaga"], False)], uhik="", k=0)}
 </section>"""
 
@@ -718,7 +719,7 @@ def hanked(A, vaade, vaated=None):
     if LI:
         lyh = {"Andmeanalüüs ja aruanded": "Analüüs ja aruanded", "Andmehaldus ja -kvaliteet": "Andmehaldus",
                "Majandustarkvara": "Majandus­tarkvara", "Varundus ja andmekaitse": "Varundus",
-               "Tehisaru rakendus": "Tehisaru", "Muu või pole kirjas": "Muu"}
+               "Tehisarurakendus": "Tehisaru", "Muu või pole kirjas": "Muu"}
         ees_n = collections.Counter(x[2] for x in LI)
         veerud = sorted(ees_n, key=lambda k: (k == "Muu või pole kirjas", -ees_n[k]))
         as_n = collections.Counter(x[0]["h"] for x in LI)
@@ -801,7 +802,7 @@ def hanked(A, vaade, vaated=None):
     Eesmärk on võetud hanke kirjeldusest, kui seal on lause „eesmärk on …“ ({n_kirj} hankel), muidu toote liigist (nt Tableau = andmeanalüüs ja aruanded).
     8.11.2026 täpsustatud märgendusjuhendi järgi ei ole litsentsiost tehisaru- ega andmehange; klassifikaatori uuendus võtab need koondarvust välja, siin on need eraldi.
     IT-majad (Rahandusministeeriumi, Siseministeeriumi ja Keskkonnaministeeriumi IT-keskus, TEHIK, RTK) hangivad ka teiste asutuste jaoks, seega hankija ei pruugi olla kasutaja.
-    Tehisaru tööriistade litsentsid, mille hanke pealkiri ei viita tehisarule ega andmetele (nt üldised kontoritarkvara paketid), siia ei jõua.</p>
+    Tehisarutööriistade litsentsid, mille hanke pealkiri ei viita tehisarule ega andmetele (nt üldised kontoritarkvara paketid), siia ei jõua.</p>
   </details>
 </section>
 </div>"""
@@ -859,7 +860,7 @@ def hanked(A, vaade, vaated=None):
 <div class="g12">
 <section class="pn sp12" id="tapsus" aria-labelledby="h-tapsus">
   <div class="pn-h"><h2 id="h-tapsus">Klassifikaator leiab umbes <b>{pr(tul["saagis"] * 100, 0)}%</b> tehisaru- ja andmehangetest ning {pr(tul["tapsus"] * 100, 0)}% leitutest on õiged masinmärgendite järgi</h2></div>
-  <p class="ps">Testitud {hind["hindamine"]["test"]} hankel alates {hind["hindamine"]["testi_alates"]}. aastast. Märgendid ({hind["margendid"]["kokku"]}) tegi Claude; {KASITSI["n"]} neist vaadati käsitsi pimesi üle: lõplikus viitevalimis on {KASITSI["viide"]["ei"]} ei, {KASITSI["viide"]["andmed"]} andmehanget ja {KASITSI["viide"]["ai"]} tehisaruhanget. Masinmärgendid langevad viitega kokku {KASITSI["kokku"]}% (kappa {KASITSI["kappa"]}), käsitsi esmamärgendid {KASITSI["kasitsi"]}% (kappa {KASITSI["kappa_kasitsi"]}). Täpsus ja saagis on veel mõõdetud masina märgendite vastu. eForms-hangetest ({_arv(lev["hankeid"])}) on valimi põhjal umbes {lev["valimi_pohjal"]["hinnang"]} tehisaru- või andmehanget (95% vahemik {vmin}–{vmax}); klassifikaator leidis {lev["valitud_leidis"]}.</p>
+  <p class="ps">Testitud {hind["hindamine"]["test"]} hankel alates {hind["hindamine"]["testi_alates"]}. aastast. Märgendid ({hind["margendid"]["kokku"]}) tegi Claude; {KASITSI["n"]} neist vaadati käsitsi pimesi üle: lõplikus viitevalimis on {KASITSI["viide"]["ei"]} „ei“, {KASITSI["viide"]["andmed"]} andmehanget ja {KASITSI["viide"]["ai"]} tehisaruhanget. Masinmärgendid langevad viitega kokku {KASITSI["kokku"]}% (kappa {KASITSI["kappa"]}), käsitsi esmamärgendid {KASITSI["kasitsi"]}% (kappa {KASITSI["kappa_kasitsi"]}). Täpsus ja saagis on veel mõõdetud masinmärgendite vastu. eForms-hangetest ({_arv(lev["hankeid"])}) on valimi põhjal umbes {lev["valimi_pohjal"]["hinnang"]} tehisaru- või andmehanget (95% vahemik {vmin}–{vmax}); klassifikaator leidis {lev["valitud_leidis"]}.</p>
   {tbl_div("1:30% 4:2.8em")}<table><thead><tr><th scope="col">Meetod</th><th scope="col" class="v">Täpsus (95%)</th><th scope="col" class="v">Saagis (95%)</th><th scope="col" class="v">F1</th></tr></thead>
   <tbody>{"".join(t_rows)}</tbody></table></div>
 </section>
@@ -873,7 +874,7 @@ def hanked(A, vaade, vaated=None):
     import teemamall as tm
     from lehed_ulevaade import vaite_teema
     sec_andmed = tm.andmesakid("hanked", tm.kys("Kuidas riik tehisaru ostab?", "Kvaliteeti hinnatakse sagedamini kui teistes IT-hangetes"),
-                               "Riigihangete registri ja TEDi hanked, märgistatud masinaga. Sakkides on aastad, hankijad, litsentsid ja klassifikaatori täpsus.", [
+                               "Riigihangete registri ja TEDi hanked, mille leidis klassifikaator. Sakkides on aastad, hankijad, litsentsid ja selle täpsus.", [
         ("aastad", "Aastad", '<div class="g12">' + sec_aastad + sec_inn + "</div>"),
         ("hankijad-sakk", "Hankijad", '<div class="g12">' + sec_hankijad + "</div>"),
         ("litsentsid", "Litsentsid", sec_lits),
@@ -1128,7 +1129,7 @@ def _arvt(n):
 # ---------------------------------------------------------------- Töö: tehisaru- ja andmetööde kuulutused
 
 TK_TOOANDJA = {"Töötukassa vahendatud pakkumised": "Töötukassa kaudu (eri tööandjad)"}
-TK_NIMI = {"ai_amet": "Tehisaru amet", "andmeamet": "Andmeamet", "ai_oskus": "Tehisaru muus ametis",
+TK_NIMI = {"ai_amet": "Tehisaruamet", "andmeamet": "Andmeamet", "ai_oskus": "Tehisaru muus ametis",
            "ai_firma_noue": "Firma üldnõue"}
 
 
@@ -1152,7 +1153,8 @@ def ai_kuulutused(A):
             "ai_oskus": "muu amet, kuulutus <b>mainib tehisaru</b>"}
     plaadid = "".join(
         kpi_plaat({"ai_amet": "tk-ai", "andmeamet": "tk-andmed", "ai_oskus": "tk-oskus"}[g], TK_NIMI[g], _arvt(R[g]["arv"]), "",
-                  {"muutus": (f'<span class="u-l uus">+{R[g]["uusi"]} uut</span> nädalaga', ""), "tekst": kirj[g]},
+                  {"muutus": ((f'<span class="u-l uus">+{R[g]["uusi"]} uut</span> nädalaga' if R[g]["uusi"] else "nädalaga uusi ei lisandunud"), ""),
+                   "tekst": kirj[g]},
                   a(url, "CV.ee"), fookus=(g == "ai_oskus"))
         for g in pohi)
     tooandjad, maakonnad = {}, {}
@@ -1203,7 +1205,7 @@ def ai_kuulutused(A):
     return f"""
 <div class="g12">
 <section class="pn sp12" id="ai-kuulutused" aria-labelledby="h-ai-kuulutused">
-  <div class="pn-h"><h2 id="h-ai-kuulutused">{_arvt(K["kuulutusi_kokku"])} kuulutusest {R["ai_amet"]["arv"] + R["andmeamet"]["arv"]} on tehisaru- või andmeametid; <b>lisaks mainib tehisaru {R["ai_oskus"]["arv"]} muu ameti kuulutust</b></h2></div>
+  <div class="pn-h"><h2 id="h-ai-kuulutused">Tehisaru- või andmeametit pakub {R["ai_amet"]["arv"] + R["andmeamet"]["arv"]} kuulutust {_arvt(K["kuulutusi_kokku"])}-st; <b>lisaks mainib tehisaru {R["ai_oskus"]["arv"]} muu ameti kuulutust</b></h2></div>
   <p class="ps">CV.ee, {kp(kp_)}. „Uus“ = avaldatud viimase 7 päeva jooksul.{loetav_l}</p>
   <div class="plaadid kaks">{plaadid}</div>
   <div class="kaks tk-ribad">

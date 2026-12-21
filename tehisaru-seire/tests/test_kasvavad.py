@@ -240,7 +240,7 @@ def test_kasvavate_plokk_ei_anna_nou(sait, sait_oskustega):
         for f in (SAMAS, TEINE):
             t = tekst(s[f][s[f].index("<main"):s[f].index("</main>")])
             assert not re.search(r"\b(soovitame|peaksid|peaksite|õpi ära|tasub valida|parim valik)\b", t, re.I), f
-    assert "mitte seda, mis oskused aasta pärast loevad" in tekst(sait[SAMAS])
+    assert "mitte seda, mis oskused on aasta pärast olulised" in tekst(sait[SAMAS])
 
 
 # ------------------------------------------------------------------ tööportaalid
@@ -352,7 +352,7 @@ def test_oskuste_plokk_ja_jagajad_uue_koguja_andmetel(A, sait_oskustega):
     assert "80 kuulutust, aga need tulevad 21 nimega tööandjalt" in t
     # pealkiri ja tahvli esimene rida räägivad oskustest
     assert re.search(r"<h1>IT-kuulutustest <b>62% nimetab tehisaru</b>, teistes suurtes valdkondades 0%</h1>", h)
-    assert "Seire loeb 5 oskust ja tööriista; üldoskusi" in t and "ainult nimestiku piires" in t
+    assert "Seire loendab 5 oskust ja tööriista; üldoskusi" in t and "ainult nimestiku piires" in t
     # Kadri 2.12.2026: keeli ja juhiluba saidil ei ole, ka siis, kui koguja vanem väljund neid sisaldab
     assert not re.search(r"juhilu|keel(?:t|i|ed|te)\b|Inglise keel|Vene keel", t)
     # ring 10: avalehel on oskuste lause esimesel uksel („Kus on võimalus?“), sest samas ametis lehe pealkiri on see lause

@@ -522,7 +522,7 @@ def too(A, vaade, vaated=None):
   <div class="kaks">
     <figure aria-labelledby="g-ulesanded">
       <figcaption><span class="gt" id="g-ulesanded">Kui palju kiiremini tehti ülesanne tehisaruga, %</span>
-        <span class="gs">Juhuslikud katsed; iga rida on eri ülesanne ja eri inimesed. Miinus tähendab aeglasemat tööd.</span></figcaption>
+        <span class="gs">Juhuslikustatud katsed (RCT); iga rida on eri ülesanne ja eri inimesed. Miinus tähendab aeglasemat tööd.</span></figcaption>
       {muutus(k_read, -30, 60, 10, "%", fookus=metr_i)}
       {allikarida([(f'{U[r["uuring"]]["autorid"]} {U[r["uuring"]]["aasta"]}', U[r["uuring"]]["url"], "") for r in kz])}
     </figure>
@@ -863,7 +863,7 @@ def avalik_sektor(A, vaade, vaated=None):
       {allikas}
     </figure>
     <div class="kulg">
-      {vastavus("osaliselt", "Need on vastajate olulisimad uuendused, mitte kõik uuendused. Tehisaru projekte eraldi ei loendata.")}
+      {vastavus("osaliselt", "Need on vastajate olulisimad uuendused, mitte kõik uuendused. Tehisaruprojekte eraldi ei loendata.")}
       {faktid([
           ("Hindamine", "risk", e(_o(A, "hindamine-vfm-juhid")["markus"])),
           ("Uuendajad", "", f'Viimase 24 kuu jooksul tegi uuenduse {pr(v("uuendajad"), 0)}% vastanud avalikest teenistujatest. {e(_o(A, "uuendajad")["markus"])}'),
@@ -876,18 +876,18 @@ def avalik_sektor(A, vaade, vaated=None):
     sec_genai = f"""
 <section class="jaotis" id="tehisaru" aria-labelledby="h-tehisaru">
   <header>
-    <h2 id="h-tehisaru">Generatiivset tehisaru kasutas oma uuenduses <b>{gk["vaartus"]}% keskvalitsuse</b> ja {gl["vaartus"]}% omavalitsuste innovaatoritest</h2>
+    <h2 id="h-tehisaru">Generatiivset tehisaru kasutas oma uuenduses <b>{gk["vaartus"]}% keskvalitsuse</b> ja {gl["vaartus"]}% omavalitsuste uuendajatest</h2>
   </header>
   <div class="kaks">
     <figure aria-labelledby="g-tehisaru">
-      <figcaption><span class="gt" id="g-tehisaru">Innovaatorid, kelle uuendus kasutas generatiivset tehisaru, %</span>
+      <figcaption><span class="gt" id="g-tehisaru">Generatiivset tehisaru kasutanud uuendajate osa, %</span>
         <span class="gs">Sulgudes vastajate arv.</span></figcaption>
       {lihtribad([("Keskvalitsus", float(gk["vaartus"]), f'{gk["vaartus"]}% ({gk["lugeja"]}/{gk["nimetaja"]})'),
                   ("Omavalitsused", float(gl["vaartus"]), f'{gl["vaartus"]}% ({gl["lugeja"]}/{gl["nimetaja"]})')], 50, 10, "%", fookus=0)}
       {allikarida([("OECD (2026)", OECD_URL, gk["koht"])])}
     </figure>
     <div class="kulg">
-      {vastavus("osaliselt", f"{e(gk['markus'])} Riiklikku tehisaru kasutuse näitajat avalikus sektoris avalikus statistikas veel ei ole.")}
+      {vastavus("osaliselt", f"{e(gk['markus'])} Avaliku sektori tehisarukasutuse kohta ametlikus statistikas näitajat veel ei ole.")}
       {faktid([
           ("Oskused", "", "Alla 40-aastased hindavad oma tehisaru kirjaoskust kõrgemaks, üle 60-aastased madalamaks. Juhid on enesekindlamad kui spetsialistid, aga mitte selles, kuidas tehisaru asutuses tööle panna."),
           ("Takistused", "", "Andmete küpsus, arvutustaristu ja eesti keel tehisarumudelites; pilootprojektid jäävad sageli üksikuks katseks."),
@@ -945,7 +945,7 @@ def avalik_sektor(A, vaade, vaated=None):
 <section class="jaotis" id="kupsus" aria-labelledby="h-kupsus">
   <header>
     <h2 id="h-kupsus">OECD: enamikul asutustest <b>pole generatiivse tehisaru jaoks piisavat juhtimisraamistikku</b></h2>
-    <p class="alam">Aruanne näitab asutusi joonistel 7.3 ja 7.4 ainult punktidena. Täpseid asutuste arve tekstis ei ole, seepärast neid siin ei ole.</p>
+    <p class="alam">Aruanne näitab asutusi joonistel 7.3 ja 7.4 ainult punktidena. Täpseid asutuste arve tekstis ei ole, seepärast pole neid ka siin.</p>
   </header>
   {faktid([
       ("Fakt · OECD", "", "Enamikul asutustest pole generatiivse tehisaru jaoks piisavat juhtimisraamistikku. Asutused peavad suurendama nii töötajate kasutusvõimekust kui ka juhtimise küpsust (OECD 2026, lk 156, joonis 7.4)."),
@@ -968,10 +968,10 @@ def avalik_sektor(A, vaade, vaated=None):
     sec_raha = f"""
 <section class="jaotis" id="rahastus" aria-labelledby="h-rahastus">
   <header>
-    <h2 id="h-rahastus">Uuendusi rahastatakse projektidest: <b>{pr(v("raha-el"), 0)}% uuendusrahast tuli ELilt</b> ja innovatsioonihankeid tehakse vähe</h2>
-    <p class="alam">Iga number loeb eri asja, seepärast on need tabelis, mitte ühel teljel.</p>
+    <h2 id="h-rahastus">Uuendusi rahastatakse projektipõhiselt: <b>{pr(v("raha-el"), 0)}% uuendusrahast tuli ELilt</b> ja innovatsioonihankeid tehakse vähe</h2>
+    <p class="alam">Iga number mõõdab eri asja, seepärast on need tabelis, mitte ühel teljel.</p>
   </header>
-  {tabel(["Number", "Mida see loeb", "Kus aruandes"], r_read, numbrid=[], pealdis="Avaliku sektori uuenduste rahastus", tel="1:4.8em 3:30%")}
+  {tabel(["Number", "Mida see mõõdab", "Kus aruandes"], r_read, numbrid=[], pealdis="Avaliku sektori uuenduste rahastus", tel="1:4.8em 3:30%")}
   {faktid([("Vastuolu aruandes", "risk", e(fond["markus"]))], koik_lahti=True)}
   {allikarida([("OECD (2026)", OECD_URL, "2. ja 6. peatükk")])}
 </section>"""
@@ -983,7 +983,7 @@ def avalik_sektor(A, vaade, vaated=None):
     sec_kiirus = f"""
 <section class="jaotis" id="kiirused" aria-labelledby="h-kiirused">
   <header>
-    <h2 id="h-kiirused">OECD jagab {kokku} asutust kolme rühma: <b>{kl[1]["vaartus"]} kuulub rühma „piiratud võimalustega enamus“</b>, {kl[0]["vaartus"]} eestvedajad ja {kl[2]["vaartus"]} väikesed katsetajad</h2>
+    <h2 id="h-kiirused">OECD jagab {kokku} asutust kolme rühma: <b>{kl[1]["vaartus"]} kuulub rühma „piiratud võimalustega enamus“</b>, {kl[0]["vaartus"]} on eestvedajad ja {kl[2]["vaartus"]} väikesed katsetajad</h2>
     <p class="alam">Rühmad tulevad asutuste vastuste sarnasusest (k-keskmiste klasterdus). Iga rühm vajab OECD hinnangul eri tuge: eestvedajaid kasutada eeskujuna, väikeseid toetada ja piiratud võimalustega enamusele avada võimalusi.</p>
   </header>
   <figure aria-labelledby="g-kiirused">
@@ -998,13 +998,13 @@ def avalik_sektor(A, vaade, vaated=None):
 <section class="jaotis" id="soovitused" aria-labelledby="h-soovitused">
   <header>
     <h2 id="h-soovitused">OECD soovitab tehisaru kasutuseks avalikus sektoris <b>{ARVSONAD[len(s_read)]} sammu</b>: juhtimine, oskused, rahastus ja hindamine</h2>
-    <p class="alam">See on OECD soovitus, mitte seire hinnang. Kõik soovitused on raporti 7. peatükis.</p>
+    <p class="alam">See on OECD soovitus, mitte seire hinnang. Kõik soovitused on aruande 7. peatükis.</p>
   </header>
   {tabel(["Nr", "OECD soovitus", "Kellele"], s_read, numbrid=[], pealdis="OECD tehisaru soovitused", tel="1:2.2em 3:32%")}
   {allikarida([("OECD (2026)", OECD_URL, "7. peatükk")])}
 </section>"""
 
-    lead = "Kõik numbrid: OECD avalik raport (2026), küsitlus 2025–2026 ja Riigikontrolli asutuste küsitlus (2025)."
+    lead = "Kõik numbrid: OECD avalik aruanne (2026), küsitlus 2025–2026 ja Riigikontrolli asutuste küsitlus (2025)."
     # Numbriplaadid uuendus, laiendus ja genai läksid 17.11.2026 ära: leht algab tahvliga (Kadri valis näidistest „A ja C koos“)
     # Hanked on oma menüükoht; lehtede vahel on rida „Seotud“ (Kadri 6.11.2026 22:27, ettepanek 8)
     # Teemamall A (Kadri 8.11.2026): andmed sakkides, siis uuringud, väited, reeglid, allikad
@@ -1013,7 +1013,7 @@ def avalik_sektor(A, vaade, vaated=None):
     U = A["uuringud"]
     # 28.11.2026 (ring 2, B7): „Kus uuendus pidama jääb?“ on juba nähtav plokk; üksikasjad küsivad muud
     sec_andmed = tm.andmesakid("avalik-sektor", tm.kys("Mida näitavad teised OECD andmed?", "Uuendusraha tuleb peamiselt ELilt ja mõju mõõdetakse vähe"),
-                               "Kõik numbrid on OECD avalikust raportist (2026), küsitlus 2025. aasta detsembrist 2026. aasta veebruarini. "
+                               "Kõik numbrid on OECD avalikust aruandest (2026), küsitlus 2025. aasta detsembrist 2026. aasta veebruarini. "
                                "Sakkides on rakendamine, uuenduse liik, tehisaru, rahastus, asutuste rühmad ja OECD soovitused.", [
         ("lehter", "Rakendamine", sec_lehter),
         ("liigid", "Uuenduse liik ja mõju", sec_liigid),
@@ -1024,7 +1024,7 @@ def avalik_sektor(A, vaade, vaated=None):
     ])
     t_uuringud = tm.uuringute_plokk(vaated, [
         ("Eesti", "Alla 40-aastased hindavad oma tehisaru kirjaoskust kõrgemaks; juhid on enesekindlamad, aga mitte selles, kuidas tehisaru asutuses tööle panna (OECD 2026).", "avalik-sektor", "tehisaru"),
-        ("Suurbritannia", f'{e(tm.esimene_lause(U["gds2025"]["leid"]))} (GDS {U["gds2025"]["aasta"]})', "too", "ulesanded"),
+        ("Ühendkuningriik", f'{e(tm.esimene_lause(U["gds2025"]["leid"]))} (GDS {U["gds2025"]["aasta"]})', "too", "ulesanded"),
     ], [("hanked", "Hanked: mida riik ostab", "")])
     # 28.11.2026 (ring 2, A1): kirjaoskuse kohustus kehtib asutustele kui kasutajatele juba 2.2.2025 alates
     t_viited = tm.viidete_plokk(A, vaated, "avalik-sektor", vaite_teema, ["ai-keelud-kirjaoskus", "ai-korge-risk-iii"])  # + otsused avaliku teenuse saamise kohta
