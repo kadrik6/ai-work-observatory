@@ -216,6 +216,13 @@ def vordlus(read_, aasta, pealdis, lause, tabel_url, tabel_nimi, tabel_kuup, esi
             f'{punktitabel(read_, pealdis, esimene)}')
 
 
+def el_aasta_lause(y, yn):
+    """ELi võrdluse aasta. Sügisel on Eurostat Statistikaametist aasta taga; pärast Eurostati detsembrikuist avaldamist
+    on mõlemal sama aasta (17.12.2026) ja lause teist poolt ei ole vaja."""
+    return (f"ELi võrdlus on {y}. aasta kohta." if y == yn else
+            f"ELi võrdlus on {y}. aasta kohta; {yn}. aasta numbreid teiste riikide kohta veel ei ole.")
+
+
 def muutuse_tabel(yn, read_, pealdis, esimene="Rühm"):
     """Kaks aastat ja muutus punktides. read_: [(nimi, alamtekst, aasta varem, uusim)]; yn = uusim aasta."""
     return tabel([esimene, f"{yn - 1}, %", f"{yn}, %", "Muutus, punkti"],
@@ -371,11 +378,25 @@ def kes(A, vaade, vaated):
     a_read.append(a_rida("Ettevõtted", ya, "Statistikaamet", ev_nyyd, el=kokku[1], markus="ei võrrelda"))
     a_read.append([f'Avaliku sektori uuendajad<small>OECD küsitlus, {gk["lugeja"]}/{gk["nimetaja"]} keskvalitsuse uuendajat</small>',
                    pr(float(gk["vaartus"]), 0), "–", "–", "–"])
-    analuus = (tabel(["Rühm", "Uusim, %", "Aasta varem, %", "Muutus, punkti", f"ELi keskmine {y}, %"], a_read,
+    # ELi keskmise aasta: inimestel Eurostati isoc_ai_iaiu, ettevõtetel isoc_eb_ain2 uusim aasta. Need võivad erineda
+    # (17.12.2026: inimesed 2026, ettevõtted 2025). Eesti sama aasta number on lauses ainult siis, kui tabeli uusim on uuem.
+    el_veerg = f"ELi keskmine {y}, %" if y == yb else "ELi keskmine, %"
+    samal = ([(y, "hõivatute", hoiv_too[0])] if y == yn - 1 else []) + ([(yb, "ettevõtete", kokku[0])] if yb != ya else [])
+    if y == yb:
+        el_markus = f"ELi keskmine on {y}. aasta kohta (Eurostat)"
+        if len(samal) == 2:
+            el_markus += f"; samal aastal oli Eesti hõivatute number {pr(hoiv_too[0])}% ja ettevõtete oma {pr(kokku[0])}%"
+        elif samal:
+            el_markus += f"; samal aastal oli Eesti {samal[0][1]} number {pr(samal[0][2])}%"
+    else:
+        el_markus = f"ELi keskmine on Eurostati uusima aasta kohta: inimesed {y}, ettevõtted {yb}"
+        if samal:
+            el_markus += "; " + " ja ".join(f"{a_}. aastal oli Eesti {kelle} number {pr(v)}%" for a_, kelle, v in samal)
+    el_markus += ". "
+    analuus = (tabel(["Rühm", "Uusim, %", "Aasta varem, %", "Muutus, punkti", el_veerg], a_read,
                      pealdis="Tehisaru kasutus Eestis rühmade kaupa: uusim number, aasta varasem tase, muutus ja ELi keskmine", tel="1:34% -3")
-               + f'<p class="alam">Muutus on protsendipunktides sama allika kahe aasta vahel. Ametirühmade kohta on avaldatud ainult {y}. aasta. '
-                 f'Ettevõtete {ya}. aasta numbrit ei võrrelda varasemaga, sest tegevusalade liigitus muutus. ELi keskmine on {y}. aasta kohta '
-                 f'(Eurostat); samal aastal oli Eesti hõivatute number {pr(hoiv_too[0])}% ja ettevõtete oma {pr(kokku[0])}%. '
+               + f'<p class="alam">Muutus on protsendipunktides sama allika kahe aasta vahel. Ametirühmade kohta on siin ainult uusim aasta ({y}). '
+                 f'Ettevõtete {ya}. aasta numbrit ei võrrelda varasemaga, sest tegevusalade liigitus muutus. {el_markus}'
                  'Kasutuse kasv ei ole iseenesest hea ega halb, seepärast näitab nool ainult suunda.</p>')
     sec_tahvel = tt.vastustahvel(
         "tahvel", "Kui suur osa igast rühmast Eestis tehisaru kasutab?",
@@ -434,7 +455,7 @@ def kes(A, vaade, vaated):
       {_allikas([("Statistikaamet, IT71", url_sa, "avaldatud " + kuup_sa)])}
       <details><summary>Näita võrdlust ELiga, andmetabelit ja rühmade määratlust</summary><div>
         {muutuse_tabel(yn, seis_ee, f"Tehisaru kasutanud inimesed tööturu seisundi järgi, {yn - 1} ja {yn}")}
-        {vordlus(seis, y, f"Tehisaru kasutanud inimesed tööturu seisundi järgi, {y}", f"ELi võrdlus on {y}. aasta kohta; {yn}. aasta numbreid teiste riikide kohta veel ei ole. Eesti oli {ees_sona(seis)} ELi keskmisest ees.", url_in, "Eurostat, isoc_ai_iaiu", kuup_in)}
+        {vordlus(seis, y, f"Tehisaru kasutanud inimesed tööturu seisundi järgi, {y}", f"{el_aasta_lause(y, yn)} Eesti oli {ees_sona(seis)} ELi keskmisest ees.", url_in, "Eurostat, isoc_ai_iaiu", kuup_in)}
         <ul class="kmt-piir">{maaratlused(SEISUND)}</ul></div></details>
     </figure>{fig_vanus}
   </div>

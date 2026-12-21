@@ -2,13 +2,13 @@
 
 > Kui suur osa Eesti inimestest kasutab generatiivse tehisaru tööriistu tööalaselt võrreldes teiste riikidega?
 
-**Staatus:** ajakohane · **Allikas uuendas:** 2026-06-05 · **Kontrollitud:** 2026-12-16 · **Järgmine oodatav uuendus:** 2027-06-05
+**Staatus:** ajakohane · **Allikas uuendas:** 2026-12-17 · **Kontrollitud:** 2026-12-21 · **Järgmine oodatav uuendus:** 2027-12-17
 
 ## Number
 
-Eesti 2025: **25,1%** · EL27: **15,4%** (% 16–74-aastastest)
+Eesti 2026: **36,9%** · EL27: **22,6%** (% 16–74-aastastest)
 
-![Eesti on 7 riigi seas 4. kohal: 25,1% aastal 2025, üle ELi keskmise (15,4%)](tooalane-tehisaru-kasutus.svg)
+![Eesti on 7 riigi seas 3. kohal: 36,9% aastal 2026, üle ELi keskmise (22,6%)](tooalane-tehisaru-kasutus.svg)
 
 ## Mida see tähendab
 
@@ -18,7 +18,7 @@ Näitab, kui paljud inimesed on generatiivset tehisaru oma töös kasutanud. See
 
 | Allikas | Usaldus | Riik ja aasta | Väärtus | Eurostat | Vahe (pp) | Vastuolu |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Statistikaamet, tabel IT71 (laaditud automaatselt)](https://andmed.stat.ee/et/stat/majandus__infotehnoloogia__infotehnoloogia-leibkonnas/IT71) | ametlik statistika | Eesti 2026 | 36,9% | – | – | – |
+| [Statistikaamet, tabel IT71 (laaditud automaatselt)](https://andmed.stat.ee/et/stat/majandus__infotehnoloogia__infotehnoloogia-leibkonnas/IT71) | ametlik statistika | Eesti 2026 | 36,9% | 36,9% | -0,0 | ei |
 
 **Miks allikad erinevad:** veel selgitamata. Kirjuta selgitus faili naitajad.json väljale vastuolu_selgitus.
 
@@ -32,20 +32,19 @@ Ametlik statistika (Eurostat, andmestik `isoc_ai_iaiu`).
 - Mõõdab ainult generatiivse tehisaru tööriistade kasutust viimase 3 kuu jooksul.
 - Eurostat küsis seda esimest korda 2025. aastal, Eurostati aegrida veel pole.
 - Põhineb inimeste enda vastustel küsitluses. Kasutus ei näita oskuse taset.
-- **Hoiatus:** Uuem number on juba olemas: Statistikaamet, tabel IT71 (laaditud automaatselt) annab Eesti 2026. aasta väärtuseks 36,9%. Põhiallikas seda veel ei näita.
 
 ## Andmed
 
-| Riik | 2025 |
-| --- | --- |
-| Eesti | 25,1 |
-| Soome | 25,1 |
-| Rootsi | 21,0 |
-| Taani | 27,2 |
-| Norra | 35,4 |
-| Saksamaa | 15,8 |
-| Holland | 26,6 |
-| EL27 | 15,4 |
+| Riik | 2025 | 2026 |
+| --- | --- | --- |
+| Eesti | 25,1 | 36,9 |
+| Soome | 25,1 | 46,9 |
+| Rootsi | 21,0 | 28,2 |
+| Taani | 27,2 | 36,5 |
+| Norra | 35,4 | 47,1 |
+| Saksamaa | 15,8 | 19,4 |
+| Holland | 26,6 | 35,3 |
+| EL27 | 15,4 | 22,6 |
 
 Sulgudes on Eurostati märgend, nt (p) tähendab esialgset väärtust.
 
@@ -58,4 +57,13 @@ Sulgudes on Eurostati märgend, nt (p) tähendab esialgset väärtust.
 
 ## Muutuste logi
 
-Muutusi pole veel registreeritud.
+| Kuupäev | Riik ja aasta | Oli | On |
+| --- | --- | --- | --- |
+| 2026-12-21 | Saksamaa 2026 | uus rida | 19.41 |
+| 2026-12-21 | Taani 2026 | uus rida | 36.54 |
+| 2026-12-21 | Eesti 2026 | uus rida | 36.93 |
+| 2026-12-21 | EL27 2026 | uus rida | 22.63 |
+| 2026-12-21 | Soome 2026 | uus rida | 46.88 |
+| 2026-12-21 | Holland 2026 | uus rida | 35.26 |
+| 2026-12-21 | Norra 2026 | uus rida | 47.07 |
+| 2026-12-21 | Rootsi 2026 | uus rida | 28.22 |

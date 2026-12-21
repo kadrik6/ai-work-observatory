@@ -2,13 +2,13 @@
 
 > Kui suurel osal Eesti inimestest on vähemalt baastasemel digioskused võrreldes teiste riikidega?
 
-**Staatus:** ajakohane · **Allikas uuendas:** 2026-04-17 · **Kontrollitud:** 2026-12-16 · **Järgmine oodatav uuendus:** 2028-04-17
+**Staatus:** ajakohane · **Allikas uuendas:** 2026-12-17 · **Kontrollitud:** 2026-12-21 · **Järgmine oodatav uuendus:** 2028-12-17
 
 ## Number
 
-Eesti 2025: **62,5%** · EL27: **60,4%** (% 16–74-aastastest)
+Eesti 2026: **63,7%** · EL27: **62,3%** (% 16–74-aastastest)
 
-![Eesti on 7 riigi seas 6. kohal: 62,5% aastal 2025, üle ELi keskmise (60,4%)](inimeste-digioskused.svg)
+![Eesti on 7 riigi seas 6. kohal: 63,7% aastal 2026, üle ELi keskmise (62,3%)](inimeste-digioskused.svg)
 
 ## Mida see tähendab
 
@@ -32,16 +32,16 @@ Ametlik statistika (Eurostat, andmestik `isoc_sk_dskl_i21`).
 
 ## Andmed
 
-| Riik | 2021 | 2023 | 2025 |
-| --- | --- | --- | --- |
-| Eesti | 56,4 | 62,6 | 62,5 |
-| Soome | 79,2 | 82,0 | 81,0 |
-| Rootsi | 66,6 | 66,4 | 70,0 |
-| Taani | 68,7 | 69,6 | 81,5 |
-| Norra | 78,7 | 81,1 | 79,8 |
-| Saksamaa | 48,9 | 52,2 | 59,6 |
-| Holland | 78,9 | 82,7 | 83,6 |
-| EL27 | 53,9 | 55,6 | 60,4 |
+| Riik | 2021 | 2023 | 2025 | 2026 |
+| --- | --- | --- | --- | --- |
+| Eesti | 56,4 | 62,6 | 62,5 | 63,7 |
+| Soome | 79,2 | 82,0 | 81,0 | 83,0 |
+| Rootsi | 66,6 | 66,4 | 70,0 | 65,6 |
+| Taani | 68,7 | 69,6 | 81,5 | 85,5 |
+| Norra | 78,7 | 81,1 | 79,8 | 83,4 |
+| Saksamaa | 48,9 | 52,2 | 59,6 | 57,8 |
+| Holland | 78,9 | 82,7 | 83,6 | 85,4 |
+| EL27 | 53,9 | 55,6 | 60,4 | 62,3 |
 
 Sulgudes on Eurostati märgend, nt (p) tähendab esialgset väärtust.
 
@@ -54,4 +54,13 @@ Sulgudes on Eurostati märgend, nt (p) tähendab esialgset väärtust.
 
 ## Muutuste logi
 
-Muutusi pole veel registreeritud.
+| Kuupäev | Riik ja aasta | Oli | On |
+| --- | --- | --- | --- |
+| 2026-12-21 | Saksamaa 2026 | uus rida | 57.8 |
+| 2026-12-21 | Taani 2026 | uus rida | 85.5 |
+| 2026-12-21 | Eesti 2026 | uus rida | 63.67 |
+| 2026-12-21 | EL27 2026 | uus rida | 62.26 |
+| 2026-12-21 | Soome 2026 | uus rida | 83.02 |
+| 2026-12-21 | Holland 2026 | uus rida | 85.38 |
+| 2026-12-21 | Norra 2026 | uus rida | 83.36 |
+| 2026-12-21 | Rootsi 2026 | uus rida | 65.64 |

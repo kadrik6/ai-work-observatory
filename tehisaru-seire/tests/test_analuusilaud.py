@@ -155,7 +155,15 @@ def test_eli_pingeread_tulevad_otse_eurostatist():
     for nid in ("it-spetsialistid-tool", "ikt-spetsialistid"):
         rr = [r for r in R if r["naitaja"] == nid]
         y = max(r["aasta"] for r in rr)
-        assert {r["geo"] for r in rr if r["aasta"] == y} == el, nid
+        riigid = {r["geo"] for r in rr if r["aasta"] == y}
+        if nid == "ikt-spetsialistid":  # laual on kaart ja pingerida: uusimal aastal peavad olema kõik 27 riiki
+            assert riigid == el, nid
+        else:
+            # 17.12.2026: Eurostat ei avaldanud Itaalia 2026. aasta numbrit (IT-spetsialistide tööalane kasutus). Näitajat
+            # lehtedel ei ole (ring 17), fail on töölaual allalaaditav. Auk allikas ei tohi igapäevast uuendust peatada:
+            # uusimal aastal võib puududa kuni kaks riiki, aga iga ELi riik peab failis vähemalt ühel aastal olemas olema.
+            assert riigid <= el and len(el - riigid) <= 2, (nid, sorted(el - riigid))
+            assert {r["geo"] for r in rr} == el, nid
     src = (JUUR / "sait" / "lae_el_jarjestus.py").read_text(encoding="utf-8")
     assert "ind_type=ISCO_ICT" in src and "isoc_sks_itspt" in src
 

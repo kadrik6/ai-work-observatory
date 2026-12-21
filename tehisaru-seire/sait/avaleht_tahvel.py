@@ -105,17 +105,19 @@ def _varskus(kuup, viimane):
 
 
 def tahvel(A, vaated, d, vaite_teema, tootus_el_koht):
-    """d: avalehel arvutatud numbrid (ein, ein25, eeb, ds, T, kuu, t_ee, t_el, t_aasta_eest, h_uus).
+    """d: avalehel arvutatud numbrid (ein, ein_eel, eeb, ds, T, kuu, t_ee, t_el, t_aasta_eest, h_uus).
     Tagastab (jaotis, read) – read on testide ja telefonivaate jaoks."""
     from lehed_teemad import _o
     menuu = lambda vid, tekst, ank="": link(vaated, vid, tekst, ank)  # noqa: E731
-    ein, ein25, eeb, ds = d["ein"], d["ein25"], d["eeb"], d["ds"]
+    ein, ein_eel, eeb, ds = d["ein"], d["ein_eel"], d["eeb"], d["ds"]
     T, kuu, t_ee, t_el, t_ae = d["T"], d["kuu"], d["t_ee"], d["t_el"], d["t_aasta_eest"]
     h_uus = d["h_uus"]
     IN, EB = ein["naitaja"], eeb["naitaja"]
     J_in, J_eb = el_jaotus(A, IN), el_jaotus(A, EB)
-    if (J_in["y"], J_eb["y"]) != (andmed.leia(A, IN, "EE", "uusim:alus")["aasta"], andmed.leia(A, EB, "EE", "uusim:alus")["aasta"]):
-        raise AndmeViga("Tahvli ELi koht ja h1 ELi aasta erinevad")
+    # Eurostat avaldab inimeste ja ettevõtete tabeli eri ajal, seepärast võib ELi koht olla eri aasta kohta (17.12.2026:
+    # inimesed 2026, ettevõtted 2025). Pealkiri ütleb siis mõlemad aastad.
+    j_aastad = (f'{J_in["y"]}. aasta Eurostati järjestus' if J_in["y"] == J_eb["y"] else
+                f'Eurostati järjestus: inimesed {J_in["y"]}, ettevõtted {J_eb["y"]}')
     siht_ee, siht_ds = A["sihid"]["ee-ettevotted-75"], A["sihid"]["el-digioskused-80"]
     ds_el = andmed.leia(A, ds["naitaja"], EL, ds["aasta"])
     kr = next(r for r in A["otsused"] if r["id"] == "ai-korge-risk-iii")
@@ -136,10 +138,10 @@ def tahvel(A, vaated, d, vaite_teema, tootus_el_koht):
 
     R = [  # (tid, nimi, ankur, arv, selgitus, kulg, kulg_all, muutus, el (laud), el (telefon: arv, all), lahknevus html, siht, kuupäev)
         ("inimesed", "Inimesed", "kasutus", f"{pr(ein['vaartus'])}%", f"kasutas tehisaru · {ein['aasta']}",
-         kulujoon([([(ein25["aasta"], ein25["vaartus"]), (ein["aasta"], ein["vaartus"])], "f")], 0, 100,
-                  f"Eesti {ein25['aasta']} {pr(ein25['vaartus'])}%, {ein['aasta']} {pr(ein['vaartus'])}%"),
-         f"{ein25['aasta']}–{ein['aasta']}",
-         _muutus(ein["vaartus"] - ein25["vaartus"], f"{'+' if ein['vaartus'] >= ein25['vaartus'] else '−'}{pr(abs(ein['vaartus'] - ein25['vaartus']))} p aastaga", "Statistikaamet võrdleb ise"),
+         kulujoon([([(ein_eel["aasta"], ein_eel["vaartus"]), (ein["aasta"], ein["vaartus"])], "f")], 0, 100,
+                  f"Eesti {ein_eel['aasta']} {pr(ein_eel['vaartus'])}%, {ein['aasta']} {pr(ein['vaartus'])}%"),
+         f"{ein_eel['aasta']}–{ein['aasta']}",
+         _muutus(ein["vaartus"] - ein_eel["vaartus"], f"{'+' if ein['vaartus'] >= ein_eel['vaartus'] else '−'}{pr(abs(ein['vaartus'] - ein_eel['vaartus']))} p aastaga", "Statistikaamet võrdleb ise"),
          f'<b>{J_in["koht"]}.</b> <small>{J_in["n"]}st · {J_in["y"]}</small>{ribarida(J_in)}', (f'{J_in["koht"]}.', f'{J_in["n"]}st'),
          _lahk(vaated, lahk["inimesed"]),
          menuu("inimesed", f'digioskused {pr(ds["vaartus"])}% → ELi siht {pr(float(siht_ds["siht"]), 0)}% ({siht_ds["aasta"]})', "digi")
@@ -211,7 +213,7 @@ def tahvel(A, vaated, d, vaite_teema, tootus_el_koht):
 
     sec = f"""
 <section class="pn sp12 tv" id="teemad" aria-labelledby="h-teemad">
-  <div class="pn-h"><h2 id="h-teemad"><span class="kys">Mis on iga teema seis?</span> <b>Tehisaru kasutuselt on Eesti ELis inimeste seas {J_in["koht"]}.{viik(J_in)} ja ettevõtete seas {J_eb["koht"]}.{viik(J_eb)}</b> ¦ {ARVSONAD[len(R)].capitalize()} teemat, igaüks ühel real ({J_in["y"]}. aasta Eurostati järjestus)</h2></div>
+  <div class="pn-h"><h2 id="h-teemad"><span class="kys">Mis on iga teema seis?</span> <b>Tehisaru kasutuselt on Eesti ELis inimeste seas {J_in["koht"]}.{viik(J_in)} ja ettevõtete seas {J_eb["koht"]}.{viik(J_eb)}</b> ¦ {ARVSONAD[len(R)].capitalize()} teemat, igaüks ühel real ({j_aastad})</h2></div>
   <p class="ps">Teema nimi viib teema lehele. Iga rida on oma skaalal. <span class="tv-lg ee"></span> Eesti, <span class="tv-lg eu"></span> ELi keskmine, <span class="tv-lg siht"></span> siht. Koht ELis on uusima Eurostati aasta kohta.</p>
   <div class="tbl tv-laud"><table><caption class="peidus">Teemade seis</caption>
   <thead><tr><th scope="col">Teema</th><th scope="col">Praegu<small>mõõdetud</small></th><th scope="col">Kulg</th><th scope="col">Muutus</th><th scope="col">Koht ELis</th><th scope="col">Siht ja reeglid<small>eesmärk, mitte tulemus</small></th><th scope="col">Värskus</th></tr></thead>
