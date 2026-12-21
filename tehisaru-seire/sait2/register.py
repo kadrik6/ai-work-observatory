@@ -94,6 +94,20 @@ def _uuendatud(A, tabel):
     return max(p)
 
 
+# Statistikaameti avaldamiskalender (https://www.stat.ee/et/kalender, loetud 21.12.2026): tabeli järgmine avaldamine.
+# IT1490 on kande D33152 all (15.09.2027), IT71 ja IT72 kande D32870 all (16.09.2027).
+SA_KALENDER = {"IT1490": "2027-09-15", "IT71": "2027-09-16", "IT72": "2027-09-16"}
+
+
+def kord_aastas(tabel, tana):
+    """Kord aastas ilmuva tabeli uuenemise rida. Kuni kalendris olev päev on ees, on real täpne kuupäev;
+    pärast seda jääb üldine kuu, et rida ei lubaks möödunud päeva."""
+    paev = SA_KALENDER.get(tabel)
+    if paev and paev > tana.isoformat():
+        return f"kord aastas, uued andmed {kp(paev)}"
+    return "kord aastas (septembris)"
+
+
 def _csv(nimi):
     with open(SISU / nimi, encoding="utf-8") as f:
         return list(csv.DictReader(f))
@@ -216,14 +230,14 @@ def koosta(A, tana=None):
     y1 = max(wp)
     lisa(Nr("tooalane-kasutus", "kasutus.html", "tool", "Kasutas tööl tehisaru, % hõivatutest (16–74)",
             f"{pr(wp[y1])}%", f"{y1}. aasta II kvartal", f"aasta varem {pr(wp[y1 - 1])}%", "statistika", "Statistikaamet, IT71",
-            IT71_URL, _uuendatud(A, "IT71"), "kord aastas (septembris)", wp[y1],
+            IT71_URL, _uuendatud(A, "IT71"), kord_aastas("IT71", tana), wp[y1],
             "Küsitluses uuritakse, kas inimene kasutas tehisaru viimase kolme kuu jooksul, mitte seda, kui palju.", dict(rida=sorted(wp.items()))))
 
     koik = _ryhm(A, "IT71", "I_IUAI", "IND_TOTAL")
     vanus = {r: _ryhm(A, "IT71", "I_IUAI", r)[y1] for r in ("Y16_24", "Y25_34", "Y35_44", "Y45_54", "Y55_64", "Y65_74")}
     lisa(Nr("kasutus-koik", "kasutus.html", "kes", "Kasutas tehisaru üldse, % 16–74-aastastest", f"{pr(koik[y1], 0)}%",
             f"{y1}. aasta II kvartal", f"aasta varem {pr(koik[y1 - 1])}%", "statistika", "Statistikaamet, IT71", IT71_URL,
-            _uuendatud(A, "IT71"), "kord aastas (septembris)", koik[y1], "", dict(vanus=vanus)))
+            _uuendatud(A, "IT71"), kord_aastas("IT71", tana), koik[y1], "", dict(vanus=vanus)))
 
     ict = _ryhm(A, "isoc_ai_iaiu", "I_IUAIWP", "ISCO_ICT")
     muu = _ryhm(A, "isoc_ai_iaiu", "I_IUAIWP", "ISCO_ICTX")
@@ -237,7 +251,7 @@ def koosta(A, tana=None):
            if r["tabel"] == "IT1490" and r["naitaja"] == "E_AI_TANY" and r["aasta"] == str(y1) and r["geo"] == "EE"}
     lisa(Nr("ettevotted", "kasutus.html", "ettevotted", "Kasutas tehisaru, % vähemalt 10 hõivatuga ettevõtetest",
             f"{pr(ett['TOTAL'])}%", str(y1), "", "statistika", "Statistikaamet, IT1490", IT1490_URL,
-            _uuendatud(A, "IT1490"), "kord aastas (septembris)", ett["TOTAL"],
+            _uuendatud(A, "IT1490"), kord_aastas("IT1490", tana), ett["TOTAL"],
             f"{y1}. aastal muutus tegevusalade liigitus (EMTAK 2025), seepärast ei saa seda eelmise aastaga otse võrrelda.",
             dict(alad=ett)))
 
@@ -282,7 +296,7 @@ def koosta(A, tana=None):
     vaj = _ryhm(A, "IT72", "I_IUAIR_0", "SAL_SELF_FAM")
     lisa(Nr("oskuse-puudus", "suund.html", "oskus", "Ei kasutanud tehisaru, sest puudus oskus, % hõivatutest",
             f"{pr(puud[y1])}%", f"{y1}. aasta II kvartal", f"ei vajanud {pr(vaj[y1])}%", "statistika", "Statistikaamet, IT72",
-            IT72_URL, _uuendatud(A, "IT72"), "kord aastas (septembris)", puud[y1],
+            IT72_URL, _uuendatud(A, "IT72"), kord_aastas("IT72", tana), puud[y1],
             "Põhjust küsiti ainult neilt, kes tehisaru ei kasutanud; protsent on kõigist hõivatutest."))
 
     R = kasvavad.ametiryhmad()
@@ -302,17 +316,20 @@ def koosta(A, tana=None):
     # ---------------------------------------------------------------- Mida tehisaru suudab? (suudab.html)
     MK = mudelid.kokkuvote(A["mudelite_voimekus"])
     M = A["mudelite_voimekus"]["metr"]
+    # METR-i leht ütleb alates 8.09.2026, et seda enam ei uuendata (kontrollitud lehelt 21.12.2026).
+    metr_uueneb = (f"ei uuene (METR-i teade {kp(M['ei_uuene_alates'])})" if M.get("ei_uuene_alates")
+                   else "kui METR uue mudeli mõõdab")
     lisa(Nr("metr-kahekordistub", "suudab.html", "mudelid", "Mudeli lahendatava ülesande pikkus kahekordistub",
             f"{pr(MK['kuid'], 0)} kuud", f"{MK['esimene']['ilmus'][:4]}–{MK['viimane']['ilmus'][:4]}",
             f"vahemik {pr(MK['kuid_alumine'], 0)}–{pr(MK['kuid_ulemine'], 0)} kuud", "hinnang", "METR, Time Horizons",
-            M["url"], M["viimane_mootmine_lisatud"], "kui METR uue mudeli mõõdab", MK["kuid"],
+            M["url"], M["viimane_mootmine_lisatud"], metr_uueneb, MK["kuid"],
             "Pikkus on aeg, mis kulub samale ülesandele asjatundjal; mudel lahendab selle pooltel kordadel. Test koosneb tarkvaraülesannetest.",
             dict(K=MK)))
 
     pohj = {k: _ryhm(A, "IT72", k, "IND_TOTAL")[y1] for k in ("I_IUAIR_0", "I_IUAIR_2", "I_IUAIR_3", "I_IUAIR_1", "I_IUAIR_4")}
     lisa(Nr("privaatsus", "suudab.html", "usaldus", "Ei kasutanud tehisaru privaatsuse või turvalisuse mure tõttu, % 16–74-aastastest",
             f"{pr(pohj['I_IUAIR_3'])}%", f"{y1}. aasta II kvartal", f"ei vajanud {pr(pohj['I_IUAIR_0'])}%", "statistika",
-            "Statistikaamet, IT72", IT72_URL, _uuendatud(A, "IT72"), "kord aastas (septembris)", pohj["I_IUAIR_3"],
+            "Statistikaamet, IT72", IT72_URL, _uuendatud(A, "IT72"), kord_aastas("IT72", tana), pohj["I_IUAIR_3"],
             "Küsiti ainult neilt, kes tehisaru ei kasutanud. Kasutajate usaldust see ei mõõda.", dict(pohj=pohj)))
 
     # ---------------------------------------------------------------- Mida riik otsustab? (reeglid.html)

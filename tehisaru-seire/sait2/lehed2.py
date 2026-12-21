@@ -36,6 +36,8 @@ def uueneb(sagedus):
     """Uuenemise rida allikarea lõpus: kõrvallause ette koma, ühekordne allikas ei uuene."""
     if sagedus == "ühekordne":
         return "ühekordne, ei uuene"
+    if sagedus.startswith("ei uuene"):
+        return sagedus
     if sagedus.startswith("kui "):
         return f"uueneb, {sagedus}"
     return f"uueneb {sagedus}"

@@ -563,7 +563,7 @@ def main(failid):
         "tekstiga_kokku": sum(1 for v in koik if _loetav(v)),
         "piirangud": "Ainult üks portaal (CV.ee); CV Keskuse otsing ei andnud automaatsel lugemisel tulemusi ja "
                      "Töötukassa robots.txt keelab otsingulehed. Sama ametikoht võib olla mitmes portaalis. "
-                     "Pealkiri 'analüütik' ilma andmesõnata ei lähe andmeametite alla (äri-, finants- ja turbeanalüütikud).",
+                     "Pealkiri „analüütik“ ilma andmesõnata ei lähe andmeametite alla (äri-, finants- ja turbeanalüütikud).",
     }
     try:
         out["oskused"] = oskused(koik, kaart, tana.isoformat(), vana.get("oskused", {}).get("ajalugu", []))

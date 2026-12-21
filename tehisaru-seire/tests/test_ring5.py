@@ -227,7 +227,7 @@ def test_mudelite_leht_utleb_allika_litsentsi_ja_et_metr_enam_ei_uuene(A, sait):
         assert lingib(osa, S["url"], S["allikas"]) and lingib(osa, S["litsentsi_url"], S["litsents"])
     assert D["metr"]["litsents"] == "CC BY 4.0" and D["epoch"]["litsents"] == "CC BY"
     # METR-i rida on külmunud ja leht ütleb seda kohe; värske signaal tuleb teisest testist, mida ei arvutata tundideks ümber
-    assert "METR lõpetas selle rea uuendamise 8.09.2026" in tekst(m)
+    assert "METR teatas 8.09.2026, et seda lehte enam ei uuendata." in tekst(m)
     assert f"uuenenud {len(K['parast'])} korda" in tekst(k) and "ei saa ümber arvutada tundideks" in tekst(k)
     assert not re.search(r"\d\s*(tund|min)\b", tekst(k).split("Näita andmetabelit")[0])
     # iga joonis on kahes laiuses ja mõlema juures on andmetabel; lai tabel ütleb, kuidas ta telefonis ära mahub
