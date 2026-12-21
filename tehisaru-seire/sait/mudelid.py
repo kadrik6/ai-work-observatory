@@ -2,7 +2,7 @@
 
 Kaks avalikku testi, kumbki oma joonisel ja oma skaalal (neid ei teisendata teineteiseks):
   1. METR-i ajahorisont: kui pika tarkvaraülesande (inimeksperdi tööaja järgi) lahendab mudel pooltel kordadel. Arusaadav
-     ühik, aga METR lõpetas lehe uuendamise 8.09.2026 ja viimane mõõdetud mudel ilmus aprillis 2026.
+     ühik, aga METR teatas 8.09.2026, et lehte enam ei uuendata, ja viimane mõõdetud mudel ilmus aprillis 2026.
   2. Epoch AI koondindeks: uueneb iga päev (sait/lae_mudelid.py) ja näitab, kas rekordid on pärast seda edasi tulnud.
 Mõlemad on testid, mitte tööturu statistika. Leht ütleb seda iga joonise juures ja ei anna nõu.
 Andmed: sisu/mudelite-voimekus.json. Litsentsid: METR CC BY 4.0, Epoch AI CC BY; viide on iga joonise all.
@@ -221,7 +221,7 @@ def jaotis(A):
 <section class="jaotis" id="horisont" aria-labelledby="h-horisont">
   <header>
     <h2 id="h-horisont"><span class="kys">Kui pika ülesande teeb mudel üksi lõpuni?</span> <b>{esim["ilmus"][:4]}. aastal {kestus(esim["min"])}, {ilmus} {kestus(viim["min"])}</b></h2>
-    <p class="alam">{e(esim["nimi"])} ({esim["ilmus"][:4]}) lahendas pooltel kordadel ülesande, mis võtab asjatundjalt {kestus(esim["min"]).replace(" min", " minutit")}. Viimasel mõõdetud mudelil, mis ilmus {ilmus}, oli see {kestus(viim["min"])}{", aga nii pika ülesande mõõtmine on METR-i sõnul ebakindel" if K["yle_piiri"] else ""}. METR lõpetas selle rea uuendamise {kp(M["ei_uuene_alates"])}.</p>
+    <p class="alam">{e(esim["nimi"])} ({esim["ilmus"][:4]}) lahendas pooltel kordadel ülesande, mis võtab asjatundjalt {kestus(esim["min"]).replace(" min", " minutit")}. Viimasel mõõdetud mudelil, mis ilmus {ilmus}, oli see {kestus(viim["min"])}{", aga nii pika ülesande mõõtmine on METR-i sõnul ebakindel" if K["yle_piiri"] else ""}. METR teatas {kp(M["ei_uuene_alates"])}, et seda lehte enam ei uuendata.</p>
   </header>
   <div class="kaks">
   <figure aria-labelledby="g-horisont">

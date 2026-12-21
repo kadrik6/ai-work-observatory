@@ -702,6 +702,28 @@ def test_kuu_nimi_lauses_kaandub_ja_kui_lause_ees_on_koma(ehitatud):
     assert re.search(r"\d{4}\. aasta \w+s oli registreeritud töötuid", re.sub(r"<[^>]+>", "", lehed["too.html"]))
 
 
+def test_uuenemise_rida_vastab_allikale(ehitatud):
+    """Sisuparandus 21.12.2026. METR-i leht ütleb alates 8.09.2026, et seda enam ei uuendata, aga registri rida lubas
+    „uueneb, kui METR uue mudeli mõõdab“. Statistikaameti tabelite real oli „uueneb kord aastas (septembris)“ kohe
+    oktoobri kuupäeva järel; nüüd on real avaldamiskalendri päev, kuni see on ees."""
+    v, N, lehed = ehitatud
+    metr = N["metr-kahekordistub"]
+    assert metr.sagedus == "ei uuene (METR-i teade 8.09.2026)" and metr.uuendatud == "2026-05-08"
+    for nimi in ("suudab.html", "numbrid.html", "laud-mudelid.html"):
+        tekst = re.sub(r"<[^>]+>", "", lehed[nimi])
+        assert "kui METR uue mudeli mõõdab" not in tekst and "uueneb ei uuene" not in tekst, nimi
+    assert "uuendatud 8.05.2026 · ei uuene (METR-i teade 8.09.2026)" in re.sub(r"<[^>]+>", "", lehed["suudab.html"])
+    # Kalendri päev on real ainult seni, kuni see on ees; pärast jääb üldine kuu.
+    enne, parast = datetime.date(2026, 12, 21), datetime.date(2027, 9, 15)
+    assert register.kord_aastas("IT1490", enne) == "kord aastas, uued andmed 15.09.2027"
+    assert register.kord_aastas("IT71", enne) == register.kord_aastas("IT72", enne) == "kord aastas, uued andmed 16.09.2027"
+    assert register.kord_aastas("IT1490", parast) == "kord aastas (septembris)"
+    assert register.kord_aastas("TT2109", enne) == "kord aastas (septembris)"
+    ett = N["ettevotted"]
+    assert ett.allikas == "Statistikaamet, IT1490" and ett.sagedus == "kord aastas, uued andmed 15.09.2027"
+    assert "uueneb kord aastas, uued andmed 15.09.2027" in re.sub(r"<[^>]+>", "", lehed["kasutus.html"])
+
+
 def test_keeletoimetuse_majareeglid(ehitatud):
     """Keeletoimetus 20.12.2026, majareeglid: neljakohaline arv lauses on rühmitamata (rühmitus algab viiekohalisest),
     „Mida see ei näita“ algab sõnaga „Seda, …“ ja Töölaua leht kasutab pealkirjas ning lingitekstis lehe praegust nime.
