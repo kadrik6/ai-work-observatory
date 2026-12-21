@@ -1,6 +1,16 @@
 {
  "kandidaadid": [
   {
+   "id": "lex-fridman-boris-cherny-katelyn-lesse",
+   "allikas": "lex-fridman",
+   "pealkiri": "#507 – Anthropic, Claude, Claude Code, AI Agents & the Future of Programming",
+   "avaldatud": "2026-12-20",
+   "url": "https://lexfridman.com/boris-cherny-katelyn-lesse/",
+   "tekst_url": "https://lexfridman.com/boris-cherny-katelyn-lesse-transcript",
+   "leitud": "2026-12-21",
+   "olek": "uus"
+  },
+  {
    "id": "uKutEfdANF4",
    "allikas": "ilo",
    "pealkiri": "International Migrants Day 2026: Menghormati kontribusi dan hak-hak pekerja migran di Indonesia",
@@ -3991,16 +4001,6 @@
    "olek": "vana"
   },
   {
-   "id": "lex-fridman-richard-craib",
-   "allikas": "lex-fridman",
-   "pealkiri": "#159 – Richard Craib: WallStreetBets, Numerai, and the Future of Stock Trading",
-   "avaldatud": "2021-02-07",
-   "url": "https://lexfridman.com/richard-craib/",
-   "tekst_url": "https://lexfridman.com/richard-craib/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
    "id": "mindscape-ama-december-2026",
    "allikas": "mindscape",
    "pealkiri": "AMA | December 2026",
@@ -4977,7 +4977,7 @@
   "uttv": 44523,
   "tds": "UC9ptGynkOPe3vFRW6otoI3g"
  },
- "uuendatud": "2026-12-20",
+ "uuendatud": "2026-12-21",
  "vead": [],
  "nahtud_vanad": [
   "-1xJ1vQXH6M",
