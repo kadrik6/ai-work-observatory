@@ -347,5 +347,21 @@
 "leid": "Ametites, mis on tehisarule kõige rohkem avatud, kasvas töötus novembrist 2022 oktoobrini 2026 44% rohkem kui kõige vähem avatud ametites. Mõju on kõigis vanuserühmades, kõige suurem kõrgharidusega töötajatel ja harudes, kus tehisaru on enim kasutusel. Autorite hinnangul tõstis tehisaru töötuse määra 0,8 protsendipunkti ehk üle poole erasektori töötuse kasvust, kuid see eeldab, et tehisaru ei mõjutanud harusid, kus seda ei kasutata. Töödokument, retsenseerimata.",
 "lisatud": "2026-12-20",
 "seire_kinnitatud": "2026-12-20"
+},
+{
+"id": "mom2026",
+"autorid": "Singapuri tööministeerium (Manpower Research and Statistics Department)",
+"aasta": 2026,
+"pealkiri": "Labour Market Report – Third Quarter 2026",
+"kanal": "Ministry of Manpower (pressiteade ja kvartaliaruanne)",
+"retsenseeritud": false,
+"url": "https://www.mom.gov.sg/newsroom/press-releases/2026/1221-labour-market-report-3q-2026",
+"avaldatud": "2026-12-21",
+"meetod": "kusitlus",
+"kus": "Singapur",
+"valim": "tööministeeriumi kvartaalne firmade küsitlus tehisaru kohta (I ja III kvartal 2026)",
+"leid": "Tehisaru kasutavate firmade osa kasvas I kvartali 21,1%-lt III kvartali 26,6%-ni. Tehisaru kasutajatest teatas värbamise vähendamisest 19,9% ja töötajate arvu vähendamisest 16,1% (I kvartalis 8,5% ja 6,2%). Samas lõi tehisaruga seotud ametikohti 17,5% ja suunas töötajaid ümber 17,4%. Need on firmade endi vastused, mitte põhjusliku mõju hinnang.",
+"lisatud": "2026-12-21",
+"seire_kinnitatud": "2026-12-21"
 }
 ]
