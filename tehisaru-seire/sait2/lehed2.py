@@ -202,14 +202,17 @@ def uudise_rida(u, tana=None, kokkuvote=False):
     kl = " ".join(k for k in ("varske" if v else "", "suur" if suur else "") if k)
     kl = ' class="' + kl + '"' if kl else ""
     alad = " ".join(kaart.uudise_alad(u))
+    # Arhiivi rea põhjus koguja sõnadega (lugejale sõnastatud, nt „taust: üksik firma välismaal“), suure algustähega.
+    # Märk „arhiiv“ on pealkirja kõrval, seepärast rida sõna „arhiiv“ ei korda.
     miks = (u.get("valiku_pohjus") or "").strip().rstrip(".") if arh else ""
+    miks = miks[:1].upper() + miks[1:]
     return (f'<li data-k="{e(kysimus_uudisele(u) or "muu")}"' + (f' data-ala="{alad}"' if alad else "")
             + (' data-tase="arhiiv" hidden' if arh else "") + f'{kl}>'
             f'<time datetime="{u["kuupaev"]}">{kp(u["kuupaev"])}</time><span>'
             + ('<span class="tapp" title="viimase 48 tunni uudis" aria-label="värske"></span>' if v else "")
             + f'<a href="{e(u["url"])}"{lang}>{e(pk)}</a>{silt}'
             + (uudise_kokkuvote(u) if kokkuvote else "")
-            + (f'<small class="u-miks">Arhiivis: {e(miks)}.</small>' if miks else "")
+            + (f'<small class="u-miks">{e(miks)}.</small>' if miks else "")
             + f'<small class="u-rida">{allikas_logoga(u.get("allikas", ""), u.get("url", ""))}</small></span></li>')
 
 
@@ -1449,12 +1452,14 @@ def uudiste_valik(n_loend, n_arhiiv):
     teates on juttu tehisarust: ettevõtte enda põhjendus ei ole tõend (ring 8, Kadri 2.12.2026)."""
     return ('<details class="u-valik"><summary>Kuidas seire uudiseid valib?</summary>'
             '<p><b>Loendisse</b> jõuab Eesti uudis uue arvu, nime ja arvuga koondamise, uuringu või ametliku aruande kohta. '
-            'Sinna läheb ka riigi otsus, eelnõu ja tähtaeg, mis puudutavad tehisaru või andmeid. Välismaalt lisandub uus '
-            'mõõdetud tõend tehisaru mõjust tööle, seadus tehisaru ja töö kohta ning suure ettevõtte koondamisteade, '
-            'milles on juttu tehisarust. Seire peab olema algallika läbi lugenud ja selle linkinud või väite kontrollinud.</p>'
-            '<p><b>Arhiivi</b> jääb taust: ühe välismaa ettevõtte teade, plaan, kohalik juhtum, prognoos või ootuste '
-            'küsitlus ja tööturu uudis ilma tehisaru seoseta. Arhiivis on ka lugu, mille algallikat seire ei ole veel '
-            'lugenud ega kontrollinud; pärast kontrolli võib see loendisse liikuda. Iga arhiivi rea all on põhjus kirjas.</p>'
+            'Sinna läheb ka riigi otsus, eelnõu ja tähtaeg, mis puudutavad tehisaru, andmeid või digioskusi, ning levinud '
+            'vale või vananenud arvu kontrollitud parandus. Välismaalt lisandub uus mõõdetud tõend tehisaru mõjust tööle, '
+            'seadus tehisaru ja töö kohta ning suure ettevõtte koondamisteade, milles on juttu tehisarust. Seire peab '
+            'olema algallika läbi lugenud ja selle linkinud või väite kontrollinud.</p>'
+            '<p><b>Arhiivi</b> jääb taust: ühe välismaa ettevõtte teade, plaan, kohalik juhtum, riigi teade ilma otsuse või '
+            'tähtajata, prognoos või ootuste küsitlus ja tööturu uudis ilma tehisaru seoseta. Arhiivis on ka lugu, mille '
+            'algallikat seire ei ole veel lugenud ega kontrollinud; pärast kontrolli võib see loendisse liikuda. Iga '
+            'arhiivi rea all on põhjus kirjas.</p>'
             '<p><b>Välja</b> jäävad arvamus ilma uue faktita, kordus ilma uue arvu, otsuse või kuupäevata, teemaväline '
             'lugu, isikulugu, reklaam ja kuulujutt.</p>'
             f'<p>Praegu on loendis {n_loend} ja arhiivis {n_arhiiv} uudist. Reegel kehtib alates 22.12.2026; varasemad '

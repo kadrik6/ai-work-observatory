@@ -31,7 +31,7 @@ vana_ehita = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(vana_ehita)
 
 TANA = datetime.date(2026, 12, 22)
-ARHIIVI_POHJUS = "asjakohane, aga väike mõju lugejale (üks firma välismaal, plaan, kohalik juhtum)"
+ARHIIVI_POHJUS = "taust: üksik juhtum või plaan välismaal"
 
 
 def _rida(pealkiri, kuupaev, tase=None, **muu):
@@ -171,8 +171,9 @@ def test_uudiste_leht_naitab_valitud_ridu_ja_hoiab_arhiivi_peidus(tasemega):
         if r not in arh:
             assert "hidden" not in re.match(r"<li[^>]*>", r).group(0) and "silt arhiiv" not in r and "u-miks" not in r
     # arhiivi rea all on põhjus sõnadega (mitte ainult vihjena) ja lause lõpus on üks punkt
-    assert f'<small class="u-miks">Arhiivis: {ARHIIVI_POHJUS}.</small>' in leht
-    assert "juhtum)..<" not in leht
+    assert '<small class="u-miks">Taust: üksik juhtum või plaan välismaal.</small>' in leht
+    assert "Arhiivis: " not in leht  # märk „arhiiv“ on juba pealkirja kõrval
+    assert "välismaal..<" not in leht
     assert '<label class="u-arh"><input type="checkbox" id="u-arh"> Koos arhiiviga</label>' in leht
     assert "<summary>Kuidas seire uudiseid valib?</summary>" in leht
     assert "Praegu on loendis 4 ja arhiivis 3 uudist." in leht
