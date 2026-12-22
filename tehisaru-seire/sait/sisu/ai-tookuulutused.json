@@ -1,15 +1,15 @@
 {
 "kirjeldus": "Tehisaru- ja andmetööde kuulutused CV.ee-s. Kolm rühma: ai_amet = pealkirjas on tehisaru (AI, ML, LLM, tehisintellekt, masinõpe, andmeteadlane jne); andmeamet = pealkirjas on andmed, data, BI, analytics, statistik või andmebaas; ai_oskus = muu amet, mille kuulutuse tekst mainib tehisaru või tehisaru tööriistu; ai_firma_noue = muu amet, kus tehisaru on ainult tööandja ühises lauses (sama lõik vähemalt kolmes selle firma kuulutuses, nt firma üldnõue). Rühmad ei kattu. Märksõnapõhine liigitus, mitte käsitsi kontrollitud.",
 "allikas": "CV.ee avalik otsing (https://www.cv.ee/et/search), kõik kuulutused",
-"uuendatud": "2026-12-21T07:27+02:00",
-"kuulutusi_kokku": 2929,
-"portaali_kokku": 2929,
+"uuendatud": "2026-12-22T07:27+02:00",
+"kuulutusi_kokku": 3000,
+"portaali_kokku": 3000,
 "uus_tahendab": "kuulutus, mida eelmisel kontrollil polnud",
 "ruhmad": {
 "ai_amet": {
-"arv": 14,
+"arv": 15,
 "uusi": 1,
-"tekstiga": 7,
+"tekstiga": 8,
 "tooandjad": [
 {
 "nimi": "Töötukassa vahendatud pakkumised",
@@ -18,6 +18,10 @@
 {
 "nimi": "Nordea Estonia",
 "arv": 2
+},
+{
+"nimi": "HaxorAI OÜ",
+"arv": 1
 },
 {
 "nimi": "Luminor",
@@ -63,7 +67,7 @@
 "maakonnad": [
 {
 "nimi": "Harjumaa",
-"arv": 11
+"arv": 12
 },
 {
 "nimi": "Eesti (täpsustamata)",
@@ -72,12 +76,16 @@
 ]
 },
 "andmeamet": {
-"arv": 26,
-"uusi": 0,
-"tekstiga": 19,
+"arv": 31,
+"uusi": 6,
+"tekstiga": 22,
 "tooandjad": [
 {
 "nimi": "Nordea Estonia",
+"arv": 5
+},
+{
+"nimi": "Töötukassa vahendatud pakkumised",
 "arv": 4
 },
 {
@@ -85,20 +93,20 @@
 "arv": 4
 },
 {
-"nimi": "LHV Bank AS",
-"arv": 3
+"nimi": "Statistikaamet",
+"arv": 2
+},
+{
+"nimi": "Siseturvalisuse karjäärikeskus",
+"arv": 2
 },
 {
 "nimi": "Playtech Estonia OÜ",
 "arv": 2
 },
 {
-"nimi": "Töötukassa vahendatud pakkumised",
+"nimi": "LHV Bank AS",
 "arv": 2
-},
-{
-"nimi": "Siseturvalisuse karjäärikeskus",
-"arv": 1
 },
 {
 "nimi": "Datasky OÜ",
@@ -131,24 +139,24 @@
 {
 "nimi": "Eesti Pank",
 "arv": 1
-},
-{
-"nimi": "Luminor",
-"arv": 1
 }
 ],
 "maakonnad": [
 {
 "nimi": "Harjumaa",
-"arv": 21
+"arv": 23
 },
 {
 "nimi": "Eesti (täpsustamata)",
-"arv": 2
+"arv": 4
 },
 {
 "nimi": "Tartumaa",
 "arv": 2
+},
+{
+"nimi": "Põlvamaa",
+"arv": 1
 },
 {
 "nimi": "Raplamaa",
@@ -157,9 +165,9 @@
 ]
 },
 "ai_oskus": {
-"arv": 59,
-"uusi": 1,
-"tekstiga": 59,
+"arv": 61,
+"uusi": 3,
+"tekstiga": 61,
 "tooandjad": [
 {
 "nimi": "Bolt",
@@ -167,7 +175,11 @@
 },
 {
 "nimi": "Töötukassa vahendatud pakkumised",
-"arv": 12
+"arv": 13
+},
+{
+"nimi": "AS Mapon",
+"arv": 3
 },
 {
 "nimi": "Foxway OÜ",
@@ -179,10 +191,6 @@
 },
 {
 "nimi": "Swedbank AS",
-"arv": 2
-},
-{
-"nimi": "AS Mapon",
 "arv": 2
 },
 {
@@ -225,7 +233,7 @@
 "maakonnad": [
 {
 "nimi": "Harjumaa",
-"arv": 49
+"arv": 51
 },
 {
 "nimi": "Tartumaa",
@@ -250,24 +258,113 @@
 ]
 },
 "ai_firma_noue": {
-"arv": 32,
+"arv": 31,
 "uusi": 0,
-"tekstiga": 32,
+"tekstiga": 31,
 "tooandjad": [
 {
 "nimi": "Bolt",
-"arv": 32
+"arv": 31
 }
 ],
 "maakonnad": [
 {
 "nimi": "Harjumaa",
-"arv": 32
+"arv": 31
 }
 ]
 }
 },
 "kuulutused": [
+{
+"id": 1693690,
+"ruhm": "andmeamet",
+"pealkiri": "Jurist-andmekaitsespetsialist",
+"tooandja": "Töötukassa vahendatud pakkumised",
+"maakond": "Põlvamaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-12-22",
+"url": "https://www.cv.ee/et/vacancy/1693690",
+"uus": true,
+"valdkonnad": [
+"Õigusabi / juura"
+]
+},
+{
+"id": 1693680,
+"ruhm": "andmeamet",
+"pealkiri": "Klienditoe- ja andmesisestuse spetsialist",
+"tooandja": "Töötukassa vahendatud pakkumised",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-12-22",
+"url": "https://www.cv.ee/et/vacancy/1693680",
+"uus": true,
+"valdkonnad": [
+"Teenindus"
+]
+},
+{
+"id": 1693450,
+"ruhm": "andmeamet",
+"pealkiri": "Business Analyst in Data Quality Management",
+"tooandja": "Nordea Estonia",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-12-21",
+"url": "https://www.cv.ee/et/vacancy/1693450",
+"uus": true,
+"valdkonnad": [
+"Pangandus / kindlustus"
+]
+},
+{
+"id": 1693447,
+"ruhm": "andmeamet",
+"pealkiri": "Andmehalduse teenusejuht",
+"tooandja": "Statistikaamet",
+"maakond": "Eesti (täpsustamata)",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-12-21",
+"url": "https://www.cv.ee/et/vacancy/1693447",
+"uus": true,
+"valdkonnad": [
+"Avalik sektor",
+"Juhtimine"
+]
+},
+{
+"id": 1693392,
+"ruhm": "andmeamet",
+"pealkiri": "Andmeanalüütik",
+"tooandja": "Statistikaamet",
+"maakond": "Eesti (täpsustamata)",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-12-21",
+"url": "https://www.cv.ee/et/vacancy/1693392",
+"uus": true,
+"valdkonnad": [
+"Avalik sektor",
+"Finants / raamatupidamine",
+"Tootmine / töötlemine"
+]
+},
+{
+"id": 1693353,
+"ruhm": "andmeamet",
+"pealkiri": "Andmeinsener",
+"tooandja": "Siseturvalisuse karjäärikeskus",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-12-21",
+"url": "https://www.cv.ee/et/vacancy/1693353",
+"uus": true,
+"valdkonnad": [
+"Avalik sektor",
+"Infotehnoloogia",
+"Korrakaitse / päästeteenistus / julgeolek"
+]
+},
 {
 "id": 1693020,
 "ruhm": "andmeamet",
@@ -624,22 +721,6 @@
 ]
 },
 {
-"id": 1679162,
-"ruhm": "andmeamet",
-"pealkiri": "Data Warehouse Analyst",
-"tooandja": "LHV Bank AS",
-"maakond": "Harjumaa",
-"kaugtoo": "ON_SITE",
-"avaldatud": "2026-11-10",
-"url": "https://www.cv.ee/et/vacancy/1679162",
-"uus": false,
-"valdkonnad": [
-"Finants / raamatupidamine",
-"Infotehnoloogia",
-"Pangandus / kindlustus"
-]
-},
-{
 "id": 1678943,
 "ruhm": "andmeamet",
 "pealkiri": "Data Analytics Manager, Delivery Marketing",
@@ -654,6 +735,50 @@
 ]
 },
 {
+"id": 1693679,
+"ruhm": "ai_oskus",
+"pealkiri": "Justiits- ja Digiministeeriumi õiguspoliitika asekantsler",
+"tooandja": "Töötukassa vahendatud pakkumised",
+"maakond": "Harjumaa",
+"kaugtoo": "ON_SITE",
+"avaldatud": "2026-12-22",
+"url": "https://www.cv.ee/et/vacancy/1693679",
+"uus": true,
+"valdkonnad": [
+"Avalik sektor"
+]
+},
+{
+"id": 1693561,
+"ruhm": "ai_oskus",
+"pealkiri": "Finnish-speaking Client Support Specialist - Regular Hours/ days",
+"tooandja": "AS Mapon",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-12-21",
+"url": "https://www.cv.ee/et/vacancy/1693561",
+"uus": true,
+"valdkonnad": [
+"Infotehnoloogia",
+"Logistika / transport"
+]
+},
+{
+"id": 1693528,
+"ruhm": "ai_oskus",
+"pealkiri": "Information Security Lead",
+"tooandja": "AS Mapon",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-12-21",
+"url": "https://www.cv.ee/et/vacancy/1693528",
+"uus": true,
+"valdkonnad": [
+"Infotehnoloogia",
+"Tehnika"
+]
+},
+{
 "id": 1693322,
 "ruhm": "ai_oskus",
 "pealkiri": "Tarkvaraarendaja",
@@ -662,7 +787,7 @@
 "kaugtoo": "ON_SITE",
 "avaldatud": "2026-12-20",
 "url": "https://www.cv.ee/et/vacancy/1693322",
-"uus": true,
+"uus": false,
 "valdkonnad": [
 "Avalik sektor",
 "Infotehnoloogia",
@@ -1174,21 +1299,6 @@
 "uus": false,
 "valdkonnad": [
 "Energeetika / elekter"
-]
-},
-{
-"id": 1687594,
-"ruhm": "ai_oskus",
-"pealkiri": "Senior Product Designer",
-"tooandja": "AS Mapon",
-"maakond": "Harjumaa",
-"kaugtoo": "HYBRID",
-"avaldatud": "2026-12-02",
-"url": "https://www.cv.ee/et/vacancy/1687594",
-"uus": false,
-"valdkonnad": [
-"Infotehnoloogia",
-"Logistika / transport"
 ]
 },
 {
@@ -1911,20 +2021,6 @@
 ]
 },
 {
-"id": 1664340,
-"ruhm": "ai_firma_noue",
-"pealkiri": "Marketing Manager, Bolt Drive",
-"tooandja": "Bolt",
-"maakond": "Harjumaa",
-"kaugtoo": "FULLY_REMOTE",
-"avaldatud": "2026-10-01",
-"url": "https://www.cv.ee/et/vacancy/1664340",
-"uus": false,
-"valdkonnad": [
-"Turundus / reklaam"
-]
-},
-{
 "id": 1662521,
 "ruhm": "ai_firma_noue",
 "pealkiri": "Commercial Excellence Manager",
@@ -1953,6 +2049,22 @@
 ]
 },
 {
+"id": 1693046,
+"ruhm": "ai_amet",
+"pealkiri": "Junior and senior profiles in Software Development AI, ML,  Cybersecurity",
+"tooandja": "HaxorAI OÜ",
+"maakond": "Harjumaa",
+"kaugtoo": "HYBRID",
+"avaldatud": "2026-12-21",
+"url": "https://www.cv.ee/et/vacancy/1693046",
+"uus": true,
+"valdkonnad": [
+"Elektroonika / telekommunikatsioon",
+"Infotehnoloogia",
+"Tehnika"
+]
+},
+{
 "id": 1693326,
 "ruhm": "ai_amet",
 "pealkiri": "Tehisintellekti ja sotsiaalmeedia kasvu spetsialist",
@@ -1961,7 +2073,7 @@
 "kaugtoo": "HYBRID",
 "avaldatud": "2026-12-21",
 "url": "https://www.cv.ee/et/vacancy/1693326",
-"uus": true,
+"uus": false,
 "valdkonnad": [
 "Turundus / reklaam"
 ]
@@ -2383,33 +2495,41 @@
 "andmeamet": 26,
 "ai_oskus": 59,
 "ai_firma_noue": 32
+},
+{
+"kuupaev": "2026-12-22",
+"kuulutusi_kokku": 3000,
+"ai_amet": 15,
+"andmeamet": 31,
+"ai_oskus": 61,
+"ai_firma_noue": 31
 }
 ],
-"valdkonniti_kuupaev": "2026-12-21",
+"valdkonniti_kuupaev": "2026-12-22",
 "valdkonniti_markus": "CV.ee valdkonnad (sama nimestik mis toopakkumised.json ametivaldkond). kokku = kõik CV.ee kuulutused selles valdkonnas samal päeval; rühmade arvud on sama valdkonna kuulutused rühmas. Mitme valdkonnaga kuulutus on iga valdkonna all.",
 "valdkonniti": [
 {
 "nimi": "Teenindus",
-"kokku": 600,
-"tekstiga": 456,
+"kokku": 606,
+"tekstiga": 460,
 "ai_amet": 0,
-"andmeamet": 1,
+"andmeamet": 2,
 "ai_oskus": 3,
 "ai_firma_noue": 0
 },
 {
 "nimi": "Tootmine / töötlemine",
-"kokku": 417,
-"tekstiga": 346,
+"kokku": 428,
+"tekstiga": 352,
 "ai_amet": 0,
-"andmeamet": 0,
+"andmeamet": 1,
 "ai_oskus": 2,
 "ai_firma_noue": 0
 },
 {
 "nimi": "Haridus / teadus",
-"kokku": 342,
-"tekstiga": 165,
+"kokku": 345,
+"tekstiga": 168,
 "ai_amet": 3,
 "andmeamet": 0,
 "ai_oskus": 0,
@@ -2417,8 +2537,8 @@
 },
 {
 "nimi": "Tervishoid ja sotsiaaltöö",
-"kokku": 283,
-"tekstiga": 207,
+"kokku": 284,
+"tekstiga": 205,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 1,
@@ -2426,8 +2546,8 @@
 },
 {
 "nimi": "Logistika / transport",
-"kokku": 274,
-"tekstiga": 211,
+"kokku": 284,
+"tekstiga": 217,
 "ai_amet": 0,
 "andmeamet": 1,
 "ai_oskus": 2,
@@ -2435,35 +2555,44 @@
 },
 {
 "nimi": "Ehitus / kinnisvara",
-"kokku": 236,
-"tekstiga": 187,
+"kokku": 243,
+"tekstiga": 190,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 1,
 "ai_firma_noue": 0
 },
 {
+"nimi": "Avalik sektor",
+"kokku": 213,
+"tekstiga": 38,
+"ai_amet": 2,
+"andmeamet": 4,
+"ai_oskus": 4,
+"ai_firma_noue": 0
+},
+{
 "nimi": "Müük",
-"kokku": 211,
-"tekstiga": 116,
+"kokku": 213,
+"tekstiga": 115,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 4,
 "ai_firma_noue": 4
 },
 {
-"nimi": "Avalik sektor",
-"kokku": 196,
-"tekstiga": 34,
-"ai_amet": 2,
-"andmeamet": 1,
-"ai_oskus": 3,
-"ai_firma_noue": 0
+"nimi": "Infotehnoloogia",
+"kokku": 193,
+"tekstiga": 104,
+"ai_amet": 13,
+"andmeamet": 16,
+"ai_oskus": 36,
+"ai_firma_noue": 21
 },
 {
 "nimi": "Kaubandus",
-"kokku": 188,
-"tekstiga": 76,
+"kokku": 186,
+"tekstiga": 73,
 "ai_amet": 0,
 "andmeamet": 2,
 "ai_oskus": 1,
@@ -2471,26 +2600,17 @@
 },
 {
 "nimi": "Tehnika",
-"kokku": 181,
-"tekstiga": 104,
-"ai_amet": 1,
+"kokku": 182,
+"tekstiga": 102,
+"ai_amet": 2,
 "andmeamet": 3,
-"ai_oskus": 4,
+"ai_oskus": 5,
 "ai_firma_noue": 0
 },
 {
-"nimi": "Infotehnoloogia",
-"kokku": 180,
-"tekstiga": 98,
-"ai_amet": 12,
-"andmeamet": 16,
-"ai_oskus": 35,
-"ai_firma_noue": 21
-},
-{
 "nimi": "Turism / hotellindus / toitlustus",
-"kokku": 163,
-"tekstiga": 114,
+"kokku": 170,
+"tekstiga": 119,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 0,
@@ -2498,26 +2618,26 @@
 },
 {
 "nimi": "Korrakaitse / päästeteenistus / julgeolek",
-"kokku": 149,
+"kokku": 151,
 "tekstiga": 43,
 "ai_amet": 0,
-"andmeamet": 1,
+"andmeamet": 2,
 "ai_oskus": 0,
 "ai_firma_noue": 0
 },
 {
 "nimi": "Juhtimine",
-"kokku": 128,
-"tekstiga": 56,
+"kokku": 139,
+"tekstiga": 60,
 "ai_amet": 0,
-"andmeamet": 1,
+"andmeamet": 2,
 "ai_oskus": 5,
 "ai_firma_noue": 0
 },
 {
 "nimi": "Finants / raamatupidamine",
-"kokku": 90,
-"tekstiga": 49,
+"kokku": 92,
+"tekstiga": 50,
 "ai_amet": 1,
 "andmeamet": 8,
 "ai_oskus": 6,
@@ -2525,8 +2645,8 @@
 },
 {
 "nimi": "Energeetika / elekter",
-"kokku": 79,
-"tekstiga": 54,
+"kokku": 80,
+"tekstiga": 53,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 3,
@@ -2534,8 +2654,8 @@
 },
 {
 "nimi": "Administratiivtöö",
-"kokku": 72,
-"tekstiga": 44,
+"kokku": 76,
+"tekstiga": 47,
 "ai_amet": 0,
 "andmeamet": 1,
 "ai_oskus": 4,
@@ -2543,8 +2663,8 @@
 },
 {
 "nimi": "Pangandus / kindlustus",
-"kokku": 62,
-"tekstiga": 29,
+"kokku": 67,
+"tekstiga": 33,
 "ai_amet": 3,
 "andmeamet": 10,
 "ai_oskus": 3,
@@ -2552,17 +2672,17 @@
 },
 {
 "nimi": "Turundus / reklaam",
-"kokku": 59,
-"tekstiga": 43,
+"kokku": 64,
+"tekstiga": 47,
 "ai_amet": 1,
 "andmeamet": 0,
 "ai_oskus": 0,
-"ai_firma_noue": 2
+"ai_firma_noue": 1
 },
 {
 "nimi": "Põllumajandus / keskkonnakaitse",
-"kokku": 53,
-"tekstiga": 49,
+"kokku": 52,
+"tekstiga": 48,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 1,
@@ -2570,26 +2690,26 @@
 },
 {
 "nimi": "Õigusabi / juura",
-"kokku": 42,
-"tekstiga": 7,
+"kokku": 44,
+"tekstiga": 9,
 "ai_amet": 0,
-"andmeamet": 1,
+"andmeamet": 2,
 "ai_oskus": 0,
 "ai_firma_noue": 0
 },
 {
 "nimi": "Elektroonika / telekommunikatsioon",
-"kokku": 37,
+"kokku": 38,
 "tekstiga": 12,
-"ai_amet": 1,
+"ai_amet": 2,
 "andmeamet": 0,
 "ai_oskus": 0,
 "ai_firma_noue": 0
 },
 {
 "nimi": "Kultuur / kunst / meelelahutus / sport",
-"kokku": 21,
-"tekstiga": 12,
+"kokku": 22,
+"tekstiga": 13,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 2,
@@ -2597,8 +2717,8 @@
 },
 {
 "nimi": "Muu",
-"kokku": 16,
-"tekstiga": 10,
+"kokku": 17,
+"tekstiga": 11,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 2,
@@ -2606,7 +2726,7 @@
 },
 {
 "nimi": "Kvaliteedikontroll",
-"kokku": 13,
+"kokku": 14,
 "tekstiga": 5,
 "ai_amet": 0,
 "andmeamet": 1,
@@ -2615,8 +2735,8 @@
 },
 {
 "nimi": "Personalijuhtimine",
-"kokku": 13,
-"tekstiga": 5,
+"kokku": 12,
+"tekstiga": 4,
 "ai_amet": 0,
 "andmeamet": 0,
 "ai_oskus": 0,
@@ -2642,7 +2762,7 @@
 },
 {
 "nimi": "Praktika",
-"kokku": 8,
+"kokku": 7,
 "tekstiga": 4,
 "ai_amet": 0,
 "andmeamet": 0,
@@ -2680,6 +2800,54 @@
 "valdkonnata": 0,
 "it_toovahendid": {
 "kuulutused": [
+{
+"id": 1693561,
+"tooandja": "AS Mapon",
+"pealkiri": "Finnish-speaking Client Support Specialist - Regular Hours/ days",
+"avaldatud": "2026-12-21",
+"url": "https://www.cv.ee/et/vacancy/1693561",
+"margid": [
+"Claude",
+"ChatGPT/OpenAI",
+"Gemini"
+],
+"palk": {
+"alates": 2200.0,
+"kuni": null,
+"tunnitasu": false
+},
+"loetav": true
+},
+{
+"id": 1693528,
+"tooandja": "AS Mapon",
+"pealkiri": "Information Security Lead",
+"avaldatud": "2026-12-21",
+"url": "https://www.cv.ee/et/vacancy/1693528",
+"margid": [
+"Claude",
+"ChatGPT/OpenAI",
+"Gemini"
+],
+"palk": {
+"alates": 5000.0,
+"kuni": null,
+"tunnitasu": false
+},
+"loetav": true
+},
+{
+"id": 1693046,
+"tooandja": "HaxorAI OÜ",
+"pealkiri": "Junior and senior profiles in Software Development AI, ML,  Cybersecurity",
+"avaldatud": "2026-12-21",
+"url": "https://www.cv.ee/et/vacancy/1693046",
+"margid": [
+"LLM"
+],
+"palk": null,
+"loetav": true
+},
 {
 "id": 1693146,
 "tooandja": "Luminor",
@@ -2824,6 +2992,7 @@
 "avaldatud": "2026-12-02",
 "url": "https://www.cv.ee/et/vacancy/1687599",
 "margid": [
+"Claude",
 "ChatGPT/OpenAI",
 "Gemini",
 "LLM"
@@ -2831,24 +3000,6 @@
 "palk": {
 "alates": 4500.0,
 "kuni": null,
-"tunnitasu": false
-},
-"loetav": true
-},
-{
-"id": 1687594,
-"tooandja": "AS Mapon",
-"pealkiri": "Senior Product Designer",
-"avaldatud": "2026-12-02",
-"url": "https://www.cv.ee/et/vacancy/1687594",
-"margid": [
-"Claude",
-"ChatGPT/OpenAI",
-"Gemini"
-],
-"palk": {
-"alates": 3500.0,
-"kuni": 5500.0,
 "tunnitasu": false
 },
 "loetav": true
@@ -2924,8 +3075,8 @@
 "susteemid": [
 {
 "nimi": "LLM",
-"kuulutusi": 8,
-"tooandjaid": 7
+"kuulutusi": 9,
+"tooandjaid": 8
 },
 {
 "nimi": "RAG",
@@ -2953,26 +3104,26 @@
 "tooandjaid": 2
 }
 ],
-"it_palgaga": 61,
-"kuupaev": "2026-12-21",
-"it_kuulutusi": 180,
-"it_tooandjaid": 68,
-"it_loetavaid": 98,
-"it_loetavate_tooandjaid": 29,
+"it_palgaga": 67,
+"kuupaev": "2026-12-22",
+"it_kuulutusi": 193,
+"it_tooandjaid": 72,
+"it_loetavaid": 104,
+"it_loetavate_tooandjaid": 32,
 "ai_mainib": {
-"kuulutusi": 75,
-"tooandjaid": 26
+"kuulutusi": 77,
+"tooandjaid": 27
 },
 "ai_toovahend_nimega": {
-"kuulutusi": 6,
+"kuulutusi": 7,
 "tooandjaid": 3
 },
 "ai_mainib_loetav": {
-"kuulutusi": 68,
-"tooandjaid": 19
+"kuulutusi": 70,
+"tooandjaid": 20
 },
 "ai_toovahend_nimega_loetav": {
-"kuulutusi": 6,
+"kuulutusi": 7,
 "tooandjaid": 3
 },
 "ai_reegel": 3,
@@ -3014,17 +3165,17 @@
 },
 {
 "nimi": "Claude",
-"kuulutusi": 4,
+"kuulutusi": 6,
 "tooandjaid": 2
 },
 {
 "nimi": "ChatGPT/OpenAI",
-"kuulutusi": 3,
+"kuulutusi": 4,
 "tooandjaid": 1
 },
 {
 "nimi": "Gemini",
-"kuulutusi": 3,
+"kuulutusi": 4,
 "tooandjaid": 1
 },
 {
@@ -3483,18 +3634,37 @@
 "ChatGPT/OpenAI": 3,
 "Gemini": 3,
 "AI-agendid": 6
+},
+{
+"kuupaev": "2026-12-22",
+"ai_reegel": 3,
+"it_kuulutusi": 193,
+"it_tooandjaid": 72,
+"ai_mainib_tooandjaid": 27,
+"ai_nimega_tooandjaid": 3,
+"VS Code": 0,
+"Visual Studio": 0,
+"JetBrainsi IDE-d": 0,
+"Vim/Neovim": 0,
+"Eclipse": 0,
+"GitHub Copilot": 1,
+"Cursor": 1,
+"Claude": 6,
+"ChatGPT/OpenAI": 4,
+"Gemini": 4,
+"AI-agendid": 6
 }
 ],
 "markus": "CV.ee valdkond Infotehnoloogia. Loetakse pealkirja ja kuulutuse teksti märksõnu; käsitsi ei kontrollitud. Näitab, mida tööandjad kuulutuses nimetavad, mitte mida arendajad kasutavad. Tööandjate arv on nimega tööandjad (Töötukassa vahendatud kuulutustes tööandjat ei nimetata). Osakaalu jagajaks sobib it_loetavaid või it_loetavate_tooandjaid: osa kuulutusi on pildina."
 },
-"tekstiga_kokku": 2156,
+"tekstiga_kokku": 2197,
 "piirangud": "Ainult üks portaal (CV.ee); CV Keskuse otsing ei andnud automaatsel lugemisel tulemusi ja Töötukassa robots.txt keelab otsingulehed. Sama ametikoht võib olla mitmes portaalis. Pealkiri „analüütik“ ilma andmesõnata ei lähe andmeametite alla (äri-, finants- ja turbeanalüütikud).",
 "oskused": {
-"kuupaev": "2026-12-21",
+"kuupaev": "2026-12-22",
 "nimestik": 3,
-"kuulutusi": 2929,
-"loetavaid": 2156,
-"tooandjaid": 170,
+"kuulutusi": 3000,
+"loetavaid": 2197,
+"tooandjaid": 174,
 "loetav_tahendab": "kuulutuse tekst otsingus on vähemalt 200 märki; ülejäänud on enamasti pildina",
 "valdkonna_miinimum": 25,
 "oskused": [
@@ -3502,25 +3672,25 @@
 "nimi": "Excel",
 "ruhm": "andmed",
 "kuulutusi": 45,
-"tooandjaid": 13
+"tooandjaid": 16
 },
 {
 "nimi": "SQL",
 "ruhm": "andmed",
-"kuulutusi": 31,
+"kuulutusi": 32,
 "tooandjaid": 12
 },
 {
 "nimi": "Python",
 "ruhm": "andmed",
-"kuulutusi": 24,
+"kuulutusi": 25,
 "tooandjaid": 12
 },
 {
 "nimi": "Power BI",
 "ruhm": "andmed",
-"kuulutusi": 8,
-"tooandjaid": 6
+"kuulutusi": 9,
+"tooandjaid": 7
 },
 {
 "nimi": "Tableau",
@@ -3531,14 +3701,14 @@
 {
 "nimi": "Andmeanalüüs",
 "ruhm": "andmed",
-"kuulutusi": 20,
-"tooandjaid": 6
+"kuulutusi": 21,
+"tooandjaid": 7
 },
 {
 "nimi": "Tehisaru",
 "ruhm": "tehisaru",
-"kuulutusi": 109,
-"tooandjaid": 28
+"kuulutusi": 112,
+"tooandjaid": 29
 },
 {
 "nimi": "Java",
@@ -3549,8 +3719,920 @@
 {
 "nimi": "JavaScript/TypeScript",
 "ruhm": "programmeerimine",
+"kuulutusi": 11,
+"tooandjaid": 6
+},
+{
+"nimi": "C#/.NET",
+"ruhm": "programmeerimine",
+"kuulutusi": 4,
+"tooandjaid": 1
+},
+{
+"nimi": "C++",
+"ruhm": "programmeerimine",
+"kuulutusi": 4,
+"tooandjaid": 2
+},
+{
+"nimi": "PHP",
+"ruhm": "programmeerimine",
+"kuulutusi": 2,
+"tooandjaid": 2
+},
+{
+"nimi": "Pilveteenused (AWS, Azure, GCP)",
+"ruhm": "programmeerimine",
 "kuulutusi": 10,
+"tooandjaid": 8
+},
+{
+"nimi": "Docker/Kubernetes",
+"ruhm": "programmeerimine",
+"kuulutusi": 6,
 "tooandjaid": 5
+},
+{
+"nimi": "Git",
+"ruhm": "programmeerimine",
+"kuulutusi": 9,
+"tooandjaid": 8
+},
+{
+"nimi": "Linux",
+"ruhm": "programmeerimine",
+"kuulutusi": 4,
+"tooandjaid": 4
+},
+{
+"nimi": "Projektijuhtimine",
+"ruhm": "töökorraldus",
+"kuulutusi": 58,
+"tooandjaid": 24
+},
+{
+"nimi": "Agile/Scrum",
+"ruhm": "töökorraldus",
+"kuulutusi": 12,
+"tooandjaid": 7
+},
+{
+"nimi": "Jira",
+"ruhm": "töökorraldus",
+"kuulutusi": 10,
+"tooandjaid": 9
+},
+{
+"nimi": "Automatiseerimine",
+"ruhm": "töökorraldus",
+"kuulutusi": 48,
+"tooandjaid": 21
+},
+{
+"nimi": "SAP",
+"ruhm": "äritarkvara",
+"kuulutusi": 5,
+"tooandjaid": 3
+},
+{
+"nimi": "Raamatupidamistarkvara",
+"ruhm": "äritarkvara",
+"kuulutusi": 9,
+"tooandjaid": 5
+},
+{
+"nimi": "CRM",
+"ruhm": "äritarkvara",
+"kuulutusi": 20,
+"tooandjaid": 10
+},
+{
+"nimi": "ERP",
+"ruhm": "äritarkvara",
+"kuulutusi": 18,
+"tooandjaid": 9
+},
+{
+"nimi": "MS Office",
+"ruhm": "äritarkvara",
+"kuulutusi": 44,
+"tooandjaid": 19
+},
+{
+"nimi": "Figma",
+"ruhm": "disain ja turundus",
+"kuulutusi": 4,
+"tooandjaid": 1
+},
+{
+"nimi": "Adobe",
+"ruhm": "disain ja turundus",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Canva",
+"ruhm": "disain ja turundus",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Turundustööriistad (Google Ads, Analytics, SEO)",
+"ruhm": "disain ja turundus",
+"kuulutusi": 3,
+"tooandjaid": 1
+},
+{
+"nimi": "CAD",
+"ruhm": "tehnika",
+"kuulutusi": 17,
+"tooandjaid": 3
+},
+{
+"nimi": "Suhtlemisoskus",
+"ruhm": "üldoskused",
+"kuulutusi": 374,
+"tooandjaid": 54
+},
+{
+"nimi": "Meeskonnatöö",
+"ruhm": "üldoskused",
+"kuulutusi": 258,
+"tooandjaid": 31
+},
+{
+"nimi": "Klienditeenindus",
+"ruhm": "üldoskused",
+"kuulutusi": 225,
+"tooandjaid": 23
+},
+{
+"nimi": "Arvutioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 132,
+"tooandjaid": 16
+},
+{
+"nimi": "Analüüsioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 86,
+"tooandjaid": 24
+}
+],
+"valdkonniti": [
+{
+"nimi": "Teenindus",
+"kuulutusi": 606,
+"loetavaid": 460,
+"tooandjaid": 20,
+"oskused": [
+{
+"nimi": "Excel",
+"ruhm": "andmed",
+"kuulutusi": 9,
+"tooandjaid": 1
+},
+{
+"nimi": "SQL",
+"ruhm": "andmed",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Andmeanalüüs",
+"ruhm": "andmed",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Tehisaru",
+"ruhm": "tehisaru",
+"kuulutusi": 4,
+"tooandjaid": 1
+},
+{
+"nimi": "JavaScript/TypeScript",
+"ruhm": "programmeerimine",
+"kuulutusi": 1,
+"tooandjaid": 0
+},
+{
+"nimi": "Automatiseerimine",
+"ruhm": "töökorraldus",
+"kuulutusi": 4,
+"tooandjaid": 1
+},
+{
+"nimi": "CRM",
+"ruhm": "äritarkvara",
+"kuulutusi": 2,
+"tooandjaid": 0
+},
+{
+"nimi": "ERP",
+"ruhm": "äritarkvara",
+"kuulutusi": 1,
+"tooandjaid": 0
+},
+{
+"nimi": "MS Office",
+"ruhm": "äritarkvara",
+"kuulutusi": 12,
+"tooandjaid": 2
+},
+{
+"nimi": "Turundustööriistad (Google Ads, Analytics, SEO)",
+"ruhm": "disain ja turundus",
+"kuulutusi": 1,
+"tooandjaid": 0
+},
+{
+"nimi": "Suhtlemisoskus",
+"ruhm": "üldoskused",
+"kuulutusi": 56,
+"tooandjaid": 8
+},
+{
+"nimi": "Meeskonnatöö",
+"ruhm": "üldoskused",
+"kuulutusi": 40,
+"tooandjaid": 4
+},
+{
+"nimi": "Klienditeenindus",
+"ruhm": "üldoskused",
+"kuulutusi": 148,
+"tooandjaid": 13
+},
+{
+"nimi": "Arvutioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 22,
+"tooandjaid": 2
+},
+{
+"nimi": "Analüüsioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 13,
+"tooandjaid": 2
+}
+]
+},
+{
+"nimi": "Tootmine / töötlemine",
+"kuulutusi": 428,
+"loetavaid": 352,
+"tooandjaid": 34,
+"oskused": [
+{
+"nimi": "Excel",
+"ruhm": "andmed",
+"kuulutusi": 4,
+"tooandjaid": 2
+},
+{
+"nimi": "Andmeanalüüs",
+"ruhm": "andmed",
+"kuulutusi": 1,
+"tooandjaid": 0
+},
+{
+"nimi": "Tehisaru",
+"ruhm": "tehisaru",
+"kuulutusi": 2,
+"tooandjaid": 1
+},
+{
+"nimi": "Git",
+"ruhm": "programmeerimine",
+"kuulutusi": 1,
+"tooandjaid": 0
+},
+{
+"nimi": "Projektijuhtimine",
+"ruhm": "töökorraldus",
+"kuulutusi": 10,
+"tooandjaid": 3
+},
+{
+"nimi": "Automatiseerimine",
+"ruhm": "töökorraldus",
+"kuulutusi": 3,
+"tooandjaid": 2
+},
+{
+"nimi": "SAP",
+"ruhm": "äritarkvara",
+"kuulutusi": 2,
+"tooandjaid": 2
+},
+{
+"nimi": "CRM",
+"ruhm": "äritarkvara",
+"kuulutusi": 1,
+"tooandjaid": 0
+},
+{
+"nimi": "ERP",
+"ruhm": "äritarkvara",
+"kuulutusi": 4,
+"tooandjaid": 1
+},
+{
+"nimi": "MS Office",
+"ruhm": "äritarkvara",
+"kuulutusi": 5,
+"tooandjaid": 4
+},
+{
+"nimi": "CAD",
+"ruhm": "tehnika",
+"kuulutusi": 9,
+"tooandjaid": 1
+},
+{
+"nimi": "Suhtlemisoskus",
+"ruhm": "üldoskused",
+"kuulutusi": 19,
+"tooandjaid": 7
+},
+{
+"nimi": "Meeskonnatöö",
+"ruhm": "üldoskused",
+"kuulutusi": 29,
+"tooandjaid": 2
+},
+{
+"nimi": "Klienditeenindus",
+"ruhm": "üldoskused",
+"kuulutusi": 5,
+"tooandjaid": 0
+},
+{
+"nimi": "Arvutioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 15,
+"tooandjaid": 3
+},
+{
+"nimi": "Analüüsioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 7,
+"tooandjaid": 3
+}
+]
+},
+{
+"nimi": "Haridus / teadus",
+"kuulutusi": 345,
+"loetavaid": 168,
+"tooandjaid": 24,
+"oskused": [
+{
+"nimi": "Excel",
+"ruhm": "andmed",
+"kuulutusi": 1,
+"tooandjaid": 0
+},
+{
+"nimi": "Projektijuhtimine",
+"ruhm": "töökorraldus",
+"kuulutusi": 1,
+"tooandjaid": 0
+},
+{
+"nimi": "Suhtlemisoskus",
+"ruhm": "üldoskused",
+"kuulutusi": 59,
+"tooandjaid": 8
+},
+{
+"nimi": "Meeskonnatöö",
+"ruhm": "üldoskused",
+"kuulutusi": 29,
+"tooandjaid": 4
+},
+{
+"nimi": "Arvutioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 5,
+"tooandjaid": 1
+},
+{
+"nimi": "Analüüsioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 8,
+"tooandjaid": 1
+}
+]
+},
+{
+"nimi": "Tervishoid ja sotsiaaltöö",
+"kuulutusi": 284,
+"loetavaid": 205,
+"tooandjaid": 8,
+"oskused": [
+{
+"nimi": "Excel",
+"ruhm": "andmed",
+"kuulutusi": 1,
+"tooandjaid": 0
+},
+{
+"nimi": "Tehisaru",
+"ruhm": "tehisaru",
+"kuulutusi": 1,
+"tooandjaid": 0
+},
+{
+"nimi": "Projektijuhtimine",
+"ruhm": "töökorraldus",
+"kuulutusi": 1,
+"tooandjaid": 0
+},
+{
+"nimi": "MS Office",
+"ruhm": "äritarkvara",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Suhtlemisoskus",
+"ruhm": "üldoskused",
+"kuulutusi": 64,
+"tooandjaid": 3
+},
+{
+"nimi": "Meeskonnatöö",
+"ruhm": "üldoskused",
+"kuulutusi": 43,
+"tooandjaid": 1
+},
+{
+"nimi": "Klienditeenindus",
+"ruhm": "üldoskused",
+"kuulutusi": 2,
+"tooandjaid": 0
+},
+{
+"nimi": "Arvutioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 22,
+"tooandjaid": 2
+},
+{
+"nimi": "Analüüsioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 7,
+"tooandjaid": 2
+}
+]
+},
+{
+"nimi": "Logistika / transport",
+"kuulutusi": 284,
+"loetavaid": 217,
+"tooandjaid": 19,
+"oskused": [
+{
+"nimi": "Excel",
+"ruhm": "andmed",
+"kuulutusi": 5,
+"tooandjaid": 2
+},
+{
+"nimi": "SQL",
+"ruhm": "andmed",
+"kuulutusi": 2,
+"tooandjaid": 2
+},
+{
+"nimi": "Python",
+"ruhm": "andmed",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Power BI",
+"ruhm": "andmed",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Tableau",
+"ruhm": "andmed",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Andmeanalüüs",
+"ruhm": "andmed",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Tehisaru",
+"ruhm": "tehisaru",
+"kuulutusi": 4,
+"tooandjaid": 2
+},
+{
+"nimi": "JavaScript/TypeScript",
+"ruhm": "programmeerimine",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Pilveteenused (AWS, Azure, GCP)",
+"ruhm": "programmeerimine",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Git",
+"ruhm": "programmeerimine",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Projektijuhtimine",
+"ruhm": "töökorraldus",
+"kuulutusi": 3,
+"tooandjaid": 2
+},
+{
+"nimi": "SAP",
+"ruhm": "äritarkvara",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Raamatupidamistarkvara",
+"ruhm": "äritarkvara",
+"kuulutusi": 3,
+"tooandjaid": 1
+},
+{
+"nimi": "CRM",
+"ruhm": "äritarkvara",
+"kuulutusi": 3,
+"tooandjaid": 1
+},
+{
+"nimi": "ERP",
+"ruhm": "äritarkvara",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "MS Office",
+"ruhm": "äritarkvara",
+"kuulutusi": 4,
+"tooandjaid": 2
+},
+{
+"nimi": "Suhtlemisoskus",
+"ruhm": "üldoskused",
+"kuulutusi": 24,
+"tooandjaid": 5
+},
+{
+"nimi": "Meeskonnatöö",
+"ruhm": "üldoskused",
+"kuulutusi": 19,
+"tooandjaid": 4
+},
+{
+"nimi": "Klienditeenindus",
+"ruhm": "üldoskused",
+"kuulutusi": 10,
+"tooandjaid": 3
+},
+{
+"nimi": "Arvutioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 13,
+"tooandjaid": 4
+},
+{
+"nimi": "Analüüsioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 6,
+"tooandjaid": 0
+}
+]
+},
+{
+"nimi": "Ehitus / kinnisvara",
+"kuulutusi": 243,
+"loetavaid": 190,
+"tooandjaid": 17,
+"oskused": [
+{
+"nimi": "Excel",
+"ruhm": "andmed",
+"kuulutusi": 2,
+"tooandjaid": 1
+},
+{
+"nimi": "Tehisaru",
+"ruhm": "tehisaru",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Projektijuhtimine",
+"ruhm": "töökorraldus",
+"kuulutusi": 11,
+"tooandjaid": 6
+},
+{
+"nimi": "Automatiseerimine",
+"ruhm": "töökorraldus",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Raamatupidamistarkvara",
+"ruhm": "äritarkvara",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "MS Office",
+"ruhm": "äritarkvara",
+"kuulutusi": 5,
+"tooandjaid": 3
+},
+{
+"nimi": "CAD",
+"ruhm": "tehnika",
+"kuulutusi": 4,
+"tooandjaid": 1
+},
+{
+"nimi": "Suhtlemisoskus",
+"ruhm": "üldoskused",
+"kuulutusi": 10,
+"tooandjaid": 4
+},
+{
+"nimi": "Meeskonnatöö",
+"ruhm": "üldoskused",
+"kuulutusi": 23,
+"tooandjaid": 4
+},
+{
+"nimi": "Klienditeenindus",
+"ruhm": "üldoskused",
+"kuulutusi": 5,
+"tooandjaid": 1
+},
+{
+"nimi": "Arvutioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 5,
+"tooandjaid": 2
+},
+{
+"nimi": "Analüüsioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 6,
+"tooandjaid": 2
+}
+]
+},
+{
+"nimi": "Avalik sektor",
+"kuulutusi": 213,
+"loetavaid": 38,
+"tooandjaid": 15,
+"oskused": [
+{
+"nimi": "SQL",
+"ruhm": "andmed",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Python",
+"ruhm": "andmed",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Tehisaru",
+"ruhm": "tehisaru",
+"kuulutusi": 4,
+"tooandjaid": 2
+},
+{
+"nimi": "PHP",
+"ruhm": "programmeerimine",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Projektijuhtimine",
+"ruhm": "töökorraldus",
+"kuulutusi": 5,
+"tooandjaid": 3
+},
+{
+"nimi": "Automatiseerimine",
+"ruhm": "töökorraldus",
+"kuulutusi": 2,
+"tooandjaid": 1
+},
+{
+"nimi": "ERP",
+"ruhm": "äritarkvara",
+"kuulutusi": 2,
+"tooandjaid": 1
+},
+{
+"nimi": "MS Office",
+"ruhm": "äritarkvara",
+"kuulutusi": 3,
+"tooandjaid": 1
+},
+{
+"nimi": "Suhtlemisoskus",
+"ruhm": "üldoskused",
+"kuulutusi": 9,
+"tooandjaid": 1
+},
+{
+"nimi": "Meeskonnatöö",
+"ruhm": "üldoskused",
+"kuulutusi": 4,
+"tooandjaid": 3
+},
+{
+"nimi": "Arvutioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 2,
+"tooandjaid": 2
+},
+{
+"nimi": "Analüüsioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 7,
+"tooandjaid": 4
+}
+]
+},
+{
+"nimi": "Müük",
+"kuulutusi": 213,
+"loetavaid": 115,
+"tooandjaid": 44,
+"oskused": [
+{
+"nimi": "Excel",
+"ruhm": "andmed",
+"kuulutusi": 4,
+"tooandjaid": 3
+},
+{
+"nimi": "Andmeanalüüs",
+"ruhm": "andmed",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Tehisaru",
+"ruhm": "tehisaru",
+"kuulutusi": 8,
+"tooandjaid": 5
+},
+{
+"nimi": "Projektijuhtimine",
+"ruhm": "töökorraldus",
+"kuulutusi": 5,
+"tooandjaid": 5
+},
+{
+"nimi": "Automatiseerimine",
+"ruhm": "töökorraldus",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Raamatupidamistarkvara",
+"ruhm": "äritarkvara",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "CRM",
+"ruhm": "äritarkvara",
+"kuulutusi": 9,
+"tooandjaid": 8
+},
+{
+"nimi": "ERP",
+"ruhm": "äritarkvara",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "MS Office",
+"ruhm": "äritarkvara",
+"kuulutusi": 8,
+"tooandjaid": 7
+},
+{
+"nimi": "Suhtlemisoskus",
+"ruhm": "üldoskused",
+"kuulutusi": 23,
+"tooandjaid": 15
+},
+{
+"nimi": "Meeskonnatöö",
+"ruhm": "üldoskused",
+"kuulutusi": 15,
+"tooandjaid": 6
+},
+{
+"nimi": "Klienditeenindus",
+"ruhm": "üldoskused",
+"kuulutusi": 58,
+"tooandjaid": 12
+},
+{
+"nimi": "Arvutioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 10,
+"tooandjaid": 4
+},
+{
+"nimi": "Analüüsioskus",
+"ruhm": "üldoskused",
+"kuulutusi": 12,
+"tooandjaid": 5
+}
+]
+},
+{
+"nimi": "Infotehnoloogia",
+"kuulutusi": 193,
+"loetavaid": 104,
+"tooandjaid": 32,
+"oskused": [
+{
+"nimi": "Excel",
+"ruhm": "andmed",
+"kuulutusi": 5,
+"tooandjaid": 3
+},
+{
+"nimi": "SQL",
+"ruhm": "andmed",
+"kuulutusi": 24,
+"tooandjaid": 10
+},
+{
+"nimi": "Python",
+"ruhm": "andmed",
+"kuulutusi": 19,
+"tooandjaid": 11
+},
+{
+"nimi": "Power BI",
+"ruhm": "andmed",
+"kuulutusi": 5,
+"tooandjaid": 4
+},
+{
+"nimi": "Tableau",
+"ruhm": "andmed",
+"kuulutusi": 3,
+"tooandjaid": 1
+},
+{
+"nimi": "Andmeanalüüs",
+"ruhm": "andmed",
+"kuulutusi": 7,
+"tooandjaid": 3
+},
+{
+"nimi": "Tehisaru",
+"ruhm": "tehisaru",
+"kuulutusi": 70,
+"tooandjaid": 20
+},
+{
+"nimi": "Java",
+"ruhm": "programmeerimine",
+"kuulutusi": 6,
+"tooandjaid": 3
+},
+{
+"nimi": "JavaScript/TypeScript",
+"ruhm": "programmeerimine",
+"kuulutusi": 10,
+"tooandjaid": 6
 },
 {
 "nimi": "C#/.NET",
@@ -3579,14 +4661,14 @@
 {
 "nimi": "Docker/Kubernetes",
 "ruhm": "programmeerimine",
-"kuulutusi": 6,
-"tooandjaid": 5
+"kuulutusi": 5,
+"tooandjaid": 4
 },
 {
 "nimi": "Git",
 "ruhm": "programmeerimine",
-"kuulutusi": 9,
-"tooandjaid": 8
+"kuulutusi": 7,
+"tooandjaid": 7
 },
 {
 "nimi": "Linux",
@@ -3597,56 +4679,56 @@
 {
 "nimi": "Projektijuhtimine",
 "ruhm": "töökorraldus",
-"kuulutusi": 57,
-"tooandjaid": 23
+"kuulutusi": 8,
+"tooandjaid": 6
 },
 {
 "nimi": "Agile/Scrum",
 "ruhm": "töökorraldus",
-"kuulutusi": 11,
-"tooandjaid": 6
+"kuulutusi": 8,
+"tooandjaid": 5
 },
 {
 "nimi": "Jira",
 "ruhm": "töökorraldus",
-"kuulutusi": 9,
-"tooandjaid": 8
+"kuulutusi": 8,
+"tooandjaid": 7
 },
 {
 "nimi": "Automatiseerimine",
 "ruhm": "töökorraldus",
-"kuulutusi": 49,
-"tooandjaid": 22
+"kuulutusi": 22,
+"tooandjaid": 10
 },
 {
 "nimi": "SAP",
 "ruhm": "äritarkvara",
-"kuulutusi": 5,
-"tooandjaid": 3
+"kuulutusi": 1,
+"tooandjaid": 1
 },
 {
 "nimi": "Raamatupidamistarkvara",
 "ruhm": "äritarkvara",
-"kuulutusi": 9,
-"tooandjaid": 5
+"kuulutusi": 2,
+"tooandjaid": 2
 },
 {
 "nimi": "CRM",
 "ruhm": "äritarkvara",
-"kuulutusi": 16,
-"tooandjaid": 9
+"kuulutusi": 7,
+"tooandjaid": 5
 },
 {
 "nimi": "ERP",
 "ruhm": "äritarkvara",
-"kuulutusi": 17,
-"tooandjaid": 8
+"kuulutusi": 6,
+"tooandjaid": 5
 },
 {
 "nimi": "MS Office",
 "ruhm": "äritarkvara",
-"kuulutusi": 43,
-"tooandjaid": 18
+"kuulutusi": 3,
+"tooandjaid": 3
 },
 {
 "nimi": "Figma",
@@ -3655,766 +4737,66 @@
 "tooandjaid": 1
 },
 {
-"nimi": "Adobe",
-"ruhm": "disain ja turundus",
-"kuulutusi": 0,
-"tooandjaid": 0
-},
-{
-"nimi": "Canva",
-"ruhm": "disain ja turundus",
-"kuulutusi": 0,
-"tooandjaid": 0
-},
-{
-"nimi": "Turundustööriistad (Google Ads, Analytics, SEO)",
-"ruhm": "disain ja turundus",
-"kuulutusi": 3,
-"tooandjaid": 1
-},
-{
-"nimi": "CAD",
-"ruhm": "tehnika",
-"kuulutusi": 18,
-"tooandjaid": 3
-},
-{
-"nimi": "Suhtlemisoskus",
-"ruhm": "üldoskused",
-"kuulutusi": 365,
-"tooandjaid": 52
-},
-{
-"nimi": "Meeskonnatöö",
-"ruhm": "üldoskused",
-"kuulutusi": 255,
-"tooandjaid": 32
-},
-{
-"nimi": "Klienditeenindus",
-"ruhm": "üldoskused",
-"kuulutusi": 223,
-"tooandjaid": 23
-},
-{
-"nimi": "Arvutioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 132,
-"tooandjaid": 15
-},
-{
-"nimi": "Analüüsioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 86,
-"tooandjaid": 23
-}
-],
-"valdkonniti": [
-{
-"nimi": "Teenindus",
-"kuulutusi": 600,
-"loetavaid": 456,
-"tooandjaid": 20,
-"oskused": [
-{
-"nimi": "Excel",
-"ruhm": "andmed",
-"kuulutusi": 11,
-"tooandjaid": 1
-},
-{
-"nimi": "SQL",
-"ruhm": "andmed",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Andmeanalüüs",
-"ruhm": "andmed",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Tehisaru",
-"ruhm": "tehisaru",
-"kuulutusi": 4,
-"tooandjaid": 1
-},
-{
-"nimi": "JavaScript/TypeScript",
-"ruhm": "programmeerimine",
-"kuulutusi": 1,
-"tooandjaid": 0
-},
-{
-"nimi": "Automatiseerimine",
-"ruhm": "töökorraldus",
-"kuulutusi": 4,
-"tooandjaid": 1
-},
-{
-"nimi": "CRM",
-"ruhm": "äritarkvara",
-"kuulutusi": 1,
-"tooandjaid": 0
-},
-{
-"nimi": "ERP",
-"ruhm": "äritarkvara",
-"kuulutusi": 1,
-"tooandjaid": 0
-},
-{
-"nimi": "MS Office",
-"ruhm": "äritarkvara",
-"kuulutusi": 12,
-"tooandjaid": 2
-},
-{
 "nimi": "Turundustööriistad (Google Ads, Analytics, SEO)",
 "ruhm": "disain ja turundus",
 "kuulutusi": 1,
-"tooandjaid": 0
-},
-{
-"nimi": "Suhtlemisoskus",
-"ruhm": "üldoskused",
-"kuulutusi": 58,
-"tooandjaid": 8
-},
-{
-"nimi": "Meeskonnatöö",
-"ruhm": "üldoskused",
-"kuulutusi": 41,
-"tooandjaid": 4
-},
-{
-"nimi": "Klienditeenindus",
-"ruhm": "üldoskused",
-"kuulutusi": 146,
-"tooandjaid": 13
-},
-{
-"nimi": "Arvutioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 22,
-"tooandjaid": 2
-},
-{
-"nimi": "Analüüsioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 15,
-"tooandjaid": 2
-}
-]
-},
-{
-"nimi": "Tootmine / töötlemine",
-"kuulutusi": 417,
-"loetavaid": 346,
-"tooandjaid": 33,
-"oskused": [
-{
-"nimi": "Excel",
-"ruhm": "andmed",
-"kuulutusi": 4,
-"tooandjaid": 2
-},
-{
-"nimi": "Andmeanalüüs",
-"ruhm": "andmed",
-"kuulutusi": 1,
-"tooandjaid": 0
-},
-{
-"nimi": "Tehisaru",
-"ruhm": "tehisaru",
-"kuulutusi": 2,
-"tooandjaid": 1
-},
-{
-"nimi": "Git",
-"ruhm": "programmeerimine",
-"kuulutusi": 1,
-"tooandjaid": 0
-},
-{
-"nimi": "Projektijuhtimine",
-"ruhm": "töökorraldus",
-"kuulutusi": 10,
-"tooandjaid": 3
-},
-{
-"nimi": "Automatiseerimine",
-"ruhm": "töökorraldus",
-"kuulutusi": 3,
-"tooandjaid": 2
-},
-{
-"nimi": "SAP",
-"ruhm": "äritarkvara",
-"kuulutusi": 2,
-"tooandjaid": 2
-},
-{
-"nimi": "CRM",
-"ruhm": "äritarkvara",
-"kuulutusi": 1,
-"tooandjaid": 0
-},
-{
-"nimi": "ERP",
-"ruhm": "äritarkvara",
-"kuulutusi": 4,
-"tooandjaid": 1
-},
-{
-"nimi": "MS Office",
-"ruhm": "äritarkvara",
-"kuulutusi": 5,
-"tooandjaid": 4
-},
-{
-"nimi": "CAD",
-"ruhm": "tehnika",
-"kuulutusi": 10,
 "tooandjaid": 1
 },
 {
 "nimi": "Suhtlemisoskus",
 "ruhm": "üldoskused",
-"kuulutusi": 19,
-"tooandjaid": 7
+"kuulutusi": 39,
+"tooandjaid": 14
 },
 {
 "nimi": "Meeskonnatöö",
 "ruhm": "üldoskused",
-"kuulutusi": 28,
-"tooandjaid": 2
+"kuulutusi": 17,
+"tooandjaid": 10
 },
 {
 "nimi": "Klienditeenindus",
 "ruhm": "üldoskused",
 "kuulutusi": 5,
-"tooandjaid": 0
-},
-{
-"nimi": "Arvutioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 15,
-"tooandjaid": 3
-},
-{
-"nimi": "Analüüsioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 7,
-"tooandjaid": 3
-}
-]
-},
-{
-"nimi": "Haridus / teadus",
-"kuulutusi": 342,
-"loetavaid": 165,
-"tooandjaid": 24,
-"oskused": [
-{
-"nimi": "Excel",
-"ruhm": "andmed",
-"kuulutusi": 1,
-"tooandjaid": 0
-},
-{
-"nimi": "Projektijuhtimine",
-"ruhm": "töökorraldus",
-"kuulutusi": 1,
-"tooandjaid": 0
-},
-{
-"nimi": "Suhtlemisoskus",
-"ruhm": "üldoskused",
-"kuulutusi": 59,
-"tooandjaid": 8
-},
-{
-"nimi": "Meeskonnatöö",
-"ruhm": "üldoskused",
-"kuulutusi": 31,
-"tooandjaid": 4
-},
-{
-"nimi": "Arvutioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 5,
-"tooandjaid": 1
-},
-{
-"nimi": "Analüüsioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 8,
-"tooandjaid": 1
-}
-]
-},
-{
-"nimi": "Tervishoid ja sotsiaaltöö",
-"kuulutusi": 283,
-"loetavaid": 207,
-"tooandjaid": 8,
-"oskused": [
-{
-"nimi": "Excel",
-"ruhm": "andmed",
-"kuulutusi": 2,
-"tooandjaid": 0
-},
-{
-"nimi": "Tehisaru",
-"ruhm": "tehisaru",
-"kuulutusi": 1,
-"tooandjaid": 0
-},
-{
-"nimi": "Projektijuhtimine",
-"ruhm": "töökorraldus",
-"kuulutusi": 1,
-"tooandjaid": 0
-},
-{
-"nimi": "MS Office",
-"ruhm": "äritarkvara",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Suhtlemisoskus",
-"ruhm": "üldoskused",
-"kuulutusi": 62,
-"tooandjaid": 3
-},
-{
-"nimi": "Meeskonnatöö",
-"ruhm": "üldoskused",
-"kuulutusi": 41,
-"tooandjaid": 1
-},
-{
-"nimi": "Klienditeenindus",
-"ruhm": "üldoskused",
-"kuulutusi": 2,
-"tooandjaid": 0
-},
-{
-"nimi": "Arvutioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 21,
-"tooandjaid": 2
-},
-{
-"nimi": "Analüüsioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 8,
-"tooandjaid": 2
-}
-]
-},
-{
-"nimi": "Logistika / transport",
-"kuulutusi": 274,
-"loetavaid": 211,
-"tooandjaid": 19,
-"oskused": [
-{
-"nimi": "Excel",
-"ruhm": "andmed",
-"kuulutusi": 4,
-"tooandjaid": 1
-},
-{
-"nimi": "SQL",
-"ruhm": "andmed",
-"kuulutusi": 2,
-"tooandjaid": 2
-},
-{
-"nimi": "Python",
-"ruhm": "andmed",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Power BI",
-"ruhm": "andmed",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Tableau",
-"ruhm": "andmed",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Andmeanalüüs",
-"ruhm": "andmed",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Tehisaru",
-"ruhm": "tehisaru",
-"kuulutusi": 4,
-"tooandjaid": 2
-},
-{
-"nimi": "Pilveteenused (AWS, Azure, GCP)",
-"ruhm": "programmeerimine",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Git",
-"ruhm": "programmeerimine",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Projektijuhtimine",
-"ruhm": "töökorraldus",
-"kuulutusi": 3,
-"tooandjaid": 2
-},
-{
-"nimi": "Automatiseerimine",
-"ruhm": "töökorraldus",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "SAP",
-"ruhm": "äritarkvara",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Raamatupidamistarkvara",
-"ruhm": "äritarkvara",
-"kuulutusi": 3,
-"tooandjaid": 1
-},
-{
-"nimi": "CRM",
-"ruhm": "äritarkvara",
-"kuulutusi": 2,
-"tooandjaid": 1
-},
-{
-"nimi": "ERP",
-"ruhm": "äritarkvara",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "MS Office",
-"ruhm": "äritarkvara",
-"kuulutusi": 4,
-"tooandjaid": 2
-},
-{
-"nimi": "Suhtlemisoskus",
-"ruhm": "üldoskused",
-"kuulutusi": 23,
-"tooandjaid": 4
-},
-{
-"nimi": "Meeskonnatöö",
-"ruhm": "üldoskused",
-"kuulutusi": 20,
-"tooandjaid": 5
-},
-{
-"nimi": "Klienditeenindus",
-"ruhm": "üldoskused",
-"kuulutusi": 11,
-"tooandjaid": 3
-},
-{
-"nimi": "Arvutioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 13,
-"tooandjaid": 3
-},
-{
-"nimi": "Analüüsioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 6,
-"tooandjaid": 0
-}
-]
-},
-{
-"nimi": "Ehitus / kinnisvara",
-"kuulutusi": 236,
-"loetavaid": 187,
-"tooandjaid": 18,
-"oskused": [
-{
-"nimi": "Excel",
-"ruhm": "andmed",
-"kuulutusi": 2,
-"tooandjaid": 1
-},
-{
-"nimi": "Tehisaru",
-"ruhm": "tehisaru",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Projektijuhtimine",
-"ruhm": "töökorraldus",
-"kuulutusi": 11,
-"tooandjaid": 6
-},
-{
-"nimi": "Automatiseerimine",
-"ruhm": "töökorraldus",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Raamatupidamistarkvara",
-"ruhm": "äritarkvara",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "MS Office",
-"ruhm": "äritarkvara",
-"kuulutusi": 5,
-"tooandjaid": 3
-},
-{
-"nimi": "CAD",
-"ruhm": "tehnika",
-"kuulutusi": 4,
-"tooandjaid": 1
-},
-{
-"nimi": "Suhtlemisoskus",
-"ruhm": "üldoskused",
-"kuulutusi": 10,
-"tooandjaid": 4
-},
-{
-"nimi": "Meeskonnatöö",
-"ruhm": "üldoskused",
-"kuulutusi": 23,
-"tooandjaid": 4
-},
-{
-"nimi": "Klienditeenindus",
-"ruhm": "üldoskused",
-"kuulutusi": 5,
-"tooandjaid": 1
-},
-{
-"nimi": "Arvutioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 5,
-"tooandjaid": 2
-},
-{
-"nimi": "Analüüsioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 6,
-"tooandjaid": 2
-}
-]
-},
-{
-"nimi": "Müük",
-"kuulutusi": 211,
-"loetavaid": 116,
-"tooandjaid": 42,
-"oskused": [
-{
-"nimi": "Excel",
-"ruhm": "andmed",
-"kuulutusi": 6,
-"tooandjaid": 3
-},
-{
-"nimi": "Andmeanalüüs",
-"ruhm": "andmed",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Tehisaru",
-"ruhm": "tehisaru",
-"kuulutusi": 8,
-"tooandjaid": 5
-},
-{
-"nimi": "Projektijuhtimine",
-"ruhm": "töökorraldus",
-"kuulutusi": 5,
-"tooandjaid": 5
-},
-{
-"nimi": "Automatiseerimine",
-"ruhm": "töökorraldus",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Raamatupidamistarkvara",
-"ruhm": "äritarkvara",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "CRM",
-"ruhm": "äritarkvara",
-"kuulutusi": 9,
-"tooandjaid": 8
-},
-{
-"nimi": "MS Office",
-"ruhm": "äritarkvara",
-"kuulutusi": 8,
-"tooandjaid": 7
-},
-{
-"nimi": "Suhtlemisoskus",
-"ruhm": "üldoskused",
-"kuulutusi": 23,
-"tooandjaid": 15
-},
-{
-"nimi": "Meeskonnatöö",
-"ruhm": "üldoskused",
-"kuulutusi": 15,
-"tooandjaid": 6
-},
-{
-"nimi": "Klienditeenindus",
-"ruhm": "üldoskused",
-"kuulutusi": 59,
-"tooandjaid": 12
-},
-{
-"nimi": "Arvutioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 11,
 "tooandjaid": 4
 },
 {
 "nimi": "Analüüsioskus",
 "ruhm": "üldoskused",
 "kuulutusi": 14,
-"tooandjaid": 5
-}
-]
-},
-{
-"nimi": "Avalik sektor",
-"kuulutusi": 196,
-"loetavaid": 34,
-"tooandjaid": 15,
-"oskused": [
-{
-"nimi": "SQL",
-"ruhm": "andmed",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Python",
-"ruhm": "andmed",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Tehisaru",
-"ruhm": "tehisaru",
-"kuulutusi": 3,
-"tooandjaid": 2
-},
-{
-"nimi": "PHP",
-"ruhm": "programmeerimine",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Projektijuhtimine",
-"ruhm": "töökorraldus",
-"kuulutusi": 5,
-"tooandjaid": 3
-},
-{
-"nimi": "Automatiseerimine",
-"ruhm": "töökorraldus",
-"kuulutusi": 2,
-"tooandjaid": 1
-},
-{
-"nimi": "ERP",
-"ruhm": "äritarkvara",
-"kuulutusi": 2,
-"tooandjaid": 1
-},
-{
-"nimi": "MS Office",
-"ruhm": "äritarkvara",
-"kuulutusi": 3,
-"tooandjaid": 1
-},
-{
-"nimi": "Suhtlemisoskus",
-"ruhm": "üldoskused",
-"kuulutusi": 9,
-"tooandjaid": 1
-},
-{
-"nimi": "Meeskonnatöö",
-"ruhm": "üldoskused",
-"kuulutusi": 3,
-"tooandjaid": 3
-},
-{
-"nimi": "Arvutioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 2,
-"tooandjaid": 2
-},
-{
-"nimi": "Analüüsioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 7,
-"tooandjaid": 4
+"tooandjaid": 6
 }
 ]
 },
 {
 "nimi": "Kaubandus",
-"kuulutusi": 188,
-"loetavaid": 76,
-"tooandjaid": 16,
+"kuulutusi": 186,
+"loetavaid": 73,
+"tooandjaid": 17,
 "oskused": [
 {
 "nimi": "Excel",
 "ruhm": "andmed",
-"kuulutusi": 4,
-"tooandjaid": 1
+"kuulutusi": 3,
+"tooandjaid": 2
 },
 {
 "nimi": "Tehisaru",
 "ruhm": "tehisaru",
 "kuulutusi": 2,
 "tooandjaid": 2
+},
+{
+"nimi": "Automatiseerimine",
+"ruhm": "töökorraldus",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "ERP",
+"ruhm": "äritarkvara",
+"kuulutusi": 1,
+"tooandjaid": 1
 },
 {
 "nimi": "MS Office",
@@ -4437,27 +4819,27 @@
 {
 "nimi": "Klienditeenindus",
 "ruhm": "üldoskused",
-"kuulutusi": 46,
+"kuulutusi": 45,
 "tooandjaid": 6
 },
 {
 "nimi": "Arvutioskus",
 "ruhm": "üldoskused",
-"kuulutusi": 9,
+"kuulutusi": 8,
 "tooandjaid": 2
 },
 {
 "nimi": "Analüüsioskus",
 "ruhm": "üldoskused",
-"kuulutusi": 7,
+"kuulutusi": 5,
 "tooandjaid": 2
 }
 ]
 },
 {
 "nimi": "Tehnika",
-"kuulutusi": 181,
-"loetavaid": 104,
+"kuulutusi": 182,
+"loetavaid": 102,
 "tooandjaid": 40,
 "oskused": [
 {
@@ -4493,8 +4875,8 @@
 {
 "nimi": "Tehisaru",
 "ruhm": "tehisaru",
-"kuulutusi": 6,
-"tooandjaid": 6
+"kuulutusi": 8,
+"tooandjaid": 7
 },
 {
 "nimi": "JavaScript/TypeScript",
@@ -4595,215 +4977,21 @@
 {
 "nimi": "Arvutioskus",
 "ruhm": "üldoskused",
-"kuulutusi": 7,
+"kuulutusi": 6,
 "tooandjaid": 4
 },
 {
 "nimi": "Analüüsioskus",
 "ruhm": "üldoskused",
-"kuulutusi": 5,
-"tooandjaid": 3
-}
-]
-},
-{
-"nimi": "Infotehnoloogia",
-"kuulutusi": 180,
-"loetavaid": 98,
-"tooandjaid": 29,
-"oskused": [
-{
-"nimi": "Excel",
-"ruhm": "andmed",
-"kuulutusi": 5,
-"tooandjaid": 3
-},
-{
-"nimi": "SQL",
-"ruhm": "andmed",
-"kuulutusi": 24,
-"tooandjaid": 10
-},
-{
-"nimi": "Python",
-"ruhm": "andmed",
-"kuulutusi": 19,
-"tooandjaid": 11
-},
-{
-"nimi": "Power BI",
-"ruhm": "andmed",
-"kuulutusi": 5,
-"tooandjaid": 4
-},
-{
-"nimi": "Tableau",
-"ruhm": "andmed",
-"kuulutusi": 3,
-"tooandjaid": 1
-},
-{
-"nimi": "Andmeanalüüs",
-"ruhm": "andmed",
-"kuulutusi": 7,
-"tooandjaid": 3
-},
-{
-"nimi": "Tehisaru",
-"ruhm": "tehisaru",
-"kuulutusi": 68,
-"tooandjaid": 19
-},
-{
-"nimi": "Java",
-"ruhm": "programmeerimine",
-"kuulutusi": 6,
-"tooandjaid": 3
-},
-{
-"nimi": "JavaScript/TypeScript",
-"ruhm": "programmeerimine",
-"kuulutusi": 9,
-"tooandjaid": 5
-},
-{
-"nimi": "C#/.NET",
-"ruhm": "programmeerimine",
 "kuulutusi": 4,
-"tooandjaid": 1
-},
-{
-"nimi": "C++",
-"ruhm": "programmeerimine",
-"kuulutusi": 4,
-"tooandjaid": 2
-},
-{
-"nimi": "PHP",
-"ruhm": "programmeerimine",
-"kuulutusi": 2,
-"tooandjaid": 2
-},
-{
-"nimi": "Pilveteenused (AWS, Azure, GCP)",
-"ruhm": "programmeerimine",
-"kuulutusi": 8,
-"tooandjaid": 6
-},
-{
-"nimi": "Docker/Kubernetes",
-"ruhm": "programmeerimine",
-"kuulutusi": 5,
-"tooandjaid": 4
-},
-{
-"nimi": "Git",
-"ruhm": "programmeerimine",
-"kuulutusi": 7,
-"tooandjaid": 7
-},
-{
-"nimi": "Linux",
-"ruhm": "programmeerimine",
-"kuulutusi": 4,
-"tooandjaid": 4
-},
-{
-"nimi": "Projektijuhtimine",
-"ruhm": "töökorraldus",
-"kuulutusi": 8,
-"tooandjaid": 6
-},
-{
-"nimi": "Agile/Scrum",
-"ruhm": "töökorraldus",
-"kuulutusi": 8,
-"tooandjaid": 5
-},
-{
-"nimi": "Jira",
-"ruhm": "töökorraldus",
-"kuulutusi": 8,
-"tooandjaid": 7
-},
-{
-"nimi": "Automatiseerimine",
-"ruhm": "töökorraldus",
-"kuulutusi": 23,
-"tooandjaid": 11
-},
-{
-"nimi": "SAP",
-"ruhm": "äritarkvara",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Raamatupidamistarkvara",
-"ruhm": "äritarkvara",
-"kuulutusi": 2,
-"tooandjaid": 2
-},
-{
-"nimi": "CRM",
-"ruhm": "äritarkvara",
-"kuulutusi": 5,
-"tooandjaid": 4
-},
-{
-"nimi": "ERP",
-"ruhm": "äritarkvara",
-"kuulutusi": 6,
-"tooandjaid": 5
-},
-{
-"nimi": "MS Office",
-"ruhm": "äritarkvara",
-"kuulutusi": 2,
-"tooandjaid": 2
-},
-{
-"nimi": "Figma",
-"ruhm": "disain ja turundus",
-"kuulutusi": 4,
-"tooandjaid": 1
-},
-{
-"nimi": "Turundustööriistad (Google Ads, Analytics, SEO)",
-"ruhm": "disain ja turundus",
-"kuulutusi": 1,
-"tooandjaid": 1
-},
-{
-"nimi": "Suhtlemisoskus",
-"ruhm": "üldoskused",
-"kuulutusi": 37,
-"tooandjaid": 13
-},
-{
-"nimi": "Meeskonnatöö",
-"ruhm": "üldoskused",
-"kuulutusi": 17,
-"tooandjaid": 11
-},
-{
-"nimi": "Klienditeenindus",
-"ruhm": "üldoskused",
-"kuulutusi": 5,
-"tooandjaid": 4
-},
-{
-"nimi": "Analüüsioskus",
-"ruhm": "üldoskused",
-"kuulutusi": 14,
-"tooandjaid": 6
+"tooandjaid": 3
 }
 ]
 },
 {
 "nimi": "Turism / hotellindus / toitlustus",
-"kuulutusi": 163,
-"loetavaid": 114,
+"kuulutusi": 170,
+"loetavaid": 119,
 "tooandjaid": 7,
 "oskused": [
 {
@@ -4840,7 +5028,7 @@
 },
 {
 "nimi": "Korrakaitse / päästeteenistus / julgeolek",
-"kuulutusi": 149,
+"kuulutusi": 151,
 "loetavaid": 43,
 "tooandjaid": 0,
 "oskused": [
@@ -4872,9 +5060,9 @@
 },
 {
 "nimi": "Juhtimine",
-"kuulutusi": 128,
-"loetavaid": 56,
-"tooandjaid": 32,
+"kuulutusi": 139,
+"loetavaid": 60,
+"tooandjaid": 35,
 "oskused": [
 {
 "nimi": "Excel",
@@ -4909,7 +5097,7 @@
 {
 "nimi": "Projektijuhtimine",
 "ruhm": "töökorraldus",
-"kuulutusi": 15,
+"kuulutusi": 16,
 "tooandjaid": 8
 },
 {
@@ -4927,8 +5115,8 @@
 {
 "nimi": "ERP",
 "ruhm": "äritarkvara",
-"kuulutusi": 1,
-"tooandjaid": 1
+"kuulutusi": 2,
+"tooandjaid": 2
 },
 {
 "nimi": "MS Office",
@@ -4939,14 +5127,14 @@
 {
 "nimi": "Suhtlemisoskus",
 "ruhm": "üldoskused",
-"kuulutusi": 9,
+"kuulutusi": 10,
 "tooandjaid": 5
 },
 {
 "nimi": "Meeskonnatöö",
 "ruhm": "üldoskused",
-"kuulutusi": 4,
-"tooandjaid": 1
+"kuulutusi": 6,
+"tooandjaid": 2
 },
 {
 "nimi": "Arvutioskus",
@@ -4957,16 +5145,16 @@
 {
 "nimi": "Analüüsioskus",
 "ruhm": "üldoskused",
-"kuulutusi": 11,
+"kuulutusi": 12,
 "tooandjaid": 7
 }
 ]
 },
 {
 "nimi": "Finants / raamatupidamine",
-"kuulutusi": 90,
-"loetavaid": 49,
-"tooandjaid": 17,
+"kuulutusi": 92,
+"loetavaid": 50,
+"tooandjaid": 19,
 "oskused": [
 {
 "nimi": "Excel",
@@ -5007,14 +5195,20 @@
 {
 "nimi": "Projektijuhtimine",
 "ruhm": "töökorraldus",
-"kuulutusi": 2,
+"kuulutusi": 3,
+"tooandjaid": 2
+},
+{
+"nimi": "Agile/Scrum",
+"ruhm": "töökorraldus",
+"kuulutusi": 1,
 "tooandjaid": 1
 },
 {
 "nimi": "Jira",
 "ruhm": "töökorraldus",
-"kuulutusi": 1,
-"tooandjaid": 1
+"kuulutusi": 2,
+"tooandjaid": 2
 },
 {
 "nimi": "Automatiseerimine",
@@ -5037,8 +5231,8 @@
 {
 "nimi": "ERP",
 "ruhm": "äritarkvara",
-"kuulutusi": 7,
-"tooandjaid": 4
+"kuulutusi": 8,
+"tooandjaid": 5
 },
 {
 "nimi": "MS Office",
@@ -5049,8 +5243,8 @@
 {
 "nimi": "Suhtlemisoskus",
 "ruhm": "üldoskused",
-"kuulutusi": 7,
-"tooandjaid": 3
+"kuulutusi": 8,
+"tooandjaid": 4
 },
 {
 "nimi": "Meeskonnatöö",
@@ -5080,8 +5274,8 @@
 },
 {
 "nimi": "Energeetika / elekter",
-"kuulutusi": 79,
-"loetavaid": 54,
+"kuulutusi": 80,
+"loetavaid": 53,
 "tooandjaid": 16,
 "oskused": [
 {
@@ -5159,7 +5353,7 @@
 {
 "nimi": "Meeskonnatöö",
 "ruhm": "üldoskused",
-"kuulutusi": 9,
+"kuulutusi": 8,
 "tooandjaid": 3
 },
 {
@@ -5184,15 +5378,15 @@
 },
 {
 "nimi": "Administratiivtöö",
-"kuulutusi": 72,
-"loetavaid": 44,
-"tooandjaid": 20,
+"kuulutusi": 76,
+"loetavaid": 47,
+"tooandjaid": 22,
 "oskused": [
 {
 "nimi": "Excel",
 "ruhm": "andmed",
-"kuulutusi": 5,
-"tooandjaid": 2
+"kuulutusi": 6,
+"tooandjaid": 3
 },
 {
 "nimi": "Power BI",
@@ -5251,8 +5445,8 @@
 {
 "nimi": "Arvutioskus",
 "ruhm": "üldoskused",
-"kuulutusi": 8,
-"tooandjaid": 2
+"kuulutusi": 9,
+"tooandjaid": 3
 },
 {
 "nimi": "Analüüsioskus",
@@ -5264,38 +5458,44 @@
 },
 {
 "nimi": "Pangandus / kindlustus",
-"kuulutusi": 62,
-"loetavaid": 29,
-"tooandjaid": 9,
+"kuulutusi": 67,
+"loetavaid": 33,
+"tooandjaid": 10,
 "oskused": [
+{
+"nimi": "Excel",
+"ruhm": "andmed",
+"kuulutusi": 2,
+"tooandjaid": 2
+},
 {
 "nimi": "SQL",
 "ruhm": "andmed",
-"kuulutusi": 4,
+"kuulutusi": 5,
 "tooandjaid": 3
 },
 {
 "nimi": "Python",
 "ruhm": "andmed",
-"kuulutusi": 4,
+"kuulutusi": 5,
 "tooandjaid": 2
 },
 {
 "nimi": "Power BI",
 "ruhm": "andmed",
-"kuulutusi": 2,
-"tooandjaid": 2
+"kuulutusi": 3,
+"tooandjaid": 3
 },
 {
 "nimi": "Andmeanalüüs",
 "ruhm": "andmed",
-"kuulutusi": 2,
-"tooandjaid": 1
+"kuulutusi": 3,
+"tooandjaid": 2
 },
 {
 "nimi": "Tehisaru",
 "ruhm": "tehisaru",
-"kuulutusi": 7,
+"kuulutusi": 8,
 "tooandjaid": 5
 },
 {
@@ -5319,20 +5519,20 @@
 {
 "nimi": "Projektijuhtimine",
 "ruhm": "töökorraldus",
-"kuulutusi": 5,
-"tooandjaid": 2
+"kuulutusi": 6,
+"tooandjaid": 3
 },
 {
 "nimi": "Agile/Scrum",
 "ruhm": "töökorraldus",
-"kuulutusi": 4,
-"tooandjaid": 2
+"kuulutusi": 5,
+"tooandjaid": 3
 },
 {
 "nimi": "Jira",
 "ruhm": "töökorraldus",
-"kuulutusi": 2,
-"tooandjaid": 2
+"kuulutusi": 3,
+"tooandjaid": 3
 },
 {
 "nimi": "Automatiseerimine",
@@ -5373,13 +5573,13 @@
 {
 "nimi": "Suhtlemisoskus",
 "ruhm": "üldoskused",
-"kuulutusi": 5,
-"tooandjaid": 3
+"kuulutusi": 8,
+"tooandjaid": 4
 },
 {
 "nimi": "Meeskonnatöö",
 "ruhm": "üldoskused",
-"kuulutusi": 9,
+"kuulutusi": 11,
 "tooandjaid": 4
 },
 {
@@ -5391,16 +5591,16 @@
 {
 "nimi": "Analüüsioskus",
 "ruhm": "üldoskused",
-"kuulutusi": 9,
-"tooandjaid": 5
+"kuulutusi": 12,
+"tooandjaid": 6
 }
 ]
 },
 {
 "nimi": "Turundus / reklaam",
-"kuulutusi": 59,
-"loetavaid": 43,
-"tooandjaid": 6,
+"kuulutusi": 64,
+"loetavaid": 47,
+"tooandjaid": 7,
 "oskused": [
 {
 "nimi": "Excel",
@@ -5417,14 +5617,14 @@
 {
 "nimi": "Tehisaru",
 "ruhm": "tehisaru",
-"kuulutusi": 3,
+"kuulutusi": 2,
 "tooandjaid": 1
 },
 {
 "nimi": "Projektijuhtimine",
 "ruhm": "töökorraldus",
-"kuulutusi": 2,
-"tooandjaid": 2
+"kuulutusi": 1,
+"tooandjaid": 1
 },
 {
 "nimi": "Automatiseerimine",
@@ -5435,14 +5635,26 @@
 {
 "nimi": "CRM",
 "ruhm": "äritarkvara",
-"kuulutusi": 3,
-"tooandjaid": 1
+"kuulutusi": 5,
+"tooandjaid": 2
 },
 {
 "nimi": "MS Office",
 "ruhm": "äritarkvara",
 "kuulutusi": 1,
 "tooandjaid": 0
+},
+{
+"nimi": "Adobe",
+"ruhm": "disain ja turundus",
+"kuulutusi": 1,
+"tooandjaid": 1
+},
+{
+"nimi": "Canva",
+"ruhm": "disain ja turundus",
+"kuulutusi": 1,
+"tooandjaid": 1
 },
 {
 "nimi": "Turundustööriistad (Google Ads, Analytics, SEO)",
@@ -5453,14 +5665,14 @@
 {
 "nimi": "Suhtlemisoskus",
 "ruhm": "üldoskused",
-"kuulutusi": 13,
-"tooandjaid": 0
+"kuulutusi": 16,
+"tooandjaid": 1
 },
 {
 "nimi": "Meeskonnatöö",
 "ruhm": "üldoskused",
-"kuulutusi": 4,
-"tooandjaid": 1
+"kuulutusi": 5,
+"tooandjaid": 2
 },
 {
 "nimi": "Klienditeenindus",
@@ -5484,8 +5696,8 @@
 },
 {
 "nimi": "Põllumajandus / keskkonnakaitse",
-"kuulutusi": 53,
-"loetavaid": 49,
+"kuulutusi": 52,
+"loetavaid": 48,
 "tooandjaid": 1,
 "oskused": [
 {
@@ -5521,7 +5733,7 @@
 {
 "nimi": "Meeskonnatöö",
 "ruhm": "üldoskused",
-"kuulutusi": 1,
+"kuulutusi": 2,
 "tooandjaid": 0
 },
 {
@@ -6391,39 +6603,80 @@
 "Klienditeenindus": 223,
 "Arvutioskus": 132,
 "Analüüsioskus": 86
+},
+{
+"kuupaev": "2026-12-22",
+"nimestik": 3,
+"kuulutusi": 3000,
+"loetavaid": 2197,
+"Excel": 45,
+"SQL": 32,
+"Python": 25,
+"Power BI": 9,
+"Tableau": 4,
+"Andmeanalüüs": 21,
+"Tehisaru": 112,
+"Java": 7,
+"JavaScript/TypeScript": 11,
+"C#/.NET": 4,
+"C++": 4,
+"PHP": 2,
+"Pilveteenused (AWS, Azure, GCP)": 10,
+"Docker/Kubernetes": 6,
+"Git": 9,
+"Linux": 4,
+"Projektijuhtimine": 58,
+"Agile/Scrum": 12,
+"Jira": 10,
+"Automatiseerimine": 48,
+"SAP": 5,
+"Raamatupidamistarkvara": 9,
+"CRM": 20,
+"ERP": 18,
+"MS Office": 44,
+"Figma": 4,
+"Adobe": 1,
+"Canva": 1,
+"Turundustööriistad (Google Ads, Analytics, SEO)": 3,
+"CAD": 17,
+"Suhtlemisoskus": 374,
+"Meeskonnatöö": 258,
+"Klienditeenindus": 225,
+"Arvutioskus": 132,
+"Analüüsioskus": 86
 }
 ],
 "markus": "Märksõnapõhine loendus pealkirjast ja kuulutuse tekstist, käsitsi kontrollimata. Nimestik on seire koostatud ega ole täielik: oskus, mida nimestikus pole, jääb lugemata. Tööandjate arv on nimega tööandjad; Töötukassa vahendatud kuulutustes CV.ee tööandjat ei nimeta. Rühm „üldoskused“ (suhtlemisoskus, meeskonnatöö jt) on eraldi: see on sageli töö kirjeldus, mitte nõue."
 },
 "maailma_tooriistad": {
 "nimestik": 1,
-"kuupaev": "2026-12-21",
+"kuupaev": "2026-12-22",
 "algus": "2026-12-02",
-"loetavaid": 2156,
-"loetavate_tooandjaid": 170,
-"it_loetavaid": 98,
-"it_loetavate_tooandjaid": 29,
+"loetavaid": 2197,
+"loetavate_tooandjaid": 174,
+"it_loetavaid": 104,
+"it_loetavate_tooandjaid": 32,
 "ryhmad": [
 {
 "ryhm": "Mudelipakkujad",
 "tooriistad": [
 {
 "nimi": "Anthropic (Claude)",
-"kuulutusi": 7,
+"kuulutusi": 9,
 "tooandjaid": 3,
 "it_tooandjaid": 2,
 "tooandjaid_kokku": 6
 },
 {
 "nimi": "OpenAI (ChatGPT)",
-"kuulutusi": 5,
+"kuulutusi": 6,
 "tooandjaid": 2,
 "it_tooandjaid": 1,
 "tooandjaid_kokku": 4
 },
 {
 "nimi": "Google (Gemini)",
-"kuulutusi": 3,
+"kuulutusi": 4,
 "tooandjaid": 1,
 "it_tooandjaid": 1,
 "tooandjaid_kokku": 1
@@ -8060,6 +8313,66 @@
 {
 "kuupaev": "2026-12-21",
 "loetavaid": 2156,
+"tooandjaid": {
+"Anthropic (Claude)": 3,
+"OpenAI (ChatGPT)": 2,
+"Google (Gemini)": 1,
+"DeepSeek": 0,
+"Mistral": 0,
+"Meta (Llama)": 0,
+"Qwen": 0,
+"Claude Code": 0,
+"GitHub Copilot": 1,
+"OpenAI Codex": 0,
+"Cursor": 1,
+"Windsurf": 0,
+"Google Antigravity": 0,
+"LangChain": 0,
+"LangGraph": 0,
+"LlamaIndex": 0,
+"OpenAI Agents SDK": 0,
+"Google ADK": 0,
+"CrewAI": 0,
+"AutoGen": 0,
+"Semantic Kernel": 0,
+"Pydantic AI": 0,
+"DSPy": 1,
+"Vercel AI SDK": 0,
+"Make": 0,
+"n8n": 1,
+"Zapier": 1,
+"Power Automate": 2,
+"Temporal": 0,
+"Sentry": 0,
+"LangSmith": 0,
+"MLflow": 0,
+"Langfuse": 0,
+"Datadog": 0,
+"Weights & Biases": 0,
+"Promptfoo": 0,
+"Ragas": 0,
+"Lovable": 0,
+"Replit": 0,
+"v0": 0,
+"Bolt.new": 0,
+"Base44": 0,
+"Langflow": 0,
+"Flowise": 0,
+"Mem0": 0,
+"Letta": 0,
+"LangMem": 0,
+"pgvector": 0,
+"Pinecone": 0,
+"Qdrant": 0,
+"Weaviate": 0,
+"Milvus": 0,
+"Chroma": 0,
+"FAISS": 0
+}
+},
+{
+"kuupaev": "2026-12-22",
+"loetavaid": 2197,
 "tooandjaid": {
 "Anthropic (Claude)": 3,
 "OpenAI (ChatGPT)": 2,

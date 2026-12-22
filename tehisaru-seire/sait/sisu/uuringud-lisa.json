@@ -363,5 +363,21 @@
 "leid": "Tehisaru kasutavate firmade osa kasvas I kvartali 21,1%-lt III kvartali 26,6%-ni. Tehisaru kasutajatest teatas värbamise vähendamisest 19,9% ja töötajate arvu vähendamisest 16,1% (I kvartalis 8,5% ja 6,2%). Samas lõi tehisaruga seotud ametikohti 17,5% ja suunas töötajaid ümber 17,4%. Need on firmade endi vastused, mitte põhjusliku mõju hinnang.",
 "lisatud": "2026-12-21",
 "seire_kinnitatud": "2026-12-21"
+},
+{
+"id": "bdf2026",
+"autorid": "Marco G. Palladino, Antonin Bergeaud, Antoine Bertheau, Simon Bunel, Oscar Degos (Banque de France, HEC Paris)",
+"aasta": 2026,
+"pealkiri": "Generative AI: the first changes in the labour market are affecting young people",
+"kanal": "Banque de France, Billet de blog nr 463",
+"retsenseeritud": false,
+"url": "https://www.banque-france.fr/en/publications-and-statistics/publications/generative-ai-first-changes-labour-market-are-affecting-young-people",
+"avaldatud": "2026-10-08",
+"meetod": "kirjeldav",
+"kus": "Prantsusmaa",
+"valim": "Prantsusmaa tööjõu liikumise registriandmed (DMMO/MMO) 01.2019–03.2026; umbes 6000 firmat Prantsuse keskpanga küsitlusest, neist umbes 600 kasutab tehisaru intensiivselt",
+"leid": "Tehisarule kõige avatumates ametites oli 21–29-aastaste tähtajatu töölevõtt 2026. aasta märtsis umbes 28% madalam kui 2022. aasta novembris, kõige vähem avatud ametites umbes 8% madalam. Vanemates vanuserühmades vahe kahaneb ja üle 50-aastastel peaaegu kaob. Tehisaru intensiivselt kasutavates firmades võeti noori tööle vähem, kuid töötajate koguarv ei erinenud oluliselt. Autorid rõhutavad, et intressitõus ja kaugtöö mõjutasid samu ameteid, seega tehisaru eraldi mõju veel tõestada ei saa.",
+"lisatud": "2026-12-22",
+"seire_kinnitatud": "2026-12-22"
 }
 ]

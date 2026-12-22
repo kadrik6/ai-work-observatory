@@ -855,6 +855,30 @@
 "kontroll": "Kokkuvõte transkriptsiooni põhjal (tehisaru abil, 12.11.2026); loengu kirjeldus UTTV lehelt.",
 "seire_kinnitatud": "2026-11-13",
 "tegija": "TÜ tehnoloogiainstituut"
+},
+{
+"id": "lex-507-2026-12",
+"esineja": "Boris Cherny ja Katelyn Lesse",
+"amet": "Anthropic: Claude Code'i looja ja juht; Claude'i platvormi inseneritöö juht",
+"pealkiri": "#507 – Anthropic, Claude, Claude Code, AI Agents & the Future of Programming",
+"allikas": "lex-fridman",
+"uritus": "Lex Fridman Podcast #507",
+"uritus_url": "https://lexfridman.com/boris-cherny-katelyn-lesse/",
+"kuupaev": "2026-12-20",
+"video": "https://www.youtube.com/watch?v=Ghu6Od2nCuA&t=6771",
+"keel": "inglise",
+"teemad": [
+"too"
+],
+"ruhm": "too",
+"kokkuvote": "Anthropicu insenerid ütlevad, et Claude kirjutab Claude Code'i koodist umbes aasta jooksul 100% ja et nad on kodeerimisintervjuud asendanud ülesannetega, kus kandidaat lahendab probleemi koos tehisaruga ja selgitab tulemust. Tulevikust muretsevatele programmeerijatele soovitab Cherny tööriistu kohe kasutama hakata, sest tema kogemuse järgi tekib automatiseerimisega tööd juurde, mitte vähem.",
+"mottes": [
+"Noortele soovitatakse õppida vähemalt üks kiht sügavamalt kui see, millega igapäevaselt töötatakse, sest alusteadmised aitavad tehisaruga suuremaid probleeme lahendada.",
+"Värbamisel kontrollitakse nüüd, kui hästi inimene oskab tehisaruga probleemi lahendada, mitte käsitsi koodi kirjutamist.",
+"Esinejate kogemus ja arvamus oma ettevõttest, mitte mõõtmine; ettevõte müüb samu tööriistu."
+],
+"kontroll": "Kokkuvõte transkripti põhjal (lexfridman.com/boris-cherny-katelyn-lesse-transcript), loetud peatükid „Claude writes 100% of Claude Code“, „Hiring engineers and advice for young people“ ja „AI effect on jobs and meaning“; kuupäev episoodi lehe järgi. Kontrollitud 22.12.2026.",
+"seire_kinnitatud": "2026-12-22"
 }
 ]
 }
