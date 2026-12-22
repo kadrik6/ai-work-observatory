@@ -21,7 +21,7 @@ SISU = Path(__file__).resolve().parent / "sisu"
 KIRJELDUS_MAX = 300  # hanke kirjelduse pikkus; täistekst jääb registrisse
 NAITA = {"kinnitatud", "varasem"}  # väite olekud, mis lähevad saidile
 UURINGU_VALJAD = ("id", "autorid", "aasta", "pealkiri", "kanal", "retsenseeritud", "url", "avaldatud", "meetod",
-                  "kus", "valim", "leid", "lisatud", "seire_kinnitatud")
+                  "kus", "valim", "leid", "lisatud", "seire_kinnitatud", "uuringu_liik")
 
 
 def _loe(p):

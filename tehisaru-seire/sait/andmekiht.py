@@ -33,8 +33,9 @@ def jata_valja(A):
     K = A.get("koondamised") or {}
     if K.get("juhtumid"):
         K["juhtumid"] = [j for j in K["juhtumid"] if not valja(j.get("ettevote"))]
-    if A.get("uudised"):
-        A["uudised"] = [r for r in A["uudised"] if not valja(r.get("ettevote"))]
+    for voti in ("uudised", "uudised_arhiiviga"):
+        if A.get(voti):
+            A[voti] = [r for r in A[voti] if not valja(r.get("ettevote"))]
     F = (A.get("koondajad") or {}).get("firmad")
     if F:
         for nimi in [n for n in F if valja(n)]:
@@ -72,17 +73,64 @@ def piirkond(r):
     return PIIRKONNAD[p]
 
 
+# Valikureegel (Kadri 22.12.2026, otsusekaart „Jah, nii nagu dokumendis“): koguja kirjutab igale uudisele välja `tase`.
+# „sait“ = uudiste loend ja kõik loendurid; „arhiiv“ = ainult uudiste lehel nupu „Koos arhiiviga“ taga; „välja“ = ei
+# näidata kunagi. Puuduv väli = „sait“ (repo fail enne esimest andmeuuendust ja read, millele koguja taset ei pannud).
+TASEMED = {"sait": "sait", "arhiiv": "arhiiv", "välja": "välja", "valja": "välja"}
+
+
+def uudise_tase(r):
+    """Uudise tase on „sait“, „arhiiv“ või „välja“. Tundmatu väärtus peatab ehituse nagu tundmatu piirkond: kirjaviga
+    ei tohi rida märkamatult lehele tuua ega sealt ära viia. Igapäevane töö (sisu_maini.sh) ehitab enne commit'i, nii et
+    vigane fail ei jõua main harusse."""
+    t = r.get("tase")
+    if t is None or (isinstance(t, str) and not t.strip()):
+        return "sait"
+    if not isinstance(t, str) or t.strip().lower() not in TASEMED:
+        raise AndmeViga(f"uudised.jsonl: tundmatu tase {t!r} ({r.get('pealkiri', '')[:40]})")
+    return TASEMED[t.strip().lower()]
+
+
+def jaga_tasemed(A):
+    """A["uudised"] jääb ainult „sait“ ridadega: nii võtavad uudiste leht, voog, menüü värskuse täpp, ameti kaardi
+    uudiste arv, riigi otsused ja tähtajad ning vana saidi nädala suured uudised ainult valitud read.
+    A["uudised_arhiiviga"] on „sait“ ja „arhiiv“ koos, faili järjekorras: seda loevad uudiste lehe nupp „Koos arhiiviga“
+    ja faktiloendid, mis ei ole uudiste valik (Eesti koondamisteated, kontrollitud kirje arvud). „Välja“ read ei jõua
+    kuhugi. `suur` kehtib ainult „sait“ real (reegel: suur uudis on alati valitud uudis)."""
+    U = A.get("uudised")
+    if U is None:
+        return
+    koos = []
+    for r in U:
+        t = uudise_tase(r)
+        if t == "välja":
+            continue
+        r["tase"] = t
+        if t == "arhiiv" and r.get("suur"):
+            r["suur"] = False
+        koos.append(r)
+    A["uudised_arhiiviga"] = koos
+    A["uudised"] = [r for r in koos if r["tase"] == "sait"]
+
+
+def faktiread(A):
+    """Uudiste read, millest loetakse fakte (koondamise ettevõte ja arv): „sait“ ja „arhiiv“, mitte kunagi „välja“.
+    Käsitsi koostatud A-l (testid) võib olla ainult võti „uudised“."""
+    koos = A.get("uudised_arhiiviga")
+    return koos if koos is not None else (A.get("uudised") or [])
+
+
 def lisa_uudiste_koondamised(A):
     """Igapäevaste uudiste Eesti koondamised, mida käsitsi kontrollitud nimekirjas veel pole, lähevad Töö vaatesse
     kandidaadina (Kadri 6.11.2026: Eesti Energia puudus, sest nimekiri uuenes ainult käsitsi). Ettevõte loetakse samaks
     nime järgi 45 päeva piires. Arvu võetakse ainult arvuväljast, mitte tekstist. Lõpus jäävad välja ühisteated, mille iga
     ettevõte on loendis ka eraldi (ilma_uhisteadeteta)."""
     K = A.get("koondamised") or {}
-    if not K or not A.get("uudised"):
+    if not K or not faktiread(A):
         return
     import datetime as _dt
     olemas = [(j["ettevote"].lower(), _dt.date.fromisoformat(j["kuupaev"])) for j in K["juhtumid"]]
-    for r in A["uudised"]:
+    for r in faktiread(A):
         if r.get("piirkond") != "EE" or r.get("teema") != "koondamine" or not r.get("ettevote"):
             continue
         if r.get("ai_roll") not in K["rollid"]:
@@ -111,11 +159,11 @@ def uuenda_koondamiste_arvud(A):
     arvamuslugu, mis nimetab esialgset arvu) midagi ei muuda. Esimene teade jääb alles väljale arv_varem, uue arvu
     allikas väljale arv_uuendus. Tehisaru roll ja juhtumi kuupäev ei muutu: need tulevad esimesest teatest."""
     K = A.get("koondamised") or {}
-    if not K.get("juhtumid") or not A.get("uudised"):
+    if not K.get("juhtumid") or not faktiread(A):
         return
     import datetime as _dt
     paev = _dt.date.fromisoformat
-    read = sorted((r for r in A["uudised"] if r.get("piirkond") == "EE" and r.get("teema") == "koondamine" and r.get("ettevote")
+    read = sorted((r for r in faktiread(A) if r.get("piirkond") == "EE" and r.get("teema") == "koondamine" and r.get("ettevote")
                    and isinstance(r.get("arv_eestis"), int) and not isinstance(r.get("arv_eestis"), bool)),
                   key=lambda r: (r["kuupaev"], r.get("lisatud") or r["kuupaev"]))
     for j in K["juhtumid"]:
@@ -259,6 +307,7 @@ def lae(juur=JUUR, sisu=SIIN / "sisu"):
                     if uu.exists() else None)
     for r in A["uudised"] or []:
         r["piirkond"] = piirkond(r)
+    jaga_tasemed(A)
     for voti, nimi in [("uudiste_vaited", "uudiste-vaited.json"), ("uudiste_olek", "uudiste-olek.json"),
                        ("hanked_leht", "hanked-leht.json"), ("publikatsioonid", "publikatsioonid.json"),
                        ("koondajad", "koondajad.json"), ("toopakkumised", "toopakkumised.json"),
@@ -273,6 +322,7 @@ def lae(juur=JUUR, sisu=SIIN / "sisu"):
     A["ryhmad"] = loe_csv(sisu / "ryhmad.csv") if (sisu / "ryhmad.csv").exists() else []
     lisa_kinnitatud_uuringud(A, sisu / "uuringud-lisa.json")
     jata_valja(A)
+    lisa_uuringu_sildid(A)
     lisa_uudiste_koondamised(A)
     uuenda_koondamiste_arvud(A)
     lisa_uudiste_vaited(A)
@@ -412,6 +462,41 @@ def lisa_kinnitatud_uuringud(A, p):
         if u.get("meetod") not in meetodid:
             raise AndmeViga(f"sisu/uuringud-lisa.json uuring {u['id']}: meetodil {u.get('meetod')!r} pole tõendi tugevust")
         A["uuringud"][u["id"]] = dict(u, lisa=True)
+
+
+# Uuringu silt (valikureegel 22.12.2026: uuringu juures on alati näha, mis liiki tõend see on). Silt tuleb andmeväljast
+# `uuringu_liik` uudise real või uuringu kirjes, mitte kanali nimest: kanali järgi arvamine oleks oletus.
+UURINGU_LIIGID = ("eelretsenseeritud", "töödokument", "ametlik aruanne", "prognoos")
+
+
+def uuringu_liik(*kirjed):
+    """Esimene kirje, millel on väli `uuringu_liik`, annab sildi; tundmatu väärtus peatab ehituse. Kui välja ei ole, tuleb
+    silt ainult kahest väljast, mis ütlevad sama asja otse: retsenseeritud=true on „eelretsenseeritud“ ja
+    meetod="prognoos" on „prognoos“. Muul juhul None: töödokumenti ja ametlikku aruannet kanali nimest ei arvata."""
+    kirjed = [k for k in kirjed if k]
+    for k in kirjed:
+        v = k.get("uuringu_liik")
+        if v is None or (isinstance(v, str) and not v.strip()):
+            continue
+        if not isinstance(v, str) or v.strip().lower() not in UURINGU_LIIGID:
+            raise AndmeViga(f"tundmatu uuringu_liik {v!r} ({k.get('id') or k.get('pealkiri', '')[:40]}); "
+                            f"lubatud on {', '.join(UURINGU_LIIGID)}")
+        return v.strip().lower()
+    for k in kirjed:
+        if k.get("retsenseeritud") is True:
+            return "eelretsenseeritud"
+        if k.get("meetod") == "prognoos":
+            return "prognoos"
+    return None
+
+
+def lisa_uuringu_sildid(A):
+    """Uudise rida, mille liik on uuring või aruanne, saab välja `uuringu_silt` oma väljast või sama lingiga uuringu
+    kirjest. Väli jääb tühjaks, kui kumbki ei ütle liiki: siis näitab rida üldist silti „uuring“ või „aruanne“."""
+    lingiga = {u["url"]: u for u in (A.get("uuringud") or {}).values() if u.get("url")}
+    for r in faktiread(A):
+        if r.get("liik") in ("uuring", "aruanne"):
+            r["uuringu_silt"] = uuringu_liik(r, lingiga.get(r.get("url")))
 
 
 def koonda_vaited(riskid, vaited):

@@ -699,9 +699,10 @@ def test_eesti_energia_koondamine_on_too_vaates(sait):
 def test_uudise_koondamine_lisandub_kandidaadina(A):
     import copy
     B = copy.deepcopy(A)
-    B["uudised"].append({"kuupaev": "2026-11-06", "piirkond": "EE", "teema": "koondamine", "ettevote": "Näidis AS",
-                         "ai_roll": "osaline", "pealkiri": "Näidis AS koondab", "url": "https://naide.ee/x", "allikas": "ERR",
-                         "pohjus": "Kulud.", "liik": "uudis"})
+    # koondamisteated loetakse „sait“ ja „arhiiv“ ridadest (valikureegel 22.12.2026, andmekiht.faktiread)
+    andmekiht.faktiread(B).append({"kuupaev": "2026-11-06", "piirkond": "EE", "teema": "koondamine", "ettevote": "Näidis AS",
+                                   "ai_roll": "osaline", "pealkiri": "Näidis AS koondab", "url": "https://naide.ee/x", "allikas": "ERR",
+                                   "pohjus": "Kulud.", "liik": "uudis"})
     n = len(B["koondamised"]["juhtumid"])
     andmekiht.lisa_uudiste_koondamised(B)
     uus = [j for j in B["koondamised"]["juhtumid"] if j["ettevote"] == "Näidis AS"]
@@ -1322,7 +1323,11 @@ def test_allikad_ja_kuupaevad_iga_tabel_eraldi(sait):
 
 def test_eksitav_silt_on_heleroosa(sait):
     # Kadri 8.11.2026 22:02: „eksitav silt võiks olla heleroosades toonides“
-    assert '<span class="u-l risk">eksitav</span>' in sait["uudised.html"]
+    # Silt kontrollitakse näidisreal: valikureegli (22.12.2026) järgi võivad kõik eksitavad väited olla arhiivis
+    import lehed_uudised
+    rida = lehed_uudised._uudis({"kuupaev": "2026-11-03", "piirkond": "maailm", "teema": "eksitav", "liik": "eksitav",
+                                 "pealkiri": "Näidisväide", "url": "https://example.org/v", "allikas": "Näidisallikas"})
+    assert '<span class="u-l risk">eksitav</span>' in rida
     css = (ehita.SIIN / "stiil.css").read_text(encoding="utf-8")
     assert ".u-l.risk { background: var(--eksitav-bg); color: var(--eksitav-ink); box-shadow: var(--eksitav-aar); }" in css
     assert "--eksitav-bg: #fce4ee; --eksitav-ink: #a3184f;" in css

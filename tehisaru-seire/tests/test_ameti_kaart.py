@@ -162,7 +162,8 @@ def test_kaardi_uudiste_arv_on_sama_mis_uudiste_lehe_filtri_real(ehitatud):
         if n is None:  # tööliigil ei ole uudiste valdkonda
             assert t not in read
             continue
-        koik = len(re.findall(rf'<li[^>]* data-ala="[^"]*\b{t}\b[^"]*"', u))
+        # valdkonna arv loeb vaikimisi loendi ridu; arhiivi read (valikureegel 22.12.2026) on rea lõpus eraldi arvuna
+        koik = len(re.findall(rf'<li[^>]* data-ala="[^"]*\b{t}\b[^"]*"(?! data-tase="arhiiv")', u))
         if not koik:
             assert n == 0 and t not in read
             continue
