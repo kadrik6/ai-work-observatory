@@ -2849,18 +2849,6 @@
 "it_toovahendid": {
 "kuulutused": [
 {
-"id": 1693866,
-"tooandja": "Sisu Tech OÜ",
-"pealkiri": "CRM Coordinator",
-"avaldatud": "2026-12-22",
-"url": "https://www.cv.ee/et/vacancy/1693866",
-"margid": [
-"fine-tuning"
-],
-"palk": null,
-"loetav": true
-},
-{
 "id": 1684828,
 "tooandja": "MONEMON AS",
 "pealkiri": "DevOps Engineer",
@@ -2991,7 +2979,9 @@
 "avaldatud": "2026-12-12",
 "url": "https://www.cv.ee/et/vacancy/1690964",
 "margid": [
-"Claude"
+"Cursor",
+"Claude",
+"ChatGPT/OpenAI"
 ],
 "palk": {
 "alates": 1700.0,
@@ -3160,8 +3150,8 @@
 },
 {
 "nimi": "fine-tuning",
-"kuulutusi": 3,
-"tooandjaid": 3
+"kuulutusi": 2,
+"tooandjaid": 2
 }
 ],
 "it_palgaga": 68,
@@ -3220,7 +3210,7 @@
 },
 {
 "nimi": "Cursor",
-"kuulutusi": 1,
+"kuulutusi": 2,
 "tooandjaid": 1
 },
 {
@@ -3230,7 +3220,7 @@
 },
 {
 "nimi": "ChatGPT/OpenAI",
-"kuulutusi": 4,
+"kuulutusi": 5,
 "tooandjaid": 1
 },
 {
@@ -3727,9 +3717,9 @@
 "Vim/Neovim": 0,
 "Eclipse": 0,
 "GitHub Copilot": 1,
-"Cursor": 1,
+"Cursor": 2,
 "Claude": 6,
-"ChatGPT/OpenAI": 4,
+"ChatGPT/OpenAI": 5,
 "Gemini": 4,
 "AI-agendid": 6
 }
@@ -6892,14 +6882,14 @@
 },
 {
 "nimi": "OpenAI Codex",
-"kuulutusi": 0,
+"kuulutusi": 1,
 "tooandjaid": 0,
 "it_tooandjaid": 0,
 "tooandjaid_kokku": 1
 },
 {
 "nimi": "Cursor",
-"kuulutusi": 1,
+"kuulutusi": 2,
 "tooandjaid": 1,
 "it_tooandjaid": 1,
 "tooandjaid_kokku": 2
