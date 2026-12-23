@@ -12,7 +12,8 @@ from komponendid import e, kp, pr
 import teema_tahvel as tt
 from too_tahvel import jaotusriba
 
-OECD = "OECD (2026)"
+OECD_URL = "https://doi.org/10.1787/c2c09a06-en"  # sama link mis registris (sait2/register.py) ja lehed_teemad.py
+OECD = f'<a href="{OECD_URL}">OECD (2026)</a>'
 ET = [("Uurimine", "etapp-uurimine"), ("Ideed", "etapp-ideed"), ("Prototüüp", "etapp-prototyyp"),
       ("Hindamine", "etapp-hindamine"), ("Otsus", "etapp-otsus")]
 MO = [("Eesmärk", "eesmark"), ("Potentsiaal", "potentsiaal"), ("Võimekus", "voimekus"), ("Mõju", "moju")]
@@ -101,17 +102,17 @@ def read(D):
              arv=f'{pr(v("uuendajad"), 0)}%', all="viimase 24 kuu jooksul",
              pilt=osariba(v("uuendajad"), 100, silt=f'{pr(v("uuendajad"), 0)}%'),
              mrk=f"Juhtidest {D.juhid}%, haldustöötajatest {D.haldus}%. Keskvalitsuses ja omavalitsustes sama.",
-             liik="mõõdetud", allikas="OECD küsitlus", kuup="12.2025–02.2026"),
+             liik="mõõdetud", allikas="OECD küsitlus", url=OECD_URL, kuup="12.2025–02.2026"),
         dict(kys="Kui paljud uuendused jõuavad laiendamiseni?", ank="teekond", ava="Vaata uuenduse teekonda", sona=tt.sona_osa(v("laiendati")),
              arv=f'{pr(v("laiendati"), 0)}%', all=f'olulisimatest uuendustest; rakendati {pr(v("rakendati"), 0)}%',
              pilt=kaks_riba([("rak.", v("rakendati"), False), ("laiend.", v("laiendati"), True)], nimed=["rakendamine", "laiendamine"]),
              mrk=f'Projektidest jõuab hindamiseni {pr(v("etapp-hindamine"), 0)}%, otsuseni {pr(v("etapp-otsus"), 0)}%.',
-             liik="mõõdetud", allikas="OECD küsitlus", kuup="12.2025–02.2026"),
+             liik="mõõdetud", allikas="OECD küsitlus", url=OECD_URL, kuup="12.2025–02.2026"),
         dict(kys="Kui paljud uuendajad kasutavad tehisaru?", ank="tehisaru", ava="Ava tehisaru uuendustes", sona=tt.sona_osa(gk["vaartus"]),
              arv=f'{gk["vaartus"]}%', all=f'keskvalitsuse uuendajatest ({gk["lugeja"]}/{gk["nimetaja"]})',
              pilt=kaks_riba([("kesk", v("genai-kesk"), True), ("KOV", v("genai-kov"), False)], 50, nimed=["keskvalitsus", "kohalik omavalitsus"]),
              mrk=f'Omavalitsustes {gl["vaartus"]}% ({gl["lugeja"]}/{gl["nimetaja"]}). Küsiti ainult uuenduse teinutelt.',
-             liik="mõõdetud", allikas="OECD küsitlus", kuup="12.2025–02.2026"),
+             liik="mõõdetud", allikas="OECD küsitlus", url=OECD_URL, kuup="12.2025–02.2026"),
         dict(kys="Kas uuenduste mõju mõõdetakse?", ank="moju", ava="Ava indeks valitsemisalade kaupa",
              # Kadri 26.11.2026 (nõrgad numbrid): nähtav arv on osakaal, mida saab lugeda (katsete osa hindamistest).
              # OECD mõjuskoor 0–1 on koondhinnang ilma loetava ühikuta; see jääb märkusesse ja plokki.
@@ -121,20 +122,20 @@ def read(D):
              mrk=(f'OECD mõjuskoor (0–1, kas uuenduste tulemusi mõõdetakse) on valitsemisalati {pr(v("indeks-moju-min"), 2)}–{pr(v("indeks-moju-max"), 2)}, '
                   f'võimekuse skoor {pr(v("indeks-voimekus-min"), 2)}–{pr(v("indeks-voimekus-max"), 2)}. Skoor on koondhinnang, mitte osakaal. '
                   "Katsete osa on teenistujate vastuste järgi."),
-             liik="mõõdetud", allikas="OECD küsitlus", kuup="12.2025–02.2026"),
+             liik="mõõdetud", allikas="OECD küsitlus", url=OECD_URL, kuup="12.2025–02.2026"),
         # Jagaja on asutused, kes valmislahendusi kasutasid (enne oli jagaja kõik vastanud asutused); aasta on vastuses näha.
         dict(kys="Kas asutustel on tehisaru kord?", ank="asutused", ava="Vaata asutusi", sona=f'{D.rk["aasta"]}. aastal {sona_kord(D.k, D.kr)}',
              arv=f"{D.k - D.kr} / {D.k}", all="tehisaru kasutanud asutusest oli oma kord",
              pilt=jaotusriba([("s", (D.k - D.kr) / D.k * 100)], f"{D.k - D.kr} asutusel {D.k}-st oli oma kord"),
              mrk=(f"Riigikontrolli küsitlusele vastas {D.n} ministeeriumi ja suuremat asutust; {D.k} kasutas välismaiseid valmislahendusi. "
                   f'Seis on aastast {D.rk["aasta"]} ja võib olla muutunud.'),
-             liik="mõõdetud", allikas="Riigikontroll", kuup=kp(D.rk["avaldatud"])),
+             liik="mõõdetud", allikas="Riigikontroll", url=D.rk["url"], kuup=kp(D.rk["avaldatud"])),
         dict(kys="Kust tuleb uuendusraha?", ank="rahastus", ava="Ava rahastus", sona=sona_raha(v("raha-el")),
              arv=f'{pr(v("raha-el"), 0)}%', all="keskvalitsuse uuendusrahast ELilt",
              pilt=osariba(v("raha-el"), 100, silt=f'{pr(v("raha-el"), 0)}% ELilt'),
              mrk=(f'Innovatsioonihangetele läheb {pr(v("hanked-innovatsioon"), 1)}% hangete eelarvest; neid on alla 1% hangete arvust. '
                   "Riigi siht on 2% aastaks 2027; kas siht käib arvu või eelarve kohta, pole kontrollitud."),
-             liik="mõõdetud", allikas="OECD aruanne", kuup="2026"),
+             liik="mõõdetud", allikas="OECD aruanne", url=OECD_URL, kuup="2026"),
     ]
 
 

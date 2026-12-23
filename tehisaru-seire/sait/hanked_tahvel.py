@@ -11,6 +11,8 @@ from komponendid import e, kp, pr
 import teema_tahvel as tt
 from too_tahvel import jaotusriba
 
+REGISTER_URL = "https://riigihanked.riik.ee/"  # sama link mis lehe allikaplokis (lehed_uudised.HANKED_URL)
+
 G = [("tehisaru ja andmed", "ai_andmed"), ("muud IT-hanked", "it_muud"), ("kõik hanked", "koik")]
 # Tahvli kolme riba täisnimed ekraanilugejale; joonisel on lühikesed sildid „need“, „IT“ ja „kõik“.
 HANKE_NIMED = ["tehisaru- ja andmehanked", "muud IT-hanked", "kõik hanked"]
@@ -83,23 +85,23 @@ def read(D):
              mrk=(f'Tehisaru {n_ai}, andmed {n_and}. Hanked leidis klassifikaator: täpsus {pr(tul["tapsus"] * 100, 0)}%, saagis {pr(tul["saagis"] * 100, 0)}% '
                   f'(<a href="#tapsus">test</a>; esialgne, mõõdetud tehisaru tehtud märgendite vastu), seega osa leitud hankeid ei ole tehisaru- ega andmehanked ja osa jääb leidmata. '
                   "Aastaid ei võrrelda enne klassifikaatori uuendust."),
-             liik="arvutatud", allikas="Riigihangete register", kuup=kp(D.seis)),
+             liik="arvutatud", allikas="Riigihangete register", url=REGISTER_URL, kuup=kp(D.seis)),
         dict(kys="Kas hinnatakse ka kvaliteeti?", ank="kuidas", ava="Vaata, kuidas hangitakse", sona=tt.sona_osa(kv["ai_andmed"]) + " hangetest",
              arv=f'{pr(kv["ai_andmed"], 0)}%', all=f"hangetest {D.p0}–{D.p1}",
              pilt=kaks_riba([("need", kv["ai_andmed"], True), ("IT", kv["it_muud"], False), ("kõik", kv["koik"], False)], h=44, nimed=HANKE_NIMED),
              mrk=f'Teistes IT-hangetes {pr(kv["it_muud"], 0)}%, kõigis hangetes {pr(kv["koik"], 0)}%. Ülejäänutes oli ainus kriteerium hind.',
-             liik="mõõdetud", allikas="Riigihangete register", kuup=f"{D.p0}–{D.p1}"),
+             liik="mõõdetud", allikas="Riigihangete register", url=REGISTER_URL, kuup=f"{D.p0}–{D.p1}"),
         dict(kys="Kui sageli tuleb ainult üks pakkumus?", ank="kuidas", ava="Vaata, kuidas hangitakse", sona=tt.sona_osa(uk["ai_andmed"]) + " hangetest",
              arv=f'{pr(uk["ai_andmed"], 0)}%', all=f'{V["ai_andmed"]["pakkumusi_teada"]} hankest, mille pakkumuste arv on teada',
              pilt=kaks_riba([("need", uk["ai_andmed"], True), ("IT", uk["it_muud"], False), ("kõik", uk["koik"], False)], h=44, nimed=HANKE_NIMED),
              mrk=f'Teistes IT-hangetes {pr(uk["it_muud"], 0)}%, kõigis {pr(uk["koik"], 0)}%. Pakkumuste arv on teada '
                  f'{V["ai_andmed"]["pakkumusi_teada"]} hankel {V["ai_andmed"]["hankeid"]}-st.',
-             liik="mõõdetud", allikas="Riigihangete register", kuup=f"{D.p0}–{D.p1}"),
+             liik="mõõdetud", allikas="Riigihangete register", url=REGISTER_URL, kuup=f"{D.p0}–{D.p1}"),
         dict(kys="Kes hangib?", ank="hankijad", ava="Ava hankijad", sona=sona_hankijad(K["nende_osakaal"]),
              arv=f'{pr(K["nende_osakaal"], 0)}%', all=f'hangetest teeb {K["top10_protsenti_hankijaid"]} hankijat {K["hankijaid"]}-st',
              pilt=jaotusriba([("s", K["nende_osakaal"])], f'{K["top10_protsenti_hankijaid"]} hankijat teeb {pr(K["nende_osakaal"], 0)}%'),
              mrk=f'{K["uks_hange_hankijaid"]} hankijat tegi ühe hanke. Suurimad on riigi IT-majad, mis hangivad ka teistele asutustele.',
-             liik="arvutatud", allikas="Riigihangete register", kuup=f"{D.a0}–{D.a1}"),
+             liik="arvutatud", allikas="Riigihangete register", url=REGISTER_URL, kuup=f"{D.a0}–{D.a1}"),
         # Kadri 26.11.2026 (nõrgad numbrid): rida ei vasta enam „Veel mitte“ ega joonista sihti. Riigi siht on 2%, aga
         # allikad mõõdavad eri asja (hankija märge, hangete arv, eelarve) ja sihi ühik on kontrollimata.
         dict(kys="Kui palju on innovatsioonihankeid?", ank="innovatsioon", ava="Ava innovatsioonihanked",
@@ -109,7 +111,7 @@ def read(D):
              mrk=(f"Teised allikad annavad teise arvu: OECD aruande järgi alla 1% hangete arvust{oecd}. "
                   "Riigi siht on 2% aastaks 2027; kas siht käib märke, arvu või eelarve kohta, pole kontrollitud, seepärast sihiga ei võrrelda. "
                   "Märge on hankija enda linnuke; sisu keegi ei kontrolli."),
-             liik="mõõdetud", allikas="eForms", kuup=f'{D.inn["aasta"]}, osaline'),
+             liik="mõõdetud", allikas="Riigihangete register, eForms-teated", url=REGISTER_URL, kuup=f'{D.inn["aasta"]}, osaline'),
         # Rida „Kui täpne on hangete leidmine?“ on tahvlilt maas: see on meetodi info, mitte hangete seis. Täpsus on esimese
         # rea märkuses ja plokis #tapsus.
     ]
@@ -200,5 +202,6 @@ def sec_naited(D):
     <div><p class="gt">Miks osa on teadmata?</p>
       <p class="allikas">Pakkumuste arv puudub {D.p1}. aasta hangetel, sest registri avaandmetes seda veel pole, ja osal vanematel hangetel. Hindamiskriteeriumid ja tulemus on teadmata, kui hange on veel pooleli või andmed on puudu. Kui pakkumuste arv lisandub, võib heade näidete hulk kasvada.</p></div>
   </div>
+  <p class="allikas">Allikas: <a href="{REGISTER_URL}">Riigihangete register</a> ja TED, seisuga {kp(D.seis)}. Hanked leidis klassifikaator.</p>
   <p class="hk-link"><a href="hanked-naited.html">Vaata kõiki {D.hea} head näidet ja otsi sarnast hanget →</a></p>
 </section>"""

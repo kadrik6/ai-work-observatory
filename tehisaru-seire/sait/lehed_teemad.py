@@ -1057,7 +1057,9 @@ def avalik_sektor(A, vaade, vaated=None):
   {allikarida([("OECD (2026)", OECD_URL, "7. peatükk")])}
 </section>"""
 
-    lead = "Kõik numbrid: OECD avalik aruanne (2026), küsitlus 2025–2026 ja Riigikontrolli asutuste küsitlus (2025)."
+    rk_viide = A["leiud"].get("rk-ai-kord")
+    rk_link = f'<a href="{e(rk_viide["url"])}">Riigikontrolli asutuste küsitlus (2025)</a>' if rk_viide else "Riigikontrolli asutuste küsitlus (2025)"
+    lead = (f'Kõik numbrid: <a href="{OECD_URL}">OECD avalik aruanne (2026)</a>, küsitlus 2025–2026, ja {rk_link}.')
     # Numbriplaadid uuendus, laiendus ja genai läksid 17.11.2026 ära: leht algab tahvliga (Kadri valis näidistest „A ja C koos“)
     # Hanked on oma menüükoht; lehtede vahel on rida „Seotud“ (Kadri 6.11.2026 22:27, ettepanek 8)
     # Teemamall A (Kadri 8.11.2026): andmed sakkides, siis uuringud, väited, reeglid, allikad

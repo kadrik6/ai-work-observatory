@@ -673,7 +673,8 @@ def hanked(A, vaade, vaated=None):
     # KPI-plaadid hk-* läksid 19.11.2026 ära: leht algab tahvliga (Kadri valis näidistest „A ja C koos“)
     lead = ("Tehisaru = "
             "pealkirjas või kirjelduses on tehisaru märksõna; andmed = andmeladu, -haldus, -analüüs jms. "
-            "Tehisaru-uuringute ja mõjuanalüüside hankeid eraldi veel ei loendata.")
+            "Tehisaru-uuringute ja mõjuanalüüside hankeid eraldi veel ei loendata. "
+            f'Allikas: {a(HANKED_URL, "Riigihangete register")} ja TED.')
 
     # 1. Ainult viimane aasta (sisuloogika 6.11.2026, Kadri otsus 5): aastate võrdlust ei näidata, kuni vähemalt
     # 100 hanget on inimese pimesi märgistatud (lõplik viitevalim 8.11.2026).

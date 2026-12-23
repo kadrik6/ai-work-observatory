@@ -3,8 +3,9 @@
 Iga küsimuse leht on sama malliga (andmesaidi ülesehitus, 11.12.2026):
   1. vastus (h1 numbriga, kuni 80 märki), kuni kaks lauset, üks allikarida;
   2. „Viimase 30 päeva jooksul“: uued uudised ja otsused sellel teemal ning see, kas statistika neid juba katab;
-  3. 3–4 alamküsimust: küsimus, vastuse lause, üks joonis või number, „Mida see ei näita“, üksikasjad klõpsu taga;
-  4. „Vaidlus“: kui asjatundjad vaidlevad, on vaidlus küsimus ja vastus tuleb Eesti andmetest (arvamus ei ole fakt).
+  3. 3–4 alamküsimust: küsimus, vastuse lause, üks joonis või number, „Mida see ei näita“, üksikasjad klõpsu taga.
+Plokk „Vaidlus“ (podcastikülaliste arvamused) on maas alates 23.12.2026 (Kadri otsus): allikat ei saanud avada ja
+projekti juhise järgi jääb kontrollimata väide välja.
 Suur number on ainult oma kodulehel (register.Nr.kodu). Mujal on lause ja link.
 """
 import datetime
@@ -22,7 +23,7 @@ import kasvavad  # noqa: E402
 import kaart  # noqa: E402
 from andmekiht import AndmeViga, faktiread  # noqa: E402
 from komponendid import e, kp, kuus, pr  # noqa: E402
-from register import LIIGID, REPO, TT2109_URL, _csv, arv, mtekst, oskuste_kaart, tuhat, wef  # noqa: E402
+from register import CV_URL, LIIGID, REPO, TT2109_URL, _csv, arv, mtekst, oskuste_kaart, tuhat, wef  # noqa: E402
 import lae_logod  # noqa: E402
 import json as _json  # noqa: E402
 from mall import renderda  # noqa: E402
@@ -118,12 +119,6 @@ def jaotis(id_, kysimus, vastus, sisu, ei_naita="", lisa="", lisa_pealkiri="Üks
     det = f"<details><summary>{e(lisa_pealkiri)}</summary>{lisa}</details>" if lisa else ""
     return (f'<section class="jaotis" id="{e(id_)}" aria-labelledby="h-{e(id_)}">'
             f'<h2 id="h-{e(id_)}"><span class="q">{e(kysimus)}</span>{vastus}</h2>{sisu}{ei}{det}</section>')
-
-
-def vaidlus(kusimus, kes, vastus):
-    """Asjatundjad vaidlevad: vaidlus on küsimus, vastus on Eesti number. Arvamuse sisu on lehel „Kuula ja vaata“."""
-    return (f'<div class="vaidlus"><p><span class="m">Vaidlus</span><b>{e(kusimus)}</b> {kes} '
-            f'<a href="{KUULA_URL}">Saated rühmas „Kuula ja vaata“</a></p><p>{vastus}</p></div>')
 
 
 def figuur(pealkiri, alam, joonis, allikad):
@@ -706,10 +701,7 @@ def too(A, N, tana):
     out.append(jaotis("it", "Kas programmeerijaid jääb vähemaks?",
                       f'IKT tippspetsialiste oli {it.periood}. aastal <b>{it.tekst}</b>, 2022. aastal {tuhat(dict(it.lisa["rida"])[2022])}. Muutus jääb valimivea piiri sisse.',
                       f'<div class="kaks">{figuur("IKT tippspetsialistid Eestis", "Hõivatud, 2022–" + it.periood, J.joon(ir, "IKT tippspetsialistide arv 2022–2025", y_silt=arv), [(it.allikas, it.url, "")])}'
-                      f'<div>{nr_kast(it)}</div></div>'
-                      + vaidlus("Kas programmeerijaid tuleb juurde või jääb vähemaks?",
-                                "Lex Fridmani saadetes 2025–2026 ütlesid Jensen Huang, Sundar Pichai ja DHH (2026), et juurde; Nathan Lambert ja Daniel Kokotajlo, et ei kasva. DHH muutis 13 kuuga meelt.",
-                                f"Eesti andmed: {it.tekst} IKT tippspetsialisti {it.periood}. aastal; 2022. aastaga võrreldes {it.vordlus.split('muutus ')[-1]}. Suunda veel ei ole."),
+                      f'<div>{nr_kast(it)}</div></div>',
                       ei_naita=("Noorte ja algajate eraldi arvu: tööjõu-uuringu valim on selle ametirühma vanuserühmade jaoks väike. "
                                 "OSKA avaldas 10.12.2026 IKT-hõive ülevaate, kus on ka alla 25-aastased "
                                 '(<a href="https://oska.kutsekoda.ee/ikt-spetsialistide-hoive-valjaspool-ikt-sektorit-veidi-kasvab/">OSKA</a>); '
@@ -818,10 +810,7 @@ def kasutus(A, N, tana):
 
     out.append(jaotis("it", "Mis muutub arendajate töös?",
                       f'IKT-spetsialistidest kasutas tehisaru tööl <b>{ikt.tekst}</b>. GitHubis alustas agent septembris üle {gh.tekst} koodimuudatustest.',
-                      f'<div class="kaks"><div>{nr_kast(ikt, True)}</div><div>{nr_kast(gh)}</div></div>'
-                      + vaidlus("Kui palju koodi tehisaru kirjutab ja kas töö läheb kiiremaks?",
-                                "Sundar Pichai (Lex Fridman #471) eristab kahte asja: tehisaru kirjutatud koodi osa (Google’is umbes 30%) ja inseneritöö kiirenemist (umbes 10%).",
-                                "Need on eri mõõdikud ja ettevõtte enda hinnangud. Seire näitab ainult GitHubi platvormi mõõtmist ja Eurostati küsitlust."),
+                      f'<div class="kaks"><div>{nr_kast(ikt, True)}</div><div>{nr_kast(gh)}</div></div>',
                       ei_naita="Eesti arendajate eraldi numbrit. Eurostat avaldab IKT-spetsialistide kasutuse riigi kaupa; GitHubi number on kogu maailma kohta."))
     return "".join(out), h1
 
@@ -925,13 +914,13 @@ def it_oppida(A, N, O):
     aknad = kasvavad.portaalide_aknad()
     read = [f'<li><b>Töökohad.</b> {viide(it, f"IKT tippspetsialiste oli {it.periood}. aastal {it.tekst}")}; '
             f'2022. aastaga võrreldes {mtekst(mu, 1)}' + (", mis jääb valimivea piiri sisse" if not selge else "") + '.'
-            f'<small>{e(it.allikas)}: ametirühm 25 (arendajad, analüütikud, administraatorid)</small></li>',
+            f'<small><a href="{e(it.url)}">{e(it.allikas)}</a>: ametirühm 25 (arendajad, analüütikud, administraatorid)</small></li>',
             f'<li><b>Tehisaru.</b> {viide(kas, f"IKT-spetsialistidest kasutas seda tööl {kas.tekst}")}, '
-            f'teistest hõivatutest {pr(kas.lisa["muu"], 0)}%.<small>{e(kas.allikas)}, {e(kas.periood)}</small></li>',
+            f'teistest hõivatutest {pr(kas.lisa["muu"], 0)}%.<small><a href="{e(kas.url)}">{e(kas.allikas)}</a>, {e(kas.periood)}</small></li>',
             '<li><b>Oskused.</b> Kitsaskohaks saavad koodi ülevaatus ja testimine: '
             '<a href="#arendajale">„Mis muutub arendaja oskustes?“</a><small>Uuringud ja IT-kuulutuste loendus samal lehel</small></li>']
     if kv:
-        read.append(f'<li><b>Kuulutused.</b> {kv["k"]}<small>Signaal, mitte statistika: kuulutus ei ole töökoht'
+        read.append(f'<li><b>Kuulutused.</b> {kv["k"]}<small><a href="{CV_URL}">CV.ee</a>, seire loendus. Signaal, mitte statistika: kuulutus ei ole töökoht'
                     + (f' ja seire on portaale lugenud alates {kp(aknad[1][0])}' if aknad else '') + '</small></li>')
     read.append(oska_ikt(faktiread(A)))
 
@@ -1099,11 +1088,7 @@ def suund(A, N, tana):
 
     out.append(jaotis("oskus", "Kas oskuse puudus takistab?",
                       f'Hõivatutest jättis tehisaru kasutamata oskuse puudumise tõttu <b>{puud.tekst}</b>, vajaduse puudumise tõttu {puud.vordlus.split()[-1]}.',
-                      f'<div class="kaks"><div>{nr_kast(puud, True)}</div><div>'
-                      + vaidlus("Kas tehisaru tuleb õppida nagu tööriista?",
-                                "Lex Fridmani külalistest seitse (Steinberger, Huang, DHH, Hassabis, Sweeney, Tao, Andreessen) soovitab õppida tööriistu ise kasutama ja harjutada.",
-                                f"Eesti andmed: oskuse puudust nimetas {puud.tekst} hõivatutest; sagedasem põhjus oli, et vajadust ei olnud.")
-                      + "</div></div>",
+                      nr_kast(puud, True),
                       ei_naita="Seda, kas kasutajad oskavad tehisaru hästi kasutada. Põhjust küsitakse ainult mittekasutajatelt."))
     out.append(ametid)
     return "".join(out), h1

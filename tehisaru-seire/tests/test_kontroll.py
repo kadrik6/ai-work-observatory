@@ -70,6 +70,7 @@ def test_lehe_vaited_loeb_ainult_vaikimisi_nahtavat():
     for peidus in ("5555", "6666", "Lugu 7", "Sisemine 8", "99"):  # suletud plokk, hidden, oma rida, alamjaotis, registri kast
         assert peidus not in j["vaide_tekst"], peidus
     assert j["lingid"] == ["https://amet.example/teine"]  # peidetud ploki allikas ja saidi enda link ei loe
+    assert j["lingid_klopsuga"] == ["https://peidus.example/"]  # 23.12.2026: klõpsu taga olev allikas on eraldi väljal
     assert V["jaotis:naide.html#allikata"]["lingid"] == [] and V["jaotis:naide.html#allikata"]["arve"] == 1
     assert V["jaotis:naide.html#pea"]["lingid"] == ["https://amet.example/tabel"]
 
