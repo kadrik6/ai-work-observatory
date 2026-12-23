@@ -178,7 +178,7 @@ def _jaotise_lingid(j, stop):
     """Jaotise välislingid kahes osas: (vaikimisi nähtavad, klõpsu taga). Nähtavad on allikarida, lause sees olev link ja
     numbrikast; klõpsu taga on suletud <details> sees olev allikas. 23.12.2026: enne loeti ainult <p class="allikas">
     linke ja jaotis, mille allikas oli numbrikastis või rea taga, paistis kontrollijale lingita. Eraldi read (<li> oma
-    lingiga) ja teised jaotised on omaette väited ja siia ei kuulu. Räsi sõltub ainult nähtavatest linkidest."""
+    lingiga) ja teised jaotised on omaette väited ja siia ei kuulu. Jaotise räsi sõltub mõlemast osast (vt lehe_vaited)."""
     nahtavad, klopsuga = [], []
 
     def kai(n, kinni):
@@ -234,9 +234,13 @@ def lehe_vaited(html, leht, uudiste_lingid=()):
         allikaread = _nahtavad(j, lambda n: n.tag == "p" and "allikas" in n.klassid(), stop)
         lingid, klopsuga = _jaotise_lingid(j, stop)
         ankur = j.a.get("id") or ("pea" if j is not main else "muu")
-        out.append(vaide(f"jaotis:{leht}#{ankur}", "jaotis", f"{leht}#{ankur}", tekst, lingid,
-                         arve=len(ARV.findall(tekst)), lingid_klopsuga=klopsuga,
-                         allikarida=puhas(" | ".join(_tekst(a) for a in allikaread))))
+        v = vaide(f"jaotis:{leht}#{ankur}", "jaotis", f"{leht}#{ankur}", tekst, lingid,
+                  arve=len(ARV.findall(tekst)), lingid_klopsuga=klopsuga,
+                  allikarida=puhas(" | ".join(_tekst(a) for a in allikaread)))
+        # Räsi sõltub ka klõpsu taga olevatest linkidest: kui jaotis saab allika rea taha, peab kontrollija selle uuesti
+        # avama (23.12.2026: tahvlite read said lingid, aga räsi jäi samaks ja vana märge PARANDA jäi kehtima).
+        v["rasi"] = rasi(v["vaide_tekst"], v["lingid"] + klopsuga)
+        out.append(v)
     return out
 
 

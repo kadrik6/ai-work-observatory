@@ -149,7 +149,8 @@ def eresidendid(X):
     vastus = (f"Seis {kp(X['seis'])}, kogu programmi aja kohta. Kõige rohkem ettevõtteid on inimestel, kelle kodakondsus on {kolm}; "
               f"suurim tegevusala on {ala}.")
     d = er.plokk_d(X).replace(f': kokku {_arvt(X["kokku"])} ettevõtet.', ".", 1)
-    return paneel("l-eres", 6, pealk, "kodakondsus ja tegevusala", d, vastus=vastus)
+    return paneel("l-eres", 6, pealk, "kodakondsus ja tegevusala", d, vastus=vastus,
+                  allikas=f'Allikas: {a(er.lae()["url"], "e-residentsuse programmi andmelaud")}, seis {kp(X["seis"])}.')
 
 
 def signaalid():

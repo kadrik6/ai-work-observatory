@@ -182,6 +182,13 @@ def oskuste_kaart():
                     raise AndmeViga(f"Oskuste kaart: tundmatu allikas {a} ({o['nimi']})")
             if not o["allikad"]:
                 raise AndmeViga(f"Oskuste kaart: oskusel {o['nimi']} pole allikat")
+    # Projekti juhis, reegel 1: igal väitel on algallika link. Lingita allikas või uuring ei lähe lehele.
+    for voti, (nimi, url) in K["allikad"].items():
+        if not url.startswith("https://"):
+            raise AndmeViga(f"Oskuste kaart: allikal {voti} ({nimi}) pole linki")
+    for u in K["uuringud_arendajad"]:
+        if not u.get("url", "").startswith("https://"):
+            raise AndmeViga(f"Oskuste kaart: uuringul {u['kes']} pole linki")
     return K
 
 

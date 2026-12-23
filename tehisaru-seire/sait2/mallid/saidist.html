@@ -14,7 +14,7 @@
 {{ jaotis("mida", "Mida sait teeb?", "Vastab <b>viiele küsimusele</b> selle kohta, kuidas tehisaru Eestis tööd muudab.", sisu) | safe -}}
 
 {%- set sisu -%}
-<p>Suured numbrid liigi järgi: {{ liigid }}. Allikad: {{ asutused | join(", ") }}.</p>
+<p>Suured numbrid liigi järgi: {{ liigid }}. Allikad: {{ asutused | join(", ") }}. Loend on avalik: <a href="{{ repo }}blob/main/tehisaru-seire/sait2/register.py">numbrite register</a>.</p>
 <p>Eri liiki numbreid samale teljele ei panda ega liideta. Iga numbri allikas ja kuupäev on lehel <a href="numbrid.html">„Numbrid ja allikad“</a>.</p>
 {%- endset -%}
 {{ jaotis("andmed", "Kust andmed tulevad?",
