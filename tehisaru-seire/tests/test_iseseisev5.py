@@ -77,7 +77,12 @@ def test_uue_arvu_juures_on_uue_teate_link():
 
 def test_tootuse_maara_kuu_on_lauses_kui_see_erineb():
     from types import SimpleNamespace as S
-    reg = S(periood="november 2026")
-    assert lehed2.tootuse_lause(reg, S(periood="oktoober 2026", tekst="8,2%")) == "Töötuse määr oli oktoobris 8,2%."
-    assert lehed2.tootuse_lause(reg, S(periood="november 2026", tekst="8,2%")) == "Töötuse määr oli 8,2%."
-    assert "2026. aasta detsembris" in lehed2.tootuse_lause(S(periood="jaanuar 2027"), S(periood="detsember 2026", tekst="8,0%"))
+    kuud = [(f"k{i}", n) for i, n in enumerate([43273] + [40000] * 11 + [37893])]
+    reg = lambda p: S(periood=p, tekst="37 893", lisa={"rida": kuud})  # noqa: E731
+    une = lambda p, eel: S(periood=p, tekst="8,2%", vaartus=8.2, lisa={"eel": eel})  # noqa: E731
+    v = lehed2.tootuse_vastus(reg("november 2026"), une("oktoober 2026", 6.8))
+    # register langes ja määr tõusis: vastus ütleb seda otse ja mõlemal arvul on aasta varasem väärtus
+    assert v.startswith("Kaks allikat näitavad <b>eri suunda</b>.") and "töötuse määr oktoobris <b>8,2%</b>, aasta varem 6,8%" in v
+    assert "aasta varem 43 273" in v.replace("\u00a0", " ").replace("\u202f", " ")
+    assert "eri suunda" not in lehed2.tootuse_vastus(reg("november 2026"), une("oktoober 2026", 9.0))
+    assert "2026. aasta detsembris" in lehed2.tootuse_vastus(reg("jaanuar 2027"), une("detsember 2026", 6.8))

@@ -114,8 +114,10 @@ def kuulutused_valdkonniti(O=None, read=None):
     arv, paevad, uus, vanad = aknad
     paevi = (datetime.date.fromisoformat(uus[-1]) - datetime.date.fromisoformat(vanad[-1])).days
     pikk = (datetime.date.fromisoformat(paevad[-1]) - datetime.date.fromisoformat(paevad[0])).days >= PROTSENT_PAEVI
-    varem = "Neli nädalat varem" if paevi == kasvavad.VAHE_PAEVI else f"{paevi} päeva varem"
-    siis = "siis"
+    vahe = "Nelja nädalaga" if paevi == kasvavad.VAHE_PAEVI else f"{paevi} päevaga"
+    # _suund ütleb, kui palju kuulutusi oli VAREM; lugeja küsib, kuhu see on liikunud (saidi ülevaatus 24.12.2026:
+    # „Neli nädalat varem oli neid rohkem. CV Keskuses oli neid siis vähem.“ sai aru alles teisel lugemisel).
+    muutus = {"rohkem": "on neid jäänud vähemaks", "vähem": "on neid lisandunud", "umbes sama palju": "on nende arv jäänud umbes samaks"}
 
     def kesk(p, v, dd):
         x = arv.get((p, v), {})
@@ -139,13 +141,13 @@ def kuulutused_valdkonniti(O=None, read=None):
         if s is None:
             t += "Kuulutusi on nii vähe, et muutuse suunda ei saa öelda."
         else:
-            t += f"{varem} oli neid {s}" + (f" (muutus {_pm(k0, k1)})" if pikk and s != "umbes sama palju" else "") + "."
+            t += f"{vahe} {muutus[s]}" + (f" (muutus {_pm(k0, k1)})" if pikk and s != "umbes sama palju" else "") + "."
             if v in teine:
                 s2 = _suund(kesk(TEINE_PORTAAL, teine[v], vanad), kesk(TEINE_PORTAAL, teine[v], uus))
                 if s2:
-                    t += f" CV Keskuse samas valdkonnas oli neid {siis} {s2}."
+                    t += f" CV Keskuse samas valdkonnas {muutus[s2]}."
             if kokku:
-                t += f" Kõigis CV.ee valdkondades kokku oli kuulutusi {siis} {kokku}."
+                t += f" Kõigis CV.ee valdkondades kokku {muutus[kokku]}."
         if v in ai:
             a, b = ai[v]
             tt = (f"Selle valdkonna {b} loetava tekstiga kuulutusest " +

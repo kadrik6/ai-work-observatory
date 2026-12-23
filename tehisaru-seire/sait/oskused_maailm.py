@@ -423,7 +423,8 @@ def _jarsk(I):
     if r["osakaal"] < 2 * r["aasta_varem"]:
         return ""
     kord = r["osakaal"] / r["aasta_varem"]
-    return (f'<li><b>Kõige järsem tõus: {e(RIIK[r["riik"]])}.</b> Osa on aastaga umbes {round(kord)} korda suurem. '
+    korda = pr(kord, 1).removesuffix(",0")
+    return (f'<li><b>Kõige järsem tõus: {e(RIIK[r["riik"]])}.</b> Osa on aastaga umbes {korda} korda suurem. '
             "Seire põhjust ei kontrollinud.</li>")
 
 

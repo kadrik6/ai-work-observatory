@@ -307,6 +307,8 @@ if __name__ == "__main__":
         del argid[i:i + 2]
     valjund = Path(argid[0]) if argid else SIIN.parent / "valjund" / "sait2"
     A = andmekiht.lae(varav=False)
-    for v in inventuur(A, register.koosta(A), valjund):
+    # Numbrid on sellised, nagu lugeja neid näeb (väravaga). Kuni 24.12.2026 arvutati need väravata ja kontrollija sai
+    # koondamisteadete arvuks 19, kuigi lehel oli 16.
+    for v in inventuur(A, register.koosta(andmekiht.lae()), valjund):
         if v["rasi"] not in margitud:
             print(json.dumps(v, ensure_ascii=False))

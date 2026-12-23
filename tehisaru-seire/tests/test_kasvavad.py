@@ -419,4 +419,4 @@ def test_prototuubi_lahtistes_otstes_ei_ole_enam_kahte_it_loendust():
     # Ühtlustatud 13.12.2026: prototüübi leht „Numbrid ja allikad“ ei tohi seda enam lahtiseks otsaks nimetada.
     sys.path.insert(0, str(JUUR / "sait2"))
     import lehed2
-    assert not any("IT-kuulutuste kohta eri arvu" in a for a, _ in lehed2.LAHTISED)
+    assert not hasattr(lehed2, "LAHTISED")  # 24.12.2026: arendaja märkmete loend on saidilt väljas

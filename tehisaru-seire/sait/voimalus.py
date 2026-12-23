@@ -143,8 +143,8 @@ def samas_h1(A):
         it_k, it_n = AV["it"]
         # Kadri 9.12.2026 (pealkirjade läbivaatus): pealkirja all kaks lauset ja allikas; katsete kiirus on omas jaotises
         return (f"{kv.ai_valdkonniti_lause(AV, paks=True)} ¦ "
-                f"Arvesse läksid kuulutused, mille teksti saab lugeda: IT-s {it_k} kuulutust {it_n}-st. "
-                f"IT arvus võivad olla ka tehisaru- ja andmeametite kuulutused, nii et teiste IT-ametite osa võib olla väiksem. ¶ "
+                f"Arvesse läksid kuulutused, mille teksti saab lugeda: IT-s {it_k} kuulutust {it_n}-st, nende seas ka tehisaru- ja andmeametid. "
+                f"{kv.vaiksemad_valdkonnad(O, AV, luhike=True)} ¶ "
                 f'[CV.ee avalik otsing](https://www.cv.ee/et/search), {kp(O["kuupaev"])}')
     if O is not None:
         # 20.12.2026: loetavaid IT-kuulutusi oli 99 (piir kv.SUUR_VALDKOND); pealkiri ütleb kõigi kuulutuste arvu ja

@@ -141,7 +141,7 @@ def test_pealkirjade_numbrid_tulevad_andmetest(A, sait):
     else:  # Kadri 2.12.2026 11:44: osakaal valdkonna kaupa, mitte järjestus seire nimestikus
         assert h1(sait[SAMAS]) == kasvavad.ai_valdkonniti_lause(AV)
         it_k, it_n = AV["it"]
-        assert f"IT-s {it_k} kuulutust {it_n}-st" in juht(sait[SAMAS]) and "tehisaru- ja andmeametite kuulutused" in juht(sait[SAMAS])
+        assert f"IT-s {it_k} kuulutust {it_n}-st" in juht(sait[SAMAS]) and "tehisaru- ja andmeametid" in juht(sait[SAMAS])
     # 30.11.2026: suuna „Teine amet“ pealkiri ütleb, mis ametirühm kasvas; vabad ametikohad on juhtlõigus
     import kasvavad
     AR = kasvavad.ametiryhmad()

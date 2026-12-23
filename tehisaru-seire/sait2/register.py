@@ -269,7 +269,7 @@ def koosta(A, tana=None):
     mu_kogu = muutus_pr(kogu[a0] - g[a0]["avatud"], kogu[a1] - aeg[a1]["avatud"])
     lisa(Nr("hoive-avatud", "too.html", "hoive", "Hõivatud tehisarule avatud ametites (ILO aste 1–4)",
             tuhat(aeg[a1]["avatud"]), str(a1), f"{a0}: {tuhat(g[a0]['avatud'])}; muutus {mtekst(av, 1)}, teistes ametites {mtekst(mu, 1)}",
-            "statistika", "Eurostat, lfsa_egai2d, ja ILO avatuse hinnang", EUROSTAT.format("lfsa_egai2d"),
+            "hinnang", "Eurostat, lfsa_egai2d, ja ILO avatuse hinnang", EUROSTAT.format("lfsa_egai2d"),
             "2026-10-30", "kord aastas", aeg[a1]["avatud"],
             "Avatus on ILO hinnang ametile, mitte mõõdetud muutus. Tööjõu-uuringus jääb mõne protsendi suurune muutus valimivea piiresse. "
             "Arv on ligikaudne: Eurostat avaldab hõive ametirühmade (ISCO kahekohaline kood) kaupa ja rühma hõive on jagatud astmete vahel "
@@ -298,8 +298,9 @@ def koosta(A, tana=None):
             dict(rida=[(k, n) for k, n, _ in reg])))
 
     une = sorted((r["kuu"], float(r["protsent"]), r["uuendatud"]) for r in _csv("eurostat-tootus-kuud.csv") if r["geo"] == "EE")
+    une_eel = next(v for k, v, _ in une if k == f"{int(une[-1][0][:4]) - 1}{une[-1][0][4:]}")
     lisa(Nr("tootuse-maar", "too.html", "tootus", "Töötuse määr (sesoonselt kohandatud)", f"{pr(une[-1][1])}%", kp(une[-1][0]),
-            "", "statistika", "Eurostat, une_rt_m", EUROSTAT.format("une_rt_m"), une[-1][2], "iga kuu", une[-1][1]))
+            f"aasta varem {pr(une_eel)}%", "statistika", "Eurostat, une_rt_m", EUROSTAT.format("une_rt_m"), une[-1][2], "iga kuu", une[-1][1], "", dict(eel=une_eel)))
 
     vab = [r for r in _csv("vabad-ametikohad.csv") if r["tabel"] == "PAV011" and r["nimi"].startswith("Kokku")
            and r["naitaja"] == "Vabade ametikohtade arv"]
@@ -329,7 +330,7 @@ def koosta(A, tana=None):
             "Loendis on käsitsi kontrollitud juhtumid ja uudiste read, kus on Eesti ettevõtte nimi ja teema „koondamine“ "
             "(ka arhiivist). Sama ettevõtte teated 45 päeva sees on üks juhtum. Mitme ettevõtte ühisteade jääb välja, kui igal "
             "neist on loendis oma teade, ja üks käsitsi kontrollitud juhtum on välja jäetud, sest see ei puuduta tööturu muutust. "
-            "Loendus ei ole täielik. Statistikasse jõuavad need koondamised 2027. aastal.", dict(juhtumid=J),
+            f"Loendus ei ole täielik. Statistikaamet avaldab {tana.year}. aasta arvud ametite hõive kohta {tana.year + 1}. aastal.", dict(juhtumid=J),
             ("käsitsi kontrollitud juhtumid", REPO + "tooelu-seire/koondamised_ee.json")))
 
     W = wef()
@@ -356,7 +357,7 @@ def koosta(A, tana=None):
     ict = _ryhm(A, "isoc_ai_iaiu", "I_IUAIWP", "ISCO_ICT")
     muu = _ryhm(A, "isoc_ai_iaiu", "I_IUAIWP", "ISCO_ICTX")
     e1 = max(ict)
-    lisa(Nr("ikt-tool", "kasutus.html", "it", "Kasutas tööl tehisaru: IKT-spetsialistid ja teised hõivatud",
+    lisa(Nr("ikt-tool", "kasutus.html", "it", "IKT-spetsialistid, kes kasutasid tööl tehisaru",
             f"{pr(ict[e1], 0)}%", str(e1), f"teised hõivatud {pr(muu[e1], 0)}%", "statistika", "Eurostat, isoc_ai_iaiu",
             EUROSTAT.format("isoc_ai_iaiu"), _uuendatud(A, "isoc_ai_iaiu"), "kord aastas", ict[e1],
             f"Ametirühmade kaupa avaldab selle Eurostat (uusim aasta {e1}); Statistikaamet seda jaotust ei avalda.",
@@ -435,7 +436,7 @@ def koosta(A, tana=None):
             str(len(kasv)), f"{R['alus']}–{R['uusim']}", f"kahanes selgelt {len(kv['langus'])}",
             "statistika", "Statistikaamet, TT2109", TT2109_URL, R["uuendatud"], "kord aastas (veebruaris)", len(kasv),
             "Piir (2000 inimest ja 10%) on seire valik, sest Statistikaamet selles tabelis usalduspiire ei avalda."
-            + (f" {len(hype)} rühmas tuli üle {pr(kasvavad.HYPE_OSA * 100, 0)}% muutusest viimase aastaga." if hype else ""),
+            + (f" Üle {pr(kasvavad.HYPE_OSA * 100, 0)}% muutusest tuli viimase aastaga {len(hype)} rühmas." if hype else ""),
             dict(R=R, kv=kv, kasv=kasv, hype=hype)))
 
     lisa(Nr("wef-ee-koolitus", "suund.html", "tooandjad", "Töötajad, kes vajavad tööandja hinnangul 2032. aastaks koolitust",
