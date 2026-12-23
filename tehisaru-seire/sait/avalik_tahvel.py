@@ -17,8 +17,10 @@ OECD = f'<a href="{OECD_URL}">OECD (2026)</a>'
 ET = [("Uurimine", "etapp-uurimine"), ("Ideed", "etapp-ideed"), ("Prototüüp", "etapp-prototyyp"),
       ("Hindamine", "etapp-hindamine"), ("Otsus", "etapp-otsus")]
 MO = [("Eesmärk", "eesmark"), ("Potentsiaal", "potentsiaal"), ("Võimekus", "voimekus"), ("Mõju", "moju")]
+# Juhuslikustatud katse (6%) ja kvaasikatse (5%) jäid 23.12.2026 välja: raporti tekst ütleb kvaasikatse kohta 9%, joonisel
+# 6.3 on 9, 6 ja 5% ning siltide järjekorda ei saanud kontrollija kinnitada. Tagasi ainult siis, kui joonis on üle vaadatud.
 HM = [("Protsess", "hindamine-protsess-tootajad"), ("Tasuvus", "hindamine-vfm-tootajad"), ("Teooriapõhine", "hindamine-teooria-tootajad"),
-      ("Kulud ja tulud", "hindamine-cba-tootajad"), ("Juhuslikustatud katse", "hindamine-rct-tootajad"), ("Kvaasikatse", "hindamine-kvaasi-tootajad")]
+      ("Kulud ja tulud", "hindamine-cba-tootajad")]
 OSK = [("Tehisaru kasutuselevõtt", "oskus-kasutuselevott"), ("Strateegiline juhtimine", "oskus-strateegia"), ("Suhtlus", "oskus-suhtlus"),
        ("Digi- ja andmeoskused", "oskus-digi"), ("Andmepõhised otsused", "oskus-andmeotsused"), ("Tehisaruoskuste arendamine", "oskus-arendus")]
 
@@ -45,6 +47,8 @@ class Andmed:
             raise AndmeViga("OECD etapid: „otsuseni jõuab veerand“ ei klapi enam")
         if v("indeks-moju-max") >= min(v(f"indeks-{m}-min") for _, m in MO[:3]) or v("indeks-moju-max") >= 0.25:
             raise AndmeViga("OECD indeks: mõju ei ole enam kõigis valitsemisalades alla 0,25 ega teistest mõõtmetest madalam")
+        if max(HM, key=lambda x: v(x[1]))[1] != "hindamine-protsess-tootajad":
+            raise AndmeViga("OECD hindamised: protsessi hindamine ei ole enam kõige sagedasem")
         if max(OSK, key=lambda x: v(x[1]))[1] != "oskus-kasutuselevott":
             raise AndmeViga("OECD oskused: tehisaru kasutuselevõtt ei ole enam kõige soovitum oskus")
         # Riigikontroll: 33 asutust on nende hulgas, kes kasutab (leiud-arvud.csv „Neist ilma asutusesisese korrata“)
@@ -85,12 +89,6 @@ def sona_kord(k, kr):
     return "kõigil oli" if kr == 0 else "enamikul veel mitte" if kr * 2 > k else "enamikul oli"
 
 
-def sona_katse(p):
-    """Mitu protsenti hindamistest oli juhuslikustatud katse → sõna."""
-    osa = tt.sona_osa(p)
-    return f"{osa} hindamine on katse" if float(p) < 15 else f"{osa} hindamistest on katse"
-
-
 def sona_raha(p):
     return "Peamiselt ELilt" if p >= PIIR_RAHA[1] else "Üle poole ELilt" if p >= PIIR_RAHA[0] else "Osaliselt ELilt"
 
@@ -114,14 +112,14 @@ def read(D):
              mrk=f'Omavalitsustes {gl["vaartus"]}% ({gl["lugeja"]}/{gl["nimetaja"]}). Küsiti ainult uuenduse teinutelt.',
              liik="mõõdetud", allikas="OECD küsitlus", url=OECD_URL, kuup="12.2025–02.2026"),
         dict(kys="Kas uuenduste mõju mõõdetakse?", ank="moju", ava="Ava indeks valitsemisalade kaupa",
-             # Kadri 26.11.2026 (nõrgad numbrid): nähtav arv on osakaal, mida saab lugeda (katsete osa hindamistest).
+             # Kadri 26.11.2026 (nõrgad numbrid): nähtav arv on osakaal, mida saab lugeda (protsessi hindamiste osa).
              # OECD mõjuskoor 0–1 on koondhinnang ilma loetava ühikuta; see jääb märkusesse ja plokki.
-             sona=sona_katse(v("hindamine-rct-tootajad")),
-             arv=f'{pr(v("hindamine-rct-tootajad"), 0)}%', all="hindamistest oli juhuslikustatud katse (RCT)",
-             pilt=osariba(v("hindamine-rct-tootajad"), 100, silt=f'{pr(v("hindamine-rct-tootajad"), 0)}%'),
+             sona="Sagedamini hinnatakse protsessi",
+             arv=f'{pr(v("hindamine-protsess-tootajad"), 0)}%', all="hindamistest vaatas protsessi",
+             pilt=osariba(v("hindamine-protsess-tootajad"), 100, silt=f'{pr(v("hindamine-protsess-tootajad"), 0)}%'),
              mrk=(f'OECD mõjuskoor (0–1, kas uuenduste tulemusi mõõdetakse) on valitsemisalati {pr(v("indeks-moju-min"), 2)}–{pr(v("indeks-moju-max"), 2)}, '
                   f'võimekuse skoor {pr(v("indeks-voimekus-min"), 2)}–{pr(v("indeks-voimekus-max"), 2)}. Skoor on koondhinnang, mitte osakaal. '
-                  "Katsete osa on teenistujate vastuste järgi."),
+                  "Protsessi hindamiste osa on teenistujate vastuste järgi."),
              liik="mõõdetud", allikas="OECD küsitlus", url=OECD_URL, kuup="12.2025–02.2026"),
         # Jagaja on asutused, kes valmislahendusi kasutasid (enne oli jagaja kõik vastanud asutused); aasta on vastuses näha.
         dict(kys="Kas asutustel on tehisaru kord?", ank="asutused", ava="Vaata asutusi", sona=f'{D.rk["aasta"]}. aastal {sona_kord(D.k, D.kr)}',

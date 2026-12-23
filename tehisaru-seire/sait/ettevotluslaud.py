@@ -35,7 +35,7 @@ _arvt = ev._arvt
 # sama ajavahemik on paneelis „Uued ettevõtted“ programmi andmelaualt täpsemalt (seis 1.10.2026).
 SIGNAALID = (
     # Töötukassa enda lehte siin ei lingita: toetuste tegevuslingid on ainult „Kus on võimalus?“ lehtedel (test_voimalus)
-    ("2026-04-01", "Töötukassa ettevõtluse alustamise toetus (kuni 6000 eurot) lõppes; valitsuse teate järgi kasutas seda 0,4% töötutest. "
+    ("2026-04-01", "Töötukassa ettevõtluse alustamise toetus lõppes; valitsuse teate järgi kasutas seda 0,4% töötutest. "
                    "Alustajaid toetab edaspidi Ettevõtluse ja Innovatsiooni Sihtasutus.", "Lõunaeestlane, 15.01.2026",
      "https://lounaeestlane.ee/aprillis-lopetab-tootukassa-ettevotlustoe-dubleerimise"),
     ("2025-11-06", f"Ettevõtluskontot kasutas {ev.ETTEVOTLUSKONTO['seis']} seisuga {_arvt(ev.ETTEVOTLUSKONTO['arv'])} inimest, neist "

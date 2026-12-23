@@ -327,3 +327,15 @@ def test_ai_tood_salvestab_pealkirjad_ainult_kaks_nadalat(tmp_path):
     k.append({"id": 4, "positionTitle": "Õpetaja"})
     assert m.salvesta_pealkirjad(k, None, algus + timedelta(days=14), fail) is None
     assert fail.read_text() == enne
+
+
+def test_ai_tood_fine_tuning_ja_tooriistade_kaanded():
+    """Kontrollija 23.12.2026: „fine-tune campaign elements“ loeti mudeli häälestamiseks; „Cursorit“ ja „Codexi“ jäid lugemata."""
+    sys.path.insert(0, str(UUENDUS))
+    ai_tood = importlib.import_module("ai_tood")
+    ft = dict(ai_tood.SUSTEEMID)["fine-tuning"]
+    assert not ft.search("Launch, test and fine-tune campaign elements across channels")
+    assert ft.search("Experience with fine-tuning LLMs") and ft.search("fine-tune open source models")
+    T = dict(ai_tood.TOOVAHENDID)
+    assert T["Cursor"].search("kasutad Cursorit iga päev") and T["ChatGPT/OpenAI"].search("Codexi kasutamine")
+    assert not T["ChatGPT/OpenAI"].search("Codex Alimentarius")

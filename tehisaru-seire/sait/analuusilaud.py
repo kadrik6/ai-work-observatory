@@ -169,7 +169,7 @@ def tooriistad(A, vaated):
                     f'<div class="tr">{pais}<div class="tr-gg">{"".join(plokid)}</div></div>',
                     vastus=f"Tulp: mitu protsenti selle rühma kasutajatest kasutab tööriista (Stack Overflow 2026, maailm, viis sagedamat). "
                            f"Number paremal: mitu Eesti IT-tööandjat {n_it}-st nimetab seda CV.ee kuulutuses. „–“: seda ei mõõdetud. Ridu ega veerge ei liideta.",
-                    allikas=f'Allikad: <a href="{e(S["url"])}">Stack Overflow Developer Survey 2026</a> ({e(S["valim"])}; protsendi alus on rühma küsimusele vastanud); '
+                    allikas=f'Allikad: <a href="{e(S["url"])}">Stack Overflow Developer Survey 2026</a>, mudelipakkujad <a href="{e(S["url_mudelid"])}">sama küsitluse tehnoloogiate lehel</a> (<a href="{e(S["url_metoodika"])}">metoodika</a>: {e(S["valim"])}; protsendi alus on rühma küsimusele vastanud); '
                             f'<a href="{CV_IT}">CV.ee</a> Infotehnoloogia, loetava tekstiga kuulutused, märksõnad käsitsi kontrollimata. {e(S["puudub"])}')
     # 2. Mida tööandjad nimetavad: Eesti IT-tööandjad ja maailma tehnoloogiafirmad, sama märksõnaloend
     O = it_valdkond(A, "oskused")

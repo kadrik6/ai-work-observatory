@@ -341,7 +341,7 @@ def sec_maailm(A):
     <li><b>Kasutus ei ole nõudlus.</b> Kuulutustes nimetatakse tööriistu harva, seepärast ei saa kuulutustest pingerida teha.{puudub}</li>
     <li><b>Kes selle koostas.</b> Selle jaotise ehitas Claude, mis on Anthropicu mudel. Numbrid on võetud Stack Overflow’ tabelitest muutmata kujul.</li>
   </ul>
-  {allikarida([("Stack Overflow Developer Survey 2026", S["url"], f"loetud {kp(S['loetud'])}")] + ([("CV.ee avalik otsing", "https://www.cv.ee/et/search", f"alates {kp(T['algus'])}")] if T else []) + [("logod: Simple Icons", "https://simpleicons.org", "CC0; kaubamärgid kuuluvad omanikele")])}
+  {allikarida([("Stack Overflow Developer Survey 2026, tehisaru tööriistad", S["url"], f"loetud {kp(S['loetud'])}"), ("mudelipakkujad", S["url_mudelid"], "sama küsitluse tehnoloogiate leht"), ("vastajad ja küsitluse aeg", S["url_metoodika"], "metoodika")] + ([("CV.ee avalik otsing", "https://www.cv.ee/et/search", f"alates {kp(T['algus'])}")] if T else []) + [("logod: Simple Icons", "https://simpleicons.org", "CC0; kaubamärgid kuuluvad omanikele")])}
 </section>"""
 
 

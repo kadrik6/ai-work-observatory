@@ -156,9 +156,9 @@ TOOVAHENDID = [
     ("Vim/Neovim", re.compile(r"\bn?vim\b|neovim", re.I)),
     ("Eclipse", re.compile(r"\beclipse\b", re.I)),
     ("GitHub Copilot", re.compile(r"copilot", re.I)),
-    ("Cursor", re.compile(r"\bcursor (ai|ide|editor)\b|\bcursor\b(?= *[,/)]| +(and|or|ja|või|ning)\b)", re.I)),
+    ("Cursor", re.compile(r"\bcursor (ai|ide|editor)\b|\bcursor\b(?= *[,/)]| +(and|or|ja|või|ning)\b)|\bcursori(t|ga|s|st)\b", re.I)),
     ("Claude", re.compile(r"\bclaude\b", re.I)),
-    ("ChatGPT/OpenAI", re.compile(r"chatgpt|openai|\bcodex\b", re.I)),
+    ("ChatGPT/OpenAI", re.compile(r"chatgpt|openai|\bcodex(i|it|iga|is|ist)?\b(?! alimentarius)", re.I)),
     ("Gemini", re.compile(r"\bgemini\b", re.I)),
     ("AI-agendid", re.compile(r"\bai[- ]agent|\bagentic\b|coding agent|\bagentide?\b|\bagendipõhi|tehisaru ?agent", re.I)),
 ]
@@ -171,7 +171,8 @@ SUSTEEMID = [
     ("MCP", re.compile(r"\bmcp\b|model context protocol", re.I)),
     ("evals", re.compile(r"\bevals?\b|\beval sets?\b|llm[- ]judges?|llm evaluation", re.I)),
     ("vektorotsing", re.compile(r"vector (db|database|store|search)|pgvector|pinecone|weaviate|qdrant", re.I)),
-    ("fine-tuning", re.compile(r"fine[- ]?tun", re.I)),
+    # 23.12.2026 kontrollija: „fine-tune campaign elements“ (Sisu Tech) oli valepositiivne; nüüd ainult mudeli või LLM-i lähedal.
+    ("fine-tuning", re.compile(r"fine[- ]?tun\w*[^.\n]{0,40}\b(llms?|models?|mudel\w*|gpt\w*|bert|transformers?|weights|embeddings?)\b|\b(llms?|models?|mudel\w*|gpt\w*|bert|transformers?)\b[^.\n]{0,40}fine[- ]?tun|\blora\b|\bpeft\b|\bsft\b", re.I)),
 ]
 IT_ID = 10  # CV.ee INFORMATION_TECHNOLOGY (valdkonnad.KAT_ID)
 LOETAV_TEKST = 200  # märki; lühem tekst on enamasti ainult pealkiri või viide pildile
@@ -374,8 +375,8 @@ MAAILMA_TOORIISTAD = [
     ("Koodiagendid", [
         ("Claude Code", re.compile(r"claude code", I)),
         ("GitHub Copilot", re.compile(r"github copilot", I)),
-        ("OpenAI Codex", re.compile(r"\bcodex\b(?! alimentarius)", I)),  # Codex Alimentarius on toiduohutuse standard
-        ("Cursor", re.compile(r"\bcursor (ai|ide|editor)\b|\bcursor\b(?= *[,/)]| +(and|or|ja|või|ning)\b)", I)),
+        ("OpenAI Codex", re.compile(r"\bcodex(i|it|iga|is|ist)?\b(?! alimentarius)", I)),  # Codex Alimentarius on toiduohutuse standard
+        ("Cursor", re.compile(r"\bcursor (ai|ide|editor)\b|\bcursor\b(?= *[,/)]| +(and|or|ja|või|ning)\b)|\bcursori(t|ga|s|st)\b", I)),
         ("Windsurf", re.compile(r"\bwindsurf (ide|editor)\b|\bwindsurf\b(?= *[,/)])", I)),
         ("Google Antigravity", re.compile(r"\bantigravity\b", I))]),
     ("Agendiraamistikud", [

@@ -68,6 +68,8 @@ def _A(paris, read):
     A = dict(paris)
     A["uudised"] = [dict(r) for r in read]
     A.pop("uudised_arhiiviga", None)
+    # Näidisread ei ole kontrollija failis; test ei tohi sõltuda sellest, kas päris saidil on värav sees (23.12.2026)
+    A["kontroll"] = {"varav": False, "korras": set(), "ootel": 0}
     andmekiht.jaga_tasemed(A)
     andmekiht.lisa_uuringu_sildid(A)
     return A
