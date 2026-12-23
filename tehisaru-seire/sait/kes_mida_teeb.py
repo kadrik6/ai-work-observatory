@@ -20,7 +20,7 @@ from avaleht_tahvel import osariba
 from komponendid import e, kp, pr, tabel
 
 EUROSTAT = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table"
-SA = "https://andmed.stat.ee/et/stat/majandus__infotehnoloogia__infotehnoloogia-ettevottes/{}"
+SA = "https://andmed.stat.ee/et/stat/majandus__infotehnoloogia__infotehnoloogia-ettevettes/{}"
 SA_INIM = "https://andmed.stat.ee/et/stat/majandus__infotehnoloogia__infotehnoloogia-leibkonnas/{}"
 EE, ELK, FI = "EE", "EU27_2020", "FI"
 

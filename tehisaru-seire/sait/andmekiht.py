@@ -442,10 +442,12 @@ def arvuta_kokkupuude(sisu):
         osa_ = [r for r in aeg_read if r["geo"] == geo and r["sugu"] == sugu and r["isco"] != "TOTAL"
                 and r[str(y0)] and r[str(y1)]]
         aeg_uhtlane[(geo, sugu)] = {y: jaota([(r["isco"], float(r[str(y)])) for r in osa_]) for y in (y0, y1)}
+    # Eurostati enda kogusumma (rida TOTAL): seal on sees ka relvajõud ning read, mille ametirühma arvu ei avaldata
+    aeg_kokku = {(r["geo"], r["sugu"]): {int(y): float(r[y]) for y in aastad if r[y]} for r in aeg_read if r["isco"] == "TOTAL"}
     return {
         "kokku": kokku, "osa": pr_, "liigitamata": liigitamata / kokku * 100,
         "avatud": sum(pr_[a] for a in ("1", "2", "3", "4")), "korge": pr_["3"] + pr_["4"],
-        "ametid": ametid, "naited": naited, "el": el_pr, "aeg": aeg, "aeg_uhtlane": aeg_uhtlane, "ilo_ameteid": len(aste),
+        "ametid": ametid, "naited": naited, "el": el_pr, "aeg": aeg, "aeg_uhtlane": aeg_uhtlane, "aeg_kokku": aeg_kokku, "ilo_ameteid": len(aste),
         "ilo_avatud_ameteid": sum(1 for a in aste.values() if a in ("1", "2", "3", "4")),
     }
 

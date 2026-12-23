@@ -43,7 +43,7 @@ IT71_URL = SA + "majandus__infotehnoloogia__infotehnoloogia-leibkonnas/IT71"
 IT72_URL = SA + "majandus__infotehnoloogia__infotehnoloogia-leibkonnas/IT72"
 IT1490_URL = SA + "majandus__infotehnoloogia__infotehnoloogia-ettevettes/IT1490"
 TT2109_URL = kasvavad.TT2109_URL
-TT065_URL = SA + "sotsiaalelu__tooturg__registreeritud-tootus/TT065"
+TT065_URL = SA + "sotsiaalelu__tooturg__tootud__luhiajastatistika/TT065"
 PAV011_URL = SA + "majandus__palk-ja-toojeukulu__vabad-ametikohad/PAV011"
 HT301_URL = SA + "sotsiaalelu__haridus__kergharidus/HT301"
 EUROSTAT = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table"
@@ -69,12 +69,15 @@ class Nr:
     vaartus: float = 0.0
     margus: str = ""     # lühike hoiatus numbri all
     lisa: dict = field(default_factory=dict)
+    lisaallikas: tuple = ()  # teine allikas, kui arv tuleb kahest allikast: (nimi, link)
 
     def __post_init__(self):
         if self.liik not in LIIGID:
             raise AndmeViga(f"Register: numbril {self.id} tundmatu liik {self.liik}")
         if not self.url.startswith("https://"):
             raise AndmeViga(f"Register: numbril {self.id} puudub link")
+        if self.lisaallikas and not (len(self.lisaallikas) == 2 and self.lisaallikas[1].startswith("https://")):
+            raise AndmeViga(f"Register: numbri {self.id} lisaallikas peab olema (nimi, https-link)")
         if not re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?", self.uuendatud):
             raise AndmeViga(f"Register: numbril {self.id} vigane uuenduse kuupäev {self.uuendatud}")
 
@@ -203,13 +206,21 @@ def koosta(A, tana=None):
     a0, a1 = min(g), max(g)
     av, mu = muutus_pr(g[a0]["avatud"], g[a1]["avatud"]), muutus_pr(g[a0]["muud"], g[a1]["muud"])
     aeg = K["aeg"][("EE", "T")]
+    # „Teised ametid“ on siin ametirühmad, mille arvu Eurostat avaldab mõlemal aastal (Kadri otsus 6.11.2026). Eurostati
+    # kogusumma järgi (sees ka relvajõud ja avaldamata rühmad) tuleb teine protsent; mõlemad on numbri all kirjas
+    # (kontrollija leid 23.12.2026: reeglit lehel ei olnud ja kogusumma järgi arvutades +3,7% ei klappinud).
+    kogu = K["aeg_kokku"][("EE", "T")]
+    mu_kogu = muutus_pr(kogu[a0] - g[a0]["avatud"], kogu[a1] - aeg[a1]["avatud"])
     lisa(Nr("hoive-avatud", "too.html", "hoive", "Hõivatud tehisarule avatud ametites (ILO aste 1–4)",
             tuhat(aeg[a1]["avatud"]), str(a1), f"{a0}: {tuhat(g[a0]['avatud'])}; muutus {mtekst(av, 1)}, teistes ametites {mtekst(mu, 1)}",
             "statistika", "Eurostat, lfsa_egai2d, ja ILO avatuse hinnang", EUROSTAT.format("lfsa_egai2d"),
             "2026-10-30", "kord aastas", aeg[a1]["avatud"],
-            "Avatus on ILO hinnang ametile, mitte mõõdetud muutus. Tööjõu-uuringus jääb mõne protsendi suurune muutus valimivea piiresse.",
-            dict(a0=a0, a1=a1, av=av, mu=mu, osa=aeg[a1]["avatud"] / aeg[a1]["kokku"] * 100,
-                 korge=aeg[a1]["korge"] / aeg[a1]["kokku"] * 100)))
+            "Avatus on ILO hinnang ametile, mitte mõõdetud muutus. Tööjõu-uuringus jääb mõne protsendi suurune muutus valimivea piiresse. "
+            f"Võrdluses on ametirühmad, mille arvu Eurostat avaldab mõlemal aastal. Kõigi hõivatute arvu järgi "
+            f"({a1}: {tuhat(kogu[a1])}) on teiste ametite muutus {mtekst(mu_kogu, 1)}.",
+            dict(a0=a0, a1=a1, av=av, mu=mu, mu_kogu=mu_kogu, osa=aeg[a1]["avatud"] / aeg[a1]["kokku"] * 100,
+                 korge=aeg[a1]["korge"] / aeg[a1]["kokku"] * 100),
+            ("ILO töödokument 140 (avatuse astmed)", kasvavad.ILO_URL)))
 
     ikt = {int(r["aasta"]): float(r["tuhat"]) for r in _csv("ee-hoive-ametid-aastad.csv") if r["isco"] == "OC25"}
     ikt_upd = max(r["uuendatud"] for r in _csv("ee-hoive-ametid-aastad.csv"))
@@ -244,8 +255,11 @@ def koosta(A, tana=None):
     J = [j for j in A["koondamised"]["juhtumid"] if j["kuupaev"][:4] == str(tana.year)]
     lisa(Nr("koondamisteated", "too.html", "koondamised", f"Eesti koondamisteated meedias {tana.year}. aastal",
             str(len(J)), f"1.01–{kp(tana.isoformat())}", "", "loendus", "Seire uudiste loendus",
-            REPO + "tooelu-seire/koondamised_ee.json", max(j["kuupaev"] for j in J), "iga päev", len(J),
-            "Loendus ei ole täielik. Statistikasse jõuavad need koondamised 2027. aastal.", dict(juhtumid=J)))
+            REPO + "tehisaru-seire/sait/sisu/uudised.jsonl", max(j["kuupaev"] for j in J), "iga päev", len(J),
+            "Loendis on käsitsi kontrollitud juhtumid ja uudiste read, kus on Eesti ettevõtte nimi ja teema „koondamine“ "
+            "(ka arhiivist). Sama ettevõtte teated 45 päeva sees on üks juhtum. "
+            "Loendus ei ole täielik. Statistikasse jõuavad need koondamised 2027. aastal.", dict(juhtumid=J),
+            ("käsitsi kontrollitud juhtumid", REPO + "tooelu-seire/koondamised_ee.json")))
 
     W = wef()
     we, wm = W["eesti"], W["maailm"]
@@ -340,11 +354,16 @@ def koosta(A, tana=None):
 
     R = kasvavad.ametiryhmad()
     kv = kasvavad.kasvavad_vastus(R)
+    # Arv järgib reeglit, mis on rea nimes kirjas: kõik rühmad, mis ületavad piiri. Enne jäi kasvu poolelt välja ühe aasta
+    # hüppega rühm (müügitöötajad), aga languse poolel mitte, ja reeglit lehel ei olnud (kontrollija leid 23.12.2026).
+    kasv = [r for r in R["read"] if r["selge"] and r["d"] > 0]
+    hype = [r for r in kasv + kv["langus"] if r["hype"]]
     lisa(Nr("kasvavad-ametid", "suund.html", "ametid", "Ametirühmad, kus hõive kasvas selgelt (≥2000 inimest ja ≥10%)",
-            str(len(kv["kasv"])), f"{R['alus']}–{R['uusim']}", f"kahanes selgelt {len(kv['langus'])}",
-            "statistika", "Statistikaamet, TT2109", TT2109_URL, R["uuendatud"], "kord aastas (veebruaris)", len(kv["kasv"]),
-            "Piir (2000 inimest ja 10%) on seire valik, sest Statistikaamet selles tabelis usalduspiire ei avalda.",
-            dict(R=R, kv=kv)))
+            str(len(kasv)), f"{R['alus']}–{R['uusim']}", f"kahanes selgelt {len(kv['langus'])}",
+            "statistika", "Statistikaamet, TT2109", TT2109_URL, R["uuendatud"], "kord aastas (veebruaris)", len(kasv),
+            "Piir (2000 inimest ja 10%) on seire valik, sest Statistikaamet selles tabelis usalduspiire ei avalda."
+            + (f" {len(hype)} rühmas tuli üle {pr(kasvavad.HYPE_OSA * 100, 0)}% muutusest viimase aastaga." if hype else ""),
+            dict(R=R, kv=kv, kasv=kasv, hype=hype)))
 
     lisa(Nr("wef-ee-koolitus", "suund.html", "tooandjad", "Töötajad, kes vajavad tööandja hinnangul 2032. aastaks koolitust",
             f"{we['koolitust_vajab_pr']} / 100", "ootus aastaks 2032 (küsitlus 2026)",
