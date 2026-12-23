@@ -357,10 +357,12 @@ def kuidas(A, vaade, vaated=None):
 </section>"""
 
     tug = lambda m: next((tugevus[t] for t, mm in T["kindlus"].items() if m in mm), "")  # noqa: E731
-    # Tugevam tõend enne, sama tugevuse sees uuem enne: esimesed 12 rida on kõige kaalukamad
+    # Tugevam tõend enne, sama tugevuse sees uuem enne: esimesed 12 rida on kõige kaalukamad.
+    # Igal real on tõendi liik (valikureegel 22.12.2026): väli uuringu_liik, selle puudumisel eelretsenseeritud,
+    # prognoos või eelretsenseerimata (andmekiht.uuringu_liik).
     jrk = {"Tugev tõend": 0, "Keskmine tõend": 1, "Nõrk tõend": 2}
     U = sorted(A["uuringud"].values(), key=lambda u: (jrk.get(tug(u["meetod"]), 3), -u["aasta"], u["autorid"]))
-    u_read = [[f'{a(u["url"], u["autorid"])}<small>{u["aasta"]} · {e(u["kanal"])}{" · eelretsenseeritud" if u.get("retsenseeritud") else ""}</small>',
+    u_read = [[f'{a(u["url"], u["autorid"])}<small>{u["aasta"]} · {e(u["kanal"])} · {e(andmed.uuringu_liik(u) or "eelretsenseerimata")}</small>',
                f'{e(u["silt"].capitalize() if u.get("silt") else tug(u["meetod"]))}<small>{e(u["meetod"].replace("_", " "))}</small>', e(u["kus"]), e(u["leid"])] for u in U]
     n_tugev = sum(1 for u in U if tug(u["meetod"]) == "Tugev tõend")
     sec_u = f"""

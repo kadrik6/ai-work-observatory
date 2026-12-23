@@ -493,3 +493,19 @@ details.avaleht-uus[open] > summary { margin-bottom: 8px; }
   .es-pais { grid-template-columns: auto auto; justify-content: start; column-gap: 16px; }
   .es-pais span:first-child { display: none; } .es-pais span:nth-child(2), .es-pais span:nth-child(3) { grid-column: auto; }
 }
+/* Uudiste valik (22.12.2026): arhiiv on valiku „Koos arhiiviga“ taga, selgitus klõpsu taga; arhiivi rea all on põhjus */
+.u-valikud { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 24px; margin: 0 0 10px; font-size: 15px; }
+.u-arh { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.u-arh input { width: 18px; height: 18px; margin: 0; accent-color: var(--signal); cursor: pointer; }
+.u-arh input:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+details.u-valik { margin: 0; border-top: 0; flex: 1 1 320px; min-width: 0; }
+details.u-valik > summary { padding: 0; line-height: 32px; }
+details.u-valik p { margin: 0 0 8px; max-width: 76ch; color: var(--ink-2); }
+details.u-valik p b { color: var(--ink); }
+.silt.arhiiv { color: var(--ink-2); background: var(--line); border-color: var(--line); }
+.uudised .u-miks { display: block; font-size: 13.6px; color: var(--ink-3); }
+.u-tyhi { margin: 10px 0 0; font-size: 15px; color: var(--ink-2); }
+.u-tyhi button { font: inherit; font-size: 14px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--line-2); border-radius: 999px;
+  background: none; color: var(--ink); cursor: pointer; }
+.u-tyhi button:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+@media (max-width: 560px) { .u-arh { min-height: 44px; } details.u-valik > summary { line-height: 44px; } .u-tyhi button { min-height: 44px; } }

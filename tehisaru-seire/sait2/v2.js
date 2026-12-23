@@ -533,6 +533,8 @@
 
 // Uudiste leht: kokkuvõte on kahel real ja klõps (või Enter) näitab kogu teksti; filter teema järgi; „Näita veel“.
 // Aadressi #too, #suudab jne valib sama teema (vanad lingid uudised.html#teema töötavad edasi); #ala-it valib valdkonna.
+// Valikureegel (22.12.2026): arhiivi read (data-tase="arhiiv") on peidus, kuni valik „Koos arhiiviga“ on sees;
+// aadressi lõpp +arhiiv (või ainult #arhiiv) hoiab valiku alles ka lehe uuesti laadimisel ja jagatud lingis.
 (function () {
   function uudised() {
   var ul = document.getElementById('u-loend');
@@ -555,20 +557,54 @@
   }
   function nahtavad() { ul.querySelectorAll('li:not([hidden]) p.u-k').forEach(seadista); }
   if (!laetud) window.addEventListener('load', function () { laetud = true; nahtavad(); });
-  var NAHA = parseInt(ul.getAttribute('data-naha'), 10) || 25, piir = NAHA, teema = '', ala = '';
+  var NAHA = parseInt(ul.getAttribute('data-naha'), 10) || 25, piir = NAHA, teema = '', ala = '', arh = false;
+  var arhNupp = document.getElementById('u-arh'), tyhi = document.getElementById('u-tyhi'), uusim = document.getElementById('u-uusim');
   // Valdkonna filter (ameti kaardi link uudised.html#ala-it): rida näitab valdkonda ja nupp võtab filtri maha
   var alad = document.querySelectorAll('.u-ala[data-ala]');
   var nupud = document.querySelectorAll('.u-filter .u-f'), veel = document.getElementById('u-veel');
+  function arhiiviga(sees) {
+    arh = sees; piir = NAHA;
+    // Teema, millel on ridu ainult arhiivis, ei jää valituks, kui arhiiv läheb kinni
+    if (!arh && teema) { var b = document.querySelector('.u-filter .u-f[data-k="' + teema + '"]'); if (b && b.getAttribute('data-arh')) teema = ''; }
+    naita(); kirjuta();
+  }
   function naita() {
-    var n = 0, kokku = 0;
+    var n = 0, kokku = 0, arhiivis = 0;
     ul.querySelectorAll('li').forEach(function (li) {
       var sobib = (!teema || li.getAttribute('data-k') === teema) &&
         (!ala || (' ' + (li.getAttribute('data-ala') || '') + ' ').indexOf(' ' + ala + ' ') >= 0);
+      if (sobib && !arh && li.getAttribute('data-tase') === 'arhiiv') { arhiivis++; sobib = false; }
       if (sobib) kokku++;
       li.hidden = !(sobib && n++ < piir);
     });
-    nupud.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-k') === teema ? 'true' : 'false'); });
-    alad.forEach(function (p) { p.hidden = p.getAttribute('data-ala') !== ala; });
+    nupud.forEach(function (b) {
+      // Ainult arhiivis ridu omav teema hoiab oma koha (nähtamatuna), et rida valiku lülitamisel ei nihkuks.
+      // Kui selline teema on valitud lingi kaudu (uudised.html#suund), on nupp näha, et valik oleks arusaadav.
+      if (b.getAttribute('data-arh')) {
+        var naha = arh || b.getAttribute('data-k') === teema;
+        b.style.visibility = naha ? '' : 'hidden'; b.disabled = !naha;
+      }
+      b.setAttribute('aria-pressed', b.getAttribute('data-k') === teema ? 'true' : 'false');
+    });
+    alad.forEach(function (p) {
+      p.hidden = p.getAttribute('data-ala') !== ala;
+      var lisa = p.querySelector('.u-arh-lisa');
+      if (lisa) lisa.hidden = !arh;
+    });
+    if (arhNupp) arhNupp.checked = arh;
+    // Pealkirja „uusim“ kuupäev käib sama loendi kohta, mis parajasti näha on (valitud uudised või koos arhiiviga)
+    if (uusim) uusim.textContent = uusim.getAttribute(arh ? 'data-arh' : 'data-valik');
+    if (tyhi) {
+      tyhi.hidden = kokku > 0;
+      tyhi.textContent = kokku ? '' : arh ? 'Selle valikuga uudiseid ei ole.' : 'Selle valikuga uudiseid loendis ei ole.';
+      if (!kokku && arhiivis && arhNupp) {
+        tyhi.appendChild(document.createTextNode(' Arhiivis on neid ' + arhiivis + '. '));
+        var nb = document.createElement('button');
+        nb.type = 'button'; nb.textContent = 'Näita koos arhiiviga';
+        nb.addEventListener('click', function () { arhiiviga(true); });
+        tyhi.appendChild(nb);
+      }
+    }
     var jaak = Math.max(0, kokku - piir);
     veel.parentNode.hidden = !jaak;
     veel.textContent = 'Näita veel (' + jaak + ')';
@@ -581,14 +617,18 @@
   });
   function kirjuta() {
     var h = ala ? 'ala-' + ala + (teema ? '/' + teema : '') : teema;
+    if (arh) h = h ? h + '+arhiiv' : 'arhiiv';
     try { history.replaceState(null, '', h ? '#' + h : location.pathname); } catch (err) { /* sandbox */ }
   }
+  if (arhNupp) arhNupp.addEventListener('change', function () { arhiiviga(arhNupp.checked); });
   alad.forEach(function (p) {
     var x = p.querySelector('button');
     if (x) x.addEventListener('click', function () { ala = ''; piir = NAHA; naita(); kirjuta(); });
   });
   veel.addEventListener('click', function () { piir += NAHA; naita(); });
-  var h = location.hash.slice(1), hm = h.match(/^ala-([a-z]+)(?:\/([a-z]+))?$/);
+  var h = location.hash.slice(1), am = h.match(/^(?:(.*)\+)?arhiiv$/);
+  if (am) { arh = !!arhNupp; h = am[1] || ''; }
+  var hm = h.match(/^ala-([a-z]+)(?:\/([a-z]+))?$/);
   if (hm) { if (document.querySelector('.u-ala[data-ala="' + hm[1] + '"]')) ala = hm[1]; h = hm[2] || ''; }
   if (h && document.querySelector('.u-filter .u-f[data-k="' + h + '"]')) teema = h;
   naita();

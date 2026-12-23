@@ -20,7 +20,7 @@ import joonised as J  # noqa: E402
 import mudelid  # noqa: E402
 import kasvavad  # noqa: E402
 import kaart  # noqa: E402
-from andmekiht import AndmeViga  # noqa: E402
+from andmekiht import AndmeViga, faktiread  # noqa: E402
 from komponendid import e, kp, kuus, pr  # noqa: E402
 from register import LIIGID, REPO, TT2109_URL, _csv, arv, mtekst, oskuste_kaart, tuhat, wef  # noqa: E402
 import lae_logod  # noqa: E402
@@ -169,26 +169,50 @@ def uudise_kokkuvote_tekst(u):
     return _h.unescape(re.sub(r"<[^>]+>", "", uudise_kokkuvote(u))).strip()
 
 
+def uudise_silt(u):
+    """Liigi silt. Tavalisel uudisel silti ei ole. Uuringu ja aruande silt ütleb ka tõendi liigi, kui andmed seda
+    ütlevad (andmekiht.lisa_uuringu_sildid, valikureegel 22.12.2026): „uuring · töödokument“, „ametlik aruanne“."""
+    liik = u.get("liik", "uudis")
+    if liik == "uudis":
+        return ""
+    nimi = LIIK_SILT.get(liik, liik)
+    toend = u.get("uuringu_silt") if liik in ("uuring", "aruanne") else None
+    if toend:
+        nimi = toend if nimi in toend else f"{nimi} · {toend}"
+    return f'<span class="silt {e(liik)}">{e(nimi)}</span>'
+
+
 def uudise_rida(u, tana=None, kokkuvote=False):
     """Üks uudis. Silt ainult siis, kui see pole tavaline uudis (arvamus, uuring, aruanne, eksitav väide).
     Suur uudis saab märgi „suur uudis“ (Kadri 15.12.2026: uusimad ees, suur uudis märgitud). Värske (viimased 48 h)
     saab uudisvärvi täpi; võõrkeelne pealkiri saab lang-märke. data-k = küsimus, mille järgi uudiste lehel filtreeritakse;
-    data-ala = tööliigid, mille valdkonda uudis käib (kaart.uudise_alad; ameti kaardi link uudised.html#ala-it)."""
+    data-ala = tööliigid, mille valdkonda uudis käib (kaart.uudise_alad; ameti kaardi link uudised.html#ala-it).
+    Arhiivi rida (valikureegel 22.12.2026) on vaikimisi peidus, kannab märki „arhiiv“ ja ütleb, miks see arhiivis on;
+    suure uudise märki ega värskuse täppi arhiivi rida ei saa."""
     pk = u.get("pealkiri_et") or u["pealkiri"]
     lang = "" if u.get("pealkiri_et") or u.get("piirkond") == "EE" else ' lang="en"'
-    liik = u.get("liik", "uudis")
-    silt = "" if liik == "uudis" else f'<span class="silt {e(liik)}">{e(LIIK_SILT.get(liik, liik))}</span>'
-    if u.get("suur"):
+    arh = u.get("tase") == "arhiiv"
+    suur = bool(u.get("suur")) and not arh
+    silt = uudise_silt(u)
+    if suur:
         silt += f'<span class="silt suur" title="{e(u.get("suur_pohjus") or "suur muutus")}">suur uudis</span>'
-    v = tana is not None and varske(u, tana)
-    kl = " ".join(k for k in ("varske" if v else "", "suur" if u.get("suur") else "") if k)
+    if arh:
+        silt += '<span class="silt arhiiv">arhiiv</span>'
+    v = tana is not None and not arh and varske(u, tana)
+    kl = " ".join(k for k in ("varske" if v else "", "suur" if suur else "") if k)
     kl = ' class="' + kl + '"' if kl else ""
     alad = " ".join(kaart.uudise_alad(u))
-    return (f'<li data-k="{e(kysimus_uudisele(u) or "muu")}"' + (f' data-ala="{alad}"' if alad else "") + f'{kl}>'
+    # Arhiivi rea põhjus koguja sõnadega (lugejale sõnastatud, nt „taust: üksik firma välismaal“), suure algustähega.
+    # Märk „arhiiv“ on pealkirja kõrval, seepärast rida sõna „arhiiv“ ei korda.
+    miks = (u.get("valiku_pohjus") or "").strip().rstrip(".") if arh else ""
+    miks = miks[:1].upper() + miks[1:]
+    return (f'<li data-k="{e(kysimus_uudisele(u) or "muu")}"' + (f' data-ala="{alad}"' if alad else "")
+            + (' data-tase="arhiiv" hidden' if arh else "") + f'{kl}>'
             f'<time datetime="{u["kuupaev"]}">{kp(u["kuupaev"])}</time><span>'
             + ('<span class="tapp" title="viimase 48 tunni uudis" aria-label="värske"></span>' if v else "")
             + f'<a href="{e(u["url"])}"{lang}>{e(pk)}</a>{silt}'
             + (uudise_kokkuvote(u) if kokkuvote else "")
+            + (f'<small class="u-miks">{e(miks)}.</small>' if miks else "")
             + f'<small class="u-rida">{allikas_logoga(u.get("allikas", ""), u.get("url", ""))}</small></span></li>')
 
 
@@ -889,7 +913,7 @@ def it_oppida(A, N, O):
     if kv:
         read.append(f'<li><b>Kuulutused.</b> {kv["k"]}<small>Signaal, mitte statistika: kuulutus ei ole töökoht'
                     + (f' ja seire on portaale lugenud alates {kp(aknad[1][0])}' if aknad else '') + '</small></li>')
-    read.append(oska_ikt(A["uudised"]))
+    read.append(oska_ikt(faktiread(A)))
 
     # Üksikasjad: õppetasemed ja vastuvõtt (HT301) ning Eurostati vanuserühmad. Eurostati arve ei võrrelda TT2109 arvuga.
     T, vv = ope["tasemed"], ope["vastuvoetud"]
@@ -1422,31 +1446,78 @@ UUDISTE_TEEMAD = [("too", "Töökohad ja koondamised"), ("kasutus", "Kasutus tö
 UUDISEID_NAHA = 25  # nii mitu rida on kohe näha; „Näita veel“ lisab sama palju
 
 
+def uudiste_valik(n_loend, n_arhiiv):
+    """Klõpsu taga: kuidas seire uudiseid valib (valikureegel 22.12.2026). Tekst kirjeldab reeglit, mitte üksikut rida;
+    arhiivi rea all on oma põhjus (väli valiku_pohjus). Välismaa suure ettevõtte koondamise kohta ütleb tekst ainult, et
+    teates on juttu tehisarust: ettevõtte enda põhjendus ei ole tõend (ring 8, Kadri 2.12.2026)."""
+    return ('<details class="u-valik"><summary>Kuidas seire uudiseid valib?</summary>'
+            '<p><b>Loendisse</b> jõuab Eesti uudis uue arvu, nime ja arvuga koondamise, uuringu või ametliku aruande kohta. '
+            'Sinna läheb ka riigi otsus, eelnõu ja tähtaeg, mis puudutavad tehisaru, andmeid või digioskusi, ning levinud '
+            'vale või vananenud arvu kontrollitud parandus. Välismaalt lisandub uus mõõdetud tõend tehisaru mõjust tööle, '
+            'seadus tehisaru ja töö kohta ning suure ettevõtte koondamisteade, milles on juttu tehisarust. Seire peab '
+            'olema algallika läbi lugenud ja selle linkinud või väite kontrollinud.</p>'
+            '<p><b>Arhiivi</b> jääb taust: ühe välismaa ettevõtte teade, plaan, kohalik juhtum, riigi teade ilma otsuse või '
+            'tähtajata, prognoos või ootuste küsitlus ja tööturu uudis ilma tehisaru seoseta. Arhiivis on ka lugu, mille '
+            'algallikat seire ei ole veel lugenud ega kontrollinud; pärast kontrolli võib see loendisse liikuda. Iga '
+            'arhiivi rea all on põhjus kirjas.</p>'
+            '<p><b>Välja</b> jäävad arvamus ilma uue faktita, kordus ilma uue arvu, otsuse või kuupäevata, teemaväline '
+            'lugu, isikulugu, reklaam ja kuulujutt.</p>'
+            f'<p>Praegu on loendis {n_loend} ja arhiivis {n_arhiiv} uudist. Reegel kehtib alates 22.12.2026; varasemad '
+            'lood liigitati selle järgi tagantjärele.</p></details>')
+
+
 def uudised_leht(A, N, tana):
     """Kadri 15.12.2026: kõik uudised on ühes kohas, uusimad ees, suur uudis märgitud; iga rea all on kokkuvõte, mis
-    on kahel real ja avaneb klõpsuga („…“). Küsimuse järgi saab valida (filter), aga loend ei ole küsimuste kaupa tükkideks."""
-    U = sorted(A["uudised"], key=lambda u: (u["kuupaev"], bool(u.get("suur"))), reverse=True)
-    h1 = f'Tehisaru ja töö uudised Eestist ja maailmast, uusim <b>{kp(U[0]["kuupaev"])}</b>'
-    lause = ('Uusimad on üleval ja suur uudis on märgitud. Iga uudise all on kokkuvõte seire sõnadega, ka tasulise artikli kohta, '
-             'ja klõps avab kokkuvõtte täies pikkuses.')
+    on kahel real ja avaneb klõpsuga („…“). Küsimuse järgi saab valida (filter), aga loend ei ole küsimuste kaupa tükkideks.
+    Valikureegel (Kadri 22.12.2026): vaikimisi on näha ainult valitud read (A["uudised"]); arhiivi read on samas loendis
+    peidus ja tulevad nähtavale valikuga „Koos arhiiviga“. Pealkirja kuupäev, teemanupud ja valdkonna arvud tulevad
+    valitud ridadest. Kui andmetes arhiivi ridu ei ole, jääb leht ilma valiku ja selgituseta."""
+    # Uusimad ees; sama päeva sees suur uudis enne ja valitud uudis enne arhiivi rida, muidu faili järjekord
+    jrk = lambda u: (u["kuupaev"], bool(u.get("suur")), u.get("tase") != "arhiiv")  # noqa: E731
+    V = sorted(A["uudised"], key=jrk, reverse=True)
+    U = sorted(faktiread(A), key=jrk, reverse=True)
+    arhiiv = [u for u in U if u.get("tase") == "arhiiv"]
+    # Pealkirja kuupäev on uusima valitud uudise oma. Kui arhiivis on sellest uuem rida, kannab kuupäev ka arhiivi oma
+    # ja skript vahetab need koos valikuga „Koos arhiiviga“ (muidu ütleks pealkiri üht ja loendi esimene rida teist).
+    uusim, uusim_arh = kp((V or U)[0]["kuupaev"]), kp(U[0]["kuupaev"])
+    vahetus = f' id="u-uusim" data-valik="{uusim}" data-arh="{uusim_arh}"' if arhiiv and uusim_arh != uusim else ""
+    h1 = f'Tehisaru ja töö uudised Eestist ja maailmast, uusim <b{vahetus}>{uusim}</b>'
+    if arhiiv:
+        lause = ('Loendis on valitud uudised: eelkõige Eesti arvud, koondamised ja riigi otsused ning mõõdetud tõendid '
+                 'tehisaru mõjust tööle. Uusimad on üleval, suur uudis on märgitud ja taust on arhiivis.')
+    else:
+        lause = ('Uusimad on üleval ja suur uudis on märgitud. Iga uudise all on kokkuvõte seire sõnadega, ka tasulise artikli kohta, '
+                 'ja klõps avab kokkuvõtte täies pikkuses.')
     out = [pea(h1, lause, [("Seire uudiste loendus", REPO + "tehisaru-seire/sait/sisu/uudised.jsonl", f"kontrollitud {kp(A['uudiste_olek']['viimane_kontroll'][:10])}")])]
+    teema = lambda u: kysimus_uudisele(u) or "muu"  # noqa: E731
     nupud = ['<button type="button" class="u-f" data-k="" aria-pressed="true">Kõik</button>']
     for kid, nimi in UUDISTE_TEEMAD:
-        if any((kysimus_uudisele(u) or "muu") == kid for u in U):
+        if any(teema(u) == kid for u in V):
             nupud.append(f'<button type="button" class="u-f" data-k="{kid}" aria-pressed="false">{e(nimi)}</button>')
+    # Teema, millel on ridu ainult arhiivis: nupp on rea lõpus ja hoiab oma koha nähtamatuna, kuni arhiiv on sees
+    # (valiku lülitamine ei tohi nuppude rida ega selle all olevat sisu nihutada).
+    for kid, nimi in UUDISTE_TEEMAD:
+        if not any(teema(u) == kid for u in V) and any(teema(u) == kid for u in arhiiv):
+            nupud.append(f'<button type="button" class="u-f" data-k="{kid}" data-arh="1" aria-pressed="false" '
+                         f'style="visibility:hidden" disabled>{e(nimi)}</button>')
     read = "".join(uudise_rida(u, tana=tana, kokkuvote=True) for u in U)
     # Valdkonna filter, kuhu viib ameti kaardi plokk „Mis praegu toimub?“ (otsus O3, 21.12.2026). Nuppude rida seda ei
     # paku: rida ilmub ainult aadressiga uudised.html#ala-it ja selle nupp võtab filtri maha. 30 päeva arv on sama mis kaardil.
-    koik_alad = {t: sum(1 for u in U if t in kaart.uudise_alad(u)) for t in kaart.UUDISTE_ALAD}
-    hiljuti = kaart.uudiste_arv(U, tana)
+    koik_alad = {t: sum(1 for u in V if t in kaart.uudise_alad(u)) for t in kaart.UUDISTE_ALAD}
+    arh_alad = {t: sum(1 for u in arhiiv if t in kaart.uudise_alad(u)) for t in kaart.UUDISTE_ALAD}
+    hiljuti = kaart.uudiste_arv(V, tana)
     alad = "".join(
         f'<p class="u-ala" data-ala="{t}" hidden>Valdkond „{e(nimi)}“: <b>{koik_alad[t]} uudis{"" if koik_alad[t] == 1 else "t"}</b>, '
-        f'neist {hiljuti[t]} viimase {kaart.UUDISTE_PAEVI} päeva jooksul. Valdkonna märgib koguja ja osal uudistel seda ei ole. '
-        f'<button type="button">Näita kõiki uudiseid</button></p>'
+        f'neist {hiljuti[t]} viimase {kaart.UUDISTE_PAEVI} päeva jooksul.'
+        + (f'<span class="u-arh-lisa" hidden> Arhiivis on veel {arh_alad[t]}.</span>' if arh_alad.get(t) else "")
+        + ' Valdkonna märgib koguja ja osal uudistel seda ei ole. <button type="button">Näita kõiki uudiseid</button></p>'
         for t, nimi, _ in TOOLIIGID if koik_alad.get(t))
+    valik = (f'<div class="u-valikud"><label class="u-arh"><input type="checkbox" id="u-arh"> Koos arhiiviga</label>'
+             f'{uudiste_valik(len(V), len(arhiiv))}</div>' if arhiiv else "")
     out.append(f'<section class="uus uudised" id="uudised" aria-label="Uudised, uusimad ees">'
-               f'<div class="u-filter" role="group" aria-label="Näita küsimuse järgi">{"".join(nupud)}</div>{alad}'
+               f'<div class="u-filter" role="group" aria-label="Näita küsimuse järgi">{"".join(nupud)}</div>{valik}{alad}'
                f'<ul id="u-loend" data-naha="{UUDISEID_NAHA}">{read}</ul>'
+               f'<p class="u-tyhi" id="u-tyhi" hidden></p>'
                f'<p class="u-veel" hidden><button type="button" id="u-veel">Näita veel</button></p></section>')
     out.append(kuula_ja_vaata(A, tana))
     return "".join(out), h1

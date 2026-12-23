@@ -143,12 +143,17 @@ def test_uudised_on_ainult_uudiste_lehel_uusimad_ees_kokkuvottega(ehitatud):
     s = lehed["uudised.html"]
     loend = s[s.index('id="u-loend"'):s.index("</ul>", s.index('id="u-loend"'))]
     read = re.findall(r"<li[^>]*>.*?</li>", loend, re.S)
-    assert len(read) == len(A["uudised"])
+    # Valikureegel (22.12.2026): loendis on valitud read ja peidetuna arhiivi read; välja jäetud ridu lehel ei ole.
+    # Kehtib mõlema andmeseisuga: kui failis välja `tase` ei ole, on kõik read valitud ja arhiivi ridu ei ole.
+    koos = sorted(andmekiht.faktiread(A), key=lambda u: (u["kuupaev"], bool(u.get("suur")), u.get("tase") != "arhiiv"), reverse=True)
+    assert len(read) == len(koos) and sum('data-tase="arhiiv"' not in li for li in read) == len(A["uudised"]) > 0
     kuup = [re.search(r'datetime="([\d-]+)"', li).group(1) for li in read]
     assert kuup == sorted(kuup, reverse=True)  # uusimad ees
-    for li, u in zip(read, sorted(A["uudised"], key=lambda u: (u["kuupaev"], bool(u.get("suur"))), reverse=True)):
-        assert ("suur uudis</span>" in li) == bool(u.get("suur"))
-        assert ('class="tapp"' in li) == ((TANA - datetime.date.fromisoformat(u["kuupaev"])).days * 24 < 48)
+    for li, u in zip(read, koos):
+        arh = u.get("tase") == "arhiiv"
+        assert ('data-tase="arhiiv" hidden' in li) == arh
+        assert ("suur uudis</span>" in li) == (bool(u.get("suur")) and not arh)
+        assert ('class="tapp"' in li) == (not arh and (TANA - datetime.date.fromisoformat(u["kuupaev"])).days * 24 < 48)
     assert sum('class="u-k"' in li for li in read) >= 0.9 * len(read)  # kokkuvõte peaaegu igal real
     assert not re.search(r"tehisaru nimetati|nimetas tehisaru", loend, re.I)  # ring 8
     assert 'class="silt">uudis<' not in s  # tavaline uudis ei saa silti
