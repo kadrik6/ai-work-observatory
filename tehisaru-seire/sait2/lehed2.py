@@ -650,7 +650,7 @@ def too(A, N, tana):
     vastus = (algus
               + ("Vahe jääb valimivea piiri sisse." if vahe < PIIR_HOIVE_PR else "Vahe on suurem kui valimivea piir."))
     out.append(jaotis("hoive", "Kas avatud ametites on tööd vähem?", vastus,
-                      f'<div class="kaks">{figuur(f"Hõivatute arvu muutus {a0}–{a1}, %", "Eesti, 15–74-aastased hõivatud. ChatGPT tuli 2022. aasta lõpus.", J.muutus(rida, -6, 6, "Hõive muutus avatud ja teistes ametites", fookus=0), [("Eurostat, lfsa_egai2d", h.url, ""), ("ILO 2025", "https://webapps.ilo.org/static/english/intserv/working-papers/wp140/index.html", "")])}'
+                      f'<div class="kaks">{figuur(f"Hõivatute arvu muutus {a0}–{a1}, %", "Eesti, 15–74-aastased hõivatud; ametirühmad, mille arvu Eurostat avaldab mõlemal aastal. ChatGPT tuli 2022. aasta lõpus.", J.muutus(rida, -6, 6, "Hõive muutus avatud ja teistes ametites", fookus=0), [("Eurostat, lfsa_egai2d", h.url, ""), ("ILO 2025", "https://webapps.ilo.org/static/english/intserv/working-papers/wp140/index.html", "")])}'
                       f'<div>{nr_kast(h, True)}</div></div>',
                       ei_naita="Põhjust. Eesti majandus oli 2023–2024 langusel ja see mõjutas harusid eri moodi. Avatus ütleb, mida tehisaru suudab teha, mitte seda, kas töö kaob.",
                       lisa=f'<p>Kõige avatumates ametites (aste 3–4) töötas {a1}. aastal {pr(L["korge"], 0)}% hõivatutest (Eurostat, ametirühmade kaupa). '
@@ -850,16 +850,18 @@ def arendajale(A, O, K):
                  + (f'<p>Tehisarusüsteemide märksõnu oli üksikutes kuulutustes: {syst_t}.</p>' if syst_t else "")
                  + f'<p class="allikas">Allikas: <a href="{e(K["allikad"]["cv"][1])}">CV.ee kuulutused</a>, seire loendus '
                    f'{kp(O["kuupaev"])}; {it["loetavaid"]} loetava tekstiga IT-kuulutust.</p>')
-    def kes(u):
-        return f'<a href="{e(u["url"])}">{e(u["kes"])}</a>' if u.get("url") else e(u["kes"])
-    uu = "".join(f'<li><b>{kes(u)}</b>: {e(u["tulemus"])}<small>{e(u["valim"])}</small></li>' for u in K["uuringud_arendajad"])
-    parem = f'<p>Mida arendajate uuringud näitavad:</p><ul class="loend">{uu}</ul>'
+    # Loendis on ainult uuring, mille algallikale saab linkida (register.oskuste_kaart kontrollib). 23.12.2026 jäid välja
+    # kolm lingita uuringut; juhtlause ütleb ainult seda, mida loend ja tabel näitavad.
+    uu = "".join(f'<li><b><a href="{e(u["url"])}">{e(u["kes"])}</a></b>: {e(u["tulemus"])}<small>{e(u["valim"])}</small></li>'
+                 for u in K["uuringud_arendajad"])
+    parem = f'<p>Mida katsed näitavad:</p><ul class="loend">{uu}</ul>'
     return jaotis("arendajale", "Mis muutub arendaja oskustes?",
-                  'Kui kood tekib kiiremini, saab kitsaskohaks <b>ülevaatus ja testimine</b>; SQL ja Python on kuulutustes endiselt sagedased.',
+                  'Katsed annavad eri tulemuse: ühes valmis tehisaruga <b>26% rohkem ülesandeid</b>, teises töötasid kogenud '
+                  'arendajad 19% aeglasemalt. SQL ja Python on kuulutustes endiselt sagedased.',
                   f'<div class="kaks"><div>{vasak}</div><div>{parem}</div></div>'
                   f'<p class="viide">Arendajate tehisaru kasutus on lehel <a href="kasutus.html#it">„Kuidas töö muutub?“</a>, '
                   f'töövahendite üksikasjad <a href="toolaud.html">Töölaual</a>.</p>',
-                  ei_naita="Eesti arendajate tootlikkust. Eestis ei ole katset tehtud; uuringud on USA ja rahvusvaheliste ettevõtete kohta. "
+                  ei_naita="Eesti arendajate tootlikkust. Eestis ei ole katset tehtud; katsed on USA ja rahvusvaheliste ettevõtete kohta. "
                            "Kuulutuste loendus otsib märksõnu ega tea, kas oskus on nõue või eelis.")
 
 
@@ -917,8 +919,8 @@ def it_oppida(A, N, O):
             f'<small><a href="{e(it.url)}">{e(it.allikas)}</a>: ametirühm 25 (arendajad, analüütikud, administraatorid)</small></li>',
             f'<li><b>Tehisaru.</b> {viide(kas, f"IKT-spetsialistidest kasutas seda tööl {kas.tekst}")}, '
             f'teistest hõivatutest {pr(kas.lisa["muu"], 0)}%.<small><a href="{e(kas.url)}">{e(kas.allikas)}</a>, {e(kas.periood)}</small></li>',
-            '<li><b>Oskused.</b> Kitsaskohaks saavad koodi ülevaatus ja testimine: '
-            '<a href="#arendajale">„Mis muutub arendaja oskustes?“</a><small>Uuringud ja IT-kuulutuste loendus samal lehel</small></li>']
+            '<li><b>Oskused.</b> Kahe katse tulemused lähevad lahku: '
+            '<a href="#arendajale">„Mis muutub arendaja oskustes?“</a><small>Katsed ja IT-kuulutuste loendus samal lehel</small></li>']
     if kv:
         read.append(f'<li><b>Kuulutused.</b> {kv["k"]}<small><a href="{CV_URL}">CV.ee</a>, seire loendus. Signaal, mitte statistika: kuulutus ei ole töökoht'
                     + (f' ja seire on portaale lugenud alates {kp(aknad[1][0])}' if aknad else '') + '</small></li>')
@@ -1006,7 +1008,7 @@ def suund(A, N, tana):
     K = oskuste_kaart()
     out.append(jaotis("kaart", "Milliseid oskusi on vaja?",
                       'Edasijõudnud tehisaruoskusi vajab OECD hinnangul <b>alla 1% töötajatest</b>; teistele piisab baasoskustest ja oma rolli oskustest.',
-                      kihid_html(K),
+                      kihid_html(K) + f'<p class="allikas">Allikas: <a href="{e(K["allikad"]["oecd"][1])}">{e(K["allikad"]["oecd"][0])}</a>.</p>',
                       ei_naita=("Seda, kui palju iga oskust vaja on. Märk oskuse juures ütleb, mis liiki tõend seda toetab; "
                                 "ekspertide hinnang ja kuulutuste loendus ei ole mõõtmine."),
                       lisa=('<p>Kolm kihti on samad mis Eesti.ai pädevusmudelis (baas-, rakendus- ja eksperttase) ja OSKA tehisaru uuringus '
@@ -1155,7 +1157,11 @@ def suudab(A, N, tana):
     E = A["ennustused"]
     ees = [x for x in E["ennustused"] if x.get("tahtaeg", "") >= tana.isoformat()[:7]]
     ees.sort(key=lambda x: x["tahtaeg"])
-    rows = "".join(f'<li><b>{e(x["kes"])}</b>: {e(x["mida"])}<small>öeldud {kp(x["oeldud"])} · tähtaeg {kp(x["tahtaeg"])} · {e(x.get("toenaosus", ""))}</small></li>'
+    for x in ees[:8]:  # projekti juhis 23.12.2026: igal ennustusel on algallika link
+        if not str(x.get("url", "")).startswith("https://") or not x.get("allikas"):
+            raise AndmeViga(f"ennustused.json: ennustusel „{x['id']}“ puudub allikas või https-link")
+    rows = "".join(f'<li><b>{e(x["kes"])}</b>: {e(x["mida"])}<small>öeldud {kp(x["oeldud"])} · tähtaeg {kp(x["tahtaeg"])} · {e(x.get("toenaosus", ""))} · '
+                   f'<a href="{e(x["url"])}">{e(x["allikas"])}</a></small></li>'
                    for x in ees[:8])
     out.append(jaotis("ennustused", "Mida ennustatakse?",
                       f'Esimese ennustuse tähtaeg on <b>{kp(ees[0]["tahtaeg"])}</b>: siis selgub, kas {e(ees[0]["kes"])} hinnang pidas paika.',

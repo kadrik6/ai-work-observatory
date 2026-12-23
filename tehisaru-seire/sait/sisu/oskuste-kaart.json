@@ -49,10 +49,6 @@
     "cv": [
       "CV.ee kuulutused, seire loendus",
       "https://www.cv.ee/et/search"
-    ],
-    "martinlopez": [
-      "Martin-Lopez jt, IEEE TSE 2026",
-      ""
     ]
   },
   "kihid": [
@@ -152,14 +148,6 @@
           ]
         },
         {
-          "nimi": "Vastutus koodi eest",
-          "mis": "Mõista süsteemi ka siis, kui koodi kirjutas masin.",
-          "toend": "uuring",
-          "allikad": [
-            "martinlopez"
-          ]
-        },
-        {
           "nimi": "Tehisarusüsteemide ehitus",
           "mis": "LLM, RAG, agendid, MCP ja kvaliteedi mõõtmine.",
           "toend": "loendus",
@@ -182,28 +170,14 @@
     {
       "kes": "Cui jt, Management Science 2026",
       "valim": "4867 arendajat, välikatsed kolmes ettevõttes",
-      "tulemus": "26% rohkem valmis ülesandeid; vähem kogenud võitsid rohkem"
+      "tulemus": "26% rohkem valmis ülesandeid; vähem kogenud võitsid rohkem",
+      "url": "https://doi.org/10.1287/mnsc.2025.00535"
     },
     {
       "kes": "Becker jt, METR 2025",
       "valim": "16 kogenud avatud lähtekoodiga tarkvara arendajat, katse",
       "tulemus": "19% aeglasemalt, kuigi nad ise arvasid, et 20% kiiremini",
       "url": "https://arxiv.org/abs/2507.09089"
-    },
-    {
-      "kes": "Song jt, Information Systems Research 2026",
-      "valim": "GitHub Copiloti kasutus",
-      "tulemus": "kitsaskoht liigub koordineerimisse ja ülevaatusse"
-    },
-    {
-      "kes": "Martin-Lopez jt, IEEE TSE 2026",
-      "valim": "tarkvaraprojektid",
-      "tulemus": "koodi omanikutunne vähenes 12,5%"
-    },
-    {
-      "kes": "Maier jt 2026",
-      "valim": "metaanalüüs, 23 uuringut",
-      "tulemus": "tootlikkus kasvas, mõju õppimisele ei olnud statistiliselt oluline"
     }
   ],
   "oppida": [

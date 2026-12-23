@@ -71,6 +71,7 @@ def test_lehe_vaited_loeb_ainult_vaikimisi_nahtavat():
         assert peidus not in j["vaide_tekst"], peidus
     assert j["lingid"] == ["https://amet.example/teine"]  # peidetud ploki allikas ja saidi enda link ei loe
     assert j["lingid_klopsuga"] == ["https://peidus.example/"]  # 23.12.2026: klõpsu taga olev allikas on eraldi väljal
+    assert j["rasi"] == kontroll.rasi(j["vaide_tekst"], ["https://amet.example/teine", "https://peidus.example/"])
     assert V["jaotis:naide.html#allikata"]["lingid"] == [] and V["jaotis:naide.html#allikata"]["arve"] == 1
     assert V["jaotis:naide.html#pea"]["lingid"] == ["https://amet.example/tabel"]
 
