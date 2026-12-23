@@ -1,55 +1,55 @@
 {
-  "viimane_kontroll": "2026-12-22T12:56:00+02:00",
+  "viimane_kontroll": "2026-12-23T12:58:00+02:00",
   "allikad": [
     {
       "nimi": "ERR uudised (RSS)",
       "ok": true,
-      "markus": "22.12 hommik: Acino jätkulugu (Ravimiamet palus otsuse üle vaadata) lisatud; muu pole asjakohane"
+      "markus": "23.12 hommik: Ragn-Sellsi Kunda rehvihakketehase sulgemine (töötajate arvu pole, ei lisatud); muu pole asjakohane"
     },
     {
       "nimi": "ERR News (RSS)",
       "ok": true,
-      "markus": "22.12 hommik: uut pole (Kaljuranna ja koondamislaine tõlked juba levikus)"
+      "markus": "23.12 hommik: uut pole (Acino ja koondamislaine tõlked juba levikus)"
     },
     {
       "nimi": "Uudisteotsing (Eesti)",
       "ok": true,
-      "markus": "22.12 hommik: koondajate otsingud uut ei andnud; Lõuna-Eestlase Acino lugu juba levikus; Narva hotellide koondamised ilma arvuta (ei lisatud)"
+      "markus": "23.12 hommik: Kehra paberivabrik (325 töökohta ohus) arhiivi; EBS-i ja Haaga-Helia juhend arhiivi; Eesti Panga ülevaate tehisaru kaubavahetuse taustinfo lisatud (algallikas avatud); koondajate otsingud uut ei andnud"
     },
     {
       "nimi": "Uudisteotsing (maailm)",
       "ok": true,
-      "markus": "22.12 hommik: IPPR/Bloomberg tehisaru maksustamine (UK) lisatud; ECB blogi ja KOF-i intervjuu levikusse; NYT rea URL parandatud"
+      "markus": "23.12 hommik: uusi asjakohaseid lugusid pole (SAP, NYT ja Raymondi-Dilloni uuring juba sees; Salesforce'i kuuldus ja aastakokkuvõtted välja)"
     },
     {
       "nimi": "Challenger kuuaruanne",
       "ok": true,
-      "markus": "22.12: Challengerit ei kontrollitud (esimene neljapäev oli 3.12)"
+      "markus": "23.12: Challengerit ei kontrollitud (järgmine 7.1.2027)"
     },
     {
       "nimi": "Arenguseire Keskus (RSS)",
       "ok": true,
-      "markus": "22.12 hommik: uusim 21.12 (Arenguseire tuntus), teema pole töö ega tehisaru"
+      "markus": "23.12 hommik: uusim 21.12 (Arenguseire tuntus), uut pole"
     },
     {
       "nimi": "Eesti.ai uudised",
       "ok": true,
-      "markus": "22.12 hommik: uusim 11.12, uut pole"
+      "markus": "23.12 hommik: uusim 11.12, uut pole"
     },
     {
       "nimi": "Statistikaamet uudised",
       "ok": true,
-      "markus": "22.12 hommik: uusim 21.12 (Mis on Eesti elus hästi?), uut asjakohast pole"
+      "markus": "23.12 hommik: uusim andmelugude TOP10, uut asjakohast pole"
     },
     {
       "nimi": "Riigi otsingud (site: ja uudised)",
       "ok": true,
-      "markus": "22.12 hommik: justdigi asekantsleri ametisse nimetamine ja riskikoolitus (ei lisatud), RIA Hiina tehnoloogia ja tehisaruagentide PDF (dokument ilma uudiseta), Riigikantselei konkurss; uusi otsuseid ega eelnõusid pole"
+      "markus": "23.12 hommik: justdigi asekantsleri ametisse nimetamine, Riigikantselei konkursid, valitsuse 17.12 pressikonverents ilma otsuseta (ei lisatud); uusi otsuseid, eelnõusid ega hankeid pole"
     },
     {
       "nimi": "OECD uudised (otsing)",
       "ok": true,
-      "markus": "22.12 hommik: uut OECD uudist pole"
+      "markus": "23.12 hommik: uut OECD uudist pole"
     },
     {
       "nimi": "Riikide strateegiad",

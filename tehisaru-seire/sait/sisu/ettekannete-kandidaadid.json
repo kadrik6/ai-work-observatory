@@ -1,6 +1,54 @@
 {
  "kandidaadid": [
   {
+   "id": "7fZ3jWzCzYg",
+   "allikas": "ilo",
+   "pealkiri": "Labour law compliance in Egypt’s textile and garment sector",
+   "avaldatud": "2026-12-22",
+   "url": "https://www.youtube.com/watch?v=7fZ3jWzCzYg",
+   "leitud": "2026-12-22",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "Ojbl8McZ57s",
+   "allikas": "oecd",
+   "pealkiri": "Are young people worse off than their parents? Jobs, housing and trust",
+   "avaldatud": "2026-12-21",
+   "url": "https://www.youtube.com/watch?v=Ojbl8McZ57s",
+   "leitud": "2026-12-22",
+   "olek": "uus",
+   "subtiitrid": false,
+   "vajab_teksti": true
+  },
+  {
+   "id": "fP8eWr6W1og",
+   "allikas": "ilo",
+   "pealkiri": "Small savings, big impact for families",
+   "avaldatud": "2026-12-21",
+   "url": "https://www.youtube.com/watch?v=fP8eWr6W1og",
+   "leitud": "2026-12-22",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "mindscape-holiday-message-2026-multitermism-and-the-landscape-of-futur",
+   "allikas": "mindscape",
+   "pealkiri": "Holiday Message 2026 | Multitermism and the Landscape of Futures",
+   "avaldatud": "2026-12-21",
+   "url": "https://preposterousuniverse.com/podcast/2026/12/21/holiday-message-2026-multitermism-and-the-landscape-of-futures/",
+   "tekst_url": "https://preposterousuniverse.com/podcast/2026/12/21/holiday-message-2026-multitermism-and-the-landscape-of-futures/",
+   "leitud": "2026-12-22",
+   "olek": "uus"
+  },
+  {
+   "id": "uttv-44543",
+   "allikas": "uttv",
+   "pealkiri": "Defense of a doctoral thesis:&nbsp;Fauzia Khan &quot;Simulation-based safety testing of automated driving systems&quot;",
+   "avaldatud": "2026-12-10",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44543",
+   "leitud": "2026-12-22",
+   "olek": "teemaväline"
+  },
+  {
    "id": "lex-fridman-boris-cherny-katelyn-lesse",
    "allikas": "lex-fridman",
    "pealkiri": "#507 – Anthropic, Claude, Claude Code, AI Agents & the Future of Programming",
@@ -3951,56 +3999,6 @@
    "olek": "vana"
   },
   {
-   "id": "lex-fridman-andrew-huberman-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#164 – Andrew Huberman: Sleep, Dreams, Creativity & the Limits of the Human Mind",
-   "avaldatud": "2021-02-28",
-   "url": "https://lexfridman.com/andrew-huberman-2/",
-   "tekst_url": "https://lexfridman.com/andrew-huberman-2/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-eric-weinstein-4",
-   "allikas": "lex-fridman",
-   "pealkiri": "#163 – Eric Weinstein: Difficult Conversations, Freedom of Speech, and Physics",
-   "avaldatud": "2021-02-23",
-   "url": "https://lexfridman.com/eric-weinstein-4/",
-   "tekst_url": "https://lexfridman.com/eric-weinstein-4/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jim-keller-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#162 – Jim Keller: The Future of Computing, AI, Life, and Consciousness",
-   "avaldatud": "2021-02-18",
-   "url": "https://lexfridman.com/jim-keller-2/",
-   "tekst_url": "https://lexfridman.com/jim-keller-2/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jason-calacanis",
-   "allikas": "lex-fridman",
-   "pealkiri": "#161 – Jason Calacanis: Startups, Angel Investing, Capitalism, and Friendship",
-   "avaldatud": "2021-02-15",
-   "url": "https://lexfridman.com/jason-calacanis/",
-   "tekst_url": "https://lexfridman.com/jason-calacanis/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-brendan-eich",
-   "allikas": "lex-fridman",
-   "pealkiri": "#160 – Brendan Eich: JavaScript, Firefox, Mozilla, and Brave",
-   "avaldatud": "2021-02-12",
-   "url": "https://lexfridman.com/brendan-eich/",
-   "tekst_url": "https://lexfridman.com/brendan-eich/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
    "id": "mindscape-ama-december-2026",
    "allikas": "mindscape",
    "pealkiri": "AMA | December 2026",
@@ -4974,10 +4972,10 @@
   "oecd-ai": "UCl4praikeBNNxiSVpAvxwkA",
   "ilo": "UCrlcu5KChYyHwXlIeD7oLUg",
   "stanford-hai": "UChugFTK0KyrES9terTid8vA",
-  "uttv": 44523,
+  "uttv": 44543,
   "tds": "UC9ptGynkOPe3vFRW6otoI3g"
  },
- "uuendatud": "2026-12-21",
+ "uuendatud": "2026-12-23",
  "vead": [],
  "nahtud_vanad": [
   "-1xJ1vQXH6M",
