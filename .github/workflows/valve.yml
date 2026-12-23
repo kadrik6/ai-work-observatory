@@ -1,0 +1,53 @@
+name: valve
+
+# Andmeuuenduse valve (23.12.2026). Igapäevane statistika kukkus 17.–23.12 iga päev ja keegi ei märganud seda.
+# Kui mõni andmeid uuendav töövoog kukub, katkeb või aegub main-harul, avab valve GitHubis teate (issue).
+# Ühe töövoo kohta on korraga üks teade; kui töövoog jälle läbib, sulgeb valve selle ise.
+# Töövoog ei loe repo koodi ega muuda andmeid: õigus on ainult teadetele.
+
+on:
+  workflow_run:
+    workflows: [sait-andmed, hanked, ettekanded, logod, seire]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  issues: write
+
+concurrency:
+  group: valve-${{ github.event.workflow_run.name }}
+  cancel-in-progress: false
+
+jobs:
+  teade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.event.workflow_run.conclusion != 'skipped'
+    steps:
+      - name: Ava või sulge teade
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TOO: ${{ github.event.workflow_run.name }}
+          TULEMUS: ${{ github.event.workflow_run.conclusion }}
+          LINK: ${{ github.event.workflow_run.html_url }}
+        run: |
+          set -euo pipefail
+          PEALKIRI="Andmeuuendus ei läbinud: $TOO"
+          NR=$(gh api "repos/$REPO/issues?state=open&per_page=100" --paginate \
+               --jq ".[] | select(.pull_request == null and .title == \"$PEALKIRI\") | .number" | head -n 1)
+          if [ "$TULEMUS" = "success" ]; then
+            if [ -n "$NR" ]; then
+              gh api "repos/$REPO/issues/$NR/comments" -f body="Töövoog läbis jälle: $LINK" --silent
+              gh api -X PATCH "repos/$REPO/issues/$NR" -f state=closed --silent
+              echo "Teade $NR on suletud"
+            else
+              echo "Kõik korras, avatud teadet pole"
+            fi
+          elif [ -n "$NR" ]; then
+            echo "Teade $NR on juba avatud"
+          else
+            gh api "repos/$REPO/issues" -f title="$PEALKIRI" --silent \
+              -f body="Töövoog „${TOO}“ lõppes tulemusega „${TULEMUS}“. Saidil on seni eelmise seisu arvud. Logi: $LINK"
+            echo "Teade on avatud"
+          fi
