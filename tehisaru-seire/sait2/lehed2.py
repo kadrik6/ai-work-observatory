@@ -465,17 +465,17 @@ def tooliigid(am):
     return sorted(out, key=lambda r: -r["avatud"])
 
 
-# Ameti kaardi kolm plokki (A1): id on aadressi lõpus (too.html#amet-2411/praegu), nimi on nupul.
+# Ameti kaardi kolm plokki (A1): id on aadressi lõpus (index.html#amet-2411/praegu), nimi on nupul.
 KAARDI_PLOKID = (("oppida", "Mida õppida?"), ("praegu", "Mis praegu toimub?"), ("liikuda", "Kuhu liikuda?"))
 
 REDELI_SILT = {"4": "Kõige rohkem ülesandeid", "3": "Palju ülesandeid", "2": "Osa ülesandeid", "1": "Vähe ülesandeid",
                "minimaalne": "Üksikuid ülesandeid", "ei": "Ülesandeid ei puuduta"}
 
 
-def minu_amet(A, avaleht=False):
-    """Ameti otsing (Kadri „jah kõik“ 13.12.2026: päris saidi leht „Minu amet“ tuleb lehele „Kas töö kaob?“).
+def minu_amet(A):
+    """Ameti otsing avalehel, ainult ühes kohas. Kuni 23.12.2026 oli sama plokk ka lehel „Kas töö kaob?“ (iseseisev ring 2).
     Andmed ja arvutus on samad mis päris saidil (sait/minu_amet.py); otsing ja kaart on v2.js-is. Ilma skriptita jääb
-    ametirühmade tabel. Link ametile on kujul too.html#amet-2411."""
+    ametirühmade tabel. Link ametile on kujul index.html#amet-2411; vana link too.html#amet-2411 suunab avalehele (v2.js)."""
     import json
     import minu_amet as M
     from andmekiht import ASTMED, PA633_URL
@@ -539,15 +539,18 @@ def minu_amet(A, avaleht=False):
              f'<span class="gs">Rida on ILO aste, pikkus on osa Eesti palgatöötajatest (2022), iga lõik on üks amet. Klõpsa lõiku või otsi oma amet.</span></figcaption>'
              f'<div class="rd" role="img" aria-label="Eesti töötajad ILO astmete järgi: '
              + "; ".join(f'{M.ASTE_NIMI[a]} {pr(K["osa"][a], 0)}%' for a in ASTMED) + f'">{"".join(redel_read)}</div></figure>')
-    sisu = (f'<div class="ma-ala"><div class="ma-yla"><div class="ma-vasak">'
+    sisu = (f'<div class="ma-ala">'
             f'<div class="ma-otsi" hidden><label for="ma-sisend">Leia oma amet</label>'
             f'<div class="ma-kombo"><input id="ma-sisend" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ma-valikud" placeholder="nt projektijuht, nõunik, õpetaja">'
             f'<ul id="ma-valikud" class="ma-valikud" role="listbox" aria-label="Ametinimetused" hidden></ul></div>'
-            # Kaart on jooniste all ja valik lehte ei keri (15.12.2026), seega juhatab kaardini see rida; koht on alati
-            # reserveeritud, et valik midagi ei nihutaks.
-            f'<p class="ma-alla"><button type="button" id="ma-alla" hidden>Ameti kaart: mida õppida, mis toimub, kuhu liikuda ↓</button></p></div>'
+            f'</div>'
             f'<noscript><p class="allikas">Ameti otsing vajab JavaScripti. Ametirühmade kokkuvõte on allpool jaotises „Ametirühmad tabelina“.</p></noscript>'
-            f'{ryhmad_}</div>{redel}</div>'
+            # Otsingust valitud ameti kaart avaneb kohe otsingu all (23.12.2026): enne oli see 12 tööliigi ja redeli all,
+            # 1240 px kõrgusel, ja vastuseni jõudis kahe klõpsuga. Leht ise endiselt ei keri (Kadri 15.12.2026).
+            f'<div id="ma-koht"></div>'
+            f'<div class="ma-yla">{ryhmad_}<div class="ma-parem">{redel}'
+            # Redeli lõigu või tööliigi loendi valikul jääb kaart jooniste alla ja selleni juhatab see rida
+            f'<p class="ma-alla"><button type="button" id="ma-alla" hidden>Ameti kaart: mida õppida, mis toimub, kuhu liikuda ↓</button></p></div></div>'
             f'<div class="ma-vastus"><ul id="ma-tulemused" class="ma-tul" aria-live="polite"></ul>'
             # Ring „Ameti kaart töövooks“ (Kadri 21.12.2026: „kõik sobib, jah.“; A1): kaardi ülaosas on avatuse lause ja
             # inimeste arv, selle all kolm nuppu. Korraga on lahti üks plokk ja valik jääb aadressi (v2.js), nii et
@@ -576,7 +579,7 @@ def minu_amet(A, avaleht=False):
             f'<div class="ma-plokk"><h4>Tehisaru kuulutustes</h4><p id="ma-pr-t"></p></div>'
             f'<div class="ma-plokk"><h4>Uudised ja koondamised</h4><p id="ma-pr-u"></p>'
             f'<p>Koondamisteated nimetavad ainult laia tööliiki, mitte ametit. '
-            f'<a href="{"too.html" if avaleht else ""}#koondamised">Vaata, kes on koondanud</a>.</p></div></div>'
+            f'<a href="too.html#koondamised">Vaata, kes on koondanud</a>.</p></div></div>'
             f'<p class="ma-signaal"><b>Signaal, mitte statistika.</b> Kuulutus ei ole töökoht'
             + (f' ja seire on portaale lugenud alates {kp(portaalid[1][0])}, nii et aastaaja mõju ei ole teada' if portaalid else '') +
             f'. Ametit ei saa kuulutusega siduda: näidatud on ametikoodile lähim CV.ee valdkond ja see seos on seire oma. '
@@ -595,7 +598,6 @@ def minu_amet(A, avaleht=False):
             f'sama haridust ega kutsenõudeid.</p>'
             f'<p class="ma-edasi">Edasi: Töötukassa <a href="{M.TK_NOUSTAMINE}">karjäärinõustamine</a> (tasuta ka töötavale inimesele) · '
             f'<a href="{M.TK_KOONDAMINE}">Töötukassa juhend koondamise korral</a> · <a href="{M.OSKA_URL}">OSKA tööjõuvajaduse prognoos</a>'
-            + ("" if avaleht else ' · <a href="laud-ettevotlus.html#l-minu-ala">Oled ettevõtja? Vaata oma tegevusala</a>') +
             f'</p></div>'
             # Aste mõõdab, mida tehisaru suudab ise teha, mitte kasutust (Kadri 15.12.2026: „see sõltub täiesti inimesest“).
             # Märkus on kaardi jaluses, et lahtine plokk mahuks koos nuppudega sülearvuti ekraanile.
@@ -635,9 +637,11 @@ def too(A, N, tana):
                            ("koondamisteated: seire uudiste loendus", ko.url, "")],
                kys("too")[3])]
     J_ = ko.lisa["juhtumid"]
-    # Kadri 14.12.2026: leht on inimesele, kes otsib oma ameti kohta infot; otsing ja rühmade pilt on kohe lehe pea all.
+    # Oma ameti otsing on avalehel (15.12.2026 kaks ust); siin oli sama plokk teist korda ja lehe enda vastus algas
+    # alles 1540 px kõrguselt. Nüüd on siin üks rida lingiga (iseseisev ring 2, 23.12.2026).
     # Kadri 15.12.2026: uudised on ainult uudiste lehel, mitte küsimuste lehtedel.
-    out.append(minu_amet(A))
+    out.append('<p class="oma-amet">Otsid oma ametit? <a href="index.html#minu-amet">Vali see avalehel</a> ja näed, kui palju '
+               'selle ülesandeid saab tehisaru teha, mida õppida ja kuhu liikuda.</p>')
 
     # 1. Hõive avatud ja teistes ametites
     a0, a1 = L["a0"], L["a1"]
@@ -654,7 +658,7 @@ def too(A, N, tana):
                       f'<div>{nr_kast(h, True)}</div></div>',
                       ei_naita="Põhjust. Eesti majandus oli 2023–2024 langusel ja see mõjutas harusid eri moodi. Avatus ütleb, mida tehisaru suudab teha, mitte seda, kas töö kaob.",
                       lisa=f'<p>Kõige avatumates ametites (aste 3–4) töötas {a1}. aastal {pr(L["korge"], 0)}% hõivatutest (Eurostat, ametirühmade kaupa). '
-                           f'Lehe ülaosas on sama näitaja {pr(A["kokkupuude"]["osa"]["3"] + A["kokkupuude"]["osa"]["4"], 0)}%: see on arvutatud '
+                           f'Avalehel on sama näitaja {pr(A["kokkupuude"]["osa"]["3"] + A["kokkupuude"]["osa"]["4"], 0)}%: see on arvutatud '
                            f'Statistikaameti 2022. aasta palgastruktuuri andmetest ameti täpsusega ja hõlmab ainult palgatöötajaid. '
                            f'Ameti avatus on ILO hinnang ülesannete kaupa '
                            f'Poola ametiklassifikaatori järgi; Eesti ametite sisu võib erineda. Alla {PIIR_HOIVE_PR}% vahet seire Eesti kohta ei tõlgenda, '
@@ -1449,7 +1453,7 @@ def tana_leht(A, N, tana, vastused):
                '<span>Töötajana</span><small>amet või tööliik</small></button>'
                '<button type="button" class="uks" data-uks="ettevotja" aria-controls="uks-ettevotja" aria-pressed="false">'
                '<span>Ettevõtjana</span><small>tegevusala ja suurus</small></button></div>')
-    out.append(f'<div class="uks-paneel" id="uks-tootaja">{minu_amet(A, avaleht=True)}</div>'
+    out.append(f'<div class="uks-paneel" id="uks-tootaja">{minu_amet(A)}</div>'
                f'<div class="uks-paneel" id="uks-ettevotja">{ettevotja_uks(A)}{ettevotete_suurus(A)}</div>')
 
     # Viimase 30 päeva otsused ja statistika uuendused (uudised on uudiste lehel)

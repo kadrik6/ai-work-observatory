@@ -338,7 +338,13 @@ details.avaleht-uus[open] > summary { margin-bottom: 8px; }
 .ma-ala .ma-otsi label { font-size: 16px; }
 .ma-ala .ma-otsi input { font-size: 16px; min-height: 44px; padding: 8px 12px; }
 .ma-valikud { position: absolute; left: 0; right: 0; top: 100%; z-index: 30; box-shadow: 0 8px 24px rgb(0 0 0 / 14%); }
-.ma-ryhmad { margin: 22px 0 0; }
+.ma-ryhmad { margin: 0; }
+.ma-yla { margin-top: 22px; }
+#ma-koht .ma-kaart { max-width: none; margin: 14px 0 6px; }
+/* otsingu all on ameti nimi juba pealkirjas ja otsiväljal; ekraanilugejale jääb see ka kaardile */
+#ma-koht #ma-nimi .nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#ma-koht #ma-nimi small { margin-top: 0; }
+.oma-amet { margin: 20px 0 0; font-size: 16px; color: var(--ink-2); }
 .ma-ryhmad figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 6px; }
 .ma-ryhmad figcaption .gt { font-weight: 600; font-size: 16px; }
 .ma-legend { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13.6px; color: var(--ink-3); }
@@ -435,7 +441,7 @@ details.avaleht-uus[open] > summary { margin-bottom: 8px; }
 @media (max-width: 560px) { .ma-n, .u-ala button { min-height: 44px; } .ma-alla { min-height: 44px; } .ma-alla button { min-height: 44px; display: inline-flex; align-items: center; }
   .ma-li button { min-height: 44px; display: inline-flex; align-items: center; } .ma-kuidas summary { min-height: 44px; } .ma-paneel .ma-osk { grid-template-columns: minmax(0, 1fr); } }
 /* Kitsal ekraanil: otsing, siis redel (valiku tulemus on kohe näha), siis tööliigid */
-@media (max-width: 63.99rem) { .ma-vasak { display: contents; } .ma-otsi { order: 1; } .ma-redel { order: 2; } .ma-ryhmad { order: 3; margin-top: 0; } }
+@media (max-width: 63.99rem) { .ma-parem { order: 1; } .ma-ryhmad { order: 2; } }
 @media (max-width: 560px) {
   .ma-ala .ma-otsi { max-width: none; }
   .ma-ryhmad .ma-12 button.r { grid-template-columns: minmax(0, 1fr) 40px; row-gap: 4px; min-height: 44px; padding: 6px 4px; }

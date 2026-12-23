@@ -86,6 +86,8 @@ def _lingitekstid(sisu, uus, kysimused):
     nimed = {f: m for _, f, m, _ in kysimused}
     muster = (r'<a href="(' + "|".join(map(re.escape, nimed)) + r')(#[^"]*)?">(?:'
               + "|".join(map(re.escape, VANAD_LINGITEKSTID)) + r")</a>")
+    # „Minu amet“ ei ole enam oma leht: ameti valik on avalehel (23.12.2026)
+    sisu = re.sub(r'\bleht <a href="index\.html">Minu amet</a>', '<a href="index.html#minu-amet">avaleht</a>', sisu)
     sisu = re.sub(muster, lambda m: f'<a href="{m.group(1)}{m.group(2) or ""}">„{nimed[m.group(1)]}“</a>', sisu)
     return re.sub(r'\s*<a href="' + re.escape(uus) + r'">[^<]*</a>', "", sisu)
 
