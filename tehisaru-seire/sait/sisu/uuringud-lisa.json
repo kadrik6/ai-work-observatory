@@ -13,7 +13,8 @@
 "valim": "USA statistikaameti Quarterly Workforce Indicators 2006–2025, 22–24-aastased võrreldes 25–54-aastastega viies kutseteenuste harus",
 "leid": "2022. aasta lõpust 2025. aasta lõpuni vähenes 22–24-aastaste hõive arvutiteenustes 27,0% ja konsultatsioonis 19,4%, kuigi kogu hõive muutus −4,2% ja +1,3%. Advokaadibüroodes ja inseneriteenustes noorte hõive kasvas. Noorte ja vanemate hõive suhte langus neis kahes harus on suurem kui ükski varasem kolmeaastane langus alates 2006. aastast. Autorid ütlevad, et analüüs ei näita, kui palju selle põhjustas tehisaru.",
 "lisatud": "2026-11-05",
-"seire_kinnitatud": "2026-11-08"
+"seire_kinnitatud": "2026-11-08",
+"uuringu_liik": "eelretsenseeritud"
 },
 {
 "id": "yu2026",
@@ -29,7 +30,8 @@
 "valim": "754 ametit, 21 töötingimuste tunnust O*NET-ist, kaks tehisaru kokkupuute mõõdikut",
 "leid": "Ametites, kus tehisaru kokkupuude on suurem, on keskmiselt vähem igavat, räpast ja ohtlikku tööd. Kui arvestada füüsilist koormust, haridust ja palka, seos nõrgeneb ja ühe mõõdiku järgi kaob. Tehisaru puudutab seega eeskätt ameteid, kus rasket ja ohtlikku tööd on niigi vähem.",
 "lisatud": "2026-11-05",
-"seire_kinnitatud": "2026-11-08"
+"seire_kinnitatud": "2026-11-08",
+"uuringu_liik": "töödokument"
 },
 {
 "id": "mehdi2026",
@@ -45,7 +47,8 @@
 "valim": "Tööjõu-uuring, 15–64-aastased palgatöötajad, jaan 2006 – aug 2026; ametid jaotatud tehisaru kokkupuute ja täiendavuse järgi (C-AIOE)",
 "leid": "Laialdast tõendit ei ole, et tehisaru oleks pärast ChatGPT tulekut (nov 2022) vähendanud värbamist või suurendanud töölt lahkumist; määrad on ajaloolises vahemikus. Noorte (15–29) värbamine langes ka ametites, mida tehisaru vähe puudutab (4,0% → 3,3%), tehisarule avatud ametites 3,2% → 3,0%. Autorid nimetavad tulemusi varaseks.",
 "lisatud": "2026-11-06",
-"seire_kinnitatud": "2026-11-08"
+"seire_kinnitatud": "2026-11-08",
+"uuringu_liik": "ametlik aruanne"
 },
 {
 "id": "rba2026",
@@ -60,7 +63,8 @@
 "kus": "Austraalia",
 "valim": "Austraalia tööturu andmed (töökuulutused, hõive, töötunnid, töö leidmine); ametid jaotatud tehisaru kokkupuute järgi",
 "leid": "Keskpanga järgi on vähe tõendeid, et tehisaru oleks Austraalia tööturgu seni oluliselt häirinud. Tehisarule enim avatud ametites on uute töökuulutuste voog aeglustunud veidi rohkem ning hõive ja töötunnid kasvanud veidi aeglasemalt, eriti noortel; töö leidmise määras erinevust ei ole. Analüüs on kirjeldav, mitte põhjuslik, ja erinevus võib peegeldada ka majandustsüklit.",
-"lisatud": "2026-11-09"
+"lisatud": "2026-11-09",
+"uuringu_liik": "ametlik aruanne"
 },
 {
 "id": "zhao2026",
@@ -75,7 +79,8 @@
 "kus": "33 ettevõtet (riiki kokkuvõte ei nimeta)",
 "valim": "50 000 töökuulutust 33 ettevõttelt aastatel 2023–2025; ülesanded seotud O*NET-i tööülesannetega ja Copiloti ning Claude'i kasutusest tuletatud tehisaru kokkupuutega",
 "leid": "Tehisaru otsene mainimine töökuulutustes kasvas 66%, kuid suur osa sellest kasvust on väljaspool tööülesannete kirjeldust. Tehisarule enam avatud tööülesanded on kuulutustes veidi harvemad, kuid osakaaluna kõigist ülesannetest langus on väike. Samas seotakse just neid ülesandeid üha sagedamini otsese tehisaru kasutamisega. Uuring on kirjeldav eeltrükk ja kuulutused näitavad tööandja soovi, mitte tegelikku tööd.",
-"lisatud": "2026-11-10"
+"lisatud": "2026-11-10",
+"uuringu_liik": "töödokument"
 },
 {
 "id": "bok2026",
@@ -90,7 +95,8 @@
 "kus": "Lõuna-Korea",
 "valim": "15–29-aastaste ja 50-ndates töötajate töökohad harude kaupa juunist 2022 juunini 2026 (Chosun Ilbo järgi pensioniameti registriandmed)",
 "leid": "Noorte töökohti oli neli aastat hiljem 285 000 võrra vähem ja 94% sellest langusest oli tehisaru suure mõjuga harudes, näiteks IT-teenustes (−31,4%) ja programmeerimises (−16,6%). Samal ajal kasvas 50-ndates töötajate töökohtade arv 230 000 võrra. Aruanne ei väida, et põhjus on ainult tehisaru: osa mõjust võib tulla rahvastiku vähenemisest, ja autori sõnul tehisaru kiirendab noorte karjääriredeli kahanemist. Korea Tööinstituudi teine analüüs ei leidnud tehisaruga kattuvates ametites olulist töökohtade kadu.",
-"lisatud": "2026-11-12"
+"lisatud": "2026-11-12",
+"uuringu_liik": "ametlik aruanne"
 },
 {
 "id": "zhang2026",
@@ -106,7 +112,8 @@
 "valim": "89 föderaalset kohturingkonda (erinevuste erinevuse analüüs), lisaks advokaadibüroode tulu- ja hõiveandmed",
 "leid": "Ilma advokaadita kohtuasjade osakaal (v.a vangide avaldused) kasvas 2025. eelarveaastaks 6,6 protsendipunkti, ka pärast varasema trendiga arvestamist. Juristide hõive ei liikunud pärast 2022. aastat märgatavalt büroodest klientide juurde. Suurimate büroode tulu kasvas 2025. aastal 13%, kuigi arveldatud tunnid jäid peaaegu samaks, ja odavamate büroode nõudlus kasvas kiiremini. Autorite sõnul algas suur osa tööjaotuse muutusest juba enne generatiivset tehisaru.",
 "lisatud": "2026-11-20",
-"seire_kinnitatud": "2026-11-26"
+"seire_kinnitatud": "2026-11-26",
+"uuringu_liik": "töödokument"
 },
 {
 "id": "yu2026sp500",
@@ -122,7 +129,8 @@
 "valim": "S&P 500 ettevõtted 2016–2025, sügava tehisarukasutuse mõõdik SEC 10-K aastaaruannete põhjal",
 "leid": "2025. aastal oli 11% S&P 500 ettevõtetest tehisaru sügavalt äriprotsessidesse lõiminud ja veel 10% kasutas seda toodete või teenuste tootmises. Kasutus on 2022. aasta 5%-st enam kui neljakordistunud; tehnoloogiasektor annab kaks kolmandikku sügavast kasutusest. Kasumlikkus järgib J-kõverat, kuid investeeringutes ja tootlikkuses erinevust ei leitud.",
 "lisatud": "2026-11-20",
-"seire_kinnitatud": "2026-11-26"
+"seire_kinnitatud": "2026-11-26",
+"uuringu_liik": "töödokument"
 },
 {
 "id": "sahnoun2027",
@@ -138,7 +146,8 @@
 "valim": "OECD riikide paneelandmed 2000–2023, hõive kolme haridustaseme kaupa (dünaamiline paneelmudel)",
 "leid": "Tehisaru kasutuse kasvuga käib kaasas kõrgharidusega töötajate hõive paranemine ja keskmise haridusega töötajate suurem haavatavus, ehk tööturu polariseerumine. Riikides, kus innovatsiooni on rohkem, muutub tehisaru tootlikkuse kasv sagedamini uuteks töökohtadeks. Kokkuvõte arve ei anna ja riigitasandi seos ei tõesta põhjust.",
 "lisatud": "2026-11-24",
-"seire_kinnitatud": "2026-11-26"
+"seire_kinnitatud": "2026-11-26",
+"uuringu_liik": "eelretsenseeritud"
 },
 {
 "id": "raymond2026",
@@ -154,7 +163,8 @@
 "valim": "5414 rahvusvahelist firmat, kus töötab 38% USA programmeerijatest; GitHub Copiloti kasutuselevõtt firmade tarkvarahangete ette määratud tsüklite järgi",
 "leid": "Aasta pärast GitHub Copiloti kasutuselevõttu palkasid firmad kvartalis 29% vähem tehnilisi töötajaid. Lahkumisi, tehniliste töötajate koguarvu ega vakantsuse kestust see ei muutnud. Värbamine vähenes eelkõige noorematel tehnilistel ametikohtadel, kus on kõige rohkem kodeerimist. Tulemus kehtib firmade kohta, kes võtsid tööriista kasutusele hanketsükli tõttu; tegu on retsenseerimata eeltrükiga.",
 "lisatud": "2026-11-25",
-"seire_kinnitatud": "2026-11-26"
+"seire_kinnitatud": "2026-11-26",
+"uuringu_liik": "töödokument"
 },
 {
 "id": "skans2026",
@@ -170,7 +180,8 @@
 "valim": "Rootsi registriandmed kuni 2026. aasta suveni: töötajaid ja firmasid siduvad maksuandmed, käibemaksuandmed ning haridus- ja vanuseregistrid; tehisarule avatus ametite ülesannete järgi",
 "leid": "Tööturul tervikuna olulise ümberkujunemise märke ei ole; pigem on liikuvus ebatavaliselt madal, eriti tehisarule avatud majanduse osas. Tehisarule avatud firmad pole töötajaid üldiselt vähendanud ja seal töötajate tulud kasvavad. Samas on tehisarule avatud erialade värsketel kõrgkoolilõpetajatel järjest raskem tööle saada ja üha vähem neist alustab tehisarule avatud firmas. Tegu on kirjeldava jälgimisega, mis põhjust ei tõesta.",
 "lisatud": "2026-11-26",
-"seire_kinnitatud": "2026-11-26"
+"seire_kinnitatud": "2026-11-26",
+"uuringu_liik": "ametlik aruanne"
 },
 {
 "id": "ecbces2026",
@@ -186,7 +197,8 @@
 "valim": "EKP tarbijate ootuste uuring (CES), august 2026: rahvastikuga kaalutud küsitlus 11 euroala riigi 18–64-aastaste töötajate seas",
 "leid": "44% euroala töötajatest kasutas tehisaru tööl vähemalt kord nädalas ja 18% iga päev. Töötajad ootavad, et viie aasta pärast kasutab tehisaru 46% nende sektori töötajatest (aasta varem oodati 34%). Kasutajatest 56% ütleb, et teeb tehisaruga rohkem tööd ja 47%, et kvaliteetsemat. Tarbijad peavad tehisaru pigem töökaotuse riskiks kui sissetuleku kasvatajaks. Mõju tööle on vastajate enda hinnang.",
 "lisatud": "2026-11-28",
-"seire_kinnitatud": "2026-11-28"
+"seire_kinnitatud": "2026-11-28",
+"uuringu_liik": "töödokument"
 },
 {
 "id": "imfando2026",
@@ -202,7 +214,8 @@
 "valim": "üle 700 miljoni veebikuulutuse kuni 2026. aasta aprillini; erinevuste erinevuse meetod, võrreldakse sama riigi, haru ja kuu sees tehisarule enam ja vähem avatud ameteid",
 "leid": "Tehisarule enam avatud ametites langes tööandjate nõudlus ligi 10% võrreldes vähem avatud ametitega. Langus tekkis 2024–2025 ega ole süvenenud, kuigi tehisaru võimekus kasvas. Uusi tehisaruoskusi (nt RAG, agentide ehitamine) küsitakse kõige rohkem just enam avatud ametites ja neid oskusi küsivates firmades kasvab kuulutuste arv kiiremini.",
 "lisatud": "2026-11-29",
-"seire_kinnitatud": "2026-11-29"
+"seire_kinnitatud": "2026-11-29",
+"uuringu_liik": "töödokument"
 },
 {
 "id": "oecdais2026",
@@ -218,7 +231,8 @@
 "valim": "üle 8000 tööandja ja üle 22 000 töötaja esinduslik küsitlus 2026",
 "leid": "Tehisaru kasutavatest tööandjatest 11% vähendas viimase aasta jooksul töötajate arvu, kuid ainult umbes 1% kõigist ütleb, et tehisaru oli selle peamine põhjus; töötajaid lisas 39%. Kui tehisaru oli vähendamises osaline, said rohkem pihta karjääri alguses olevad (47% vs 9%) ja madalama oskustasemega töötajad, kuid see puudutab vaid 1,7% tehisaru kasutavatest tööandjatest. Töötajatest 16% on väga mures töökoha kaotuse pärast järgmisel aastal. Tegu on enda öeldu põhjal küsitlusega ja suletud firmad ei ole valimis.",
 "lisatud": "2026-12-01",
-"seire_kinnitatud": "2026-12-01"
+"seire_kinnitatud": "2026-12-01",
+"uuringu_liik": "ametlik aruanne"
 },
 {
 "id": "kharazian2026",
@@ -234,7 +248,8 @@
 "valim": "21 559 USA firmat, igakuised andmed jaanuar 2021 – veebruar 2026 (Ramp kaardimaksed tehisaruteenustele + Revelio Labsi töötajate andmed)",
 "leid": "Firmad, mis kulutasid tehisarule töötaja kohta kõige rohkem, kasvatasid töötajate arvu kahe aastaga umbes 10%, algtaseme töötajaid 12%. Vähem kulutanud firmade töötajate arv statistiliselt ei muutunud. Võrdlus on hiljem tehisaru kasutusele võtnud firmadega, aga kasutajad kasvasid kiiremini juba enne ning valim on kallutatud tehnoloogiafirmade poole, seega USA kõigi firmade kohta see ei kehti.",
 "lisatud": "2026-12-03",
-"seire_kinnitatud": "2026-12-03"
+"seire_kinnitatud": "2026-12-03",
+"uuringu_liik": "töödokument"
 },
 {
 "id": "wef2027",
@@ -250,7 +265,8 @@
 "valim": "üle 1500 suure tööandja küsitlus (üle 24 mln töötaja)",
 "leid": "Tööandjad ootavad, et aastaks 2032 tekib 217 mln ja kaob 128 mln töökohta, neto +89 mln. Tehisaru on suurim nii loomise kui ka kadumise põhjus, aga selle neto mõju on väike (+0,4 mln). Kõige rohkem kahanevad kontoriametid, sh assistendid ja laoarvestajad. Tegu on suurte tööandjate ootustega, mitte mõõdetud muutusega.",
 "lisatud": "2026-12-03",
-"seire_kinnitatud": "2026-12-03"
+"seire_kinnitatud": "2026-12-03",
+"uuringu_liik": "prognoos"
 },
 {
 "id": "ecbrb2026",
@@ -266,7 +282,8 @@
 "valim": "EKP tarbijate ootuste uuring (CES), 18–64-aastased töötajad, rahvastikuga kaalutud; juuni, augusti ja septembri 2026 ringid, septembris juhuslik stsenaariumikatse",
 "leid": "Tööl tehisaru kasutajatest 56% ütleb, et teeb rohkem tööd, ja 47%, et kvaliteetsemat; ligi pooled kasu ei näe, peamiselt tulemuse kontrollimise aja tõttu. Kui tehisaru teeks 30% või 50% ülesannetest, ootas 10% stsenaariumiga võrreldes umbes 4 ja 8 protsendipunkti rohkem töötajaid oma tootlikkuse langust. Ligi kolmandik ootab, et tehisaru langetab viie aasta jooksul palku nende sektoris. Kõik on töötajate enda hinnangud ja ootused.",
 "lisatud": "2026-12-10",
-"seire_kinnitatud": "2026-12-10"
+"seire_kinnitatud": "2026-12-10",
+"uuringu_liik": "töödokument"
 },
 {
 "id": "ramanizhang2026",
@@ -282,7 +299,8 @@
 "valim": "värbamisprotsesside paneel ligi 10 000 firmalt (12% USA tööhõivest), seotud värbamistulemustega",
 "leid": "Tehisaruga kirjutatud CV-d muutuvad sarnaseks ja tööandjal on kandidaate raskem eristada. Ametites, kus on vähe tehisarukindlaid signaale, toetuvad firmad rohkem kogemusele, soovitustele ja värbajatele ning palkavad vähem algtaseme töötajaid. Autorite hinnangul selgitab see umbes veerandi algtaseme värbamise suhtelisest aeglustumisest alates 2022. aastast. Töövihik on eelretsenseerimata.",
 "lisatud": "2026-12-10",
-"seire_kinnitatud": "2026-12-10"
+"seire_kinnitatud": "2026-12-10",
+"uuringu_liik": "töödokument"
 },
 {
 "id": "oskaikt2026",
@@ -298,7 +316,8 @@
 "valim": "IKT-spetsialistide hõive Eestis 2022–2025 sektori ja vanuserühma kaupa ning IKT-lõpetajate rakendumine; prognoos aastani 2029",
 "leid": "Aastatel 2022–2025 vähenes alla 25-aastaste hõive IKT-ametites 23,5%, samas kui kogu tööturul oli sama vanuserühma langus 3,6%. 2023. aasta IKT-lõpetajatest töötas kaks aastat hiljem erialal ligi 48%, varasematel lendudel 53–57%. 35-aastaste ja vanemate hõive IKT-ametites kasvas. Aruanne kirjeldab muutust, kuid ei näita, kui suur osa sellest tuleb tehisarust.",
 "lisatud": "2026-12-11",
-"seire_kinnitatud": "2026-12-11"
+"seire_kinnitatud": "2026-12-11",
+"uuringu_liik": "ametlik aruanne"
 },
 {
 "id": "oecdges2026",
@@ -314,7 +333,8 @@
 "valim": "71 652 täiskasvanut 62 riigis, küsitlus veebruar–juuli 2026",
 "leid": "Enamikus OECD riikides on generatiivset tehisaru kasutanud 60–75% täiskasvanutest, kuid tööl kasutab seda iga päev keskmiselt ainult 6% ja oma põhiülesannetes 20% töötajatest. Rohkem kasutavad noored, kõrgharitud ja tehisarule avatud ametite töötajad. Tootlikkuse lisa 0,2–0,6 protsendipunkti aastas on hinnang, mitte mõõdetud tulemus.",
 "lisatud": "2026-12-12",
-"seire_kinnitatud": "2026-12-12"
+"seire_kinnitatud": "2026-12-12",
+"uuringu_liik": "ametlik aruanne"
 },
 {
 "id": "nyfedsce2026",
@@ -330,7 +350,8 @@
 "valim": "New Yorgi Föderaalreservi tarbijaootuste küsitlus (SCE), jaanuar 2013 – juuni 2026; ametid seotud tehisarule avatuse skooriga",
 "leid": "Tehisarule keskmisest rohkem avatud ametite töötajad pidasid 2026. aasta juunis oma töökaotust aasta jooksul umbes 3 protsendipunkti (28%) tõenäolisemaks kui vähem avatud töötajad. Töötuse tõusu pidasid nad 16 protsendipunkti (53%) tõenäolisemaks. Vahe tekkis 2024. aastal ja kasvas pärast Claude Code'i ilmumist. Uuring mõõdab ootusi, mitte tegelikku töökaotust.",
 "lisatud": "2026-12-17",
-"seire_kinnitatud": "2026-12-17"
+"seire_kinnitatud": "2026-12-17",
+"uuringu_liik": "töödokument"
 },
 {
 "id": "dorn2026",
@@ -346,7 +367,8 @@
 "valim": "Šveitsi töötuskindlustuse registriandmed ametite ja harude kaupa, november 2017 – oktoober 2026; ametite võrdlus samas harus enne ja pärast ChatGPT ilmumist",
 "leid": "Ametites, mis on tehisarule kõige rohkem avatud, kasvas töötus novembrist 2022 oktoobrini 2026 44% rohkem kui kõige vähem avatud ametites. Mõju on kõigis vanuserühmades, kõige suurem kõrgharidusega töötajatel ja harudes, kus tehisaru on enim kasutusel. Autorite hinnangul tõstis tehisaru töötuse määra 0,8 protsendipunkti ehk üle poole erasektori töötuse kasvust, kuid see eeldab, et tehisaru ei mõjutanud harusid, kus seda ei kasutata. Töödokument, retsenseerimata.",
 "lisatud": "2026-12-20",
-"seire_kinnitatud": "2026-12-20"
+"seire_kinnitatud": "2026-12-20",
+"uuringu_liik": "töödokument"
 },
 {
 "id": "mom2026",
@@ -362,7 +384,8 @@
 "valim": "tööministeeriumi kvartaalne firmade küsitlus tehisaru kohta (I ja III kvartal 2026)",
 "leid": "Tehisaru kasutavate firmade osa kasvas I kvartali 21,1%-lt III kvartali 26,6%-ni. Tehisaru kasutajatest teatas värbamise vähendamisest 19,9% ja töötajate arvu vähendamisest 16,1% (I kvartalis 8,5% ja 6,2%). Samas lõi tehisaruga seotud ametikohti 17,5% ja suunas töötajaid ümber 17,4%. Need on firmade endi vastused, mitte põhjusliku mõju hinnang.",
 "lisatud": "2026-12-21",
-"seire_kinnitatud": "2026-12-21"
+"seire_kinnitatud": "2026-12-21",
+"uuringu_liik": "ametlik aruanne"
 },
 {
 "id": "bdf2026",
@@ -378,6 +401,7 @@
 "valim": "Prantsusmaa tööjõu liikumise registriandmed (DMMO/MMO) 01.2019–03.2026; umbes 6000 firmat Prantsuse keskpanga küsitlusest, neist umbes 600 kasutab tehisaru intensiivselt",
 "leid": "Tehisarule kõige avatumates ametites oli 21–29-aastaste tähtajatu töölevõtt 2026. aasta märtsis umbes 28% madalam kui 2022. aasta novembris, kõige vähem avatud ametites umbes 8% madalam. Vanemates vanuserühmades vahe kahaneb ja üle 50-aastastel peaaegu kaob. Tehisaru intensiivselt kasutavates firmades võeti noori tööle vähem, kuid töötajate koguarv ei erinenud oluliselt. Autorid rõhutavad, et intressitõus ja kaugtöö mõjutasid samu ameteid, seega tehisaru eraldi mõju veel tõestada ei saa.",
 "lisatud": "2026-12-22",
-"seire_kinnitatud": "2026-12-22"
+"seire_kinnitatud": "2026-12-22",
+"uuringu_liik": "töödokument"
 }
 ]
