@@ -339,3 +339,40 @@ def test_ai_tood_fine_tuning_ja_tooriistade_kaanded():
     T = dict(ai_tood.TOOVAHENDID)
     assert T["Cursor"].search("kasutad Cursorit iga päev") and T["ChatGPT/OpenAI"].search("Codexi kasutamine")
     assert not T["ChatGPT/OpenAI"].search("Codex Alimentarius")
+
+
+def test_kuulutuste_loendist_saab_samad_arvud_ja_teksti_selles_ei_ole(tmp_path):
+    """Kadri otsus 23.12.2026 („Salvesta kuulutuste numbrid“): iga arvu taga olevad kuulutused on failis cv-kuulutused.csv,
+    et kontrollija saaks arvud uuesti kokku lugeda. Kuulutuse teksti, pealkirja ega tööandjat seal ei ole."""
+    import csv
+    pikk = " Pakume huvitavat tööd, arenguvõimalusi, sõbralikku meeskonda ja paindlikku tööaega." * 3
+    k = [{"id": 30, "positionTitle": "Data engineer", "employerName": "Salafirma", "categories": [10], "publishDate": "2026-12-20T08:00",
+          "positionContent": "SQL, Python and LLM evals." + pikk},
+         {"id": 10, "positionTitle": "Arendaja", "employerName": "Salafirma", "categories": [10], "positionContent": "Python, RAG"},
+         {"id": 20, "positionTitle": "Raamatupidaja", "employerName": "Teine", "positionContent": "Excel ja tehisaru tööriistad." + pikk}]
+    env = dict(os.environ, UUDISED=str(tmp_path))
+    r = subprocess.run([sys.executable, "-I", str(UUENDUS / "ai_tood.py"), str(_tulemus(tmp_path, k, 3))],
+                       env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    toores = (tmp_path / "cv-kuulutused.csv").read_text(encoding="utf-8")
+    for sona in ("Salafirma", "Data engineer", "Raamatupidaja", "paindlikku"):
+        assert sona not in toores
+    read = list(csv.DictReader(toores.splitlines()))
+    assert list(read[0]) == ["kuulutus", "avaldatud", "loetav", "valdkonnad", "oskused", "susteemid"]
+    assert [x["kuulutus"].rsplit("/", 1)[1] for x in read] == ["10", "20", "30"]
+    assert [x["loetav"] for x in read] == ["ei", "jah", "jah"]
+    assert read[0]["oskused"] == "" and read[0]["susteemid"] == "RAG"  # lühikest teksti oskuste loendus ei loe, süsteemide oma loeb
+    assert set(read[2]["oskused"].split("; ")) == {"SQL", "Python", "Tehisaru"} and read[2]["susteemid"] == "LLM; evals"
+    d = json.loads((tmp_path / "ai_tookuulutused.json").read_text())
+    for rida in d["oskused"]["oskused"]:
+        assert rida["kuulutusi"] == sum(rida["nimi"] in x["oskused"].split("; ") for x in read), rida["nimi"]
+    for rida in d["it_toovahendid"]["susteemid"]:
+        assert rida["kuulutusi"] == sum(rida["nimi"] in x["susteemid"].split("; ") for x in read), rida["nimi"]
+
+
+def test_kuulutuste_loendi_eraldaja_ei_ole_uheski_nimes():
+    """Loendis eraldab nimesid semikoolon; nimi, kus see on, lõhuks loenduse."""
+    sys.path.insert(0, str(UUENDUS))
+    ai_tood = importlib.import_module("ai_tood")
+    nimed = [n for n, _, _ in ai_tood.OSKUSED] + [n for n, _ in ai_tood.SUSTEEMID] + list(ai_tood._valdkonnad().values())
+    assert not [n for n in nimed if ";" in n]

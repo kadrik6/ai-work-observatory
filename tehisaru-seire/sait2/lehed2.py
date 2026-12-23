@@ -112,7 +112,12 @@ def nr_kast(n, fookus=False):
 
 def lisaallikas(n):
     """Teine allikas numbri juures, kui arv tuleb kahest allikast (näiteks Eurostati hõive ja ILO avatuse astmed)."""
-    return f'; <a href="{e(n.lisaallikas[1])}">{e(n.lisaallikas[0])}</a>' if n.lisaallikas else ""
+    return loendi_link(n.lisaallikas)
+
+
+def loendi_link(paar):
+    """Link loendile, millest arv on kokku loetud (kuulutuste_loend.allikas). Tühi paar = linki ei ole."""
+    return f'; <a href="{e(paar[1])}">{e(paar[0])}</a>' if paar else ""
 
 
 def viide(n, tekst):
@@ -831,7 +836,7 @@ def _uuring_arvuga(uuringud, tekst):
     return sobib[0]
 
 
-def arendajale(A, O, K):
+def arendajale(A, O, K, loend=()):
     """Tehniline pool: IT-kuulutuste oskused ja tehisarusüsteemide märksõnad ning arendajate uuringud."""
     it = next((v for v in O.get("valdkonniti", []) if v["nimi"] == "Infotehnoloogia"), None)
     tipp = [s for s in sorted(it["oskused"], key=lambda r: -r["kuulutusi"])
@@ -845,7 +850,7 @@ def arendajale(A, O, K):
                  f'<tbody>{rows}</tbody></table></div>'
                  + (f'<p>Tehisarusüsteemide märksõnu oli üksikutes kuulutustes: {syst_t}.</p>' if syst_t else "")
                  + f'<p class="allikas">Allikas: <a href="{e(K["allikad"]["cv"][1])}">CV.ee kuulutused</a>, seire loendus '
-                   f'{kp(O["kuupaev"])}; {it["loetavaid"]} loetava tekstiga IT-kuulutust.</p>')
+                   f'{kp(O["kuupaev"])}; {it["loetavaid"]} loetava tekstiga IT-kuulutust{loendi_link(loend)}.</p>')
     # Loendis on ainult uuring, mille algallikale saab linkida (register.oskuste_kaart kontrollib). 23.12.2026 jäid välja
     # kolm lingita uuringut; juhtlause ütleb ainult seda, mida loend ja tabel näitavad.
     uu = "".join(f'<li><b><a href="{e(u["url"])}">{e(u["kes"])}</a></b>: {e(u["tulemus"])}<small>{e(u["valim"])}</small></li>'
@@ -995,10 +1000,11 @@ def suund(A, N, tana):
     kk = N.get("it-kuulutused-ai") or N["kuulutused-ai"]
     V, O = kk.lisa["V"], kk.lisa["O"]
     K = oskuste_kaart()
-    # Pealkiri vastab küsimusele „Mida õppida?“ (3. ring, 23.12.2026); enne ütles see, kui paljud kuulutused tehisaru nimetavad.
-    h1 = 'Edasijõudnud tehisaruoskusi vajab OECD hinnangul <b>alla 1% töötajatest</b>'
-    lause = 'Enamik vajab sama raporti järgi digioskusi ning oskust andmeid kasutada ja tõlgendada. Allpool on tehisaruoskused kolmes kihis ja koht, kust alustada.'
-    out = [pea(h1, lause, [(K["allikad"]["oecd"][0], K["allikad"]["oecd"][1], "")], kys("suund")[3])]
+    # Pealkiri vastab küsimusele „Mida õppida?“. OECD arvu „alla 1% töötajatest“ siin ei ole (Kadri 23.12.2026: „see on
+    # täielik absurdikas“): see käib programmeerimise ja mudelite arendamise kohta, lugeja aga mõistis seda kui tehisaru kasutamist.
+    h1 = 'OECD 2026: enamik töötajaid vajab <b>digioskusi ja oskust andmeid tõlgendada</b>'
+    lause = 'Allpool on tehisaruoskused kolmes kihis ja koht, kust alustada.'
+    out = [pea(h1, lause, [(*K["allikad"]["oecd"], "")], kys("suund")[3])]
     out.append(jaotis("kaart", "Milliseid oskusi on vaja?",
                       f'Kes tehisaru tööl kasutab, vajab {ARV_OM[len(K["kihid"][0]["oskused"])]} põhioskust; esimene neist on <b>{e(K["kihid"][0]["oskused"][0]["nimi"].lower())}</b>.',
                       kihid_html(K),
@@ -1038,10 +1044,10 @@ def suund(A, N, tana):
     out.append(jaotis("oskused", "Milliseid oskusi kuulutused nimetavad?",
                       f'Tööoskustest on kõige sagedamini nimetatud <b>{e(tipp[0]["nimi"].lower() if tipp[0]["nimi"] == "Tehisaru" else tipp[0]["nimi"])}</b>: {tipp[0]["kuulutusi"]} kuulutust {O["loetavaid"]}-st.',
                       f'<div class="tbl"><table><thead><tr><th>Oskus</th><th class="v">Kuulutusi</th><th class="v">% loetavatest</th><th class="v">Tööandjaid</th></tr></thead><tbody>{rows}</tbody></table></div>'
-                      f'<p class="allikas">Allikas: <a href="{e(kk.url)}">CV.ee kuulutused</a>, seire loendus {kp(O["kuupaev"])}; {O["loetavaid"]} loetavat kuulutust {O["kuulutusi"]}-st.</p>',
+                      f'<p class="allikas">Allikas: <a href="{e(kk.url)}">CV.ee kuulutused</a>, seire loendus {kp(O["kuupaev"])}; {O["loetavaid"]} loetavat kuulutust {O["kuulutusi"]}-st{loendi_link(kk.lisaallikas)}.</p>',
                       ei_naita=f'Üldoskusi ({", ".join(e(s["nimi"].lower()) for s in yld[:3])} jt). Need kirjeldavad sageli tööd, mitte nõuet, ja neid loendatakse eraldi. Nimestik on seire koostatud: oskus, mida nimestikus pole, jääb loendamata.'))
 
-    out.append(arendajale(A, O, K))
+    out.append(arendajale(A, O, K, kk.lisaallikas))
 
     W = wef()
     we, wm = W["eesti"], W["maailm"]

@@ -165,6 +165,8 @@ def vota(proj):
         k = _loe(uu / "ai_tookuulutused.json")
         k.pop("nahtud_id", None)  # kogumise sisemine olek, saidil pole vaja
         _kirjuta("ai-tookuulutused.json", k)
+    if (uu / "cv-kuulutused.csv").exists():  # iga arvu taga olevad kuulutused, ilma tekstita (Kadri 23.12.2026)
+        shutil.copyfile(uu / "cv-kuulutused.csv", SISU / "cv-kuulutused.csv")
     if (uu / "strateegiad.json").exists():  # riikide tehisarustrateegiad ja sihid (Kadri „jah kõik“ 12.11.2026)
         _kirjuta("strateegiad.json", strateegiad_saidile(_loe(uu / "strateegiad.json")))
 

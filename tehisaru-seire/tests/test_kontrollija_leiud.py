@@ -168,4 +168,11 @@ def test_saidist_nimetab_ka_teise_allika_asutuse(sait):
 def test_mida_oppida_ei_vaida_et_baasoskustest_piisab(sait):
     """OECD ei ütle, et teistele „piisab“; raport ütleb, et enamik vajab digioskusi ja oskust andmeid kasutada."""
     pea = sait[2]["suund.html"].split('<section class="jaotis"')[0]
-    assert "piisab" not in pea and "Enamik vajab sama raporti järgi digioskusi" in pea
+    assert "piisab" not in pea and "enamik töötajaid vajab" in pea
+
+
+def test_mida_oppida_ei_naita_eksitavat_uhte_protsenti(sait):
+    """Kadri 23.12.2026: „Alla 1% töötajatest, see on täielik absurdikas“. Arv on OECD raportis, aga käib programmeerimise ja
+    mudelite arendamise kohta. Ilma selle selgituseta mõistab lugeja, et tehisaruoskusi pole peaaegu kellelgi vaja."""
+    t = re.sub(r"<[^>]+>", "", sait[2]["suund.html"])
+    assert not re.search(r"alla 1% töötaja|Edasijõudnud tehisaruoskus", t)

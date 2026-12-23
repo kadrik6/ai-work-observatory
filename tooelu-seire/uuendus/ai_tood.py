@@ -4,7 +4,8 @@
 Sisend: TinyFish fetch_content tulemuse fail(id) CV.ee avaliku otsingu kohta
   https://www.cv.ee/api/v1/vacancy-search-service/search?limit=1000&offset=N&showHidden=true&sorting=LATEST
   (N = 0, 1000, 2000, ... kuni kõik kuulutused on käes; showHidden=true annab sama arvu mis veebiotsing).
-Väljund: $UUDISED/ai_tookuulutused.json (vaikimisi /mnt/project-files/tooelu-uudised)
+Väljund: $UUDISED/ai_tookuulutused.json (vaikimisi /mnt/project-files/tooelu-uudised) ja samas kaustas
+  cv-kuulutused.csv: kõigi loetud kuulutuste lingid ja leitud oskused, et arve saaks kontrollida (Kadri 23.12.2026)
 
 Kasutus: python3 ai_tood.py TULEMUSFAIL [TULEMUSFAIL ...]
 
@@ -12,6 +13,7 @@ Salvestatakse ainult kuulutuse pealkiri, tööandja (ettevõte), maakond, avalda
 Kuulutuse teksti ei salvestata; seda kasutatakse ainult selleks, et leida kuulutused, mis nõuavad
 tehisaru oskust. Isikuandmeid ei koguta.
 """
+import csv
 import json
 import re
 import sys
@@ -28,6 +30,9 @@ VALJUND = UUDISED / "ai_tookuulutused.json"
 # sidumist ametirühmaga (ESCO nimed). Ainult pealkiri, CV.ee valdkond ja esimese nägemise päev; saidil midagi ei muutu.
 PEALKIRJAD = UUDISED / "kuulutuste_pealkirjad.json"
 PEALKIRJADE_PAEVI = 14
+# Kadri otsus 23.12.2026 („Salvesta kuulutuste numbrid“): iga arvu taga olevad kuulutused, et kontrollija saaks arvu
+# uuesti kokku lugeda ja lahtisi kuulutusi avada. Kuulutuse teksti, pealkirja ega tööandjat selles failis ei ole.
+KUULUTUSED = UUDISED / "cv-kuulutused.csv"
 
 MAAKOND = {67: "Harjumaa", 68: "Hiiumaa", 69: "Ida-Virumaa", 70: "Jõgevamaa", 71: "Järvamaa",
            72: "Läänemaa", 73: "Lääne-Virumaa", 74: "Põlvamaa", 75: "Pärnumaa", 76: "Raplamaa",
@@ -356,6 +361,35 @@ def oskused(koik, kaart, kuupaev, vana_ajalugu=()):
     }
 
 
+KUULUTUSTE_VEERUD = ("kuulutus", "avaldatud", "loetav", "valdkonnad", "oskused", "susteemid")
+
+
+def kuulutuste_tabel(koik, kaart):
+    """Üks rida iga loetud kuulutuse kohta: link (CV.ee ID), avaldamise päev, kas teksti sai lugeda, CV.ee valdkonnad,
+    leitud oskused (ainult loetava tekstiga kuulutused, nagu loenduses) ja IT-kuulutuses nimetatud tehisarusüsteemid.
+    Ridadest saab kokku samad arvud mis võtmetes „oskused“ ja „it_toovahendid.susteemid“."""
+    read = []
+    for v in sorted(koik, key=lambda v: v["id"]):
+        loetav, it = _loetav(v), IT_ID in (v.get("categories") or [])
+        read.append({
+            "kuulutus": f"https://www.cv.ee/et/vacancy/{v['id']}", "avaldatud": (v.get("publishDate") or "")[:10],
+            "loetav": "jah" if loetav else "ei",
+            "valdkonnad": "; ".join(valdkonna_nimed(v, kaart)) if kaart is not None else "",
+            "oskused": "; ".join(n for n, _, rx in OSKUSED if _nimetab(v, n, rx)) if loetav else "",
+            "susteemid": "; ".join(n for n, rx in SUSTEEMID if rx.search(_kuulutuse_tekst(v))) if it else "",
+        })
+    return read
+
+
+def salvesta_kuulutused(koik, kaart, fail=None):
+    read = kuulutuste_tabel(koik, kaart)
+    with open(fail or KUULUTUSED, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, KUULUTUSTE_VEERUD, lineterminator="\n")
+        w.writeheader()
+        w.writerows(read)
+    return len(read)
+
+
 # Maailma tööriistade pingerea nimed Eesti kuulutustes (Kadri 1.12.2026 21:44 „jah“: seire oskuste katselehe paneel F,
 # rühmad ja nimed Stack Overflow Developer Survey 2026 järgi; lisaks vektorandmebaasid, mida see küsitlus ei küsinud).
 # Loeb kõiki loetava tekstiga kuulutusi (mitte ainult IT), sest automatiseerimise ja no-code tööriistu küsitakse ka
@@ -575,6 +609,11 @@ def main(failid):
     except Exception as e:  # noqa: BLE001
         print(f"AI_TOOD: maailma tööriistade loendus ebaõnnestus ({e}); võti maailma_tooriistad jääb välja")
     VALJUND.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        print(f"AI_TOOD: kuulutuste loend {salvesta_kuulutused(koik, kaart)} rida")
+    except Exception as e:  # noqa: BLE001
+        KUULUTUSED.unlink(missing_ok=True)  # eelmise päeva loend ei tohi jääda uute arvude kõrvale
+        print(f"AI_TOOD: kuulutuste loendi salvestamine ebaõnnestus ({e})")
     try:
         n = salvesta_pealkirjad(koik, kaart, tana)
         print(f"AI_TOOD: pealkirjade proov {'lõppenud' if n is None else f'{n} pealkirja'}")
