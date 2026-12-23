@@ -258,7 +258,7 @@
       ? 'Seda ametinimetust statistika eraldi ei loenda. Kogu rühmas töötab <b>umbes ' + nf(r[2]) + ' inimest</b> (oktoober 2022, täistööajale taandatult). '
       : '<b>Umbes ' + nf(r[2]) + ' inimest</b> (oktoober 2022, täistööajale taandatult). ') + (r[3] === '4'
       ? 'See on kõige avatum aste, kus töötab ' + nf(s.osa, 0) + '% Eesti palgatöötajatest.'
-      : 'Avatumates ametites töötab ' + nf(yle, 0) + '% Eesti palgatöötajatest.'));
+      : 'Sinu ametist avatumates ametites töötab ' + nf(yle, 0) + '% Eesti palgatöötajatest.'));
     // Pealkiri on üks lühike vastus; arvud ja rühma nimi on kaardil kohe selle all (23.12.2026: sama rühm oli kaks korda
     // ja kaart jäi sülearvutis esimesest ekraanist välja). Ametinimetuse puhul ütleb pealkiri, et hinnang on rühma kohta.
     pealkiri(esc(pealk) + ': <b>' + esc(LIHT[r[3]]) + '</b>' + (eri ? ' (hinnang ametirühmale)' : '') + '.');

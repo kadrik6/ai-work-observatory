@@ -89,7 +89,7 @@ def test_a5_tase_annab_esimesena_valdkonnad_ja_pealkiri_utleb_avatuma_osa(ehitat
     v, _, _ = ehitatud
     js = (v / "v2.js").read_text(encoding="utf-8")
     assert "valdkonnadEes" in js and "Vali oma valdkond:" in js and "Või vali ametinimetus:" in js
-    assert "'Avatumates ametites töötab ' + nf(yle, 0) + '% Eesti palgatöötajatest.'" in js
+    assert "'Sinu ametist avatumates ametites töötab ' + nf(yle, 0) + '% Eesti palgatöötajatest.'" in js
     assert "Tehisaru ja andmetega seotud oskused on loendis ees." in js
 
 
