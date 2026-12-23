@@ -1,0 +1,257 @@
+"""Kontrollija tööriist: saidi väidete inventuur ja räsi (projekti juhis 23.12.2026, töökord KONTROLL.md).
+
+Kontrollija on teine agent, kes avab iga väite algallika ja annab märke KORRAS, PARANDA või EI SAA KONTROLLIDA.
+See moodul ei kontrolli ise midagi ega käi võrgus. Ta ütleb ainult, mis väited saidil on, sellisel kujul, nagu
+lugeja neid näeb, ja annab igale väitele räsi. Märge kehtib täpselt selle räsi kohta: kui tekst või link muutub,
+muutub räsi ja väide ootab uut kontrolli.
+
+Väiteid on nelja liiki:
+- uudis: valitud uudise rida (tase „sait“) lehel „Uudised“; andmetest, mitte HTML-ist;
+- nr: numbrite registri arv; andmetest;
+- rida: muu loendirida, millel on oma välislink (koondamisteade, ettekanne, uuring, kuulutus); ehitatud HTML-ist;
+- jaotis: lehe jaotise vaikimisi nähtav tekst koos allikarea linkidega; ehitatud HTML-ist.
+
+Vaikimisi nähtav on kõik, mis ei ole suletud <details> sees ega kanna märget hidden; suletud ploki <summary> on
+nähtav. Koguja põhjendust (valiku_pohjus) ega koguja enda märget „kontrollitud“ inventuuri ei kirjutata.
+
+Käivitus (pärast saidi ehitamist):
+    python3 sait2/ehita2.py --avalik
+    python3 sait2/kontroll.py valjund/sait2 > inventuur.jsonl
+"""
+import hashlib
+import json
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+
+MARKED = ("KORRAS", "PARANDA", "EI SAA KONTROLLIDA")
+# Lehed, mille väited on juba mujal kirjas: numbrite leht kordab registrit.
+VAHELE = {"numbrid.html"}
+# Lingid, mis ei ole allikad (sait ise, kirjatüübid, litsentsi tekst).
+EI_OLE_ALLIKAS = ("tehisaruseire.ee", "fonts.googleapis.com", "fonts.gstatic.com", "creativecommons.org")
+ARV = re.compile(r"\d[\d\s\u00a0\u202f,.]*\d|\d")
+
+
+def puhas(t):
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def rasi(tekst, lingid):
+    """Väite räsi: tekst sellisel kujul, nagu lugeja seda näeb, ja lingid, mis väite juures on."""
+    sisu = json.dumps({"tekst": puhas(tekst), "lingid": list(lingid)}, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(sisu.encode("utf-8")).hexdigest()[:16]
+
+
+def vaide(id_, liik, koht, tekst, lingid, **lisa):
+    tekst, lingid = puhas(tekst), [x for x in lingid if x]
+    return {"id": id_, "liik": liik, "koht": koht, "vaide_tekst": tekst, "lingid": lingid,
+            "rasi": rasi(tekst, lingid), **lisa}
+
+
+# ---------------------------------------------------------------- andmetest: uudised ja registri arvud
+def uudise_vaide(u):
+    """Valitud uudise rida nii, nagu lugeja seda lehel „Uudised“ näeb: kuupäev, pealkiri, liigi silt, kokkuvõte ja
+    väljaanne. Lingid: rea link ja (kui koguja on need kirja pannud) algallikas ja lisaallikas."""
+    import lehed2
+    from komponendid import kp
+    silt = puhas(re.sub(r"<[^>]+>", " ", lehed2.uudise_silt(u)))
+    osad = [kp(u["kuupaev"]), u.get("pealkiri_et") or u["pealkiri"], silt, lehed2.uudise_kokkuvote_tekst(u),
+            u.get("allikas", "")]
+    lingid = [u.get("url"), u.get("algallikas"), u.get("lisaallikas")]
+    return vaide(f'uudis:{u["kuupaev"]}:{u["url"]}', "uudis", "uudised.html", " | ".join(o for o in osad if o), lingid,
+                 alaliik=u.get("liik", "uudis"))
+
+
+def numbri_vaide(n):
+    """Registri arv nii, nagu see oma kodulehe kastis on: mida mõõdeti, väärtus, periood, võrdlus, märkus, allikas."""
+    osad = [f"{n.mis}: {n.tekst}", n.periood, n.vordlus, n.margus, f"Allikas: {n.allikas}"]
+    return vaide(f"nr:{n.id}", "nr", f"{n.kodu}#{n.ankur}", " | ".join(o for o in osad if o), [n.url], alaliik=n.liik)
+
+
+# ---------------------------------------------------------------- ehitatud HTML-ist: read ja jaotised
+TYHJAD = {"br", "img", "input", "meta", "link", "hr", "col", "source", "wbr", "area", "base", "embed", "param", "track"}
+VALJA = {"script", "style", "svg", "nav", "header", "footer", "template", "noscript"}
+PLOKID = {"p", "li", "div", "h1", "h2", "h3", "h4", "td", "th", "tr", "figcaption", "summary", "section", "figure",
+          "ul", "ol", "table", "small", "time", "br", "details", "article"}
+
+
+class Solm:
+    __slots__ = ("tag", "a", "lapsed", "vanem", "tekst")
+
+    def __init__(self, tag, a, vanem):
+        self.tag, self.a, self.lapsed, self.vanem, self.tekst = tag, a, [], vanem, None
+
+    def klassid(self):
+        return (self.a.get("class") or "").split()
+
+
+class Puu(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.juur = Solm("juur", {}, None)
+        self.koht = self.juur
+
+    def handle_starttag(self, tag, attrs):
+        n = Solm(tag, dict(attrs), self.koht)
+        self.koht.lapsed.append(n)
+        if tag not in TYHJAD:
+            self.koht = n
+
+    def handle_startendtag(self, tag, attrs):
+        self.koht.lapsed.append(Solm(tag, dict(attrs), self.koht))
+
+    def handle_endtag(self, tag):
+        k = self.koht
+        while k is not None and k.tag != tag:
+            k = k.vanem
+        if k is not None and k.vanem is not None:
+            self.koht = k.vanem
+
+    def handle_data(self, data):
+        n = Solm("#", {}, self.koht)
+        n.tekst = data
+        self.koht.lapsed.append(n)
+
+
+def _nahtavad(juur, sobib, stop=lambda n: False):
+    """Vaikimisi nähtavad järglased, mis sobivad. Suletud <details> seest loetakse ainult <summary>."""
+    leitud = []
+
+    def kai(n):
+        if n.tag in VALJA or "hidden" in n.a or stop(n):
+            return
+        if sobib(n):
+            leitud.append(n)
+        if n.tag == "details" and "open" not in n.a:
+            for laps in n.lapsed:
+                if laps.tag == "summary":
+                    kai(laps)
+            return
+        for laps in n.lapsed:
+            kai(laps)
+
+    for laps in juur.lapsed:
+        kai(laps)
+    return leitud
+
+
+def _tekst(n, stop=lambda n: False):
+    if n.tag == "#":
+        return n.tekst
+    if n.tag in VALJA or "hidden" in n.a or stop(n):
+        return ""
+    if n.tag == "details" and "open" not in n.a:
+        return " " + " ".join(_tekst(laps, stop) for laps in n.lapsed if laps.tag == "summary") + " "
+    t = "".join(_tekst(laps, stop) for laps in n.lapsed)
+    return f" {t} " if n.tag in PLOKID else t
+
+
+def _ankur(n):
+    while n is not None:
+        if n.a.get("id"):
+            return n.a["id"]
+        n = n.vanem
+    return ""
+
+
+def _valislink(href):
+    return href.startswith("http") and not any(x in href for x in EI_OLE_ALLIKAS)
+
+
+def _lingid(solmed):
+    out = []
+    for n in solmed:
+        for a in [n] + _nahtavad(n, lambda x: x.tag == "a"):
+            h = a.a.get("href", "") if a.tag == "a" else ""
+            if _valislink(h) and h not in out:
+                out.append(h)
+    return out
+
+
+def lehe_vaited(html, leht, uudiste_lingid=()):
+    """Ühe ehitatud lehe read ja jaotised. uudiste_lingid: valitud uudiste lingid; lehel „Uudised“ on need read juba
+    andmetest kirjas (uudise_vaide) ja siin neid ei korrata."""
+    puu = Puu()
+    puu.feed(html)
+    pea = _nahtavad(puu.juur, lambda n: n.tag == "main")
+    if not pea:
+        return []
+    main = pea[0]
+
+    def on_rida(n):
+        return n.tag == "li" and bool(_lingid([n]))
+
+    read = _nahtavad(main, on_rida)
+    read_id = {id(r) for r in read}
+    read = [r for r in read if not _on_esivanem(r, read_id)]
+    read_id = {id(r) for r in read}
+
+    def on_jaotis(n):
+        return (n.tag == "section" and bool(n.a.get("id"))) or (n.tag == "div" and "pea" in n.klassid())
+
+    jaotised = _nahtavad(main, on_jaotis)
+    jaotis_id = {id(j) for j in jaotised}
+    out = []
+    for r in read:
+        lingid = _lingid([r])
+        if leht == "uudised.html" and lingid[0] in uudiste_lingid and _ankur(r.vanem) == "u-loend":
+            continue
+        out.append(vaide(f"rida:{leht}#{_ankur(r)}:{lingid[0]}", "rida", f"{leht}#{_ankur(r)}", _tekst(r), lingid))
+    for j in jaotised + [main]:
+        def stop(n, j=j):
+            return (id(n) in jaotis_id and n is not j) or id(n) in read_id or bool(n.a.get("data-nr"))
+
+        tekst = puhas(" ".join(_tekst(laps, stop) for laps in j.lapsed))
+        if not tekst:
+            continue
+        allikaread = _nahtavad(j, lambda n: n.tag == "p" and "allikas" in n.klassid(), stop)
+        lingid = _lingid(allikaread)
+        ankur = j.a.get("id") or ("pea" if j is not main else "muu")
+        out.append(vaide(f"jaotis:{leht}#{ankur}", "jaotis", f"{leht}#{ankur}", tekst, lingid,
+                         arve=len(ARV.findall(tekst)),
+                         allikarida=puhas(" | ".join(_tekst(a) for a in allikaread))))
+    return out
+
+
+def _on_esivanem(n, id_hulk):
+    k = n.vanem
+    while k is not None:
+        if id(k) in id_hulk:
+            return True
+        k = k.vanem
+    return False
+
+
+def inventuur(A, N, valjund):
+    """Kõik saidi vaikimisi nähtavad väited: valitud uudised, registri arvud ning lehtede read ja jaotised."""
+    uudised = [uudise_vaide(u) for u in A["uudised"]]
+    lingid = {u["url"] for u in A["uudised"]}
+    out = uudised + [numbri_vaide(n) for n in N.values()]
+    for f in sorted(Path(valjund).glob("*.html")):
+        if f.name not in VAHELE:
+            out += lehe_vaited(f.read_text(encoding="utf-8"), f.name, lingid)
+    return out
+
+
+def kehtivad(kontrolli_read):
+    """Räsid, mille viimane märge on KORRAS. kontrolli_read: faili kontroll.jsonl read ajajärjekorras."""
+    viimane = {}
+    for r in kontrolli_read:
+        if r.get("marge") not in MARKED:
+            raise ValueError(f"Tundmatu märge: {r.get('marge')!r} (lubatud: {', '.join(MARKED)})")
+        viimane[r["rasi"]] = r["marge"]
+    return {k for k, m in viimane.items() if m == "KORRAS"}
+
+
+if __name__ == "__main__":
+    SIIN = Path(__file__).resolve().parent
+    sys.path.insert(0, str(SIIN.parent / "sait"))
+    sys.path.insert(0, str(SIIN))
+    import andmekiht
+    import register
+
+    valjund = Path(sys.argv[1]) if len(sys.argv) > 1 else SIIN.parent / "valjund" / "sait2"
+    A = andmekiht.lae()
+    for v in inventuur(A, register.koosta(A), valjund):
+        print(json.dumps(v, ensure_ascii=False))

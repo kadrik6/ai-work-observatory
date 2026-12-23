@@ -1,0 +1,75 @@
+# Kontrollija töökord
+
+Kinnitatud 23.12.2026 koos projekti juhisega (juurkausta `CLAUDE.md`). Saidile läheb ainult väide, mille algallika on
+avanud teine agent ja mille märge on KORRAS.
+
+## Kes on kontrollija
+
+Kontrollija on eraldi agent eraldi lõimes, mitte koguja ega saidi lõim. Ta saab ainult väite sellisel kujul, nagu
+lugeja seda näeb, ja lingi. Koguja põhjendust ega koguja enda märget „kontrollitud“ ta ei näe.
+
+- Ta ei paranda ise ega hinda olulisust. Olulisuse üle otsustab valikureegel.
+- Märge kehtib täpselt selle teksti ja lingi kohta (räsi). Kui väide muutub, ootab see uut kontrolli.
+- Kontrollija on samuti tehisaru ja võib eksida. Kord kuus avab ta 10 juhuslikku KORRAS väidet uuesti ja tulemus
+  läheb faili `vead.csv`.
+
+## Mis on algallikas
+
+Algallikas on koht, kus arv või otsus esimest korda avaldati: statistikatabel, aruanne, õigusakt, asutuse või ettevõtte
+enda teade. Kui inimene ütles seda ajakirjanikule ja oma teadet ei ole, on algallikas esmane lugu, kus ütleja on nimega.
+Teise väljaande ümberjutustus algallikas ei ole.
+
+## Märked
+
+| Märge | Millal | Mis juhtub |
+|---|---|---|
+| KORRAS | Algallikas avanes. Arv, ühik, periood, kuupäev ja ütleja klapivad. Sõnastus ei ütle rohkem kui allikas. Link viib algallikale. | Väide võib saidile minna. |
+| PARANDA | Algallikas avanes, aga midagi ei klapi, väidet seal ei ole või link viib ümberjutustusele. | Väide ei lähe saidile. Faili `vead.csv` läheb rida sellega, mida allikas ütleb. Autor parandab ja kontrollija vaatab uuesti. |
+| EI SAA KONTROLLIDA | Algallikas ei avane: tasuline lugu, robotitõke või katkine link. | Väide ei lähe saidile. Faili `vead.csv` läheb rida põhjusega. Teist teed ei otsita. |
+
+## Mida kontrollija avab
+
+| Väite liik | Kus see on | Kontroll |
+|---|---|---|
+| Uudis, riigi otsus, tähtaeg, koondamisteade | `uudised.jsonl`, tase „sait“ | Avab algallika ja võrdleb arvu, kuupäeva, nime ja ütleja. |
+| Uuring või aruanne | uudiste rida liigiga „uuring“ või „aruanne“ | Avab uuringu enda, mitte uudise. Võrdleb arvud, meetodi, valimi ja sildi (eelretsenseeritud, töödokument, ametlik aruanne, prognoos). |
+| Ametlik statistika ja küsitlus | numbrite register | Avab tabeli või aruande ja võrdleb väärtuse, perioodi ja filtri. Uuesti iga kord, kui arv muutub. |
+| Seire enda loendus | kuulutuste ja hangete arvud | Välist allikat ei ole. Arvutab arvu toorandmetest uuesti ja avab 10 juhuslikku kirjet. |
+| Hinnang | ILO avatus, METR-i mõõtmised | Avab andmestiku või artikli ja võrdleb väärtuse. |
+| Lause lehe tekstis | PR-i eelvaade | Kontroll käib eelvaate peal enne, kui PR jõuab Kadrini. |
+
+## Failid
+
+Väidete nimekirja annab saidi kood, et kontrollija ja sait räägiksid samast tekstist:
+
+```
+cd tehisaru-seire
+python3 sait2/ehita2.py --avalik
+python3 sait2/kontroll.py valjund/sait2 > inventuur.jsonl
+```
+
+Iga rida on üks väide: `id`, `liik` (uudis, nr, rida või jaotis), `koht`, `vaide_tekst`, `lingid` ja `rasi`.
+Vaikimisi nähtav on kõik, mis ei ole kinnise ploki sees; kinnise ploki pealkiri on nähtav. Numbrite leht kordab
+registrit ja jääb inventuurist välja.
+
+Kontrollija kirjutab projekti failide kausta `seire-uks-sait/kontroll/`, mitte avalikku reposse:
+
+- `kontroll.jsonl`: iga kontroll, ka KORRAS. Väljad: `kuupaev`, `id`, `rasi`, `marge`, `algallikas` (link, mille
+  kontrollija avas) ja `pohjus`. Kehtib sama räsi viimane rida.
+- `vead.csv`: kõik märked PARANDA ja EI SAA KONTROLLIDA ning iga mahavõtmine. Veerud:
+  `kuupaev,id,koht,vaide_tekst,algallikas,marge,pohjus,avaldatud,tegevus,lahendatud`. Veerg `pohjus` ütleb, mida
+  allikas tegelikult ütleb või miks ei saanud kontrollida. Veerg `tegevus` on „parandatud“, „maha võetud“ või „jäi välja“.
+
+## Päevakord
+
+1. Koguja kirjutab uue rea kell 7.23, 12.53 ja 17.53.
+2. Kontrollija avab umbes pool tundi hiljem iga uue rea algallika ja kirjutab märke.
+3. Andmeuuendus viib saidile ainult KORRAS read.
+
+Seis 23.12.2026: värav ei ole veel sees. Enne käib kontrollijast läbi kõik, mis on saidil vaikimisi nähtav
+(ühekordne läbivaatus); muidu oleks sait vahepeal tühi.
+
+## Avaldatud viga
+
+Kui viga leitakse juba avaldatud väites, kaob rida saidilt kohe järgmise andmeuuendusega. Kadri saab samal ajal sõnumi:
+mis oli valesti, mida allikas ütleb ja mis maha läks. Kui viga on lehe koodis olevas lauses või arvus, tuleb kohe PR.
