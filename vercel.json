@@ -290,12 +290,12 @@
     },
     {
       "source": "/too-minu-amet.html",
-      "destination": "/too",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/too-minu-amet",
-      "destination": "/too",
+      "destination": "/",
       "permanent": true
     },
     {

@@ -51,7 +51,7 @@ def _tekst(h):
 
 def test_kaardil_on_kolm_nuppu_ja_iga_nupp_avab_oma_ploki(ehitatud):
     _, _, lehed = ehitatud
-    for leht in ("too.html", "index.html"):
+    for leht in ("index.html",):
         sec = _jaotis(lehed[leht], "minu-amet")
         k = sec[sec.index('id="ma-kaart"'):sec.index("</article>")]
         nupud = re.findall(r'<button type="button" class="ma-n" data-p="(\w+)" aria-expanded="false" aria-controls="([\w-]+)">([^<]+)</button>', k)
@@ -62,6 +62,14 @@ def test_kaardil_on_kolm_nuppu_ja_iga_nupp_avab_oma_ploki(ehitatud):
         assert sec.index('class="ma-yla"') < sec.index('id="ma-kaart"') and sec.index('id="ma-alla" hidden') < sec.index('class="ma-vastus"')
         assert "Signaal, mitte statistika." in k and "see seos on seire oma" in k
         assert "Aste ei ütle, kui palju tehisaru selles töös kasutatakse" in k
+
+
+def test_otsingu_vastus_tuleb_otsingu_alla_ja_esimene_plokk_on_lahti(ehitatud):
+    """23.12.2026: otsingust valides oli kaart 1240 px allpool ja plokk kinni; vastuseni läks kolm klõpsu ja kerimine."""
+    v, _, _ = ehitatud
+    js = (v / "v2.js").read_text(encoding="utf-8")
+    assert "getElementById('ma-koht')" in js or "$('ma-koht')" in js
+    assert "avaPlokk(plokk || 'oppida', true)" in js
 
 
 def test_aadress_hoiab_ametit_ja_plokki_ning_tagasi_nupp_tootab(ehitatud):
@@ -81,7 +89,7 @@ def test_a5_tase_annab_esimesena_valdkonnad_ja_pealkiri_utleb_avatuma_osa(ehitat
     v, _, _ = ehitatud
     js = (v / "v2.js").read_text(encoding="utf-8")
     assert "valdkonnadEes" in js and "Vali oma valdkond:" in js and "Või vali ametinimetus:" in js
-    assert "'Sinu ametist avatumas ametis töötab ' + nf(yle, 0) + '% Eesti töötajatest.'" in js
+    assert "'Avatumates ametites töötab ' + nf(yle, 0) + '% Eesti palgatöötajatest.'" in js
     assert "Tehisaru ja andmetega seotud oskused on loendis ees." in js
 
 
@@ -205,7 +213,7 @@ def test_sarnased_ametid_on_teised_ametid_ja_suurim_kattuvus_on_ees(ehitatud):
     # tarkvaraarendaja naabrid on teised IT-ametid
     assert O["l"]["2512"] and all(k2.startswith(("25", "35", "13")) for k2, _ in O["l"]["2512"][:3])
     # plokk ütleb, et see on seire arvutus, ja ei luba lihtsat üleminekut
-    k = _jaotis(lehed["too.html"], "minu-amet")
+    k = _jaotis(lehed["index.html"], "minu-amet")
     liikuda = k[k.index('id="ma-p-liikuda"'):k.index('class="ma-kasutus"')]
     assert "Kuidas see on arvutatud?" in liikuda and "Seire arvutus ESCO põhioskustest" in _tekst(liikuda)
     assert "Seda, kas üleminek on lihtne või kas seal on vabu töökohti." in liikuda
@@ -243,7 +251,7 @@ def test_it_plokk_on_lehel_mida_oppida_ja_teised_numbrid_on_viited(ehitatud):
     # plokk ei anna soovitust ega arvamust
     assert not re.search(r"soovita|peaks|tasub (kindlasti|siiski)|ei tasu|parem on", t.split("Kas IT-d tasub õppida?", 1)[1], re.I)
     # teistelt lehtedelt viib siia link
-    assert 'href="suund.html#it"' in _jaotis(lehed["too.html"], "it") and 'href="suund.html#it"' in _jaotis(lehed["too.html"], "minu-amet")
+    assert 'href="suund.html#it"' in _jaotis(lehed["too.html"], "it") and 'href="suund.html#it"' in _jaotis(lehed["index.html"], "minu-amet")
 
 
 def test_it_ploki_arvud_tulevad_failist_ja_kahte_allikat_ei_segata(ehitatud):
