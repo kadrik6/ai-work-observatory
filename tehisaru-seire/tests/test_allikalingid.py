@@ -102,3 +102,12 @@ def test_allikalingi_nimi_on_dokument_kuhu_link_viib():
          dict(allikas="Muu", aasta="2024", url="https://m.ee/2024")]
     assert tv.allikalingid(U, U[0], U[1], U[2]) == [("Aruanne 2026", "https://a.ee/2026"), ("Muu 2024", "https://m.ee/2024")]
     assert tv.allikalingid(U, U[0]) == [("Aruanne 2026", "https://a.ee/2026")], "2025. aasta arv tuleb 2026. aasta aruandest"
+
+
+def test_vaidluse_plokke_ei_ole(sait):
+    # Kadri otsus 23.12.2026: podcastikülaliste arvamuste plokk on maas, sest allikat ei saanud avada.
+    lehed = sait[2]
+    for nimi, html in lehed.items():
+        assert 'class="vaidlus"' not in html, nimi
+    for nimi in ("too.html", "kasutus.html", "suund.html"):
+        assert "Lex Fridman" not in lehed[nimi], f"{nimi}: külalise väide on lehel ilma avatava allikata"
