@@ -218,7 +218,19 @@ def uudise_rida(u, tana=None, kokkuvote=False):
             + f'<a href="{e(u["url"])}"{lang}>{e(pk)}</a>{silt}'
             + (uudise_kokkuvote(u) if kokkuvote else "")
             + (f'<small class="u-miks">{e(miks)}.</small>' if miks else "")
-            + f'<small class="u-rida">{allikas_logoga(u.get("allikas", ""), u.get("url", ""))}</small></span></li>')
+            + f'<small class="u-rida">{allikas_logoga(u.get("allikas", ""), u.get("url", ""))}{algallika_link(u)}</small></span></li>')
+
+
+def algallika_link(u):
+    """Kui uudise link viib väljaande loole, mis jutustab ümber teise allika arvu või otsust, on real ka algallika link
+    (väli `algallikas`, projekti juhis 23.12.2026: igal väitel on algallika link). Lingi tekst on allika aadressi nimi."""
+    alg = (u.get("algallikas") or "").strip()
+    if not alg or alg == u.get("url"):
+        return ""
+    if not alg.startswith("https://"):
+        raise AndmeViga(f'uudised.jsonl: algallikas peab olema https-link, on {alg!r} ({u.get("url")})')
+    nimi = re.sub(r"^www\.", "", alg.split("/")[2])
+    return f' · <a class="u-alg" href="{e(alg)}">algallikas: {e(nimi)}</a>'
 
 
 # ---------------------------------------------------------------- WEF Future of Jobs 2027 (Eesti profiil)
@@ -1458,10 +1470,11 @@ UUDISTE_TEEMAD = [("too", "Töökohad ja koondamised"), ("kasutus", "Kasutus tö
 UUDISEID_NAHA = 25  # nii mitu rida on kohe näha; „Näita veel“ lisab sama palju
 
 
-def uudiste_valik(n_loend, n_arhiiv):
+def uudiste_valik(n_loend, n_arhiiv, K=None):
     """Klõpsu taga: kuidas seire uudiseid valib (valikureegel 22.12.2026). Tekst kirjeldab reeglit, mitte üksikut rida;
     arhiivi rea all on oma põhjus (väli valiku_pohjus). Välismaa suure ettevõtte koondamise kohta ütleb tekst ainult, et
     teates on juttu tehisarust: ettevõtte enda põhjendus ei ole tõend (ring 8, Kadri 2.12.2026)."""
+    varav = (K or {}).get("varav")
     return ('<details class="u-valik"><summary>Kuidas seire uudiseid valib?</summary>'
             '<p><b>Loendisse</b> jõuab Eesti uudis uue arvu, nime ja arvuga koondamise, uuringu või ametliku aruande kohta. '
             'Sinna läheb ka riigi otsus, eelnõu ja tähtaeg, mis puudutavad tehisaru, andmeid või digioskusi, ning levinud '
@@ -1469,13 +1482,27 @@ def uudiste_valik(n_loend, n_arhiiv):
             'seadus tehisaru ja töö kohta ning suure ettevõtte koondamisteade, milles on juttu tehisarust. Seire peab '
             'olema algallika läbi lugenud ja selle linkinud või väite kontrollinud.</p>'
             '<p><b>Arhiivi</b> jääb taust: ühe välismaa ettevõtte teade, plaan, kohalik juhtum, riigi teade ilma otsuse või '
-            'tähtajata, prognoos või ootuste küsitlus ja tööturu uudis ilma tehisaru seoseta. Arhiivis on ka lugu, mille '
-            'algallikat seire ei ole veel lugenud ega kontrollinud; pärast kontrolli võib see loendisse liikuda. Iga '
-            'arhiivi rea all on põhjus kirjas.</p>'
+            'tähtajata, prognoos või ootuste küsitlus ja tööturu uudis ilma tehisaru seoseta. '
+            # Värava taga on ka arhiivis ainult read, mille algallika kontrollija avas: lause lugemata loo kohta ei kehti
+            + ('' if varav else 'Arhiivis on ka lugu, mille algallikat seire ei ole veel lugenud ega kontrollinud; '
+                                'pärast kontrolli võib see loendisse liikuda. ')
+            + 'Iga arhiivi rea all on põhjus kirjas.</p>'
             '<p><b>Välja</b> jäävad arvamus ilma uue faktita, kordus ilma uue arvu, otsuse või kuupäevata, teemaväline '
             'lugu, isikulugu, reklaam ja kuulujutt.</p>'
-            f'<p>Praegu on loendis {n_loend} ja arhiivis {n_arhiiv} uudist. Reegel kehtib alates 22.12.2026; varasemad '
-            'lood liigitati selle järgi tagantjärele.</p></details>')
+            + kontrolli_selgitus(K)
+            + (f'<p>Praegu on loendis {n_loend} ja arhiivis {n_arhiiv} uudist.' if n_arhiiv else f'<p>Praegu on loendis {n_loend} uudist.')
+            + ' Reegel kehtib alates 22.12.2026; varasemad lood liigitati selle järgi tagantjärele.</p></details>')
+
+
+def kontrolli_selgitus(K):
+    """Lõik valiku selgituses, kui värav on sees (projekti juhis 23.12.2026): kes rea üle kontrollis ja mitu rida ootab."""
+    if not (K or {}).get("varav"):
+        return ""
+    ootel = K.get("ootel", 0)
+    return ('<p><b>Kontroll.</b> Enne saidile jõudmist avab iga rea algallika kontrollija: teine tehisaruagent, kes ei näe '
+            'koguja põhjendust. Saidil on ainult read, mille arv, kuupäev ja ütleja klappisid algallikaga ja mille link viib '
+            'algallikale. Rida, mille algallikas ei avane või mis sellega ei klapi, saidile ei jõua. Sama kehtib arhiivi kohta.'
+            + (f' Kontrolli ootab praegu {ootel} valitud uudis{"" if ootel == 1 else "t"}.' if ootel else "") + '</p>')
 
 
 def uudised_leht(A, N, tana):
@@ -1488,6 +1515,7 @@ def uudised_leht(A, N, tana):
     jrk = lambda u: (u["kuupaev"], bool(u.get("suur")), u.get("tase") != "arhiiv")  # noqa: E731
     V = sorted(A["uudised"], key=jrk, reverse=True)
     U = sorted(faktiread(A), key=jrk, reverse=True)
+    K = A.get("kontroll") or {}
     arhiiv = [u for u in U if u.get("tase") == "arhiiv"]
     # Pealkirja kuupäev on uusima valitud uudise oma. Kui arhiivis on sellest uuem rida, kannab kuupäev ka arhiivi oma
     # ja skript vahetab need koos valikuga „Koos arhiiviga“ (muidu ütleks pealkiri üht ja loendi esimene rida teist).
@@ -1497,10 +1525,15 @@ def uudised_leht(A, N, tana):
     if arhiiv:
         lause = ('Loendis on valitud uudised: eelkõige Eesti arvud, koondamised ja riigi otsused ning mõõdetud tõendid '
                  'tehisaru mõjust tööle. Uusimad on üleval, suur uudis on märgitud ja taust on arhiivis.')
+    elif K.get("varav"):
+        lause = ('Loendis on valitud uudised, mille algallika on kontrollija avanud: eelkõige Eesti arvud, koondamised ja '
+                 'riigi otsused ning mõõdetud tõendid tehisaru mõjust tööle. Uusimad on üleval ja suur uudis on märgitud.')
     else:
         lause = ('Uusimad on üleval ja suur uudis on märgitud. Iga uudise all on kokkuvõte seire sõnadega, ka tasulise artikli kohta, '
                  'ja klõps avab kokkuvõtte täies pikkuses.')
-    out = [pea(h1, lause, [("Seire uudiste loendus", REPO + "tehisaru-seire/sait/sisu/uudised.jsonl", f"kontrollitud {kp(A['uudiste_olek']['viimane_kontroll'][:10])}")])]
+    # „kontrollitud“ tähendas siin koguja viimast käiku; kui värav on sees, on see sõna kontrollija oma
+    kogutud = f"{'kogutud' if K.get('varav') else 'kontrollitud'} {kp(A['uudiste_olek']['viimane_kontroll'][:10])}"
+    out = [pea(h1, lause, [("Seire uudiste loendus", REPO + "tehisaru-seire/sait/sisu/uudised.jsonl", kogutud)])]
     teema = lambda u: kysimus_uudisele(u) or "muu"  # noqa: E731
     nupud = ['<button type="button" class="u-f" data-k="" aria-pressed="true">Kõik</button>']
     for kid, nimi in UUDISTE_TEEMAD:
@@ -1524,8 +1557,9 @@ def uudised_leht(A, N, tana):
         + (f'<span class="u-arh-lisa" hidden> Arhiivis on veel {arh_alad[t]}.</span>' if arh_alad.get(t) else "")
         + ' Valdkonna märgib koguja ja osal uudistel seda ei ole. <button type="button">Näita kõiki uudiseid</button></p>'
         for t, nimi, _ in TOOLIIGID if koik_alad.get(t))
-    valik = (f'<div class="u-valikud"><label class="u-arh"><input type="checkbox" id="u-arh"> Koos arhiiviga</label>'
-             f'{uudiste_valik(len(V), len(arhiiv))}</div>' if arhiiv else "")
+    valik = ('<div class="u-valikud">'
+             + ('<label class="u-arh"><input type="checkbox" id="u-arh"> Koos arhiiviga</label>' if arhiiv else "")
+             + f'{uudiste_valik(len(V), len(arhiiv), K)}</div>' if arhiiv or K.get("varav") else "")
     out.append(f'<section class="uus uudised" id="uudised" aria-label="Uudised, uusimad ees">'
                f'<div class="u-filter" role="group" aria-label="Näita küsimuse järgi">{"".join(nupud)}</div>{valik}{alad}'
                f'<ul id="u-loend" data-naha="{UUDISEID_NAHA}">{read}</ul>'

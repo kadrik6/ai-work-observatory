@@ -113,6 +113,46 @@ def jaga_tasemed(A):
     A["uudised"] = [r for r in koos if r["tase"] == "sait"]
 
 
+def kontrolli_seis(sisu):
+    """Kontrollija märked saidi jaoks (fail sisu/kontroll.json, toob sait/vota_kaasa.py). `varav` ütleb, kas värav on
+    sees; `korras` on nende väidete räsid, mille viimane märge on KORRAS. Puuduv fail = värav ei ole sees."""
+    p = Path(sisu) / "kontroll.json"
+    d = loe_json(p) if p.exists() else {}
+    if not isinstance(d.get("varav", False), bool):
+        raise AndmeViga(f"kontroll.json: väli varav peab olema true või false, on {d.get('varav')!r}")
+    return {"varav": d.get("varav", False), "korras": set(d.get("korras") or []), "ootel": 0}
+
+
+def rakenda_varav(A, sisu, sees=True):
+    """Värav (projekti juhis 23.12.2026: saidile läheb ainult KORRAS). Kui värav on sees, jäävad alles ainult need
+    uudiste read, mille räsi viimane märge on KORRAS: nii valitud read kui ka arhiivi read, ja koos nendega kõik, mis
+    neist loetakse (koondamisteated, riigi otsused, tähtajad, voog, loendurid). Räsi arvutab sait2/kontroll.py reast
+    sellisel kujul, nagu lugeja seda näeb; kui rea tekst või link muutub, ootab rida uut kontrolli.
+    `sees=False` jätab värava vahele: nii loeb kontrollija inventuur ka kontrollimata read."""
+    K = A["kontroll"] = kontrolli_seis(sisu)
+    if not sees:
+        K["varav"] = False
+    if not K["varav"] or A.get("uudised") is None:
+        return
+    import sys
+    sait2 = str(Path(__file__).resolve().parent.parent / "sait2")
+    if sait2 not in sys.path:
+        sys.path.insert(0, sait2)
+    import kontroll
+
+    def korras(r):
+        return kontroll.uudise_vaide(r)["rasi"] in K["korras"]
+
+    K["ootel"] = sum(1 for r in A["uudised"] if not korras(r))
+    if K["ootel"] == len(A["uudised"]):
+        # Kaitse: tühi või vale kontroll.json ei tohi saiti tühjaks teha. Ehitus kukub ja avaldatud sait jääb nagu oli.
+        raise AndmeViga("kontroll.json: värav on sees, aga ühelgi valitud uudisel ei ole märget KORRAS; "
+                        "uudiste leht jääks tühjaks. Kontrolli faili kontroll.jsonl või lülita värav välja (varav.json).")
+    for voti in ("uudised", "uudised_arhiiviga"):
+        if A.get(voti) is not None:
+            A[voti] = [r for r in A[voti] if korras(r)]
+
+
 def faktiread(A):
     """Uudiste read, millest loetakse fakte (koondamise ettevõte ja arv): „sait“ ja „arhiiv“, mitte kunagi „välja“.
     Käsitsi koostatud A-l (testid) võib olla ainult võti „uudised“."""
@@ -216,7 +256,7 @@ def _vaatlus(naitaja, geo, aasta, vaartus, margend, moodik, klass, allikas, url,
             "moodik": moodik, "klass": klass, "allikas": allikas, "url": url, "avaldatud": avaldatud, "kogum": kogum}
 
 
-def lae(juur=JUUR, sisu=SIIN / "sisu"):
+def lae(juur=JUUR, sisu=SIIN / "sisu", varav=True):
     juur, sisu = Path(juur), Path(sisu)
     reg = loe_json(juur / "naitajad.json")
     naitajad = {n["id"]: n for n in reg["naitajad"]}
@@ -323,6 +363,7 @@ def lae(juur=JUUR, sisu=SIIN / "sisu"):
     lisa_kinnitatud_uuringud(A, sisu / "uuringud-lisa.json")
     jata_valja(A)
     lisa_uuringu_sildid(A)
+    rakenda_varav(A, sisu, varav)
     lisa_uudiste_koondamised(A)
     uuenda_koondamiste_arvud(A)
     lisa_uudiste_vaited(A)
