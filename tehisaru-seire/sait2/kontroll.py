@@ -69,8 +69,9 @@ def uudise_vaide(u):
 
 def numbri_vaide(n):
     """Registri arv nii, nagu see oma kodulehe kastis on: mida mõõdeti, väärtus, periood, võrdlus, märkus, allikas."""
-    osad = [f"{n.mis}: {n.tekst}", n.periood, n.vordlus, n.margus, f"Allikas: {n.allikas}"]
-    return vaide(f"nr:{n.id}", "nr", f"{n.kodu}#{n.ankur}", " | ".join(o for o in osad if o), [n.url], alaliik=n.liik)
+    osad = [f"{n.mis}: {n.tekst}", n.periood, n.vordlus, n.margus,
+            f"Allikas: {n.allikas}" + (f"; {n.lisaallikas[0]}" if n.lisaallikas else "")]
+    return vaide(f"nr:{n.id}", "nr", f"{n.kodu}#{n.ankur}", " | ".join(o for o in osad if o), [n.url, (n.lisaallikas or (None, None))[1]], alaliik=n.liik)
 
 
 # ---------------------------------------------------------------- ehitatud HTML-ist: read ja jaotised

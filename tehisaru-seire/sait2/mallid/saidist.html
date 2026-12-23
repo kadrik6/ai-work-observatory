@@ -2,7 +2,7 @@
     anda. Autori nime lehel ei ole (Kadri 27.11.2026); ehitus kukub, kui see sinna satub (ehita2.NIMI).
     pea() ja jaotis() on Pythoni komponendid (lehed2.py): need kontrollivad h1 pikkust, numbrit ja lausete arvu. -#}
 {{ pea(h1, 'Sait koondab ametliku statistika, uuringud ja värsked märgid lugeja viie küsimuse alla. '
-          'Iga number on avalikust allikast koos lingi ja kuupäevaga.', [("Lähtekood ja andmed", repo, "")]) | safe -}}
+          'Suurte numbrite allikas, link ja kuupäev on lehel „Numbrid ja allikad“.', [("Lähtekood ja andmed", repo, "")]) | safe -}}
 
 {%- set sisu -%}
 <div class="kaks"><ul class="loend">
@@ -31,7 +31,7 @@
           sisu) | safe -}}
 
 {%- set sisu -%}
-<p>Sait näitab, mida allikad ütlevad, ja märgib, kui kindel see on. Kui number on otsuse jaoks oluline, ava allikas: link on iga numbri juures.</p>
+<p>Sait näitab, mida allikad ütlevad, ja märgib, kui kindel see on. Kui number on otsuse jaoks oluline, ava allikas. Suurte numbrite lingid on numbri all ja lehel <a href="numbrid.html">„Numbrid ja allikad“</a>; osal Töölaua joonistel on allikas praegu nimetatud ilma lingita.</p>
 {%- endset -%}
 {{ jaotis("ei-ole", "Mida see sait ei ole?", "See <b>ei ole ametlik statistika</b> ega ühegi asutuse seisukoht.", sisu) | safe -}}
 

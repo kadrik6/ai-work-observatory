@@ -1148,12 +1148,18 @@ def ai_kuulutused(A):
     kp_ = K["uuendatud"][:10]
     url = "https://www.cv.ee/et/search"
     pohi = ("ai_amet", "andmeamet", "ai_oskus")
+    # „Uus“ järgib kuupäeva, mida lugeja real näeb: avaldatud viimase 7 päeva jooksul, loenduse päev kaasa arvatud.
+    # Andmefaili väli `uus` tähendab „eelmisel kontrollil polnud“ ja andis lehe määratlusega eri arvu (kontrollija leid 23.12.2026).
+    import datetime as _dt
+    nadal = (_dt.date.fromisoformat(kp_) - _dt.timedelta(days=6)).isoformat()
+    on_uus = lambda r: (r.get("avaldatud") or "") >= nadal  # noqa: E731
+    uusi = collections.Counter(r["ruhm"] for r in K.get("kuulutused", []) if on_uus(r))
     kirj = {"ai_amet": "pealkirjas AI, ML, LLM, andmeteadlane jms",
             "andmeamet": "pealkirjas andmed, data, BI, analytics",
             "ai_oskus": "muu amet, kuulutus <b>mainib tehisaru</b>"}
     plaadid = "".join(
         kpi_plaat({"ai_amet": "tk-ai", "andmeamet": "tk-andmed", "ai_oskus": "tk-oskus"}[g], TK_NIMI[g], _arvt(R[g]["arv"]), "",
-                  {"muutus": ((f'<span class="u-l uus">+{R[g]["uusi"]} uut</span> nädalaga' if R[g]["uusi"] else "nädalaga uusi ei lisandunud"), ""),
+                  {"muutus": ((f'<span class="u-l uus">+{uusi[g]} uu{"s" if uusi[g] == 1 else "t"}</span> nädalaga' if uusi[g] else "nädalaga uusi ei lisandunud"), ""),
                    "tekst": kirj[g]},
                   a(url, "CV.ee"), fookus=(g == "ai_oskus"))
         for g in pohi)
@@ -1179,7 +1185,7 @@ def ai_kuulutused(A):
     kokku3 = sum(R[g]["arv"] for g in pohi)
     rows = []
     for r in sorted(K.get("kuulutused", []), key=lambda r: (r.get("avaldatud") or ""), reverse=True):
-        uus = ' <span class="u-l uus">uus</span>' if r.get("uus") else ""
+        uus = ' <span class="u-l uus">uus</span>' if on_uus(r) else ""
         kaug = {"FULLY_REMOTE": "kaugtöö", "HYBRID": "hübriid"}.get(r.get("kaugtoo") or "", "")
         otsi = " ".join([r["pealkiri"], r.get("tooandja") or "", r.get("maakond") or "", TK_NIMI.get(r["ruhm"], "")]).lower()
         rows.append(f'<tr data-ruhm="{e(r["ruhm"])}" data-kus="{e(r.get("maakond") or "")}" data-otsi="{e(otsi)}">'
@@ -1199,7 +1205,7 @@ def ai_kuulutused(A):
     fn_t = ""
     if fn:
         top_fn = ", ".join(f'{e(x["nimi"])} {x["arv"]}' for x in fn.get("tooandjad", [])[:5])
-        fn_t = (f'<p>Lisaks on <b>{_arvt(fn["arv"])} kuulutust</b> ({fn["uusi"]} uut), kus tehisaru on ainult tööandja ühises lauses, '
+        fn_t = (f'<p>Lisaks on <b>{_arvt(fn["arv"])} kuulutust</b> ({uusi["ai_firma_noue"]} uu{"s" if uusi["ai_firma_noue"] == 1 else "t"}), kus tehisaru on ainult tööandja ühises lauses, '
                 f'mis kordub firma eri kuulutustes (nt „AI tööriistade igapäevane kasutus on ootus“). Need on loendis rühmana „Firma üldnõue“, '
                 f'mitte oskuste all. Enim: {top_fn}.</p>')
     return f"""

@@ -99,7 +99,12 @@ def nr_kast(n, fookus=False):
             f'<p class="per">{e(n.periood)}{" · " + e(n.vordlus) if n.vordlus else ""}'
             f'<span class="liik {e(n.liik)}">{e(LIIGID[n.liik])}</span></p>'
             + (f'<p class="mrk">{e(n.margus)}</p>' if n.margus else "")
-            + f'<p class="all"><a href="{e(n.url)}">{e(n.allikas)}</a> · uuendatud {e(upd)} · {e(uueneb(n.sagedus))}</p></div>')
+            + f'<p class="all"><a href="{e(n.url)}">{e(n.allikas)}</a>{lisaallikas(n)} · uuendatud {e(upd)} · {e(uueneb(n.sagedus))}</p></div>')
+
+
+def lisaallikas(n):
+    """Teine allikas numbri juures, kui arv tuleb kahest allikast (näiteks Eurostati hõive ja ILO avatuse astmed)."""
+    return f'; <a href="{e(n.lisaallikas[1])}">{e(n.lisaallikas[0])}</a>' if n.lisaallikas else ""
 
 
 def viide(n, tekst):
@@ -631,7 +636,8 @@ def too(A, N, tana):
     lause = (f'Avatud amet tähendab, et ILO hinnangul saab tehisaru teha osa selle ülesannetest; sellistes ametites töötab {pr(L["osa"], 0)}% hõivatutest. '
              f'Statistika lõpeb {L["a1"]}. aastaga, {tana.year}. aasta {ko.tekst} koondamisteadet ei ole selles veel sees.')
     out = [pea(h1, lause, [("Eurostat, lfsa_egai2d", h.url, f"uuendatud {kp(h.uuendatud)}"),
-                           ("ILO 2025", "https://webapps.ilo.org/static/english/intserv/working-papers/wp140/index.html", "")],
+                           ("ILO 2025", "https://webapps.ilo.org/static/english/intserv/working-papers/wp140/index.html", ""),
+                           ("koondamisteated: seire uudiste loendus", ko.url, "")],
                kys("too")[3])]
     J_ = ko.lisa["juhtumid"]
     # Kadri 14.12.2026: leht on inimesele, kes otsib oma ameti kohta infot; otsing ja rühmade pilt on kohe lehe pea all.
@@ -761,7 +767,9 @@ def kasutus(A, N, tana):
     h1 = f'Tööl kasutab tehisaru <b>{pr(rida[y1], 0)}% Eesti hõivatutest</b>, aasta varem {pr(rida[y1 - 1], 0)}%'
     lause = (f'IKT-spetsialistidest kasutas tehisaru tööl {ikt.tekst} ja teistest {pr(ikt.lisa["muu"], 0)}% ({ikt.periood}). '
              f'Ettevõtetest kasutab tehisaru {pr(ett.vaartus, 0)}%.')
-    out = [pea(h1, lause, [(t.allikas, t.url, f"uuendatud {kp(t.uuendatud)}")], kys("kasutus")[3])]
+    # Lauses on kolme allika arvud; allikareal on kõik kolm (kontrollija leid 23.12.2026: 88% ja 47% ei ole IT71-s)
+    out = [pea(h1, lause, [(t.allikas, t.url, f"uuendatud {kp(t.uuendatud)}"), (f"IKT-spetsialistid: {ikt.allikas}", ikt.url, ""),
+                           (f"ettevõtted: {ett.allikas}", ett.url, "")], kys("kasutus")[3])]
 
     out.append(jaotis("tool", "Kui paljud kasutavad tehisaru tööl?",
                       f'Aastaga kasvas tööl kasutajate osa <b>{pr(rida[y1 - 1], 0)}%-lt {pr(rida[y1], 0)}%-le</b>.',
@@ -984,14 +992,14 @@ def it_oppida(A, N, O):
 
 
 def oppida(K):
-    """Ainult avalikud ja tasuta võimalused; seire ei hinda koolituste kvaliteeti."""
+    """Ainult avalikud võimalused; seire ei hinda koolituste kvaliteeti. Sõna „tasuta“ allikates ei ole (kontrollija 23.12.2026)."""
     rr = "".join(f'<li><a href="{e(o["url"])}"><b>{e(o["nimi"])}</b></a>, {e(o["kes"])}<small>{e(o["mis"])}</small></li>'
                  for o in K["oppida"])
     return jaotis("oppida", "Kust alustada?",
-                  'Riigikantselei tasuta töötubade eesmärk on jõuda 2027. aasta lõpuks <b>100 000 elanikuni</b>.',
+                  'Riigikantselei töötubade eesmärk on jõuda 2027. aasta lõpuks <b>100 000 elanikuni</b>.',
                   f'<ul class="loend">{rr}</ul>'
                   f'<p class="allikas">Allikas: <a href="{EESTIAI_KOKKUVOTE}">Eesti.ai projektide kokkuvõte, 10.12.2026</a>.</p>',
-                  ei_naita="Koolituste kvaliteeti. Seire ei ole neid hinnanud; nimekirjas on ainult avalikud ja tasuta võimalused.")
+                  ei_naita="Koolituste kvaliteeti. Seire ei ole neid hinnanud; nimekirjas on ainult avalikud võimalused.")
 
 
 def suund(A, N, tana):
@@ -1052,13 +1060,17 @@ def suund(A, N, tana):
     out.append(it_oppida(A, N, O))
 
     kv = am.lisa["kv"]
-    rr = sorted(kv["kasv"] + kv["langus"], key=lambda r: -r["p"])
-    read = [(r["nimi"], r["p"], f'{"avatud" if r["avatud"] >= 50 else "vähe avatud"} · {pr(r["v1"])} tuh') for r in rr]
+    rr = sorted(am.lisa["kasv"] + kv["langus"], key=lambda r: -r["p"])
+    read = [(r["nimi"], r["p"], f'{"avatud" if r["avatud"] >= 50 else "vähe avatud"} · {pr(r["v1"])} tuh'
+             + (" · ühe aastaga" if r["hype"] else "")) for r in rr]
+    yhe = am.lisa["hype"]
     ametid = (jaotis("ametid", "Kuhu liikuda: millistes ametites on tööd juurde tulnud?",
                       f'Aastatel {am.periood} kasvas hõive selgelt <b>{ARV_SEES.get(int(am.vaartus), am.tekst)} ametirühmas</b>; enamik neist on tehisarule vähe avatud.',
                       f'{figuur(f"Hõive muutus {am.periood}, %", "Ametirühmad, kus muutus oli vähemalt 2000 inimest ja 10%; „avatud“ = üle poole töötajatest on ILO astmega 1–4 ametites", J.muutus(read, -40, 45, "Selgelt kasvanud ja kahanenud ametirühmad", k=0), [(am.allikas, am.url, "")])}'
                       f'<p class="viide">Oma ettevõtte numbrid (registreerimised, e-residendid, kes alustab) on Töölaua lehel <a href="laud-ettevotlus.html">„Ettevõtlus“</a>.</p>',
-                      ei_naita="Seda, kas kasv jätkub. Mõni rühm kasvas ühe aastaga (näiteks müügitöötajad 2025) ja see võib olla valimi kõikumine.",
+                      ei_naita="Seda, kas muutus jätkub."
+                      + (f' Märkega „ühe aastaga“ {"rühmas" if len(yhe) == 1 else "rühmades"} ({", ".join(r["nimi"].lower() for r in yhe)}) tuli üle {pr(kasvavad.HYPE_OSA * 100, 0)}% '
+                         f'muutusest aastaga {am.lisa["R"]["uusim"] - 1}–{am.lisa["R"]["uusim"]}; see võib olla valimi kõikumine.' if yhe else ""),
                       lisa=f'<div style="margin-top:12px">{nr_kast(am)}</div>'))
 
     W = wef()
@@ -1391,7 +1403,7 @@ def ettevotete_suurus(A=None):
                f'<div class="es-pais" aria-hidden="true"><span></span><span><i class="es-m"></i>Osa ettevõtetest</span><span><i class="es-m k"></i>Osa käibest</span></div>'
                f'<div class="ev-read">{"".join(rida1)}</div></figure>')
     joonis2 = (f'<figure class="ev-joonis"><figcaption><span class="gt">Kuni ühe töötajaga ettevõtted käibe ja ärikasumi järgi, {y}</span>'
-               f'<span class="gs">{ta(solo_teg)} müügituluga ettevõtet; veel {ta(D["solo_kaiveta"])} ettevõttel müügitulu ei olnud. '
+               f'<span class="gs">{ta(solo_teg)} müügituluga ettevõtet; veel {ta(D["solo_kaiveta"])} kuni ühe töötajaga ettevõttel müügitulu ei olnud. Ettevõte, kelle aruandes töötajate arvu ei ole, on arvestusest väljas. '
                f'Klõpsa rida, et näha, millistel aladel neid on.</span></figcaption>'
                f'<h4 class="ev-alap">Käive</h4><div class="ev-read">{jk}</div>'
                f'<h4 class="ev-alap">Ärikasum</h4><div class="ev-read">{ja}</div></figure>')
@@ -1663,7 +1675,7 @@ def numbrid_leht(A, N, tana):
         k = next(k for k in KYSIMUSED if k[1] == n.kodu)
         upd = kp(n.uuendatud) if len(n.uuendatud) > 4 else n.uuendatud
         rows.append(f'<tr><td>{e(n.mis)}<small>{e(n.periood)}</small></td><td class="v">{e(n.tekst)}</td>'
-                    f'<td>{e(LIIGID[n.liik])}</td><td><a href="{e(n.url)}">{e(n.allikas)}</a><small>uuendatud {e(upd)} · {e(n.sagedus)}</small></td>'
+                    f'<td>{e(LIIGID[n.liik])}</td><td><a href="{e(n.url)}">{e(n.allikas)}</a>{lisaallikas(n)}<small>uuendatud {e(upd)} · {e(n.sagedus)}</small></td>'
                     f'<td><a href="{n.kodu}#{n.ankur}">{e(k[2])}</a></td></tr>')
     out.append(jaotis("register", "Kus iga number elab?", 'Igal numbril on <b>üks kodu</b>; mujal on sellele ainult viide.',
                       f'<div class="tbl"><table><thead><tr><th>Mida mõõdeti</th><th class="v">Number</th><th>Liik</th><th>Allikas</th><th>Kodu</th></tr></thead>'

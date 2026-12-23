@@ -1,0 +1,99 @@
+"""Kontrollija 23.12.2026 leiud lehe koodis: iga parandus on siin testina, et sama viga tagasi ei tuleks.
+
+Testid ei sõltu päevaste arvude väärtusest, vaid reeglist: arv peab tulema samast reeglist, mis on lehel kirjas.
+"""
+import datetime
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+JUUR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(JUUR / "sait"))
+sys.path.insert(0, str(JUUR / "sait2"))
+
+import andmekiht  # noqa: E402
+import ehita2  # noqa: E402
+import kontroll  # noqa: E402
+import register  # noqa: E402
+
+TANA = datetime.date(2026, 12, 23)
+
+
+@pytest.fixture(scope="module")
+def sait(tmp_path_factory):
+    A = andmekiht.lae()
+    v, N = ehita2.ehita(tmp_path_factory.mktemp("leiud") / "sait2", tana=TANA, A=A)
+    return A, N, {p.name: p.read_text(encoding="utf-8") for p in Path(v).glob("*.html")}
+
+
+def test_kasvavate_ametiryhmade_arv_jargib_kirjas_reeglit(sait):
+    _, N, lehed = sait
+    am = N["kasvavad-ametid"]
+    R = am.lisa["R"]
+    piiri_yle = [r for r in R["read"] if r["d"] > 0 and abs(r["d"]) >= 2 and abs(r["p"]) >= 10]
+    assert int(am.vaartus) == len(piiri_yle), "arv peab olema kõik rühmad, mis ületavad rea nimes kirjas piiri"
+    jaotis = re.search(r'<section[^>]*id="ametid".*?</section>', lehed["suund.html"], re.S).group(0)
+    for r in piiri_yle:
+        assert r["nimi"] in jaotis, f"joonisel puudub piiri ületanud rühm {r['nimi']}"
+    if am.lisa["hype"]:
+        assert "ühe aastaga" in jaotis and "ühe aastaga" not in am.mis
+
+
+def test_avatud_ametite_vordluse_reegel_ja_ilo_link_on_numbri_all(sait):
+    A, N, lehed = sait
+    h = N["hoive-avatud"]
+    assert "avaldab mõlemal aastal" in h.margus and "Kõigi hõivatute arvu järgi" in h.margus
+    kogu = A["kokkupuude"]["aeg_kokku"][("EE", "T")]
+    assert kogu[h.lisa["a1"]] > A["kokkupuude"]["aeg"][("EE", "T")][h.lisa["a1"]]["kokku"] * 0.99
+    assert h.lisaallikas and "ilo.org" in h.lisaallikas[1]
+    assert h.lisaallikas[1] in kontroll.numbri_vaide(h)["lingid"], "kontrollija peab nägema ka teist allikat"
+    assert h.lisaallikas[1] in re.search(r'id="nr-hoive-avatud".*?</p></div>', lehed["too.html"], re.S).group(0)
+
+
+def test_koondamisteadete_arvu_link_viib_failile_millest_arv_tuleb(sait):
+    _, N, _ = sait
+    ko = N["koondamisteated"]
+    assert ko.url.endswith("tehisaru-seire/sait/sisu/uudised.jsonl")
+    assert "45 päeva" in ko.margus and "arhiivist" in ko.margus
+
+
+def test_statistikaameti_lingid_on_tootavad_aadressid(sait):
+    """TT065 ja IT1490 vana aadress andis vea 500 (kontrollitud 23.12.2026). Võrku test ei kasuta: ta hoiab aadressi kuju."""
+    _, _, lehed = sait
+    koik = "\n".join(lehed.values())
+    assert "registreeritud-tootus/TT065" not in koik and "infotehnoloogia-ettevottes" not in koik
+    assert "sotsiaalelu__tooturg__tootud__luhiajastatistika/TT065" in register.TT065_URL
+    assert "ettev%C3%B5tluses_lyhiraport_final.pdf" not in koik  # Arenguseire fail on aadressil, kus õ on kahest märgist
+
+
+def test_tootubade_kohta_ei_ole_sona_tasuta(sait):
+    """Eesti.ai projektide leht ega kokkuvõte ei ütle, et töötoad on tasuta (kontrollitud 23.12.2026)."""
+    _, _, lehed = sait
+    oppida = re.search(r'<section[^>]*id="oppida".*?</section>', lehed["suund.html"], re.S).group(0)
+    assert "asuta" not in re.sub(r"<[^>]+>", " ", oppida)
+
+
+def test_kuulutuse_silt_uus_tuleb_avaldamise_kuupaevast(sait):
+    A, _, lehed = sait
+    K = A["ai_kuulutused"]
+    nadal = (datetime.date.fromisoformat(K["uuendatud"][:10]) - datetime.timedelta(days=6)).isoformat()
+    uusi = sum(1 for r in K["kuulutused"] if (r.get("avaldatud") or "") >= nadal)
+    jaotis = re.search(r'id="ai-kuulutused".*?</section>', lehed["laud-oskused.html"], re.S).group(0)
+    assert "avaldatud viimase 7 päeva jooksul" in jaotis
+    assert jaotis.count('class="u-l uus">uus<') == uusi
+
+
+def test_saidist_ei_luba_linki_iga_numbri_juurde(sait):
+    """Lause „link on iga numbri juures“ ei pidanud paika (kontrollija 23.12.2026). Tagasi tohib see tulla alles siis,
+    kui inventuuris ei ole ühtki jaotist, kus on arv, aga allikareal linki ei ole."""
+    A, N, lehed = sait
+    for leht in lehed.values():
+        assert "link on iga numbri juures" not in leht and "koos lingi ja kuupäevaga" not in leht
+
+
+def test_kuni_yhe_tootajaga_ettevotete_lause_utleb_reegli(sait):
+    _, _, lehed = sait
+    assert "kuni ühe töötajaga ettevõttel müügitulu ei olnud" in lehed["index.html"]
+    assert "töötajate arvu ei ole, on arvestusest väljas" in lehed["index.html"]
