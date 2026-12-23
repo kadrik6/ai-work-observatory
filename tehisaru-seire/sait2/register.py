@@ -196,6 +196,54 @@ WEF_MARGE = ("Eestis tegutsevate vähemalt 500 töötajaga ettevõtete ootus aas
              "Eesti valimis on vähemalt 20 vastust; täpset arvu WEF ei avalda.")
 
 
+def ettevotluse_numbrid(lisa):
+    """Leht „Oma ettevõte?“ (3. ring, 23.12.2026): kolm numbrit andmetest, mis saidil juba olid (Töölaud ja avaleht)."""
+    import json
+    import math
+    import eresidendid
+    import ettevotlus
+
+    D = json.loads((SISU / "ettevotete-suurus.json").read_text(encoding="utf-8"))
+    s1, s2 = D["suurus"][0], D["suurus"][1]
+    if s1["g"] != "1":
+        raise AndmeViga("ettevotete-suurus.json: esimene suurusklass ei ole kuni ühe töötajaga ettevõtted")
+    lisa(Nr("vaikefirma-kaive", "ettevote.html", "suurus", "Kuni ühe töötajaga ettevõtte aastakäive (mediaan)",
+            f"{arv(s1['mediaan_kaive'])} €", f"{D['aasta']}. majandusaasta", f"2–9 töötajaga ettevõttel {arv(s2['mediaan_kaive'])} €",
+            "loendus", "Äriregistri avaandmed, majandusaasta aruanded", D["allikas"], D["seis"], "kord aastas", s1["mediaan_kaive"],
+            "Mediaan: pooltel müügituluga ettevõtetel on käive sellest väiksem. Käive ei ole omaniku tulu, kulud on maha arvamata.",
+            dict(D=D, aasta=D["aasta"], piir=math.ceil(s1["mediaan_kaive"] / 100) * 100)))
+
+    T = ettevotlus.lae()
+    te = {int(a): v for a, v in T["teine"]["aastad"].items() if "EE_sal_self" in v and "EE_emp" in v}
+    t1 = max(te)
+    lisa(Nr("korval-ettevotjad", "ettevote.html", "korval", "Palgatöötajad, kelle teine töö on ettevõtja",
+            tuhat(te[t1]["EE_sal_self"]), str(t1), f"aasta varem {tuhat(te[t1 - 1]['EE_sal_self'])}", "statistika",
+            "Eurostat, lfsa_e2gps", T["teine"]["url"], T["teine"]["uuendatud"], "kord aastas", te[t1]["EE_sal_self"] * 1000, "",
+            dict(rida={a: v["EE_sal_self"] for a, v in te.items()}, osa=te[t1]["EE_sal_self"] / te[t1]["EE_emp"] * 100)))
+
+    # Registreerimised: sama ajavahemik kahel aastal (osa aastast ei võrrelda terve aastaga)
+    Q = T["er033"]["kvartalid"]
+    y = max(Q)[:4]
+    eel = str(int(y) - 1)
+    kv = [q for q in range(1, 5) if f"{y}Q{q}" in Q]
+    if any(f"{eel}Q{q}" not in Q for q in kv):
+        raise AndmeViga("ER033: eelmise aasta samad kvartalid puuduvad")
+    s = {a: {k: sum(Q[f"{a}Q{q}"][k] for q in kv) for k in ("TOTAL", "J", "J62")} for a in (eel, y)}
+    R = eresidendid.lae()
+    X = eresidendid.andmed(R, T)
+    if (str(X["aasta"]), X["n"]) != (y, len(kv)):  # allikad uuenevad eri ajal: siis e-residentide lauset lehel ei ole
+        X = dict(X, kasvu_osa=None)
+    rooma = {1: "I kvartal", 2: "I–II kvartal", 3: "I–III kvartal", 4: "I–IV kvartal"}[len(kv)]
+    p = muutus_pr(s[eel]["TOTAL"], s[y]["TOTAL"])
+    lisa(Nr("uued-ettevotted", "ettevote.html", "uued", "Registreeritud ettevõtted (ka füüsilisest isikust ettevõtjad)",
+            arv(s[y]["TOTAL"]), f"{y}. aasta {rooma}", f"aasta varem {arv(s[eel]['TOTAL'])} ({mtekst(p, 1)})", "statistika",
+            "Statistikaamet, ER033", T["er033"]["url"], T["er033"]["uuendatud"], "kord kvartalis", s[y]["TOTAL"], "",
+            dict(X=X, R=R, vrd=f'{pr(abs(p), 1)}% {"rohkem" if p >= 0 else "vähem"} kui aasta varem',
+                 ryhmad=[("Programmeerimine", s[eel]["J62"], s[y]["J62"]),
+                         ("Muu info ja side", s[eel]["J"] - s[eel]["J62"], s[y]["J"] - s[y]["J62"]),
+                         ("Teised alad", s[eel]["TOTAL"] - s[eel]["J"], s[y]["TOTAL"] - s[y]["J"])])))
+
+
 def koosta(A, tana=None):
     """Kõik registri numbrid. tana: vaatamise päev (testides kindel)."""
     tana = tana or datetime.date.today()
@@ -234,7 +282,7 @@ def koosta(A, tana=None):
     ikt = {int(r["aasta"]): float(r["tuhat"]) for r in _csv("ee-hoive-ametid-aastad.csv") if r["isco"] == "OC25"}
     ikt_upd = max(r["uuendatud"] for r in _csv("ee-hoive-ametid-aastad.csv"))
     i1 = max(ikt)
-    lisa(Nr("ikt-spetsialistid", "too.html", "it", "IKT tippspetsialistid (ISCO 25: arendajad, analüütikud, administraatorid)",
+    lisa(Nr("ikt-spetsialistid", "liikuda.html", "it", "IKT tippspetsialistid (ISCO 25: arendajad, analüütikud, administraatorid)",
             tuhat(ikt[i1]), str(i1), f"2022: {tuhat(ikt[2022])}; muutus {mtekst(muutus_pr(ikt[2022], ikt[i1]), 1)}",
             "statistika", "Statistikaamet, TT2109", TT2109_URL, ikt_upd, "kord aastas (veebruaris)", ikt[i1],
             "2021. ja 2022. aasta vahel muutus tööjõu-uuringu metoodika, seepärast algab võrdlus 2022. aastast.",
@@ -257,9 +305,21 @@ def koosta(A, tana=None):
     vab.sort(key=lambda r: (r["periood"][:4], r["periood"]))
     v1 = vab[-1]
     v0 = next(r for r in vab if r["periood"] == f"{int(v1['periood'][:4]) - 1}{v1['periood'][4:]}")
-    lisa(Nr("vabad-kohad", "too.html", "tootus", "Vabad ametikohad", arv(int(v1["vaartus"])), re.sub(r"^(\d{4}) ", r"\1. aasta ", v1["periood"]),
+    # Tegevusalad samast tabelist: vabad kohad nüüd ja aasta varem ning kvartali jooksul tööle võetud inimesed. Alade nimed
+    # on Statistikaameti omad, joonisel ilma semikoolonijärgse täienduseta.
+    alad = {}
+    for r in _csv("vabad-ametikohad.csv"):
+        if r["tabel"] == "PAV011" and not r["nimi"].startswith("Kokku") and r["periood"] in (v0["periood"], v1["periood"]):
+            alad.setdefault(r["nimi"], {})[(r["naitaja"], r["periood"])] = r["vaartus"]
+    VK, TV = "Vabade ametikohtade arv", "Tööle võetud töötajate arv"
+    vk_alad = [dict(nimi=nimi.split(";")[0], arv=int(d[(VK, v1["periood"])]),
+                    eel=int(d[(VK, v0["periood"])]) if (VK, v0["periood"]) in d else None,
+                    voeti=int(d[(TV, v1["periood"])]) if (TV, v1["periood"]) in d else None)
+               for nimi, d in alad.items() if (VK, v1["periood"]) in d]
+    lisa(Nr("vabad-kohad", "liikuda.html", "vabad", "Vabad ametikohad", arv(int(v1["vaartus"])), re.sub(r"^(\d{4}) ", r"\1. aasta ", v1["periood"]),
             f"aasta varem {arv(int(v0['vaartus']))} ({mtekst(muutus_pr(int(v0['vaartus']), int(v1['vaartus'])))})",
-            "statistika", "Statistikaamet, PAV011", PAV011_URL, v1["uuendatud"], "kord kvartalis", int(v1["vaartus"])))
+            "statistika", "Statistikaamet, PAV011", PAV011_URL, v1["uuendatud"], "kord kvartalis", int(v1["vaartus"]),
+            "", dict(alad=vk_alad)))
 
     J = [j for j in A["koondamised"]["juhtumid"] if j["kuupaev"][:4] == str(tana.year)]
     lisa(Nr("koondamisteated", "too.html", "koondamised", f"Eesti koondamisteated meedias {tana.year}. aastal",
@@ -273,7 +333,7 @@ def koosta(A, tana=None):
 
     W = wef()
     we, wm = W["eesti"], W["maailm"]
-    lisa(Nr("wef-ee-kasv", "too.html", "tooandjad", "Suurettevõtted, kes ootavad oma valdkonnas töötajate arvu kasvu",
+    lisa(Nr("wef-ee-kasv", "liikuda.html", "tooandjad", "Suurettevõtted, kes ootavad oma valdkonnas töötajate arvu kasvu",
             f"{we['kasvu_ootab_pr']}%", "ootus aastaks 2032 (küsitlus 2026)", f"tööjõu piirangut peab oluliseks {we['inimkapitali_piirang_pr']}%",
             "küsitlus", f"WEF, Future of Jobs Report 2027, lk {we['lk']}", W["pdf"], W["avaldatud"], "umbes iga kahe aasta järel",
             we["kasvu_ootab_pr"], WEF_MARGE, dict(W=W)))
@@ -349,7 +409,7 @@ def koosta(A, tana=None):
     lop, vv = ope["lopetajad"], ope["vastuvoetud"]
     l1 = max(lop)
     vv_tekst = f"; vastuvõetuid {max(vv)}/{max(vv) + 1}. õppeaastal {arv(vv[max(vv)])}" if vv else ""
-    lisa(Nr("ikt-lopetajad", "suund.html", "it", "Kõrghariduse lõpetajad IKT õppevaldkonnas",
+    lisa(Nr("ikt-lopetajad", "liikuda.html", "it", "Kõrghariduse lõpetajad IKT õppevaldkonnas",
             arv(lop[l1]), f"{l1 - 1}/{l1}. õppeaasta", f"aasta varem {arv(lop[l1 - 1])}{vv_tekst}",
             "statistika", "Statistikaamet, HT301", HT301_URL, ope["ht_uuendatud"], "kord aastas", lop[l1],
             "Kõik õppetasemed kokku, ka magistri- ja doktoriõpe. Arv ei näita, kui paljud lõpetajad asusid erialasele tööle.",
@@ -357,7 +417,7 @@ def koosta(A, tana=None):
 
     puud = _ryhm(A, "IT72", "I_IUAIR_2", "SAL_SELF_FAM")
     vaj = _ryhm(A, "IT72", "I_IUAIR_0", "SAL_SELF_FAM")
-    lisa(Nr("oskuse-puudus", "suund.html", "oskus", "Ei kasutanud tehisaru, sest puudus oskus, % hõivatutest",
+    lisa(Nr("oskuse-puudus", "kasutus.html", "pohjused", "Ei kasutanud tehisaru, sest puudus oskus, % hõivatutest",
             f"{pr(puud[y1])}%", f"{y1}. aasta II kvartal", f"ei vajanud {pr(vaj[y1])}%", "statistika", "Statistikaamet, IT72",
             IT72_URL, _uuendatud(A, "IT72"), kord_aastas("IT72", tana), puud[y1],
             "Põhjust küsiti ainult neilt, kes tehisaru ei kasutanud; protsent on kõigist hõivatutest."))
@@ -368,7 +428,7 @@ def koosta(A, tana=None):
     # hüppega rühm (müügitöötajad), aga languse poolel mitte, ja reeglit lehel ei olnud (kontrollija leid 23.12.2026).
     kasv = [r for r in R["read"] if r["selge"] and r["d"] > 0]
     hype = [r for r in kasv + kv["langus"] if r["hype"]]
-    lisa(Nr("kasvavad-ametid", "suund.html", "ametid", "Ametirühmad, kus hõive kasvas selgelt (≥2000 inimest ja ≥10%)",
+    lisa(Nr("kasvavad-ametid", "liikuda.html", "ametid", "Ametirühmad, kus hõive kasvas selgelt (≥2000 inimest ja ≥10%)",
             str(len(kasv)), f"{R['alus']}–{R['uusim']}", f"kahanes selgelt {len(kv['langus'])}",
             "statistika", "Statistikaamet, TT2109", TT2109_URL, R["uuendatud"], "kord aastas (veebruaris)", len(kasv),
             "Piir (2000 inimest ja 10%) on seire valik, sest Statistikaamet selles tabelis usalduspiire ei avalda."
@@ -381,13 +441,15 @@ def koosta(A, tana=None):
             f"WEF, Future of Jobs Report 2027, lk {we['lk']}", W["pdf"], W["avaldatud"], "umbes iga kahe aasta järel",
             we["koolitust_vajab_pr"], WEF_MARGE, dict(W=W)))
 
-    # ---------------------------------------------------------------- Mida tehisaru suudab? (suudab.html)
+    ettevotluse_numbrid(lisa)
+
+    # ---------------------------------------------------------------- Mudelid ja mittekasutamise põhjused (kasutus.html)
     MK = mudelid.kokkuvote(A["mudelite_voimekus"])
     M = A["mudelite_voimekus"]["metr"]
     # METR-i leht ütleb alates 8.09.2026, et seda enam ei uuendata (kontrollitud lehelt 21.12.2026).
     metr_uueneb = (f"ei uuene (METR-i teade {kp(M['ei_uuene_alates'])})" if M.get("ei_uuene_alates")
                    else "kui METR uue mudeli mõõdab")
-    lisa(Nr("metr-kahekordistub", "suudab.html", "mudelid", "Mudeli lahendatava ülesande pikkus kahekordistub",
+    lisa(Nr("metr-kahekordistub", "kasutus.html", "mudelid", "Mudeli lahendatava ülesande pikkus kahekordistub",
             f"{pr(MK['kuid'], 0)} kuud", f"{MK['esimene']['ilmus'][:4]}–{MK['viimane']['ilmus'][:4]}",
             f"vahemik {pr(MK['kuid_alumine'], 0)}–{pr(MK['kuid_ulemine'], 0)} kuud", "hinnang", "METR, Time Horizons",
             M["url"], M["viimane_mootmine_lisatud"], metr_uueneb, MK["kuid"],
@@ -395,12 +457,12 @@ def koosta(A, tana=None):
             dict(K=MK)))
 
     pohj = {k: _ryhm(A, "IT72", k, "IND_TOTAL")[y1] for k in ("I_IUAIR_0", "I_IUAIR_2", "I_IUAIR_3", "I_IUAIR_1", "I_IUAIR_4")}
-    lisa(Nr("privaatsus", "suudab.html", "usaldus", "Ei kasutanud tehisaru privaatsuse või turvalisuse mure tõttu, % 16–74-aastastest",
+    lisa(Nr("privaatsus", "kasutus.html", "pohjused", "Ei kasutanud tehisaru privaatsuse või turvalisuse mure tõttu, % 16–74-aastastest",
             f"{pr(pohj['I_IUAIR_3'])}%", f"{y1}. aasta II kvartal", f"ei vajanud {pr(pohj['I_IUAIR_0'])}%", "statistika",
             "Statistikaamet, IT72", IT72_URL, _uuendatud(A, "IT72"), kord_aastas("IT72", tana), pohj["I_IUAIR_3"],
             "Küsiti ainult neilt, kes tehisaru ei kasutanud. Kasutajate usaldust see ei mõõda.", dict(pohj=pohj)))
 
-    # ---------------------------------------------------------------- Mida riik otsustab? (reeglid.html)
+    # ---------------------------------------------------------------- Reeglid (reeglid.html)
     ees = sorted((o for o in A["otsused"] if o["kuupaev"] > tana.isoformat()), key=lambda o: o["kuupaev"])
     if not ees:
         raise AndmeViga("Register: otsuste failis pole ühtegi tulevast tähtaega")

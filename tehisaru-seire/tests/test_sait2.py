@@ -28,10 +28,10 @@ def ehitatud(tmp_path_factory):
     return v, N, {f.name: f.read_text(encoding="utf-8") for f in v.glob("*.html")}
 
 
-def test_kaheksa_lehte(ehitatud):
+def test_lehtede_loend(ehitatud):
     _, _, lehed = ehitatud
     assert {f for f in lehed if not f.startswith("laud-")} == {"index.html", "too.html", "kasutus.html", "suund.html",
-                                                              "suudab.html", "reeglid.html", "uudised.html",
+                                                              "liikuda.html", "ettevote.html", "reeglid.html", "uudised.html",
                                                               "numbrid.html", "toolaud.html", "saidist.html"}
 
 
@@ -227,7 +227,7 @@ def test_wef_eesti_profiil_on_kolmel_lehel_eesti_ees(ehitatud):
     _, _, lehed = ehitatud
     W = register.wef()
     assert W["eesti"]["lk"] == "141–142" and W["pdf"].startswith("https://")
-    for leht in ("too.html", "kasutus.html", "suund.html"):
+    for leht in ("liikuda.html", "kasutus.html", "suund.html"):
         m = re.search(r'<section class="jaotis" id="tooandjad".*?</section>', lehed[leht], re.S)
         assert m, leht
         jaotis = m.group(0)
@@ -236,8 +236,8 @@ def test_wef_eesti_profiil_on_kolmel_lehel_eesti_ees(ehitatud):
         assert "Eestis tegutsevate" in nahtav or "Eestis tegutsevatest" in nahtav
         assert "maailm" not in re.sub(r"<[^>]+>", " ", nahtav).lower(), leht
         assert "mitte mõõtmine" in jaotis
-    too = lehed["too.html"]
-    assert f'{W["eesti"]["kasvu_ootab_pr"]}%' in too and "ISCO 42" in too
+    liikuda = lehed["liikuda.html"]
+    assert f'{W["eesti"]["kasvu_ootab_pr"]}%' in liikuda and "ISCO 42" in liikuda
     assert f'{W["eesti"]["koolitust_vajab_pr"]} töötajat 100-st' in lehed["suund.html"]
     assert "eis.ee/teenused/tehisaru-toetus" in lehed["kasutus.html"]
 
@@ -245,7 +245,7 @@ def test_wef_eesti_profiil_on_kolmel_lehel_eesti_ees(ehitatud):
 def test_mida_oppida_oskuste_kaart_ja_tehniline_pool(ehitatud):
     """Kadri 13.12.2026: oskuste vajadus kõigiti kaetud, tehniline pool ka, ja lihtne jälgida. Lehel „Mida õppida?“ on
     oskuste kaart kolmes kihis (iga oskuse juures tõendi märk ja allikas), arendaja jaotis, ametlikud õppimisvõimalused
-    ja jaotiste järjekord: kaart enne kuulutusi, ametid lõpus."""
+    ja jaotiste järjekord: kaart, kus õppida, alles siis kuulutused."""
     _, _, lehed = ehitatud
     K = register.oskuste_kaart()
     assert [k["id"] for k in K["kihid"]] == ["koik", "roll", "tehniline"]
@@ -257,7 +257,7 @@ def test_mida_oppida_oskuste_kaart_ja_tehniline_pool(ehitatud):
             assert o["nimi"] in kaart and K["toend"][o["toend"]] in kaart
     assert kaart.count('class="kiht f"') == 1  # üks fookus
     jrk = [m for m in re.findall(r'<section class="jaotis" id="([a-z]+)"', s)]
-    assert jrk.index("kaart") < jrk.index("kuulutused") < jrk.index("arendajale") and jrk[-1] == "ametid"
+    assert jrk[0] == "kaart" and jrk.index("oppida") < jrk.index("kuulutused") < jrk.index("arendajale") and "ametid" not in jrk
     assert "oppida" in jrk and "eesti.ai/padevusmudel" in s
     assert "Mida see ei näita" in re.search(r'id="arendajale".*?</section>', s, re.S).group(0)
     # EIS-i toetus: ametlik arv (Eesti.ai kokkuvõte 10.12.2026), mitte „üle 200“
@@ -357,7 +357,6 @@ def test_ameti_redel_naitab_koiki_ameteid_ja_leht_ei_hyppa(ehitatud):
     assert "statistika eraldi ei loenda" in ma  # ametinimetuse arv ei ole rühma arv
     css = (v / "v2.css").read_text(encoding="utf-8")
     assert re.search(r"\.ma-valikud \{ position: absolute;", css)  # valikud ei lükka lehte alla
-    assert ".abi-nav .pikk { display: none; }" in css  # päis mahub igal laiusel
 
 
 def test_ameti_otsing_pakub_valikuid_ja_avaliku_sektori_nimetusi(ehitatud):
@@ -478,7 +477,7 @@ def test_kuula_ja_vaata_on_uudiste_lehel(ehitatud):
 def test_plaanid_on_ennustuste_juures(ehitatud):
     _, _, lehed = ehitatud
     P = andmekiht.lae()["ennustused"]["plaanid"]
-    sec = _jaotis(lehed["suudab.html"], "ennustused")
+    sec = _jaotis(lehed["too.html"], "ennustused")
     assert "plaanid A–E" in sec and P["url"] in sec
     for r in P["read"]:
         assert f'<b>{r["plaan"]}</b>' in sec
@@ -684,11 +683,12 @@ def test_kontrolli_ring_a_vead_on_parandatud(ehitatud):
 
 
 def test_ettevotete_suurus_ja_uhe_inimese_firmad(ehitatud):
-    """15.12.2026: ettevõtja uksel on ka firmade arv ja käive suuruse järgi ning ühe inimese firmad käibe ja kasumi
+    """15.12.2026: lehel „Oma ettevõte?“ (kuni 23.12.2026 avalehel) on firmade arv ja käive suuruse järgi ning ühe inimese firmad käibe ja kasumi
     järgi (äriregistri aruanded). Rida on nupp, vastus on pealkirjas; firmade nimesid ega registrikoode lehel ei ole."""
     import json
     v, _, lehed = ehitatud
-    h = lehed["index.html"]
+    h = lehed["ettevote.html"]
+    assert 'id="suurus"' not in lehed["index.html"] and 'href="ettevote.html"' in lehed["index.html"]
     D = json.loads((Path(__file__).resolve().parents[1] / "sait" / "sisu" / "ettevotete-suurus.json").read_text(encoding="utf-8"))
     assert [r["g"] for r in D["suurus"]] == ["1", "2-9", "10-49", "50-249", "250"]
     assert sum(r["tegutsevad"] for r in D["suurus"]) == D["tegutsevad"]
@@ -726,10 +726,10 @@ def test_uuenemise_rida_vastab_allikale(ehitatud):
     v, N, lehed = ehitatud
     metr = N["metr-kahekordistub"]
     assert metr.sagedus == "ei uuene (METR-i teade 8.09.2026)" and metr.uuendatud == "2026-05-08"
-    for nimi in ("suudab.html", "numbrid.html", "laud-mudelid.html"):
+    for nimi in ("kasutus.html", "numbrid.html", "laud-mudelid.html"):
         tekst = re.sub(r"<[^>]+>", "", lehed[nimi])
         assert "kui METR uue mudeli mõõdab" not in tekst and "uueneb ei uuene" not in tekst, nimi
-    assert "uuendatud 8.05.2026 · ei uuene (METR-i teade 8.09.2026)" in re.sub(r"<[^>]+>", "", lehed["suudab.html"])
+    assert "uuendatud 8.05.2026 · ei uuene (METR-i teade 8.09.2026)" in re.sub(r"<[^>]+>", "", lehed["kasutus.html"])
     # Kalendri päev on real ainult seni, kuni see on ees; pärast jääb üldine kuu.
     enne, parast = datetime.date(2026, 12, 21), datetime.date(2027, 9, 15)
     assert register.kord_aastas("IT1490", enne) == "kord aastas, uued andmed 15.09.2027"
@@ -776,6 +776,6 @@ def test_suund_ehitub_ka_siis_kui_it_kuulutusi_on_liiga_vahe(tmp_path):
     v, N = ehita2.ehita(tmp_path / "s", tana=TANA, A=A)
     assert "it-kuulutused-ai" not in N and N["kuulutused-ai"].vordlus.startswith(f"IT-kuulutusi oli loetavaid {it['loetavaid']}")
     s = (v / "suund.html").read_text(encoding="utf-8")
-    assert re.search(r"<h1>Kuulutustest, mille teksti saab lugeda, <b>nimetab tehisaru \d+%</b></h1>", s)
+    assert 'data-nr="kuulutused-ai"' in s and re.search(r"nimetab tehisaru \d+–\d+% kuulutustest", s.split('id="kuulutused"')[1])
     assert f"IT-kuulutusi oli sel päeval loetavaid {it['loetavaid']}, eraldi osakaaluks on seda liiga vähe." in s
     assert ">Infotehnoloogia<" not in s.split('id="kuulutused"')[1].split("</section>")[0]

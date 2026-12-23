@@ -217,7 +217,7 @@ def test_sarnased_ametid_on_teised_ametid_ja_suurim_kattuvus_on_ees(ehitatud):
     liikuda = k[k.index('id="ma-p-liikuda"'):k.index('class="ma-kasutus"')]
     assert "Kuidas see on arvutatud?" in liikuda and "Seire arvutus ESCO põhioskustest" in _tekst(liikuda)
     assert "Seda, kas üleminek on lihtne või kas seal on vabu töökohti." in liikuda
-    assert 'href="suund.html#ametid"' in liikuda
+    assert 'href="liikuda.html#ametid"' in liikuda
 
 
 def test_kattuvus_on_kaalutud_ja_juhuslik_uhisosa_jaab_valja():
@@ -229,29 +229,27 @@ def test_kattuvus_on_kaalutud_ja_juhuslik_uhisosa_jaab_valja():
     assert "4444" not in L
 
 
-# ---------------------------------------------------------------- A4: kas IT-d tasub õppida
+# ---------------------------------------------------------------- A4: kas IT-d tasub õppida (3. ringist: lehel „Kuhu liikuda?“)
 
-def test_it_plokk_on_lehel_mida_oppida_ja_teised_numbrid_on_viited(ehitatud):
+def test_it_plokk_on_lehel_kuhu_liikuda_ja_teised_numbrid_on_viited(ehitatud):
     _, N, lehed = ehitatud
     lp = N["ikt-lopetajad"]
-    assert (lp.kodu, lp.ankur, lp.liik) == ("suund.html", "it", "statistika") and lp.allikas == "Statistikaamet, HT301"
-    s = lehed["suund.html"]
-    sec = _jaotis(s, "it")
-    assert s.index('id="arendajale"') < s.index('<section class="jaotis" id="it"') < s.index('id="tooandjad"')
-    assert '<span class="q">Kas IT-d tasub õppida?</span>' in sec and 'data-nr="ikt-lopetajad"' in sec
-    # mujal elavad numbrid on lause ja link koju, mitte uus kast
-    assert 'data-nr="ikt-spetsialistid"' not in sec and 'data-nr="ikt-tool"' not in sec
-    for i in ("ikt-spetsialistid", "ikt-tool"):
-        n = N[i]
-        m = re.search(rf'<a class="viide" href="{n.kodu}#{n.ankur}" data-viide="{i}">([^<]+)</a>', sec)
-        assert m and n.tekst in m.group(1), i
+    assert (lp.kodu, lp.ankur, lp.liik) == ("liikuda.html", "it", "statistika") and lp.allikas == "Statistikaamet, HT301"
+    sec = _jaotis(lehed["liikuda.html"], "it")
+    assert '<span class="q">Kas IT-sse tasub liikuda?</span>' in sec
+    # töökohtade ja lõpetajate arv elavad siin; mujal elav number on lause ja link koju, mitte uus kast
+    assert 'data-nr="ikt-lopetajad"' in sec and 'data-nr="ikt-spetsialistid"' in sec and 'data-nr="ikt-tool"' not in sec
+    n = N["ikt-tool"]
+    m = re.search(rf'<a class="viide" href="{n.kodu}#{n.ankur}" data-viide="ikt-tool">([^<]+)</a>', sec)
+    assert m and n.tekst in m.group(1)
     t = _tekst(sec)
     assert "Mida see ei näita. Seda, kas algajaid võetakse tööle." in t
-    assert 'href="#arendajale"' in sec and "CV.ee valdkonnas „Infotehnoloogia“" in t and "Signaal, mitte statistika" in t
+    assert 'href="suund.html#arendajale"' in sec and "CV.ee valdkonnas „Infotehnoloogia“" in t and "Signaal, mitte statistika" in t
     # plokk ei anna soovitust ega arvamust
-    assert not re.search(r"soovita|peaks|tasub (kindlasti|siiski)|ei tasu|parem on", t.split("Kas IT-d tasub õppida?", 1)[1], re.I)
+    assert not re.search(r"soovita|peaks|tasub (kindlasti|siiski)|ei tasu|parem on", t.split("Kas IT-sse tasub liikuda?", 1)[1], re.I)
     # teistelt lehtedelt viib siia link
-    assert 'href="suund.html#it"' in _jaotis(lehed["too.html"], "it") and 'href="suund.html#it"' in _jaotis(lehed["index.html"], "minu-amet")
+    assert 'href="liikuda.html#it"' in _jaotis(lehed["suund.html"], "arendajale") and 'href="liikuda.html#it"' in _jaotis(lehed["index.html"], "minu-amet")
+    assert all('id="it"' not in lehed[x] for x in ("too.html", "suund.html"))  # üks vastus, üks koht
 
 
 def test_it_ploki_arvud_tulevad_failist_ja_kahte_allikat_ei_segata(ehitatud):
@@ -263,7 +261,7 @@ def test_it_ploki_arvud_tulevad_failist_ja_kahte_allikat_ei_segata(ehitatud):
     lp = N["ikt-lopetajad"]
     assert lp.vaartus == lop[y] and lp.periood == f"{y - 1}/{y}. õppeaasta" and f"aasta varem {lop[y - 1]}" in lp.vordlus
     assert lp.uuendatud == max(r["uuendatud"] for r in read if r["tabel"] == "HT301")
-    sec = _jaotis(lehed["suund.html"], "it")
+    sec = _jaotis(lehed["liikuda.html"], "it")
     det = sec[sec.index("<details>"):]
     t = _tekst(det)
     # Eurostati vanuserühmad on ainult klõpsu taga, oma tabelis, ja lause ütleb, et neid ei võrrelda TT2109 arvuga
@@ -280,23 +278,23 @@ def test_it_ploki_arvud_tulevad_failist_ja_kahte_allikat_ei_segata(ehitatud):
 
 
 def test_it_ploki_pealkiri_ei_vaida_rekordit_kui_uusim_aasta_ei_ole_suurim(A, ehitatud):
-    """Kaks seisu: praegu on uusim aasta rea suurim; kui järgmine aasta on väiksem, ütleb pealkiri võrdluse eelmise aastaga."""
+    """Kaks seisu: praegu on uusim aasta rea suurim; kui järgmine aasta on väiksem, jääb rekordi lause pealkirjast ära."""
     _, N, _ = ehitatud
     O = kasvavad.oskused(A)
-    praegu = lehed2.it_oppida(A, N, O)
+    praegu = lehed2.it_liikuda(A, N, O)
     lp = N["ikt-lopetajad"]
     lop = lp.lisa["ope"]["lopetajad"]
     y = max(lop)
-    assert lop[y] == max(lop.values()) and f"viimase {len(lop)} aasta suurim arv" in praegu
+    assert lop[y] == max(lop.values()) and f"viimase {len(lop)} aasta suurim." in praegu
     import copy
     N2 = dict(N)
     N2["ikt-lopetajad"] = copy.deepcopy(lp)
     N2["ikt-lopetajad"].lisa["ope"]["lopetajad"][y - 1] = lop[y] + 50
-    teine = lehed2.it_oppida(A, N2, O)
-    assert "suurim arv" not in teine and f"aasta varem {register.arv(lop[y] + 50)}" in teine
+    teine = lehed2.it_liikuda(A, N2, O)
+    assert "aasta suurim" not in teine
     # kui õppetasemete rida puudub, jääb lause ära ja ehitus ei kuku
     N2["ikt-lopetajad"].lisa["ope"]["tasemed"] = None
-    assert "bakalaureuseõppest" not in lehed2.it_oppida(A, N2, O)
+    assert "bakalaureuseõppest" not in lehed2.it_liikuda(A, N2, O)
 
 
 def test_oska_arvud_on_lehel_ainult_siis_kui_uudiste_kirjes_on_samad_arvud(A):

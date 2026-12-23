@@ -19,8 +19,8 @@ LAUAD = [
     ("laud-tooriistad.html", "analuusilaud.html", "Tööriistad ja ELi pingeread", "kasutus.html"),
     ("laud-arendajad.html", "too-toovahendid.html", "Arendajad ja IT", "kasutus.html"),
     ("laud-oskused.html", "voimalus-samas-ametis.html", "Oskused kuulutustes", "suund.html"),
-    ("laud-mudelid.html", "mudelid.html", "Mudelid", "suudab.html"),
-    ("laud-ettevotlus.html", "ettevotluslaud.html", "Ettevõtlus", "suund.html"),
+    ("laud-mudelid.html", "mudelid.html", "Mudelid", "kasutus.html"),
+    ("laud-ettevotlus.html", "ettevotluslaud.html", "Ettevõtlus", "ettevote.html"),
     # 13.12.2026: päris saidi hangete ja avaliku sektori lehe sisu (hankijad, litsentsid, täpsus; ametnike juhendid ja
     # asutuste kord) prototüübis mujal ei ole. Vahetuse järel viib vana aadress siia, nii et sisu ei kao.
     ("laud-hanked.html", "hanked.html", "Riigihanked", "reeglid.html"),

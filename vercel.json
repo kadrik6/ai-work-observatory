@@ -40,12 +40,12 @@
     },
     {
       "source": "/ennustused.html",
-      "destination": "/suudab#ennustused",
+      "destination": "/too#ennustused",
       "permanent": true
     },
     {
       "source": "/ennustused",
-      "destination": "/suudab#ennustused",
+      "destination": "/too#ennustused",
       "permanent": true
     },
     {
@@ -200,12 +200,12 @@
     },
     {
       "source": "/mudelid.html",
-      "destination": "/suudab#mudelid",
+      "destination": "/kasutus#mudelid",
       "permanent": true
     },
     {
       "source": "/mudelid",
-      "destination": "/suudab#mudelid",
+      "destination": "/kasutus#mudelid",
       "permanent": true
     },
     {
@@ -256,6 +256,16 @@
     {
       "source": "/saidikaart",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/suudab.html",
+      "destination": "/kasutus#mudelid",
+      "permanent": true
+    },
+    {
+      "source": "/suudab",
+      "destination": "/kasutus#mudelid",
       "permanent": true
     },
     {
@@ -350,12 +360,12 @@
     },
     {
       "source": "/voimalus-oma-ettevote.html",
-      "destination": "/laud-ettevotlus",
+      "destination": "/ettevote",
       "permanent": true
     },
     {
       "source": "/voimalus-oma-ettevote",
-      "destination": "/laud-ettevotlus",
+      "destination": "/ettevote",
       "permanent": true
     },
     {
@@ -370,12 +380,12 @@
     },
     {
       "source": "/voimalus-teine-amet.html",
-      "destination": "/suund#ametid",
+      "destination": "/liikuda#ametid",
       "permanent": true
     },
     {
       "source": "/voimalus-teine-amet",
-      "destination": "/suund#ametid",
+      "destination": "/liikuda#ametid",
       "permanent": true
     }
   ],

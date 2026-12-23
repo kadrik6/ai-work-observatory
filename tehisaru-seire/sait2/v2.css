@@ -79,6 +79,8 @@ details[open] > summary { color: var(--ink); }
 /* Number: kodus suur, mujal viide */
 .nr { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
 .nr + .nr { margin-top: 12px; }
+.nr + figure, .nr + .loend, .es-nr { margin-top: 20px; }
+.es-nr { margin-bottom: 24px; max-width: 40rem; }
 .nr .arv { font: var(--h-b) 34px/1.1 var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
 .nr.f .arv { color: var(--signal); }
 .nr .mis { margin: 4px 0 0; font-size: 15px; }
@@ -200,7 +202,6 @@ main[data-leht="uudised"] > .pea::before { height: auto; bottom: 0; opacity: .26
   main[data-leht="index"] > .pea::before { height: 460px; opacity: .24; }
 }
 /* „Numbrid ja allikad“ ei mahu päisesse: päis on 1120 px lai igal ekraanil, laiemal ekraanil läks rida üle (Kadri 15.12.2026) */
-.abi-nav .pikk { display: none; }
 @media (max-width: 420px) { .abi-nav a { padding: 6px 4px; } .top .wrap { gap: 0 6px; } }
 main[data-leht="uudised"] > .pea { padding-bottom: 18px; }
 main[data-leht="uudised"] > .pea::after { content: ""; position: absolute; left: 50%; width: 100vw; transform: translateX(-50%); bottom: 0; border-bottom: 1px solid var(--line); }

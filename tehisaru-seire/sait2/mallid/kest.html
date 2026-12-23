@@ -35,7 +35,7 @@
 </ul></nav>
 <nav class="abi-nav" aria-label="Abi"><ul>
 {%- for a in abi %}<li><a href="{{ a.fail }}"{% if a.praegu %} aria-current=page{% endif %}>
-{%- if a.nimi.endswith(' ja allikad') %}{{ a.nimi[:-11] }}<span class="pikk"> ja allikad</span>{% else %}{{ a.nimi }}{% endif %}
+{{- a.nimi }}
 {%- if a.tapp %}<span class="tapp" aria-label=", viimase 48 tunni uudiseid on"></span>{% endif %}</a></li>{% endfor -%}
 </ul></nav>
 <button class="teema" type="button" aria-label="Teema" title="Teema">{{ ikoonid | safe }}</button>
