@@ -1,0 +1,65 @@
+"""Iseseisev ring 5 (24.12.2026): uudiste leht ütleb, millal viimati otsiti; sama arv ei ole jaotises kaks korda suurelt."""
+import datetime
+import html
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+SEIRE = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(SEIRE / "sait"), str(SEIRE / "sait2")]
+import andmekiht  # noqa: E402
+import lehed2  # noqa: E402
+import register  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def lehed():
+    A = andmekiht.lae()
+    tana = datetime.date.today()
+    N = register.koosta(A, tana)
+    return {"kasutus": lehed2.kasutus(A, N, tana)[0], "too": lehed2.too(A, N, tana)[0], "liikuda": lehed2.liikuda(A, N, tana)[0],
+            "uudised": lehed2.uudised_leht(A, N, tana)[0]}
+
+
+def test_otsingu_lause_utleb_miks_uuemat_uudist_ei_ole():
+    f = lehed2.otsingu_lause
+    assert f("2026-12-21", "2026-12-23T12:58:00+02:00", {}) == \
+        "Seire otsis uudiseid viimati 23.12.2026 ja valikusse sobivat uuemat uudist ei leidnud."
+    assert "1 uuem uudis ootab algallika kontrolli" in f("2026-12-21", "2026-12-23", {"ootel_paevad": ["2026-12-22", "2026-11-05"]})
+    assert "2 uuemat uudist ootavad" in f("2026-12-21", "2026-12-23", {"ootel_paevad": ["2026-12-22", "2026-12-23"]})
+    assert f("2026-12-23", "2026-12-23", {"ootel_paevad": ["2026-12-01"]}) == "Seire otsis uudiseid viimati 23.12.2026."
+
+
+def test_uudiste_leht_naitab_viimast_otsingut(lehed):
+    assert re.search(r'<p class="lead">Seire otsis uudiseid viimati \d{1,2}\.\d{2}\.\d{4}', lehed["uudised"])
+
+
+def test_korduv_arv_kaob_ainult_joonise_korvalt():
+    kast = '<div class="nr f" id="nr-x" data-nr="x"><div class="arv">15</div><p class="mis">m</p></div>'
+    assert 'class="arv"' not in lehed2.korduv_arv("Teatati <b>15 koondamisest</b>.", "<figure></figure>" + kast)
+    assert 'class="arv"' in lehed2.korduv_arv("Teatati <b>15 koondamisest</b>.", kast)          # kast on ainus tõend
+    assert 'class="arv"' in lehed2.korduv_arv("Teatati 2015. aastal 15,4%.", "<figure></figure>" + kast)  # teine arv
+
+
+def test_jaotise_suur_arv_ei_korda_pealkirja(lehed):
+    for nimi, s in lehed.items():
+        for sek in re.findall(r'<section class="jaotis".*?</section>', s, re.S):
+            if "<figure" not in sek:
+                continue
+            h2 = html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h2.*?</h2>", sek, re.S).group(0)))
+            for a in re.findall(r'<div class="arv">([^<]*)</div>', sek):
+                assert not re.search(rf"(?<![\d.,\u202f\xa0]){re.escape(html.unescape(a))}(?![\d,.]\d|\d)", h2), (nimi, a, h2)
+
+
+def test_koondamise_link_on_valjaande_nimi(lehed):
+    sek = lehed["too"].split('id="koondamised"')[1].split("</section>")[0]
+    lingid = re.findall(r'<a href="https[^"]*">([^<]*)</a></small>', sek)
+    assert lingid and all(len(t) < 40 and "http" not in t for t in lingid), lingid
+    assert "jätkulugu:" not in sek
+
+
+def test_kasutus_vastab_ameti_kohta(lehed):
+    sek = lehed["kasutus"].split('id="tool"')[1].split("</section>")[0]
+    assert "Kontori- ja teenindusametid" in sek and "Oskus- ja lihttööametid" in sek and "isoc_ai_iaiu" in sek

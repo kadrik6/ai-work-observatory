@@ -359,7 +359,8 @@ def koosta(A, tana=None):
     lisa(Nr("ikt-tool", "kasutus.html", "it", "Kasutas tööl tehisaru: IKT-spetsialistid ja teised hõivatud",
             f"{pr(ict[e1], 0)}%", str(e1), f"teised hõivatud {pr(muu[e1], 0)}%", "statistika", "Eurostat, isoc_ai_iaiu",
             EUROSTAT.format("isoc_ai_iaiu"), _uuendatud(A, "isoc_ai_iaiu"), "kord aastas", ict[e1],
-            f"Ametirühmade kaupa avaldab selle Eurostat (uusim aasta {e1}); Statistikaamet seda jaotust ei avalda.", dict(muu=muu[e1])))
+            f"Ametirühmade kaupa avaldab selle Eurostat (uusim aasta {e1}); Statistikaamet seda jaotust ei avalda.",
+            dict(muu=muu[e1], ametid={r: _ryhm(A, "isoc_ai_iaiu", "I_IUAIWP", r)[e1] for r in ("ISCO0_5", "ISCO6_9", "SAL_SELF_FAM")})))
 
     ett = {r["ryhm"]: float(r["vaartus"]) for r in A["ryhmad"]
            if r["tabel"] == "IT1490" and r["naitaja"] == "E_AI_TANY" and r["aasta"] == str(y1) and r["geo"] == "EE"}
