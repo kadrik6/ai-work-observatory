@@ -186,7 +186,10 @@ TAUST_PAEVI = 7  # nii mitu päeva on kontrollitud taustauudis vaikimisi loendis
 
 
 def varske_taust(u, tana):
-    """Arhiivi taseme uudis viimasest 7 päevast: uudiste lehel vaikimisi näha, märgiga „taust“ (Kadri otsus 24.12.2026)."""
+    """Arhiivi taseme uudis viimasest 7 päevast: uudiste lehel vaikimisi näha, märgiga „taust“ (Kadri otsus 24.12.2026).
+    Rida, mille algallikat koguja ei avanud, jääb arhiivi: projekti juhise järgi on algallikas päriselt loetud."""
+    if "algallikat ei avatud" in (u.get("valiku_pohjus") or "").lower():
+        return False
     return u.get("tase") == "arhiiv" and tana is not None and 0 <= (tana - datetime.date.fromisoformat(u["kuupaev"])).days < TAUST_PAEVI
 
 

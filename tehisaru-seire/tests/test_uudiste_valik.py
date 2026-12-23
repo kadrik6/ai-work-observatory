@@ -202,6 +202,9 @@ def test_viimase_nadala_taust_on_naha_margiga_taust(paris):
     piir = datetime.date(2026, 12, 15) + datetime.timedelta(days=lehed2.TAUST_PAEVI)
     vana = _rida("x", "2026-12-15", "arhiiv")
     assert not lehed2.varske_taust(vana, piir) and lehed2.varske_taust(vana, piir - datetime.timedelta(days=1))
+    # algallikat ei ole loetud: rida jääb arhiivi ka esimese nädala jooksul
+    lugemata = dict(vana, valiku_pohjus="algallikat ei avatud, lugu on teise väljaande vahendusel")
+    assert not lehed2.varske_taust(lugemata, piir - datetime.timedelta(days=1))
 
 
 def test_teemanupud_ja_valdkonna_arvud_tulevad_valitud_ridadest(tasemega):
