@@ -143,8 +143,8 @@ def rakenda_varav(A, sisu, sees=True):
     def korras(r):
         return kontroll.uudise_vaide(r)["rasi"] in K["korras"]
 
-    K["ootel_paevad"] = [r["kuupaev"] for r in A["uudised"] if not korras(r)]
-    K["ootel"] = len(K["ootel_paevad"])
+    K["ootel_paevad"] = [r["kuupaev"] for r in faktiread(A) if not korras(r)]  # valitud ja arhiivi read
+    K["ootel"] = sum(1 for r in A["uudised"] if not korras(r))
     if K["ootel"] == len(A["uudised"]):
         # Kaitse: tühi või vale kontroll.json ei tohi saiti tühjaks teha. Ehitus kukub ja avaldatud sait jääb nagu oli.
         raise AndmeViga("kontroll.json: värav on sees, aga ühelgi valitud uudisel ei ole märget KORRAS; "

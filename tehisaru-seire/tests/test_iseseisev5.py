@@ -27,8 +27,8 @@ def test_otsingu_lause_utleb_miks_uuemat_uudist_ei_ole():
     f = lehed2.otsingu_lause
     assert f("2026-12-21", "2026-12-23T12:58:00+02:00", {}) == \
         "Seire otsis uudiseid viimati 23.12.2026 ja valikusse sobivat uuemat uudist ei leidnud."
-    assert "1 uuem uudis ootab algallika kontrolli" in f("2026-12-21", "2026-12-23", {"ootel_paevad": ["2026-12-22", "2026-11-05"]})
-    assert "2 uuemat uudist ootavad" in f("2026-12-21", "2026-12-23", {"ootel_paevad": ["2026-12-22", "2026-12-23"]})
+    assert "1 uuem uudis ootab kinnitatud algallikat" in f("2026-12-21", "2026-12-23", {"ootel_paevad": ["2026-12-22", "2026-11-05"]})
+    assert "2 uuemat uudist ootavad kinnitatud algallikat" in f("2026-12-21", "2026-12-23", {"ootel_paevad": ["2026-12-22", "2026-12-23"]})
     assert f("2026-12-23", "2026-12-23", {"ootel_paevad": ["2026-12-01"]}) == "Seire otsis uudiseid viimati 23.12.2026."
 
 
