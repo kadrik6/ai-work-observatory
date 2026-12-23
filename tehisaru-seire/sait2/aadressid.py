@@ -33,7 +33,7 @@ VANAD = {
     "saidikaart.html": "index.html",
     "tehisaru-maarus.html": "reeglid.html#maarus",
     "too-kirjandus.html": "too.html",
-    "too-minu-amet.html": "too.html",  # ilma ankruta: jagatud link #amet-2411 jääb alles ja avab ameti kaardi
+    "too-minu-amet.html": "index.html",  # ilma ankruta: jagatud link #amet-2411 jääb alles ja avab ameti kaardi
     "too-toovahendid.html": "laud-arendajad.html",
     "voimalus-oma-ettevote.html": "laud-ettevotlus.html",
     "voimalus-samas-ametis.html": "suund.html#kuulutused",

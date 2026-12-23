@@ -21,19 +21,24 @@
   });
 })();
 
-// Ameti otsing lehel „Kas töö kaob?“ (otsus 13.12.2026; päris saidil sait.js minuAmet). Lugeja kirjutab ameti
+// Ameti otsing avalehel (13.12.2026; kuni 23.12.2026 ka lehel „Kas töö kaob?“). Lugeja kirjutab ameti
 // nime ja näeb ILO astet ja töötajate arvu; kaardil on kolm plokki („Mida õppida?“, „Mis praegu toimub?“, „Kuhu liikuda?“),
 // korraga on lahti üks. Valik jääb aadressi (#amet-2411/praegu), nii et tagasi-nupp ja jagatud link töötavad.
 (function minuAmet() {
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', minuAmet); return; }
   var a = document.getElementById('ma-andmed');
-  if (!a) return;
+  if (!a) {
+    // Vana jagatud link too.html#amet-2411 (kuni 23.12.2026) avab sama kaardi avalehel
+    if (/^#amet-\d{4}/.test(location.hash) && document.querySelector('.oma-amet')) location.replace('index.html' + location.hash);
+    return;
+  }
   var D = JSON.parse(a.textContent);
   var otsi = document.querySelector('.ma-otsi'), sis = document.getElementById('ma-sisend'),
       tul = document.getElementById('ma-tulemused'), kaart = document.getElementById('ma-kaart');
+  var ylal = document.getElementById('ma-koht'), all_ = kaart.parentNode;
   otsi.hidden = false;
-  // Valik ei keri lehte (15.12.2026: leht hüppas ja uuesti laadides algas keskelt). Valiku tulemus on kohe näha
-  // pealkirjas ja redelil; ametite loend ja kaart on nende all. Aadress muutub (ring „Ameti kaart töövooks“, 21.12.2026),
+  // Valik ei keri lehte (15.12.2026: leht hüppas ja uuesti laadides algas keskelt). Otsingust valitud ameti kaart on kohe
+  // otsingu all; redelilt või loendist valitud ameti kaart on jooniste all, kus lugeja parasjagu on (23.12.2026). Aadress muutub (ring „Ameti kaart töövooks“, 21.12.2026),
   // aga uuesti laadides lehte ei kerita: brauser taastab koha ise.
   var h2 = document.querySelector('#minu-amet > h2'), h2algne = h2 ? h2.innerHTML : '', h2q = h2 ? h2.querySelector('.q') : null;
   function pealkiri(html) { if (h2) h2.innerHTML = (h2q ? h2q.outerHTML : '') + html; }
@@ -190,6 +195,12 @@
     var rahulik = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     kaart.scrollIntoView({ behavior: rahulik ? 'auto' : 'smooth', block: 'start' });
   });
+  // Kaardi koht: true = otsingu all, false = jooniste all. Otsingust valides on esimene plokk kohe lahti (klõps vähem).
+  function koht(otsingust) {
+    var p = otsingust ? ylal : all_;
+    if (kaart.parentNode !== p) p.appendChild(kaart);
+    alla.hidden = !!otsingust;
+  }
   var AADRESS = /^#amet-(\d{4})(?:-([^\/]+))?(?:\/(oppida|praegu|liikuda))?$/;
   function aadress() {
     if (!valitud) return '';
@@ -240,17 +251,17 @@
     if (!r) return;
     var s = D.astmed[r[3]], avatud = ['1', '2', '3', '4'].indexOf(r[3]) >= 0;
     var eri = silt && !samaNimi(silt, r[1]), pealk = eri ? silt.charAt(0).toUpperCase() + silt.slice(1) : r[1];
-    el('ma-nimi', eri ? esc(pealk) + '<small>Statistikas kuulub rühma „' + esc(r[1]) + '“</small>' : esc(r[1]));
-    // Statistika loendab ametirühmi, mitte ametinimetusi (15.12.2026: „Professor 1 984“ oli kogu õppejõudude rühm)
-    el('ma-tootajad', eri
-      ? 'Seda ametinimetust statistika eraldi ei loenda. Kogu rühmas töötab <b>umbes ' + nf(r[2]) + ' inimest</b> (oktoober 2022, täistööajale taandatult).'
-      : '<b>Umbes ' + nf(r[2]) + ' inimest</b> (oktoober 2022, täistööajale taandatult).');
+    el('ma-nimi', '<span class="nm">' + esc(pealk) + '</span>' + (eri ? '<small>Statistikas kuulub rühma „' + esc(r[1]) + '“</small>' : ''));
     var yle = 0; JRK_A.slice(0, JRK_A.indexOf(r[3])).forEach(function (a) { yle += D.astmed[a].osa; });
-    // Ametinimetus, mida statistika eraldi ei loenda (15.12.2026: „professor … pea 2000 inimest on eksitav, ta on
-    // väga väike osa õppejõudude grupist“): pealkiri ja joonise märge räägivad rühmast, arv on rühma arv.
-    pealkiri((eri ? esc(pealk) + ' kuulub rühma „' + esc(r[1]) + '“. Selles rühmas ' : esc(pealk) + ': ') + '<b>' + esc(LIHT[r[3]]) + '</b>. ' + (r[3] === '4'
-      ? 'See on kõige avatum aste, kus töötab ' + nf(s.osa, 0) + '% Eesti töötajatest.'
-      : 'Sinu ametist avatumas ametis töötab ' + nf(yle, 0) + '% Eesti töötajatest.'));
+    // Statistika loendab ametirühmi, mitte ametinimetusi (15.12.2026: „Professor 1 984“ oli kogu õppejõudude rühm)
+    el('ma-tootajad', (eri
+      ? 'Seda ametinimetust statistika eraldi ei loenda. Kogu rühmas töötab <b>umbes ' + nf(r[2]) + ' inimest</b> (oktoober 2022, täistööajale taandatult). '
+      : '<b>Umbes ' + nf(r[2]) + ' inimest</b> (oktoober 2022, täistööajale taandatult). ') + (r[3] === '4'
+      ? 'See on kõige avatum aste, kus töötab ' + nf(s.osa, 0) + '% Eesti palgatöötajatest.'
+      : 'Sinu ametist avatumates ametites töötab ' + nf(yle, 0) + '% Eesti palgatöötajatest.'));
+    // Pealkiri on üks lühike vastus; arvud ja rühma nimi on kaardil kohe selle all (23.12.2026: sama rühm oli kaks korda
+    // ja kaart jäi sülearvutis esimesest ekraanist välja). Ametinimetuse puhul ütleb pealkiri, et hinnang on rühma kohta.
+    pealkiri(esc(pealk) + ': <b>' + esc(LIHT[r[3]]) + '</b>' + (eri ? ' (hinnang ametirühmale)' : '') + '.');
     var kk_ = {}; kk_[kood] = 1; esile(kk_, eri ? 'Kogu rühm: ' + nf(r[2]) + ' inimest' : pealk + ', ' + nf(r[2]) + ' inimest');
     document.querySelectorAll('.ma-ryhmad button[data-t]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
     var it = document.getElementById('ma-it');
@@ -262,7 +273,7 @@
     laeOsk(); taida();
     // Link jätab alles ESCO nime (otsus O1) ja lahtise ploki: jagatud link avab sama kaardi sama vaatega
     document.getElementById('ma-link').href = aadress();
-    kaart.hidden = false; alla.hidden = false;
+    kaart.hidden = false;
     if (kirj) kirjuta();
   }
   function nupp(o, alam) {
@@ -270,7 +281,7 @@
     b.type = 'button';
     var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = o.esco ? o.nimi.charAt(0).toUpperCase() + o.nimi.slice(1) : o.nimi; b.appendChild(nm);
     if (alam) { var sm = document.createElement('small'); sm.textContent = alam; b.appendChild(sm); }
-    b.addEventListener('click', function () { var silt = o.silt || (o.esco ? o.nimi : null); naita(o.kood, true, silt, o.occ); tul.innerHTML = ''; sis.value = silt ? silt.charAt(0).toUpperCase() + silt.slice(1) : b.firstChild.textContent; });
+    b.addEventListener('click', function () { var silt = o.silt || (o.esco ? o.nimi : null); koht(false); naita(o.kood, true, silt, o.occ); tul.innerHTML = ''; sis.value = silt ? silt.charAt(0).toUpperCase() + silt.slice(1) : b.firstChild.textContent; });
     li.appendChild(b); return li;
   }
   // Lihtsas keeles (15.12.2026: liiga palju teksti oli raske lugeda); ILO aste on kaardil
@@ -391,7 +402,9 @@
     if (v.tase) { sis.value = suurAlgus(v.tase); naitaValikud(); sis.focus(); return; }
     tul.innerHTML = '';
     sis.value = suurAlgus(v.silt);
-    naita(v.kood, true, v.silt.toLowerCase() === (nimi[v.kood] || '').toLowerCase() ? null : v.silt.toLowerCase(), v.occ);
+    koht(true);
+    naita(v.kood, false, v.silt.toLowerCase() === (nimi[v.kood] || '').toLowerCase() ? null : v.silt.toLowerCase(), v.occ);
+    avaPlokk(plokk || 'oppida', true);
   }
   function lisa(v, alam) {
     var i = valikud.length, li = document.createElement('li');
@@ -483,7 +496,7 @@
     });
   });
   document.querySelectorAll('.rd i[data-k]').forEach(function (i) {
-    i.addEventListener('click', function () { var k = i.getAttribute('data-k'); tul.innerHTML = ''; sulge(); sis.value = nimi[k] || ''; naita(k, true); });
+    i.addEventListener('click', function () { var k = i.getAttribute('data-k'); tul.innerHTML = ''; sulge(); sis.value = nimi[k] || ''; koht(false); naita(k, true); });
   });
   window.addEventListener('resize', function () { var k = kaart.hidden ? null : kaart.getAttribute('data-kood'); if (k) { var o = {}; o[k] = 1; esile(o, viimaneNoot); } });
   sis.addEventListener('keydown', function (ev) {
@@ -502,6 +515,7 @@
     var hs = null;
     try { hs = m[2] ? decodeURIComponent(m[2]).toLowerCase() : null; } catch (err) { hs = null; }
     sulge(); tul.innerHTML = '';
+    if (kaart.hidden) koht(true);
     naita(m[1], false, hs); avaPlokk(m[3] || '', false);
     sis.value = hs ? suurAlgus(hs) : rida[m[1]][1];
     // ESCO nime oskused: nimede fail tuleb hiljem, kaart täieneb siis (kui lugeja pole vahepeal muud valinud)

@@ -99,3 +99,19 @@ def test_igapaevased_commitid_ehitatakse_deploy_hookiga():
     w = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "vercel-ehita.yml").read_text(encoding="utf-8")
     assert "secrets.VERCEL_DEPLOY_HOOK" in w and "workflows: [sait-andmed, logod]" in w
     assert "https://api.vercel.com" not in w  # hooki URL on ainult saladuses
+
+
+def test_valve_katab_koik_ajastatud_andmetood():
+    # 23.12.2026: sait-andmed kukkus 17.–23.12 iga päev ja keegi ei märganud. Iga ajastatud töövoog peab olema valve all.
+    kaust = Path(__file__).resolve().parents[2] / ".github" / "workflows"
+    valve = (kaust / "valve.yml").read_text(encoding="utf-8")
+    valvatavad = set(re.search(r"workflows: \[([^\]]+)\]", valve).group(1).replace(" ", "").split(","))
+    ajastatud = set()
+    for f in kaust.glob("*.yml"):
+        t = f.read_text(encoding="utf-8")
+        if re.search(r"^\s+- cron:", t, re.M):
+            ajastatud.add(re.search(r"^name:\s*(\S+)", t, re.M).group(1))
+    assert "sait-andmed" in ajastatud
+    assert ajastatud <= valvatavad, ajastatud - valvatavad
+    # ainult teadete õigus: valve ei loe koodi ega muuda andmeid
+    assert "issues: write" in valve and "contents:" not in valve and "checkout" not in valve
