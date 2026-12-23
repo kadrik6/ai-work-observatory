@@ -316,14 +316,15 @@ def une_tabel_kp():
     return max(UNE_UUENDATUD, tabelite_uuendused().get(("Eurostat", "une_rt_m"), ""))
 
 
-def uuenduste_loend(A, vaated, ein, ein25, eeb, ds, kuu, t_ee, t_koht, h_uus, h_seis):
+def uuenduste_loend(A, vaated, ein, eeb, ds, kuu, t_ee, t_koht, h_uus, h_seis):
     """Avalehe „Allikad ja kuupäevad“: iga avalehe number eraldi, allikas, tabel ja allika viimane uuendus, uusim üleval.
     Kadri 26.11.2026: statistika eri osad uuenevad eri päeval ja hilisemad uuendused peavad siin näha olema.
     Kui allikas uuendas tabelit pärast numbri esimest avaldamist, on avaldamise päev märkusena juures.
     Rea nimi viib saidil selle numbri juurde (Kadri 26.11.2026 15:21: uue asja saab kohe avada)."""
     from lehed_teemad import OECD_URL
     U = tabelite_uuendused()
-    eeb25 = andmed.leia(A, EB, "EE", "uusim:alus")
+    # ELi koht on Eurostati uusima aasta kohta; inimestel ja ettevõtetel võib see olla eri aasta (17.12.2026)
+    ein_el, eeb_el = andmed.leia(A, IN, "EE", "uusim:alus"), andmed.leia(A, EB, "EE", "uusim:alus")
     m = re.search(r"\((\d{4})\)", t_koht[0])
 
     def tabelist(r, tekst, koht, lisa=""):
@@ -338,8 +339,8 @@ def uuenduste_loend(A, vaated, ein, ein25, eeb, ds, kuu, t_ee, t_koht, h_uus, h_
     R = [
         tabelist(ein, f"Inimeste tehisaru kasutus {pr(ein['vaartus'])}% ({ein['aasta']})", ("inimesed", "kasutus")),
         tabelist(eeb, f"Ettevõtete tehisaru kasutus {pr(eeb['vaartus'])}% ({eeb['aasta']})", ("ettevotted", "kasutus")),
-        tabelist(ein25, f"Inimeste koht ELis ({ein25['aasta']})", ("inimesed", "kasutus")),
-        tabelist(eeb25, f"Ettevõtete koht ELis ({eeb25['aasta']})", ("ettevotted", "kasutus")),
+        tabelist(ein_el, f"Inimeste koht ELis ({ein_el['aasta']})", ("inimesed", "kasutus")),
+        tabelist(eeb_el, f"Ettevõtete koht ELis ({eeb_el['aasta']})", ("ettevotted", "kasutus")),
         tabelist(ds, f"Digioskused {pr(ds['vaartus'])}% ({ds['aasta']})", ("inimesed", "digi")),
         (une_kp, f"Töötus {pr(t_ee)}% ({KUUD[int(kuu[5:]) - 1]} {kuu[:4]})", f'Eurostat <a href="{UNE_URL}">une_rt_m</a>',
          [f"Eesti uusim kuu: {KUUD[int(kuu[5:]) - 1]}"], ("too", "tootus-kuud")),
@@ -369,7 +370,7 @@ def tana_h1(A):
     pealkiri on Eesti IT-kuulutustest (avaleht_tehniline.h1); inimeste kasutus on ploki „Kes kasutab?“ pealkirjas."""
     import avaleht_tehniline as atn
     from kes_mida_teeb import KASUTAS, Ryhmad
-    ein = andmed.leia(A, IN, "EE", "uusim")
+    ein = andmed.eesti_oma(A, IN)
     v1 = Ryhmad(A).eesti_vaja(KASUTAS, "IND_TOTAL")[1]
     if abs(ein["vaartus"] - v1) > 0.05:
         raise AndmeViga(f"Avaleht: inimeste kasutus on andmekihis {pr(ein['vaartus'])}%, failis ryhmad.csv {pr(v1)}%")
@@ -414,10 +415,10 @@ def ulevaate_plokid(A, vaated):
     from datetime import date
     from avaleht_tahvel import aja_jaotis, tahvel, tulevad_tahtajad
     from avaleht_vastused import ajaloo_jaotis
-    ein, eeb = andmed.leia(A, IN, "EE", "uusim"), andmed.leia(A, EB, "EE", "uusim")
-    ein25 = andmed.leia(A, IN, "EE", "uusim:alus")
-    if ein25["aasta"] != ein["aasta"] - 1 or ein["klass"] not in andmed.VORRELDAVAD:
-        raise AndmeViga("Inimeste muutus eeldab kahte järjestikust võrreldavat aastat")
+    # Eesti enda uusim number (Statistikaamet ees) ja sama näitaja aasta varem. ELi koht tuleb Eurostati uusimast aastast,
+    # mis on sügisel aasta vanem ja pärast Eurostati detsembrikuist avaldamist sama aasta (avaleht_tahvel.el_jaotus).
+    ein, eeb = andmed.eesti_oma(A, IN), andmed.leia(A, EB, "EE", "uusim")
+    ein_eel = andmed.aasta_varem(A, ein)
     ds = andmed.leia(A, DS, "EE", "uusim:alus")
     T = tootus()
     kuu, t_ee = T["EE"][-1]
@@ -427,8 +428,6 @@ def ulevaate_plokid(A, vaated):
     t_aasta_eest = dict(T["EE"]).get(f"{int(kuu[:4]) - 1}{kuu[4:]}")
     if t_aasta_eest is None:
         raise AndmeViga(f"Töötuse muutus vajab kuud {int(kuu[:4]) - 1}{kuu[4:]}")
-    if andmed.leia(A, IN, "EE", "uusim:alus")["aasta"] != andmed.leia(A, EB, "EE", "uusim:alus")["aasta"]:
-        raise AndmeViga("Avalehe h1 annab ELi kohtadele ühe aasta, aga inimeste ja ettevõtete ELi aastad erinevad")
     # Sama allikas ja periood nagu hangete lehel (sisuloogika 8.11.2026)
     HL = _vaja(A, "hanked_leht", "hanked-leht.json")
     H = [{"aasta": r["aasta"], "ai_ja_andmed": r["ai_andmed"], "osa": r["ai_andmed_osakaal"]} for r in HL["aastad"]]
@@ -439,7 +438,7 @@ def ulevaate_plokid(A, vaated):
     # Töö rea koht ELis: töötuse järjestus (sama mis Töö lehel)
     m = re.search(r"ELis (\d+)\. kõrgeim \((\d{4})\)", re.sub(r"<[^>]+>", "", tootus_el()))
     t_koht = (f"ELis {m.group(1)}. kõrgeim töötus ({m.group(2)})", (f"{m.group(1)}.", "kõrgeim töötus")) if m else ("–", ("–", ""))
-    sec_tahvel, _ = tahvel(A, vaated, {"ein": ein, "ein25": ein25, "eeb": eeb, "ds": ds, "T": T, "kuu": kuu, "t_ee": t_ee, "t_el": t_el,
+    sec_tahvel, _ = tahvel(A, vaated, {"ein": ein, "ein_eel": ein_eel, "eeb": eeb, "ds": ds, "T": T, "kuu": kuu, "t_ee": t_ee, "t_el": t_el,
                                        "t_aasta_eest": t_aasta_eest, "h_uus": h_uus, "une_uuendatud": une_tabel_kp(),
                                        "oecd_kuupaev": OECD_KUUPAEV}, vaite_teema, t_koht)
 
@@ -455,7 +454,7 @@ def ulevaate_plokid(A, vaated):
     from teema_tahvel import uksikasjad
     # Ring 9 (Kadri 2.12.2026, „A: harjumused ees“): kolme numbri rida (tööl, töötus, vabad ametikohad) kadus. Tööl
     # kasutamine on lehel „Kes mida teeb?“, töötus ploki „Mis viimati juhtus“ kokkuvõttes, vabad ametikohad Töö lehel.
-    metoodika = (f'<p>{tana_metoodika(A)}</p>{uuenduste_loend(A, vaated, ein, ein25, eeb, ds, kuu, t_ee, t_koht, h_uus, h_seis)}'
+    metoodika = (f'<p>{tana_metoodika(A)}</p>{uuenduste_loend(A, vaated, ein, eeb, ds, kuu, t_ee, t_koht, h_uus, h_seis)}'
                  f'<p>Kuupäev on päev, mil allikas tabelit viimati muutis; uusim on üleval. {menuu("kuidas", "Kuidas numbreid lugeda")}</p>')
     lisa = uksikasjad([
         ("teemad", "Eesti tehisaru kasutus teemade kaupa", "inimesed, ettevõtted, töö, avalik sektor, hanked", sec_tahvel),

@@ -19,6 +19,7 @@ sys.path.insert(0, str(SIIN))
 import joonised as J  # noqa: E402
 import mudelid  # noqa: E402
 import kasvavad  # noqa: E402
+import kaart  # noqa: E402
 from andmekiht import AndmeViga  # noqa: E402
 from komponendid import e, kp, kuus, pr  # noqa: E402
 from register import LIIGID, REPO, TT2109_URL, _csv, arv, mtekst, oskuste_kaart, tuhat, wef  # noqa: E402
@@ -171,7 +172,8 @@ def uudise_kokkuvote_tekst(u):
 def uudise_rida(u, tana=None, kokkuvote=False):
     """Üks uudis. Silt ainult siis, kui see pole tavaline uudis (arvamus, uuring, aruanne, eksitav väide).
     Suur uudis saab märgi „suur uudis“ (Kadri 15.12.2026: uusimad ees, suur uudis märgitud). Värske (viimased 48 h)
-    saab uudisvärvi täpi; võõrkeelne pealkiri saab lang-märke. data-k = küsimus, mille järgi uudiste lehel filtreeritakse."""
+    saab uudisvärvi täpi; võõrkeelne pealkiri saab lang-märke. data-k = küsimus, mille järgi uudiste lehel filtreeritakse;
+    data-ala = tööliigid, mille valdkonda uudis käib (kaart.uudise_alad; ameti kaardi link uudised.html#ala-it)."""
     pk = u.get("pealkiri_et") or u["pealkiri"]
     lang = "" if u.get("pealkiri_et") or u.get("piirkond") == "EE" else ' lang="en"'
     liik = u.get("liik", "uudis")
@@ -181,7 +183,8 @@ def uudise_rida(u, tana=None, kokkuvote=False):
     v = tana is not None and varske(u, tana)
     kl = " ".join(k for k in ("varske" if v else "", "suur" if u.get("suur") else "") if k)
     kl = ' class="' + kl + '"' if kl else ""
-    return (f'<li data-k="{e(kysimus_uudisele(u) or "muu")}"{kl}>'
+    alad = " ".join(kaart.uudise_alad(u))
+    return (f'<li data-k="{e(kysimus_uudisele(u) or "muu")}"' + (f' data-ala="{alad}"' if alad else "") + f'{kl}>'
             f'<time datetime="{u["kuupaev"]}">{kp(u["kuupaev"])}</time><span>'
             + ('<span class="tapp" title="viimase 48 tunni uudis" aria-label="värske"></span>' if v else "")
             + f'<a href="{e(u["url"])}"{lang}>{e(pk)}</a>{silt}'
@@ -286,12 +289,23 @@ def esco_oskused_andmed():
 OSKUSI_RYHMAS = 10  # rühma vaates sagedasemad põhioskused kummaski liigis
 OSKUSI_AMETIL = 10  # ameti vaates kummaski liigis kuni nii palju; fail oskused.json on siis umbes 490 KB (gzip 140 KB), laaditakse kaardi avamisel
 ERIALANE = ("v", "a", "")  # ESCO tase: valdkonna- või ametipõhine (tundmatu tase loetakse erialaseks)
+# Kadri otsus A5 (21.12.2026): tehisaru ja andmetega seotud oskused on loendis ees. ESCO-s on neid vähe („tehisintellekti
+# põhimõtted“ kolmes ametis), seepärast loeb ka andmetöö: oskus on ees, kui selle nimes on üks neist tüvedest. Iga tüvi
+# peab ESCO-s päriselt esinema (test), muidu on see surnud reegel.
+TA_TYVED = ("tehisintellekt", "loomuliku keele töötl", "andme", "statisti", "äriintellekt", "analüütika")
+
+
+def ta_oskus(nimi):
+    """Kas ESCO oskuse nimi on tehisaru või andmetega seotud (TA_TYVED)."""
+    n = nimi.lower()
+    return any(t in n for t in TA_TYVED)
 
 
 def oskused_saidile():
-    """(oskused.json sisu, {(nimi, isco4): ameti indeks}). Ainult PA633 ametid. Ameti oskused on järjestatud selle järgi,
-    kui paljudes sama ametirühma ESCO ametites oskus on põhioskus (rühma tuum enne ameti erioskusi); ESCO ise oskusi ei
-    järjesta. Rühma vaade = rühma ametite sagedasemad põhioskused, kummaski liigis kuni OSKUSI_RYHMAS."""
+    """(oskused.json sisu, {(nimi, isco4): ameti indeks}). Ainult PA633 ametid. Ameti oskused on järjestatud nii:
+    kõigepealt tehisaru ja andmetega seotud oskused (ta_oskus), siis selle järgi, kui paljudes sama ametirühma ESCO
+    ametites oskus on põhioskus (rühma tuum enne ameti erioskusi); ESCO ise oskusi ei järjesta. Rühma vaade = rühma
+    ametite sagedasemad põhioskused, kummaski liigis kuni OSKUSI_RYHMAS. Oskuse kirje: [nimi, liik, 1 kui toodi ette]."""
     from collections import Counter
     import minu_amet as M
     am = {a["kood"] for a in M.ametid()}
@@ -306,11 +320,11 @@ def oskused_saidile():
     def idx(i):
         if i not in uus:
             uus[i] = len(kasut)
-            kasut.append([S[i][0], "e" if S[i][1] in ERIALANE else "u"])
+            kasut.append([S[i][0], "e" if S[i][1] in ERIALANE else "u"] + ([1] if ta_oskus(S[i][0]) else []))
         return uus[i]
 
     def jaga(ii, c, n):
-        jrk = sorted(set(ii), key=lambda i: (-c[i], S[i][0]))
+        jrk = sorted(set(ii), key=lambda i: (not ta_oskus(S[i][0]), -c[i], S[i][0]))
         return [[idx(i) for i in [i for i in jrk if S[i][1] in ERIALANE][:n]],
                 [idx(i) for i in [i for i in jrk if S[i][1] not in ERIALANE][:n]]]
 
@@ -358,9 +372,16 @@ def ametinimed_json(seos=None):
     return json.dumps(nn, ensure_ascii=False, separators=(",", ":"))
 
 
-def oskused_json():
+def oskused_json(A=None, tana=None):
+    """(oskused.json, ametinimed.json). Kui A ja tana on antud, lisanduvad ameti kaardi plokkide „Mis praegu toimub?“ ja
+    „Kuhu liikuda?“ andmed (kaart.kaardi_andmed): need sõltuvad päevast, ESCO oskused mitte."""
     import json
     o, seos = oskused_saidile()
+    if A is not None:
+        import kaart
+        import minu_amet as M
+        o.update(kaart.kaardi_andmed(A, tana, esco_oskused_andmed(), M.ametid(), tooliik_koodile,
+                                     [(t, n) for t, n, _ in TOOLIIGID]))
     return json.dumps(o, ensure_ascii=False, separators=(",", ":")), ametinimed_json(seos)
 
 
@@ -408,6 +429,9 @@ def tooliigid(am):
     return sorted(out, key=lambda r: -r["avatud"])
 
 
+# Ameti kaardi kolm plokki (A1): id on aadressi lõpus (too.html#amet-2411/praegu), nimi on nupul.
+KAARDI_PLOKID = (("oppida", "Mida õppida?"), ("praegu", "Mis praegu toimub?"), ("liikuda", "Kuhu liikuda?"))
+
 REDELI_SILT = {"4": "Kõige rohkem ülesandeid", "3": "Palju ülesandeid", "2": "Osa ülesandeid", "1": "Vähe ülesandeid",
                "minimaalne": "Üksikuid ülesandeid", "ei": "Ülesandeid ei puuduta"}
 
@@ -426,6 +450,7 @@ def minu_amet(A, avaleht=False):
     OSK = esco_oskused_andmed()
     K = A["kokkupuude"]
     ilo = A["uuringud"]["ilo2025"]
+    portaalid = kasvavad.portaalide_aknad()
     andmed = {
         "ametid": [[a["kood"], a["nimi"], a["fte"], a["aste"]] for a in sorted(am, key=lambda a: -a["fte"])],
         "ryhmad": {g: {"nimi": r["nimi"], "avatud": round(r["avatud"], 1), "k0": round(r["k0"], 1), "k1": round(r["k1"], 1), "muutus": M._muutus(r["m"]),
@@ -481,33 +506,65 @@ def minu_amet(A, avaleht=False):
     sisu = (f'<div class="ma-ala"><div class="ma-yla"><div class="ma-vasak">'
             f'<div class="ma-otsi" hidden><label for="ma-sisend">Leia oma amet</label>'
             f'<div class="ma-kombo"><input id="ma-sisend" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ma-valikud" placeholder="nt projektijuht, nõunik, õpetaja">'
-            f'<ul id="ma-valikud" class="ma-valikud" role="listbox" aria-label="Ametinimetused" hidden></ul></div></div>'
+            f'<ul id="ma-valikud" class="ma-valikud" role="listbox" aria-label="Ametinimetused" hidden></ul></div>'
+            # Kaart on jooniste all ja valik lehte ei keri (15.12.2026), seega juhatab kaardini see rida; koht on alati
+            # reserveeritud, et valik midagi ei nihutaks.
+            f'<p class="ma-alla"><button type="button" id="ma-alla" hidden>Ameti kaart: mida õppida, mis toimub, kuhu liikuda ↓</button></p></div>'
             f'<noscript><p class="allikas">Ameti otsing vajab JavaScripti. Ametirühmade kokkuvõte on allpool jaotises „Ametirühmad tabelina“.</p></noscript>'
             f'{ryhmad_}</div>{redel}</div>'
             f'<div class="ma-vastus"><ul id="ma-tulemused" class="ma-tul" aria-live="polite"></ul>'
-            # Kadri otsus O1 (15.12.2026): kaardil kuni neli plokki, igas üks lause ja üks number; plokk, millel andmeid pole,
-            # jääb ära. Neljas plokk „Mida tööandjad küsivad“ tuleb alles siis, kui koguja seob kuulutused ametiga (O3).
-            f'<article class="ma-kaart" id="ma-kaart" hidden aria-live="polite"><h3 id="ma-nimi">Vali amet</h3>'
-            # Aste mõõdab, mida tehisaru suudab ise teha, mitte kasutust (Kadri 15.12.2026: „see sõltub täiesti inimesest“)
-            f'<p class="ma-kasutus">Aste ei ütle, kui palju tehisaru selles töös kasutatakse. See sõltub inimesest ja töökohast: '
-            f'abivahendina saab seda kasutada ka madala astmega ametis.</p>'
-            f'<div class="ma-plokk"><h4>Kui palju inimesi seda tööd teeb</h4><p id="ma-tootajad"></p></div>'
-            # Koondamisteated nimetavad ainult laia töö liiki (juhid, müük), mitte ametirühma, seega firma nime ei seota
-            # valitud ametiga (15.12.2026 kontroll: „Kokk“ näitas RMK-d, „Arst-juht“ Pipedrive'i). Kaardil on ainult link.
-            f'<div class="ma-plokk"><h4>Koondamised</h4><p>Koondamisteated nimetavad ainult laia tööliiki, mitte ametit. '
-            f'<a href="{"too.html" if avaleht else ""}#koondamised">Vaata, kes on koondanud</a>.</p></div>'
-            f'<div class="ma-plokk" id="ma-oskused" hidden><h4>Mida see töö nõuab</h4><p id="ma-osk-alam"></p>'
+            # Ring „Ameti kaart töövooks“ (Kadri 21.12.2026: „kõik sobib, jah.“; A1): kaardi ülaosas on avatuse lause ja
+            # inimeste arv, selle all kolm nuppu. Korraga on lahti üks plokk ja valik jääb aadressi (v2.js), nii et
+            # tagasi-nupp töötab. Enne oli kaart üks pikk plokk (947 px sülearvutis, 1461 px telefonis).
+            f'<article class="ma-kaart" id="ma-kaart" hidden aria-live="polite">'
+            f'<div class="ma-pea"><h3 id="ma-nimi" tabindex="-1">Vali amet</h3><p id="ma-tootajad"></p></div>'
+            f'<div class="ma-nupud" role="group" aria-label="Vali, mida selle ameti kohta näha">'
+            + "".join(f'<button type="button" class="ma-n" data-p="{pid}" aria-expanded="false" aria-controls="ma-p-{pid}">{e(pn)}</button>'
+                      for pid, pn in KAARDI_PLOKID) + '</div>'
+            # 1. „Mida õppida?“: ESCO põhioskused (otsus O2, 15.12.2026), tehisaru ja andmetega seotud oskused ees (A5)
+            f'<div class="ma-paneel" id="ma-p-oppida" hidden><h4>Mida see töö nõuab</h4><p id="ma-osk-alam"></p>'
+            f'<div id="ma-oskused" hidden>'
             f'<div class="ma-osk"><div><h5>Erialased oskused</h5><ul id="ma-osk-e"></ul></div><div><h5>Üldised oskused</h5><ul id="ma-osk-u"></ul></div></div>'
             f'<button type="button" class="ma-veel" id="ma-osk-veel" hidden></button>'
             f'<p class="allikas">Allikas: <a href="{ESCO["url"]}">ESCO</a> põhioskused, loetud {kp(OSK["loetud"])}, nimed muutmata. '
             f'Ekspertide loend, mitte tööandjate praegune ootus.</p></div>'
-            f'<p id="ma-it" hidden>Arendajate töövahendid muutuvad kiiresti: vaata Töölaua lehte <a href="laud-arendajad.html">„Arendajad ja IT“</a>.</p>'
-            f'<ul class="ma-edasi"><li><a id="ma-oppida" href="suund.html#kiht-koik">Mida õppida</a></li>'
-            + ("" if avaleht else '<li><a href="laud-ettevotlus.html#l-minu-ala">Oled ettevõtja? Vaata oma tegevusala</a></li>') +
-            f'<li>Töötukassa <a href="{M.TK_NOUSTAMINE}">karjäärinõustamine</a> on tasuta kõigile, ka töötavale inimesele; '
-            f'koondamise korral vaata <a href="{M.TK_KOONDAMINE}">Töötukassa juhendit</a>.</li>'
-            f'<li>Millistes valdkondades on töötajaid tulevikus vaja: <a href="{M.OSKA_URL}">OSKA tööjõuvajaduse prognoos</a>.</li></ul>'
-            f'<p class="allikas"><a id="ma-link" href="#minu-amet">Link sellele ametile</a></p></article>'
+            f'<p class="ma-rida">Milliseid tehisaruoskusi on vaja, näitab oskuste kaart lehel '
+            f'<a id="ma-oppida" href="suund.html#kiht-koik">„Mida õppida?“</a>.'
+            f'<span id="ma-it" hidden> Arendajate töövahendid muutuvad kiiresti: vaata Töölaua lehte <a href="laud-arendajad.html">„Arendajad ja IT“</a>. '
+            f'IKT õppe lõpetajate ja töökohtade arvud on jaotises <a href="suund.html#it">„Kas IT-d tasub õppida?“</a>.</span></p></div>'
+            # 2. „Mis praegu toimub?“ (A2): laused tulevad failist oskused.json (kaart.kaardi_andmed). Koondamisteated
+            # nimetavad ainult laia töö liiki (juhid, müük), mitte ametirühma, seega firma nime ei seota valitud ametiga
+            # (15.12.2026 kontroll: „Kokk“ näitas RMK-d, „Arst-juht“ Pipedrive'i). Uudistest on kaardil ainult arv ja link (O3).
+            f'<div class="ma-paneel" id="ma-p-praegu" hidden><div class="ma-kolm">'
+            f'<div class="ma-plokk"><h4>Töökuulutused</h4><p id="ma-pr-k"></p></div>'
+            f'<div class="ma-plokk"><h4>Tehisaru kuulutustes</h4><p id="ma-pr-t"></p></div>'
+            f'<div class="ma-plokk"><h4>Uudised ja koondamised</h4><p id="ma-pr-u"></p>'
+            f'<p>Koondamisteated nimetavad ainult laia tööliiki, mitte ametit. '
+            f'<a href="{"too.html" if avaleht else ""}#koondamised">Vaata, kes on koondanud</a>.</p></div></div>'
+            f'<p class="ma-signaal"><b>Signaal, mitte statistika.</b> Kuulutus ei ole töökoht'
+            + (f' ja seire on portaale lugenud alates {kp(portaalid[1][0])}, nii et aastaaja mõju ei ole teada' if portaalid else '') +
+            f'. Ametit ei saa kuulutusega siduda: näidatud on ametikoodile lähim CV.ee valdkond ja see seos on seire oma. '
+            f'Uudise valdkond on koguja märge, mida osal uudistel ei ole.</p>'
+            f'<p class="allikas">Allikad: <a href="https://www.cv.ee/et/categories">CV.ee</a> ja <a href="https://www.cvkeskus.ee/">CV Keskus</a> '
+            f'(portaalide valdkonnad, loetud iga päev); kuulutuste tekstide ja uudiste loendus on seire oma.</p></div>'
+            # 3. „Kuhu liikuda?“ (A3): seire arvutus ESCO oskuste kattuvusest; hõive muutus on sama mis lehel „Mida õppida?“
+            f'<div class="ma-paneel" id="ma-p-liikuda" hidden><h4>Lähedaste oskustega ametirühmad</h4><p id="ma-li-alam"></p>'
+            f'<ul class="ma-li" id="ma-li-read"></ul>'
+            f'<details class="ma-kuidas" id="ma-li-allikas"><summary>Kuidas see on arvutatud?</summary>'
+            f'<p>Seire arvutus <a href="{ESCO["url"]}">ESCO</a> põhioskustest (loetud {kp(OSK["loetud"])}). Kattuvus näitab, kui suur osa kahe '
+            f'ametirühma tüüpilistest oskustest on ühine; {pr(kaart.MIN_KATTUVUS * 100, 0)}%-st väiksemat kattuvust ei näidata. Hõive muutus on '
+            f'<a href="{TT2109_URL}">Statistikaameti tööjõu-uuringust</a> ja käib laiema ametirühma kohta; selgeks loetakse muutus, mis on '
+            f'vähemalt 2000 inimest ja 10%. Kõik ametirühmad on lehel <a href="suund.html#ametid">„Mida õppida?“</a>.</p></details>'
+            f'<p class="ei"><b>Mida see ei näita.</b> Seda, kas üleminek on lihtne või kas seal on vabu töökohti. Sarnased oskused ei tähenda '
+            f'sama haridust ega kutsenõudeid.</p>'
+            f'<p class="ma-edasi">Edasi: Töötukassa <a href="{M.TK_NOUSTAMINE}">karjäärinõustamine</a> (tasuta ka töötavale inimesele) · '
+            f'<a href="{M.TK_KOONDAMINE}">Töötukassa juhend koondamise korral</a> · <a href="{M.OSKA_URL}">OSKA tööjõuvajaduse prognoos</a>'
+            + ("" if avaleht else ' · <a href="laud-ettevotlus.html#l-minu-ala">Oled ettevõtja? Vaata oma tegevusala</a>') +
+            f'</p></div>'
+            # Aste mõõdab, mida tehisaru suudab ise teha, mitte kasutust (Kadri 15.12.2026: „see sõltub täiesti inimesest“).
+            # Märkus on kaardi jaluses, et lahtine plokk mahuks koos nuppudega sülearvuti ekraanile.
+            f'<p class="ma-kasutus">Aste ei ütle, kui palju tehisaru selles töös kasutatakse. See sõltub inimesest ja töökohast: '
+            f'abivahendina saab seda kasutada ka madala astmega ametis. <a id="ma-link" href="#minu-amet">Link sellele ametile</a></p></article>'
             f'</div></div>'
             f'<script type="application/json" id="ma-andmed">{js}</script>'
             f'<p class="allikas">Allikas: <a href="{e(ilo["url"])}">ILO {ilo["aasta"]}, kokkupuute indeks</a> (4-kohalised ametid); '
@@ -614,7 +671,8 @@ def too(A, N, tana):
                       ei_naita=("Noorte ja algajate eraldi arvu: tööjõu-uuringu valim on selle ametirühma vanuserühmade jaoks väike. "
                                 "OSKA avaldas 10.12.2026 IKT-hõive ülevaate, kus on ka alla 25-aastased "
                                 '(<a href="https://oska.kutsekoda.ee/ikt-spetsialistide-hoive-valjaspool-ikt-sektorit-veidi-kasvab/">OSKA</a>); '
-                                "seire pole selle numbreid veel algallikast kontrollinud.")))
+                                "seire pole selle numbreid veel algallikast kontrollinud. IKT õppe lõpetajate arv on lehel "
+                                f'<a href="suund.html#it">„{kys("suund")[2]}“</a>.')))
     return "".join(out), h1
 
 
@@ -772,6 +830,123 @@ def arendajale(A, O, K):
                            "Kuulutuste loendus otsib märksõnu ega tea, kas oskus on nõue või eelis.")
 
 
+OSKA_IKT_URL = "https://oska.kutsekoda.ee/ikt-spetsialistide-hoive-valjaspool-ikt-sektorit-veidi-kasvab/"
+SONAGA = {1: "üks", 2: "kaks", 3: "kolm", 4: "neli", 5: "viis", 6: "kuus", 7: "seitse", 8: "kaheksa", 9: "üheksa", 10: "kümme"}
+
+
+def _vordle(uus, vana):
+    """„vähem kui“ / „rohkem kui“ / „umbes sama palju kui“: alla PIIR_HOIVE_PR protsendi suurust vahet ei tõlgendata."""
+    p = (uus / vana - 1) * 100
+    return "vähem kui" if p <= -PIIR_HOIVE_PR else "rohkem kui" if p >= PIIR_HOIVE_PR else "umbes sama palju kui"
+
+
+def oska_ikt(uudised):
+    """Loendirida OSKA 10.12.2026 IKT-aruande arvudega (noorte hõive, lõpetajate tööleasumine, prognoos). Arvud on lehel
+    ainult siis, kui uudiste loendi kontrollitud kirjes on samad arvud; muidu tuleb rida ilma arvudeta ja ehitus ei kuku."""
+    u = next((x for x in uudised if x.get("url") == OSKA_IKT_URL and x.get("kontrollitud")), None)
+    link = f'<a href="{OSKA_IKT_URL}">OSKA aruanne, 10.12.2026</a>'
+    at, po = (u or {}).get("arv_tekst", ""), (u or {}).get("pohjus", "")
+    if "−23,5%" in at and "−3,6%" in at and "+7,7% aastaks 2029" in at and "ligi 48%" in po:
+        return ('<li><b>Noored ja prognoos.</b> Alla 25-aastaste hõive IKT-ametites vähenes 23,5% aastatel 2022–2025 (kogu tööturul 3,6%) '
+                'ja 2023. aasta IKT-lõpetajatest töötas kaks aastat hiljem erialal ligi 48% (varem 53–57%). '
+                'IKT-spetsialistide koguhõive kasvab prognoosi järgi 2029. aastaks 7,7%.'
+                f'<small>{link}: arvutused ja prognoos on OSKA omad, seire ei ole neid algandmetest kontrollinud</small></li>')
+    return (f'<li><b>Noored.</b> Alla 25-aastaste hõivet IKT-ametites ja IKT-lõpetajate tööleasumist kirjeldab {link}.'
+            '<small>Seire ei ole neid arve algandmetest kontrollinud</small></li>')
+
+
+def it_oppida(A, N, O):
+    """„Kas IT-d tasub õppida?“ (Kadri otsus A4, 21.12.2026): üks uus number (IKT lõpetajad) ja neli mujal elavat
+    numbrit viitena. Arvamust ega soovitust plokk ei anna; ütleb, mida Eesti andmed ei näita (algajate värbamine)."""
+    lp, it, kas = N["ikt-lopetajad"], N["ikt-spetsialistid"], N["ikt-tool"]
+    ope = lp.lisa["ope"]
+    lop = ope["lopetajad"]
+    y0, y1 = min(lop), max(lop)
+    oa = f"{y1 - 1}/{y1}. õppeaastal"
+    suurim = lop[y1] == max(lop.values()) and list(lop.values()).count(lop[y1]) == 1
+    rida = dict(it.lisa["rida"])
+    mu = (rida[int(it.periood)] / rida[2022] - 1) * 100
+    selge = abs(mu) >= PIIR_HOIVE_PR
+    vastus = (f'IKT õppevaldkonnas oli {oa} <b>{lp.tekst} kõrghariduse lõpetajat</b>, '
+              + (f'viimase {len(lop)} aasta suurim arv. ' if suurim else f'aasta varem {arv(lop[y1 - 1])}. ')
+              + ('IKT tippspetsialistide hõive ei ole 2022. aastaga võrreldes selgelt muutunud.' if not selge else
+                 f'IKT tippspetsialistide hõive on 2022. aastaga võrreldes {"kasvanud" if mu > 0 else "kahanenud"} {pr(abs(mu))}%.'))
+
+    joonis = figuur("IKT õppevaldkonna lõpetajad kõrghariduses", f"Kõik õppetasemed kokku, {y0}–{y1}; aasta on õppeaasta lõpp",
+                    J.joon([(str(y), v) for y, v in sorted(lop.items())],
+                           f"IKT õppevaldkonna kõrghariduse lõpetajaid oli {y0}. aastal {arv(lop[y0])} ja {y1}. aastal {arv(lop[y1])}",
+                           y_silt=arv, w=400, h=150, y0=0), [(lp.allikas, lp.url, "")])
+
+    kv = kaart.kuulutused_valdkonniti(O)["valdkonnad"].get("Infotehnoloogia")
+    aknad = kasvavad.portaalide_aknad()
+    read = [f'<li><b>Töökohad.</b> {viide(it, f"IKT tippspetsialiste oli {it.periood}. aastal {it.tekst}")}; '
+            f'2022. aastaga võrreldes {mtekst(mu, 1)}' + (", mis jääb valimivea piiri sisse" if not selge else "") + '.'
+            f'<small>{e(it.allikas)}: ametirühm 25 (arendajad, analüütikud, administraatorid)</small></li>',
+            f'<li><b>Tehisaru.</b> {viide(kas, f"IKT-spetsialistidest kasutas seda tööl {kas.tekst}")}, '
+            f'teistest hõivatutest {pr(kas.lisa["muu"], 0)}%.<small>{e(kas.allikas)}, {e(kas.periood)}</small></li>',
+            '<li><b>Oskused.</b> Kitsaskohaks saavad koodi ülevaatus ja testimine: '
+            '<a href="#arendajale">„Mis muutub arendaja oskustes?“</a><small>Uuringud ja IT-kuulutuste loendus samal lehel</small></li>']
+    if kv:
+        read.append(f'<li><b>Kuulutused.</b> {kv["k"]}<small>Signaal, mitte statistika: kuulutus ei ole töökoht'
+                    + (f' ja seire on portaale lugenud alates {kp(aknad[1][0])}' if aknad else '') + '</small></li>')
+    read.append(oska_ikt(A["uudised"]))
+
+    # Üksikasjad: õppetasemed ja vastuvõtt (HT301) ning Eurostati vanuserühmad. Eurostati arve ei võrrelda TT2109 arvuga.
+    T, vv = ope["tasemed"], ope["vastuvoetud"]
+    lisa = ""
+    if T:
+        osad = [(T["bakalaureus"], "bakalaureuseõppest"), (T["magister"] + T["integreeritud"], "magistriõppest"),
+                (T["rakendus"], "rakenduskõrgharidusõppest"), (T["doktor"], "doktoriõppest")]
+        osad = [f"{arv(n)} {nimi}" for n, nimi in osad if n]
+        lisa += (f'<p>{y1 - 1}/{y1}. õppeaasta lõpetajatest oli {", ".join(osad[:-1])} ja {osad[-1]}. '
+                 + (f'Kõigist kõrghariduse lõpetajatest ({arv(ope["koik_lopetajad"])}) oli IKT õppevaldkonnast '
+                    f'{pr(lop[y1] / ope["koik_lopetajad"] * 100, 0)}%. ' if ope["koik_lopetajad"] else "")
+                 + (f'IKT õppevaldkonda võeti {max(vv)}/{max(vv) + 1}. õppeaastal vastu {arv(vv[max(vv)])} inimest'
+                    + (f' (aasta varem {arv(vv[max(vv) - 1])})' if max(vv) - 1 in vv and max(vv) - 1 >= 2023 else "")
+                    + '. Varasemate aastatega seda arvu ei võrrelda: alates 2023/2024. õppeaastast loetakse vastuvõetuks '
+                      'ka need, kes ei alusta esimeselt kursuselt.' if vv else "") + '</p>')
+    no, va = ope["noored"], ope["vanemad"]
+    if no and va and max(no) == max(va):
+        e1 = max(no)
+        aastad = [y for y in sorted(no) if y in va and y >= e1 - 6]
+        rows = "".join(f'<tr{" class=f" if y == e1 else ""}><td>{y}</td><td class="v">{tuhat(no[y][0])}</td>'
+                       f'<td class="v">{tuhat(va[y][0])}</td></tr>' for y in aastad)
+        vrd = [y for y in (2022, 2019) if y in no and y in va and y < e1]
+        laused = ""
+
+        def vrdlus(r):
+            # sama võrdlussõna kahe aasta kohta öeldakse üks kord („rohkem kui 2022. aastal (…) ja 2019. aastal (…)“)
+            sonad = [_vordle(r[e1][0], r[y][0]) for y in vrd]
+            return " ja ".join(("" if i and s_ == sonad[i - 1] else s_ + " ") + f"{y}. aastal ({tuhat(r[y][0])})"
+                               for i, (y, s_) in enumerate(zip(vrd, sonad)))
+        if vrd:
+            laused = (f'Eurostati järgi oli Eestis {e1}. aastal {tuhat(no[e1][0])} IKT-spetsialisti vanuses 15–34: {vrdlus(no)}. '
+                      f'Vanuses 35–74 oli neid {tuhat(va[e1][0])}: {vrdlus(va)}. ')
+        katkestus = sorted({y for y in aastad for r in (no, va) if "b" in r[y][1]})
+        hinnang = sum(1 for y in aastad for r in (no, va) if "e" in r[y][1])
+        marge = ""
+        if hinnang:
+            marge = (f'Tabeli {2 * len(aastad)} arvust {hinnang} on Eurostati märke järgi hinnangud'
+                     + (f' ja {", ".join(str(y) for y in katkestus)}. aastal on aegreas katkestus' if katkestus else "") + '. ')
+        lisa += (f'<p>{laused}See ei näita värbamist: töötaja, kes saab 35-aastaseks, liigub nooremast rühmast vanemasse. '
+                 f'Rühmad on väikesed, nii et ühe aasta muutus võib olla valimi kõikumine. {marge}'
+                 f'Eurostati määratlus hõlmab rohkem ameteid kui Statistikaameti ametirühm 25, seepärast ei võrrelda neid arve '
+                 f'lehe <a href="{e(it.kodu)}#{e(it.ankur)}">„{e(kys("too")[2])}“</a> arvuga.</p>'
+                 f'<div class="tbl"><table><thead><tr><th>Aasta</th><th class="v">15–34-aastased</th><th class="v">35–74-aastased</th></tr></thead>'
+                 f'<tbody>{rows}</tbody></table></div>'
+                 f'<p class="allikas">Allikas: <a href="{e(lp.url)}">{e(lp.allikas)}</a> (õppetasemed ja vastuvõtt); '
+                 f'<a href="https://ec.europa.eu/eurostat/databrowser/view/isoc_sks_itspa/default/table">Eurostat, isoc_sks_itspa</a> '
+                 f'(hõivatud IKT-spetsialistid Eestis, uuendatud {kp(ope["es_uuendatud"])}).</p>')
+    elif lisa:
+        lisa += f'<p class="allikas">Allikas: <a href="{e(lp.url)}">{e(lp.allikas)}</a>.</p>'
+
+    return jaotis("it", "Kas IT-d tasub õppida?", vastus,
+                  f'<div class="kaks it-kaks"><div>{joonis}{nr_kast(lp, True)}</div><ul class="loend it-neli">{"".join(read)}</ul></div>',
+                  ei_naita=("Seda, kas algajaid võetakse tööle. Statistika näitab töötajate arvu, mitte värbamisi, ja seire ei loenda, "
+                            "mitu IT-kuulutust otsib algajat."),
+                  lisa=lisa, lisa_pealkiri="Õppetasemed ning noored ja vanemad IKT-spetsialistid")
+
+
 def oppida(K):
     """Ainult avalikud ja tasuta võimalused; seire ei hinda koolituste kvaliteeti."""
     rr = "".join(f'<li><a href="{e(o["url"])}"><b>{e(o["nimi"])}</b></a>, {e(o["kes"])}<small>{e(o["mis"])}</small></li>'
@@ -838,6 +1013,7 @@ def suund(A, N, tana):
                       ei_naita=f'Üldoskusi ({", ".join(e(s["nimi"].lower()) for s in yld[:3])} jt). Need kirjeldavad sageli tööd, mitte nõuet, ja neid loendatakse eraldi. Nimestik on seire koostatud: oskus, mida nimestikus pole, jääb loendamata.'))
 
     out.append(arendajale(A, O, K))
+    out.append(it_oppida(A, N, O))
 
     kv = am.lisa["kv"]
     rr = sorted(kv["kasv"] + kv["langus"], key=lambda r: -r["p"])
@@ -1259,8 +1435,17 @@ def uudised_leht(A, N, tana):
         if any((kysimus_uudisele(u) or "muu") == kid for u in U):
             nupud.append(f'<button type="button" class="u-f" data-k="{kid}" aria-pressed="false">{e(nimi)}</button>')
     read = "".join(uudise_rida(u, tana=tana, kokkuvote=True) for u in U)
+    # Valdkonna filter, kuhu viib ameti kaardi plokk „Mis praegu toimub?“ (otsus O3, 21.12.2026). Nuppude rida seda ei
+    # paku: rida ilmub ainult aadressiga uudised.html#ala-it ja selle nupp võtab filtri maha. 30 päeva arv on sama mis kaardil.
+    koik_alad = {t: sum(1 for u in U if t in kaart.uudise_alad(u)) for t in kaart.UUDISTE_ALAD}
+    hiljuti = kaart.uudiste_arv(U, tana)
+    alad = "".join(
+        f'<p class="u-ala" data-ala="{t}" hidden>Valdkond „{e(nimi)}“: <b>{koik_alad[t]} uudis{"" if koik_alad[t] == 1 else "t"}</b>, '
+        f'neist {hiljuti[t]} viimase {kaart.UUDISTE_PAEVI} päeva jooksul. Valdkonna märgib koguja ja osal uudistel seda ei ole. '
+        f'<button type="button">Näita kõiki uudiseid</button></p>'
+        for t, nimi, _ in TOOLIIGID if koik_alad.get(t))
     out.append(f'<section class="uus uudised" id="uudised" aria-label="Uudised, uusimad ees">'
-               f'<div class="u-filter" role="group" aria-label="Näita küsimuse järgi">{"".join(nupud)}</div>'
+               f'<div class="u-filter" role="group" aria-label="Näita küsimuse järgi">{"".join(nupud)}</div>{alad}'
                f'<ul id="u-loend" data-naha="{UUDISEID_NAHA}">{read}</ul>'
                f'<p class="u-veel" hidden><button type="button" id="u-veel">Näita veel</button></p></section>')
     out.append(kuula_ja_vaata(A, tana))

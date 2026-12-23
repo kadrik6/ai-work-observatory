@@ -477,6 +477,26 @@ def leia(A, naitaja, geo, aasta):
     return (alusel or kand)[0]
 
 
+def eesti_oma(A, naitaja):
+    """Eesti enda uusim number: uusima aasta vaatlus, Statistikaameti sama mõõdik esimesena.
+    Statistikaamet avaldab aasta numbri septembris, Eurostat sama aasta detsembris. Sügisel on Eestil seega aasta
+    uuem number kui Eurostatil; pärast detsembrit on samal aastal kaks kirjet (17.12.2026: Eurostat 64,97 ja
+    Statistikaamet 65,0). leia(…, "uusim") eelistab siis Eurostati võrdlusalust. Eesti enda numbri allikas jääb
+    Statistikaamet (Eesti number ees, 30.11.2026); Eurostati kirje on ELi võrdluse jaoks (leia(…, "uusim:alus"))."""
+    uus = leia(A, naitaja, "EE", "uusim")
+    oma = [v for v in vali(A, naitaja, "EE", uus["aasta"]) if v["klass"] == "sama" and v["allikas"].startswith("Statistikaamet")]
+    return oma[0] if oma else uus
+
+
+def aasta_varem(A, vaatlus):
+    """Sama näitaja ja riigi võrreldav vaatlus aasta varem (muutuse arvutamiseks). Kui seda pole, ehitus peatub."""
+    eel = [v for v in vali(A, vaatlus["naitaja"], vaatlus["geo"], vaatlus["aasta"] - 1) if v["klass"] in VORRELDAVAD]
+    if vaatlus["klass"] not in VORRELDAVAD or not eel:
+        raise AndmeViga(f"{vaatlus['naitaja']} {vaatlus['geo']}: muutus eeldab kahte järjestikust võrreldavat aastat "
+                        f"({vaatlus['aasta'] - 1} ja {vaatlus['aasta']})")
+    return ([v for v in eel if v["klass"] == "alus"] or eel)[0]
+
+
 def el27_aasta(A, naitaja, aasta):
     """ELi 27 riigi võrdlusaluse väärtused ühel aastal: {geo: vaatlus}."""
     el = {v["geo"]: v for v in vali(A, naitaja, aasta=aasta, klass="alus") if v["geo"] in A["el_riigid"]}
@@ -490,12 +510,17 @@ TOOALANE = "tooalane-tehisaru-kasutus"
 
 
 def tooalane_kasutus(A):
-    """Eesti tööalane tehisaru kasutus: (Eurostati alusaasta kirje, uusim võrreldav kirje).
-    Statistikaameti uuem number on registris eraldi näitaja nime all (numbrid-2026.csv). Sama arvutus Inimeste ja Töö lehel."""
+    """Eesti tööalane tehisaru kasutus: (aasta varasem Eurostati kirje, Eesti uusim võrreldav kirje).
+    Statistikaameti number on registris eraldi näitaja nime all (numbrid-2026.csv) ja on Eesti numbrina esikohal ka siis,
+    kui Eurostat on sama aasta juba avaldanud (17.12.2026). Sama arvutus Inimeste ja Töö lehel."""
     alus = leia(A, TOOALANE, "EE", "uusim:alus")
-    uued = [v for v in vali(A, TOOALANE + "-uus", "EE") + vali(A, "inimeste-tehisaru-kasutus-too", "EE")
-            if v["klass"] in VORRELDAVAD and v["aasta"] > alus["aasta"]]
-    return alus, (max(uued, key=lambda v: v["aasta"]) if uued else alus)
+    omad = [v for v in vali(A, TOOALANE + "-uus", "EE") + vali(A, "inimeste-tehisaru-kasutus-too", "EE")
+            if v["klass"] in VORRELDAVAD and v["aasta"] >= alus["aasta"]]
+    uus = max(omad, key=lambda v: v["aasta"]) if omad else alus
+    eel = vali(A, TOOALANE, "EE", uus["aasta"] - 1, klass="alus")
+    if not eel:
+        raise AndmeViga(f"Tööalase kasutuse muutus eeldab Eurostati {uus['aasta'] - 1}. aasta kirjet")
+    return eel[0], uus
 
 
 HOIVATUD = "sa-it71-too-hoivatud"

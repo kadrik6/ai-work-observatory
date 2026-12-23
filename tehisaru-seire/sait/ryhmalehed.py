@@ -16,7 +16,7 @@ import teema_tahvel as tt
 import teemamall as tm
 from andmekiht import AndmeViga
 from avaleht_tahvel import osariba
-from kes_mida_teeb import (EE, ELK, EUROSTAT, FI, INIMESED, KASUTAS, LYLITI, OPPES, SA_INIM, TOOL, Ryhmad, _allikas, _vaike, a_rida,
+from kes_mida_teeb import (EE, ELK, EUROSTAT, FI, INIMESED, KASUTAS, LYLITI, OPPES, SA_INIM, TOOL, Ryhmad, _allikas, _vaike, a_rida, el_aasta_lause,
                            hantliread, laiad_ribad, muutuse_tabel, p0, suur, vordlus)
 from komponendid import e, kp, pr, tabel
 
@@ -164,7 +164,7 @@ def kontoritoo(A, vaade, vaated):
     a_read += [a_rida(f"Ei kasuta: {n.lower()}", yn, "Statistikaamet", v1, v0) for _k, n, v0, v1 in pohj if v1 is not None]
     analuus = (tabel(["Näitaja", "Uusim, %", "Aasta varem, %", "Muutus, punkti", f"ELi keskmine {y}, %"], a_read,
                      pealdis=f"{nimi} ja kõik hõivatud Eestis: uusim number, aasta varasem tase, muutus ja ELi keskmine", tel="1:34% -3")
-               + f'<p class="alam">Muutus on protsendipunktides sama allika kahe aasta vahel. Ametirühma kohta on avaldatud ainult {y}. aasta. '
+               + f'<p class="alam">Muutus on protsendipunktides sama allika kahe aasta vahel. Ametirühma kohta on siin ainult uusim aasta ({y}). '
                  f"ELi keskmine on {y}. aasta kohta (Eurostat); mittekasutamise põhjuseid ELiga ei võrrelda, sest Eurostati ja Statistikaameti arvud lahknevad ja põhjus on selgitamata. "
                  "Kasutuse kasv ei ole iseenesest hea ega halb, seepärast näitab nool ainult suunda.</p>")
     sec_tahvel = tt.vastustahvel(
@@ -205,7 +205,7 @@ def kontoritoo(A, vaade, vaated):
 <section class="jaotis" id="muutus" aria-labelledby="h-muutus">
   <header>
     <h2 id="h-muutus">{tm.kys("Mis on aastaga muutunud?", f"Tööl kasutab tehisaru {p0(t1)}% hõivatutest, aasta varem {p0(t0)}%")}</h2>
-    <p class="alam">Ametirühmade kohta on avaldatud ainult {y}. aasta, seepärast on muutus kõigi hõivatute kohta. Kõige rohkem kasvas kasutus
+    <p class="alam">Ametirühmade kohta on siin ainult uusim aasta ({y}), seepärast on muutus kõigi hõivatute kohta. Kõige rohkem kasvas kasutus
       {e(EESMARK[next(n for n in EESMARK if EESMARK[n][0] == kasv[0])][1])}: {p0(kasv[2])}%-lt {p0(kasv[3])}%-le.</p>
   </header>
   <figure aria-labelledby="g-muutus">
@@ -395,7 +395,7 @@ def oppijad(A, vaade, vaated):
     sec_vrd = f"""
 <section class="jaotis" id="vordlus" aria-labelledby="h-vordlus">
   <details class="tt-pl v-ava" id="d-vordlus"><summary><b id="h-vordlus">Võrdlus ELiga</b><span>õppijad ja töötud, {y}: Eesti, ELi keskmine ja Soome</span></summary>
-    {vordlus(vrd, y, f"Tehisaru kasutanud õppijad ja töötud, {y}", f"ELi võrdlus on {y}. aasta kohta; {yn}. aasta numbreid teiste riikide kohta veel ei ole.", url_in, "Eurostat, isoc_ai_iaiu", kuup_in)}
+    {vordlus(vrd, y, f"Tehisaru kasutanud õppijad ja töötud, {y}", el_aasta_lause(y, yn), url_in, "Eurostat, isoc_ai_iaiu", kuup_in)}
   </details>
 </section>""" if len(vrd) >= 2 else ""
 

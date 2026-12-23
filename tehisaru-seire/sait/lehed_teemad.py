@@ -49,15 +49,32 @@ def _vordlus_ribad(A, nid, y, lopp, samm=10):
 
 def inimesed(A, vaade, vaated=None):
     n_in, m_in = A["naitajad"][IN], A["meta"][IN]
-    ee = andmed.leia(A, IN, "EE", "uusim")
-    ee25 = andmed.leia(A, IN, "EE", "uusim:alus")
-    y = ee25["aasta"]
-    if ee["aasta"] != y + 1 or ee["klass"] not in andmed.VORRELDAVAD:
-        raise AndmeViga("Inimeste kasutuse aastane kasv eeldab kahte järjestikust võrreldavat aastat")
+    # Kolm aastat (17.12.2026: Eurostat avaldas 2026. aasta ja ei ole enam Statistikaametist aasta taga):
+    #   ya  Eesti enda uusim aasta (Statistikaamet ees), y0 = ya - 1 aasta varem (muutuse jaoks),
+    #   y   ELi võrdluse aasta ehk Eurostati uusim. Sügisel y == y0, pärast Eurostati detsembrikuist avaldamist y == ya.
+    ee = andmed.eesti_oma(A, IN)
+    ee25 = andmed.aasta_varem(A, ee)
+    ya, y0 = ee["aasta"], ee25["aasta"]
+    ee_el = andmed.leia(A, IN, "EE", "uusim:alus")
+    y = ee_el["aasta"]
+    if y not in (y0, ya):
+        raise AndmeViga(f"Inimeste leht: Eurostati uusim aasta {y} ei ole Eesti uusim ({ya}) ega aasta varasem")
+    y_esimene = min(v["aasta"] for v in andmed.vali(A, IN, "EE", klass="alus"))
     kasv = ee["vaartus"] - ee25["vaartus"]
     ds, ds23 = andmed.leia(A, DS, "EE", "uusim:alus"), andmed.leia(A, DS, "EE", 2023)
-    if abs(ds["vaartus"] - ds23["vaartus"]) >= 0.5:
-        raise AndmeViga("Digioskused ei ole enam „paigal“: pealkiri tuleb üle vaadata")
+    # Vastus sõnaga tuleb numbrist (17.12.2026: Eurostati 2026. aasta 63,7% on 2023. aastast 1,1 protsendipunkti suurem; varem
+    # peatus ehitus, kui vahe oli üle 0,5 punkti). Alla PIIR_DIGI_P punkti on vastus „vähe“: Eurostat selle tabeli
+    # usalduspiire ei avalda ja nii väikest küsitluse muutust ei nimetata paranemiseks ega langemiseks.
+    PIIR_DIGI_SAMA, PIIR_DIGI_P = 0.5, 2
+    ds_vahe = ds["vaartus"] - ds23["vaartus"]
+    ds_muutus = f"{pr(ds23['vaartus'])}% → {pr(ds['vaartus'])}%"
+    if abs(ds_vahe) < PIIR_DIGI_SAMA:
+        ds_vastus, ds_tolgendus = "Ei, sama palju kui 2023", "on paigal"
+    elif abs(ds_vahe) < PIIR_DIGI_P:
+        ds_vastus, ds_tolgendus = f"Vähe: {ds_muutus} alates 2023", f"muutuvad vähe ({ds_muutus})"
+    else:
+        ds_vastus = "Jah" if ds_vahe > 0 else "Ei, langevad"
+        ds_tolgendus = f"{'kasvavad aeglasemalt' if ds_vahe > 0 else 'langevad'} ({ds_muutus})"
 
     eu = andmed.leia(A, IN, EL, y)
     koht = andmed.koht(A, IN, "EE", y)
@@ -71,16 +88,18 @@ def inimesed(A, vaade, vaated=None):
     # Kasutuse lehe pealkiri räägib ainult sellest, mis sellel lehel on (Kadri 6.11.2026 22:27, ettepanek 5)
     # 28.11.2026 (ring 2, B2): tööalane kasutus on lead'is hõivatutest ja tuleb andmetest (vt `lead` allpool)
 
-    # Aasta jooksul: 2025 Eurostat → 2026 riiklik number, ainult kataloogi järgi sama mõõdikuga riigid
+    # Aasta jooksul: y0 Eurostat → ya. Kui Eurostat on ya avaldanud, on mõlemad aastad Eurostatist; muidu on ya riiklik
+    # number ja joonisel on ainult kataloogi järgi sama mõõdikuga riigid.
     paarid = []
     for g in ["EE", "NO", "SE", "FI", "DK"]:
-        uued = [v for v in andmed.vali(A, IN, g, y + 1) if v["klass"] in andmed.VORRELDAVAD]
-        if uued:
-            paarid.append((andmed.leia(A, IN, g, y), uued[0]))
+        uued = [v for v in andmed.vali(A, IN, g, ya) if v["klass"] in andmed.VORRELDAVAD]
+        if uued and andmed.vali(A, IN, g, y0, klass="alus"):
+            paarid.append((andmed.leia(A, IN, g, y0), ([v for v in uued if v["klass"] == "alus"] or uued)[0]))
+    riiklikud = [v1 for _, v1 in paarid if v1["klass"] != "alus"]
     kasvud = ", ".join(f"{riik(v1['geo'])}s {pr(v1['vaartus'] - v0['vaartus'], 0)}" for v0, v1 in
                        sorted(paarid, key=lambda p: -(p[1]["vaartus"] - p[0]["vaartus"])))
     g_aasta = hantlid(paarid, 30, 80, 10, "%", k=1)
-    se = next((v1 for v0, v1 in paarid if v1["geo"] == "SE"), None)
+    se = next((v1 for v1 in riiklikud if v1["geo"] == "SE"), None)
     # ELi järjestus (Kadri 9.11.2026): sama vaade nagu ettevõtetel. Eurostat mõõtis inimeste kasutust esimest korda
     # {y}. aastal; kui tuleb teine aasta (lae_el_jarjestus.py), muutub loend ise järjestuse muutuse graafikuks.
     from lehed_ulevaade import el_jarjestus, jarjestus
@@ -98,16 +117,27 @@ def inimesed(A, vaade, vaated=None):
                   "näitab see graafik ka koha muutust.")
     it71 = _risk(A, "piirang", IN, "kaks eri protsenti")
     sa_m = A["moodikud"]["sa-it71"]
+    eurostat_rida = ("Eurostat, isoc_ai_iaiu", EUROSTAT.format("isoc_ai_iaiu"), "uuendatud " + kp(m_in["allikas_uuendas"]))
+    if riiklikud:
+        kasvu_markus = (f"Eurostati uusim aasta on {y}. {' ja '.join(', '.join(riik(v['geo']) for v in riiklikud).rsplit(', ', 1))} {ya}. aasta "
+                        f"numbrid on riiklikest tabelitest, aga sama küsimustikuga; ELi keskmist {ya}. aasta kohta veel pole.")
+        kasvu_alapealkiri = f"{y0} Eurostat, {ya} riiklik statistikaamet."
+        kasvu_allikad = [(sa_m["nimi"], sa_m["url"], kp(ee["avaldatud"]))] + [(v1["allikas"], v1["url"], "") for v1 in riiklikud if v1["geo"] != "EE"]
+    else:
+        kasvu_markus = (f"Mõlema aasta numbrid on Eurostati samast küsitlusest. Eesti enda {ya}. aasta number on Statistikaameti "
+                        f"tabelist IT71 ({pr(ee['vaartus'])}%), Eurostatil {pr(ee_el['vaartus'], 2)}%.")
+        kasvu_alapealkiri = "Mõlemad aastad Eurostatist."
+        kasvu_allikad = [eurostat_rida]
 
     usaldus = faktid([
-        ("Piirang", "", f'Statistikaameti tabelis IT71 on ka internetikasutajate protsent, mis on suurem (2026: '
-                        f'{pr(andmed.kataloogist(A, "sa-it71-internetikasutajad", "EE", y + 1)["vaartus"])}%). '
+        ("Piirang", "", f'Statistikaameti tabelis IT71 on ka internetikasutajate protsent, mis on suurem ({ya}: '
+                        f'{pr(andmed.kataloogist(A, "sa-it71-internetikasutajad", "EE", ya)["vaartus"])}%). '
                         f'Siin on kõigi 16–74-aastaste protsent, sama mis Eurostatil ({a(it71["url"], "IT71")}).'),
-        ("Kontrollimata", "risk", f'Kas {y + 1}. aasta küsimus on sõnastatud täpselt nagu {y}. aastal, ei ole veel '
-                                  f'kontrollitud. Kood ja {y}. aasta number klapivad Eurostatiga: {pr(andmed.kataloogist(A, "sa-it71", "EE", y)["vaartus"])}% ja {pr(ee25["vaartus"], 2)}%.'),
-        ("Ümardus", "", f'Rootsi {y + 1}. aasta number on täisarvuni ümardatud ja SCB veapiir on ±2 protsendipunkti '
-                        f'({a(se["url"], "SCB, TAB6388")}).' if se else "Teiste riikide uued numbrid on riiklikest tabelitest."),
-    ])
+        ("Kontrollimata", "risk", f'Kas {ya}. aasta küsimus on sõnastatud täpselt nagu {y0}. aastal, ei ole veel '
+                                  f'kontrollitud. Kood ja {y0}. aasta number klapivad Eurostatiga: {pr(andmed.kataloogist(A, "sa-it71", "EE", y0)["vaartus"])}% ja {pr(ee25["vaartus"], 2)}%.'),
+    ] + ([("Ümardus", "", f'Rootsi {ya}. aasta number on täisarvuni ümardatud ja SCB veapiir on ±2 protsendipunkti '
+                          f'({a(se["url"], "SCB, TAB6388")}).')] if se else
+         [("Ümardus", "", "Teiste riikide uued numbrid on riiklikest tabelitest.")] if riiklikud else []))
     sec_kasutus = f"""
 <section class="jaotis" id="kasutus" aria-label="Kasutus ELis">
   <div class="ruut3 kaart-paar">
@@ -127,12 +157,12 @@ def inimesed(A, vaade, vaated=None):
   </div>
   <div class="kulg-all">
     <div class="kulg">
-      {vastavus("osaliselt", f"Eurostati uusim aasta on {y}. Eesti, Norra ja Rootsi {y + 1}. aasta numbrid on riiklikest tabelitest, aga sama küsimustikuga; ELi keskmist {y + 1}. aasta kohta veel pole.")}
+      {vastavus("osaliselt" if riiklikud else "jah", kasvu_markus)}
       <figure class="plokk" aria-labelledby="g-aasta">
-        <figcaption><span class="gt" id="g-aasta">Kasv aastaga, {y} → {y + 1}, % 16–74-aastastest</span>
-          <span class="gs">{y} Eurostat, {y + 1} riiklik statistikaamet. Punkte juurde: {kasvud}.</span></figcaption>
+        <figcaption><span class="gt" id="g-aasta">Kasv aastaga, {y0} → {ya}, % 16–74-aastastest</span>
+          <span class="gs">{kasvu_alapealkiri} Punkte juurde: {kasvud}.</span></figcaption>
         {g_aasta}
-        {allikarida([(sa_m["nimi"], sa_m["url"], kp(ee["avaldatud"]))] + [(v1["allikas"], v1["url"], "") for _, v1 in paarid if v1["geo"] != "EE"])}
+        {allikarida(kasvu_allikad)}
       </figure>
     </div>
     {usaldus}
@@ -171,7 +201,7 @@ def inimesed(A, vaade, vaated=None):
       <div class="plokk">
         <h3>Eestis kasvas tööalane kasutus {pr(too25["vaartus"])}%-lt {pr(too["vaartus"])}%-ni</h3>
         <div class="vahe">
-          <div><span class="big s">{pr(too25["vaartus"])} → {pr(too["vaartus"])}%</span><p>Eesti, {y} → {too["aasta"]} (Eurostat → Statistikaamet, sama küsimus)</p></div>
+          <div><span class="big s">{pr(too25["vaartus"])} → {pr(too["vaartus"])}%</span><p>Eesti, {too25["aasta"]} → {too["aasta"]} (Eurostat → Statistikaamet, sama küsimus)</p></div>
           <div><span class="big">{pr(eu_too["vaartus"])}%</span><p>ELi keskmine, {y}</p></div>
         </div>
       </div>
@@ -195,7 +225,7 @@ def inimesed(A, vaade, vaated=None):
     sec_digi = f"""
 <section class="jaotis" id="digi" aria-labelledby="h-digi">
   <header>
-    <h2 id="h-digi"><span class="kys">Kas digioskused paranevad?</span> <b>Ei, sama palju kui 2023</b> ¦ ELi 2030. aasta siht on {siht["siht"]}%</h2>
+    <h2 id="h-digi"><span class="kys">Kas digioskused paranevad?</span> <b>{ds_vastus}</b> ¦ ELi 2030. aasta siht on {siht["siht"]}%</h2>
   </header>
   <div class="kaks">
     <figure aria-labelledby="g-digi">
@@ -211,7 +241,7 @@ def inimesed(A, vaade, vaated=None):
         <div><span class="big">{pr(eu_ds23["vaartus"])} → {pr(eu_ds["vaartus"])}%</span><p>ELi keskmine, 2023 → {ds["aasta"]}</p></div>
       </div>
       {faktid([("Siht", "", f'{e(p_siht["selgitus"])} ({a(p_siht["url"], "Eurostat")})'),
-               ("Tõlgendus", "s", "Tehisaru kasutus kasvab, üldised digioskused on paigal. Kas see on probleem, sõltub sellest, milleks tehisaru kasutatakse; seda statistika ei mõõda.")])}
+               ("Tõlgendus", "s", f"Tehisaru kasutus kasvab, üldised digioskused {ds_tolgendus}. Kas see on probleem, sõltub sellest, milleks tehisaru kasutatakse; seda statistika ei mõõda.")])}
     </div>
   </div>
   <details>
@@ -228,7 +258,23 @@ def inimesed(A, vaade, vaated=None):
     os_ee, os_eu = andmed.leia(A, OS, "EE", "uusim:alus"), andmed.leia(A, OS, EL, y)
     k_os = 28 - andmed.koht(A, OS, "EE", y)  # 1 = väikseim osakaal
     it72 = andmed.kataloogist(A, "sa-it72-oskus", "EE", y)
-    it72_uus = andmed.kataloogist(A, "sa-it72-oskus", "EE", y + 1)
+    it72_eel, it72_uus = andmed.kataloogist(A, "sa-it72-oskus", "EE", y0), andmed.kataloogist(A, "sa-it72-oskus", "EE", ya)
+    # Eurostati märge „b“ (aegrea katkestus): 2026. aastal muutus mittekasutamise põhjuste küsimus (lisandus põhjus ja
+    # põhjuste osakaalud annavad mittekasutajate seas kokku üle 100%), seepärast ei öelda siis, et inimene on ühe põhjuse all.
+    os_katkestus = "b" in (os_ee.get("margend") or "")
+    os_suhe = it72["vaartus"] / os_ee["vaartus"]
+    if os_suhe >= 1.5:
+        os_markus = (f"Sama küsitluse kohta annab Statistikaamet {y}. aastaks {pr(it72['vaartus'])}%, {pr(os_suhe, 1)} korda rohkem kui Eurostat. "
+                     "Tõenäoline põhjus: Statistikaameti tabelis võib üks inimene olla mitme põhjuse all (põhjuste osakaalud annavad kokku "
+                     "rohkem, kui on mittekasutajaid), Eurostatis ühe all. Statistikaamet pole seda veel kinnitanud.")
+    else:
+        os_markus = f"Sama küsitluse kohta annab Statistikaamet {y}. aastaks {pr(it72['vaartus'])}% ja Eurostat {pr(os_ee['vaartus'])}%."
+    if os_katkestus:
+        os_markus += f" Eurostat märgib {y}. aasta numbri aegrea katkestusega: varasema aastaga seda ei võrrelda."
+    os_max = max(andmed.leia(A, OS, g, y)["vaartus"] for g in VORDLUS if andmed.vali(A, OS, g, y, klass="alus"))
+    os_samm = 2 if os_max <= 12 else 5
+    os_lopp = max(12, os_samm * -(-os_max // os_samm))
+    os_ala = (f"Eurostati märge: {y}. aastal aegrea katkestus." if os_katkestus else "Iga mittekasutaja on ühe põhjuse all.")
     c6 = next(l for l in A["lahknevused"] if l["kood"] == "C6")
     p_langus = _risk(A, "piirang", OS, "langus")
     vaide = _risk(A, "vaide", OS)
@@ -241,15 +287,15 @@ def inimesed(A, vaade, vaated=None):
   <div class="kaks">
     <figure aria-labelledby="g-ei-oska">
       <figcaption><span class="gt" id="g-ei-oska">Ei kasutanud tehisaru, sest ei osanud, {y}, % 16–74-aastastest</span>
-        <span class="gs">Iga mittekasutaja on ühe põhjuse all.</span></figcaption>
-      {_vordlus_ribad(A, OS, y, 12, samm=2)}
+        <span class="gs">{os_ala}</span></figcaption>
+      {_vordlus_ribad(A, OS, y, os_lopp, samm=os_samm)}
       {allikarida([("Eurostat, isoc_ai_iaiuxr", EUROSTAT.format("isoc_ai_iaiuxr"), "uuendatud " + kp(m_os["allikas_uuendas"]))])}
     </figure>
     <div class="kulg">
-      {vastavus("osaliselt", f"Sama küsitluse kohta annab Statistikaamet {y}. aastaks {pr(it72['vaartus'])}%, peaaegu kolm korda rohkem kui Eurostat. Tõenäoline põhjus: Statistikaameti tabelis võib üks inimene olla mitme põhjuse all (põhjuste osakaalud annavad kokku rohkem, kui on mittekasutajaid), Eurostatis ühe all. Statistikaamet pole seda veel kinnitanud.")}
+      {vastavus("osaliselt", os_markus)}
       {faktid([
           ("Kaks allikat", "risk", f'Riikide võrdluseks kasuta Eurostati, Eesti muutuse jaoks ainult Statistikaameti numbreid ({a(it72["url"], "IT72")}). ' + link(vaated, "lahknevused", "Kõik lahknevused", "lahknevused") + "."),
-          ("Muutus", "", f'Statistikaameti järgi langes „puudus oskus“ {pr(it72["vaartus"])}%-lt {pr(it72_uus["vaartus"])}%-le ({y} → {y + 1}). {e(p_langus["reegel"].split(". ", 1)[1] if ". " in p_langus["reegel"] else "")}'),
+          ("Muutus", "", f'Statistikaameti järgi langes „puudus oskus“ {pr(it72_eel["vaartus"])}%-lt {pr(it72_uus["vaartus"])}%-le ({y0} → {ya}). {e(p_langus["reegel"].split(". ", 1)[1] if ". " in p_langus["reegel"] else "")}'),
           ("Väide", "risk", f'Statistikaameti uudis ütles, et tehisarust mitteteadlikke oli mittekasutajate seas 1,4%. Tegelikult on see 1,4% kõigist 16–74-aastastest, mittekasutajatest umbes 5% ({a(vaide["url"], "Statistikaamet, " + kp(vaide["kuupaev"]))}).'),
       ])}
     </div>
@@ -273,7 +319,7 @@ def inimesed(A, vaade, vaated=None):
     from lehed_ulevaade import vaite_teema
     U = A["uuringud"]
     sec_andmed = tm.andmesakid("inimesed", tm.kys("Kus on Eesti ELis?", f"{koht}. kohal {len(el)} riigi seas ({y})"),
-                               f'{pr(ee25["vaartus"])}% inimestest, EL {pr(eu["vaartus"])}%. ELi võrdlus on Eurostati aasta, uusim Eesti number Statistikaameti oma; '
+                               f'{pr(ee_el["vaartus"])}% inimestest, EL {pr(eu["vaartus"])}%. ELi võrdlus on Eurostati aasta, uusim Eesti number Statistikaameti oma; '
                                "tööalane kasutus on eraldi sakis.", [
         ("kasutus", "Kasutus ELis", sec_kasutus),
         ("tool", "Tööl", sec_too),
@@ -296,7 +342,6 @@ def inimesed(A, vaade, vaated=None):
     if {J["y"] for J in (J_IN, J_TOO, J_OS, J_DS)} != {y} or J_IN["koht"] != koht:
         raise AndmeViga("Inimeste tahvli ELi aastad või koht ei klapi ploki „Kus on Eesti ELis?“ numbritega")
     # Vastus sõnaga (Kadri 25.11.2026): sõna tuleb numbrist, piirid on teema_tahvel.sona_* ja siin kahes kohas
-    PIIR_DIGI_P = 1      # protsendipunkti: alla selle loetakse digioskused muutumatuks
     # Kadri 26.11.2026 (nõrgad numbrid): naabrite kasvu rida on tahvlilt maas. Võrdlus pani kõrvuti Eurostati aasta ja riikliku
     # statistika järgmise aasta ning küsimuse samasus on kontrollimata; riikide kasv jääb plokki „Kasutus ELis“ koos hoiatusega.
     # Tööl kasutamise jagaja on hõivatud; ELi võrdlus jääb kõigi isikute alusele (Eurostat) ja on märkuses.
@@ -309,7 +354,7 @@ def inimesed(A, vaade, vaated=None):
              liik="mõõdetud", allikas="Statistikaamet " + ee["allikas"].split("tabel ")[-1], kuup=kp(ee["avaldatud"])),
         dict(kys="Kus on Eesti ELis?", ank="kasutus", ava="Ava kaart ja riikide järjestus", sona=tt.sona_koht(koht, J_IN["n"]),
              arv=f"{koht}. koht", all=f'{J_IN["n"]} riigist, {y}', pilt=ribarida(J_IN),
-             mrk=f'Eesti {pr(J_IN["ee"])}%, <span class="tv-lg eu"></span>EL {pr(J_IN["eu"])}%. Eurostat mõõtis seda esimest korda {y}. aastal.',
+             mrk=f'Eesti {pr(J_IN["ee"])}%, <span class="tv-lg eu"></span>EL {pr(J_IN["eu"])}%. Eurostat mõõtis seda esimest korda {y_esimene}. aastal.',
              liik="mõõdetud", allikas="Eurostat isoc_ai_iaiu", kuup=str(y)),
     ]
     read += [
@@ -320,19 +365,23 @@ def inimesed(A, vaade, vaated=None):
                   f'{J_TOO["koht"]}. koht ({y}: Eesti {pr(J_TOO["ee"])}%, EL {pr(J_TOO["eu"])}%).'),
              liik="mõõdetud", allikas="Statistikaamet " + too["allikas"].split("tabel ")[-1], kuup=kp(too["avaldatud"]) if too.get("avaldatud") else str(too["aasta"])),
         dict(kys="Kas digioskused paranevad?", ank="digi", ava="Ava digioskused riigiti",
-             sona=tt.sona_muutus(ds["vaartus"] - ds23["vaartus"], PIIR_DIGI_P, "Jah", "Ei, langevad", "Püsivad samal tasemel"),
+             sona=tt.sona_muutus(ds_vahe, PIIR_DIGI_P, "Jah", "Ei, langevad", "Püsivad samal tasemel" if abs(ds_vahe) < PIIR_DIGI_SAMA else "Vähe"),
              arv=f'{tt.p1(ds["vaartus"])}%', all=f'{ds["aasta"]}, vähemalt baastase; 2023 oli {pr(ds23["vaartus"])}%',
              pilt=osariba(ds["vaartus"], 100, float(siht["siht"]), silt=f'{pr(ds["vaartus"])}%, ELi siht {siht["siht"]}%'),
              mrk=f'<span class="tv-lg siht"></span>ELi siht {siht["siht"]}% ({siht["aasta"]}) on kogu ELi kohta.',
              liik="mõõdetud", allikas="Eurostat isoc_sk_dskl_i21", kuup=str(ds["aasta"])),
         dict(kys="Kui paljusid takistab oskuste puudus?", ank="ei-oska", ava="Ava riikide võrdlus", sona=tt.sona_osa(J_OS["ee"]),
              arv=f'{pr(J_OS["ee"])}%', all=f'{y}, Eurostat; Statistikaameti järgi {pr(it72["vaartus"])}%',
-             pilt=ribarida(J_OS), mrk=(f'Kaks allikat, kaks arvu: Eurostatis on inimene ühe põhjuse all, Statistikaameti tabelis võib olla mitme all, '
-                                       f'seepärast arve ei võrrelda. Riikide võrdluses kasutatakse Eurostati: ELis {J_OS["koht"]}. väikseim, EL {pr(J_OS["eu"])}%.'),
+             pilt=ribarida(J_OS), mrk=((f'Eurostat märgib {y}. aasta numbri aegrea katkestusega, seepärast eelmise aastaga seda ei võrrelda. '
+                                        if os_katkestus else
+                                        'Kaks allikat, kaks arvu: Eurostatis on inimene ühe põhjuse all, Statistikaameti tabelis võib olla mitme all, '
+                                        'seepärast arve ei võrrelda. ')
+                                       + f'Riikide võrdluses kasutatakse Eurostati: ELis {J_OS["koht"]}. väikseim, EL {pr(J_OS["eu"])}%.'),
              liik="mõõdetud", allikas="Eurostat isoc_ai_iaiuxr", kuup=str(y)),
     ]
     sec_tahvel = tt.vastustahvel("tahvel", "Mis on inimeste seis?", "Iga rida on oma skaalal; eri ridade numbreid ei võrrelda.", read)
-    # Sada inimest: neli rühma samast Eurostati küsitlusest (mittekasutaja on ühe põhjuse all), seepärast tohib neid ühte pilti panna
+    # Sada inimest: neli rühma samast Eurostati küsitlusest, seepärast tohib neid ühte pilti panna. „Ei oska“ on kuni 2025
+    # iga mittekasutaja ainus põhjus; alates 2026 (märge „b“) kõik, kes seda põhjust nimetasid. Rühmad ei kattu kummalgi juhul.
     def ruhmad(g):
         k, t, o = (andmed.leia(A, n, g, y)["vaartus"] for n in (IN, TOO, OS))
         if t > k or k + o > 100:
@@ -351,13 +400,17 @@ def inimesed(A, vaade, vaated=None):
   </header>
   <div class="tt-wpaar">{vah("Eesti", k_ee, r_ee)}{vah("ELi keskmine", k_eu, r_eu)}</div>
   {allikarida([("Eurostat, isoc_ai_iaiu", EUROSTAT.format("isoc_ai_iaiu"), str(y)), ("Eurostat, isoc_ai_iaiuxr", EUROSTAT.format("isoc_ai_iaiuxr"), str(y))])}
-  <p class="allikas">Mittekasutaja on ühe põhjuse all. Numbrid on ümardatud, seepärast võib summa olla 99 või 101.</p>
+  <p class="allikas">{"„Ei oska“ rühmas on kõik mittekasutajad, kes seda põhjust nimetasid." if os_katkestus else "Mittekasutaja on ühe põhjuse all."} Numbrid on ümardatud, seepärast võib summa olla 99 või 101.</p>
 </section>"""
     pts = [(g, J_DS["v"][g], J_IN["v"][g]) for g in J_IN["v"] if g in J_DS["v"]]
+    # Teljed tulevad andmetest, täiskümneteni (2026. aasta kasutus ulatub üle varasema 60% piiri)
+    telg = lambda vv: (10 * int(min(vv) // 10), 10 * -int(-max(vv) // 10))  # noqa: E731
+    (sx0, sx1), (sy0, sy1) = telg([p[1] for p in pts]), telg([p[2] for p in pts])
+    teljed = dict(x0=min(sx0, 30), x1=max(sx1, 90), y0=min(sy0, 10), y1=max(sy1, 60))
     svg_sk, kaugus = tt.hajuvus(pts, J_DS["eu"], J_IN["eu"], "vähemalt baastaseme digioskused", "kasutas tehisaru", riik,
-                                {"EE", "FI", "DK", "NL", "SE", "RO", "BG", "MT", "CY", "PL", "DE"})
+                                {"EE", "FI", "DK", "NL", "SE", "RO", "BG", "MT", "CY", "PL", "DE"}, **teljed)
     # Telefonis kitsam joonis (sama andmestik), et kiri jääks loetavaks; lai on telefonis peidus ja vastupidi
-    svg_tel, _ = tt.hajuvus(pts, J_DS["eu"], J_IN["eu"], "digioskused", "kasutas tehisaru", riik, {"EE", "DK", "RO"}, w=360, h=320)
+    svg_tel, _ = tt.hajuvus(pts, J_DS["eu"], J_IN["eu"], "digioskused", "kasutas tehisaru", riik, {"EE", "DK", "RO"}, w=360, h=320, **teljed)
     vastus_sk = ("Eestis kasutatakse tehisaru rohkem, kui digioskuste põhjal võiks oodata" if kaugus >= 2 else
                  "Eestis kasutatakse tehisaru vähem, kui digioskuste põhjal võiks oodata" if kaugus <= -2 else
                  "Eesti kasutus vastab digioskuste tasemele")

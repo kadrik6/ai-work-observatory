@@ -210,7 +210,7 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
         encoding="utf-8")
     # Ameti otsingu ametinimetused (Kadri 14.12.2026), laaditakse alles otsingu kasutamisel
     # ja ESCO põhioskused ameti kaardile (otsus O2, 15.12.2026), laaditakse alles kaardi avamisel
-    oskused, nimed = L.oskused_json()
+    oskused, nimed = L.oskused_json(A, tana)
     (valjund / "ametinimed.json").write_text(nimed, encoding="utf-8")
     (valjund / "oskused.json").write_text(oskused, encoding="utf-8")
     sisu, _ = L.numbrid_leht(A, N, tana)

@@ -284,14 +284,18 @@ def kasvavad_rida(R=None, leht=""):
 
 # ---------------------------------------------------------------- tööportaalid
 
-def portaalide_muutus():
-    """Kuulutuste arv valdkonnas: viimase 7 päeva keskmine ja sama pikk aken varem, kummaski portaalis eraldi.
-    None, kui aegrida on võrdluseks liiga lühike (alla kolme nädala)."""
-    f = SISU / "toopakkumised-valdkonnad.csv"
-    if not f.exists():
-        return None
+def portaalide_aknad(read=None):
+    """Kahe portaali kuulutuste aegrida ja kaks võrreldavat akent: (arv, päevad, uus aken, vana aken).
+    arv = {(portaal, valdkond): {kuupäev: kuulutusi}}. Uus aken on viimased 7 mõõtmispäeva, vana aken 7 mõõtmispäeva,
+    mis lõpevad hiljemalt neli nädalat enne viimast päeva (lühema rea korral rea esimesed 7). None, kui rida on
+    võrdluseks liiga lühike (alla kolme nädala). `read` on testide jaoks; vaikimisi loetakse sisu/toopakkumised-valdkonnad.csv."""
+    if read is None:
+        f = SISU / "toopakkumised-valdkonnad.csv"
+        if not f.exists():
+            return None
+        read = _csv(f.name)
     arv = {}
-    for r in _csv(f.name):
+    for r in read:
         arv.setdefault((r["portaal"], r["valdkond"]), {})[r["kuupaev"]] = int(r["arv"])
     paevad = sorted({d for (p, _), x in arv.items() if p in PORTAALID for d in x})
     if len(paevad) < 3 * AKEN:
@@ -301,6 +305,16 @@ def portaalide_muutus():
     vanad = [d for d in paevad if d <= siht][-AKEN:]
     if len(vanad) < AKEN:
         vanad = paevad[:AKEN]
+    return arv, paevad, uus, vanad
+
+
+def portaalide_muutus():
+    """Kuulutuste arv valdkonnas: viimase 7 päeva keskmine ja sama pikk aken varem, kummaski portaalis eraldi.
+    None, kui aegrida on võrdluseks liiga lühike (alla kolme nädala)."""
+    aknad = portaalide_aknad()
+    if aknad is None:
+        return None
+    arv, paevad, uus, vanad = aknad
 
     def kesk(p, v, dd):
         x = arv.get((p, v), {})
