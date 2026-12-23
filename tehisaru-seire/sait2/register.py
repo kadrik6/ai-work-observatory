@@ -257,7 +257,8 @@ def koosta(A, tana=None):
             str(len(J)), f"1.01–{kp(tana.isoformat())}", "", "loendus", "Seire uudiste loendus",
             REPO + "tehisaru-seire/sait/sisu/uudised.jsonl", max(j["kuupaev"] for j in J), "iga päev", len(J),
             "Loendis on käsitsi kontrollitud juhtumid ja uudiste read, kus on Eesti ettevõtte nimi ja teema „koondamine“ "
-            "(ka arhiivist). Sama ettevõtte teated 45 päeva sees on üks juhtum. "
+            "(ka arhiivist). Sama ettevõtte teated 45 päeva sees on üks juhtum. Mitme ettevõtte ühisteade jääb välja, kui igal "
+            "neist on loendis oma teade, ja üks käsitsi kontrollitud juhtum on välja jäetud, sest see ei puuduta tööturu muutust. "
             "Loendus ei ole täielik. Statistikasse jõuavad need koondamised 2027. aastal.", dict(juhtumid=J),
             ("käsitsi kontrollitud juhtumid", REPO + "tooelu-seire/koondamised_ee.json")))
 

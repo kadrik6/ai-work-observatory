@@ -386,13 +386,22 @@ def muutus_tooriistad():
                    [_hantel(n, a, b, n_lopp, kv(f"{int(kuu[:4]) - 1}{kuu[4:]}"), kv(kuu), uhik="", k=1) for n, a, b in npm])
             + ryhm("Redaktori kasutajad, % vastajatest <small>Stack Overflow</small>",
                    [_hantel(n, a, b, 100, sa, sb) for n, a, b, sa, sb in so]))
+    # Projekti juhis 23.12.2026: allikarea nimed on lingid. Lingid tulevad samadest andmeridadest, millest arvud.
+    rd = lambda n, al, y, kg="": tv._v(U, n, al, y, kg)[1]  # noqa: E731
+    lk = lambda *read: "; ".join(f'<a href="{e(u)}">{e(n)}</a>' for n, u in tv.allikalingid(U, *read))  # noqa: E731
+    jb_read = [rd("Claude Code kasutus tööl", tv.JB, "2025"), rd("Claude Code kasutus tööl", tv.JB, "2026"), rd("Cursor kasutus tööl", tv.JBP, "2026")]
+    gh_nimi = "Copilot kuukasutajatest agendifunktsioone kasutav osa"
+    gh_read = [rd(gh_nimi, tv.GH, "2025"), rd(gh_nimi, tv.GH, "2026")]
+    so_read = [rd("VS Code kasutajad", tv.SO, "2018"), rd("VS Code kasutajad", tv.SO, "2025")]
+    npm_lingid = ", ".join(f'<a href="{e(L[n]["url"])}">{e(n)}</a>' for n in CLI)
     return paneel("l-muutus", 12, f"Tööriista {tous[0]} kasutajate osa tööl tõusis {pr(tous[1], 0)}%-lt {pr(tous[2], 0)}%-le, tööriista {lang[0]} oma langes {pr(lang[1], 0)}%-lt {pr(lang[2], 0)}%-le",
                   "JetBrains, GitHub, npm, Stack Overflow; maailm", f'<div class="mt">{sisu}</div>',
                   vastus="Iga rühm on ühest allikast ja oma skaalal; rühmi omavahel ei võrrelda. Rõngas: varem; värviline täpp: tõusis, must täpp: langes. "
                          "Allalaadimine ei ole kasutaja: arvu kasvatavad automaatsed uuendused ja testserverid.",
-                  allikas=f'Allikad: {tv.JB} 2025 ja 2026 (mai–juuli, 15 000+ vastajat, kaalutud) ja JetBrains AI Pulse (jaanuar 2026); {tv.GH} 2025 ja 2026; '
-                          f'npm registri allalaadimised, laaditud {kp(L["Claude Code"]["laaditud"])}; {tv.SO} 2018 ja 2025 (2026 jääb välja, sest küsimus muutus '
-                          'ja vastajaid oli umbes poole vähem). Kõik andmed: <a href="too-toovahendid.html">Arendajad ja IT →</a>')
+                  allikas=f'Allikad: {lk(*jb_read)} (JetBrains: 2025 ja mai–juuli 2026, 15 000+ vastajat, kaalutud; AI Pulse jaanuar 2026); '
+                          f'{lk(*gh_read)}; npm registri allalaadimised ({npm_lingid}), laaditud {kp(L["Claude Code"]["laaditud"])}; '
+                          f'{lk(*so_read)} (2026 jääb välja, sest küsimus muutus ja vastajaid oli umbes poole vähem). '
+                          'Kõik andmed: <a href="too-toovahendid.html">Arendajad ja IT →</a>')
 
 
 # ---------------------------------------------------------------- Võrdlus

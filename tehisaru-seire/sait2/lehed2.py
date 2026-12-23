@@ -22,7 +22,7 @@ import kasvavad  # noqa: E402
 import kaart  # noqa: E402
 from andmekiht import AndmeViga, faktiread  # noqa: E402
 from komponendid import e, kp, kuus, pr  # noqa: E402
-from register import LIIGID, REPO, TT2109_URL, _csv, arv, mtekst, oskuste_kaart, tuhat, wef  # noqa: E402
+from register import CV_URL, LIIGID, REPO, TT2109_URL, _csv, arv, mtekst, oskuste_kaart, tuhat, wef  # noqa: E402
 import lae_logod  # noqa: E402
 import json as _json  # noqa: E402
 from mall import renderda  # noqa: E402
@@ -925,13 +925,13 @@ def it_oppida(A, N, O):
     aknad = kasvavad.portaalide_aknad()
     read = [f'<li><b>Töökohad.</b> {viide(it, f"IKT tippspetsialiste oli {it.periood}. aastal {it.tekst}")}; '
             f'2022. aastaga võrreldes {mtekst(mu, 1)}' + (", mis jääb valimivea piiri sisse" if not selge else "") + '.'
-            f'<small>{e(it.allikas)}: ametirühm 25 (arendajad, analüütikud, administraatorid)</small></li>',
+            f'<small><a href="{e(it.url)}">{e(it.allikas)}</a>: ametirühm 25 (arendajad, analüütikud, administraatorid)</small></li>',
             f'<li><b>Tehisaru.</b> {viide(kas, f"IKT-spetsialistidest kasutas seda tööl {kas.tekst}")}, '
-            f'teistest hõivatutest {pr(kas.lisa["muu"], 0)}%.<small>{e(kas.allikas)}, {e(kas.periood)}</small></li>',
+            f'teistest hõivatutest {pr(kas.lisa["muu"], 0)}%.<small><a href="{e(kas.url)}">{e(kas.allikas)}</a>, {e(kas.periood)}</small></li>',
             '<li><b>Oskused.</b> Kitsaskohaks saavad koodi ülevaatus ja testimine: '
             '<a href="#arendajale">„Mis muutub arendaja oskustes?“</a><small>Uuringud ja IT-kuulutuste loendus samal lehel</small></li>']
     if kv:
-        read.append(f'<li><b>Kuulutused.</b> {kv["k"]}<small>Signaal, mitte statistika: kuulutus ei ole töökoht'
+        read.append(f'<li><b>Kuulutused.</b> {kv["k"]}<small><a href="{CV_URL}">CV.ee</a>, seire loendus. Signaal, mitte statistika: kuulutus ei ole töökoht'
                     + (f' ja seire on portaale lugenud alates {kp(aknad[1][0])}' if aknad else '') + '</small></li>')
     read.append(oska_ikt(faktiread(A)))
 

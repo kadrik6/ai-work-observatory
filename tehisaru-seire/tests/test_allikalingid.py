@@ -1,0 +1,104 @@
+"""Projekti juhise 1. reegel (23.12.2026): igal arvul on algallika link, mitte ainult allika nimi.
+
+Kontrollija esimene läbivaatus leidis üle 20 jaotise, kus arvu juures oli allikas nimetatud ilma lingita. Siin on reegel
+testina: ehitatud saidi iga jaotis, kus on arve, peab andma lugejale vähemalt ühe allikalingi (allikareal, lauses,
+numbrikastis või rea taga, mis klõpsuga avaneb). Erandid on kirjas koos põhjusega.
+"""
+import datetime
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+JUUR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(JUUR / "sait"))
+sys.path.insert(0, str(JUUR / "sait2"))
+
+import andmekiht  # noqa: E402
+import ehita2  # noqa: E402
+import kontroll  # noqa: E402
+import teema_tahvel  # noqa: E402
+
+TANA = datetime.date(2026, 12, 23)
+
+# Jaotised, kus arvud ei ole väited allika kohta: saidi enda kirjeldus (loendur registrist, link lehele „Numbrid ja
+# allikad“), CSV-failide loend (ridade arv; iga rea allikas on failis) ja lehe sisukord.
+ERANDID = {"saidist.html#andmed", "saidist.html#uueneb", "toolaud.html#andmed"}
+
+
+@pytest.fixture(scope="module")
+def sait(tmp_path_factory):
+    A = andmekiht.lae()
+    v, N = ehita2.ehita(tmp_path_factory.mktemp("lingid") / "sait2", tana=TANA, A=A)
+    lehed = {p.name: p.read_text(encoding="utf-8") for p in Path(v).glob("*.html")}
+    return A, N, lehed, kontroll.inventuur(A, N, Path(v))
+
+
+def test_igas_arvudega_jaotises_on_allikalink(sait):
+    *_, inv = sait
+    lingita = [x["koht"] for x in inv if x["liik"] == "jaotis" and x.get("arve") and not (x["lingid"] or x["lingid_klopsuga"])
+               and not x["koht"].endswith("#sisu") and x["koht"] not in ERANDID]
+    assert not lingita, f"jaotises on arve, aga ühtegi allikalinki ei ole: {lingita}"
+
+
+def test_erandid_on_paris_olemas(sait):
+    *_, inv = sait
+    kohad = {x["koht"] for x in inv if x["liik"] == "jaotis"}
+    assert ERANDID <= kohad, "erandite loendis on jaotis, mida saidil enam ei ole; võta see loendist välja"
+
+
+@pytest.mark.parametrize("leht,ankur", [("laud-avalik.html", "tahvel"), ("laud-hanked.html", "tahvel"), ("laud-arendajad.html", "tv-tahvel")])
+def test_toolaua_tahvli_igal_real_on_allika_link(sait, leht, ankur):
+    lehed = sait[2]
+    jaotis = re.search(rf'<section[^>]*id="{ankur}".*?</section>', lehed[leht], re.S).group(0)
+    read = re.findall(r'<dd class="vt-all">(.*?)</dd>', jaotis, re.S)
+    assert len(read) >= 5
+    for r in read:
+        assert re.search(r'<a href="https://[^"]+"', r), f"{leht}#{ankur}: rea allikas on ilma lingita: {r}"
+
+
+def test_tahvli_rea_allika_link_peab_olema_https():
+    rida = dict(kys="Küsimus", allikas="Allikas", url="http://naide.ee")
+    with pytest.raises(andmekiht.AndmeViga):
+        teema_tahvel.rea_allikas(rida)
+    assert teema_tahvel.rea_allikas(dict(kys="K", allikas="Allikas")) == "Allikas"
+    mitu = teema_tahvel.rea_allikas(dict(kys="K", allikas="x", lingid=[("A", "https://a.ee"), ("B", "https://b.ee")]))
+    assert mitu == '<a href="https://a.ee">A</a>; <a href="https://b.ee">B</a>'
+
+
+def test_jaotise_lingid_loevad_ka_numbrikasti_ja_klopsu_taga_olevat_allikat():
+    html = ('<main><section id="a"><h2>Pealkiri 12%</h2><div data-nr="x"><p class="all"><a href="https://n.ee/t">Allikas</a></p></div>'
+            '<details><summary>Rida 5%</summary><dd><a href="https://k.ee/u">Uuring</a></dd></details>'
+            '<ul><li><a href="https://r.ee/1">Eraldi rida</a></li></ul></section></main>')
+    v = {x["id"]: x for x in kontroll.lehe_vaited(html, "t.html")}
+    assert v["jaotis:t.html#a"]["lingid"] == ["https://n.ee/t"], "eraldi rida on omaette väide"
+    assert v["jaotis:t.html#a"]["lingid_klopsuga"] == ["https://k.ee/u"]
+    assert v["jaotis:t.html#a"]["rasi"] == kontroll.rasi(v["jaotis:t.html#a"]["vaide_tekst"], ["https://n.ee/t"])
+    assert "rida:t.html#a:https://r.ee/1" in v
+
+
+def test_koondamisteadete_reegel_nimetab_valjajaetud_teated(sait):
+    _, N, lehed, _ = sait
+    ko = N["koondamisteated"]
+    assert "ühisteade" in ko.margus and "käsitsi kontrollitud juhtum on välja jäetud" in ko.margus
+    juhtumid = ko.lisa["juhtumid"]
+    assert int(ko.vaartus) == len(juhtumid)
+    assert not [j for j in juhtumid if ";" in j["ettevote"] and all(
+        any(o.strip().lower() == x["ettevote"].lower() for x in juhtumid) for o in j["ettevote"].split(";"))]
+    assert "pole teatatud" not in " ".join(j.get("arv_tekst") or "" for j in juhtumid), "loendis on rida, kus koondamisest ei teatatud"
+
+
+def test_arenguseire_palgalisa_lause_nimetab_kolme_suurimat(sait):
+    # Arenguseire lühiraport, tabel 2: kaebused +62%, kontaktide loomine +48%, juhendamine +43%, kokkulepped +42%.
+    lehed = sait[2]
+    assert "Kaebuste lahendamine, kontaktide loomine ja juhendamine" in lehed["suund.html"]
+    assert "Kaebuste lahendamine, kokkulepped ja juhendamine" not in lehed["suund.html"]
+
+
+def test_allikalingi_nimi_on_dokument_kuhu_link_viib():
+    import toovahendid as tv
+    U = [dict(allikas="Aruanne", aasta="2025", url="https://a.ee/2026"), dict(allikas="Aruanne", aasta="2026", url="https://a.ee/2026"),
+         dict(allikas="Muu", aasta="2024", url="https://m.ee/2024")]
+    assert tv.allikalingid(U, U[0], U[1], U[2]) == [("Aruanne 2026", "https://a.ee/2026"), ("Muu 2024", "https://m.ee/2024")]
+    assert tv.allikalingid(U, U[0]) == [("Aruanne 2026", "https://a.ee/2026")], "2025. aasta arv tuleb 2026. aasta aruandest"

@@ -49,7 +49,9 @@ python3 sait2/kontroll.py valjund/sait2 > inventuur.jsonl
 ```
 
 Iga rida on üks väide: `id`, `liik` (uudis, nr, rida või jaotis), `koht`, `vaide_tekst`, `lingid` ja `rasi`.
-Vaikimisi nähtav on kõik, mis ei ole kinnise ploki sees; kinnise ploki pealkiri on nähtav. Numbrite leht kordab
+Vaikimisi nähtav on kõik, mis ei ole kinnise ploki sees; kinnise ploki pealkiri on nähtav. Jaotise `lingid` on
+kõik vaikimisi nähtavad allikalingid (allikarida, lause sees olev link, numbrikast); kinnise ploki sees olevad
+allikad on väljal `lingid_klopsuga` ja räsi neist ei sõltu. Numbrite leht kordab
 registrit ja jääb inventuurist välja.
 
 Kontrollija kirjutab projekti failide kausta `seire-uks-sait/kontroll/`, mitte avalikku reposse:

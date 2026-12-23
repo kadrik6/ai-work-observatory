@@ -174,6 +174,27 @@ def _lingid(solmed):
     return out
 
 
+def _jaotise_lingid(j, stop):
+    """Jaotise välislingid kahes osas: (vaikimisi nähtavad, klõpsu taga). Nähtavad on allikarida, lause sees olev link ja
+    numbrikast; klõpsu taga on suletud <details> sees olev allikas. 23.12.2026: enne loeti ainult <p class="allikas">
+    linke ja jaotis, mille allikas oli numbrikastis või rea taga, paistis kontrollijale lingita. Eraldi read (<li> oma
+    lingiga) ja teised jaotised on omaette väited ja siia ei kuulu. Räsi sõltub ainult nähtavatest linkidest."""
+    nahtavad, klopsuga = [], []
+
+    def kai(n, kinni):
+        if n.tag in VALJA or "hidden" in n.a or (stop(n) and not n.a.get("data-nr")):
+            return
+        h = n.a.get("href", "") if n.tag == "a" else ""
+        if _valislink(h) and h not in nahtavad and h not in klopsuga:
+            (klopsuga if kinni else nahtavad).append(h)
+        for laps in n.lapsed:
+            kai(laps, kinni or (n.tag == "details" and "open" not in n.a and laps.tag != "summary"))
+
+    for laps in j.lapsed:
+        kai(laps, False)
+    return nahtavad, [h for h in klopsuga if h not in nahtavad]
+
+
 def lehe_vaited(html, leht, uudiste_lingid=()):
     """Ühe ehitatud lehe read ja jaotised. uudiste_lingid: valitud uudiste lingid; lehel „Uudised“ on need read juba
     andmetest kirjas (uudise_vaide) ja siin neid ei korrata."""
@@ -211,10 +232,10 @@ def lehe_vaited(html, leht, uudiste_lingid=()):
         if not tekst:
             continue
         allikaread = _nahtavad(j, lambda n: n.tag == "p" and "allikas" in n.klassid(), stop)
-        lingid = _lingid(allikaread)
+        lingid, klopsuga = _jaotise_lingid(j, stop)
         ankur = j.a.get("id") or ("pea" if j is not main else "muu")
         out.append(vaide(f"jaotis:{leht}#{ankur}", "jaotis", f"{leht}#{ankur}", tekst, lingid,
-                         arve=len(ARV.findall(tekst)),
+                         arve=len(ARV.findall(tekst)), lingid_klopsuga=klopsuga,
                          allikarida=puhas(" | ".join(_tekst(a) for a in allikaread))))
     return out
 

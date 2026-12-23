@@ -60,10 +60,20 @@ def sona_muutus(vahe, piir, kasv, kahanemine, sama):
     return sama if abs(vahe) < piir else kasv if vahe > 0 else kahanemine
 
 
+def rea_allikas(r):
+    """Tahvli rea allikas. `url`: allika nimi on link; `lingid` [(nimi, link)]: mitu allikat, igaüks oma lingiga.
+    Projekti juhis 23.12.2026: igal arvul on algallika link, mitte ainult allika nimi."""
+    lingid = r.get("lingid") or ([(r["allikas"], r["url"])] if r.get("url") else [])
+    for nimi, url in lingid:
+        if not str(url).startswith("https://") or not nimi:
+            raise AndmeViga(f"Tahvli rida „{r['kys']}“: allika link peab algama https:// ja allikal peab olema nimi")
+    return "; ".join(f'<a href="{e(u)}">{e(n)}</a>' for n, u in lingid) if lingid else e(r["allikas"])
+
+
 def vastustahvel(hid, kysimus, hoiatus, read, ees="", lisa=""):
     """Kadri 25.11.2026: oluline enne valikulist. Rida = küsimus, vastus sõnaga, number ja väike pilt.
     Märkus, tõendi liik ja allikas avanevad real (sama muster igal laiusel), link viib graafiku juurde.
-    read: [dict(kys, ank, sona, arv, all, pilt, mrk, liik, allikas, kuup, ava)]. sona on arvutatud andmetest, mitte käsitsi kirjutatud.
+    read: [dict(kys, ank, sona, arv, all, pilt, mrk, liik, allikas, kuup, ava)]; valikuline url või lingid (vt rea_allikas). sona on arvutatud andmetest, mitte käsitsi kirjutatud.
     Valikuline `leht` (nt „inimesed.html“): graafik on teisel lehel ja link viib sinna, `ank` on selle lehe ankur.
     `ees` on html päise ja ridade vahel (nt vaate lüliti), `lisa` on sama tahvli analüüsivaade: siis on read vaates „Kokkuvõte“
     (klass v-kokku) ja `lisa` vaates „Analüüs“ (klass v-analuus); sait.js vahetab neid."""
@@ -77,7 +87,7 @@ def vastustahvel(hid, kysimus, hoiatus, read, ees="", lisa=""):
         f'<span class="vt-v"><span class="vt-s"><b>{e(r["sona"])}</b><span class="vt-n">{r["arv"]}</span></span><small>{e(r["all"])}</small></span>'
         f'<span class="vt-p">{r["pilt"]}</span></summary>'
         f'<div class="vt-d"><dl><dt>Märkus</dt><dd>{r["mrk"]}</dd><dt>Tõend</dt><dd><span class="tt-liik {LIIK[r["liik"]]}">{e(r["liik"])}</span></dd>'
-        f'<dt>Allikas</dt><dd>{e(r["allikas"])}, {r["kuup"]}</dd></dl>'
+        f'<dt>Allikas</dt><dd class="vt-all">{rea_allikas(r)}, {r["kuup"]}</dd></dl>'
         f'<p class="vt-ava"><a href="{e(r.get("leht", ""))}#{r["ank"]}">{e(r["ava"])} →</a></p></div></details>' for r in read)
     return f"""
 <section class="jaotis vt" id="{hid}" aria-labelledby="h-{hid}">
