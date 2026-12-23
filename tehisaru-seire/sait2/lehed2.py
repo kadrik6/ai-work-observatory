@@ -1707,8 +1707,8 @@ def otsingu_lause(uusim, otsitud, K):
     otsitud = otsitud[:10]
     uuemad = sum(1 for d in (K or {}).get("ootel_paevad", []) if d > uusim)
     if uuemad:
-        return (f'Seire otsis uudiseid viimati {kp(otsitud)}; 1 uuem uudis ei ole algallikaga veel üle kontrollitud.' if uuemad == 1
-                else f'Seire otsis uudiseid viimati {kp(otsitud)}; {uuemad} uuemat uudist ei ole algallikaga veel üle kontrollitud.')
+        return (f'Seire otsis uudiseid viimati {kp(otsitud)}; 1 uuem uudis ootab kinnitatud algallikat.' if uuemad == 1
+                else f'Seire otsis uudiseid viimati {kp(otsitud)}; {uuemad} uuemat uudist ootavad kinnitatud algallikat.')
     if otsitud > uusim:
         return f'Seire otsis uudiseid viimati {kp(otsitud)} ja valikusse sobivat uuemat uudist ei leidnud.'
     return f'Seire otsis uudiseid viimati {kp(otsitud)}.'
