@@ -126,7 +126,7 @@ def indeks(lauad_h1, e):
     read = "".join(f'<li><a class="kysimus" href="{f}"><span class="q">{e(n)}</span><span class="a">{e(vastus(f))}</span></a></li>' for f, _, n, _ in LAUAD)
     return (f'<div class="pea"><h1>Töölaud</h1>'
             f'<p class="lead">Kogu tehniline pilt ühes kohas: tööriistad, kuulutuste oskused, mudelid, ettevõtlus, riigihanked ja avalik sektor. '
-            f'Lauad uuenevad samade andmetega mis põhivaade; see näitab neist ainult vastuse.</p></div>'
+            f'Küsimuste lehed ütlevad vastuse, siin on selle taga olevad andmed.</p></div>'
             f'<section class="jaotis laudade-loend" aria-label="Lauad"><ul class="kysimused">{read}</ul></section>')
 
 

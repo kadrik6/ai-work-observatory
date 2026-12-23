@@ -124,16 +124,16 @@ def _rida(paevi, it=(200, 200), vaike=(8, 8), kokku=(5000, 5000), algus=datetime
 def test_kuulutuste_lause_utleb_ainult_suuna_kuni_rida_on_kolm_kuud_pikk():
     K = kaart.kuulutused_valdkonniti(read=_rida(45, it=(200, 150)))
     it = K["valdkonnad"]["Infotehnoloogia"]["k"]
-    assert "<b>150 kuulutust</b>" in it and "Neli nädalat varem oli neid rohkem." in it and "%" not in it
-    assert "CV Keskuse samas valdkonnas oli neid siis rohkem." in it and "kokku oli kuulutusi siis umbes sama palju" in it
+    assert "<b>150 kuulutust</b>" in it and "Nelja nädalaga on neid jäänud vähemaks." in it and "%" not in it
+    assert "CV Keskuse samas valdkonnas on neid jäänud vähemaks." in it and "kokku on nende arv jäänud umbes samaks" in it
     # väike valdkond: suunda ei öelda
     assert "Kuulutusi on nii vähe, et muutuse suunda ei saa öelda." in K["valdkonnad"]["Kultuur / meelelahutus"]["k"]
     # kolm kuud pikk rida: protsent tuleb juurde
     pikk = kaart.kuulutused_valdkonniti(read=_rida(100, it=(200, 150)))["valdkonnad"]["Infotehnoloogia"]["k"]
-    assert "Neli nädalat varem oli neid rohkem (muutus −25%)." in pikk
-    # sama arv: „umbes sama palju“ ja protsenti ei ole ka pika rea korral
+    assert "Nelja nädalaga on neid jäänud vähemaks (muutus −25%)." in pikk
+    # sama arv: „umbes samaks“ ja protsenti ei ole ka pika rea korral
     sama = kaart.kuulutused_valdkonniti(read=_rida(100))["valdkonnad"]["Infotehnoloogia"]["k"]
-    assert "oli neid umbes sama palju." in sama and "muutus" not in sama
+    assert "on nende arv jäänud umbes samaks." in sama and "muutus" not in sama
     # liiga lühike rida: kaart ei näita midagi, ehitus ei kuku
     assert kaart.kuulutused_valdkonniti(read=_rida(10)) == {"seis": "", "valdkonnad": {}}
 

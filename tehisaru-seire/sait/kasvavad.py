@@ -474,6 +474,21 @@ def ai_valdkonniti(O, min_n=SUUR_VALDKOND):
             "min_n": min_n}
 
 
+def vaiksemad_valdkonnad(O, AV, min_n=25, luhike=False):
+    """Lause väiksemate valdkondade kohta, kus tehisaru nimetatakse sagedamini kui üheski suures valdkonnas peale IT.
+    Saidi ülevaatus 24.12.2026: „teistes suurtes valdkondades 0–7%“ jättis mulje, et mujal tehisaru ei nimetata, aga
+    finantsis nimetas seda veerand loetavatest kuulutustest. Arvud on kuulutused, mitte %, sest jagaja on väike."""
+    k = lambda f: next((r["kuulutusi"] for r in f["oskused"] if r["nimi"] == "Tehisaru"), 0)  # noqa: E731
+    rr = [(f["nimi"], k(f), f["loetavaid"]) for f in O.get("valdkonniti") or [] if min_n <= f.get("loetavaid", 0) < AV["min_n"]]
+    rr = sorted((r for r in rr if r[1] >= 5 and r[1] / r[2] * 100 > AV["max_pr"]), key=lambda r: -r[1])[:2]
+    algus = f"Suur on valdkond, kus on vähemalt {AV['min_n']} loetavat kuulutust"
+    if luhike:
+        return (f"Väiksemas valdkonnas „{rr[0][0]}“ nimetas tehisaru {rr[0][1]} kuulutust {rr[0][2]}-st." if rr else "")
+    if not rr:
+        return algus + "."
+    return algus + "; väiksematest nimetati tehisaru sagedamini " + ("valdkondades " if len(rr) > 1 else "valdkonnas ") + " ja ".join(f"„{n}“ ({a} kuulutust {b}-st)" for n, a, b in rr) + "."
+
+
 def ai_valdkonniti_lause(AV, paks=False):
     """„IT-kuulutustest 67% nimetab tehisaru, teistes suurtes valdkondades 0–5%“ (h1, alla 80 märgi)."""
     a, b = pr(AV["min_pr"], 0), pr(AV["max_pr"], 0)

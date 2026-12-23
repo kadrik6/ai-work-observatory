@@ -224,7 +224,7 @@ def test_laudade_andmed_csv_na(ehitatud):
 
 def test_wef_eesti_profiil_on_kolmel_lehel_eesti_ees(ehitatud):
     """Kadri 13.12.2026: WEF Future of Jobs 2027. Eesti number (lk 141–142) on jaotise vastuses, maailma number
-    ainult klõpsu taga („Võrdlus maailmaga“), iga jaotis ütleb, et need on suurettevõtete ootused, mitte mõõtmine."""
+    ainult klõpsu taga („Võrdlus maailmaga“); lehel „Kes kasutab?“ on ploki asemel link (24.12.2026: plokk oli tühi). Iga jaotis ütleb, et need on suurettevõtete ootused, mitte mõõtmine."""
     _, _, lehed = ehitatud
     W = register.wef()
     assert W["eesti"]["lk"] == "141–142" and W["pdf"].startswith("https://")
@@ -233,9 +233,10 @@ def test_wef_eesti_profiil_on_kolmel_lehel_eesti_ees(ehitatud):
         assert m, leht
         jaotis = m.group(0)
         nahtav, _, peidus = jaotis.partition("<details>")
-        assert "Võrdlus maailmaga" in peidus
+        assert "Võrdlus maailmaga" in peidus or (leht == "kasutus.html" and not peidus and "<a href" in nahtav), leht
         assert "Eestis tegutsevate" in nahtav or "Eestis tegutsevatest" in nahtav
-        assert "maailm" not in re.sub(r"<[^>]+>", " ", nahtav).lower(), leht
+        viiteta = re.sub(r'<p class="viide">Võrdlus maailmaga on lehel .*?</p>', "", nahtav)  # link, mitte maailma number
+        assert "maailm" not in re.sub(r"<[^>]+>", " ", viiteta).lower(), leht
         assert "mitte mõõtmine" in jaotis
     liikuda = lehed["liikuda.html"]
     assert f'{W["eesti"]["kasvu_ootab_pr"]}%' in liikuda and "ISCO 42" in liikuda
@@ -717,7 +718,7 @@ def test_kuu_nimi_lauses_kaandub_ja_kui_lause_ees_on_koma(ehitatud):
         tekst = re.sub(r"<[^>]+>", "", html)
         assert not re.search(rf"\b(?:oli|lõim on) (?:{kuud}) 20\d\d\b", tekst, re.I), nimi
         assert not re.search(r"uueneb kui\b|uueneb ühekordne|Küsitlus oli (?:" + kuud + ")", tekst), nimi
-    assert re.search(r"\d{4}\. aasta \w+s oli registreeritud töötuid", re.sub(r"<[^>]+>", "", lehed["too.html"]))
+    assert re.search(r"\d{4}\. aasta \w+s oli Töötukassas arvel", re.sub(r"<[^>]+>", "", lehed["too.html"]))
 
 
 def test_uuenemise_rida_vastab_allikale(ehitatud):

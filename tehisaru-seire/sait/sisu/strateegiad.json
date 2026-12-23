@@ -83,7 +83,7 @@
 "liik": "majandus"
 }
 ],
-"markus": "Paljud sihid on küsitluspõhised hoiakud (nt kas töötaja näeb kasu), mitte kasutuse mõõtmine. Kasutuse sihid (A.2, A.3, A.9) ei ole otse võrreldavad Eurostati ettevõtete tehisaru kasutusega, sest mõõtmisviis pole dokumendis määratud.",
+"markus": "Paljud sihid on küsitluspõhised hoiakud (nt kas töötaja näeb kasu), mitte kasutuse mõõtmine. Kasutuse sihid ei ole otse võrreldavad Eurostati ettevõtete tehisaru kasutusega, sest mõõtmisviis pole dokumendis määratud.",
 "kontrollitud": "2026-11-10",
 "lisatud": "2026-11-10"
 },
@@ -143,7 +143,7 @@
 "liik": "majandus"
 }
 ],
-"markus": "Link, sihid ja lehekülgede numbrid on juuli 2026 konsultatsiooniversioonist. Valitsus kiitis strateegia heaks 10.11.2026 (gov.cy, peateadlase kõne 12.11.2026: https://www.gov.cy/en/speeches/welcome-address-by-the-chief-scientist-for-research-innovation-and-technology-of-the-republic-of-cyprus-mr-demetris-skourides-at-the-cyprus-fintech-summit-2026-12-november-2026); kinnitatud versiooni teksti pole avatud. 75% siht on seotud ELi digikümnendi sihiga, aga mõõtmisviis pole täpsustatud.",
+"markus": "Link, sihid ja lehekülgede numbrid on juuli 2026 konsultatsiooniversioonist. Valitsus kiitis strateegia heaks 10.11.2026 (peateadlase kõne 12.11.2026: https://www.gov.cy/en/speeches/welcome-address-by-the-chief-scientist-for-research-innovation-and-technology-of-the-republic-of-cyprus-mr-demetris-skourides-at-the-cyprus-fintech-summit-2026-12-november-2026); kinnitatud versiooni teksti pole avatud. 75% siht on seotud ELi digikümnendi sihiga, aga mõõtmisviis pole täpsustatud.",
 "kontrollitud": "2026-12-23",
 "lisatud": "2026-11-11"
 },
@@ -245,7 +245,7 @@
 "liik": "hanked"
 }
 ],
-"markus": "Ettevõtete siht viitab Leedu riigi andmeagentuurile ja ELi digikümnendi 75% sihile; 2025. aasta baas 21,3% erineb dokumendis samal leheküljel toodud 2024. aasta 8,76%-st, seega mõõtmisviis on ilmselt muutunud (dokument ei selgita). Mitu sihti on Oxford Insightsi indeksi osad (% G7 keskmisest) ega ole Eurostatiga võrreldavad. Leheküljed PDF-i tekstist, võivad ±1 erineda.",
+"markus": "Ettevõtete siht viitab Leedu riigi andmeagentuurile ja ELi digikümnendi 75% sihile; 2025. aasta baas 21,3% erineb dokumendis samal leheküljel toodud 2024. aasta 8,76%-st, seega mõõtmisviis on ilmselt muutunud (dokument ei selgita). Mitu sihti on Oxford Insightsi indeksi osad (% G7 keskmisest) ja neid ei saa Eurostati arvudega võrrelda. Leheküljenumbrid võivad ühe võrra erineda.",
 "kontrollitud": "2026-11-11",
 "lisatud": "2026-11-11"
 }
