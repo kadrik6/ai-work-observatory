@@ -112,6 +112,28 @@ def varukoopia(proj, tana=None, hoia=HOIA_PAEVI):
     return tehtud
 
 
+MARKED = ("KORRAS", "PARANDA", "EI SAA KONTROLLIDA")
+
+
+def kontrolli_seis(proj):
+    """Kontrollija märked saidi jaoks (projekti juhis 23.12.2026). Projekti kaustas on kõik kontrollid failis
+    seire-uks-sait/kontroll/kontroll.jsonl; kehtib sama räsi viimane rida. Saidile lähevad ainult nende väidete räsid,
+    mille viimane märge on KORRAS: põhjused ja vead (vead.csv) jäävad projekti kausta. Värav on sees siis, kui failis
+    varav.json on "sees": true; seni näitab sait kõike nagu enne."""
+    k = Path(proj) / "seire-uks-sait" / "kontroll"
+    viimane = {}
+    if (k / "kontroll.jsonl").exists():
+        for i, rida in enumerate((k / "kontroll.jsonl").read_text(encoding="utf-8").splitlines(), 1):
+            if not rida.strip():
+                continue
+            r = json.loads(rida)
+            if r.get("marge") not in MARKED or not r.get("rasi"):
+                sys.exit(f"VIGA: kontroll.jsonl rida {i}: märge peab olema {', '.join(MARKED)} ja räsi peab olemas olema")
+            viimane[r["rasi"]] = r["marge"]
+    varav = (k / "varav.json").exists() and _loe(k / "varav.json").get("sees") is True
+    return {"varav": varav, "korras": sorted(h for h, m in viimane.items() if m == "KORRAS")}
+
+
 def vota(proj):
     proj = Path(proj)
     varukoopia(proj)
@@ -125,6 +147,7 @@ def vota(proj):
     tv_p = uu / "ligipaas-tagasivaade.jsonl"
     tv = [json.loads(r) for r in tv_p.read_text(encoding="utf-8").splitlines() if r.strip()] if tv_p.exists() else []
     _kirjuta("ligipaas.json", {"sundmused": ligipaasu_sundmused(read, tv)})
+    _kirjuta("kontroll.json", kontrolli_seis(proj))
     # Kinnituskord (Kadri 8.11.2026 21:36): automaatsed mustandid lähevad saidile alles pärast Kadri „jah“-i.
     # Ilma olekuta kirje on ootel. „varasem“ = oli saidil enne kinnituskorda.
     koik_vaited = _loe(uu / "vaited.json")

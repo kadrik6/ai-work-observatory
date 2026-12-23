@@ -93,9 +93,116 @@ def test_inventuuris_on_iga_valitud_uudis_ja_iga_registri_arv(tmp_path):
     A = andmekiht.lae()
     v, N = ehita2.ehita(tmp_path / "sait2", tana=datetime.date(2026, 12, 11), A=A)
     V = kontroll.inventuur(A, N, v)
-    assert sum(1 for x in V if x["liik"] == "uudis") == len(A["uudised"])
+    fakt = [u for u in andmekiht.faktiread(A) if kontroll.faktirida(u)]  # arhiivi read, mida loeb nähtav faktiloend
+    assert sum(1 for x in V if x["liik"] == "uudis") == len(A["uudised"]) + len(fakt)
     assert {x["id"] for x in V if x["liik"] == "nr"} == {f"nr:{i}" for i in N}
     assert all(x["lingid"] for x in V if x["liik"] in ("uudis", "nr", "rida"))
     assert any(x["liik"] == "jaotis" for x in V) and not any(x["koht"].startswith("numbrid.html") for x in V)
-    arhiiv = {u["url"] for u in A["uudised_arhiiviga"]} - {u["url"] for u in A["uudised"]}
-    assert not any(x["liik"] == "uudis" and x["lingid"][0] in arhiiv for x in V)  # arhiivi read ei ole vaikimisi nähtavad
+    # muud arhiivi read ei ole vaikimisi nähtavad ja inventuuri ei tule
+    muu_arhiiv = ({u["url"] for u in A["uudised_arhiiviga"]} - {u["url"] for u in A["uudised"]}) - {u["url"] for u in fakt}
+    assert not any(x["liik"] == "uudis" and x["lingid"][0] in muu_arhiiv for x in V)
+
+
+# ---- Värav (projekti juhis 23.12.2026: saidile läheb ainult KORRAS) ----
+
+def _andmed():
+    arhiiv = dict(UUDIS, url="https://naide.example/arhiiv", pealkiri="Taustalugu", tase="arhiiv")
+    teine = dict(UUDIS, url="https://naide.example/teine", pealkiri="Teine amet avaldas arvu")
+    return {"uudised": [dict(UUDIS), teine], "uudised_arhiiviga": [dict(UUDIS), teine, arhiiv]}
+
+
+def _kontroll_json(kaust, varav, read):
+    import json
+    (kaust / "kontroll.json").write_text(json.dumps(
+        {"varav": varav, "korras": [kontroll.uudise_vaide(r)["rasi"] for r in read]}), encoding="utf-8")
+
+
+def test_varav_valjas_ei_muuda_midagi(tmp_path):
+    A = _andmed()
+    andmekiht.rakenda_varav(A, tmp_path)  # faili ei ole: värav ei ole sees
+    assert len(A["uudised"]) == 2 and len(A["uudised_arhiiviga"]) == 3 and A["kontroll"]["varav"] is False
+    _kontroll_json(tmp_path, False, [UUDIS])
+    andmekiht.rakenda_varav(A, tmp_path)
+    assert len(A["uudised"]) == 2 and len(A["uudised_arhiiviga"]) == 3
+
+
+def test_varav_sees_jatab_alles_ainult_korras_read(tmp_path):
+    A = _andmed()
+    _kontroll_json(tmp_path, True, [UUDIS])
+    andmekiht.rakenda_varav(A, tmp_path)
+    assert [r["url"] for r in A["uudised"]] == [UUDIS["url"]]
+    assert [r["url"] for r in A["uudised_arhiiviga"]] == [UUDIS["url"]], "ka arhiivi rida ootab kontrolli"
+    assert A["kontroll"]["ootel"] == 1
+    # inventuur peab nägema ka kontrollimata ridu
+    B = _andmed()
+    andmekiht.rakenda_varav(B, tmp_path, sees=False)
+    assert len(B["uudised"]) == 2 and B["kontroll"]["varav"] is False
+
+
+def test_varav_muudetud_rida_ootab_uut_kontrolli(tmp_path):
+    A = _andmed()
+    _kontroll_json(tmp_path, True, A["uudised"])
+    A["uudised"][1]["arv_tekst"] = A["uudised_arhiiviga"][1]["arv_tekst"] = "130 töötajat"  # arv muutus pärast kontrolli
+    andmekiht.rakenda_varav(A, tmp_path)
+    assert [r["url"] for r in A["uudised"]] == [UUDIS["url"]]
+
+
+def test_varav_ei_tee_saiti_tyhjaks(tmp_path):
+    A = _andmed()
+    _kontroll_json(tmp_path, True, [])
+    with pytest.raises(andmekiht.AndmeViga, match="jääks tühjaks"):
+        andmekiht.rakenda_varav(A, tmp_path)
+    (tmp_path / "kontroll.json").write_text('{"varav": "jah", "korras": []}', encoding="utf-8")
+    with pytest.raises(andmekiht.AndmeViga, match="true või false"):
+        andmekiht.rakenda_varav(_andmed(), tmp_path)
+
+
+def test_repos_ei_ole_varav_sees_ilma_marketeta():
+    """Kui kontroll.json on repos, peab see lubama saiti ehitada: värav sees tähendab, et märkeid on."""
+    K = andmekiht.kontrolli_seis(JUUR / "sait" / "sisu")
+    assert not K["varav"] or K["korras"]
+
+
+def test_vota_kaasa_toob_saidile_ainult_korras_rasid(tmp_path):
+    import json
+    import vota_kaasa
+    k = tmp_path / "seire-uks-sait" / "kontroll"
+    k.mkdir(parents=True)
+    assert vota_kaasa.kontrolli_seis(tmp_path) == {"varav": False, "korras": []}
+    read = [{"rasi": "aaa", "marge": "PARANDA", "pohjus": "arv ei klapi"}, {"rasi": "bbb", "marge": "KORRAS"},
+            {"rasi": "ccc", "marge": "EI SAA KONTROLLIDA"}, {"rasi": "aaa", "marge": "KORRAS"},
+            {"rasi": "bbb", "marge": "PARANDA"}]
+    (k / "kontroll.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in read) + "\n", encoding="utf-8")
+    seis = vota_kaasa.kontrolli_seis(tmp_path)
+    assert seis == {"varav": False, "korras": ["aaa"]}, "kehtib sama räsi viimane märge; põhjus saidile ei lähe"
+    (k / "varav.json").write_text('{"sees": true}', encoding="utf-8")
+    assert vota_kaasa.kontrolli_seis(tmp_path)["varav"] is True
+    (k / "kontroll.jsonl").write_text('{"rasi": "ddd", "marge": "OK"}\n', encoding="utf-8")
+    with pytest.raises(SystemExit):
+        vota_kaasa.kontrolli_seis(tmp_path)
+
+
+def test_uudise_real_on_algallika_link():
+    import lehed2
+    assert lehed2.algallika_link(UUDIS) == ""
+    assert lehed2.algallika_link(dict(UUDIS, algallikas=UUDIS["url"])) == "", "kui link ise on algallikas, teist linki ei ole"
+    link = lehed2.algallika_link(dict(UUDIS, algallikas="https://www.amet.example/aruanne?a=1&b=2"))
+    assert 'href="https://www.amet.example/aruanne?a=1&amp;b=2"' in link and "algallikas: amet.example" in link
+    with pytest.raises(andmekiht.AndmeViga):
+        lehed2.algallika_link(dict(UUDIS, algallikas="amet.example/aruanne"))
+    rida = lehed2.uudise_rida(dict(UUDIS, algallikas="https://www.amet.example/aruanne"), tana=datetime.date(2026, 12, 23))
+    assert rida.count("algallikas: amet.example") == 1
+
+
+def test_algallikas_sama_lingiga_ei_muuda_rasi():
+    """Koguja lisab alates 24.12.2026 igale uuele reale välja algallikas; kui see on sama mis url, on väide sama."""
+    assert kontroll.uudise_vaide(dict(UUDIS, algallikas=UUDIS["url"]))["rasi"] == kontroll.uudise_vaide(UUDIS)["rasi"]
+
+
+def test_faktirida_on_arhiivi_koondamisteade_voi_oska_rida():
+    import lehed2
+    teade = dict(UUDIS, tase="arhiiv", teema="koondamine", ettevote="Näidis AS")
+    assert kontroll.faktirida(teade)
+    assert not kontroll.faktirida(dict(teade, piirkond="US"))
+    assert not kontroll.faktirida(dict(teade, ettevote=""))
+    assert kontroll.faktirida(dict(UUDIS, tase="arhiiv", url=lehed2.OSKA_IKT_URL))
