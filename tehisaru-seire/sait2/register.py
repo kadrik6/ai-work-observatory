@@ -26,6 +26,7 @@ SAIT = SIIN.parent / "sait"
 sys.path.insert(0, str(SAIT))
 
 import kasvavad  # noqa: E402
+import kuulutuste_loend  # noqa: E402
 import mudelid  # noqa: E402
 from andmekiht import AndmeViga  # noqa: E402
 from komponendid import kp, pr  # noqa: E402
@@ -384,13 +385,14 @@ def koosta(A, tana=None):
     # ---------------------------------------------------------------- Mida õppida? (suund.html)
     O = kasvavad.oskused(A)
     V = kasvavad.ai_valdkonniti(O)
+    loend = kuulutuste_loend.allikas(A)  # iga arvu taga olevad kuulutused, kui loend klapib arvudega
     if V is not None:
         lisa(Nr("it-kuulutused-ai", "suund.html", "kuulutused", "IT-kuulutused, mis nimetavad tehisaru, % loetavatest",
                 f"{pr(V['it_pr'], 0)}%", kp(O["kuupaev"]),
                 f"teistes suurtes valdkondades {pr(V['min_pr'], 0)}–{pr(V['max_pr'], 0)}%", "loendus", "CV.ee kuulutused, seire loendus",
                 CV_URL, O["kuupaev"], "iga päev", V["it_pr"],
                 f"{V['it'][0]} kuulutust {V['it'][1]}-st, mille teksti saab lugeda. Märksõnade loendus, käsitsi kontrollimata.",
-                dict(V=V, O=O)))
+                dict(V=V, O=O), loend))
     else:
         # 20.12.2026: pühapäeval oli loetavaid IT-kuulutusi 99 (piir kasvavad.SUUR_VALDKOND = 100) ja ehitus kukkus.
         # Piiri ei langetata: siis näitab leht kõigi kuulutuste osa ja ütleb, et IT-kuulutusi oli eraldi osakaaluks liiga vähe.
@@ -403,7 +405,7 @@ def koosta(A, tana=None):
                 f"IT-kuulutusi oli loetavaid {n_it}, eraldi osakaaluks on vaja vähemalt {kasvavad.SUUR_VALDKOND}",
                 "loendus", "CV.ee kuulutused, seire loendus", CV_URL, O["kuupaev"], "iga päev", koik,
                 f"{tehis['kuulutusi']} kuulutust {O['loetavaid']}-st, mille teksti saab lugeda. Märksõnade loendus, käsitsi kontrollimata.",
-                dict(V=None, O=O, n_it=n_it)))
+                dict(V=None, O=O, n_it=n_it), loend))
 
     ope = ikt_ope()
     lop, vv = ope["lopetajad"], ope["vastuvoetud"]

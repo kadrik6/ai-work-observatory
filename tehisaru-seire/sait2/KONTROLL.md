@@ -34,7 +34,7 @@ Teise väljaande ümberjutustus algallikas ei ole.
 | Uudis, riigi otsus, tähtaeg, koondamisteade | `uudised.jsonl`, tase „sait“ | Avab algallika ja võrdleb arvu, kuupäeva, nime ja ütleja. |
 | Uuring või aruanne | uudiste rida liigiga „uuring“ või „aruanne“ | Avab uuringu enda, mitte uudise. Võrdleb arvud, meetodi, valimi ja sildi (eelretsenseeritud, töödokument, ametlik aruanne, prognoos). |
 | Ametlik statistika ja küsitlus | numbrite register | Avab tabeli või aruande ja võrdleb väärtuse, perioodi ja filtri. Uuesti iga kord, kui arv muutub. |
-| Seire enda loendus | kuulutuste ja hangete arvud | Välist allikat ei ole. Arvutab arvu toorandmetest uuesti ja avab 10 juhuslikku kirjet. |
+| Seire enda loendus | kuulutuste ja hangete arvud | Välist allikat ei ole. Arvutab arvu toorandmetest uuesti ja avab 10 juhuslikku kirjet. CV.ee kuulutused: `python3 sait2/kuulutuste_loend.py Tehisaru 10 SEEME` loeb arvud loendist uuesti kokku ja annab 10 kuulutust, kus oskus leiti, ja 10, kus ei leitud. Lõppenud kuulutust avada ei saa; siis võtab järgmise. |
 | Hinnang | ILO avatus, METR-i mõõtmised | Avab andmestiku või artikli ja võrdleb väärtuse. |
 | Lause lehe tekstis | PR-i eelvaade | Kontroll käib eelvaate peal enne, kui PR jõuab Kadrini. |
 
