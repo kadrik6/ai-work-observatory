@@ -182,6 +182,17 @@ def varske(u, tana):
     return (tana - datetime.date.fromisoformat(u["kuupaev"])).days * 24 < VARSKE_H
 
 
+def tootuse_lause(reg, une):
+    """Eurostati töötuse määr ilmub Statistikaameti registriarvust hiljem: kui kuu on teine, on see lauses kirjas
+    (avaldatud viga 24.12.2026: oktoobri 8,2% seisis novembri arvu järel ilma kuuta)."""
+    if une.periood == reg.periood:
+        return f"Töötuse määr oli {une.tekst}."
+    kuu = kuus(une.periood)
+    if une.periood.split()[-1] == reg.periood.split()[-1]:
+        kuu = kuu.split()[-1]
+    return f"Töötuse määr oli {kuu} {une.tekst}."
+
+
 def koondamise_lingid(j):
     """Koondamise rea allikas. Kui arv tuli hilisemast teatest (andmekiht.uuenda_koondamiste_arvud), on ka selle teate link:
     esimene teade ei tõenda lõplikku arvu (kontrollija leid 24.12.2026, Eesti Energia 343)."""
@@ -712,7 +723,7 @@ def too(A, N, tana):
     # 2. Töötus ja vabad kohad
     rr = reg.lisa["rida"]
     out.append(jaotis("tootus", "Kas töötuid on rohkem?",
-                      f'{kuus(reg.periood)} oli registreeritud töötuid <b>{reg.tekst}</b>, aasta varem {arv(next(n for k, n in rr if k == rr[-13][0]))}. Töötuse määr oli {une.tekst}.',
+                      f'{kuus(reg.periood)} oli registreeritud töötuid <b>{reg.tekst}</b>, aasta varem {arv(next(n for k, n in rr if k == rr[-13][0]))}. {tootuse_lause(reg, une)}',
                       f'<div class="kaks">{figuur("Registreeritud töötud kuu lõpus", f"{kp(rr[0][0])} – {kp(rr[-1][0])}", J.joon(rr, f"Registreeritud töötuid {reg.tekst}, aasta varem {arv(next(n for k, n in rr if k == rr[-13][0]))}", x_silt=kp, y_silt=arv), [(reg.allikas, reg.url, "")])}'
                       f'<div>{nr_kast(reg, True)}{nr_kast(une)}'
                       f'<p class="viide">Kus on praegu vabu kohti: <a href="liikuda.html#vabad">„{kys("liikuda")[2]}“</a>.</p></div></div>',

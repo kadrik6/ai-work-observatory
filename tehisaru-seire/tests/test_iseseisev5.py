@@ -73,3 +73,11 @@ def test_uue_arvu_juures_on_uue_teate_link():
     assert s.startswith('uus arv 23.11.2026: <a href="https://www.a.ee/lopp">a.ee</a>') and "https://a.ee/esimene" in s
     j["arv_uuendus"]["algallikas"] = ""
     assert "https://uudis.ee/1" in lehed2.koondamise_lingid(j)
+
+
+def test_tootuse_maara_kuu_on_lauses_kui_see_erineb():
+    from types import SimpleNamespace as S
+    reg = S(periood="november 2026")
+    assert lehed2.tootuse_lause(reg, S(periood="oktoober 2026", tekst="8,2%")) == "Töötuse määr oli oktoobris 8,2%."
+    assert lehed2.tootuse_lause(reg, S(periood="november 2026", tekst="8,2%")) == "Töötuse määr oli 8,2%."
+    assert "2026. aasta detsembris" in lehed2.tootuse_lause(S(periood="jaanuar 2027"), S(periood="detsember 2026", tekst="8,0%"))
