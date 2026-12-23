@@ -1,8 +1,8 @@
 """Tehisaru seire, uue ülesehituse prototüüp (11.12.2026). Ei muuda praegust saiti ega selle väljundit.
 
 Kes loeb: tehisarule avatud kontori- ja spetsialistiameti töötaja (arendajad kiireim alarühm), kes küsib, mis suunda võtta.
-Mis küsimusele sait vastab: viis lugeja küsimust (Kas töö kaob? Kuidas töö muutub? Mida õppida? Mida see suudab?
-Mida riik otsustab?) ja „mis muutus viimase 30 päeva jooksul“.
+Mis küsimusele sait vastab: viis lugeja küsimust (Kas töö kaob? Kuidas töö muutub? Mida õppida? Kuhu liikuda?
+Oma ettevõte?), abileht „Reeglid“ ja „mis muutus viimase 30 päeva jooksul“.
 Põhiline: iga lehe vastuse lause ja number. Toetav: üks joonis alamküsimuse kohta. Valikuline: üksikasjad klõpsu taga.
 
 Käivitus (kaustast tehisaru-seire):  python3 sait2/ehita2.py [VÄLJUND]   (vaikimisi valjund/sait2/)
@@ -195,7 +195,7 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
     varske = any(L.varske(u, tana) for u in A["uudised"])
     vastused = {}
     tehtud = {}
-    for kid, fail, menuu, taisk in L.KYSIMUSED:
+    for kid, fail, menuu, taisk in L.SISULEHED:
         sisu, h1 = getattr(L, kid)(A, N, tana)
         vastused[kid] = h1
         tehtud[fail] = (f"{menuu} · Tehisaru seire", sisu)
@@ -206,7 +206,7 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
     # Atom-voog (uurimus 12.12.2026): samad read mis uudiste lehel, uusimad ees. Voog on voolugejale (leiab selle päisest),
     # lehel nähtavat linki ei ole: brauseris on voog lihtsalt kood (Kadri 15.12.2026: „Is it broken? I'm very confused“).
     (valjund / "uudised.xml").write_text(
-        V.atom(A["uudised"], tana, L.kysimus_uudisele, {k: m for k, _, m, _ in L.KYSIMUSED}, kokkuvote=L.uudise_kokkuvote_tekst),
+        V.atom(A["uudised"], tana, L.kysimus_uudisele, dict(L.UUDISTE_TEEMAD), kokkuvote=L.uudise_kokkuvote_tekst),
         encoding="utf-8")
     # Ameti otsingu ametinimetused (Kadri 14.12.2026), laaditakse alles otsingu kasutamisel
     # ja ESCO põhioskused ameti kaardile (otsus O2, 15.12.2026), laaditakse alles kaardi avamisel
@@ -222,7 +222,7 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
     try:
         lauad, h1d = {}, {}
         for uus, vana, nimi, _ in T.LAUAD:
-            teema, sisu, h1d[uus] = T.laua_sisu((kaust / "sait" / vana).read_text(encoding="utf-8"), uus, L.KYSIMUSED)
+            teema, sisu, h1d[uus] = T.laua_sisu((kaust / "sait" / vana).read_text(encoding="utf-8"), uus, L.SISULEHED)
             lauad[uus] = (f"{nimi} · Töölaud · Tehisaru seire", sisu, teema)
         T.kopeeri_varad(kaust / "sait", valjund, [s for _, s, _ in lauad.values()])
     finally:
@@ -231,13 +231,13 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
     plokid, andmetabel = T.andmefailid(SAIT / "sisu", valjund, kp)
     lauad = {f: (t, s + plokid.get(f, ""), te) for f, (t, s, te) in lauad.items()}
     tehtud["toolaud.html"] = ("Töölaud · Tehisaru seire", T.indeks(h1d, e) + T.andmete_tabel(andmetabel, e, kp))
-    for kid, fail, _, _ in L.KYSIMUSED:
+    for kid, fail, _, _ in L.SISULEHED:
         siia = [(f, n) for f, _, n, k in T.LAUAD if k == fail]
         if siia:
             title, sisu = tehtud[fail]
             lingid = ", ".join(f'<a href="{f}">{e(n)}</a>' for f, n in siia)
             tehtud[fail] = (title, sisu + f'<p class="laud-viide">Kogu tehniline pilt Töölaual: {lingid}.</p>')
-    kys_kirjeldus = {f: taisk for _, f, _, taisk in L.KYSIMUSED}
+    kys_kirjeldus = {f: taisk for _, f, _, taisk in L.SISULEHED}
     for fail, (title, sisu) in tehtud.items():
         kirj = (kys_kirjeldus[fail] + " " + KIRJELDUS) if fail in kys_kirjeldus else KIRJELDUS
         (valjund / fail).write_text(kest(fail, title, sisu, tana, varske, kirjeldus=kirj, jsonld=andmestikud(N, fail), avalik=avalik),

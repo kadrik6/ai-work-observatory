@@ -35,7 +35,7 @@ def test_kasvavate_ametiryhmade_arv_jargib_kirjas_reeglit(sait):
     R = am.lisa["R"]
     piiri_yle = [r for r in R["read"] if r["d"] > 0 and abs(r["d"]) >= 2 and abs(r["p"]) >= 10]
     assert int(am.vaartus) == len(piiri_yle), "arv peab olema kõik rühmad, mis ületavad rea nimes kirjas piiri"
-    jaotis = re.search(r'<section[^>]*id="ametid".*?</section>', lehed["suund.html"], re.S).group(0)
+    jaotis = re.search(r'<section[^>]*id="ametid".*?</section>', lehed["liikuda.html"], re.S).group(0)
     for r in piiri_yle:
         assert r["nimi"] in jaotis, f"joonisel puudub piiri ületanud rühm {r['nimi']}"
     if am.lisa["hype"]:
@@ -96,8 +96,8 @@ def test_saidist_ei_luba_linki_iga_numbri_juurde(sait):
 
 def test_kuni_yhe_tootajaga_ettevotete_lause_utleb_reegli(sait):
     _, _, lehed = sait
-    assert "kuni ühe töötajaga ettevõttel müügitulu ei olnud" in lehed["index.html"]
-    assert "töötajate arvu ei ole, on arvestusest väljas" in lehed["index.html"]
+    assert "kuni ühe töötajaga ettevõttel müügitulu ei olnud" in lehed["ettevote.html"]
+    assert "töötajate arvu ei ole, on arvestusest väljas" in lehed["ettevote.html"]
 
 
 # ---------------------------------------------------------------- lõpptabeli leiud (23.12.2026 õhtu)

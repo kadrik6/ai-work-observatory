@@ -64,8 +64,11 @@ def joon(punktid, kirjeldus, x_silt=str, y_silt=lambda v: pr(v, 0), w=560, h=180
     for i in sorted(margid):
         x, y = X(i), Y(punktid[i][1])
         anc = "start" if i == 0 else "end" if i == len(punktid) - 1 else "middle"
+        # Langeva joone lõpus kataks punkti kohal olev silt joont: siis on silt punkti all (23.12.2026)
+        all_ = i == len(punktid) - 1 and i > 0 and ys[i - 1] > ys[i] and y + 20 < h - mb
+        ty = y + 20 if all_ else y - 8
         osad.append(f'<circle class="{"p f" if i == len(punktid) - 1 else "p"}" cx="{x:.1f}" cy="{y:.1f}" r="3.2"/>'
-                    f'<text class="vt" x="{x:.1f}" y="{y - 8:.1f}" text-anchor="{anc}">{e(y_silt(punktid[i][1]))}</text>')
+                    f'<text class="vt" x="{x:.1f}" y="{ty:.1f}" text-anchor="{anc}">{e(y_silt(punktid[i][1]))}</text>')
     for i in (0, len(punktid) - 1):
         osad.append(f'<text class="xt" x="{X(i):.1f}" y="{h - 8}" text-anchor="{"start" if i == 0 else "end"}">{e(x_silt(punktid[i][0]))}</text>')
     return (f'<svg class="v2-joon" viewBox="0 0 {w} {h}" role="img" aria-label="{e(kirjeldus)}" '

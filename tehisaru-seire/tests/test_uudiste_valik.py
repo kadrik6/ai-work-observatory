@@ -219,11 +219,12 @@ def test_voog_ja_menuu_tapp_ainult_valitud_ridadest(tmp_path, tasemega, paris):
     assert "data-tase" in js and "+arhiiv" in js and "u-tyhi" in js
 
 
-def test_eksitavate_vaidete_lause_ainult_valitud_ridadest(tmp_path, paris):
-    """„Uudiste loendis on N väidet …“ ei tohi viidata ridadele, mida vaikimisi loend ei näita."""
+def test_eksitavate_vaidete_arvu_saidil_ei_ole(tmp_path, paris):
+    """Kogutud väidete arv („Uudiste loendis on N väidet …“) ei vasta lugeja küsimusele; lause võeti 23.12.2026 maha."""
     A = _A(paris, _read_tasemega() + [_rida("Eksitav väide arhiivis", "2026-12-01", "arhiiv", teema="eksitav", liik="eksitav")])
     v, _ = ehita2.ehita(tmp_path / "s", tana=TANA, A=A)
-    assert "mille seire hindas eksitavaks" not in (v / "suudab.html").read_text(encoding="utf-8")
+    for p in v.glob("*.html"):
+        assert "mille seire hindas eksitavaks" not in p.read_text(encoding="utf-8"), p.name
 
 
 def test_paris_andmed_ehituvad_ja_arhiiv_ei_ole_suur(paris):

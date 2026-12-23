@@ -157,7 +157,7 @@ def test_arendaja_juhtlause_arvud_on_loendis(sait):
 
 def test_ennustustel_ja_e_residentidel_on_allikalink(sait):
     lehed = sait[2]
-    enn = _jaotis(lehed["suudab.html"], "ennustused")
+    enn = _jaotis(lehed["too.html"], "ennustused")
     read = re.findall(r"<li>.*?</li>", enn, re.S)
     assert read and all('<a href="https://' in r for r in read), "ennustuse real puudub algallika link"
     assert "e-residentsuse programmi andmelaud</a>" in re.search(r'id="l-eres".*?</section>', lehed["laud-ettevotlus.html"], re.S).group(0)

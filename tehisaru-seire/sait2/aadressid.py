@@ -18,7 +18,7 @@ VANAD = {
     # päris saidi sisulehed (sait/vaated.json, olek „valmis“)
     "analuusilaud.html": "laud-tooriistad.html",
     "avalik-sektor.html": "laud-avalik.html",
-    "ennustused.html": "suudab.html#ennustused",
+    "ennustused.html": "too.html#ennustused",
     "ettevotluslaud.html": "laud-ettevotlus.html",
     "ettevotted.html": "kasutus.html#ettevotted",
     "hanked-naited.html": "reeglid.html#hanked",
@@ -28,16 +28,18 @@ VANAD = {
     "kuidas-lugeda.html": "numbrid.html#liigid",
     "kuula-ja-vaata.html": "uudised.html#kuula",
     "lahknevused.html": "numbrid.html#lahtised",
-    "mudelid.html": "suudab.html#mudelid",
+    "mudelid.html": "kasutus.html#mudelid",
     "oppijad.html": "kasutus.html#kes",
     "saidikaart.html": "index.html",
     "tehisaru-maarus.html": "reeglid.html#maarus",
     "too-kirjandus.html": "too.html",
     "too-minu-amet.html": "index.html",  # ilma ankruta: jagatud link #amet-2411 jääb alles ja avab ameti kaardi
     "too-toovahendid.html": "laud-arendajad.html",
-    "voimalus-oma-ettevote.html": "laud-ettevotlus.html",
+    "voimalus-oma-ettevote.html": "ettevote.html",
     "voimalus-samas-ametis.html": "suund.html#kuulutused",
-    "voimalus-teine-amet.html": "suund.html#ametid",
+    "voimalus-teine-amet.html": "liikuda.html#ametid",
+    # leht, mis kadus 3. ringis (23.12.2026): sisu jagunes lehtede „Kuidas töö muutub?“ ja „Kas töö kaob?“ vahel
+    "suudab.html": "kasutus.html#mudelid",
     # päris saidi vanad aadressid, mis juba praegu suunavad edasi (sait/ehita.VANAD_AADRESSID)
     "eesti-otsused.html": "reeglid.html#maarus",
     "ettekanded.html": "uudised.html#kuula",
@@ -54,6 +56,20 @@ VANAD = {
     "uritused.html": "uudised.html#kuula",
     "uudised-vaited.html": "uudised.html",
     "varskus.html": "numbrid.html#varskus",
+}
+
+
+# Jaotised, mis 3. ringis (23.12.2026) teisele lehele kolisid. Server ankrut ei näe, seepärast suunab skript (v2.js, KOLIS);
+# test hoiab kaks loendit ühesugused ja kontrollib, et vana ankrut enam ei ole ja uus on olemas.
+KOLIS = {
+    "too.html#tooandjad": "liikuda.html#tooandjad",
+    "too.html#it": "liikuda.html#it",
+    "suund.html#it": "liikuda.html#it",
+    "suund.html#ametid": "liikuda.html#ametid",
+    "suund.html#oskus": "kasutus.html#pohjused",
+    "index.html#suurus": "ettevote.html#suurus",
+    "kasutus.html#usaldus": "kasutus.html#pohjused",
+    "kasutus.html#ennustused": "too.html#ennustused",
 }
 
 

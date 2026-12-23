@@ -21,6 +21,24 @@
   });
 })();
 
+// Jaotised, mis 23.12.2026 teisele lehele kolisid: vana link (suund.html#ametid) viib uude kohta. Sama loend on failis
+// aadressid.py (KOLIS); server ankrut ei näe, seepärast teeb suunamise skript.
+var KOLIS = {
+  'too.html#tooandjad': 'liikuda.html#tooandjad',
+  'too.html#it': 'liikuda.html#it',
+  'suund.html#it': 'liikuda.html#it',
+  'suund.html#ametid': 'liikuda.html#ametid',
+  'suund.html#oskus': 'kasutus.html#pohjused',
+  'index.html#suurus': 'ettevote.html#suurus',
+  'kasutus.html#usaldus': 'kasutus.html#pohjused',
+  'kasutus.html#ennustused': 'too.html#ennustused'
+};
+(function kolis() {
+  if (!location.hash) return;
+  var leht = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index', uus = KOLIS[leht + '.html' + location.hash];
+  if (uus) location.replace(uus);
+})();
+
 // Ameti otsing avalehel (13.12.2026; kuni 23.12.2026 ka lehel „Kas töö kaob?“). Lugeja kirjutab ameti
 // nime ja näeb ILO astet ja töötajate arvu; kaardil on kolm plokki („Mida õppida?“, „Mis praegu toimub?“, „Kuhu liikuda?“),
 // korraga on lahti üks. Valik jääb aadressi (#amet-2411/praegu), nii et tagasi-nupp ja jagatud link töötavad.
