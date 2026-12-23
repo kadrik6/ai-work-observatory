@@ -146,12 +146,13 @@ def test_uudised_on_ainult_uudiste_lehel_uusimad_ees_kokkuvottega(ehitatud):
     # Valikureegel (22.12.2026): loendis on valitud read ja peidetuna arhiivi read; välja jäetud ridu lehel ei ole.
     # Kehtib mõlema andmeseisuga: kui failis välja `tase` ei ole, on kõik read valitud ja arhiivi ridu ei ole.
     koos = sorted(andmekiht.faktiread(A), key=lambda u: (u["kuupaev"], bool(u.get("suur")), u.get("tase") != "arhiiv"), reverse=True)
-    assert len(read) == len(koos) and sum('data-tase="arhiiv"' not in li for li in read) == len(A["uudised"]) > 0
+    assert len(read) == len(koos) and sum('data-tase=' not in li for li in read) == len(A["uudised"]) > 0
     kuup = [re.search(r'datetime="([\d-]+)"', li).group(1) for li in read]
     assert kuup == sorted(kuup, reverse=True)  # uusimad ees
     for li, u in zip(read, koos):
         arh = u.get("tase") == "arhiiv"
-        assert ('data-tase="arhiiv" hidden' in li) == arh
+        taust = L.varske_taust(u, TANA)  # viimase 7 päeva taust on näha (Kadri 24.12.2026)
+        assert ('data-tase="arhiiv" hidden' in li) == (arh and not taust) and ('data-tase="taust">' in li or 'data-tase="taust" ' in li) == taust
         assert ("suur uudis</span>" in li) == (bool(u.get("suur")) and not arh)
         assert ('class="tapp"' in li) == (not arh and (TANA - datetime.date.fromisoformat(u["kuupaev"])).days * 24 < 48)
     assert sum('class="u-k"' in li for li in read) >= 0.9 * len(read)  # kokkuvõte peaaegu igal real

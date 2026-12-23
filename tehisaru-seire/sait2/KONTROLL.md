@@ -65,8 +65,9 @@ Kontrollija kirjutab projekti failide kausta `seire-uks-sait/kontroll/`, mitte a
 
 ## Päevakord
 
-1. Koguja kirjutab uue rea kell 7.23, 12.53 ja 17.53.
-2. Kontrollija avab umbes pool tundi hiljem iga uue rea algallika ja kirjutab märke.
+1. Koguja kirjutab uued read kell 7.23 ja 12.53.
+2. Kontrollija avab kell 8.37 ja 13.47 iga uue rea algallika ja kirjutab märke. Uus rida on ka arhiivi rida: viimase
+   7 päeva taust on uudiste lehel vaikimisi näha märgiga „taust“ (Kadri otsus 24.12.2026).
 3. Kontrollija käivitab andmeuuenduse (`sait/sisu_maini.sh`), mis viib saidile ainult KORRAS read.
 
 ## Värav
@@ -87,8 +88,7 @@ muudab rea teksti või linki, ootab rida uut kontrolli.
 Registri arvud, muud lingiga read ja lehejaotised on koodis, mitte andmetes. Neid värav ei peida: nende viga
 parandatakse PR-iga ja muutunud räsi käib kontrollijast uuesti läbi samal päeval.
 
-Seis 23.12.2026: värav on koodis olemas, aga ei ole veel sees. Enne käib kontrollijast läbi kõik, mis on saidil
-vaikimisi nähtav (ühekordne läbivaatus); muidu oleks sait vahepeal tühi.
+Värav on sees alates 23.12.2026.
 
 ## Avaldatud viga
 

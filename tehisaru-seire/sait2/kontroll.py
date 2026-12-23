@@ -262,13 +262,17 @@ def faktirida(u):
         or u.get("url") == lehed2.OSKA_IKT_URL)
 
 
-def inventuur(A, N, valjund):
-    """Kõik saidi vaikimisi nähtavad väited: valitud uudised ja faktiloendite arhiiviread, registri arvud ning lehtede
+def inventuur(A, N, valjund, tana=None):
+    """Kõik saidi vaikimisi nähtavad väited: valitud uudised, viimase 7 päeva taust ja faktiloendite arhiiviread, registri arvud ning lehtede
     read ja jaotised. A peab olema laetud ilma väravata (andmekiht.lae(varav=False)), muidu jääksid kontrollimata
     read nimekirjast välja."""
+    import datetime
+    import lehed2
     from andmekiht import faktiread
-    uudised = [uudise_vaide(u) for u in A["uudised"]] + [uudise_vaide(u) for u in faktiread(A) if faktirida(u)]
-    lingid = {u["url"] for u in A["uudised"]}
+    tana = tana or datetime.date.today()
+    uudised = [uudise_vaide(u) for u in A["uudised"]] + [
+        uudise_vaide(u) for u in faktiread(A) if faktirida(u) or lehed2.varske_taust(u, tana)]
+    lingid = {u["url"] for u in A["uudised"]} | {u["url"] for u in faktiread(A) if lehed2.varske_taust(u, tana)}
     out = uudised + [numbri_vaide(n) for n in N.values()]
     for f in sorted(Path(valjund).glob("*.html")):
         if f.name not in VAHELE:

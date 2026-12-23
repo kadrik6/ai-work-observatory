@@ -16,6 +16,7 @@ sys.path.insert(0, str(JUUR / "sait2"))
 import andmekiht  # noqa: E402
 import ehita2  # noqa: E402
 import kontroll  # noqa: E402
+import lehed2  # noqa: E402
 
 UUDIS = {"kuupaev": "2026-12-01", "pealkiri": "Näidisamet avaldas arvu", "url": "https://naide.example/uudis",
          "allikas": "Näidisleht", "liik": "uudis", "piirkond": "EE", "arv_tekst": "120 töötajat",
@@ -94,8 +95,10 @@ def test_kehtivad_votab_viimase_marke():
 def test_inventuuris_on_iga_valitud_uudis_ja_iga_registri_arv(tmp_path):
     A = andmekiht.lae()
     v, N = ehita2.ehita(tmp_path / "sait2", tana=datetime.date(2026, 12, 11), A=A)
-    V = kontroll.inventuur(A, N, v)
-    fakt = [u for u in andmekiht.faktiread(A) if kontroll.faktirida(u)]  # arhiivi read, mida loeb nähtav faktiloend
+    tana = datetime.date(2026, 12, 11)
+    V = kontroll.inventuur(A, N, v, tana)
+    # arhiivi read, mida loeb nähtav faktiloend, ja viimase 7 päeva taust
+    fakt = [u for u in andmekiht.faktiread(A) if kontroll.faktirida(u) or lehed2.varske_taust(u, tana)]
     assert sum(1 for x in V if x["liik"] == "uudis") == len(A["uudised"]) + len(fakt)
     assert {x["id"] for x in V if x["liik"] == "nr"} == {f"nr:{i}" for i in N}
     assert all(x["lingid"] for x in V if x["liik"] in ("uudis", "nr", "rida"))
@@ -134,7 +137,8 @@ def test_varav_sees_jatab_alles_ainult_korras_read(tmp_path):
     andmekiht.rakenda_varav(A, tmp_path)
     assert [r["url"] for r in A["uudised"]] == [UUDIS["url"]]
     assert [r["url"] for r in A["uudised_arhiiviga"]] == [UUDIS["url"]], "ka arhiivi rida ootab kontrolli"
-    assert A["kontroll"]["ootel"] == 1
+    assert A["kontroll"]["ootel"] == 1  # valitud uudised; kuupäevade loendis on ka arhiivi rida (lehe lause „N uuemat …“)
+    assert len(A["kontroll"]["ootel_paevad"]) == 2
     # inventuur peab nägema ka kontrollimata ridu
     B = _andmed()
     andmekiht.rakenda_varav(B, tmp_path, sees=False)
