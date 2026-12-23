@@ -64,10 +64,28 @@ Kontrollija kirjutab projekti failide kausta `seire-uks-sait/kontroll/`, mitte a
 
 1. Koguja kirjutab uue rea kell 7.23, 12.53 ja 17.53.
 2. Kontrollija avab umbes pool tundi hiljem iga uue rea algallika ja kirjutab märke.
-3. Andmeuuendus viib saidile ainult KORRAS read.
+3. Kontrollija käivitab andmeuuenduse (`sait/sisu_maini.sh`), mis viib saidile ainult KORRAS read.
 
-Seis 23.12.2026: värav ei ole veel sees. Enne käib kontrollijast läbi kõik, mis on saidil vaikimisi nähtav
-(ühekordne läbivaatus); muidu oleks sait vahepeal tühi.
+## Värav
+
+Värav on saidi andmekihis (`sait/andmekiht.py`, `rakenda_varav`). Kui värav on sees, jäävad saidile ainult need uudiste
+read, mille räsi viimane märge on KORRAS: valitud uudised, arhiivi read ja kõik, mis neist loetakse (koondamisteated,
+riigi otsused, tähtajad, voog, loendurid). Räsi arvutatakse reast sellisel kujul, nagu lugeja seda näeb. Kui koguja
+muudab rea teksti või linki, ootab rida uut kontrolli.
+
+- Andmeuuendus (`sait/vota_kaasa.py`) loeb faili `kontroll.jsonl` ja kirjutab reposse faili `sait/sisu/kontroll.json`:
+  ainult KORRAS räsid ja väli `varav`. Põhjused ja `vead.csv` jäävad projekti kausta.
+- Värav lülitub sisse, kui kaustas `seire-uks-sait/kontroll/` on fail `varav.json` sisuga `{"sees": true}`.
+  Välja lülitab selle sama faili `"sees": false` või faili kustutamine.
+- Kui värav on sees ja ühelgi valitud uudisel ei ole märget KORRAS, kukub ehitus ja avaldatud sait jääb nagu oli.
+- Mis ootab kontrolli: `python3 sait2/kontroll.py valjund/sait2 --ootel KONTROLL.JSONL > ootel.jsonl`.
+- Kui uudise link viib väljaande loole, on real ka algallika link (väli `algallikas`).
+
+Registri arvud, muud lingiga read ja lehejaotised on koodis, mitte andmetes. Neid värav ei peida: nende viga
+parandatakse PR-iga ja muutunud räsi käib kontrollijast uuesti läbi samal päeval.
+
+Seis 23.12.2026: värav on koodis olemas, aga ei ole veel sees. Enne käib kontrollijast läbi kõik, mis on saidil
+vaikimisi nähtav (ühekordne läbivaatus); muidu oleks sait vahepeal tühi.
 
 ## Avaldatud viga
 

@@ -17,6 +17,10 @@ nähtav. Koguja põhjendust (valiku_pohjus) ega koguja enda märget „kontrolli
 Käivitus (pärast saidi ehitamist):
     python3 sait2/ehita2.py --avalik
     python3 sait2/kontroll.py valjund/sait2 > inventuur.jsonl
+    python3 sait2/kontroll.py valjund/sait2 --ootel KONTROLL.JSONL > ootel.jsonl   # ainult veel märkimata väited
+
+Värav ise on andmekihis (sait/andmekiht.rakenda_varav): kui värav on sees, jäävad saidile ainult need uudiste read,
+mille räsi viimane märge on KORRAS.
 """
 import hashlib
 import json
@@ -44,7 +48,7 @@ def rasi(tekst, lingid):
 
 
 def vaide(id_, liik, koht, tekst, lingid, **lisa):
-    tekst, lingid = puhas(tekst), [x for x in lingid if x]
+    tekst, lingid = puhas(tekst), list(dict.fromkeys(x for x in lingid if x))  # tühjad ja korduvad lingid välja
     return {"id": id_, "liik": liik, "koht": koht, "vaide_tekst": tekst, "lingid": lingid,
             "rasi": rasi(tekst, lingid), **lisa}
 
@@ -223,9 +227,21 @@ def _on_esivanem(n, id_hulk):
     return False
 
 
+def faktirida(u):
+    """Arhiivi rida, mida loeb vaikimisi nähtav faktiloend: Eesti koondamisteade (lehe „Kas töö kaob?“ loend ja arv)
+    ja OSKA IKT-aruanne (leht „Mida õppida?“). Need käivad kontrollijast läbi nagu valitud uudised."""
+    import lehed2
+    return u.get("tase") == "arhiiv" and (
+        (u.get("piirkond") == "EE" and u.get("teema") == "koondamine" and bool(u.get("ettevote")))
+        or u.get("url") == lehed2.OSKA_IKT_URL)
+
+
 def inventuur(A, N, valjund):
-    """Kõik saidi vaikimisi nähtavad väited: valitud uudised, registri arvud ning lehtede read ja jaotised."""
-    uudised = [uudise_vaide(u) for u in A["uudised"]]
+    """Kõik saidi vaikimisi nähtavad väited: valitud uudised ja faktiloendite arhiiviread, registri arvud ning lehtede
+    read ja jaotised. A peab olema laetud ilma väravata (andmekiht.lae(varav=False)), muidu jääksid kontrollimata
+    read nimekirjast välja."""
+    from andmekiht import faktiread
+    uudised = [uudise_vaide(u) for u in A["uudised"]] + [uudise_vaide(u) for u in faktiread(A) if faktirida(u)]
     lingid = {u["url"] for u in A["uudised"]}
     out = uudised + [numbri_vaide(n) for n in N.values()]
     for f in sorted(Path(valjund).glob("*.html")):
@@ -251,7 +267,16 @@ if __name__ == "__main__":
     import andmekiht
     import register
 
-    valjund = Path(sys.argv[1]) if len(sys.argv) > 1 else SIIN.parent / "valjund" / "sait2"
-    A = andmekiht.lae()
+    # --ootel KONTROLL.JSONL: ainult väited, mille räsil ei ole veel ühtki märget (kontrollija igapäevane tööjärg)
+    argid = sys.argv[1:]
+    margitud = set()
+    if "--ootel" in argid:
+        i = argid.index("--ootel")
+        fail = Path(argid[i + 1])
+        margitud = {json.loads(r)["rasi"] for r in fail.read_text(encoding="utf-8").splitlines() if r.strip()}
+        del argid[i:i + 2]
+    valjund = Path(argid[0]) if argid else SIIN.parent / "valjund" / "sait2"
+    A = andmekiht.lae(varav=False)
     for v in inventuur(A, register.koosta(A), valjund):
-        print(json.dumps(v, ensure_ascii=False))
+        if v["rasi"] not in margitud:
+            print(json.dumps(v, ensure_ascii=False))
