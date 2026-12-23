@@ -182,6 +182,18 @@ def varske(u, tana):
     return (tana - datetime.date.fromisoformat(u["kuupaev"])).days * 24 < VARSKE_H
 
 
+def koondamise_lingid(j):
+    """Koondamise rea allikas. Kui arv tuli hilisemast teatest (andmekiht.uuenda_koondamiste_arvud), on ka selle teate link:
+    esimene teade ei tõenda lõplikku arvu (kontrollija leid 24.12.2026, Eesti Energia 343)."""
+    esimene = f'<a href="{e(j["url"])}">{e(j.get("allikas") or "allikas")}</a>'
+    uus = j.get("arv_uuendus")
+    if not uus:
+        return esimene
+    url = uus.get("algallikas") or uus["url"]
+    nimi = re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*", r"\1", url))
+    return f'uus arv {kp(uus["kuupaev"])}: <a href="{e(url)}">{e(nimi)}</a>; esimene teade: {esimene}'
+
+
 def uudise_kokkuvote(u):
     """Uudise kokkuvõte meie sõnadega (väljad arv_tekst ja pohjus), mis näitab artikli sisu ka siis, kui artikkel on
     tasuline (Kadri 15.12.2026: „bring this function back“, nagu päris saidil). Koguja lõikab teksti kindla märgi kohalt,
@@ -708,7 +720,7 @@ def too(A, N, tana):
 
     # 3. Koondamised
     kr = [f'<li><b>{e(j["ettevote"])}</b> · {e(j.get("sektor", ""))}<small>{kp(j["kuupaev"])} · '
-          f'{e(JATK.sub("", j.get("arv_tekst") or "") or (arv(j["arv_eestis"]) if j.get("arv_eestis") else ""))} · <a href="{e(j["url"])}">{e(j.get("allikas") or "allikas")}</a></small></li>'
+          f'{e(JATK.sub("", j.get("arv_tekst") or "") or (arv(j["arv_eestis"]) if j.get("arv_eestis") else ""))} · {koondamise_lingid(j)}</small></li>'
           for j in sorted(J_, key=lambda j: j["kuupaev"], reverse=True)]
     rows = "".join(kr[:12]) + (f'<li class="lisa"><details><summary>Näita kõiki ({len(kr)})</summary><ul class="loend">{"".join(kr[12:])}</ul></details></li>' if len(kr) > 12 else "")
     out.append(jaotis("koondamised", "Kes koondab?",

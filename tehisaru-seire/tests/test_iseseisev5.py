@@ -55,7 +55,7 @@ def test_jaotise_suur_arv_ei_korda_pealkirja(lehed):
 
 def test_koondamise_link_on_valjaande_nimi(lehed):
     sek = lehed["too"].split('id="koondamised"')[1].split("</section>")[0]
-    lingid = re.findall(r'<a href="https[^"]*">([^<]*)</a></small>', sek)
+    lingid = re.findall(r'<a href="https[^"]*">([^<]*)</a>', sek)
     assert lingid and all(len(t) < 40 and "http" not in t for t in lingid), lingid
     assert "jätkulugu:" not in sek
 
@@ -63,3 +63,13 @@ def test_koondamise_link_on_valjaande_nimi(lehed):
 def test_kasutus_vastab_ameti_kohta(lehed):
     sek = lehed["kasutus"].split('id="tool"')[1].split("</section>")[0]
     assert "Kontori- ja teenindusametid" in sek and "Oskus- ja lihttööametid" in sek and "isoc_ai_iaiu" in sek
+
+
+def test_uue_arvu_juures_on_uue_teate_link():
+    j = {"url": "https://a.ee/esimene", "allikas": "Firma"}
+    assert lehed2.koondamise_lingid(j) == '<a href="https://a.ee/esimene">Firma</a>'
+    j["arv_uuendus"] = {"kuupaev": "2026-11-23", "url": "https://uudis.ee/1", "allikas": "Uudis", "algallikas": "https://www.a.ee/lopp"}
+    s = lehed2.koondamise_lingid(j)
+    assert s.startswith('uus arv 23.11.2026: <a href="https://www.a.ee/lopp">a.ee</a>') and "https://a.ee/esimene" in s
+    j["arv_uuendus"]["algallikas"] = ""
+    assert "https://uudis.ee/1" in lehed2.koondamise_lingid(j)
