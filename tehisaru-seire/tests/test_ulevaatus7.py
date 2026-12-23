@@ -69,3 +69,15 @@ def test_vaiksem_valdkond_kus_tehisaru_nimetatakse_sageli_on_nimetatud():
     assert kasvavad.vaiksemad_valdkonnad(O, AV, luhike=True) == "Väiksemas valdkonnas „Finants“ nimetas tehisaru 13 kuulutust 52-st."
     O["valdkonniti"] = O["valdkonniti"][:2]
     assert kasvavad.vaiksemad_valdkonnad(O, AV, luhike=True) == "" and "väiksematest" not in kasvavad.vaiksemad_valdkonnad(O, AV)
+
+
+def test_kontrollija_nimekirjas_on_lehel_olev_koondamiste_arv(tmp_path):
+    # Nimekiri arvutati väravata andmetest: kontrollija sai 19, lugeja nägi 16
+    import json
+    import subprocess
+    import andmekiht
+    import register
+    ehita2.ehita(tmp_path)
+    v = subprocess.run([sys.executable, str(JUUR / "sait2" / "kontroll.py"), str(tmp_path)], capture_output=True, text=True, cwd=JUUR, check=True)
+    rida = next(d for d in map(json.loads, v.stdout.splitlines()) if d["id"] == "nr:koondamisteated")
+    assert f': {register.koosta(andmekiht.lae())["koondamisteated"].tekst} |' in rida["vaide_tekst"]
