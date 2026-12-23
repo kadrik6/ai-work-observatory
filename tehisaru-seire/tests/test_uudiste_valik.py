@@ -182,7 +182,7 @@ def test_uudiste_leht_naitab_valitud_ridu_ja_hoiab_arhiivi_peidus(tasemega):
     # selgitus ei väida, et koondamise põhjus on tehisaru (ring 8: ettevõtte enda põhjendus ei ole tõend)
     selgitus = leht[leht.index('<details class="u-valik">'):leht.index("</details>", leht.index('<details class="u-valik">'))]
     assert "milles on juttu tehisarust" in selgitus and "tehisaru pärast" not in selgitus and "tehisaru tõttu" not in selgitus
-    assert "suur uudis on märgitud ja taust on arhiivis." in leht
+    assert "Valikus on Eesti arvud, koondamised ja riigi otsused" in leht  # sõnastus muutus 24.12.2026 (ring 5)
 
 
 def test_teemanupud_ja_valdkonna_arvud_tulevad_valitud_ridadest(tasemega):

@@ -83,6 +83,10 @@ details[open] > summary { color: var(--ink); }
 .es-nr { margin-bottom: 24px; max-width: 40rem; }
 .nr .arv { font: var(--h-b) 34px/1.1 var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
 .nr.f .arv { color: var(--signal); }
+/* Arv on juba pealkirjas: kast jääb vaikseks märkuseks joonise kõrval (24.12.2026) */
+.nr.vaikne { padding: 0; border: 0; background: none; }
+.nr.vaikne .mis { margin-top: 0; }
+.nr.vaikne + .nr, .nr + .nr.vaikne { margin-top: 18px; }
 .nr .mis { margin: 4px 0 0; font-size: 15px; }
 .nr .per { margin: 2px 0 0; font-size: 14px; color: var(--ink-2); }
 .nr .mrk { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }

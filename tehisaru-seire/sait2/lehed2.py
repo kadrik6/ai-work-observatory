@@ -9,6 +9,7 @@ projekti juhise järgi jääb kontrollimata väide välja.
 Suur number on ainult oma kodulehel (register.Nr.kodu). Mujal on lause ja link.
 """
 import datetime
+import html
 import re
 import sys
 from pathlib import Path
@@ -99,15 +100,34 @@ def pea(h1, lause, allikad, kysimus=""):
     return f'<div class="pea">{q}<h1>{h1}</h1><p class="lead">{lause}</p><p class="allikas">Allikas: {all_}.</p></div>'
 
 
-def nr_kast(n, fookus=False):
-    """Number oma kodus: suur väärtus, mida mõõdeti, periood ja võrdlus, liik, allikas, uuenemine."""
+def nr_kast(n, fookus=False, suur=True):
+    """Number oma kodus: suur väärtus, mida mõõdeti, periood ja võrdlus, liik, allikas, uuenemine.
+    suur=False: sama arv on juba lehe pealkirjas, seega on täpne väärtus kastis tavalises kirjas."""
     upd = kp(n.uuendatud) if len(n.uuendatud) > 4 else n.uuendatud
-    return (f'<div class="nr{" f" if fookus else ""}" id="nr-{e(n.id)}" data-nr="{e(n.id)}">'
-            f'<div class="arv">{e(n.tekst)}</div><p class="mis">{e(n.mis)}</p>'
+    return (f'<div class="nr{" f" if fookus else ""}{"" if suur else " vaikne"}" id="nr-{e(n.id)}" data-nr="{e(n.id)}">'
+            + (f'<div class="arv">{e(n.tekst)}</div>' if suur else "") + f'<p class="mis">{"" if suur else f"<b>{e(n.tekst)}</b> · "}{e(n.mis)}</p>'
             f'<p class="per">{e(n.periood)}{" · " + e(n.vordlus) if n.vordlus else ""}'
             f'<span class="liik {e(n.liik)}">{e(LIIGID[n.liik])}</span></p>'
             + (f'<p class="mrk">{e(n.margus)}</p>' if n.margus else "")
             + f'<p class="all"><a href="{e(n.url)}">{e(n.allikas)}</a>{lisaallikas(n)} · uuendatud {e(upd)} · {e(uueneb(n.sagedus))}</p></div>')
+
+
+ARV_KASTIS = re.compile(r'<div class="nr([^"]*)" (id="nr-[^"]*" data-nr="[^"]*">)<div class="arv">([^<]*)</div>')
+
+
+def korduv_arv(vastus, sisu):
+    """Kadri reegel: sama asi ei ole vaates kaks korda. Kui jaotises on joonis või loend ja kasti arv on juba pealkirjas,
+    kaob suur arv kastist (jäävad mõõdiku nimi, periood, võrdlus, allikas). Kui kast on jaotise ainus tõend, jääb arv alles."""
+    if not re.search(r'<figure|<svg|class="loend"', sisu):
+        return sisu
+    pealkiri = html.unescape(re.sub(r"<[^>]+>", "", vastus))
+
+    def vahi(m):
+        arv_ = html.unescape(m[3])
+        if not re.search(rf"(?<![\d.,\u202f\xa0]){re.escape(arv_)}(?![\d,.]\d|\d)", pealkiri):
+            return m[0]
+        return f'<div class="nr{m[1]} vaikne" {m[2]}'
+    return ARV_KASTIS.sub(vahi, sisu)
 
 
 def lisaallikas(n):
@@ -129,6 +149,7 @@ def jaotis(id_, kysimus, vastus, sisu, ei_naita="", lisa="", lisa_pealkiri="Üks
     """Alamküsimus ja vastus, siis tõend. vastus on h2 (lause), kysimus väike rida selle kohal."""
     ei = f'<p class="ei"><b>Mida see ei näita.</b> {ei_naita}</p>' if ei_naita else ""
     det = f"<details><summary>{e(lisa_pealkiri)}</summary>{lisa}</details>" if lisa else ""
+    sisu = korduv_arv(vastus, sisu)
     return (f'<section class="jaotis" id="{e(id_)}" aria-labelledby="h-{e(id_)}">'
             f'<h2 id="h-{e(id_)}"><span class="q">{e(kysimus)}</span>{vastus}</h2>{sisu}{ei}{det}</section>')
 
@@ -142,6 +163,7 @@ def figuur(pealkiri, alam, joonis, allikad):
 # Õppimise ja oskuste uudised lähevad küsimuse „Mida õppida?“ alla (teemaväljas sellist teemat pole).
 TOO = re.compile(r"koonda|layoff|lay off|job cuts|cuts? \d+ ?%? ?(of )?jobs|hõive|töötu|unemploy", re.I)
 OPPE = re.compile(r"oskus|koolitu|ümberõpp|õppi|õpe\b|haridus|ülikool|skill|training|upskill|reskill|course|educat|learn|curricul", re.I)
+JATK = re.compile(r"^\s*jätkulugu:\s*", re.I)  # koguja märge rea alguses, mitte lugeja tekst
 VARSKE_H = 48  # „värske“ märk: uudis on viimase 48 tunni seest (ehituse päeva järgi)
 
 
@@ -160,14 +182,36 @@ def varske(u, tana):
     return (tana - datetime.date.fromisoformat(u["kuupaev"])).days * 24 < VARSKE_H
 
 
+def tootuse_lause(reg, une):
+    """Eurostati töötuse määr ilmub Statistikaameti registriarvust hiljem: kui kuu on teine, on see lauses kirjas
+    (avaldatud viga 24.12.2026: oktoobri 8,2% seisis novembri arvu järel ilma kuuta)."""
+    if une.periood == reg.periood:
+        return f"Töötuse määr oli {une.tekst}."
+    kuu = kuus(une.periood)
+    if une.periood.split()[-1] == reg.periood.split()[-1]:
+        kuu = kuu.split()[-1]
+    return f"Töötuse määr oli {kuu} {une.tekst}."
+
+
+def koondamise_lingid(j):
+    """Koondamise rea allikas. Kui arv tuli hilisemast teatest (andmekiht.uuenda_koondamiste_arvud), on ka selle teate link:
+    esimene teade ei tõenda lõplikku arvu (kontrollija leid 24.12.2026, Eesti Energia 343)."""
+    esimene = f'<a href="{e(j["url"])}">{e(j.get("allikas") or "allikas")}</a>'
+    uus = j.get("arv_uuendus")
+    if not uus:
+        return esimene
+    url = uus.get("algallikas") or uus["url"]
+    nimi = re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*", r"\1", url))
+    return f'uus arv {kp(uus["kuupaev"])}: <a href="{e(url)}">{e(nimi)}</a>; esimene teade: {esimene}'
+
+
 def uudise_kokkuvote(u):
     """Uudise kokkuvõte meie sõnadega (väljad arv_tekst ja pohjus), mis näitab artikli sisu ka siis, kui artikkel on
     tasuline (Kadri 15.12.2026: „bring this function back“, nagu päris saidil). Koguja lõikab teksti kindla märgi kohalt,
     nii et näitame viimase terve lauseni. Ettevõtte nimetatud tehisaru põhjus jääb välja (ring 8, 2.12.2026)."""
     from lehed_uudised import POHJUS, terve_lause
-    jatk = re.compile(r"^\s*jätkulugu:\s*", re.I)
-    arv_t = "; ".join(o.strip(" .") for o in jatk.sub("", u.get("arv_tekst") or "").split(";") if o.strip(" .") and not POHJUS.search(o))
-    laused = re.split(r"(?<=[.!?])\s+", jatk.sub("", u.get("pohjus") or "").strip())
+    arv_t = "; ".join(o.strip(" .") for o in JATK.sub("", u.get("arv_tekst") or "").split(";") if o.strip(" .") and not POHJUS.search(o))
+    laused = re.split(r"(?<=[.!?])\s+", JATK.sub("", u.get("pohjus") or "").strip())
     pohjus = terve_lause(" ".join(x for x in laused if x and not POHJUS.search(x)))
     arv = f"<b>{e(arv_t[:1].upper() + arv_t[1:])}.</b> " if arv_t else ""
     if not (arv or pohjus):
@@ -667,7 +711,7 @@ def too(A, N, tana):
               + ("Vahe jääb valimivea piiri sisse." if vahe < PIIR_HOIVE_PR else "Vahe on suurem kui valimivea piir."))
     out.append(jaotis("hoive", "Kas avatud ametites on tööd vähem?", vastus,
                       f'<div class="kaks">{figuur(f"Hõivatute arvu muutus {a0}–{a1}, %", "Eesti, 15–74-aastased hõivatud; ametirühmad, mille arvu Eurostat avaldab mõlemal aastal. ChatGPT tuli 2022. aasta lõpus.", J.muutus(rida, -6, 6, "Hõive muutus avatud ja teistes ametites", fookus=0), [("Eurostat, lfsa_egai2d", h.url, ""), ("ILO 2025", "https://webapps.ilo.org/static/english/intserv/working-papers/wp140/index.html", "")])}'
-                      f'<div>{nr_kast(h, True)}</div></div>',
+                      f'<div>{nr_kast(h, True, suur=False)}</div></div>',
                       ei_naita="Põhjust. Eesti majandus oli 2023–2024 langusel ja see mõjutas harusid eri moodi. Avatus ütleb, mida tehisaru suudab teha, mitte seda, kas töö kaob.",
                       lisa=f'<p>Kõige avatumates ametites (aste 3–4) töötas {a1}. aastal {pr(L["korge"], 0)}% hõivatutest (Eurostat, ametirühmade kaupa). '
                            f'Avalehel on sama näitaja {pr(A["kokkupuude"]["osa"]["3"] + A["kokkupuude"]["osa"]["4"], 0)}%: see on arvutatud '
@@ -679,7 +723,7 @@ def too(A, N, tana):
     # 2. Töötus ja vabad kohad
     rr = reg.lisa["rida"]
     out.append(jaotis("tootus", "Kas töötuid on rohkem?",
-                      f'{kuus(reg.periood)} oli registreeritud töötuid <b>{reg.tekst}</b>, aasta varem {arv(next(n for k, n in rr if k == rr[-13][0]))}. Töötuse määr oli {une.tekst}.',
+                      f'{kuus(reg.periood)} oli registreeritud töötuid <b>{reg.tekst}</b>, aasta varem {arv(next(n for k, n in rr if k == rr[-13][0]))}. {tootuse_lause(reg, une)}',
                       f'<div class="kaks">{figuur("Registreeritud töötud kuu lõpus", f"{kp(rr[0][0])} – {kp(rr[-1][0])}", J.joon(rr, f"Registreeritud töötuid {reg.tekst}, aasta varem {arv(next(n for k, n in rr if k == rr[-13][0]))}", x_silt=kp, y_silt=arv), [(reg.allikas, reg.url, "")])}'
                       f'<div>{nr_kast(reg, True)}{nr_kast(une)}'
                       f'<p class="viide">Kus on praegu vabu kohti: <a href="liikuda.html#vabad">„{kys("liikuda")[2]}“</a>.</p></div></div>',
@@ -687,7 +731,7 @@ def too(A, N, tana):
 
     # 3. Koondamised
     kr = [f'<li><b>{e(j["ettevote"])}</b> · {e(j.get("sektor", ""))}<small>{kp(j["kuupaev"])} · '
-          f'{e(j.get("arv_tekst") or (arv(j["arv_eestis"]) if j.get("arv_eestis") else ""))} · <a href="{e(j["url"])}">{e(j.get("kes_utles", "allikas"))}</a></small></li>'
+          f'{e(JATK.sub("", j.get("arv_tekst") or "") or (arv(j["arv_eestis"]) if j.get("arv_eestis") else ""))} · {koondamise_lingid(j)}</small></li>'
           for j in sorted(J_, key=lambda j: j["kuupaev"], reverse=True)]
     rows = "".join(kr[:12]) + (f'<li class="lisa"><details><summary>Näita kõiki ({len(kr)})</summary><ul class="loend">{"".join(kr[12:])}</ul></details></li>' if len(kr) > 12 else "")
     out.append(jaotis("koondamised", "Kes koondab?",
@@ -753,10 +797,21 @@ def kasutus(A, N, tana):
     out = [pea(h1, lause, [(t.allikas, t.url, f"uuendatud {kp(t.uuendatud)}"), (f"IKT-spetsialistid: {ikt.allikas}", ikt.url, ""),
                            (f"ettevõtted: {ett.allikas}", ett.url, "")], kys("kasutus")[3])]
 
-    out.append(jaotis("tool", "Kui paljud kasutavad tehisaru tööl?",
-                      f'Aastaga kasvas tööl kasutajate osa <b>{pr(rida[y1 - 1], 0)}%-lt {pr(rida[y1], 0)}%-le</b>.',
-                      f'<div class="kaks">{figuur("Kasutas tööl tehisaru, % hõivatutest", "Eesti, 16–74-aastased hõivatud, II kvartal", J.ribad([(str(y), v, "") for y, v in sorted(rida.items())], 100, f"{y1 - 1}: {pr(rida[y1 - 1])}%, {y1}: {pr(rida[y1])}%", k=1, fookus=len(rida) - 1), [(t.allikas, t.url, "")])}'
-                      f'<div>{nr_kast(t, True)}</div></div>',
+    # Enne 24.12.2026 kordas see jaotis lehe pealkirja (33% → 49%). Lugeja küsib oma ameti kohta: Eurostat avaldab sama
+    # küsitluse vastused ametirühma järgi. Rühmade nimed on samad mis Töölaual (kes_mida_teeb.INIMESED).
+    am = ikt.lisa["ametid"]
+    kontor, kasi, koik_h = (am[r] for r in ("ISCO0_5", "ISCO6_9", "SAL_SELF_FAM"))
+    tulbad = J.ribad([("Kontori- ja teenindusametid", kontor, "juhid, spetsialistid, ametnikud, teenindajad"),
+                      ("Oskus- ja lihttööametid", kasi, "oskustöölised, masinaoperaatorid, lihttöölised, põllumajandus"),
+                      ("Kõik hõivatud", koik_h, "võrdluseks")], 100,
+                     f"Kontori- ja teenindusametid {pr(kontor, 0)}%, oskus- ja lihttööametid {pr(kasi, 0)}%, kõik hõivatud {pr(koik_h, 0)}%",
+                     k=0, fookus=0)
+    joonis = figuur("Kasutas tööl tehisaru, % ametirühma hõivatutest", f"Eesti, {ikt.periood}, 16–74-aastased", tulbad,
+                    [(ikt.allikas, ikt.url, f"uuendatud {kp(ikt.uuendatud)}")])
+    out.append(jaotis("tool", "Kui palju minu ametis tehisaru kasutatakse?",
+                      f'Kontori- ja teenindusametites kasutab tehisaru tööl <b>{pr(kontor, 0)}%</b>, oskus- ja lihttööametites {pr(kasi, 0)}%.',
+                      f'<div class="kaks">{joonis}'
+                      f'<div>{nr_kast(t, suur=False)}</div></div>',
                       ei_naita="Seda, kui palju ja milleks inimene tehisaru kasutab. Üks kord kolme kuu jooksul läheb arvesse samamoodi nagu igapäevane kasutus."))
 
     v = k.lisa["vanus"]
@@ -1087,7 +1142,7 @@ def ametiryhmad_jaotis(am):
     return jaotis("ametid", "Millistes ametites on tööd juurde tulnud?",
                   f'Kõige rohkem inimesi lisandus rühma „{e(enim["nimi"])}“: <b>{tuhat(enim["v0"])}-lt {tuhat(enim["v1"])}-le</b>.',
                   f'<div class="kaks">{figuur(f"Hõive muutus {am.periood}, %", "Ametirühmad, kus muutus oli vähemalt 2000 inimest ja 10%; „avatud“ = üle poole töötajatest on ILO astmega 1–4 ametites", J.muutus(read, -40, 45, "Selgelt kasvanud ja kahanenud ametirühmad", k=0, fookus=rr.index(enim)), [(am.allikas, am.url, "")])}'
-                  f'<div>{nr_kast(am, True)}</div></div>',
+                  f'<div>{nr_kast(am, True, suur=False)}</div></div>',
                   ei_naita="Seda, kas muutus jätkub või kas nendesse ametitesse on lihtne liikuda."
                   + (f' Märkega „ühe aastaga“ {"rühmas" if len(yhe) == 1 else "rühmades"} ({", ".join(r["nimi"].lower() for r in yhe)}) tuli üle {pr(kasvavad.HYPE_OSA * 100, 0)}% '
                      f'muutusest aastaga {am.lisa["R"]["uusim"] - 1}–{am.lisa["R"]["uusim"]}; see võib olla valimi kõikumine.' if yhe else ""))
@@ -1630,6 +1685,19 @@ def kontrolli_selgitus(K):
             + (f' Kontrolli ootab praegu {ootel} valitud uudis{"" if ootel == 1 else "t"}.' if ootel else "") + '</p>')
 
 
+def otsingu_lause(uusim, otsitud, K):
+    """Millal seire viimati uudiseid otsis ja miks uuemat ei ole (Kadri 24.12.2026: „uudised on vanad ja ma ei tea, miks
+    ei uuene“). uusim ja otsitud on ISO kuupäevad; K["ootel_paevad"] on kontrolli ootavate valitud uudiste kuupäevad."""
+    otsitud = otsitud[:10]
+    uuemad = sum(1 for d in (K or {}).get("ootel_paevad", []) if d > uusim)
+    if uuemad:
+        return (f'Seire otsis uudiseid viimati {kp(otsitud)}; {uuemad} uuem uudis ootab algallika kontrolli.' if uuemad == 1
+                else f'Seire otsis uudiseid viimati {kp(otsitud)}; {uuemad} uuemat uudist ootavad algallika kontrolli.')
+    if otsitud > uusim:
+        return f'Seire otsis uudiseid viimati {kp(otsitud)} ja valikusse sobivat uuemat uudist ei leidnud.'
+    return f'Seire otsis uudiseid viimati {kp(otsitud)}.'
+
+
 def uudised_leht(A, N, tana):
     """Kadri 15.12.2026: kõik uudised on ühes kohas, uusimad ees, suur uudis märgitud; iga rea all on kokkuvõte, mis
     on kahel real ja avaneb klõpsuga („…“). Küsimuse järgi saab valida (filter), aga loend ei ole küsimuste kaupa tükkideks.
@@ -1637,7 +1705,8 @@ def uudised_leht(A, N, tana):
     peidus ja tulevad nähtavale valikuga „Koos arhiiviga“. Pealkirja kuupäev, teemanupud ja valdkonna arvud tulevad
     valitud ridadest. Kui andmetes arhiivi ridu ei ole, jääb leht ilma valiku ja selgituseta."""
     # Uusimad ees; sama päeva sees suur uudis enne ja valitud uudis enne arhiivi rida, muidu faili järjekord
-    jrk = lambda u: (u["kuupaev"], bool(u.get("suur")), u.get("tase") != "arhiiv")  # noqa: E731
+    # ja Eesti uudis enne välismaa oma (Kadri 30.11.2026: Eesti ees)
+    jrk = lambda u: (u["kuupaev"], bool(u.get("suur")), u.get("tase") != "arhiiv", u.get("piirkond") == "EE")  # noqa: E731
     V = sorted(A["uudised"], key=jrk, reverse=True)
     U = sorted(faktiread(A), key=jrk, reverse=True)
     K = A.get("kontroll") or {}
@@ -1647,15 +1716,9 @@ def uudised_leht(A, N, tana):
     uusim, uusim_arh = kp((V or U)[0]["kuupaev"]), kp(U[0]["kuupaev"])
     vahetus = f' id="u-uusim" data-valik="{uusim}" data-arh="{uusim_arh}"' if arhiiv and uusim_arh != uusim else ""
     h1 = f'Tehisaru ja töö uudised Eestist ja maailmast, uusim <b{vahetus}>{uusim}</b>'
-    if arhiiv:
-        lause = ('Loendis on valitud uudised: eelkõige Eesti arvud, koondamised ja riigi otsused ning mõõdetud tõendid '
-                 'tehisaru mõjust tööle. Uusimad on üleval, suur uudis on märgitud ja taust on arhiivis.')
-    elif K.get("varav"):
-        lause = ('Loendis on valitud uudised, mille algallika on kontrollija avanud: eelkõige Eesti arvud, koondamised ja '
-                 'riigi otsused ning mõõdetud tõendid tehisaru mõjust tööle. Uusimad on üleval ja suur uudis on märgitud.')
-    else:
-        lause = ('Uusimad on üleval ja suur uudis on märgitud. Iga uudise all on kokkuvõte seire sõnadega, ka tasulise artikli kohta, '
-                 'ja klõps avab kokkuvõtte täies pikkuses.')
+    lause = (otsingu_lause((V or U)[0]["kuupaev"], A["uudiste_olek"]["viimane_kontroll"], K)
+             + (' Valikus on Eesti arvud, koondamised ja riigi otsused ning mõõdetud tõendid tehisaru mõjust tööle.'
+                if arhiiv or K.get("varav") else ' Uudise all on kokkuvõte ja klõps avab kokkuvõtte täies pikkuses.'))
     # „kontrollitud“ tähendas siin koguja viimast käiku; kui värav on sees, on see sõna kontrollija oma
     kogutud = f"{'kogutud' if K.get('varav') else 'kontrollitud'} {kp(A['uudiste_olek']['viimane_kontroll'][:10])}"
     out = [pea(h1, lause, [("Seire uudiste loendus", REPO + "tehisaru-seire/sait/sisu/uudised.jsonl", kogutud)])]

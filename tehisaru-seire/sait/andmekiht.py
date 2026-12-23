@@ -143,7 +143,8 @@ def rakenda_varav(A, sisu, sees=True):
     def korras(r):
         return kontroll.uudise_vaide(r)["rasi"] in K["korras"]
 
-    K["ootel"] = sum(1 for r in A["uudised"] if not korras(r))
+    K["ootel_paevad"] = [r["kuupaev"] for r in A["uudised"] if not korras(r)]
+    K["ootel"] = len(K["ootel_paevad"])
     if K["ootel"] == len(A["uudised"]):
         # Kaitse: tühi või vale kontroll.json ei tohi saiti tühjaks teha. Ehitus kukub ja avaldatud sait jääb nagu oli.
         raise AndmeViga("kontroll.json: värav on sees, aga ühelgi valitud uudisel ei ole märget KORRAS; "
@@ -226,6 +227,8 @@ def uuenda_koondamiste_arvud(A):
         j["arv_varem"] = {"arv_eestis": j.get("arv_eestis"), "arv_vahemalt": bool(j.get("arv_vahemalt")),
                           "arv_ulem": j.get("arv_ulem"), "arv_tekst": j.get("arv_tekst", "")}
         j["arv_uuendus"] = {"kuupaev": uus["kuupaev"], "url": uus["url"], "allikas": uus["allikas"], "pealkiri": uus["pealkiri"]}
+        if (uus.get("algallikas") or "").strip():
+            j["arv_uuendus"]["algallikas"] = uus["algallikas"].strip()
         j["arv_eestis"], j["arv_tekst"] = uus["arv_eestis"], tekst
         j.pop("arv_vahemalt", None)
         j.pop("arv_ulem", None)
