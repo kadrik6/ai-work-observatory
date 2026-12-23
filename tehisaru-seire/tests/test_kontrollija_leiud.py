@@ -155,3 +155,17 @@ def test_mudelipakkujate_arvudel_on_oma_allikaleht(sait):
     for leht, ank in (("laud-arendajad.html", "maailm-tooriistad"), ("laud-tooriistad.html", "l-ryhmad")):
         for rada in ("technology/data", "methodology"):
             assert f"survey.stackoverflow.co/2026/{rada}" in _jaotis(lehed, leht, ank)
+
+
+# ---------------------------------------------------------------- 3. ringi leiud (PR 181, 23.12.2026)
+
+def test_saidist_nimetab_ka_teise_allika_asutuse(sait):
+    t = re.sub(r"<[^>]+>", "", _jaotis(sait[2], "saidist.html", "andmed"))
+    loend = re.search(r"Allikad: ([^.]*(?:\.ee[^.]*)?)\.", t).group(1)
+    assert "ILO" in loend.split(", ") and "juhtumid" not in loend
+
+
+def test_mida_oppida_ei_vaida_et_baasoskustest_piisab(sait):
+    """OECD ei ütle, et teistele „piisab“; raport ütleb, et enamik vajab digioskusi ja oskust andmeid kasutada."""
+    pea = sait[2]["suund.html"].split('<section class="jaotis"')[0]
+    assert "piisab" not in pea and "Enamik vajab sama raporti järgi digioskusi" in pea

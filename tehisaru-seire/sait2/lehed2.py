@@ -997,7 +997,7 @@ def suund(A, N, tana):
     K = oskuste_kaart()
     # Pealkiri vastab küsimusele „Mida õppida?“ (3. ring, 23.12.2026); enne ütles see, kui paljud kuulutused tehisaru nimetavad.
     h1 = 'Edasijõudnud tehisaruoskusi vajab OECD hinnangul <b>alla 1% töötajatest</b>'
-    lause = 'Teistele piisab baasoskustest ja oma rolli oskustest. Allpool on vajalikud oskused kolmes kihis ja koht, kust alustada.'
+    lause = 'Enamik vajab sama raporti järgi digioskusi ning oskust andmeid kasutada ja tõlgendada. Allpool on tehisaruoskused kolmes kihis ja koht, kust alustada.'
     out = [pea(h1, lause, [(K["allikad"]["oecd"][0], K["allikad"]["oecd"][1], "")], kys("suund")[3])]
     out.append(jaotis("kaart", "Milliseid oskusi on vaja?",
                       f'Kes tehisaru tööl kasutab, vajab {ARV_OM[len(K["kihid"][0]["oskused"])]} põhioskust; esimene neist on <b>{e(K["kihid"][0]["oskused"][0]["nimi"].lower())}</b>.',
@@ -1835,5 +1835,7 @@ def saidist_leht(A, N, tana):
             "tehnilised lauad: tööriistad, oskused, mudelid, ettevõtlus, riigihanked, avalik sektor",
             "iga suure numbri allikas, liik, kuupäev ja värskus"))],
         liigid=", ".join(f"{LIIGID[k].lower()} {v}" for k, v in sorted(liigid.items(), key=lambda x: -x[1])),
-        asutused=sorted({re.split(r",| \(", n.allikas)[0].strip() for n in N.values()}))
+        asutused=sorted({re.split(r",| \(", nimi)[0].strip() for n in N.values()
+                         for nimi in [n.allikas] + ([n.lisaallikas[0].split(" töödokument")[0]]
+                                                    if n.lisaallikas and not n.lisaallikas[1].startswith(REPO) else [])}))
     return sisu, h1
