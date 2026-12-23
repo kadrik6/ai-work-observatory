@@ -16,6 +16,7 @@ sys.path.insert(0, str(JUUR / "sait2"))
 import andmekiht  # noqa: E402
 import ehita2  # noqa: E402
 import kontroll  # noqa: E402
+import lehed2  # noqa: E402
 import register  # noqa: E402
 
 TANA = datetime.date(2026, 12, 23)
@@ -97,3 +98,60 @@ def test_kuni_yhe_tootajaga_ettevotete_lause_utleb_reegli(sait):
     _, _, lehed = sait
     assert "kuni ühe töötajaga ettevõttel müügitulu ei olnud" in lehed["index.html"]
     assert "töötajate arvu ei ole, on arvestusest väljas" in lehed["index.html"]
+
+
+# ---------------------------------------------------------------- lõpptabeli leiud (23.12.2026 õhtu)
+
+def _jaotis(lehed, leht, ank):
+    return re.search(rf'<section[^>]*id="{ank}".*?</section>', lehed[leht], re.S).group(0)
+
+
+def test_arendaja_juhtlause_arvud_lingivad_oma_uuringule(sait):
+    A, _, lehed = sait
+    s = _jaotis(lehed, "suund.html", "arendajale")
+    lause = s.split('<div class="kaks">')[0]
+    for arv, url in (("26% rohkem", "10.1287/mnsc.2025.00535"), ("19% aeglasemalt", "2507.09089")):
+        assert re.search(rf'<a href="[^"]*{re.escape(url)}">(<b>)?{arv}', lause), f"{arv} ei lingi oma uuringule"
+    with pytest.raises(andmekiht.AndmeViga):
+        lehed2._uuring_arvuga([{"tulemus": "muu tulemus"}], "26% rohkem")
+
+
+def test_oecd_vastuolus_hindamismeetodeid_ei_naidata(sait):
+    _, _, lehed = sait
+    h = lehed["laud-avalik.html"]
+    assert "Protsess" in _jaotis(lehed, "laud-avalik.html", "teekond")
+    assert "uhuslikustatud katse" not in h and "vaasikatse" not in h, "raporti tekst ja joonis on vastuolus (9% või 5%)"
+
+
+def test_strateegia_vastus_ei_vaida_kes_on_uusim(sait):
+    A, _, lehed = sait
+    s = _jaotis(lehed, "reeglid.html", "strateegiad")
+    assert "Uusima strateegia avaldas" not in s
+    ee = {"aasta": "2030"}
+    S = [{"riik": "Näidismaa", "url": "https://naide.ee/s", "sihid": [
+        {"liik": "kasutus", "eesti": "tehisaru kasutavad ettevõtted (2025: 20%)", "vaartus": "60%", "aasta": 2030, "lk": 4}]}]
+    assert "Näidismaa tahab, et <b>60% ettevõtetest</b>" in lehed2.strateegia_vastus(S, ee)
+    assert "60%" not in lehed2.strateegia_vastus(S, {"aasta": "2035"})
+
+
+def test_avatud_ametite_arvu_juures_on_arvutuskaik(sait):
+    """Arv arvutatakse siin allikafailidest uuesti kirjas oleva reegliga; saidi arv peab sama tulema."""
+    _, N, _ = sait
+    h = N["hoive-avatud"]
+    assert "ligikaudne" in h.margus and "ILO loendis" in h.margus
+    sisu = JUUR / "sait" / "sisu"
+    ryhm = {}
+    for r in andmekiht.loe_csv(sisu / "ilo-kokkupuude-2025.csv"):
+        ryhm.setdefault(r["isco4"][:2], []).append(r["aste"] in ("1", "2", "3", "4"))
+    y = str(h.lisa["a1"])
+    summa = sum(float(r[y]) * sum(ryhm[r["isco"][2:]]) / len(ryhm[r["isco"][2:]])
+                for r in andmekiht.loe_csv(sisu / "eurostat-hoive-ametid-2021-2025.csv")
+                if r["geo"] == "EE" and r["sugu"] == "T" and r[y] and r["isco"][2:] in ryhm)
+    assert abs(summa - h.vaartus) < 0.05
+
+
+def test_mudelipakkujate_arvudel_on_oma_allikaleht(sait):
+    _, _, lehed = sait
+    for leht, ank in (("laud-arendajad.html", "maailm-tooriistad"), ("laud-tooriistad.html", "l-ryhmad")):
+        for rada in ("technology/data", "methodology"):
+            assert f"survey.stackoverflow.co/2026/{rada}" in _jaotis(lehed, leht, ank)

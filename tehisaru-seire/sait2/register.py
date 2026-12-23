@@ -223,6 +223,8 @@ def koosta(A, tana=None):
             "statistika", "Eurostat, lfsa_egai2d, ja ILO avatuse hinnang", EUROSTAT.format("lfsa_egai2d"),
             "2026-10-30", "kord aastas", aeg[a1]["avatud"],
             "Avatus on ILO hinnang ametile, mitte mõõdetud muutus. Tööjõu-uuringus jääb mõne protsendi suurune muutus valimivea piiresse. "
+            "Arv on ligikaudne: Eurostat avaldab hõive ametirühmade (ISCO kahekohaline kood) kaupa ja rühma hõive on jagatud astmete vahel "
+            "selle järgi, mitu rühma ametit on ILO loendis igas astmes. "
             f"Võrdluses on ametirühmad, mille arvu Eurostat avaldab mõlemal aastal. Kõigi hõivatute arvu järgi "
             f"({a1}: {tuhat(kogu[a1])}) on teiste ametite muutus {mtekst(mu_kogu, 1)}.",
             dict(a0=a0, a1=a1, av=av, mu=mu, mu_kogu=mu_kogu, osa=aeg[a1]["avatud"] / aeg[a1]["kokku"] * 100,

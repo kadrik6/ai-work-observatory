@@ -712,8 +712,9 @@ def test_uudise_koondamine_lisandub_kandidaadina(A):
 
 
 def test_palkamise_pealkiri_tuleb_andmetest(A, sait):
-    F = A["koondajad"]["firmad"]
-    k = [f for f in F.values() if f["otsib"].get("kontrollitud")]
+    # Leht loeb ainult firmasid, kelle koondamisteade on lehel (värav võib osa teateid ootele jätta, 23.12.2026)
+    lehel = {j["ettevote"] for j in A["koondamised"]["juhtumid"]}
+    k = [f for nimi, f in A["koondajad"]["firmad"].items() if nimi in lehel and f["otsib"].get("kontrollitud")]
     # 28.11.2026 (A4, K4): loetakse ainult kehtivaid kuulutusi ja arvud on numbritena
     kuulutusi = sum(1 for f in k for a in f["otsib"]["ametid"] if lehed_uudised._kuulutus_kehtib(a))
     h2 = sait["too.html"].split('id="h-palkamine">')[1].split("</h2>")[0]
@@ -2439,7 +2440,7 @@ def test_avalik_sektor_on_tahvel_teekond_ja_asutused(A, sait):
     for svg in tk.split('class="tt-svg tt-sc-')[1:]:
         svg = svg.split("</svg>")[0]
         assert svg.count('<rect class="tv-v"') == 2 and svg.count('<rect class="tt-jr m"') == 3
-    assert "Prototüübist hindamiseni jõuab 22 protsendipunkti vähem projekte" in tekst(tk) and "Juhuslikustatud katse" in tk
+    assert "Prototüübist hindamiseni jõuab 22 protsendipunkti vähem projekte" in tekst(tk) and "Kulud ja tulud" in tk
     # asutused: üks ruut = üks vastanud asutus; korrata asutused on kasutajate hulgas
     asu = _jaotis(h, "asutused")
     R = {r["ruhm"]: int(r["vaartus"]) for r in A["leiud_arvud"] if r["leid"] == "rk-ai-kord"}
@@ -2703,7 +2704,6 @@ def test_tahvli_sonade_piirid():
     with pytest.raises(andmekiht.AndmeViga):
         tt_.sona_koht(28, 27)
     assert [tt_.sona_muutus(v, 1, "kasvab", "kahaneb", "sama") for v in (6.5, 0.9, -0.1, -1.0)] == ["kasvab", "sama", "sama", "kahaneb"]
-    assert [avalik_tahvel.sona_katse(p) for p in (6, "6", 20)] == ["Umbes iga 15. hindamine on katse"] * 2 + ["Umbes iga viies hindamistest on katse"]
     assert [avalik_tahvel.sona_kord(41, kr) for kr in (0, 8, 33)] == ["kõigil oli", "enamikul oli", "enamikul veel mitte"]
     with pytest.raises(andmekiht.AndmeViga):
         avalik_tahvel.sona_kord(41, 42)

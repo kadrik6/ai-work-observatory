@@ -835,6 +835,14 @@ def kihid_html(K):
     return f'<div class="kihid">{"".join(veerud)}</div>'
 
 
+def _uuring_arvuga(uuringud, tekst):
+    """Uuring, mille tulemus sisaldab juhtlause arvu. Kui seda ei ole täpselt üks, ei tohi arv lausesse jääda."""
+    sobib = [u for u in uuringud if tekst in u["tulemus"]]
+    if len(sobib) != 1:
+        raise AndmeViga(f"Arendaja jaotise juhtlause: arvu „{tekst}“ toetab {len(sobib)} uuringut, peab olema üks")
+    return sobib[0]
+
+
 def arendajale(A, O, K):
     """Tehniline pool: IT-kuulutuste oskused ja tehisarusüsteemide märksõnad ning arendajate uuringud."""
     it = next((v for v in O.get("valdkonniti", []) if v["nimi"] == "Infotehnoloogia"), None)
@@ -855,9 +863,12 @@ def arendajale(A, O, K):
     uu = "".join(f'<li><b><a href="{e(u["url"])}">{e(u["kes"])}</a></b>: {e(u["tulemus"])}<small>{e(u["valim"])}</small></li>'
                  for u in K["uuringud_arendajad"])
     parem = f'<p>Mida katsed näitavad:</p><ul class="loend">{uu}</ul>'
+    # Juhtlause kaks protsenti lingivad oma uuringule (kontrollija leid 23.12.2026: lausel oli ainult CV.ee link)
+    rohkem, aeglasem = (_uuring_arvuga(K["uuringud_arendajad"], t) for t in ("26% rohkem", "19% aeglasem"))
     return jaotis("arendajale", "Mis muutub arendaja oskustes?",
-                  'Katsed annavad eri tulemuse: ühes valmis tehisaruga <b>26% rohkem ülesandeid</b>, teises töötasid kogenud '
-                  'arendajad 19% aeglasemalt. SQL ja Python on kuulutustes endiselt sagedased.',
+                  f'Katsed annavad eri tulemuse: ühes valmis tehisaruga <a href="{e(rohkem["url"])}"><b>26% rohkem ülesandeid</b></a>, '
+                  f'teises töötasid kogenud arendajad <a href="{e(aeglasem["url"])}">19% aeglasemalt</a>. '
+                  'SQL ja Python on kuulutustes endiselt sagedased.',
                   f'<div class="kaks"><div>{vasak}</div><div>{parem}</div></div>'
                   f'<p class="viide">Arendajate tehisaru kasutus on lehel <a href="kasutus.html#it">„Kuidas töö muutub?“</a>, '
                   f'töövahendite üksikasjad <a href="toolaud.html">Töölaual</a>.</p>',
@@ -1228,6 +1239,17 @@ def eesti_otsused(A, tana):
 SIHI_JARJEKORD = ("kasutus", "oskused", "majandus", "avalik", "arvamus")  # sama mis sait/lehed_teemad.py
 
 
+def strateegia_vastus(S, ee):
+    """Teise riigi ettevõtete kasutuse siht samaks aastaks mis Eesti siht. Kui sellist ei ole, siis lause ilma arvuta."""
+    for st in S:
+        for t in st.get("sihid") or []:
+            nimi = (t.get("eesti") or "").split(" (")[0]
+            if ee and t.get("liik") == "kasutus" and nimi == "tehisaru kasutavad ettevõtted" and str(t.get("aasta")) == str(ee["aasta"]):
+                return (f'{e(st["riik"])} tahab, et <b>{e(t["vaartus"])} ettevõtetest</b> kasutaks tehisaru aastaks {e(str(t["aasta"]))} '
+                        f'(<a href="{e(st["url"])}">strateegia</a>' + (f', lk {t["lk"]}' if t.get("lk") else "") + ').')
+    return "Sihid erinevad riigiti; iga siht on loendis koos aasta ja leheküljega."
+
+
 def strateegiad(A):
     """Teiste riikide tehisarustrateegiad ja nende arvulised sihid (Kadri „jah kõik“ 13.12.2026: päris saidi
     „Riikide strateegiad“ tuleb siia). Riigid mõõdavad sihte erinevalt: ainult loend, ei ühist joonist ega järjestust."""
@@ -1248,10 +1270,9 @@ def strateegiad(A):
                       f'<small>{e(st.get("asutus", ""))} · {kp(st["kuupaev"])} · tähtaeg {e(str(st.get("tahtaeg") or "puudub"))}</small>'
                       + (f'<ul class="loend">{"".join(siht(t) for t in sihid)}</ul>' if sihid else "<small>arvulisi sihte pole</small>")
                       + (f'<small>{e(st["markus"])}</small>' if st.get("markus") else "") + '</li>')
-    # Kadri 2.12.2026: kogutud kirjete arv ei ole vastus. Vastus on uusima strateegia peamine siht.
-    uus = S[0]
-    vastus = (f'Uusima strateegia avaldas <b>{e(uus["riik"])}</b> ({kp(uus["kuupaev"])})'
-              + (f', tähtaeg {e(str(uus["tahtaeg"]))}.' if uus.get("tahtaeg") else "."))
+    # Kadri 2.12.2026: kogutud kirjete arv ei ole vastus. Vastus on siht ise. „Uusima strateegia avaldas …“ kadus
+    # 23.12.2026: Küprose lingitud dokumendis avaldamiskuupäeva ei ole (kontrollija) ja uusim avaldaja ei vasta küsimusele.
+    vastus = strateegia_vastus(S, ee)
     ee_rida = (f'<p>Eesti siht võrdluseks: {e(ee["nimi"].lower())} {e(ee["siht"])}% aastaks {e(ee["aasta"])} '
                f'(<a href="{e(ee["url"])}">{e(ee["allikas"])}</a>). {e(ee.get("markus", ""))}</p>') if ee else ""
     return jaotis("strateegiad", "Mida teised riigid sihivad?",
