@@ -83,3 +83,13 @@ def test_kas_too_kaob_algab_arvust_mis_uueneb_iga_kuu(sait):
     assert "Töötuse määr" in re.search(r"<h1>.*?</h1>", h).group(0)
     kohad = [h.index(f'id="{x}"') for x in ("tootus", "koondamised", "hoive", "ennustused")]
     assert kohad == sorted(kohad)
+
+
+def test_avalehe_uudised_ei_oota_iga_paev_uut_kontrolli():
+    """Nädala read on samad uudised, mis on andmetest juba kontrolli all; muu lingiga rida avalehel jääb kontrollijale."""
+    import kontroll
+    leht = ('<main><div class="pea"><h1>Seis 24.12.2026</h1></div><section id="nadal"><h2>Pealugu</h2><ul>'
+            '<li><a href="https://naide.example/uudis">Uudis</a></li><li><a href="https://muu.example/">Muu</a></li></ul></section>'
+            '<section id="liikuvad"><h2>Arv 5</h2><ul><li><a href="https://stat.example/">Rida 7</a></li></ul></section></main>')
+    ids = [v["id"] for v in kontroll.lehe_vaited(leht, "index.html", {"https://naide.example/uudis"})]
+    assert ids == ["rida:index.html#nadal:https://muu.example/", "rida:index.html#liikuvad:https://stat.example/", "jaotis:index.html#liikuvad"]

@@ -32,6 +32,9 @@ from pathlib import Path
 MARKED = ("KORRAS", "PARANDA", "EI SAA KONTROLLIDA")
 # Lehed, mille väited on juba mujal kirjas: numbrite leht kordab registrit.
 VAHELE = {"numbrid.html"}
+# Avalehe nädala uudised on samad read, mis on juba andmetest kirjas (uudise_vaide): sinna pääseb ainult uudis, mille märge on
+# KORRAS. Päises on lehe eesmärk ja ehituse kuupäev. Ilma selleta ootaks avaleht iga päev samade ridade uut kontrolli.
+VAHELE_JAOTISED = {"index.html#nadal", "index.html#pea"}
 # Lingid, mis ei ole allikad (sait ise, kirjatüübid, litsentsi tekst).
 EI_OLE_ALLIKAS = ("tehisaruseire.ee", "fonts.googleapis.com", "fonts.gstatic.com", "creativecommons.org")
 ARV = re.compile(r"\d[\d\s\u00a0\u202f,.]*\d|\d")
@@ -221,7 +224,7 @@ def lehe_vaited(html, leht, uudiste_lingid=()):
     out = []
     for r in read:
         lingid = _lingid([r])
-        if leht == "uudised.html" and lingid[0] in uudiste_lingid and _ankur(r.vanem) == "u-loend":
+        if lingid[0] in uudiste_lingid and (leht, _ankur(r.vanem)) in (("uudised.html", "u-loend"), ("index.html", "nadal")):
             continue
         out.append(vaide(f"rida:{leht}#{_ankur(r)}:{lingid[0]}", "rida", f"{leht}#{_ankur(r)}", _tekst(r), lingid))
     for j in jaotised + [main]:
@@ -234,6 +237,8 @@ def lehe_vaited(html, leht, uudiste_lingid=()):
         allikaread = _nahtavad(j, lambda n: n.tag == "p" and "allikas" in n.klassid(), stop)
         lingid, klopsuga = _jaotise_lingid(j, stop)
         ankur = j.a.get("id") or ("pea" if j is not main else "muu")
+        if f"{leht}#{ankur}" in VAHELE_JAOTISED:
+            continue
         v = vaide(f"jaotis:{leht}#{ankur}", "jaotis", f"{leht}#{ankur}", tekst, lingid,
                   arve=len(ARV.findall(tekst)), lingid_klopsuga=klopsuga,
                   allikarida=puhas(" | ".join(_tekst(a) for a in allikaread)))
