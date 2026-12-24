@@ -727,7 +727,7 @@ def too(A, N, tana):
           else f'Töötuse määr on <b>{pr(m1)}%</b>, sama suur kui aasta varem')
     lause = (f'Töötukassas on arvel {reg_suund} töötuid kui aasta tagasi. Tehisaru mõju nendest arvudest ei näe: ametite '
              f'statistika lõpeb {L["a1"]}. aastaga ja {tana.year}. aasta koondamised ei ole selles veel sees.')
-    out = [pea(h1, lause, [(une.allikas, une.url, f"{une.periood}, uuendatud {kp(une.uuendatud)}"), (reg.allikas, reg.url, reg.periood)],
+    out = [pea(h1, lause, [(une.allikas, une.url, une.periood), (reg.allikas, reg.url, reg.periood)],
                kys("too")[3])]
     J_ = ko.lisa["juhtumid"]
     # Oma ameti otsing on avalehel (15.12.2026 kaks ust); siin oli sama plokk teist korda ja lehe enda vastus algas
@@ -1733,7 +1733,8 @@ def liikuvad_jaotis(A, N, tana):
 
     def registrist(i, nimi):
         n = N[i]
-        return muutuse_rida(nimi, f"{n.kodu}#{n.ankur}", eelmine(n), ("viimati", n.tekst, _arvuks(n.tekst)), n.periood, n.allikas, n.url, uueneb(n.sagedus))
+        return muutuse_rida(nimi, f"{n.kodu}#{n.ankur}", eelmine(n), ("viimati", n.tekst, _arvuks(n.tekst)), n.periood, n.allikas, n.url,
+                            uueneb(n.sagedus.split(",")[0]))  # järgmise avaldamise päeva lingitud tabel ei näita; see on „Numbrid ja allikad“ lehel
     osad = [(ryhm, [registrist(i, nimi) for i, nimi in ids]) for ryhm, ids in LIIKUVAD]
     maailm = [registrist("github-agendid", "Koodimuudatusi GitHubis, mille algatas tehisaruagent")]
     us = next(r for r in indeed() if r["riik"] == "US")

@@ -299,8 +299,11 @@ def koosta(A, tana=None):
 
     une = sorted((r["kuu"], float(r["protsent"]), r["uuendatud"]) for r in _csv("eurostat-tootus-kuud.csv") if r["geo"] == "EE")
     une_eel = next(v for k, v, _ in une if k == f"{int(une[-1][0][:4]) - 1}{une[-1][0][4:]}")
+    # Laadija jätab vana kuupäeva, kui Eesti arvud ei muutunud; tabeli enda uuendus on failis tabelite-uuendused.csv
+    # (kontrollija leid 24.12.2026: lehel oli 2.12, Eurostat uuendas tabelit 22.12).
+    une_upd = max([une[-1][2]] + [r["uuendatud"] for r in _csv("tabelite-uuendused.csv") if r["tabel"] == "une_rt_m"])
     lisa(Nr("tootuse-maar", "too.html", "tootus", "Töötuse määr (sesoonselt kohandatud)", f"{pr(une[-1][1])}%", kp(une[-1][0]),
-            f"aasta varem {pr(une_eel)}%", "statistika", "Eurostat, une_rt_m", EUROSTAT.format("une_rt_m"), une[-1][2], "iga kuu", une[-1][1], "", dict(eel=une_eel)))
+            f"aasta varem {pr(une_eel)}%", "statistika", "Eurostat, une_rt_m", EUROSTAT.format("une_rt_m"), une_upd, "iga kuu", une[-1][1], "", dict(eel=une_eel)))
 
     vab = [r for r in _csv("vabad-ametikohad.csv") if r["tabel"] == "PAV011" and r["nimi"].startswith("Kokku")
            and r["naitaja"] == "Vabade ametikohtade arv"]

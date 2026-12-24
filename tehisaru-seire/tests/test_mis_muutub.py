@@ -93,3 +93,9 @@ def test_avalehe_uudised_ei_oota_iga_paev_uut_kontrolli():
             '<section id="liikuvad"><h2>Arv 5</h2><ul><li><a href="https://stat.example/">Rida 7</a></li></ul></section></main>')
     ids = [v["id"] for v in kontroll.lehe_vaited(leht, "index.html", {"https://naide.example/uudis"})]
     assert ids == ["rida:index.html#nadal:https://muu.example/", "rida:index.html#liikuvad:https://stat.example/", "jaotis:index.html#liikuvad"]
+
+
+def test_tootuse_maara_uuendus_on_tabeli_viimane_uuendus(sait):
+    """Kontrollija leid 24.12.2026: lehel oli andmete viimase muutuse päev, aga Eurostat oli tabelit hiljem uuendanud."""
+    tabel = [r["uuendatud"] for r in andmekiht.loe_csv(JUUR / "sait" / "sisu" / "tabelite-uuendused.csv") if r["tabel"] == "une_rt_m"]
+    assert tabel and sait[1]["tootuse-maar"].uuendatud >= max(tabel)
