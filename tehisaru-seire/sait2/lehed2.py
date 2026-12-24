@@ -33,7 +33,6 @@ _LOGOD_FAIL = SIIN.parent / "sait" / "pilt" / "logod" / "logod.json"
 LOGOD = _json.loads(_LOGOD_FAIL.read_text(encoding="utf-8")) if _LOGOD_FAIL.exists() else {}
 
 
-
 def uueneb(sagedus):
     """Uuenemise rida allikarea lõpus: kõrvallause ette koma, ühekordne allikas ei uuene."""
     if sagedus == "ühekordne":
@@ -68,8 +67,6 @@ KUULUTUSTE_ARVUD = REPO + "tehisaru-seire/sait/sisu/toopakkumised-valdkonnad.csv
 NUMBRID = ("numbrid.html", "Numbrid ja allikad")  # jaluses igal lehel, mitte menüüs
 # Väike arv lauses sõnaga, seesütlevas käändes („kuues ametirühmas“; keeletoimetus 20.12.2026). Suurem jääb numbriks.
 ARV_OM = {2: "kahte", 3: "kolme", 4: "nelja", 5: "viit", 6: "kuut"}
-ARV_SEES = {1: "ühes", 2: "kahes", 3: "kolmes", 4: "neljas", 5: "viies", 6: "kuues", 7: "seitsmes", 8: "kaheksas",
-            9: "üheksas", 10: "kümnes"}
 # Uudise teema → küsimus. „andmed“ (andmepoliitika, avaandmed) ei vasta ühelegi viiest küsimusest ja on ainult uudiste lehel.
 TEEMA_KYS = {"koondamine": "too", "ai_too": "kasutus", "uuring": "kasutus", "riik": "reeglid", "strateegia": "reeglid",
              "ai_uldine": "suudab", "eksitav": "suudab"}
@@ -329,7 +326,7 @@ WEF_EI = ("Seda, kas see juhtub. Need on ootused aastaks 2032, mitte mõõtmine.
 
 
 def wef_allikas(W, lk=True):
-    return [(f"WEF, Future of Jobs Report 2027" + (f", lk {W['eesti']['lk']}" if lk else ""), W["pdf"], kp(W["avaldatud"]))]
+    return [("WEF, Future of Jobs Report 2027" + (f", lk {W['eesti']['lk']}" if lk else ""), W["pdf"], kp(W["avaldatud"]))]
 
 
 def wef_vordlus(W):
@@ -628,9 +625,9 @@ def minu_amet(A):
             f'<div class="rd-r" data-a="{a}"><span class="rd-s">{e(REDELI_SILT[a])}<small>{e(M.ASTE_NIMI[a])}</small></span>'
             f'<span class="rd-rada"><span class="rd-t" style="width:{100 * K["osa"][a] / suurim:.1f}%">{lõigud}</span></span>'
             f'<span class="rd-v">{pr(K["osa"][a], 0)}%</span><span class="rd-noot" aria-live="polite"></span></div>')
-    redel = (f'<figure class="ma-redel"><figcaption><span class="gt">Kui paljud töötavad ametis, mida tehisaru puudutab</span>'
-             f'<span class="gs">Rida on ILO aste, pikkus on osa Eesti palgatöötajatest (2022), iga lõik on üks amet. Klõpsa lõiku või otsi oma amet.</span></figcaption>'
-             f'<div class="rd" role="img" aria-label="Eesti töötajad ILO astmete järgi: '
+    redel = ('<figure class="ma-redel"><figcaption><span class="gt">Kui paljud töötavad ametis, mida tehisaru puudutab</span>'
+             '<span class="gs">Rida on ILO aste, pikkus on osa Eesti palgatöötajatest (2022), iga lõik on üks amet. Klõpsa lõiku või otsi oma amet.</span></figcaption>'
+             '<div class="rd" role="img" aria-label="Eesti töötajad ILO astmete järgi: '
              + "; ".join(f'{M.ASTE_NIMI[a]} {pr(K["osa"][a], 0)}%' for a in ASTMED) + f'">{"".join(redel_read)}</div></figure>')
     sisu = (f'<div class="ma-ala">'
             f'<div class="ma-otsi" hidden><label for="ma-sisend">Leia oma amet</label>'
@@ -965,7 +962,6 @@ def arendajale(A, O, K, loend=()):
 
 
 OSKA_IKT_URL = "https://oska.kutsekoda.ee/ikt-spetsialistide-hoive-valjaspool-ikt-sektorit-veidi-kasvab/"
-SONAGA = {1: "üks", 2: "kaks", 3: "kolm", 4: "neli", 5: "viis", 6: "kuus", 7: "seitse", 8: "kaheksa", 9: "üheksa", 10: "kümme"}
 
 
 def _vordle(uus, vana):
@@ -996,7 +992,6 @@ def it_liikuda(A, N, O):
     ope = lp.lisa["ope"]
     lop = ope["lopetajad"]
     y0, y1 = min(lop), max(lop)
-    oa = f"{y1 - 1}/{y1}. õppeaastal"
     suurim = lop[y1] == max(lop.values()) and list(lop.values()).count(lop[y1]) == 1
     rida = dict(it.lisa["rida"])
     mu = (rida[int(it.periood)] / rida[2022] - 1) * 100
@@ -1452,8 +1447,8 @@ def eesti_otsused(A, tana):
                 f'<small>{kp(kuup)} · {e(u.get("asutus") or u.get("allikas", ""))}{" · " + e(liik) if liik else ""}</small></li>')
     NAHA = 12
     vana = [u for u in U if u not in ees]
-    out = (f'<p>Kirjeid ei lisata käsitsi: need tulevad igapäevasest uudistekogumisest (riigiasutuste lehed ja uudisteotsing). '
-           f'Kogumine ei vaata eelnõude infosüsteemi, nii et kõik eelnõud ei pruugi siia jõuda.</p>')
+    out = ('<p>Kirjeid ei lisata käsitsi: need tulevad igapäevasest uudistekogumisest (riigiasutuste lehed ja uudisteotsing). '
+           'Kogumine ei vaata eelnõude infosüsteemi, nii et kõik eelnõud ei pruugi siia jõuda.</p>')
     if ees:
         out += f'<p><b>Eesolevad tähtajad ({len(ees)})</b></p><ul class="loend">{"".join(rida(u, u["tahtaeg"]) for u in ees)}</ul>'
     out += f'<p><b>Uusimad otsused ja teated</b></p><ul class="loend">{"".join(rida(u, u["kuupaev"]) for u in vana[:NAHA])}'

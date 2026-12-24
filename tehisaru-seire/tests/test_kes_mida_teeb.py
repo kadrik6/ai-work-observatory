@@ -3,7 +3,6 @@
 Kontrollib kolme asja: laadija loeb mõlema allika vastuse õigesti; lehe numbrid ja pealkirjade sõnad tulevad failist
 sisu/ryhmad.csv; ettevõtete 2026. aasta numbrit (EMTAK 2025) ei võrrelda 2025. aastaga (EMTAK 2008).
 """
-import copy
 import csv
 import re
 import sys

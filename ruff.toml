@@ -1,0 +1,7 @@
+# Koodi tervise kontroll (Kadri 24.12.2026: „keep the code base healthy“). Ainult päris vead ja surnud kood (reeglirühm F):
+# kasutamata import ja muutuja, defineerimata nimi, sama nimega test kaks korda. Stiili see ei kontrolli.
+target-version = "py310"
+extend-exclude = ["tehisaru-seire/sait2/kaasas"]  # kaasa pandud teegid (Jinja2), mida siin ei muudeta
+
+[lint]
+select = ["F"]

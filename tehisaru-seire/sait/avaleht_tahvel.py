@@ -10,7 +10,7 @@ import datetime
 import re
 
 import andmekiht as andmed
-from abi import ARVSONAD, link, sonaga
+from abi import ARVSONAD, link
 from andmekiht import EL, AndmeViga
 from komponendid import KUUD, e, kp, pr, riik
 
@@ -336,7 +336,6 @@ def aja_jaotis(A, tulevad, tana, vaated, numbrilause, statlause=""):
     """„Mis viimati juhtus ja mis tuleb“ (Kadri 28.11.2026; esmakülastaja teekonnad T1–T2): kaks veergu sõnadega,
     kahe kuu kokkuvõte (koondamised, numbrid, väited) klõpsu taga. Täpitelg kadus (T2): selle sisu nägi ainult hiirega.
     """
-    d = lambda iso: datetime.date.fromisoformat(iso[:10])  # noqa: E731
     t0 = tana - datetime.timedelta(days=AJA_PAEVI)
     _, k_lause, k_n, n_av = koondamiste_rida(A, tana, t0)
     # Esmakülastaja teekonnad 28.11.2026, otsus T2: täpitelg kadus, sest täpi sisu nägi ainult hiirega ja sama info oli

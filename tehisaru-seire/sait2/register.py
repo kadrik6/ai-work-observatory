@@ -340,7 +340,7 @@ def koosta(A, tana=None):
             ("käsitsi kontrollitud juhtumid", REPO + "tooelu-seire/koondamised_ee.json")))
 
     W = wef()
-    we, wm = W["eesti"], W["maailm"]
+    we = W["eesti"]
     lisa(Nr("wef-ee-kasv", "liikuda.html", "tooandjad", "Suurettevõtted, kes ootavad oma valdkonnas töötajate arvu kasvu",
             f"{we['kasvu_ootab_pr']}%", "ootus aastaks 2032 (küsitlus 2026)", f"tööjõu piirangut peab oluliseks {we['inimkapitali_piirang_pr']}%",
             "küsitlus", f"WEF, Future of Jobs Report 2027, lk {we['lk']}", W["pdf"], W["avaldatud"], "umbes iga kahe aasta järel",
@@ -495,9 +495,3 @@ def koosta(A, tana=None):
             "OECD (2026), Strengthening the Innovative Capacity of the Public Sector of Estonia", OECD_URL, "2026",
             "ühekordne", float(gk["vaartus"]), gk["markus"]))
     return N
-
-
-def tahtis_hiljuti(N, tana, paevi=30):
-    """Registri numbrid, mille allikas uuenes viimase `paevi` päeva jooksul (avalehe „Mis uuenes“)."""
-    piir = (tana - datetime.timedelta(days=paevi)).isoformat()
-    return sorted((n for n in N.values() if n.uuendatud >= piir and n.liik in ("statistika",)), key=lambda n: n.uuendatud, reverse=True)

@@ -15,7 +15,6 @@ import datetime
 import json
 from pathlib import Path
 
-import teema_tahvel as tt
 import teemamall as tm
 import oskused_maailm
 from andmekiht import AndmeViga
@@ -164,107 +163,32 @@ h1 = samas_h1
 def voimalus(A, vaade, vaated):
     from abi import alam_h1, jaga
     import toovahendid as tv
-    import too_tahvel
     import eresidendid
     import ettevotlus
     import kes_mida_teeb as kmt
     import kasvavad as kv
     D = _vabad(A)
-    K, Z, ALA, H = kuulutused(A), kiirus(A), kiireim_ala(A), hanked(A)
+    K, _Z, ALA, H = kuulutused(A), kiirus(A), kiireim_ala(A), hanked(A)
     T, E, kasv = alustajad()
     TOE = toetused()
     if K is None:
         raise AndmeViga("„Kus on võimalus?“ vajab CV.ee kuulutuste rühma ai_oskus")
 
     # ------------------------------------------------ suund 1: samas ametis edasi
-    neg = Z["neg"][0] if Z["neg"] else None
-    k_sona = "Katsetes enamasti jah" if neg and len(Z["pos"]) >= Z["n"] - 1 else "Katsetes jah" if not neg else "Tulemused erinevad"
-    # Jagaja on kuulutused, mille teksti saab lugeda (30.11.2026): pildina kuulutuse tekstist tehisaru leida ei saa
-    jagaja = K["tekstiga"] or K["kokku"]
-    read1 = [
-        dict(kys="Kui paljud kuulutused mainivad tehisaru?", ank="ai-kuulutused", leht=F_SAMAS, ava="Ava kuulutuste jaotus",
-             sona=f"Umbes iga {round(jagaja / K['mainib'])}. {'loetav ' if K['tekstiga'] else ''}kuulutus", arv=str(K["mainib"]),
-             all=(f"muu ameti kuulutust {_arvt(jagaja)}-st, mille teksti saab lugeda; CV.ee {kp(K['kuup'])}" if K["tekstiga"]
-                  else f"muu ameti kuulutust {_arvt(K['kokku'])}-st, CV.ee {kp(K['kuup'])}"),
-             pilt=too_tahvel.jaotusriba([("s", K["mainib"] / jagaja * 100), ("m", 100 - K["mainib"] / jagaja * 100)],
-                                        f"{K['mainib']} kuulutust {jagaja}-st"),
-             mrk=((f"CV.ee-s oli {_arvt(K['kokku'])} kuulutust; {_arvt(K['kokku'] - K['tekstiga'])} on pildina ja nende teksti seire ei näe. " if K["tekstiga"] else "")
-                  + f"Loetud on kuulutused väljaspool tehisaru- ja andmeameteid ({K['ametid']} kuulutust), mille tekst mainib tehisaru või selle tööriistu. "
-                  + (f"Lisaks on {K['yldnoue']} kuulutust, kus tehisaru on ainult tööandja ühises lauses. " if K["yldnoue"] else "")
-                  + "Liigitus on märksõna järgi ja käsitsi kontrollimata; sees on üks portaal."),
-             liik="arvutatud", allikas="CV.ee avalik otsing", kuup=kp(K["kuup"])),
-        dict(kys="Kas tehisaru teeb töö kiiremaks?", ank="ulesanded", leht=F_SAMAS, ava="Ava katsete tulemused",
-             sona=k_sona, arv=f"kuni +{pr(Z['max'], 0)}%",
-             all=(f"{Z['n']} juhuslikku katset" + (f"; {neg['nimi'][0].lower() + neg['nimi'][1:]} {pr(abs(neg['kiiremini']), 0)}% aeglasemalt" if neg else "")),
-             pilt="",
-             mrk="Katse näitab põhjust, aga ülesanded on kitsad. Kiirem ülesanne ei tähenda veel kiiremat tööd tervikuna ega kõrgemat palka.",
-             liik="katse", allikas="Neli avaldatud katset", kuup="2023–2025"),
-    ]
-    o_rida = kv.oskuste_rida(A, leht=F_SAMAS)
-    AV1 = kv.ai_valdkonniti(kv.oskused(A)) if o_rida else None  # None, kuni koguja oskusi valdkonniti ei loe; siis jääb vana pealkiri
-    if o_rida:
-        read1.insert(0, o_rida)
     U = tv.uuring()
     levinuim = next((r for r in tv.tahvli_read(U) if r["kys"] == "Milline tööriist on tööl kõige levinum?"), None)
     if levinuim is None:
         raise AndmeViga("„Kus on võimalus?“: Arendajate tööriistade tahvlist ei leitud levinuima tööriista rida")
-    levinuim = {**levinuim, "kys": "Mis tööriist on arendajate seas kõige levinum?", "leht": "too-toovahendid.html"}
-    read1.append(levinuim)
-    sec1 = tt.vastustahvel(
-        "samas-ametis", tm.kys("Samas ametis edasi", e(
-            (kv.ai_valdkonniti_lause(AV1) if AV1
-             else f"Tehisaru mainib {K['mainib']} muu ameti kuulutust") + f"; katsetes tehti ülesanne kuni {pr(Z['max'], 0)}% kiiremini")),
-        f'Milliseid oskusi kuulutused nimetavad, mis on katsetes toiminud ja mis tööriistad levivad. <a href="{F_SAMAS}">Ava suuna leht →</a>', read1)
 
     # ------------------------------------------------ suund 2: teine amet või valdkond
-    vrida = next(r for r in too_tahvel.read(D) if r["kys"] == "Kas tööandjad otsivad vähem?")
-    v_sona = {"Jah": "Vähem kui aasta varem", "Ei, rohkem": "Rohkem kui aasta varem"}.get(vrida["sona"], "Umbes sama palju kui aasta varem")
     AR = kv.ametiryhmad()
     AV = kv.kasvavad_vastus(AR)
-    read2 = [kv.kasvavad_rida(AR, leht=F_TEINE), {**vrida, "kys": "Kui palju on vabu ametikohti?", "sona": v_sona, "leht": F_TEINE}]
-    # Portaalide tänase kuulutuste arvu rida ja plokk on ära (Kadri 2.12.2026: eemalda „Mitu tööpakkumist on portaalides täna?“)
-    if ALA:
-        read2.append(dict(kys="Kus kasvab ettevõtete tehisaru kasutus kõige kiiremini?", ank="muutus", leht="ettevotted.html", ava="Ava tegevusalade muutus",
-                          sona=ALA["nimi"], arv=f"+{pr(ALA['v1'] - ALA['v0'])} punkti",
-                          all=f"{ALA['y0']} → {ALA['y1']}: {pr(ALA['v0'])}% → {pr(ALA['v1'])}% ettevõtetest",
-                          pilt=too_tahvel.jaotusriba([("s", ALA["v1"]), ("m", 100 - ALA["v1"])], f"{pr(ALA['v1'])}% ettevõtetest {ALA['y1']}"),
-                          mrk="Näitab, kus ettevõtted tehisaru kasutusele võtavad. See ei näita, kus nad inimesi palkavad: seda näitavad vabad ametikohad ja kuulutused.",
-                          liik="mõõdetud", allikas="Statistikaamet IT149", kuup=kp(ALA["kuup"])))
-    sec2 = tt.vastustahvel(
-        "teine-amet", tm.kys("Teine amet või valdkond", e(
-            f"Kõige rohkem kasvas rühm „{kv._lyhi(AV['kasv'][0])}“; vabu ametikohti on {_arvt(D.v_n)}, {_vahem(D.v_muut)}")),
-        f'Mis ametirühmad kasvavad, kus on vabu ametikohti ja mida portaalid pakuvad. <a href="{F_TEINE}">Ava suuna leht →</a>', read2)
 
     # ------------------------------------------------ suund 3: oma ettevõte
     kv_sona = ettevotlus.KV_SONA[len(E["kv"])]
     tk0 = E["tk"][str(int(E["tk1"]) - 1)]
     ER = eresidendid.andmed(eresidendid.lae(), T)
     er_eel, er_uus = ER["read"][-2], ER["read"][-1]
-    read3 = [dict(kys="Kas alustajaid on rohkem?", ank="vaide", leht=F_OMA, ava="Ava registreerimiste andmed",
-                  sona="Registreerimisi on rohkem", arv=f"+{pr(kasv)}%",
-                  all=f"{E['q_aasta']}. aasta {kv_sona}: {_arvt(E['k_uus'])}, aasta varem {_arvt(E['k_eel'])}",
-                  pilt="",
-                  mrk=(f"Kasv tuli peamiselt tegevusalalt info ja side ja suures osas e-residentidelt: nende ettevõtteid lisandus "
-                       f"{er_uus['a']}. aasta {ettevotlus.KV_SONA[ER['n']]} {_arvt(er_uus['eres'])}, aasta varem {_arvt(er_eel['eres'])} (e-residentsuse programmi andmelaud). "
-                       "Registreerimisel ei küsita põhjust, seega ei näita number, kui paljud alustasid tehisaru pärast."),
-                  liik="mõõdetud", allikas="Statistikaamet ER033", kuup=f"uuendatud {kp(T['er033']['uuendatud'])}")]
-    if TOE:
-        tread, avatud, vanim, vana = TOE
-        read3.append(dict(kys="Mis toetus on alustajale avatud?", ank="toetused", leht=F_OMA, ava="Ava toetuste seis",
-                          sona=("Praegu mitte ükski" if not avatud else avatud[0]["nimi"] if len(avatud) == 1 else f"{len(avatud)} toetust"),
-                          arv=f"{len(avatud)}/{len(tread)}", all=f"jälgitud toetusest; kontrollitud {kp(vanim)}",
-                          pilt="",
-                          mrk="Seis on käsitsi kontrollitud toetuse andja lehelt." + (" Kontroll on üle kahe nädala vana: vaata seisu allikast." if vana else ""),
-                          liik="mõõdetud", allikas="EIS ja Töötukassa", kuup=kp(vanim)))
-    if H:
-        read3.append(dict(kys="Kui palju riik tehisaru ja andmeid hangib?", ank="aastad", leht="hanked.html", ava="Ava riigihanked",
-                          sona=tt.sona_osa(H["osa"]) + " hange", arv=f"umbes {H['n']}",
-                          all=f"hanget {H['aasta']}, {pr(H['osa'])}% kõigist; seisuga {kp(H['seis'])}", pilt="",
-                          mrk="Hanked leidis klassifikaator, seega on arv ligikaudne; täpsus on riigihangete lehel.",
-                          liik="arvutatud", allikas="Riigihangete register", kuup=kp(H["seis"])))
-    sec3 = tt.vastustahvel(
-        "oma-ettevote", tm.kys("Oma ettevõte", e(f"Ettevõtteid registreeriti {pr(kasv)}% rohkem kui aasta varem, suures osas e-residentide arvel")),
-        f'Kui palju ettevõtteid alustatakse, mis toetus on avatud ja mida riik hangib. <a href="{F_OMA}">Ava suuna leht →</a>', read3)
 
     sec_ei = f"""
 <section class="jaotis" id="ei-naita" aria-labelledby="h-ei-naita">

@@ -23,7 +23,6 @@ import kasu_rida  # noqa: E402
 import lae_it_naitajad  # noqa: E402
 import lae_mudelid  # noqa: E402
 import mudelid  # noqa: E402
-import too_tahvel  # noqa: E402
 from komponendid import AndmeViga  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("sait_ehita_ring5", JUUR / "sait" / "ehita.py")

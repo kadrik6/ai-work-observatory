@@ -208,7 +208,6 @@ def ehita(d, seis):
     tul = hm.get("tulemused", {})
     lev = hindamine.get("levimus", {})
     viis = d["hankimise_viis"]
-    ko = d["kontsentratsioon"]
 
     # innovatsioon: ainult eVormide aastad; esimene eVormide aasta on osaline (alates 09/2023)
     inn = [dict(a) for a in aastad if a["aasta"] in ef_aastad and a.get("innovatsioonimark_osakaal") is not None]

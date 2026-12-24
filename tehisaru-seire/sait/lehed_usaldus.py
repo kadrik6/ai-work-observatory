@@ -3,7 +3,7 @@ import re
 import andmekiht as andmed
 from abi import ARVSONAD, OMASTAV, SEESTYTLEV, a, jaga, kontrolli, link, pea, sonaga
 from andmekiht import EL, AndmeViga
-from komponendid import (allikarida, e, faktid, kohariba, kp, lihtribad, osad, pr, riik, tabel, tbl_div, vastavus)
+from komponendid import (allikarida, e, faktid, kohariba, kp, lihtribad, pr, riik, tabel, tbl_div, vastavus)
 from pealkiri import taida
 from kest import AUTOR, autori_aastad
 
@@ -30,12 +30,6 @@ NAITAJA_VAADE = {"ettevotete-tehisaru-kasutus": "ettevotted", "ettevotete-digiin
                  "tehisaru-oskuse-puudus": "inimesed", "inimeste-digioskused": "inimesed"}
 
 
-def _raskus(v):
-    if v["hinnang"] not in HINNANGUD:
-        raise AndmeViga(f"Väitel {v['id']} on tundmatu hinnang {v['hinnang']!r}")
-    return HINNANGUD[v["hinnang"]][0]
-
-
 # ---------------------------------------------------------------- Lahknevused ja värskus
 
 def lahknevused_h1(A):
@@ -51,7 +45,7 @@ def lahknevused(A, vaade, vaated=None):
     L = A["lahknevused"]
     lahti = [l for l in L if l["staatus"] == "selgitamata"]
     if lahti:
-        kontrolli(vaade, f"Eurostati ja Statistikaameti")
+        kontrolli(vaade, "Eurostati ja Statistikaameti")
 
     # Lahknevused
     l_kaardid = []
@@ -134,7 +128,6 @@ def varskus_ja_muutused(A, vaated):
 </section>"""
 
     return sec_varskus + sec_muut
-
 
 
 # ---------------------------------------------------------------- Avaleht

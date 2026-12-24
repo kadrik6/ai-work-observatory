@@ -17,7 +17,6 @@ from andmekiht import AndmeViga
 from komponendid import allikarida, e, kp, kuus, lihtribad, muutus, pr, tabel
 
 SISU = Path(__file__).resolve().parent / "sisu"
-NPM_API = "https://api.npmjs.org/downloads/range/{alg}:{lopp}/{pakett}"
 
 
 def _loe(nimi):
@@ -303,7 +302,7 @@ def tahvel(U, A=None):
             mrk=(f"CV.ee Infotehnoloogia kuulutused {kp(T['kuupaev'])}, märksõnad, käsitsi kontrollimata. "
                  + (f"IT-kuulutusi oli {T['it_kuulutusi']}; neist {T['it_loetavaid']} on loetava tekstiga ({n} nimega tööandjalt), ülejäänud on pildina. " if loetav else "")
                  + "Tume osa: nimetab "
-                 f"tehisarutööriista; hele: mainib tehisaru muul moel. Näitab, mida tööandja kuulutuses nimetab, mitte mida arendajad kasutavad."
+                 "tehisarutööriista; hele: mainib tehisaru muul moel. Näitab, mida tööandja kuulutuses nimetab, mitte mida arendajad kasutavad."
                  + (" Koodiredaktoreid ei nimetanud ükski kuulutus." if red0 else "")),
             liik="arvutatud", allikas="Seire arvutus CV.ee kuulutustest", url=CV_IT_URL, kuup=kp(T["kuupaev"])))
     html = tt.vastustahvel("tv-tahvel", "Mis arendajate töövahendites muutub?",

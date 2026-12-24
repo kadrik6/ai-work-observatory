@@ -11,10 +11,9 @@ Lehe kujundus tuleb seire stiil.css-ist; päis ja jalus võetakse koosta.py teht
 import html
 import json
 import os
-import re
 import sys
 import urllib.request
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 
 SIIN = Path(__file__).resolve().parent

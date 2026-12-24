@@ -6,14 +6,13 @@ import hashlib
 import re
 from pathlib import Path
 
-from komponendid import e, kp
+from komponendid import e
 
 _SIIN = Path(__file__).resolve().parent
 
 # Python 3.10: f-stringi avaldises ei tohi olla kaldkriipsu, seepärast on jutumärkidega tekstid konstandid
 AKTIIVNE = ' aria-current="page"'
 MEGA_NIMI = ' class="mega-nimi"'
-
 
 
 # Autor (Kadri 11.11.2026: „lisa saidile minu kui autori info, et oleks mingigi autori kaitse olemas“).
@@ -174,13 +173,11 @@ def _olemasolevad(nav, sisu):
 
 def _ploki_lopp(sisu, i):
     """Koht pärast välimist <div>-i, mille sees on indeks i (või i ise, kui see pole ühegi div-i sees)."""
-    sugavus, algus = 0, None
+    sugavus = 0
     for t in re.finditer(r"<(/?)div\b[^>]*>", sisu[:i]):
         if t.group(1):
             sugavus -= 1
         else:
-            if sugavus == 0:
-                algus = t.start()
             sugavus += 1
     if sugavus <= 0:
         return i

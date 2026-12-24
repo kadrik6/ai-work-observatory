@@ -291,7 +291,6 @@ def test_uldoskused_on_eraldi_joonisel_ja_keeli_ei_ole(A, tmp_path):
     assert f"Seire loendab {V['n']} oskust ja tööriista ning eraldi üldoskusi." in t
     assert "nende seas ei ole" not in t and "sageli töö kirjeldus, mitte nõue" in t and "ET, kõne" not in t
     assert '<th scope="col">Üldoskused</th>' in plokk and not re.search(r"juhilu|eesti keel", t, re.I)
-    ava = (tmp_path / "index.html").read_text(encoding="utf-8")
     for f in ("index.html", SAMAS):
         h1 = tekst(re.search(r"<h1>(.*?)</h1>", (tmp_path / f).read_text(encoding="utf-8"), re.S).group(1))
         assert "eesti keel" not in h1.lower() and "suhtlemisoskus" not in h1.lower() and len(h1.strip()) <= 80, f

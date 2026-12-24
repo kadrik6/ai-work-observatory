@@ -11,7 +11,6 @@ tehisaru juba kasutab: inimesed ameti ja tööturu seisundi järgi, ettevõtted 
   - rühmade vahet ei seletata inimeste omadustega; küsitlus ei mõõda põhjust ega tulemust;
   - pealkirjade sõnad arvutatakse andmetest (sisu/ryhmad.csv, sait/lae_ryhmad.py), tühja rida ei näidata.
 """
-import andmekiht as andmed
 import teema_tahvel as tt
 import teemamall as tm
 from abi import SEESTYTLEV, sonaga
@@ -536,7 +535,7 @@ def ettevotete_plokid(A):
     R = Ryhmad(A)
     t, y1 = "IT149", R.aasta["IT149"]
     y0 = y1 - 1
-    url149, url1490 = SA.format("IT149"), SA.format("IT1490")
+    url149 = SA.format("IT149")
     kuup149 = kp(R.kuup["IT149"])
 
     def paar(liik, g):

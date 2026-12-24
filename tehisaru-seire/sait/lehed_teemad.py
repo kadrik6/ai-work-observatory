@@ -8,7 +8,7 @@ from pathlib import Path
 
 import andmekiht as andmed
 import oskused_maailm
-from abi import SEESTYTLEV, ARVSONAD, a, alam_h1, kontrolli, link, jaga, pea, seotud
+from abi import SEESTYTLEV, ARVSONAD, a, alam_h1, kontrolli, link, jaga
 from andmekiht import EL, AndmeViga
 from komponendid import (aastatulbad, ajajoon, allikarida, e, ei_naita, faktid, hantlid, kaart, kp, lihtribad,
                          margend, muutus, osad, pr, riik, ribad, sihiriba, tabel, vastavus)
@@ -17,7 +17,6 @@ VORDLUS = ["EE", "FI", "SE", "DK", "NO", "DE", "NL", EL]
 IN, TOO, OS, DS = "inimeste-tehisaru-kasutus", andmed.TOOALANE, "tehisaru-oskuse-puudus", "inimeste-digioskused"
 EB = "ettevotete-tehisaru-kasutus"
 EUROSTAT = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table"
-
 
 
 def _silt_maha(t):
@@ -275,7 +274,6 @@ def inimesed(A, vaade, vaated=None):
     os_samm = 2 if os_max <= 12 else 5
     os_lopp = max(12, os_samm * -(-os_max // os_samm))
     os_ala = (f"Eurostati märge: {y}. aastal aegrea katkestus." if os_katkestus else "Iga mittekasutaja on ühe põhjuse all.")
-    c6 = next(l for l in A["lahknevused"] if l["kood"] == "C6")
     p_langus = _risk(A, "piirang", OS, "langus")
     vaide = _risk(A, "vaide", OS)
     sec_os = f"""
@@ -956,7 +954,7 @@ def avalik_sektor(A, vaade, vaated=None):
         raise AndmeViga("OECD uuenduse liigid: „kaks kolmandikku“ ei klapi enam")
     mootmed = [("Eesmärk", "eesmark"), ("Potentsiaal", "potentsiaal"), ("Võimekus", "voimekus"), ("Mõju", "moju")]
     ix = lambda m, k: f'{_o(A, f"indeks-{m}-{k}")["vaartus"].replace(".", ",")}'  # noqa: E731
-    if max(v(f"indeks-moju-max"), 0) >= min(v(f"indeks-{m}-min") for _, m in mootmed[:3]):
+    if max(v("indeks-moju-max"), 0) >= min(v(f"indeks-{m}-min") for _, m in mootmed[:3]):
         raise AndmeViga("OECD indeks: mõju ei ole enam kõigist teistest mõõtmetest madalam")
     m_read = [[f'<b>{n}</b><small>{e(_silt_maha(_o(A, f"indeks-{m}-min")["markus"].split(". ")[0].rstrip(".")))}.</small>', f"{ix(m, 'min')}–{ix(m, 'max')}"] for n, m in mootmed]
     sec_liigid = f"""
@@ -1225,7 +1223,6 @@ def riikide_strateegiad(A, vaade):
             f'<ul class="strat-sihid"><li><b>{e(ee["siht"])}%</b> {e(ee["nimi"].lower())} <span class="lk">({e(ee["aasta"])})</span></li></ul>',
             e(ee.get("markus", "")),
         ])
-    n = len(S)
     sihte = sum(len(s.get("sihid") or []) for s in S)
     riike = ", ".join(s["riik"] for s in S)
     uusim = max(s.get("kontrollitud") or s.get("lisatud") or "" for s in S)
@@ -1250,7 +1247,7 @@ def eesti_otsused(A, vaade, vaated, tana):
     U.sort(key=lambda r: r["kuupaev"], reverse=True)
     ees = sorted((r for r in U if r.get("tahtaeg") and r["tahtaeg"] >= tana), key=lambda r: r["tahtaeg"])
     if not U:
-        return f"""
+        return """
 <section class="jaotis" id="eesti-otsused" aria-labelledby="h-eesti-otsused">
   <header>
     <h2 id="h-eesti-otsused"><span class="kys">Mida Eesti on otsustanud?</span> Riigi otsuseid ja tähtaegu pole kogumine veel leidnud</h2>

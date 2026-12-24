@@ -391,7 +391,7 @@ def vordlus_riigid(A):
     paev = max(r["kuupaev"] for r in I)
     mx = max(max(r["osakaal"], r["aasta_varem"] or 0) for r in I)
     lopp = -(-mx // 5) * 5
-    read = [(f"Eesti (CV.ee)", ee, None, f"{pr(ee)}%", True)]
+    read = [("Eesti (CV.ee)", ee, None, f"{pr(ee)}%", True)]
     read += [(RIIK[r["riik"]], r["osakaal"], r["aasta_varem"],
               f"{pr(r['aasta_varem'])} → {pr(r['osakaal'])}%" if r["aasta_varem"] is not None else f"{pr(r['osakaal'])}%", False) for r in I]
     lahim = min(I, key=lambda r: abs(r["osakaal"] - ee))
