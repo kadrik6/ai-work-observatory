@@ -1,0 +1,24 @@
+name: lingid
+# Väliste allikalinkide kontroll (24.12.2026): kord nädalas ehitab saidi ja avab kõik välised lingid. Viga on ainult
+# kindlalt surnud link (404, 410 või kadunud server). Kukkumisel avab valve.yml teate; nimekiri on töö kokkuvõttes.
+on:
+  schedule:
+    - cron: "11 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lingid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ehita sait
+        working-directory: tehisaru-seire
+        run: python3 sait2/ehita2.py --avalik > /dev/null
+      - name: Kontrolli allikalinke
+        working-directory: tehisaru-seire
+        run: python3 tervis/lingid.py valjund/sait2

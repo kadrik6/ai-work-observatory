@@ -1,0 +1,26 @@
+name: tervis
+# Avaliku saidi tervisekontroll (24.12.2026): kas sait vastab, kas turvapäis on avaldatud, kas Vercel avaldas viimase
+# saidimuudatuse, kas uudised ja statistika on värsked. Kukkumisel avab valve.yml GitHubis teate (tehisaru-seire/tervis/tervis.py).
+on:
+  schedule:
+    - cron: "23 7 * * *"    # kaks korda päevas; GitHub käivitab ajastatud töid sageli hiljem
+    - cron: "23 17 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tervis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tehisaru-seire/tervis
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kontrolli avalikku saiti
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tehisaru-seire/tervis/tervis.py

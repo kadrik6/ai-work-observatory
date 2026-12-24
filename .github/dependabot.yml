@@ -1,0 +1,22 @@
+# Sõltuvuste uuendused (24.12.2026, Kadri valik „Jah, kõik neli valdkonda“).
+# Dependabot avab kord kuus ühe koond-PR-i ökosüsteemi kohta. Turvaaugu korral tuleb PR kohe, kui repo seadetes on
+# „Dependabot security updates“ sees. PR läbib samad testid nagu iga teine PR ja selle liidab Kadri.
+# Jinja2 on repo sees (tehisaru-seire/sait2/kaasas) ja seda Dependabot ei näe: vt SECURITY.md.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: pip
+    directories: [/tehisaru-seire, /hanked]
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      python:
+        patterns: ["*"]
