@@ -72,6 +72,14 @@ def test_vabad_kohad_tegevusala_jargi_ja_kindel_lause(sait):
     sec = _tekst(_jaotis(lehed["liikuda.html"], "vabad"))
     suurim = max(alad, key=lambda r: r["arv"])
     assert f'„{suurim["nimi"]}“' in sec and all(register.arv(r["arv"]) in sec for r in alad)
+    juurde = [r for r in alad if r["eel"] is not None and r["arv"] > r["eel"]]
+    if juurde:
+        j = max(juurde, key=lambda r: r["arv"] - r["eel"])
+        assert f'„{j["nimi"]}“: {register.arv(j["eel"])} → {register.arv(j["arv"])}'.replace("\u202f", " ").replace("\xa0", " ") in sec
+    else:
+        assert "Aastaga lisandus" not in sec
+    for r in alad:  # „aasta varem 2025“ loeti aastaarvuks: arvu järel on alati „kohta“
+        assert r["eel"] is None or " ".join(f'varem {register.arv(r["eel"])} kohta'.split()) in sec
     # kui avaldamata alad kokku on suuremad kui suurim avaldatud ala, ei tohi öelda „kõige rohkem“ ilma piiranguta
     peidus = copy.deepcopy(n)
     peidus.vaartus = sum(r["arv"] for r in alad) + suurim["arv"] + 1
@@ -101,11 +109,12 @@ def test_oma_ettevotte_leht_vastab_failidele_ja_utleb_piirangu(sait):
     m, k, u = N["vaikefirma-kaive"], N["korval-ettevotjad"], N["uued-ettevotted"]
     D = json.loads((ALUS / "sait" / "sisu" / "ettevotete-suurus.json").read_text(encoding="utf-8"))
     assert m.lisa["D"] == D and m.vaartus <= m.lisa["piir"] < m.vaartus + 100  # „alla 19 100“ ei ole mediaanist väiksem
-    assert register.arv(m.lisa["piir"]) in h[h.index("<h1>"):h.index("</h1>")]
+    assert register.arv(m.lisa["piir"]) in h[h.index('<div class="pea">'):h.index('<section class="jaotis"')]
     assert "kinnisvara- ja valdusfirmad" in _tekst(h)
     rida = k.lisa["rida"]
     assert k.vaartus == rida[max(rida)] * 1000 or k.vaartus == rida[max(rida)]
     sec = _tekst(_jaotis(h, "uued"))
+    assert u.lisa["vrd"] in h[h.index("<h1>"):h.index("</h1>")]
     assert " ".join(u.tekst.split()) in sec and "Hinnang võrdleb kahte allikat" in sec
 
 

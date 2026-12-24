@@ -99,3 +99,26 @@ def test_tootuse_maara_uuendus_on_tabeli_viimane_uuendus(sait):
     """Kontrollija leid 24.12.2026: lehel oli andmete viimase muutuse päev, aga Eurostat oli tabelit hiljem uuendanud."""
     tabel = [r["uuendatud"] for r in andmekiht.loe_csv(JUUR / "sait" / "sisu" / "tabelite-uuendused.csv") if r["tabel"] == "une_rt_m"]
     assert tabel and sait[1]["tootuse-maar"].uuendatud >= max(tabel)
+
+
+def test_kuhu_liikuda_ja_oma_ettevote_algavad_kiirema_andmega(sait):
+    """Kadri 24.12.2026: ees on see, mis muutub kiiresti; kord aastas uuenev hõive ja käive on allpool."""
+    lehed = sait[2]
+    jrk = lambda h: re.findall(r'<section class="jaotis"[^>]*id="([^"]+)"', h)  # noqa: E731
+    assert jrk(lehed["liikuda.html"]) == ["vabad", "it", "ametid", "tooandjad"]
+    assert jrk(lehed["ettevote.html"]) == ["uued", "suurus", "korval"]
+    pea = lehed["ettevote.html"].split('<section class="jaotis"')[0]
+    if sait[1]["uued-ettevotted"].lisa["X"]["kasvu_osa"]:
+        assert "e-residentide ettevõtted" in pea  # kasvu ei näidata ilma selle põhjuseta
+
+
+def test_vabade_kohtade_pealkirja_suund_tuleb_andmetest(sait):
+    import copy
+    A, N = sait[0], sait[1]
+    for kordaja, sona in ((1.2, "kasvas"), (0.8, "vähenes"), (1, "sama palju")):
+        vk = copy.deepcopy(N["vabad-kohad"])
+        eel = L._arvuks(L.eelmine(vk)[1])
+        vk.vaartus = eel * kordaja
+        for r in vk.lisa["alad"]:
+            r["arv"] = 1
+        assert sona in L.liikuda(A, {**N, "vabad-kohad": vk}, datetime.date(2026, 12, 24))[1]

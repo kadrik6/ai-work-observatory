@@ -1018,7 +1018,7 @@ def it_liikuda(A, N, O):
             '<li><b>Oskused.</b> Kahe katse tulemused lähevad lahku: '
             f'<a href="suund.html#arendajale">„Mis muutub arendaja oskustes?“</a><small>Katsed ja IT-kuulutuste loendus on lehel „{kys("suund")[2]}“</small></li>']
     if kv:
-        read.append(f'<li><b>Kuulutused.</b> {kv["k"]}<small><a href="{CV_URL}">CV.ee</a>, seire loendus (<a href="{KUULUTUSTE_ARVUD}">iga päeva arvud</a>). Signaal, mitte statistika: kuulutus ei ole töökoht'
+        read.insert(0, f'<li><b>Kuulutused.</b> {kv["k"]}<small><a href="{CV_URL}">CV.ee</a>, seire loendus (<a href="{KUULUTUSTE_ARVUD}">iga päeva arvud</a>). Signaal, mitte statistika: kuulutus ei ole töökoht'
                     + (f' ja seire on portaale lugenud alates {kp(aknad[1][0])}' if aknad else '') + '</small></li>')
     read.append(oska_ikt(faktiread(A)))
 
@@ -1179,7 +1179,8 @@ def ametiryhmad_jaotis(am):
     yhe = am.lisa["hype"]
     enim = max(am.lisa["kasv"], key=lambda r: r["d"])
     return jaotis("ametid", "Millistes ametites on tööd juurde tulnud?",
-                  f'Kõige rohkem inimesi lisandus rühma „{e(enim["nimi"])}“: <b>{tuhat(enim["v0"])}-lt {tuhat(enim["v1"])}-le</b>.',
+                  f'Hõive kasvas {am.periood} selgelt <b>{am.tekst} ametirühmas</b>, neist {sum(r["avatud"] < 50 for r in am.lisa["kasv"])} on tehisarule vähe avatud. '
+                  f'Kõige rohkem inimesi lisandus rühma „{e(enim["nimi"])}“: {tuhat(enim["v0"])}-lt {tuhat(enim["v1"])}-le.',
                   f'<div class="kaks">{figuur(f"Hõive muutus {am.periood}, %", "Ametirühmad, kus muutus oli vähemalt 2000 inimest ja 10%; „avatud“ = üle poole töötajatest on ILO astmega 1–4 ametites", J.muutus(read, -40, 45, "Selgelt kasvanud ja kahanenud ametirühmad", k=0, fookus=rr.index(enim)), [(am.allikas, am.url, "")])}'
                   f'<div>{nr_kast(am, True, suur=False)}</div></div>',
                   ei_naita="Seda, kas muutus jätkub või kas nendesse ametitesse on lihtne liikuda."
@@ -1196,12 +1197,18 @@ def vabad_kohad(n):
     if peidus < 0:
         raise AndmeViga("PAV011: tegevusalade summa on suurem kui kokku")
     kindel = suurim["arv"] > peidus
-    read = [(r["nimi"], r["arv"], (f'aasta varem {arv(r["eel"])}' if r["eel"] is not None else "aasta varem ei avaldatud")
+    read = [(r["nimi"], r["arv"], (f'varem {arv(r["eel"])} kohta' if r["eel"] is not None else "varem ei avaldatud")
              + (f' · tööle võeti {arv(r["voeti"])}' if r["voeti"] is not None else "")) for r in sorted(alad, key=lambda r: -r["arv"])]
     lopp = (int(suurim["arv"]) // 500 + 1) * 500
-    return jaotis("vabad", "Kus on praegu vabu kohti?",
-                  f'{n.periood.replace("kvartal", "kvartalis")} oli {"kõige rohkem vabu ametikohti" if kindel else "avaldatud aladest kõige rohkem vabu ametikohti"} alal „{e(suurim["nimi"])}“: <b>{arv(suurim["arv"])} kohta {n.tekst}-st</b>.',
-                  f'<div class="kaks">{figuur("Vabad ametikohad tegevusala järgi", f"Eesti, {n.periood}; hallis reas on ka kvartali jooksul tööle võetud inimesed", J.ribad(read, lopp, "Vabad ametikohad tegevusala järgi", uhik="", fookus=0), [(n.allikas, n.url, "")])}'
+    # Muutus ees (Kadri 24.12.2026): kus kohti juurde tuli. Suurim ala jääb samasse vastusesse, sest seda näitab ka joonis.
+    juurde = sorted((r for r in alad if r["eel"] is not None and r["arv"] > r["eel"]), key=lambda r: r["eel"] - r["arv"])
+    vastus = (f'{n.periood.replace("kvartal", "kvartalis")} oli {"kõige rohkem vabu ametikohti" if kindel else "avaldatud aladest kõige rohkem vabu ametikohti"} '
+              f'alal „{e(suurim["nimi"])}“: <b>{arv(suurim["arv"])} kohta {n.tekst}-st</b>.')
+    if juurde:
+        j = juurde[0]
+        vastus += (f' Aastaga lisandus neid avaldatud aladest kõige rohkem alal „{e(j["nimi"])}“: {arv(j["eel"])} → {arv(j["arv"])}.')
+    return jaotis("vabad", "Kus on praegu vabu kohti?", vastus,
+                  f'<div class="kaks">{figuur("Vabad ametikohad tegevusala järgi", f"Eesti, {n.periood}; hallis reas on vabade kohtade arv aasta varem ja kvartali jooksul tööle võetud inimesed", J.ribad(read, lopp, "Vabad ametikohad tegevusala järgi", uhik="", fookus=0), [(n.allikas, n.url, "")])}'
                   f'<div>{nr_kast(n, True)}</div></div>',
                   ei_naita="Ametit ega palka: statistika on tööandja tegevusala järgi. "
                            "Osa alade vabade kohtade arvu Statistikaamet ei avalda, need alad jäävad joonisest välja.")
@@ -1215,16 +1222,22 @@ def liikuda(A, N, tana):
     vahe = sum(r["avatud"] < 50 for r in kasv)
     if vahe * 2 <= len(kasv):
         raise AndmeViga("Leht „Kuhu liikuda?“ ütleb, et enamik kasvanud rühmi on tehisarule vähe avatud; andmed seda ei näita")
-    h1 = f'Hõive kasvas {am.periood} selgelt <b>{am.tekst} ametirühmas</b>, neist {vahe} on tehisarule vähe avatud'
-    lause = (f'Vabu ametikohti oli {vk.periood.replace("kvartal", "kvartalis")} {vk.tekst}, {vk.vordlus.split(" (")[0]}. '
-             'Vähe avatud rühmas on alla poole töötajatest ametis, kus tehisaru saab ILO hinnangul teha osa ülesannetest.')
-    out = [pea(h1, lause, [(am.allikas, am.url, f"uuendatud {kp(am.uuendatud)}"), (vk.allikas, vk.url, ""),
-                           ("ILO 2025", kasvavad.ILO_URL, "")], kys("liikuda")[3])]
+    # Ees on see, mis muutub kord kvartalis ja sagedamini; hõive ametirühmade kaupa uueneb kord aastas ja on allpool
+    # (Kadri 24.12.2026: põhifookuses on see, mis muutub kiiresti ja on samas oluline).
+    eel = eelmine(vk)[1]
+    p = (vk.vaartus / _arvuks(eel) - 1) * 100
+    if round(abs(p)) == 0:
+        h1 = f'Vabu ametikohti oli sama palju kui aasta varem: <b>{vk.tekst}</b>'
+    else:
+        h1 = f'Vabade ametikohtade arv {"kasvas" if p > 0 else "vähenes"} aastaga <b>{pr(abs(p), 0)}%</b>'
+    lause = (f'{vk.periood.replace("kvartal", "kvartalis")} oli neid {vk.tekst}, aasta varem {eel}. '
+             'Allpool on vabad kohad tegevusala järgi, IT kohta ka värsked kuulutused, ja ametid, kus töötajaid on aastatega juurde tulnud.')
+    out = [pea(h1, lause, [(vk.allikas, vk.url, f"uuendatud {kp(vk.uuendatud)}")], kys("liikuda")[3])]
     out.append('<p class="oma-amet">Otsid enda ametile lähedasi ameteid? <a href="index.html#minu-amet">Vali oma amet avalehel</a>: '
                'kaart näitab ametirühmi, mille oskused kattuvad sinu ameti oskustega. '
                f'Töötukassa <a href="{M.TK_NOUSTAMINE}">karjäärinõustamine</a> on tasuta ka töötavale inimesele.</p>')
-    out.append(ametiryhmad_jaotis(am))
-    out.append(vabad_kohad(vk))
+    kk = N.get("it-kuulutused-ai") or N["kuulutused-ai"]
+    out += [vabad_kohad(vk), it_liikuda(A, N, kk.lisa["O"]), ametiryhmad_jaotis(am)]
     W = wef()
     we = W["eesti"]
     rr_ = [(a["nimi"], a["neto"], "") for a in sorted(we["ametid"], key=lambda a: -a["neto"])]
@@ -1241,8 +1254,6 @@ def liikuda(A, N, tana):
                       f'Nii väikese rühma aastamuutusi tööjõu-uuring täpselt ei mõõda, seepärast seire suunda ei tõlgenda.</p></div></div>',
                       ei_naita=WEF_EI + " Statistikaameti klienditeenindajate rühm ei ole täpselt sama mis WEF-i „customer service workers“.",
                       lisa=wef_vordlus(W), lisa_pealkiri="Võrdlus maailmaga"))
-    kk = N.get("it-kuulutused-ai") or N["kuulutused-ai"]
-    out.append(it_liikuda(A, N, kk.lisa["O"]))
     return "".join(out), h1
 
 
@@ -1286,8 +1297,10 @@ def uued_jaotis(n):
         eres = (f'<p>Seire hinnangul andsid e-residentide ettevõtted umbes {pr(X["kasvu_osa"], 0)}% kasvust ja olid umbes '
                 f'{pr(X["read"][-1]["osa"], 0)}% registreerimistest. Hinnang võrdleb kahte allikat, mis loendavad ettevõtteid eri moodi.</p>'
                 f'<p class="allikas">Allikas: <a href="{e(L["R"]["url"])}">e-residentsuse andmelaud</a>, uuendatud {kp(L["R"]["uuendatud"])}.</p>')
-    return jaotis("uued", "Kui palju uusi ettevõtteid tekib ja mis alal?",
-                  f'{n.periood.replace("kvartal", "kvartalis")} registreeriti <b>{n.tekst} ettevõtet</b>, {L["vrd"]}.',
+    (pn, pa, pb), (_, ta_, tb) = L["ryhmad"][0], L["ryhmad"][2]
+    return jaotis("uued", "Mis alal uusi ettevõtteid tekib?",
+                  f'Alal „{pn}“ registreeriti <b>{arv(pb)} ettevõtet</b>, aasta varem {arv(pa)}. '
+                  f'Väljaspool info ja side ala muutus arv vähem: {arv(ta_)} → {arv(tb)}.',
                   f'<div class="kaks">{figuur("Uute registreerimiste arvu muutus aastaga, %", f"{n.periood} võrreldes aasta varasemaga; „programmeerimine“ on EMTAK-i jagu 62", J.muutus(read, alla, lopp, "Registreerimiste muutus alade kaupa", fookus=0), [(n.allikas, n.url, "")])}'
                   f'<div>{nr_kast(n, True)}{eres}</div></div>',
                   ei_naita="Seda, kui paljud uued ettevõtted tegutsema hakkavad või ellu jäävad. Tegevusala märgib asutaja ise ja "
@@ -1296,13 +1309,20 @@ def uued_jaotis(n):
 
 def ettevote(A, N, tana):
     """Oma ettevõtte kaalujale (projekti juhise teine lugeja). Ainult allikad, mis saidil juba olid, ja MTA konto tingimused."""
-    m = N["vaikefirma-kaive"]
-    h1 = (f'Pooltel kuni ühe töötajaga ettevõtetel oli {m.lisa["aasta"]}. aastal käive '
-          f'<b>alla {arv(m.lisa["piir"])} euro</b>')
-    lause = ('Arvesse läksid ainult müügituluga ettevõtted, ka kinnisvara- ja valdusfirmad; ühe inimese äri teenistust see ei näita. '
-             'Allpool on väikeettevõtete käive ja kasum, alustamine palgatöö kõrvalt ja uued ettevõtted.')
-    out = [pea(h1, lause, [(m.allikas, m.url, f"seis {kp(m.uuendatud)}")], kys("ettevote")[3]),
-           ettevotete_suurus(m), korval_jaotis(N["korval-ettevotjad"]), uued_jaotis(N["uued-ettevotted"]),
+    m, u = N["vaikefirma-kaive"], N["uued-ettevotted"]
+    # Ees on kvartaliarv, mis muutub kõige kiiremini (Kadri 24.12.2026). E-residentide osa on kohe selle all, sest muidu
+    # loeb lugeja kasvu ainult Eesti elanike alustamisena.
+    X = u.lisa["X"]
+    h1 = f'Uusi ettevõtteid registreeriti <b>{u.lisa["vrd"]}</b>'
+    lause = (f'{u.periood.replace("kvartal", "kvartalis")} lisandus neid {u.tekst}'
+             + (f'; seire hinnangul andsid e-residentide ettevõtted kasvust umbes {pr(X["kasvu_osa"], 0)}%' if X["kasvu_osa"] else "") + '. '
+             f'Pooltel müügituluga ettevõtetel, kus on kuni üks töötaja, oli {m.lisa["aasta"]}. aastal käive alla {arv(m.lisa["piir"])} euro.')
+    alus = [(u.allikas, u.url, f"uuendatud {kp(u.uuendatud)}")]
+    if X["kasvu_osa"]:
+        alus.append(("e-residentsuse andmelaud", u.lisa["R"]["url"], ""))
+    alus.append((m.allikas, m.url, f"seis {kp(m.uuendatud)}"))
+    out = [pea(h1, lause, alus, kys("ettevote")[3]),
+           uued_jaotis(u), ettevotete_suurus(m), korval_jaotis(N["korval-ettevotjad"]),
            '<p class="viide">Kui paljud ettevõtted sinu tegevusalal tehisaru kasutavad, näed '
            '<a href="index.html#ettevotja">avalehel</a>. EIS-i tehisaru toetuse ja tööandjate plaanid on lehel '
            f'<a href="kasutus.html#tooandjad">„{kys("kasutus")[2]}“</a>.</p>']
@@ -1638,7 +1658,7 @@ def ettevotete_suurus(n):
             f'Tegevusala on aruandes märgitud põhitegevusala.</p>')
     return jaotis("suurus", "Kui palju ja kui suuri ettevõtteid on?", h2algne, sisu,
                   ei_naita="Seda, kui palju ühe inimese äri omanikule sisse toob. Väikeettevõtte omanik maksab endale sageli dividendi, mitte palka. Siis on tema töötasu ärikasumi sees "
-                           "ja ta ise ei ole töötajate arvus. Kinnisvara- ja valdusfirmad hoiavad vara, see ei ole sama mis "
+                           "ja ta ise ei ole töötajate arvus. Arvestuses on ka kinnisvara- ja valdusfirmad; need hoiavad vara ja see ei ole sama mis "
                            "ühe inimese äri. Tehisaru kasutust alla 10 töötajaga ettevõtetes Statistikaamet ei mõõda.")
 
 
