@@ -1,6 +1,33 @@
 {
  "kandidaadid": [
   {
+   "id": "vjcpTt89KDw",
+   "allikas": "oecd",
+   "pealkiri": "Pourquoi le logement devient-il de moins en moins abordable pour les jeunes ?",
+   "avaldatud": "2026-12-24",
+   "url": "https://www.youtube.com/watch?v=vjcpTt89KDw",
+   "leitud": "2026-12-24",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "G8jHINqTyl4",
+   "allikas": "oecd",
+   "pealkiri": "Why is housing becoming less affordable for young people?",
+   "avaldatud": "2026-12-23",
+   "url": "https://www.youtube.com/watch?v=G8jHINqTyl4",
+   "leitud": "2026-12-24",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "rASkB0YnmTM",
+   "allikas": "oecd",
+   "pealkiri": "How does foreign bribery work and what do countries do to fight it?",
+   "avaldatud": "2026-12-23",
+   "url": "https://www.youtube.com/watch?v=rASkB0YnmTM",
+   "leitud": "2026-12-24",
+   "olek": "teemaväline"
+  },
+  {
    "id": "7fZ3jWzCzYg",
    "allikas": "ilo",
    "pealkiri": "Labour law compliance in Egypt’s textile and garment sector",
@@ -3969,36 +3996,6 @@
    "olek": "vana"
   },
   {
-   "id": "lex-fridman-saagar-enjeti",
-   "allikas": "lex-fridman",
-   "pealkiri": "#167 – Saagar Enjeti: Politics, History, and Power",
-   "avaldatud": "2021-03-14",
-   "url": "https://lexfridman.com/saagar-enjeti/",
-   "tekst_url": "https://lexfridman.com/saagar-enjeti/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-cal-newport",
-   "allikas": "lex-fridman",
-   "pealkiri": "#166 – Cal Newport: Deep Work, Focus, Productivity, Email, and Social Media",
-   "avaldatud": "2021-03-05",
-   "url": "https://lexfridman.com/cal-newport/",
-   "tekst_url": "https://lexfridman.com/cal-newport/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-josh-barnett",
-   "allikas": "lex-fridman",
-   "pealkiri": "#165 – Josh Barnett: Philosophy of Violence, Power, and the Martial Arts",
-   "avaldatud": "2021-03-01",
-   "url": "https://lexfridman.com/josh-barnett/",
-   "tekst_url": "https://lexfridman.com/josh-barnett/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
-  },
-  {
    "id": "mindscape-ama-december-2026",
    "allikas": "mindscape",
    "pealkiri": "AMA | December 2026",
@@ -4975,7 +4972,7 @@
   "uttv": 44543,
   "tds": "UC9ptGynkOPe3vFRW6otoI3g"
  },
- "uuendatud": "2026-12-23",
+ "uuendatud": "2026-12-24",
  "vead": [],
  "nahtud_vanad": [
   "-1xJ1vQXH6M",
