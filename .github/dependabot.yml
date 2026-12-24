@@ -14,6 +14,9 @@ updates:
         patterns: ["*"]
   - package-ecosystem: pip
     directories: [/tehisaru-seire, /hanked]
+    # Nõuded on kujul „>=“. Ilma selle reata tõstis Dependabot alampiire (PR 192: pillow>=13, mis ei toeta Python 3.10, mida
+    # CI testib). increase-if-necessary tõstab alampiiri ainult siis, kui praegune ei luba uut versiooni või kui see on turvaauk.
+    versioning-strategy: increase-if-necessary
     schedule:
       interval: monthly
     open-pull-requests-limit: 2
