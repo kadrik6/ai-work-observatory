@@ -1655,7 +1655,7 @@ LIIKUVAD = (
                          ("vabad-kohad", "Vabu ametikohti"))),
     ("Tehisaru kasutus Eestis", (("tooalane-kasutus", "Hõivatuid, kes kasutasid tööl tehisaru"),
                                  ("kasutus-koik", "Inimesi, kes kasutasid tehisaru üldse"))),
-    ("Oma ettevõte", (("uued-ettevotted", "Uusi ettevõtteid"),)),
+    ("Oma ettevõte", (("uued-ettevotted", "Uusi ettevõtteid (ka FIE-d)"),)),
 )
 EEL = re.compile(r"(aasta varem|jaanuaris|veebruaris|märtsis|aprillis|mais|juunis|juulis|augustis|septembris|oktoobris|"
                  r"novembris|detsembris) (\d[\d\s\u202f\xa0]*(?:,\d+)?%?)")
