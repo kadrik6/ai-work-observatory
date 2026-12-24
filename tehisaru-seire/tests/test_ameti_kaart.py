@@ -260,7 +260,7 @@ def test_it_ploki_arvud_tulevad_failist_ja_kahte_allikat_ei_segata(ehitatud):
     y = max(lop)
     lp = N["ikt-lopetajad"]
     assert lp.vaartus == lop[y] and lp.periood == f"{y - 1}/{y}. õppeaasta" and f"aasta varem {lop[y - 1]}" in lp.vordlus
-    assert lp.uuendatud == max(r["uuendatud"] for r in read if r["tabel"] == "HT301")
+    assert lp.uuendatud == andmekiht.stat_lehe_kp("HT301")
     sec = _jaotis(lehed["liikuda.html"], "it")
     det = sec[sec.index("<details>"):]
     t = _tekst(det)

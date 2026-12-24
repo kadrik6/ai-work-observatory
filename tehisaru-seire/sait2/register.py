@@ -28,7 +28,7 @@ sys.path.insert(0, str(SAIT))
 import kasvavad  # noqa: E402
 import kuulutuste_loend  # noqa: E402
 import mudelid  # noqa: E402
-from andmekiht import AndmeViga  # noqa: E402
+from andmekiht import AndmeViga, stat_lehe_kp  # noqa: E402
 from komponendid import kp, pr  # noqa: E402
 
 SISU = SAIT / "sisu"
@@ -253,6 +253,9 @@ def koosta(A, tana=None):
     def lisa(nr):
         if nr.id in N:
             raise AndmeViga(f"Register: number {nr.id} kaks korda")
+        sa = re.match(r"Statistikaamet, ([A-Z]+\d+)", nr.allikas)
+        if sa:  # lugejale sama kuupäev, mis lingitud tabelilehel; API ajatempel erineb sellest (kontrollija leid 24.12.2026)
+            nr.uuendatud = stat_lehe_kp(sa.group(1))
         N[nr.id] = nr
         return nr
 

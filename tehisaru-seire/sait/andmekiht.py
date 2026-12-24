@@ -246,6 +246,14 @@ def loe_csv(p):
         return list(csv.DictReader(f))
 
 
+def stat_lehe_kp(tabel):
+    """Statistikaameti tabelilehe „Viimane uuendus“ (sait/lae_stat_lehed.py). Sama kuupäeva näeb lugeja, kui avab lingi."""
+    for r in loe_csv(Path(__file__).resolve().parent / "sisu" / "stat-lehtede-kuupaevad.csv"):
+        if r["tabel"] == tabel:
+            return r["uuendatud"]
+    raise AndmeViga(f"sisu/stat-lehtede-kuupaevad.csv: tabel {tabel} puudub; lisa see faili sait/lae_stat_lehed.py")
+
+
 def loe_json(p):
     return json.loads(Path(p).read_text(encoding="utf-8"))
 

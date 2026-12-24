@@ -45,6 +45,7 @@ jobs:
           python sait/lae_ametid.py || echo "HOIATUS ametirühmade aastaread jäid eelmise seisuga"
           python sait/lae_valdkonnad.py || echo "HOIATUS tööportaalide valdkondade päevarida jäi lisamata"
           python sait/lae_uuendused.py || echo "HOIATUS tabelite uuendamise kuupäevad jäid eelmise seisuga"
+          python sait/lae_stat_lehed.py || echo "HOIATUS Statistikaameti tabelilehtede kuupäevad jäid eelmise seisuga"
           python sait/lae_it_naitajad.py || echo "HOIATUS Statistikaameti ettevõtete tabeli näitajate loend jäi eelmise seisuga"
           python sait/lae_mudelid.py || echo "HOIATUS Epoch AI koondindeks jäi eelmise seisuga"
           python sait/lae_indeed.py || echo "HOIATUS Indeedi AI-jälgija jäi eelmise seisuga"
@@ -71,7 +72,7 @@ jobs:
                   tehisaru-seire/sait/sisu/ryhmad.csv \
                   tehisaru-seire/sait/sisu/ee-hoive-ametid-aastad.csv \
                   tehisaru-seire/sait/sisu/toopakkumised-valdkonnad.csv \
-                  tehisaru-seire/sait/sisu/reg-tootud-kuud.csv tehisaru-seire/sait/sisu/tabelite-uuendused.csv \
+                  tehisaru-seire/sait/sisu/reg-tootud-kuud.csv tehisaru-seire/sait/sisu/tabelite-uuendused.csv tehisaru-seire/sait/sisu/stat-lehtede-kuupaevad.csv \
                   tehisaru-seire/sait/sisu/ikt-ope.csv \
                   tehisaru-seire/sait/sisu/ettevotlus.json tehisaru-seire/sait/sisu/e-residentsus.json \
                   tehisaru-seire/sait/sisu/it-naitajad.json tehisaru-seire/sait/sisu/mudelite-voimekus.json \
