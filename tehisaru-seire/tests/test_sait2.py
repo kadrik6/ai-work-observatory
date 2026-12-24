@@ -32,7 +32,7 @@ def test_lehtede_loend(ehitatud):
     _, _, lehed = ehitatud
     assert {f for f in lehed if not f.startswith("laud-")} == {"index.html", "too.html", "kasutus.html", "suund.html",
                                                               "liikuda.html", "ettevote.html", "reeglid.html", "uudised.html",
-                                                              "numbrid.html", "toolaud.html", "saidist.html"}
+                                                              "numbrid.html", "toolaud.html"}
 
 
 def test_igal_lehel_uks_luhike_h1_numbriga(ehitatud):
@@ -134,7 +134,8 @@ def test_uudised_on_ainult_uudiste_lehel_uusimad_ees_kokkuvottega(ehitatud):
     v, _, lehed = ehitatud
     A = andmekiht.lae()
     for f, s in lehed.items():
-        if f == "uudised.html" or f.startswith("laud-"):
+        # Kadri 24.12.2026: ka avaleht näitab viimase nädala olulisemaid uudiseid („mis on muutunud“), ilma kokkuvõteteta
+        if f in ("uudised.html", "index.html") or f.startswith("laud-"):
             continue
         assert 'class="u-rida"' not in s and "Uudised ja otsused" not in s and "Kõik uudised" not in s, f
         # uudiserida (uudise_rida) on ainult uudiste lehel; koondamisteadete register ja riigi otsuste loend on
@@ -493,14 +494,17 @@ def test_varskuse_tabel_on_numbrite_lehel(ehitatud):
     assert "Järgmine oodatav" in sec
 
 
-def test_saidist_leht(ehitatud):
+def test_saidist_lehte_ei_ole_ja_jalus_utleb_olulise(ehitatud):
+    """Kadri 24.12.2026: lehte „Saidist“ ei ole. Jaluses on see, mida lugeja vajab: tagasiside koht, tehisaru abi ja see,
+    et sait ei ole ametlik statistika. Vana aadress suunatakse lehele „Numbrid ja allikad“."""
+    import aadressid
     _, _, lehed = ehitatud
-    s = lehed["saidist.html"]
-    assert "github.com/kadrik6/ai-work-observatory/issues" in s and "isikuandmeid" in s
-    assert "ei ole ametlik statistika" in s and "Claude" in s
+    assert aadressid.VANAD["saidist.html"] == "numbrid.html"
     for f, t in lehed.items():
-        if not f.startswith("laud-"):
-            assert 'href="saidist.html"' in t, f  # jaluses
+        assert "saidist.html" not in t, f
+        jalus = t.split('<footer class="jalus">')[1]
+        assert "github.com/kadrik6/ai-work-observatory/issues" in jalus and "ega ole ametlik statistika" in jalus, f
+        assert "tehisaru abiga" in jalus and 'href="numbrid.html"' in jalus, f
 
 
 def _praegused_aadressid():
@@ -570,25 +574,20 @@ def test_avalik_ehitus_on_ilma_prototuubi_markega(tmp_path):
     assert 'class="proto"' not in s and "Prototüüp uuest ülesehitusest" not in s
 
 
-def test_kest_ja_saidist_tulevad_mallist(ehitatud):
-    """Kadri 13.12.2026 „jah“: HTML tõstetakse Pythonist Jinja2 mallidesse leht korraga. Kest ja Saidist on mallis;
+def test_kest_tuleb_mallist(ehitatud):
+    """Kadri 13.12.2026 „jah“: kest on Jinja2 mallis;
     puuduv mallimuutuja peatab ehituse (StrictUndefined) ja andmed lähevad läbi automaatse escape'i."""
     import mall  # enne jinja2: mall lisab teele repo kausta sait2/kaasas
     import jinja2
     mallid = Path(mall.__file__).parent / "mallid"
-    assert (mallid / "kest.html").exists() and (mallid / "saidist.html").exists()
+    assert (mallid / "kest.html").exists()
     assert mall.MALLID.autoescape and mall.MALLID.undefined is jinja2.StrictUndefined
     with pytest.raises(jinja2.UndefinedError):
         mall.renderda("kest.html", fail="index.html")
     kood = (Path(mall.__file__).parent / "ehita2.py").read_text(encoding="utf-8")
     assert "<!doctype html>" not in kood, "kest peab tulema mallist, mitte Pythoni stringist"
-    leht = ehitatud[2]["saidist.html"]
-    assert "Ava uus teema (issue)" in leht and leht.count("<h1>") == 1
     # escape: & andmetes läheb lehele kujul &amp; (mallis pole käsitsi escape'i vaja)
-    proov = mall.renderda("saidist.html", pea=lambda *a, **k: "", jaotis=lambda i, k, v, s, **kw: s, h1="", repo="",
-                          issues="", kysimused=[{"fail": "x.html", "nimi": "x", "tais": "A & B <i>"}], abi=[], liigid="",
-                          asutused=[])
-    assert "A &amp; B" in proov and "&lt;i&gt;" in proov
+    assert mall.MALLID.from_string("{{ x }}").render(x="A & B <i>") == "A &amp; B &lt;i&gt;"
 
 
 def test_pohivaade_ei_viita_vanale_lehele_mis_suunatakse_tagasi(ehitatud):
@@ -634,7 +633,7 @@ def test_avaleht_kahe_uksega_tootaja_ja_ettevotja(ehitatud):
     import json
     v, _, lehed = ehitatud
     s = lehed["index.html"]
-    assert re.search(r"<h1>Kus sa seisad\? <b>\d+% hõivatutest</b>", s)
+    assert s.index('id="liikuvad"') < s.index('class="uksed"')  # 24.12.2026: enne uksi on see, mis muutub
     assert s.count('class="uks"') == 2 and 'aria-controls="uks-tootaja" aria-pressed="true"' in s
     t, ev = s.index('id="uks-tootaja"'), s.index('id="uks-ettevotja"')
     assert t < ev and 'id="ma-sisend"' in s[t:ev] and s[t:ev].count('data-t="') == 12
@@ -646,7 +645,7 @@ def test_avaleht_kahe_uksega_tootaja_ja_ettevotja(ehitatud):
     assert sev.count('class="ev-r" data-ala=') == len(D["alad"]) - 1 and 'data-ala="C"' not in sev
     assert sev.count('class="ev-r" data-suurus=') == 5 and 'id="ev-ala"' not in sev
     assert "Vali oma tegevusala" not in sev  # pealkirjas ei ole juhist
-    assert 'class="kysimused"' not in s and "<details class=\"uus avaleht-uus\">" in s  # menüü küsimusi teist korda ei ole
+    assert 'class="kysimused"' not in s  # menüü küsimusi teist korda ei ole
     js = (v / "v2.js").read_text(encoding="utf-8")
     assert "data-uks" in js and "#ettevotja" in js and "D.tooliigid[t]" in js and "ev-andmed" in js
 

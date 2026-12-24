@@ -12,7 +12,7 @@ Suuna oma reeglid on selle kausta `CLAUDE.md`-s. Siin on ainult ühised reeglid;
 See juhis käib seire kohta: sait, andmed ja uudised. Kõik allpool olevad reeglid on tööriistad selle eesmärgi jaoks.
 Kontrollija töökord (märked, algallika mõiste, fail `vead.csv`) on failis `tehisaru-seire/sait2/KONTROLL.md`.
 
-**Eesmärk.** Seire aitab otsustada, mis suund võtta: mida õppida, kuhu end rakendada, kas ametit vahetada. Lugeja on töötaja, kelle tööd tehisaru puudutab (kontori- ja spetsialistiametid, arendajad kõige kiiremini), ja inimene, kes kaalub oma ettevõtet. Info on võimalikult täpne, lihtsalt leitav, usaldusväärne ja ilma mürata.
+**Eesmärk.** Seire hoiab lugeja kursis sellega, mis tehisaru ja tööga praegu muutub, ja aitab kiiresti otsustada, mis suund võtta: mida õppida, kuhu end rakendada, kas ametit vahetada. Ees on see, mis muutub kiiresti ja on samas oluline; aeglaselt muutuv info on taustaks. Sait uueneb pidevalt (Kadri 24.12.2026). Lugeja on töötaja, kelle tööd tehisaru puudutab (kontori- ja spetsialistiametid, arendajad kõige kiiremini), ja inimene, kes kaalub oma ettevõtet. Info on võimalikult täpne, lihtsalt leitav, usaldusväärne ja ilma mürata.
 
 **Kui juhis vaikib.** Enne iga tööd küsi, kas see aitab lugejal oma suunda valida, ja lähtu eesmärgist. Testid, turvakontroll, valikureegel ja keelereeglid on tööriistad ning jäävad failidesse CLAUDE.md ja README ning oskustesse. Kui mõni neist läheb selle juhisega vastuollu, kehtib juhis; ütle Kadrile, mis reegel alla jäi.
 

@@ -24,7 +24,7 @@ TANA = datetime.date(2026, 12, 23)
 
 # Jaotised, kus arvud ei ole väited allika kohta: saidi enda kirjeldus (loendur registrist, link lehele „Numbrid ja
 # allikad“), CSV-failide loend (ridade arv; iga rea allikas on failis) ja lehe sisukord.
-ERANDID = {"saidist.html#uueneb", "toolaud.html#andmed"}
+ERANDID = {"toolaud.html#andmed"}
 
 
 @pytest.fixture(scope="module")
@@ -166,4 +166,4 @@ def test_ennustustel_ja_e_residentidel_on_allikalink(sait):
 def test_hoive_joonise_all_on_vordluse_reegel(sait):
     # „+3,7%“ käib ametirühmade kohta, mille arvu Eurostat avaldab mõlemal aastal; reegel peab olema joonise juures.
     assert "ametirühmad, mille arvu Eurostat avaldab mõlemal aastal" in _jaotis(sait[2]["too.html"], "hoive")
-    assert "sait2/register.py" in _jaotis(sait[2]["saidist.html"], "andmed")
+    assert "sait2/register.py" in sait[2]["numbrid.html"].split('<section')[0]

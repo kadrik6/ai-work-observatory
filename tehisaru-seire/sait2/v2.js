@@ -683,7 +683,20 @@ var KOLIS = {
     if (kirjuta && history.replaceState) history.replaceState(null, '', u === 'ettevotja' ? '#ettevotja' : location.pathname + location.search);
   }
   nupud.forEach(function (b) { b.addEventListener('click', function () { ava(b.getAttribute('data-uks'), true); }); });
+  // Uksed on lehe allosas (24.12.2026): peidetud paneelini link ise ei keri, seepärast avab ja kerib skript
+  function lingist() {
+    ava('ettevotja', false);
+    var pais = document.querySelector('.top'), rida = document.querySelector('.uksed');
+    window.scrollTo(0, rida.getBoundingClientRect().top + window.scrollY - (pais ? pais.offsetHeight + 8 : 0));
+  }
   ava(location.hash === '#ettevotja' ? 'ettevotja' : 'tootaja', false);
+  if (location.hash === '#ettevotja') setTimeout(lingist, 0);
+  document.querySelectorAll('.kohe a').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      if (a.getAttribute('href') !== '#ettevotja') { ava('tootaja', false); return; }
+      ev.preventDefault(); if (history.pushState) history.pushState(null, '', '#ettevotja'); lingist();
+    });
+  });
 })();
 
 // Ettevõtja uks: tegevusala ja suuruse valik, kaks lauset (sama loogika mis töölaua sait.js-is; töölaud v2.js-i ei laadi).
