@@ -173,10 +173,6 @@ def test_kaardil_on_koik_27_riiki_oige_varviga(A, sait):
 
 # ------------------------------------------------------------------ uued vaated (5.11.2026)
 
-def _vaade(vid):
-    return next(v for v in ehita.lae_vaated() if v["id"] == vid)
-
-
 def _muudetud(vid, vana, uus):
     v = dict(_vaade(vid))
     assert vana in v["h1"], v["h1"]
@@ -585,8 +581,8 @@ def test_koondamiste_visuaali_pealkiri_tuleb_andmetest(A, sait):
     # Kadri 26.11.2026 (nõrgad numbrid): uudistest kogutud teated ei ole kõigi koondamiste loend. Pealkirjad ütlevad arvu
     # ilma jagajata; kogutud teadete arv ja töökohtade summa on eraldi lauses koos põhjendusega.
     h2 = sait["too.html"].split('id="h-koondamised">')[1].split("</h2>")[0]
-    for pealkiri in (h2, h3):
-        assert "koondamisest" not in pealkiri and "töökohast" not in pealkiri and not re.search(r"\d-st\b", pealkiri), pealkiri
+    for h_ in (h2, h3):
+        assert "koondamisest" not in h_ and "töökohast" not in h_ and not re.search(r"\d-st\b", h_), h_
     ps = sait["too.html"].split('id="h-koondamised-v">')[1].split('<div class="kr-aeg">')[0]
     assert f"Kogutud on {len(j)} koondamisteadet" in ps and f"{kokku} töökohta" in ps and "osakaalu ei arvutata" in ps
 
@@ -997,9 +993,9 @@ def test_eemaldatud_joonised_ei_ole_saidil(sait):
     """Kadri 2.12.2026: need joonised on saidilt ära (maakonnad, tööpakkumised portaalides, Harjumaa ja üks tööandja)."""
     for f, h in sait.items():
         t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h))
-        for pealkiri in ("Kus: osa kõigist vabadest ametikohtadest", "Mitu tööpakkumist on portaalides",
+        for vana_h in ("Kus: osa kõigist vabadest ametikohtadest", "Mitu tööpakkumist on portaalides",
                          "valdkonna ja asukoha järgi", "oli CV Keskuses", "on ühelt tööandjalt", "kõigist töökuulutustest"):
-            assert pealkiri not in t, (f, pealkiri)
+            assert vana_h not in t, (f, vana_h)
         for ank in ("toopakkumised", "tk-kus", "tk-yks"):
             assert f'id="{ank}"' not in h, (f, ank)
 
@@ -1497,7 +1493,6 @@ def test_a1_kujundus_kogu_saidil(A, sait):
     # 30.11.2026 (uus ülesehitus, O9): avaleht ütleb jälle tänase seisu kõigi kohta; agentide pealkiri on lehel „Arendajad ja IT“
     # 1.12.2026 (otsus O1): lugeja otsus on „mis oskust arendada“, seega algab avaleht oskustest; kasutuse number on lead-is.
     # Kui koguja oskusi ei loe, jääb varasem pealkiri.
-    import kasvavad
     lead = tekst(re.search(r'<p class="tutvus">(.*?)</p>', sait["index.html"], re.S).group(1))
     # 2.12.2026 (ring 9, Kadri „A: harjumused ees“): avaleht algab sellest, kui paljud kasutavad ja kus harjumus muutus
     # ring 10 (Kadri 2.12.2026, „A: töö tehnika ette“): pealkiri on Eesti IT-kuulutustest; jagaja on loetava tekstiga kuulutuste tööandjad
@@ -1775,7 +1770,6 @@ def test_teemalehel_ei_korrata_vaiteid_ega_reegleid(A, sait):
     ära. Väited on lehel „Kas see on tõsi?“ ja reeglid lehel „Mida riik ja EL otsustavad?“; teemalehel on kummagi kohta
     üks viiterida. Kadri 11.11.2026 kehtib edasi: teemalehel nimetatakse ainult selle teema reegel."""
     import teemamall as tm
-    from lehed_ulevaade import vaite_teema
     for f, tid, reegleid in ((INIM, "inimesed", 1), ("ettevotted.html", "ettevotted", 1), ("too.html", "too", 1),
                              ("avalik-sektor.html", "avalik-sektor", 2), ("hanked.html", "hanked", 1)):
         h = sait[f]

@@ -2,12 +2,22 @@ name: testid
 
 on:
   push:
+    branches: [main]  # haru testib PR ise; ilma selleta jooksid samad testid iga PR-i juures kaks korda
   pull_request:
 
 permissions:
   contents: read
 
 jobs:
+  kood:  # koodi tervis: surnud kood, defineerimata nimed ja süntaks, mida Python 3.10 ei loe (reeglid: ruff.toml)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install ruff==0.17.8
+      - run: ruff check --no-cache .
   testid:
     runs-on: ubuntu-latest
     strategy:

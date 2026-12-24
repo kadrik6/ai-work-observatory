@@ -79,10 +79,6 @@ def ikt_rida(A, geo):
     return s
 
 
-def _marge(m):
-    return f' <small title="Eurostati märge: {MARGE.get(m, m)}">{m}</small>' if m else ""
-
-
 def it_valdkond(A, voti):
     """CV.ee valdkonna „Infotehnoloogia“ rida failist ai-tookuulutused.json (voti: valdkonniti või oskused)."""
     K = A.get("ai_kuulutused") or {}
@@ -382,7 +378,7 @@ def muutus_tooriistad():
                  [_hantel(n, a, b, 100, sa, sb) for n, a, b, sa, sb in jb])
             + ryhm("Kasutab agendifunktsioone, % Copiloti kuukasutajatest <small>GitHub</small>",
                    [_hantel("GitHub Copilot", gh0, gh1, 100, "2025", "2026")])
-            + ryhm(f"Allalaadimised kuus, miljonit <small>npm</small>",
+            + ryhm("Allalaadimised kuus, miljonit <small>npm</small>",
                    [_hantel(n, a, b, n_lopp, kv(f"{int(kuu[:4]) - 1}{kuu[4:]}"), kv(kuu), uhik="", k=1) for n, a, b in npm])
             + ryhm("Redaktori kasutajad, % vastajatest <small>Stack Overflow</small>",
                    [_hantel(n, a, b, 100, sa, sb) for n, a, b, sa, sb in so]))

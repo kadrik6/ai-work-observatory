@@ -21,7 +21,6 @@ from kes_mida_teeb import (EE, ELK, EUROSTAT, FI, INIMESED, KASUTAS, LYLITI, OPP
 from komponendid import e, kp, pr, tabel
 
 ISIKLIK = "I_IUAIPR"
-F_KONTOR, F_OPPIJAD = "kontoritoo.html", "oppijad.html"
 # Kasutuse eesmärk (Statistikaameti sõnastus: „isiklikes tegevustes“, „tööalaselt“, „õpingutega seoses“): (nimi joonisel, sõna lauses)
 EESMARK = {KASUTAS: ("Mis tahes eesmärgil", "mis tahes eesmärgil"), ISIKLIK: ("Isiklikes tegevustes", "isiklikes tegevustes"),
            TOOL: ("Tööl", "tööl"), OPPES: ("Õpingutes", "õpingutes")}

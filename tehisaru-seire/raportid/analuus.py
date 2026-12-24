@@ -320,7 +320,6 @@ def hantlid(k, K, mid, a0):
 # ---------- tõlgendused ----------
 
 
-
 def kaart(k, K, liik, pealkiri, kehtib, plokid, mids, lisa="", pilt="", lihtne=""):
     """Üks tõlgenduskaart: pealkiri, graafik ja üks lihtne lause on kohe näha,
     põhjendus tekstina (fakt, arvutus, tõlgendus, piirang) avaneb klõpsuga.
@@ -410,8 +409,8 @@ def tolgendused(k, D, K, P):
                      "2026. aasta numbrid on riikide endi avaldused enne Eurostati. Rootsi number on täisarvuni ümardatud ja selle veapiir on ±2 punkti.")],
         ["eurostat-isoc-ai-iaiu", "eurostat-isoc-ai-iaiu-too", "sa-it71", "ssb-14365", "scb-tab6388"],
         pilt=pilt,
-        lihtne=(f"Eesti punkt on Põhjamaade hallil alal ja ELi kriipsust kaugel paremal."
-                + (f" 2026. aastal kasvas kasutus Eestis kõige rohkem." if suurim_kasv == "Eesti" else ""))))
+        lihtne=("Eesti punkt on Põhjamaade hallil alal ja ELi kriipsust kaugel paremal."
+                + (" 2026. aastal kasvas kasutus Eestis kõige rohkem." if suurim_kasv == "Eesti" else ""))))
 
     # 2. IKT lõpetajad ja spetsialistid
     teine = lop["jrk"][1] if lop["koht"] == 1 else lop["jrk"][0]
@@ -493,8 +492,8 @@ def tolgendused(k, D, K, P):
                             *(kk(r26[m], 1 if m == "sa-it1490" else 0) for m in r26)) if None not in r26.values() else ""))],
         ["eurostat-isoc-eb-ai", "sa-it149", "sa-it1490", "dst-itav28", "ssb-ikt"], kys_lisa,
         pilt=pilt,
-        lihtne=(f"Eesti joon tõuseb järsult, aga Põhjamaade joon veel järsemalt, nii et vahe läks laiemaks. "
-                f"Suhtena läheneb Eesti Põhjamaadele, punktides kaugeneb.")))
+        lihtne=("Eesti joon tõuseb järsult, aga Põhjamaade joon veel järsemalt, nii et vahe läks laiemaks. "
+                "Suhtena läheneb Eesti Põhjamaadele, punktides kaugeneb.")))
 
     # 6. Digioskused
     s = dig["s"]

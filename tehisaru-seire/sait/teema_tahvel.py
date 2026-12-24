@@ -148,19 +148,6 @@ def maatriks(P, riigid, nimed, arvt):
 
 # ---------------------------------------------------------------- ettevõtete väikesed joonised
 
-def koha_joon(koht, w=200, h=50):
-    """Eesti koht ELis aastate kaupa (1. koht üleval)."""
-    ys = sorted(koht)
-    X = lambda y: 12 + (y - ys[0]) / ((ys[-1] - ys[0]) or 1) * (w - 30)  # noqa: E731
-    Yk = lambda k: 12 + (k - 1) / 26 * (h - 24)  # noqa: E731
-    d = " ".join(f"{X(y):.1f},{Yk(koht[y]):.1f}" for y in ys)
-    pts = "".join(f'<circle class="tv-pf" cx="{X(y):.1f}" cy="{Yk(koht[y]):.1f}" r="3"/>'
-                  f'<text class="tt-t b" x="{X(y):.1f}" y="{Yk(koht[y]) - 6:.1f}" text-anchor="middle">{koht[y]}.</text>' for y in ys)
-    aa = "".join(f'<text class="tt-t" x="{X(y):.1f}" y="{h - 1}" text-anchor="middle">{y}</text>' for y in (ys[0], ys[-1]))
-    return (f'<svg class="tt-svg tv-joon" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Koht ELis: '
-            + ", ".join(f"{y} {koht[y]}." for y in ys) + f'"><polyline class="tv-lf" points="{d}"/>{pts}{aa}</svg>')
-
-
 def katse_number(leid):
     """Katse peamine number leiu tekstist. Kui muster ei leia, kukub ehitus (number ei tohi vaikselt kaduda)."""
     for muster, silt in [(r"(\d+)% rohkem töid", "+{}% lõpetatud töid"), (r"tunnis (?:keskmiselt )?(\d+)% rohkem", "+{}% pöördumisi tunnis"),
@@ -205,7 +192,6 @@ def ruudud(P, r=12):
     n = sum(p["hinnang"] in ("yle", "vahemik") for p in P)
     return (f'<svg class="tt-svg" viewBox="0 0 {len(P) * (r + 4)} {r + 2}" width="{len(P) * (r + 4)}" height="{r + 2}" role="img" '
             f'aria-label="{n} näitajat {len(P)}-st Põhjamaade tasemel">{"".join(out)}</svg>')
-
 
 
 # ---------------------------------------------------------------- inimeste joonised (Kadri 14.11.2026 valis „A ja B koos“)

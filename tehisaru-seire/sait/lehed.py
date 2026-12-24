@@ -358,12 +358,10 @@ def _pohjamaad(A):
     P = pohjamaade_profiil(A)
     tasemel = [p for p in P if p["hinnang"] in ("yle", "vahemik")]
     maas = [p for p in P if p["hinnang"] not in ("yle", "vahemik")]
-    from abi import OMASTAV
     # Läbivaatus 28.11.2026 (B4): „tasemel“ tähendas Põhjamaade vahemikku (min–max). T&A kulu oli seal ainult Norra tõttu,
     # kuigi Põhjamaade keskmisest jäi Eesti 29% maha. Pealkiri ütleb nüüd vahemiku ja eraldi, mitu jääb keskmisest alla.
     alla_kesk = [p for p in tasemel if p["indeks"] < 100]
     alla_kesk_l = (f', {sonaga(len(alla_kesk))} neist jääb Põhjamaade keskmisest alla' if alla_kesk else "")
-    arv = lambda n: OMASTAV[n] if n in OMASTAV else "mitte ühe"  # noqa: E731  omastav: kolme puhul (keeletoimetus 10.11.2026)
     t_read = [[f'<b>{e(p["nimi"])}</b><small>{e(p["uhik"])}, {p["a"]}</small>', _arvt(p["ee"], p["k"]),
                _arvt(p["pk"], p["k"]), f'{pr(p["indeks"], 0)}', e(PP_HINNANG[p["hinnang"]]),
                f'{p["koht"]}./{p["n"]}'] for p in P]
@@ -471,7 +469,6 @@ LIGIPAAS_TEGU = {"avab_koigile": "avas tööriistad kõigile", "avab_ehitamise_p
 def _ligipaas(A):
     """Kes tohib tehisaru tööriistu ja agente kasutada (Kadri 9.11.2026 12:32: saidile kohe, märkega „töös, kogumine käib“).
     Andmed sisu/ligipaas.json (sait/vota_kaasa.py). Valim on uudistepõhine, seega näitame arve, mitte osakaale."""
-    from abi import a as a_
     from komponendid import tabel
     S = (A.get("ligipaas") or {}).get("sundmused") or []
     if not S:
@@ -640,7 +637,7 @@ def ettevotted(A, vaade, vaated=None):
     """Üks leht (Kadri 14.11.2026; enne kaks alamlehte Kasutus | Tootlikkus ja võimekus).
     Sisu korrastus (Kadri 14.11.2026): iga plokk vastab ühele küsimusele, iga number on lehel üks kord.
     Töölaud (Kadri 14.11.2026 valis näidise „B koos C maatriksiga“): tahvel, Põhjamaade maatriks, siis plokid kokkupandult."""
-    from abi import jaga, link
+    from abi import jaga
     from lehed_teemad import lisa_sihid
     import teema_tahvel as tt
     from avaleht_tahvel import el_jaotus, kulujoon, osariba, ribarida
@@ -725,7 +722,6 @@ def ettevotted(A, vaade, vaated=None):
     P = pohjamaade_profiil(A)
     tasemel = [p for p in P if p["hinnang"] in ("yle", "vahemik")]
     maas = [p for p in P if p not in tasemel]
-    eb_url = "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table"
     # Vastus sõnaga (Kadri 25.11.2026): sõna tuleb numbrist; piirid on teema_tahvel.sona_* ja siin
     PIIR_VAHE_P = 1                        # protsendipunkti: alla selle loetakse vahe Põhjamaadega samaks
     # Kaks tahvlit (1.12.2026): „Kasutab või saab ka kasu?“ on Eesti enda seis, võrdlus teiste riikidega on omaette tahvel

@@ -173,9 +173,3 @@ def alam_h1(vaade, fail, tekst):
     if s is None:
         raise AndmeViga(f"Vaatel {vaade['id']} pole alamlehte {fail}")
     s["h1"] = tekst
-
-
-def seotud(vaated, lingid):
-    """Rida „Seotud“ lehe lõpus (Kadri 6.11.2026 22:27, ettepanek 8): lingid [(vaate id, tekst)] lähedastele teemadele."""
-    li = " · ".join(link(vaated, vid, tekst) for vid, tekst in lingid)
-    return f'<nav class="seotud" aria-label="Seotud teemad"><p><span>Seotud</span> {li}</p></nav>'

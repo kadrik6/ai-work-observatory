@@ -11,6 +11,7 @@
 !LICENSE
 !SISU-LITSENTS.md
 !vercel.json
+!ruff.toml
 !.claude/settings.json
 !.githooks/pre-commit
 !.github/workflows/*.yml

@@ -122,12 +122,6 @@ def loe_json(p):
         return json.load(f)
 
 
-def arv_r(r):
-    """Riikliku numbri esitus allika täpsusega (59 jääb 59-ks, mitte 59,0)."""
-    kohti = len(r["vaartus"].split(".")[1]) if "." in r["vaartus"] else 0
-    return arv(r["v"], kohti)
-
-
 def riik(kood):
     return RIIGID.get(kood, kood)
 
@@ -554,8 +548,6 @@ def andmetabel(x):
     selg = ("Sulgudes Eurostati märgend: " + ", ".join(f"({m}) {LIPUD.get(m, 'märgend')}" for m in mm) + ".") if mm else ""
     return (f'<div class="table-wrap"><table><caption>{e(kogum(x["n"]))}. {selg}</caption>'
             f'<thead><tr><th scope="col">Riik</th>{pea}</tr></thead><tbody>{"".join(read)}</tbody></table></div>')
-
-
 
 
 # ---------- kataloogi abi ----------

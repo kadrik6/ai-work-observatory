@@ -12,7 +12,7 @@ import sys
 import ennustused
 import mudelid
 
-from abi import ARVSONAD, SEESTYTLEV, a, kontrolli, link, jaga, pea, seotud, sonaga
+from abi import ARVSONAD, a, kontrolli, jaga, sonaga
 from andmekiht import AndmeViga
 from komponendid import e, faktid, kp, pr, tbl_div
 import json as _json
@@ -58,8 +58,6 @@ RIIGI_LIIK = {"otsus": "otsus", "eelnõu": "eelnõu", "hange": "hange", "tähtae
 ROLL = {"otsene": "tehisaru otsene põhjus", "osaline": "tehisaru üks põhjus", "kaudne": "tehisaru kaudselt",
         "tulevikus": "tehisaru võib tulevikus",
         "ei_pohjus": "tehisaru pole põhjus", "ei_mainita": "tehisaru ei mainita", "statistika": "statistika"}
-HINNANG = {"tosi": ("peab paika", "ok"), "osaliselt": ("osaliselt", "warn"), "vale": ("vale", "risk"),
-           "eksitav": ("eksitav", "risk"), "kontrollimata": ("kontrollimata", "warn")}
 
 
 def _vaja(A, voti, fail):
@@ -261,7 +259,6 @@ def marge(t, pk, piir=140):
 
 def uudised(A, vaade, vaated=None):
     U = _vaja(A, "uudised", "uudised.jsonl")
-    V = _vaja(A, "uudiste_vaited", "uudiste-vaited.json")
     O = _vaja(A, "uudiste_olek", "uudiste-olek.json")
     kontrolli(vaade, "Eestist ja maailmast", "arvamus")
     U = sorted((dict(r) for r in U), key=lambda r: r["kuupaev"], reverse=True)
@@ -630,17 +627,6 @@ def litsentsid(loend):
 
 # ---------------------------------------------------------------- Hanked
 
-def _tulbad_kihiti(read, lopp, silt_osa):
-    """Püsttulbad kahe kihiga: tehisaru (sinine, all) ja andmed (hall). read: [(aasta, ai, andmed, poolik)]"""
-    t = []
-    for aasta, ai, andm, poolik in read:
-        kokku = (ai + andm) or 1
-        t.append(f'<div class="at2{" poolik" if poolik else ""}"><span class="v">{ai + andm}</span>'
-                 f'<span class="tulp2" style="height:{(ai + andm) / lopp * 100:.2f}%"><i class="k-and" style="height:{andm / kokku * 100:.2f}%"></i>'
-                 f'<i class="k-ai" style="height:{ai / kokku * 100:.2f}%"></i></span><span class="a">{aasta}{"*" if poolik else ""}</span></div>')
-    return f'<div class="tulbad2" role="img" aria-label="{e(silt_osa)}">{"".join(t)}</div>'
-
-
 def _viis_rida(nimi, vaartused, uhik="%", k=1):
     """Üks hankimise viisi näitaja kolme rühma kohta. vaartused: [(rühm, väärtus, fookus)]"""
     lopp = max(v for _, v, _ in vaartused) or 1
@@ -894,7 +880,6 @@ def hanked(A, vaade, vaated=None):
     alam_h1(vaade, "hanked-naited.html", f"**{n_hea} hanget {len(loend)}-st**: hinnati kvaliteeti, pakkumusi oli vähemalt kaks, ei katkenud ¦ "
             "see kirjeldab hankeprotsessi, mitte hanke tulemust")  # B10 28.11.2026
     # Töölaud (Kadri 19.11.2026 valis näidistest „A ja C koos“): tahvel, kuidas hangitakse, head näited, siis plokid kokkupandult.
-    import datetime
     import hanked_tahvel as ht
     import teema_tahvel as tt
     D = ht.Andmed(H, KASITSI, float(A["avalik"]["hanked-innovatsioon"]["vaartus"]))
@@ -936,10 +921,6 @@ def uuringud_too(A):
     if not P:
         return ""
     aastad = P["aastad"]
-    tais = [r for r in aastad if not r["poolik"]]
-    a1 = tais[-1]
-    a0 = next(r for r in tais if r["aasta"] == a1["aasta"] - 2)
-    kord = a1["koik"] / a0["koik"]
     lopp = max(r["koik"] for r in aastad) * 1.12
     tulbad = "".join(f'<div class="at{" prognoos" if r["poolik"] else ""}"><span class="v">{_arv(r["koik"])}</span>'
                      f'<span class="tulp" style="height:{r["koik"] / lopp * 100:.2f}%"></span><span class="a">{str(r["aasta"])[2:]}{"*" if r["poolik"] else ""}</span></div>'
@@ -1093,13 +1074,12 @@ def palkamine(A):
         if av.get("tase"):
             kaotatud += f'<small class="pk-av">tehisarule avatus: <b>{e(av["tase"])}</b></small>'
         kp_ = x.get("koondab_ja_palkab") or {}
-        sig = f'<small class="pk-sig">koondab avatud ameteid ja palkab IT-, andme- või analüütikatöötajaid</small>' if kp_.get("signaal") else ""
+        sig = '<small class="pk-sig">koondab avatud ameteid ja palkab IT-, andme- või analüütikatöötajaid</small>' if kp_.get("signaal") else ""
         read.append(f'<tr><td><b>{e(f)}</b><small>{e(x["sektor"])} · {e(x["omand"])}</small></td><td>{arvud}</td><td>{pohjused}</td>'
                     f'<td>{kaotatud}</td><td>{otsib}{sig}{link_}</td></tr>')
         if x.get("kaotatud_tekst"):
             selgitused.append(f'<li><b>{e(f)}</b>: {e(x["kaotatud_tekst"])}</li>')
     # Andmepealkirjas on arvud numbritega, kui neid on mitu (läbivaatus 28.11.2026, leid K4)
-    n_k = len(kontrollitud)
     h2 = 'Kontrollitud koondajatest'  # B5 (28.11.2026): kogutud loendist murdu ei tehta
     sama_t = (f"; {len(sama)} neist samasse ametiliiki, mida koondab" if sama else "; mitte ükski samasse ametiliiki, mida koondab")
     return f"""

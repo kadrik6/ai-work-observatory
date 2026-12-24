@@ -9,7 +9,6 @@ Lugeja küsib viit asja ja avaleht vastab samas järjekorras:
 5. Kuidas siia jõudsime? (verstapostid 2021–2026, ainult kataloogi ja otsuste faili kontrollitud faktid)
 """
 import datetime
-import json
 import re
 import sys
 
@@ -30,28 +29,6 @@ def numbririda(numbrid):
 
 
 # ---------------------------------------------------------------- 2. Mis sind puudutab: ameti otsing
-
-
-def ameti_otsing():
-    """Otsingukast avalehel (T1, „Mis sind puudutab?“). Andmed on samad, mis Minu ameti lehel (kood ja nimi), et tulemus
-    avaneks Minu ameti lehel aadressiga #amet-XXXX. Ilma JavaScriptita jääb nähtavale tavaline link."""
-    from minu_amet import ametid
-    am = sorted(ametid(), key=lambda a: -a["fte"])
-    if len(am) < 100:
-        raise AndmeViga(f"Ameti otsingus on ainult {len(am)} ametit; Minu ameti andmed on puudu")
-    andm = json.dumps([[a["kood"], a["nimi"]] for a in am], ensure_ascii=False, separators=(",", ":"))
-    return f"""
-<section class="pn sp12 ao" id="puudutab" aria-labelledby="h-puudutab">
-  <div class="pn-h"><h2 id="h-puudutab"><span class="kys">Mis sind puudutab?</span> <b>Vaata oma ametit</b> ¦ näed, kui suure osa ameti ülesannetest saab generatiivne tehisaru ära teha (ILO hinnang) ja kas Eestis on selliseid töökohti koondatud</h2></div>
-  <div class="ao-otsi" hidden>
-    <label for="ao-sisend">Sinu amet</label>
-    <input id="ao-sisend" type="search" autocomplete="off" placeholder="nt raamatupidaja, õpetaja, programmeerija" aria-controls="ao-tulemused" aria-describedby="ao-abi">
-    <p id="ao-abi" class="ps">Kirjuta vähemalt kolm tähte ja vali amet. Loendis on {len(am)} ametit Statistikaameti andmetest.</p>
-    <ul id="ao-tulemused" class="ao-tul" aria-live="polite"></ul>
-  </div>
-  <p class="ao-link"><a href="too-minu-amet.html">Kõik ametid ja ametirühmad →</a></p>
-  <script type="application/json" id="ao-andmed">{andm}</script>
-</section>"""
 
 
 # ---------------------------------------------------------------- 3. Mis viimati juhtus

@@ -6,17 +6,16 @@ Töö vaates (Kadri 5.11 22:22: soovitused 1–5 kehtivad).
 
 Iga pealkirja number tuleb andmetest. Mallist väljas olevad osad kontrollitakse abi.kontrolli() abil.
 """
-import collections
 import csv
 import html
 import re
 from pathlib import Path
 
 import andmekiht as andmed
-from abi import ARVSONAD, a, kontrolli, link, sonaga
+from abi import a, link, sonaga
 from andmekiht import EL, AndmeViga
-from komponendid import KUUD, aastatulbad, allikarida, e, kaart, kp, pr, riik, sihiriba
-from lehed_uudised import KASITSI, _vaja
+from komponendid import KUUD, allikarida, e, kaart, kp, pr, riik
+from lehed_uudised import _vaja
 from pealkiri import taida
 
 SISU = Path(__file__).resolve().parent / "sisu"
@@ -25,7 +24,7 @@ EUROSTAT = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table"
 UNE_URL = "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table"
 HANKED_URL = "https://riigihanked.riik.ee/"
 OECD_KUUPAEV = "2026-11-03"  # OECD avaliku sektori innovatsiooni raport (sama kuupäev teematabelis)
-VOO_PAEVI, VOO_RIDU = 14, 8
+VOO_PAEVI = 14
 
 
 def voo_silt(kuupaev, liik, tana):
@@ -43,11 +42,6 @@ NBSP = "\u00a0"
 def _loe(nimi):
     with open(SISU / nimi, encoding="utf-8") as f:
         return list(csv.DictReader(f))
-
-
-def kuu_nimetav(kuu):
-    """„2026-09“ → „september 2026“."""
-    return f"{KUUD[int(kuu[5:7]) - 1]} {kuu[:4]}"
 
 
 def kuu_seesytlev(kuu):
@@ -100,14 +94,6 @@ def hanked():
 
 
 # ---------------------------------------------------------------- komponendid
-
-def plaat(lbl, big, small="", cmp="", src="", fookus=False, lisa="", href=""):
-    """href: plaadi nimi on link oma jaotisele (sisuloogika 6.11.2026 osa 4, struktuuri kontroll leid 7)."""
-    nimi = f'<a href="{e(href)}">{e(lbl)}</a>' if href else e(lbl)
-    return (f'<div class="plaat"><span class="lbl">{nimi}</span>'
-            f'<span class="big{" s" if fookus else ""}">{big}{f"<small>{small}</small>" if small else ""}</span>'
-            f'{lisa}{f"<span class=cmp>{cmp}</span>" if cmp else ""}<span class="src">{src}</span></div>')
-
 
 # KPI-plaadid Kadri lukustatud valiku „ver1“ järgi (KPI-labor, 7.11.2026 21:46 „lukusta ver1“):
 # kast, kaks rida (3 + 3), number 24 px, silt numbri kohal, lühike allikas, fookus Inimesed;
@@ -214,10 +200,6 @@ KOOPIA_IKOONID = (
     '<svg class="ik ik-ok" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">'
     '<path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" '
     'stroke-linecap="round" stroke-linejoin="round"/></svg>')
-
-
-def _p(x):
-    return ("+" if x > 0 else "") + pr(x)
 
 
 def jarjestus(vaatlused, lopp, viide, viite_nimi, fookus="EE", uhik="%", piir=10):
@@ -719,7 +701,6 @@ def too_eesti(A):
     return f'<div class="g12">{sec_t}</div>', f'<div class="g12">{sec_kv}</div>'
 
 
-
 # Koondajate tegevusala (Kadri 2.12.2026: „värvieristus võiks siin olla ettevõtte valdkonna järgi“). Seire liigitus
 # koondajad.json vaba teksti „sektor“ järgi EMTAK jagude kaupa; rühm, kus on alla kahe ettevõtte, on „muu“ (sisuloogika:
 # igas rühmas vähemalt kaks kirjet). Uus koondaja, mille sektor ei sobi ühegi mustriga, läheb „muu“ alla ega peata ehitust.
@@ -801,9 +782,9 @@ def el_jarjestus(naitaja, fookus="EE", kahanevalt=True, koht_praegu=None, aasta_
     if len(aastad) < min_aastaid:  # järjestuse muutus vajab vähemalt kahte aastat
         return None
     koht = {g: {} for g in v}
-    for a in aastad:
-        for i, g in enumerate(sorted((g for g in v if a in v[g]), key=lambda g: -v[g][a] if kahanevalt else v[g][a]), 1):
-            koht[g][a] = i
+    for y in aastad:
+        for i, g in enumerate(sorted((g for g in v if y in v[g]), key=lambda g: -v[g][y] if kahanevalt else v[g][y]), 1):
+            koht[g][y] = i
     if koht_praegu is not None and koht[fookus].get(aasta_praegu) != koht_praegu:
         raise AndmeViga(f"el-jarjestus.csv: {naitaja} {fookus} {aasta_praegu} koht {koht[fookus].get(aasta_praegu)}, "
                         f"registris {koht_praegu}; käivita python3 sait/lae_el_jarjestus.py")
@@ -879,9 +860,9 @@ def _vabad_jarjestus():
     # alles jäävad tegevusalad, mille arv on avaldatud vähemalt pooltel aastatel; koht arvutatakse nende seas
     arv = {n: v for n, v in arv.items() if len(v) * 2 >= len(aastad)}
     koht = {n: {} for n in arv}
-    for a in aastad:
-        for i, n in enumerate(sorted((n for n in arv if a in arv[n]), key=lambda n: -arv[n][a]), 1):
-            koht[n][a] = i
+    for y in aastad:
+        for i, n in enumerate(sorted((n for n in arv if y in arv[n]), key=lambda n: -arv[n][y]), 1):
+            koht[n][y] = i
     a0, a1 = aastad[0], aastad[-1]
     fookus = next(n for n in koht if koht[n].get(a1) == 1)
     teine = next((n for n in koht if koht[n].get(a0) == 1 and n != fookus), None)
@@ -921,7 +902,7 @@ def vabad_ametikohad():
     if not alad or kokku0 is None:
         raise AndmeViga("vabad-ametikohad.csv: viimase kvartali või aasta varasema kvartali rida puudub")
     muut = (kokku - kokku0) / kokku0 * 100
-    from komponendid import jarjestuse_muutus, lihtribad, tabel
+    from komponendid import tabel
     bump, bump_gt, bump_tbl = _vabad_jarjestus()
     # Maakondade joonis „Kus: osa kõigist vabadest ametikohtadest“ on ära (Kadri 2.12.2026).
     uuendatud = R[0]["uuendatud"]
@@ -968,5 +949,3 @@ def vaite_teema(v):
     if not t:
         raise AndmeViga(f"Väitel {v['id']} pole avalehe tabelis teemat: lisa see VAITE_TEEMA-sse")
     return t
-
-

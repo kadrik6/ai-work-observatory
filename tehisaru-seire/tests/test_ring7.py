@@ -8,7 +8,6 @@ D2 ja F2: Stack Overflow 2026 tööriistarühmade viis esimest ja Eesti tööand
 import copy
 import csv
 import importlib.util
-import io
 import json
 import re
 import sys

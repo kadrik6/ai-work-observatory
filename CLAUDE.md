@@ -14,6 +14,8 @@ Kontrollija töökord (märked, algallika mõiste, fail `vead.csv`) on failis `t
 
 **Eesmärk.** Seire hoiab lugeja kursis sellega, mis tehisaru ja tööga praegu muutub, ja aitab kiiresti otsustada, mis suund võtta: mida õppida, kuhu end rakendada, kas ametit vahetada. Ees on see, mis muutub kiiresti ja on samas oluline; aeglaselt muutuv info on taustaks. Sait uueneb pidevalt (Kadri 24.12.2026). Lugeja on töötaja, kelle tööd tehisaru puudutab (kontori- ja spetsialistiametid, arendajad kõige kiiremini), ja inimene, kes kaalub oma ettevõtet. Info on võimalikult täpne, lihtsalt leitav, usaldusväärne ja ilma mürata.
 
+**Koodi tervis** (Kadri 24.12.2026: „keep the code base healthy … on and on forever till I say something else“). Kood püsib terve, kuni Kadri ütleb teisiti. Iga päev tehakse üks väike korrastus: surnud kood välja, topeltkood kokku, liiga pikk fail või test osadeks, katkine töö korda. Korrastus ei muuda saidi sisu: ehitatud lehed on enne ja pärast ühesugused ning testid on rohelised.
+
 **Kui juhis vaikib.** Enne iga tööd küsi, kas see aitab lugejal oma suunda valida, ja lähtu eesmärgist. Testid, turvakontroll, valikureegel ja keelereeglid on tööriistad ning jäävad failidesse CLAUDE.md ja README ning oskustesse. Kui mõni neist läheb selle juhisega vastuollu, kehtib juhis; ütle Kadrile, mis reegel alla jäi.
 
 **Alati kehtib**
@@ -70,5 +72,6 @@ python3 turvakontroll/arvuti.py                       # kas arvuti on korras
 python3 -m pytest -q -p no:cacheprovider turvakontroll/tests
 python3 -m pytest -q -p no:cacheprovider tooelu-seire/tests
 cd tehisaru-seire && python3 -m pytest -q
+ruff check --no-cache .                               # koodi tervis (pip install ruff==0.17.8), repo juurest
 ```
 Samad testid jooksevad GitHub Actionsis (`.github/workflows/testid.yml`).

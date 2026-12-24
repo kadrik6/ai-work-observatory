@@ -230,10 +230,10 @@ def ulatus_svg(D, S, w=150, h=46):
     out = [f'<line class="tv-ax" x1="4" x2="{w - 4}" y1="28" y2="28"/>',
            f'<rect class="tv-c" x="4" y="22" width="{xa - 4:.1f}" height="12" rx="2"/>',
            f'<rect class="tv-c" x="{xa:.1f}" y="25" width="{xk - xa:.1f}" height="6" rx="1"/>',
-           f'<text class="tt-t" x="4" y="15">statistika</text>']
-    for a in range(t0.year, t1.year + 1):
-        xt = X(datetime.date(a, 1, 1))
-        out.append(f'<line class="tv-ax" x1="{xt:.1f}" x2="{xt:.1f}" y1="35" y2="38"/><text class="tt-t" x="{xt:.1f}" y="46">{a}</text>')
+           '<text class="tt-t" x="4" y="15">statistika</text>']
+    for y in range(t0.year, t1.year + 1):
+        xt = X(datetime.date(y, 1, 1))
+        out.append(f'<line class="tv-ax" x1="{xt:.1f}" x2="{xt:.1f}" y1="35" y2="38"/><text class="tt-t" x="{xt:.1f}" y="46">{y}</text>')
     for j in S["valjas"]:
         out.append(f'<circle class="tv-pf" cx="{X(datetime.date.fromisoformat(j["kuupaev"][:10])):.1f}" cy="28" r="3.5"/>')
     out.append(f'<text class="tt-t f" x="{w - 4}" y="15" text-anchor="end">teated</text>')

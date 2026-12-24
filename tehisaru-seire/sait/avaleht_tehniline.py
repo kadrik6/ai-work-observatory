@@ -156,27 +156,6 @@ def sec_kuulutused(T, avalehel=False):
 </section>"""
 
 
-def sec_tooriistad(A):
-    """Kuidas tööriistad vahetuvad: neli rida Arendajate tööriistade lehe andmetest, link sinna."""
-    import teema_tahvel as tt
-    import toovahendid as tv
-    U = tv.uuring()
-    read = [r for r in tv.tahvli_read(U) if r["kys"] in ("Kui suure osa koodimuudatustest alustab agent?",
-                                                         "Milline tööriist on tööl kõige levinum?", "Mis taandub?")]
-    if len(read) != 3:
-        raise AndmeViga("Avaleht: Arendajate tööriistade tahvlist ei leitud kolme oodatud rida")
-    read.append(tv.kogemuse_rida(tv.kogemus(), U))
-    for r in read:
-        r["leht"] = "too-toovahendid.html"
-    # h2 vastus tuleb tahvli ridadest: levinuim tööriist ja taanduvad (Kadri reegel: pealkiri ütleb vastuse)
-    levinuim, taandub = read[1]["sona"], read[2]["sona"]
-    html = tt.vastustahvel("tooriistad", f"Kuidas tööriistad vahetuvad? <b>{e(levinuim)} on ees, {e(taandub)} {'taanduvad' if ' ja ' in taandub else 'taandub'}</b>",
-                           "Kogu maailma arendajad; iga rida on ühest allikast ja oma skaalal.", read)
-    i = html.rindex("</section>")
-    return ('<div class="sp12">' + html[:i] + '<p class="lk-v"><a href="too-toovahendid.html">Kõik tööriistade andmed →</a></p>'
-            + html[i:] + "</div>")
-
-
 def sec_koondamised(A, vaated):
     """Kes koondab: tehisarule väga avatud ametite koondajad, mis ametid vabanevad ja kas firma samal ajal palkab
     (värbajale: milliste oskustega inimesi on turul). Statistika ulatus on alapealkirjas (Kadri 29.11.2026)."""
@@ -213,61 +192,4 @@ def sec_koondamised(A, vaated):
   </header>
   {tbl}
   <p class="allikas">Allikas: uudised ja ettevõtete tööpakkumiste lehed; loend on uudistest kogutud ega ole täielik. {link(vaated, "too", "Kõik koondamisteated →", "koondamised")}</p>
-</section>"""
-
-
-def uldpilt(A, ein, uus, t_ee, kuu, eeb, vaated):
-    """Eesti üldnäitajad ühe reana (Kadri 29.11.2026: põhitõed ei ole lehe alguses)."""
-    from lehed_ulevaade import kuu_seesytlev
-    m = lambda vid, t, ank="": link(vaated, vid, t, ank)  # noqa: E731
-    return (f'<p class="uld">Eestis kasutab tehisaru {pr(ein["vaartus"])}% inimestest ({ein["aasta"]}, {m("inimesed", "Inimesed")}), '
-            f'tööl {pr(uus["vaartus"])}% hõivatutest, ettevõtetest {pr(eeb["vaartus"])}% ({eeb["aasta"]}, {m("ettevotted", "Ettevõtted")}); '
-            f'töötus oli {kuu_seesytlev(kuu)} {pr(t_ee)}% ({m("too", "Töö")}).</p>')
-
-
-
-def sec_mudelid(A, vaated):
-    """Mida mudelid suudavad: METR-i ülesande pikkuse joonis lehelt „Mudelid“ ja link sinna (ring 10)."""
-    import mudelid as md
-    D = A.get("mudelite_voimekus")
-    if not D:
-        raise AndmeViga("Avaleht vajab faili sisu/mudelite-voimekus.json")
-    K = md.kokkuvote(D)
-    esim, viim = K["esimene"], K["viimane"]
-    (lai, _), (kits, _) = md.horisont_svg(K, 660, False), md.horisont_svg(K, 330, True)
-    return f"""
-<section class="jaotis" id="mudelid" aria-labelledby="h-av-mudelid">
-  <header><h2 id="h-av-mudelid"><span class="kys">Mida mudelid suudavad?</span> <b>Ülesande pikkus kahekordistus {esim["ilmus"][:4]}–{viim["ilmus"][:4]} umbes iga {pr(K["kuid"], 0)} kuu järel</b></h2>
-  <p class="alam">Ülesande pikkus, mille mudel lahendab pooltel kordadel, mõõdetuna inimeksperdi tööajas. Kogu maailma mudelid, METR-i test.</p></header>
-  <div class="kaks">
-  <figure aria-label="Ülesande pikkus, mille mudel lahendab pooltel kordadel">
-    {md._kaks(lai, kits)}
-    {md._viide(D["metr"], f'loetud {kp(D["metr"]["loetud"])}')}
-  </figure>
-  <div class="kulg">{md.faktid([
-      ("Mida see ei näita", "risk", "Test ei ütle, et mudel teeb ära tööpäeva jagu tööd. Ülesanded on tarkvara, masinõpe ja küberturve, "
-       "selgelt piiritletud ja tulemust kontrollib arvuti."),
-  ])}</div>
-  </div>
-  <p class="ps"><a href="mudelid.html">Mudelid: teine test ja kümme kõrgeimat →</a></p>
-</section>"""
-
-
-def sec_kasutajad(A, vaated):
-    """Kes kasutab: üks rida (Kadri 2.12.2026 kaart A: harjumused jäävad üheks reaks koos lingiga). Eesti rahvastik
-    Statistikaameti IT71-st, ametirühmad Eurostatist (ametirühmade lõiget Statistikaamet ei avalda)."""
-    from kes_mida_teeb import EUROSTAT, KASUTAS, SA_INIM, TOOL, Ryhmad, _allikas
-    R = Ryhmad(A)
-    v0, v1 = R.eesti_vaja(KASUTAS, "IND_TOTAL")
-    ict, muud = R.inimene(TOOL, "ISCO_ICT"), R.inimene(TOOL, "ISCO_ICTX")
-    if ict is None or muud is None:
-        raise AndmeViga("ryhmad.csv: IT-spetsialistide või teiste töötajate tööalane kasutus puudub")
-    yn, ya = R.aasta["IT71"], R.aasta["isoc_ai_iaiu"]
-    allikas = _allikas([("Statistikaamet, IT71", SA_INIM.format("IT71"), "avaldatud " + kp(R.kuup["IT71"])),
-                        ("Eurostat, isoc_ai_iaiu", EUROSTAT.format("isoc_ai_iaiu"), "uuendatud " + kp(R.kuup["isoc_ai_iaiu"]))])
-    return f"""
-<section class="jaotis" id="kasutajad" aria-labelledby="h-kasutajad">
-  <header><h2 id="h-kasutajad"><span class="kys">Kes kasutab?</span> <b>{pr(v1)}% Eesti inimestest, aasta varem {pr(v0)}%</b></h2>
-  <p class="alam">Generatiivse tehisaru tööriistad viimase kolme kuu jooksul, 16–74-aastased, {yn}. Tööl kasutas tehisaru {ya}. aastal {pr(ict, 0)}% IT-spetsialistidest ja {pr(muud, 0)}% teistest töötajatest; ametirühmade uuemat numbrit ei ole. Vanuse, eesmärgi ja ametirühma järgi: {link(vaated, "kes", "Kes mida teeb?")}</p></header>
-  {allikas}
 </section>"""

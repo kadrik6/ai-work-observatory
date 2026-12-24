@@ -40,7 +40,6 @@ def asukoht(punktid, el=None, vahemik=None, title=False, sildid=True):
     rida = f'<span class="prof-line">{"".join(osad)}</span>'
     if not sildid:
         return rida
-    ee = next((p for p in punktid if p[3]), None)
     vaike = min(punktid, key=lambda p: p[1])
     suur = max(punktid, key=lambda p: p[1])
     return (f'<div class="loc">{rida}<div class="loc-scale" aria-hidden="true">'
