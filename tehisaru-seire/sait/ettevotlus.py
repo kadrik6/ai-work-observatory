@@ -12,7 +12,7 @@ ainult plokis „Võrdlus ELiga“. Ettevõtete sünde (ER034, ER061U) ei kasuta
 import json
 from pathlib import Path
 
-from andmekiht import AndmeViga
+from andmekiht import AndmeViga, stat_lehe_kp
 from komponendid import allikarida, e, kp, lihtribad, pr, tbl_div
 
 SISU = Path(__file__).resolve().parent / "sisu"
@@ -36,7 +36,10 @@ def lae():
     f = SISU / "ettevotlus.json"
     if not f.exists():
         raise AndmeViga("Ettevõtluse plokk vajab faili sisu/ettevotlus.json (python3 sait/lae_ettevotlus.py)")
-    return json.loads(f.read_text(encoding="utf-8"))
+    T = json.loads(f.read_text(encoding="utf-8"))
+    for v in ("er033", "tks05", "tt217", "tt2170"):  # sama kuupäev, mida lugeja näeb lingitud tabelilehel
+        T[v]["uuendatud"] = stat_lehe_kp(v.upper())
+    return T
 
 
 def joon(seeriad, w=320, h=150, uhik="%", k=1):
