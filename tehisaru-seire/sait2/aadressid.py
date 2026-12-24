@@ -5,14 +5,14 @@ Vahetuse PR paneb need faili vercel.json püsiva suunamisena (301): `python3 sai
 Kuni vahetuseni ei muuda see moodul päris saiti. Ehitus (ehita2.kontrolli_aadressid) peatub, kui siht puudub.
 
 Reeglid:
-  - sama nimega leht (index, too, uudised, saidist) jääb oma aadressile ja suunamist ei vaja;
+  - sama nimega leht (index, too, uudised) jääb oma aadressile ja suunamist ei vaja;
   - siht on lähim jaotis; kui leht kadus (kirjandus, saidikaart), viib aadress teema lehele või avalehele;
   - sihis on ankur ainult siis, kui vana lehe enda ankrud (#amet-2411) ei ole olulised; ankruga siht kirjutab need üle.
 """
 import json
 import sys
 
-SAMA = ("index.html", "too.html", "uudised.html", "saidist.html")
+SAMA = ("index.html", "too.html", "uudised.html")
 
 VANAD = {
     # päris saidi sisulehed (sait/vaated.json, olek „valmis“)
@@ -31,6 +31,7 @@ VANAD = {
     "mudelid.html": "kasutus.html#mudelid",
     "oppijad.html": "kasutus.html#kes",
     "saidikaart.html": "index.html",
+    "saidist.html": "numbrid.html",  # Kadri 24.12.2026: lehte „Saidist“ enam ei ole
     "tehisaru-maarus.html": "reeglid.html#maarus",
     "too-kirjandus.html": "too.html",
     "too-minu-amet.html": "index.html",  # ilma ankruta: jagatud link #amet-2411 jääb alles ja avab ameti kaardi

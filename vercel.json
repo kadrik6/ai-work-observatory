@@ -259,6 +259,16 @@
       "permanent": true
     },
     {
+      "source": "/saidist.html",
+      "destination": "/numbrid",
+      "permanent": true
+    },
+    {
+      "source": "/saidist",
+      "destination": "/numbrid",
+      "permanent": true
+    },
+    {
       "source": "/suudab.html",
       "destination": "/kasutus#mudelid",
       "permanent": true

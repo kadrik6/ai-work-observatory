@@ -86,7 +86,7 @@ def test_kuulutuse_silt_uus_tuleb_avaldamise_kuupaevast(sait):
     assert jaotis.count('class="u-l uus">uus<') == uusi
 
 
-def test_saidist_ei_luba_linki_iga_numbri_juurde(sait):
+def test_ykski_leht_ei_luba_linki_iga_numbri_juurde(sait):
     """Lause „link on iga numbri juures“ ei pidanud paika (kontrollija 23.12.2026). Tagasi tohib see tulla alles siis,
     kui inventuuris ei ole ühtki jaotist, kus on arv, aga allikareal linki ei ole."""
     A, N, lehed = sait
@@ -158,12 +158,6 @@ def test_mudelipakkujate_arvudel_on_oma_allikaleht(sait):
 
 
 # ---------------------------------------------------------------- 3. ringi leiud (PR 181, 23.12.2026)
-
-def test_saidist_nimetab_ka_teise_allika_asutuse(sait):
-    t = re.sub(r"<[^>]+>", "", _jaotis(sait[2], "saidist.html", "andmed"))
-    loend = re.search(r"Allikad: ([^.]*(?:\.ee[^.]*)?)\.", t).group(1)
-    assert "ILO" in loend.split(", ") and "juhtumid" not in loend
-
 
 def test_mida_oppida_ei_vaida_et_baasoskustest_piisab(sait):
     """OECD ei ütle, et teistele „piisab“; raport ütleb, et enamik vajab digioskusi ja oskust andmeid kasutada."""

@@ -200,7 +200,7 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
         vastused[kid] = h1
         tehtud[fail] = (f"{menuu} · Tehisaru seire", sisu)
     sisu, _ = L.tana_leht(A, N, tana, vastused)
-    tehtud["index.html"] = ("Tehisaru seire: täna", sisu)
+    tehtud["index.html"] = ("Tehisaru seire: mis tehisaru ja tööga muutub", sisu)
     sisu, _ = L.uudised_leht(A, N, tana)
     tehtud["uudised.html"] = ("Uudised · Tehisaru seire", sisu)
     # Atom-voog (uurimus 12.12.2026): samad read mis uudiste lehel, uusimad ees. Voog on voolugejale (leiab selle päisest),
@@ -215,8 +215,6 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
     (valjund / "oskused.json").write_text(oskused, encoding="utf-8")
     sisu, _ = L.numbrid_leht(A, N, tana)
     tehtud["numbrid.html"] = ("Numbrid ja allikad · Tehisaru seire", sisu)
-    sisu, _ = L.saidist_leht(A, N, tana)
-    tehtud["saidist.html"] = ("Saidist · Tehisaru seire", sisu)
     # Töölaud (Kadri 11.12.2026): praeguse saidi lauad prototüübi päise all
     kaust = T.ehita_praegune()
     try:
