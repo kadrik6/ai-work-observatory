@@ -15,6 +15,8 @@
 !.claude/settings.json
 !.githooks/pre-commit
 !.github/workflows/*.yml
+!.github/dependabot.yml
+!SECURITY.md
 !tehisaru-seire/**
 !turvakontroll/**
 !tooelu-seire/**

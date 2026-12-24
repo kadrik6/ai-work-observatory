@@ -1,0 +1,37 @@
+name: codeql
+# Koodi turvaskannimine (24.12.2026): GitHubi CodeQL otsib Pythoni koodist ja töövoogudest turvaauke
+# (nt käsu süstimine, ohtlik failitee, liiga laiad töövoo õigused). Leiud on GitHubis Security › Code scanning.
+# Kaasa pandud teek (sait2/kaasas, Jinja2) jääb välja: seda siin ei muudeta.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "33 3 * * 1"   # kord nädalas, sest CodeQL-i reeglid uuenevad ka siis, kui kood ei muutu
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analuus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        keel: [python, actions]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.keel }}
+          build-mode: none
+          config: |
+            paths-ignore:
+              - tehisaru-seire/sait2/kaasas
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:${{ matrix.keel }}"

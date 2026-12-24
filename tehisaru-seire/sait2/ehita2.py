@@ -11,6 +11,7 @@ Ehitus kukub, kui suur number on väljaspool oma kodu, sisemine link ei vii olem
 h1 on üle 80 märgi või ilma numbrita, või lehel on autori nimi.
 """
 import datetime
+import os
 import re
 import shutil
 import sys
@@ -189,6 +190,7 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
     for src in (SAIT / "tokenid.css", SIIN / "v2.css"):  # märkmed välja: need on töö jaoks, mitte avaldamiseks
         (valjund / src.name).write_text(re.sub(r"/\*.*?\*/", "", src.read_text(encoding="utf-8"), flags=re.S), encoding="utf-8")
     (valjund / "v2.js").write_text(re.sub(r"^//.*\n", "", (SIIN / "v2.js").read_text(encoding="utf-8"), flags=re.M), encoding="utf-8")
+    shutil.copytree(SIIN / "fondid", valjund / "fondid")  # kiri saidi enda serverist, mitte Google'ist (24.12.2026)
     (valjund / "pilt" / "logod").mkdir(parents=True)
     for nimi in PILDID:
         shutil.copy(SAIT / "pilt" / nimi, valjund / "pilt" / nimi)
@@ -253,7 +255,20 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
     return valjund, N
 
 
+def kirjuta_versioon(valjund, env):
+    """Verceli ehitusel versioon.json: milline commit on avaldatud ja millal (saidi tervisekontroll, tervis/tervis.py).
+    Tavaline ehitus seda faili ei tee, et sama sisend annaks alati sama väljundi (korrastuste võrdlus enne ja pärast)."""
+    sha = env.get("VERCEL_GIT_COMMIT_SHA", "")
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        return None
+    f = Path(valjund) / "versioon.json"
+    aeg = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    f.write_text(json.dumps({"commit": sha, "ehitatud": aeg}) + "\n", encoding="utf-8")
+    return f
+
+
 if __name__ == "__main__":
     argid = [a for a in sys.argv[1:] if a != "--avalik"]  # --avalik: ilma prototüübi märketa (vahetuse ehitus)
     v, N = ehita(Path(argid[0]) if argid else VALJUND, avalik="--avalik" in sys.argv[1:])
+    kirjuta_versioon(v, os.environ)
     print(f"Valmis: {v} ({len(list(v.glob('*.html')))} lehte, {len(N)} numbrit registris)")
