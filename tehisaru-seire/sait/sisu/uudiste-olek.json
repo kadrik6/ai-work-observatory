@@ -1,55 +1,55 @@
 {
- "viimane_kontroll": "2026-12-24T08:10:00+02:00",
+ "viimane_kontroll": "2026-12-25T08:05:00+02:00",
  "allikad": [
   {
    "nimi": "ERR uudised (RSS)",
-   "ok": true,
-   "markus": "24.12 hommik: esimene päring tühi, teine (html) avanes; asjakohast uut pole (Ragn-Sells juba vaadatud, majandusgeograafi arvamus välja)"
+   "ok": false,
+   "markus": "25.12 hommik: RSS andis tühja vastuse (html ja markdown); asendasin otsinguga site:err.ee, asjakohast uut pole (peapiiskopi jõuluintervjuu välja)"
   },
   {
    "nimi": "ERR News (RSS)",
-   "ok": true,
-   "markus": "24.12 hommik: uut asjakohast pole (Moldova pettusekursused ja Ulla Saare tõlge juba kaetud)"
+   "ok": false,
+   "markus": "25.12 hommik: RSS andis tühja vastuse; otsingus uut asjakohast pole (majandusgeograafi arvamus juba vaadatud)"
   },
   {
    "nimi": "Uudisteotsing (Eesti)",
    "ok": true,
-   "markus": "24.12 hommik: ERR-i Anthropicu hoiatus (ettevõtte enda seisukoht) ja Ragn-Sells (töötajate arvu pole) jäid välja; koondajate otsingud uut ei andnud"
+   "markus": "25.12 hommik: Töötukassa kollektiivsete koondamiste aasta kokkuvõte (Ärileht 24.12) saidile; koondajate jätkuotsingud uut ei andnud"
   },
   {
    "nimi": "Uudisteotsing (maailm)",
    "ok": true,
-   "markus": "24.12 hommik: uusi asjakohaseid lugusid pole (Oracle'i ja Adversarial Hiringu lood juba sees; Allstate, Ford ja CIO küsitlus ilma algallikata välja)"
+   "markus": "25.12 hommik: St. Louisi Fedi ettevõtete küsitlus arhiivi; Challengeri 142 393 on novembri aruande kordus, India valitsuse vastus ja Google ATLAS (ettevõtte enda andmed, 15.12) välja"
   },
   {
    "nimi": "Challenger kuuaruanne",
    "ok": true,
-   "markus": "24.12: Challengerit ei kontrollitud (järgmine 7.1.2027)"
+   "markus": "25.12: ei kontrollitud (järgmine 7.1.2027)"
   },
   {
    "nimi": "Arenguseire Keskus (RSS)",
    "ok": true,
-   "markus": "24.12 hommik: uusim 21.12 (Arenguseire tuntus), uut pole"
+   "markus": "25.12 hommik: uusim 21.12 (Arenguseire tuntus), uut pole"
   },
   {
    "nimi": "Eesti.ai uudised",
    "ok": true,
-   "markus": "24.12 hommik: uusim 11.12, uut pole"
+   "markus": "25.12 hommik: uusim 11.12, uut pole"
   },
   {
    "nimi": "Statistikaamet uudised",
    "ok": true,
-   "markus": "24.12 hommik: uusim 22.12 eluaseme hinnaindeks, uut asjakohast pole"
+   "markus": "25.12 hommik: uusim 22.12, uut asjakohast pole"
   },
   {
    "nimi": "Riigi otsingud (site: ja uudised)",
    "ok": true,
-   "markus": "24.12 hommik: Eesti.ai nõukoja 6.11 protokoll (avaldatud 18.12) arhiivi; justdigi riskihalduse koolitus ja asekantsleri nimetamine välja"
+   "markus": "25.12 hommik: uut pole (valitsuse viimane istung 29.12; TI-Hüppe keelemudeli hange juba hangete loendis)"
   },
   {
    "nimi": "OECD uudised (otsing)",
    "ok": true,
-   "markus": "23.12 hommik: uut OECD uudist pole"
+   "markus": "25.12 hommik: uut OECD uudist pole"
   },
   {
    "nimi": "Riikide strateegiad",
