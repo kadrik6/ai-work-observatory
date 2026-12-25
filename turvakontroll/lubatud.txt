@@ -20,6 +20,10 @@ tooelu-seire/*
 hanked/*
 !hanked/*__pycache__*
 
+# Muudatuste logi vanemad kuud (25.12.2026)
+logi/*
+!logi/*__pycache__*
+
 # Turvakontroll ise, ilma privaatsete loenditeta (keelatud-*.txt, KLASSID.md)
 turvakontroll/README.md
 turvakontroll/lubatud.txt

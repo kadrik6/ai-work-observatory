@@ -456,9 +456,26 @@ def test_strateegiad_ja_eesti_otsused_on_reeglite_lehel(ehitatud):
         assert x["url"].replace("&", "&amp;") in st, x["riik"]
     assert "ei võrrelda" in st
     riik = [u for u in A["uudised"] if u.get("teema") == "riik"]
-    maarus = _jaotis(lehed["reeglid.html"], "maarus")
-    assert "Eesti riigi otsused, eelnõud ja tähtajad" in maarus
-    assert maarus.count("<li><a href=") >= len(riik)
+    leht = lehed["reeglid.html"]
+    eesti = _jaotis(leht, "eesti")
+    # Kadri 24.12.2026: ees on see, mis muutub. Eesti otsused on enne ELi määruse ajajoont ja uusim on nähtaval
+    assert leht.index('id="eesti"') < leht.index('id="maarus"')
+    uusim = max((u for u in riik if u.get("riigi_liik") == "otsus"), key=lambda u: u["kuupaev"])
+    ees = eesti.split("<details>")[0]
+    assert uusim["url"].replace("&", "&amp;") in ees
+    assert 1 <= ees.count("<li><a href=") <= 4
+    # iga rida on jaotises täpselt üks kord: uusim vastuses, ülejäänud loendites
+    assert eesti.count("<li><a href=") == len(riik) - 1
+
+
+def test_ametliku_lehe_kuupaev_ei_ole_ehituse_paev():
+    """Kuni 25.12.2026 näitas ELi määruse number „uuendatud“ juures saidi ehitamise päeva."""
+    o = {"id": "x", "allikas": "Euroopa Komisjon, tehisintellekti määruse leht (uuendatud 7.11.2026), artikkel 4"}
+    assert register._lehe_kuupaev(o) == "2026-11-07"
+    with pytest.raises(andmekiht.AndmeViga):
+        register._lehe_kuupaev({"id": "x", "allikas": "Euroopa Komisjon"})
+    N = register.koosta(andmekiht.lae(), datetime.date(2026, 12, 25))
+    assert N["jargmine-tahtaeg"].uuendatud < "2026-12-25"
 
 
 def test_kuula_ja_vaata_on_uudiste_lehel(ehitatud):

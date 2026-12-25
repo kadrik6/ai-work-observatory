@@ -1432,26 +1432,56 @@ def hangete_naited(H):
             f'(seis {kp(H["seis"]["kuupaev"])}). Uusimad eespool.</p>')
 
 
-def eesti_otsused(A, tana):
-    """Eesti riigi otsused igapäevasest uudistekogumisest, teema „riik“ (Kadri „jah kõik“ 13.12.2026: päris saidi
-    „Eesti otsused“ tuleb siia klõpsu taha). Kirjeid ei kanta käsitsi. Ees olevad tähtajad eespool, siis uusimad."""
+def riigi_uudised(A):
+    """Valitud uudised teemaga „riik“, uusim eespool."""
+    return sorted((u for u in A["uudised"] if u.get("teema") == "riik"), key=lambda u: u["kuupaev"], reverse=True)
+
+
+def riigi_andmed(u, kuup, tana=None):
+    """Hall rida pealkirja all: kuupäev, asutus ja liik (otsus, eelnõu, aruanne …). tana: lisab ka eesoleva tähtaja."""
     from lehed_uudised import RIIGI_LIIK
-    U = sorted((u for u in A["uudised"] if u.get("teema") == "riik"), key=lambda u: u["kuupaev"], reverse=True)
+    liik = RIIGI_LIIK.get(u.get("riigi_liik") or "", u.get("riigi_liik") or "")
+    ees = f' · tähtaeg {kp(u["tahtaeg"])}' if tana and (u.get("tahtaeg") or "") >= tana.isoformat() else ""
+    return f'{kp(kuup)} · {e(u.get("asutus") or u.get("allikas", ""))}{" · " + e(liik) if liik else ""}{ees}'
+
+
+def riigi_rida(u, kuup, tana=None):
+    return f'<li><a href="{e(u["url"])}">{e(pealkirja_tekst(u))}</a><small>{riigi_andmed(u, kuup, tana)}</small></li>'
+
+
+def eesti(A, tana):
+    """Mis Eestis viimati otsustati (Kadri 24.12.2026: ees on see, mis muutub). Kuni 25.12.2026 olid need read klõpsu
+    taga ELi määruse ajajoone all, mis muutub paar korda aastas. Vastus on uusim otsus; kui otsust ei ole, siis uusim rida.
+    Nähtaval on kuni viis uusimat otsust ja eelnõu koos tähtajaga; aruanded ja varasemad read on klõpsu taga."""
+    U = riigi_uudised(A)
+    if not U:
+        return ""
+    ulal = next((u for u in U if u.get("riigi_liik") == "otsus"), U[0])
+    teised = [u for u in U if u is not ulal and u.get("riigi_liik") in ("otsus", "eelnõu")][:4]
+    sisu = f'<p class="viide">{riigi_andmed(ulal, ulal["kuupaev"], tana)}. Allikas: <a href="{e(ulal["url"])}">{e(ulal["allikas"])}</a>.</p>'
+    if teised:
+        sisu += f'<ul class="loend">{"".join(riigi_rida(u, u["kuupaev"], tana) for u in teised)}</ul>'
+    return jaotis("eesti", "Mida Eesti riik viimati otsustas?", e(pealkirja_tekst(ulal)) + ".", sisu,
+                  ei_naita="Seda, kas eelnõu vastu võetakse ja kas otsus oma eesmärgi täidab.",
+                  lisa=eesti_otsused(A, tana, [ulal, *teised]), lisa_pealkiri="Varasemad otsused, tähtajad ja aruanded")
+
+
+def eesti_otsused(A, tana, juba=()):
+    """Eesti riigi otsused igapäevasest uudistekogumisest, teema „riik“ (Kadri „jah kõik“ 13.12.2026: päris saidi
+    „Eesti otsused“ tuleb siia klõpsu taha). Kirjeid ei kanta käsitsi. Ees olevad tähtajad eespool, siis uusimad.
+    juba: read, mis on samas jaotises juba nähtaval ja siin ei kordu."""
+    rida = riigi_rida
+    U = [u for u in riigi_uudised(A) if not any(u is j for j in juba)]
     if not U:
         return ""
     ees = sorted((u for u in U if (u.get("tahtaeg") or "") >= tana.isoformat()), key=lambda u: u["tahtaeg"])
-
-    def rida(u, kuup):
-        liik = RIIGI_LIIK.get(u.get("riigi_liik") or "", u.get("riigi_liik") or "")
-        return (f'<li><a href="{e(u["url"])}">{e(pealkirja_tekst(u))}</a>'
-                f'<small>{kp(kuup)} · {e(u.get("asutus") or u.get("allikas", ""))}{" · " + e(liik) if liik else ""}</small></li>')
     NAHA = 12
     vana = [u for u in U if u not in ees]
     out = ('<p>Kirjeid ei lisata käsitsi: need tulevad igapäevasest uudistekogumisest (riigiasutuste lehed ja uudisteotsing). '
            'Kogumine ei vaata eelnõude infosüsteemi, nii et kõik eelnõud ei pruugi siia jõuda.</p>')
     if ees:
         out += f'<p><b>Eesolevad tähtajad ({len(ees)})</b></p><ul class="loend">{"".join(rida(u, u["tahtaeg"]) for u in ees)}</ul>'
-    out += f'<p><b>Uusimad otsused ja teated</b></p><ul class="loend">{"".join(rida(u, u["kuupaev"]) for u in vana[:NAHA])}'
+    out += f'<p><b>{"Varasemad" if juba else "Uusimad"} otsused ja teated</b></p><ul class="loend">{"".join(rida(u, u["kuupaev"]) for u in vana[:NAHA])}'
     if len(vana) > NAHA:
         out += f'<li><details><summary>Näita kõiki ({len(vana)})</summary><ul class="loend">{"".join(rida(u, u["kuupaev"]) for u in vana[NAHA:])}</ul></details></li>'
     return out + "</ul>"
@@ -1511,6 +1541,8 @@ def reeglid(A, N, tana):
     lause = e(o["mida_tahendab"].split(". ")[0].rstrip(".")) + "."
     out = [pea(h1, lause, [(o["allikas"], o["url"], "")], kys("reeglid")[3])]
 
+    out.append(eesti(A, tana))
+
     rows = []
     for x in sorted(A["otsused"], key=lambda x: x["kuupaev"]):
         kl = "moodas" if x["kuupaev"] <= tana.isoformat() else ("jargmine" if x["kuupaev"] == o["kuupaev"] else "")
@@ -1519,8 +1551,7 @@ def reeglid(A, N, tana):
     out.append(jaotis("maarus", "Millal mis reegel kehtima hakkab?",
                       f'ELi tehisintellekti määruse järgmine tähtaeg on <b>{t.tekst}</b>: suure riskiga kasutus, sealhulgas töö ja haridus.',
                       f'<div class="kaks"><ul class="loend tahtajad">{"".join(rows)}</ul><div>{nr_kast(t, True)}</div></div>',
-                      ei_naita="Seda, kuidas Eesti järelevalvet korraldab. Eesti rakendusseadus on veel menetluses.",
-                      lisa=eesti_otsused(A, tana), lisa_pealkiri="Eesti riigi otsused, eelnõud ja tähtajad"))
+                      ei_naita="Seda, kuidas Eesti järelevalvet korraldab. Eesti rakendusseadus on veel menetluses."))
 
     out.append(jaotis("hanked", "Mida riik ostab?",
                       f'Riigihangetest oli {h.periood.split(" ")[0]}. aastal <b>{h.tekst} tehisaru- või andmehanget</b>, {h.vordlus.split(";")[0]}.',
