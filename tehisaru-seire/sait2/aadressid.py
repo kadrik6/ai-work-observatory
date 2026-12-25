@@ -42,7 +42,7 @@ VANAD = {
     # leht, mis kadus 3. ringis (23.12.2026): sisu jagunes lehtede „Kuidas töö muutub?“ ja „Kas töö kaob?“ vahel
     "suudab.html": "kasutus.html#mudelid",
     # päris saidi vanad aadressid, mis juba praegu suunavad edasi (sait/ehita.VANAD_AADRESSID)
-    "eesti-otsused.html": "reeglid.html#maarus",
+    "eesti-otsused.html": "reeglid.html#eesti",
     "ettekanded.html": "uudised.html#kuula",
     "ettevotted-voimekus.html": "kasutus.html#ettevotted",
     "inimesed.html": "kasutus.html",

@@ -21,6 +21,7 @@
 !turvakontroll/**
 !tooelu-seire/**
 !hanked/**
+!logi/**
 
 # Lubatud kaustades uuesti välja: vahemälu, keskkond, võtmed, isiklikud fotod, privaatsed loendid
 __pycache__/

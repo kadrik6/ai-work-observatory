@@ -8,7 +8,8 @@ Tehisaru kasutuse, oskuste ja tööturu mõju seire. Andmed tulevad avalikest al
 | `tooelu-seire/` | Suund 2: tehisaru mõju tööturule. Praegu ainult kogujate proovirežiim (kontrollimata kandidaadid). Vt `tooelu-seire/README.md`. |
 | `turvakontroll/` | Mis tohib repo minna; arvuti kontroll |
 | `CLAUDE.md` | Claude Code'i ühised reeglid |
-| `UUENDUSED.md` | Muudatuste logi |
+| `UUENDUSED.md` | Muudatuste logi, viimased 7 päeva |
+| `logi/` | Vanem muudatuste logi kuude kaupa; `python3 logi/liiguta_vanad.py` liigutab sinna vanad read |
 
 See repo on alates 30.10.2026 seire ja turvakontrolli põhikoht. Muudatused tehakse siin, mitte algses projekti kaustas.
 

@@ -99,6 +99,15 @@ def _uuendatud(A, tabel):
     return max(p)
 
 
+def _lehe_kuupaev(o):
+    """Lingitud ametliku lehe enda uuendamise päev; see on kirjas otsuse allikareal: „… (uuendatud 27.11.2026)“.
+    Kuni 25.12.2026 oli siin saidi ehitamise päev ja number paistis iga päev värskena."""
+    m = re.search(r"\(uuendatud (\d{1,2})\.(\d{2})\.(\d{4})\)", o["allikas"])
+    if not m:
+        raise AndmeViga(f"Register: otsuse {o['id']} allikareal puudub lehe uuendamise kuupäev")
+    return f"{m[3]}-{m[2]}-{int(m[1]):02d}"
+
+
 # Statistikaameti avaldamiskalender (https://www.stat.ee/et/kalender, loetud 21.12.2026): tabeli järgmine avaldamine.
 # IT1490 on kande D33152 all (15.09.2027), IT71 ja IT72 kande D32870 all (16.09.2027).
 SA_KALENDER = {"IT1490": "2027-09-15", "IT71": "2027-09-16", "IT72": "2027-09-16"}
@@ -478,7 +487,7 @@ def koosta(A, tana=None):
         raise AndmeViga("Register: otsuste failis pole ühtegi tulevast tähtaega")
     o = ees[0]
     lisa(Nr("jargmine-tahtaeg", "reeglid.html", "maarus", "ELi tehisintellekti määruse järgmine tähtaeg",
-            kp(o["kuupaev"]), o["nimi"], "", "tähtaeg", o["allikas"].split(",")[0], o["url"], tana.isoformat(),
+            kp(o["kuupaev"]), o["nimi"], "", "tähtaeg", o["allikas"].split(",")[0], o["url"], _lehe_kuupaev(o),
             "kui EL muudab", 0, "", dict(o=o)))
 
     H = A["hanked_leht"]["aastad"]

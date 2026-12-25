@@ -30,12 +30,12 @@
     },
     {
       "source": "/eesti-otsused.html",
-      "destination": "/reeglid#maarus",
+      "destination": "/reeglid#eesti",
       "permanent": true
     },
     {
       "source": "/eesti-otsused",
-      "destination": "/reeglid#maarus",
+      "destination": "/reeglid#eesti",
       "permanent": true
     },
     {
