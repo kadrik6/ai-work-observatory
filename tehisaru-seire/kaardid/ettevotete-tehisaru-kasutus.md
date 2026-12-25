@@ -2,7 +2,7 @@
 
 > Kui suur osa Eesti ettevõtetest kasutab tehisaru võrreldes teiste riikidega?
 
-**Staatus:** ajakohane · **Allikas uuendas:** 2026-06-15 · **Kontrollitud:** 2026-12-24 · **Järgmine oodatav uuendus:** 2027-06-15
+**Staatus:** ajakohane · **Allikas uuendas:** 2026-06-15 · **Kontrollitud:** 2026-12-25 · **Järgmine oodatav uuendus:** 2027-06-15
 
 ## Number
 

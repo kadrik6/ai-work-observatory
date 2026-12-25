@@ -2,7 +2,7 @@
 
 > Kui suurel osal Eesti inimestest on vähemalt baastasemel digioskused võrreldes teiste riikidega?
 
-**Staatus:** ajakohane · **Allikas uuendas:** 2026-12-17 · **Kontrollitud:** 2026-12-24 · **Järgmine oodatav uuendus:** 2028-12-17
+**Staatus:** ajakohane · **Allikas uuendas:** 2026-12-17 · **Kontrollitud:** 2026-12-25 · **Järgmine oodatav uuendus:** 2028-12-17
 
 ## Number
 
