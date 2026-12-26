@@ -1,55 +1,55 @@
 {
- "viimane_kontroll": "2026-12-25T08:05:00+02:00",
+ "viimane_kontroll": "2026-12-26T07:30:00+02:00",
  "allikad": [
   {
    "nimi": "ERR uudised (RSS)",
-   "ok": false,
-   "markus": "25.12 hommik: RSS andis tühja vastuse (html ja markdown); asendasin otsinguga site:err.ee, asjakohast uut pole (peapiiskopi jõuluintervjuu välja)"
+   "ok": true,
+   "markus": "26.12 hommik: RSS avanes (html); asjakohast uut pole (paavsti tehisaru-mõtted on arvamus, Töötukassa juhi erakonnavahetus ja kaitsereform teemavälised)"
   },
   {
    "nimi": "ERR News (RSS)",
-   "ok": false,
-   "markus": "25.12 hommik: RSS andis tühja vastuse; otsingus uut asjakohast pole (majandusgeograafi arvamus juba vaadatud)"
+   "ok": true,
+   "markus": "26.12 hommik: RSS avanes; asjakohast uut pole"
   },
   {
    "nimi": "Uudisteotsing (Eesti)",
    "ok": true,
-   "markus": "25.12 hommik: Töötukassa kollektiivsete koondamiste aasta kokkuvõte (Ärileht 24.12) saidile; koondajate jätkuotsingud uut ei andnud"
+   "markus": "26.12 hommik: uut Eesti koondamist ega tehisaru otsust pole; jätkulugudes uut arvu pole"
   },
   {
    "nimi": "Uudisteotsing (maailm)",
    "ok": true,
-   "markus": "25.12 hommik: St. Louisi Fedi ettevõtete küsitlus arhiivi; Challengeri 142 393 on novembri aruande kordus, India valitsuse vastus ja Google ATLAS (ettevõtte enda andmed, 15.12) välja"
+   "markus": "26.12 hommik: uut pole (Raymondi ja Dilloni Copilot-uuring juba leidudes, Anthropicu indeks on ettevõtte enda andmed, Challengeri arv kordab novembri aruannet)"
   },
   {
    "nimi": "Challenger kuuaruanne",
    "ok": true,
-   "markus": "25.12: ei kontrollitud (järgmine 7.1.2027)"
+   "markus": "26.12: ei kontrollitud (järgmine 7.1.2027)"
   },
   {
    "nimi": "Arenguseire Keskus (RSS)",
    "ok": true,
-   "markus": "25.12 hommik: uusim 21.12 (Arenguseire tuntus), uut pole"
+   "markus": "26.12 hommik: uusim 21.12, uut pole"
   },
   {
    "nimi": "Eesti.ai uudised",
    "ok": true,
-   "markus": "25.12 hommik: uusim 11.12, uut pole"
+   "markus": "26.12 hommik: uusim 11.12, uut pole"
   },
   {
    "nimi": "Statistikaamet uudised",
    "ok": true,
-   "markus": "25.12 hommik: uusim 22.12, uut asjakohast pole"
+   "markus": "26.12 hommik: uusim 22.12, uut asjakohast pole"
   },
   {
    "nimi": "Riigi otsingud (site: ja uudised)",
    "ok": true,
-   "markus": "25.12 hommik: uut pole (valitsuse viimane istung 29.12; TI-Hüppe keelemudeli hange juba hangete loendis)"
+   "markus": "26.12 hommik: uut pole (RIA nädala loend ja justdigi ametisse nimetamine jäid välja)"
   },
   {
    "nimi": "OECD uudised (otsing)",
    "ok": true,
-   "markus": "25.12 hommik: uut OECD uudist pole"
+   "markus": "26.12 hommik: uut OECD uudist pole"
   },
   {
    "nimi": "Riikide strateegiad",
