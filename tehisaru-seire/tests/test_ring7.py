@@ -221,8 +221,13 @@ def test_umberjaotuse_arvud_ei_kordu(sait):
     # 14.12.2026: alamstring "175" leidis ka kuulutuste jagaja „2 175“; loe ainult eraldi seisvat arvu
     # (mitte tuhandete osa „2 175“, mitte „1758“ ega „17,5“)
     eraldi = r"(?<![\d,.])(?<!\d[ \u00a0\u202f]){}(?![\d,.]\d|[ \u00a0\u202f]\d{{3}}\b|\d)"
+    # 26.12.2026: CV.ee rühmas oli samal päeval juhuslikult 175 kuulutust. Kuulutuste arvud muutuvad iga päev ega ole
+    # Anthropicu arvu kordus; need võetakse enne loendamist välja kindla sõnastuse järgi.
+    kuulutused = r"\d[\d \u00a0\u202f]*loetavat kuulutust \d[\d \u00a0\u202f]*-st"
+    assert re.search(kuulutused, t), "kuulutuste rühmade sõnastus muutus: uuenda mustrit"
+    t = re.sub(kuulutused, "", t)
     for arv in ("175", "66 intervjuud"):
-        assert len(re.findall(eraldi.format(re.escape(arv)), t)) <= 1, arv
+        assert len(re.findall(eraldi.format(re.escape(arv)), t)) == 1, arv
     assert len(re.findall(eraldi.format("175"), "2 175 kuulutust; 1758; 175 muutust")) == 1
 
 
