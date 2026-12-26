@@ -7,6 +7,7 @@ import importlib.util
 import json
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 JUUR = Path(__file__).resolve().parent.parent
@@ -22,6 +23,36 @@ EB = "ettevotete-tehisaru-kasutus"
 
 def tekst(h):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h))
+
+
+class _IlmaSkriptita(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.osad, self.skriptis = [], False
+
+    def handle_starttag(self, tag, attrs):
+        self.skriptis = tag == "script"
+
+    def handle_endtag(self, tag):
+        self.skriptis = False
+
+    def handle_data(self, data):
+        if not self.skriptis:
+            self.osad.append(data)
+
+    def handle_entityref(self, name):
+        self.osad.append(f"&{name};")
+
+    def handle_charref(self, name):
+        self.osad.append(f"&#{name};")
+
+
+def tekst_ilma_skriptita(h):
+    """Lehe osa tekst nagu tekst(), aga <script>-plokkide sisuta."""
+    p = _IlmaSkriptita()
+    p.feed(h)
+    p.close()
+    return re.sub(r"\s+", " ", "".join(p.osad))
 
 
 def _muudetud(vid, vana, uus):

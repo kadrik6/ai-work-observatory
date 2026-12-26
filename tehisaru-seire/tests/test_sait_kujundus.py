@@ -3,6 +3,7 @@
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pytest
 
@@ -402,13 +403,15 @@ def test_uudiste_allika_logo(A, tmp_path, monkeypatch):
     import json
     import lae_logod
     png = b"\x89PNG\r\n\x1a\n" + b"0" * 200
-    laetud = []
+    laetud = set()
 
-    def laadija(url):
-        laetud.append(url)
-        if "news.err.ee" in url or "doi.org" in url:
+    def laadija(url):  # aadress on kas https://<domeen>/favicon.ico või ikooniteenuse …/ip3/<domeen>.ico
+        osad = urlparse(url)
+        d = Path(osad.path).stem if osad.path.startswith("/ip3/") else osad.hostname
+        laetud.add(d)
+        if d in ("news.err.ee", "doi.org"):
             raise OSError("pole")
-        if "err.ee" in url or "theguardian.com" in url:
+        if d in ("err.ee", "theguardian.com"):
             return png
         return b"<html>404</html>"
     (tmp_path / "u.jsonl").write_text("\n".join(json.dumps({"url": u}) for u in (
@@ -417,7 +420,8 @@ def test_uudiste_allika_logo(A, tmp_path, monkeypatch):
     assert lae_logod.main(laadija, tmp_path / "logod", tmp_path / "u.jsonl") == 2
     logod = json.loads((tmp_path / "logod" / "logod.json").read_text(encoding="utf-8"))
     assert logod == {"err.ee": "err.ee.png", "theguardian.com": "theguardian.com.png"}  # news.err.ee → err.ee
-    assert not any("doi.org" in u for u in laetud)
+    # doi.org-i ei küsita ja news.err.ee saab logo põhidomeenilt
+    assert laetud == {"err.ee", "theguardian.com", "tundmatu.example"}
     assert lae_logod.main(laadija, tmp_path / "logod", tmp_path / "u.jsonl") == 0  # olemasolevat uuesti ei laeta
     assert lae_logod.logo_fail(logod, "https://news.err.ee/a") == "err.ee.png"
     assert lae_logod.logo_fail(logod, "https://tundmatu.example/y") is None

@@ -3,7 +3,7 @@
 import re
 from pathlib import Path
 
-from sait_abi import INIM, INIM_A, JUUR, OMA, _jaotis, ehita, tekst
+from sait_abi import INIM, INIM_A, JUUR, OMA, _jaotis, ehita, tekst, tekst_ilma_skriptita
 import andmekiht
 import lehed_ulevaade
 
@@ -330,7 +330,7 @@ def test_ring2_teemalehed(sait):
     assert "Kas Eesti on Põhjamaade tasemel?" in ev and "Kus jääb Eesti Põhjamaadest maha?" not in ev  # B6
     assert "Kasu on päris" not in ev and any(f"skaalal „{t}“" in ev for t in ("piisav", "suurepärane", "ebapiisav"))  # K2, K6
     inim = sait[INIM]  # 1.12.2026 (O3): Inimeste plokid on lehe „Kes mida teeb?“ üksikasjades
-    main = tekst(re.sub(r"<script.*?</script>", "", inim.split("<main")[1].split("</main>")[0], flags=re.S))
+    main = tekst_ilma_skriptita("<main" + inim.split("<main")[1].split("</main>")[0])
     assert not re.search(r"\bC\d\b", main)  # B4
     assert re.search(r"\d{4}\. aastal kasutas tehisaru \d+, ELis \d+", tekst(_jaotis(inim, "sada")))  # B1
     rida1 = tekst(_jaotis(inim, "i-tahvel").split('<details class="vt-r">')[1].split("</summary>")[0])
@@ -359,7 +359,7 @@ def test_avaleht_tehnilisele_lugejale(A, sait):
     loend ei veni pikaks (6 rida nähtaval, ülejäänu klõpsu taga); arvud tulevad andmetest."""
     import avaleht_tehniline as at
     h = sait["index.html"]
-    main = tekst(re.sub(r"<script.*?</script>", "", h[h.index("<main"):h.index("</main>")], flags=re.S))
+    main = tekst_ilma_skriptita(h[h.index("<main"):h.index("</main>")])
     assert not re.search(r"IT-lugeja|IT-inimes|tehnilis(?:ele|tele) (?:lugeja|inimes)", main)
     h = sait["too-toovahendid.html"]  # 30.11.2026 (uus ülesehitus, O9): kuulutuste loend on lehel „Arendajad ja IT“
     T = at.kuulutused(A)
