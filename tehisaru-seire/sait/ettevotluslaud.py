@@ -238,7 +238,7 @@ def minu_ala(A):
                   sisu,
                   vastus=f"Vali oma tegevusala ja ettevõtte suurus. Kõigist vähemalt 10 hõivatuga ettevõtetest kasutas tehisaru {pr(kokku)}%; "
                          f"kõige vähem alal „{e(lo[1])}“ ({pr(lo[2])}%), kõige rohkem alal „{e(hi[1])}“ ({pr(hi[2])}%).",
-                  allikas=f"Allikas: {a(SA.format('IT1490'), 'Statistikaamet, IT1490')} (EMTAK 2025), avaldatud "
+                  allikas=f"Allikas: {a(SA.format('IT1490'), 'Statistikaamet, IT1490')} (EMTAK 2025), uuendatud "
                           f"{kp(R.kuup['IT1490'])}. Küsitluses loetakse kasutajaks iga ettevõte, kes tehisaru kuidagi kasutas; alla 10 hõivatuga ettevõtteid küsitluses ei ole. "
                           f"Tegevusala ja suuruse koosmõju ei näidata, sest valim läheb liiga väikeseks. {y}. aasta numbrit ei võrrelda "
                           f"varasemate aastatega, sest tegevusalade liigitus muutus.")

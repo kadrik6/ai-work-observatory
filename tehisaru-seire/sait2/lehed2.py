@@ -812,7 +812,7 @@ def oppijad_ja_tootud(A, k):
     # Joonis eraldi muutujas: Python 3.10 ei luba f-stringi sees sama jutumärki ega pesastatud f-stringi (PR #152)
     joonis = figuur("Kasutas tehisaru, % rühmast", f"Eesti, {y}, mittetöötavad õppijad ja töötud",
                     J.ribad(read, 100, f"Õppijad {pr(s1, 0)}%, töötud {pr(u1, 0)}%"),
-                    [("Statistikaamet, IT71", url, "avaldatud " + kp(R.kuup["IT71"]))])
+                    [("Statistikaamet, IT71", url, "uuendatud " + kp(R.kuup["IT71"]))])
     return (f'<div class="kaks" style="margin-top:24px">{joonis}'
             f'<div><p>Õpingutes kasutas tehisaru <b>{pr(o1, 0)}%</b> õppijatest, aasta varem {pr(o0, 0)}%.</p>'
             f'<p class="allikas">Õppijad on mittetöötavad õpilased ja üliõpilased; töötav õppija on hõivatute seas. '
@@ -1600,7 +1600,7 @@ def ettevotja_ala(A):
             f'<details><summary>Kõik tegevusalad ja suurusklassid tabelina</summary><div class="tbl"><table><thead><tr><th>Tegevusala</th>'
             f'<th class="v">Kasutas, %</th></tr></thead><tbody>{read}</tbody></table></div>'
             f'<div class="tbl"><table><thead><tr><th>Suurus</th><th class="v">Kasutas, %</th></tr></thead><tbody>{sread}</tbody></table></div></details>'
-            f'<p class="allikas">Allikas: <a href="{SA.format("IT1490")}">Statistikaamet, IT1490</a> (EMTAK 2025), avaldatud {kp(R.kuup["IT1490"])}; '
+            f'<p class="allikas">Allikas: <a href="{SA.format("IT1490")}">Statistikaamet, IT1490</a> (EMTAK 2025), uuendatud {kp(R.kuup["IT1490"])}; '
             f'vähemalt 10 hõivatuga ettevõtted. Küsitluses loetakse kasutajaks iga ettevõte, kes tehisaru kuidagi kasutas. Tegevusala ja suuruse koosmõju ei näidata, '
             f'sest valim läheb liiga väikeseks.</p>')
     return jaotis("ettevotja", "Kas minu ala ettevõtted kasutavad tehisaru?",

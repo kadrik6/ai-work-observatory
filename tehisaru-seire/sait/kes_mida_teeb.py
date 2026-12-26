@@ -14,7 +14,7 @@ tehisaru juba kasutab: inimesed ameti ja tööturu seisundi järgi, ettevõtted 
 import teema_tahvel as tt
 import teemamall as tm
 from abi import SEESTYTLEV, sonaga
-from andmekiht import AndmeViga
+from andmekiht import AndmeViga, stat_lehtede_kuupaevad
 from avaleht_tahvel import osariba
 from komponendid import e, kp, pr, tabel
 
@@ -81,6 +81,8 @@ class Ryhmad:
             raise AndmeViga("Leht „Kes mida teeb?“ vajab faili sisu/ryhmad.csv (sait/lae_ryhmad.py)")
         self.x = {(r["tabel"], r["naitaja"], r["liik"], r["ryhm"], r["geo"], int(r["aasta"])): float(r["vaartus"]) for r in read}
         self.kuup = {r["tabel"]: r["uuendatud"] for r in read}
+        # Statistikaameti tabelil on lugejale näha tabelilehe „Viimane uuendus“, mitte API ajatempel (parandus 26.12.2026)
+        self.kuup.update({t: k for t, k in stat_lehtede_kuupaevad().items() if t in self.kuup})
         self.aasta = {}
         for (t, *_r, a_) in self.x:
             self.aasta[t] = max(self.aasta.get(t, 0), a_)
@@ -478,7 +480,7 @@ def kes(A, vaade, vaated):
       <span class="gs">Vähemalt ühe tehisarutehnoloogia kasutus. Uues liigituses on näiteks „Info ja side“ jagatud kaheks.</span></figcaption>
     {laiad_ribad(alad_ee_koos, 100, 20, ref="Kõik tegevusalad kokku")}
     <p class="peidus">{e("; ".join(f"{n}: {pr(v)}%" for n, _, v in alad_ee_koos))}.</p>
-    {_allikas([("Statistikaamet, IT1490", SA.format("IT1490"), "avaldatud " + kp(R.kuup["IT1490"]))])}
+    {_allikas([("Statistikaamet, IT1490", SA.format("IT1490"), "uuendatud " + kp(R.kuup["IT1490"]))])}
     <details><summary>Näita võrdlust ELiga ja andmetabelit</summary><div>
       {vordlus(alad_koos, yb, f"Tehisaru kasutavad ettevõtted tegevusala järgi, {yb}", vrd_alad, EUROSTAT.format("isoc_eb_ain2"), "Eurostat, isoc_eb_ain2", kp(R.kuup["isoc_eb_ain2"]), "Tegevusala")}</div></details>
   </figure>

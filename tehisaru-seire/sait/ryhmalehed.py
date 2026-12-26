@@ -212,7 +212,7 @@ def kontoritoo(A, vaade, vaated):
       <span class="gs">Tühi ring on {yn - 1}, täidetud {yn}. Üks inimene võib olla mitmel real; ridu ei liideta.</span></figcaption>
     {hantliread(hoiv_read, 100, 20, fookus=EESMARK[TOOL][0])}
     <p class="peidus">{e("; ".join(f"{n}: {pr(v0)}% → {pr(v1)}%" for n, _, v0, v1 in hoiv_read))}.</p>
-    {_allikas([("Statistikaamet, IT71", url_sa, "avaldatud " + kuup_sa)])}
+    {_allikas([("Statistikaamet, IT71", url_sa, "uuendatud " + kuup_sa)])}
     <details><summary>Näita andmetabelit</summary><div>{muutuse_tabel(yn, hoiv_read, f"Tehisaru kasutanud hõivatud eesmärgi järgi, {yn - 1} ja {yn}", "Eesmärk")}</div></details>
   </figure>
 </section>"""
@@ -234,7 +234,7 @@ def kontoritoo(A, vaade, vaated):
       <span class="gs">Tühi ring on {yn - 1}, täidetud {yn}. Jagaja on kõik hõivatud, mitte ainult mittekasutajad.</span></figcaption>
     {hantliread(pohj_joon, lopp, 10, fookus=POHJUS[tak_kood][0])}
     <p class="peidus">{e("; ".join(f"{n}: {pr(v0)}% → {pr(v1)}%" for n, _, v0, v1 in pohj_joon))}.</p>
-    {_allikas([("Statistikaamet, IT72", url_72, "avaldatud " + kuup_72)])}
+    {_allikas([("Statistikaamet, IT72", url_72, "uuendatud " + kuup_72)])}
     <details><summary>Näita andmetabelit ja selgitust</summary><div>
       {_pohjuste_tabel(yn, pohj, f"Tehisaru mittekasutamise põhjused, hõivatud, {yn - 1} ja {yn}, % kõigist hõivatutest")}
       <p class="alam">Küsiti internetikasutajatelt, kes tehisaru ei kasutanud.{kattub} Eurostati tabeli arvud on teised ja
@@ -283,7 +283,7 @@ def oppijad_h1(A):
     return (f"Tehisaru kasutab **{p0(s1)}% õppijatest** ja {p0(u1)}% töötutest; aasta varem {p0(s0)}% ja {p0(u0)}% ¦ "
             f"{R.aasta['IT71']}. aasta küsitlus; mõlemad rühmad on selles väikesed, seepärast on numbrid suurema veaga. "
             f"Küsitlus ei küsi, kas tehisaru kasutati töö otsimiseks. ¶ "
-            f'[Statistikaamet, tabel IT71]({SA_INIM.format("IT71")}), avaldatud {kp(R.kuup["IT71"])}')
+            f'[Statistikaamet, tabel IT71]({SA_INIM.format("IT71")}), uuendatud {kp(R.kuup["IT71"])}')
 
 
 def oppijad(A, vaade, vaated):
@@ -354,7 +354,7 @@ def oppijad(A, vaade, vaated):
         <span class="gs">Tühi ring on {yn - 1}, täidetud {yn}. Üks inimene võib olla mitmel real; ridu ei liideta.</span></figcaption>
       {hantliread(read_, 100, 20, fookus=fookus)}
       <p class="peidus">{e("; ".join(f"{n}: {pr(v0)}% → {pr(v1)}%" for n, _, v0, v1 in read_))}.</p>
-      {_allikas([("Statistikaamet, IT71", url_sa, "avaldatud " + kuup_sa)])}
+      {_allikas([("Statistikaamet, IT71", url_sa, "uuendatud " + kuup_sa)])}
       <details><summary>Näita andmetabelit</summary><div>{muutuse_tabel(yn, read_, tabeli_pealdis, "Eesmärk")}</div></details>
     </figure>"""
 
@@ -384,7 +384,7 @@ def oppijad(A, vaade, vaated):
     <p class="alam">Tehisaru ei kasutanud {yn}. aastal {p0(mitte_u1)}% töötutest, aasta varem {p0(mitte_u0)}%.{oskus_lause} {stud_lause}</p>
   </header>
   {_pohjuste_tabel(yn, pohj_u, f"Tehisaru mittekasutamise põhjused, töötud, {yn - 1} ja {yn}, % kõigist töötutest")}
-  {_allikas([("Statistikaamet, IT72", url_72, "avaldatud " + kuup_72)])}
+  {_allikas([("Statistikaamet, IT72", url_72, "uuendatud " + kuup_72)])}
   <p class="alam">Jagaja on kõik töötud, mitte ainult mittekasutajad. Üks inimene võib olla mitme põhjuse all, seepärast põhjuseid ei liideta.
     „Ei ole avaldatud“: Statistikaameti tabelis on see lahter tühi. Tavaliselt jääb arv avaldamata siis, kui vastajaid on usaldusväärse hinnangu jaoks liiga vähe.</p>
 </section>""" if summa else ""
