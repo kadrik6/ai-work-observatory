@@ -28,6 +28,7 @@ import json  # noqa: E402
 import kest as K  # noqa: E402  praeguse saidi kest: põhiaadress ja Verceli külastusloendur
 import andmekiht  # noqa: E402
 import lehed2 as L  # noqa: E402
+import pealeht  # noqa: E402
 import register  # noqa: E402
 import toolaud as T  # noqa: E402
 import voog as V  # noqa: E402
@@ -154,6 +155,9 @@ def kontrolli(valjund, N):
                     vead.append(f"{nimi}: link olematule failile {h}")
             elif fail not in lehed:
                 vead.append(f"{nimi}: link olematule lehele {h}")
+            elif re.fullmatch(r"too\.html#amet-\d{4}", h):  # ameti kaardi avab skript; amet peab kaardi andmetes olemas olema
+                if f'["{ankur[5:]}",' not in (valjund / fail).read_text(encoding="utf-8"):
+                    vead.append(f"{nimi}: link ametile, mida kaardil ei ole {h}")
             elif ankur and ankur not in lehed[fail].ids:
                 vead.append(f"{nimi}: link olematule ankrule {h}")
         for src in p.src:
@@ -187,21 +191,20 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
     if valjund.exists():
         shutil.rmtree(valjund)
     valjund.mkdir(parents=True)
-    for src in (SAIT / "tokenid.css", SIIN / "v2.css"):  # märkmed välja: need on töö jaoks, mitte avaldamiseks
+    for src in (SAIT / "tokenid.css", SIIN / "v2.css", SIIN / "pealeht.css"):  # märkmed välja: need on töö jaoks, mitte avaldamiseks
         (valjund / src.name).write_text(re.sub(r"/\*.*?\*/", "", src.read_text(encoding="utf-8"), flags=re.S), encoding="utf-8")
-    (valjund / "v2.js").write_text(re.sub(r"^//.*\n", "", (SIIN / "v2.js").read_text(encoding="utf-8"), flags=re.M), encoding="utf-8")
+    for js in ("v2.js", "pealeht.js"):
+        (valjund / js).write_text(re.sub(r"^//.*\n", "", (SIIN / js).read_text(encoding="utf-8"), flags=re.M), encoding="utf-8")
     shutil.copytree(SIIN / "fondid", valjund / "fondid")  # kiri saidi enda serverist, mitte Google'ist (24.12.2026)
     (valjund / "pilt" / "logod").mkdir(parents=True)
     for nimi in PILDID:
         shutil.copy(SAIT / "pilt" / nimi, valjund / "pilt" / nimi)
     varske = any(L.varske(u, tana) for u in A["uudised"])
-    vastused = {}
     tehtud = {}
     for kid, fail, menuu, taisk in L.SISULEHED:
-        sisu, h1 = getattr(L, kid)(A, N, tana)
-        vastused[kid] = h1
+        sisu, _ = getattr(L, kid)(A, N, tana)
         tehtud[fail] = (f"{menuu} · Tehisaru seire", sisu)
-    sisu, _ = L.tana_leht(A, N, tana, vastused)
+    sisu, _ = pealeht.leht(A, N, tana)
     tehtud["index.html"] = ("Tehisaru seire: mis tehisaru ja tööga muutub", sisu)
     sisu, _ = L.uudised_leht(A, N, tana)
     tehtud["uudised.html"] = ("Uudised · Tehisaru seire", sisu)

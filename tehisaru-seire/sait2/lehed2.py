@@ -1,4 +1,4 @@
-"""Prototüübi lehed: avaleht „Täna“, viis küsimust ning „Uudised“ ja „Numbrid ja allikad“.
+"""Saidi lehed: viis küsimust ning „Uudised“ ja „Numbrid ja allikad“.
 
 Iga küsimuse leht on sama malliga (andmesaidi ülesehitus, 11.12.2026):
   1. vastus (h1 numbriga, kuni 80 märki), kuni kaks lauset, üks allikarida;
@@ -563,9 +563,9 @@ REDELI_SILT = {"4": "Kõige rohkem ülesandeid", "3": "Palju ülesandeid", "2": 
 
 
 def minu_amet(A):
-    """Ameti otsing avalehel, ainult ühes kohas. Kuni 23.12.2026 oli sama plokk ka lehel „Kas töö kaob?“ (iseseisev ring 2).
+    """Ameti otsing ja kaart lehel „Kas töö kaob?“, ainult ühes kohas (kuni 26.12.2026 avalehel; Kadri kaart „Jah, kogu leht nii“).
     Andmed ja arvutus on samad mis päris saidil (sait/minu_amet.py); otsing ja kaart on v2.js-is. Ilma skriptita jääb
-    ametirühmade tabel. Link ametile on kujul index.html#amet-2411; vana link too.html#amet-2411 suunab avalehele (v2.js)."""
+    ametirühmade tabel. Link ametile on kujul too.html#amet-2411; vana link index.html#amet-2411 suunab siia (v2.js)."""
     import json
     import minu_amet as M
     from andmekiht import ASTMED, PA633_URL
@@ -704,7 +704,7 @@ def minu_amet(A):
               f'<th class="v">{e(per)}, tuh</th><th>Hõive</th></tr></thead><tbody>{read}</tbody></table></div>'
               f'<p class="allikas">„Avatud ametites“ on rühma töötajate osa 2022. aastal ametites, mida ILO peab generatiivsele tehisarule avatuks (aste 1–4). '
               f'Hõive on nelja kvartali keskmine; alla 5% muutust ei tõlgendata, sest tööjõu-uuring on valikuuring.</p>')
-    # Pealkiri on vastus (Kadri 2.12.2026) ja ei korda avalehe h1-te (aste 1–4): kõige avatumate astmete osa.
+    # Pealkiri on vastus (Kadri 2.12.2026) ja ei korda hõive jaotise arvu (aste 1–4): kõige avatumate astmete osa.
     # Valik muudab pealkirja (v2.js), et see räägiks valitud ametist või tööliigist.
     korge = K["osa"]["3"] + K["osa"]["4"]
     return jaotis("minu-amet", "Kui avatud on minu amet?",
@@ -727,13 +727,11 @@ def too(A, N, tana):
     out = [pea(h1, lause, [(une.allikas, une.url, une.periood), (reg.allikas, reg.url, reg.periood)],
                kys("too")[3])]
     J_ = ko.lisa["juhtumid"]
-    # Oma ameti otsing on avalehel (15.12.2026 kaks ust); siin oli sama plokk teist korda ja lehe enda vastus algas
-    # alles 1540 px kõrguselt. Nüüd on siin üks rida lingiga (iseseisev ring 2, 23.12.2026).
     # Kadri 15.12.2026: uudised on ainult uudiste lehel, mitte küsimuste lehtedel.
-    out.append('<p class="oma-amet">Otsid oma ametit? <a href="index.html#minu-amet">Vali see avalehel</a> ja näed, kui palju '
+    out.append('<p class="oma-amet">Otsid oma ametit? <a href="#minu-amet">Vali see ametite kaardilt</a> ja näed, kui palju '
                'selle ülesandeid saab tehisaru teha, mida õppida ja kuhu liikuda.</p>')
 
-    # 3. Hõive avatud ja teistes ametites (kord aastas); lisatakse töötuse ja koondamiste järel
+    # Hõive avatud ja teistes ametites (kord aastas); lisatakse ameti kaardi järel
     a0, a1 = L["a0"], L["a1"]
     rida = [("Avatud ametid", L["av"], "ILO aste 1–4"), ("Teised ametid", L["mu"], "tehisaru puudutab üksikuid ülesandeid või ei puuduta")]
     vahe = abs(L["av"] - L["mu"])
@@ -748,7 +746,7 @@ def too(A, N, tana):
                       f'<div>{nr_kast(h, True)}</div></div>',
                       ei_naita="Põhjust. Eesti majandus oli 2023–2024 langusel ja see mõjutas harusid eri moodi. Avatus ütleb, mida tehisaru suudab teha, mitte seda, kas töö kaob.",
                       lisa=f'<p>Kõige avatumates ametites (aste 3–4) töötas {a1}. aastal {pr(L["korge"], 0)}% hõivatutest (Eurostat, ametirühmade kaupa). '
-                           f'Avalehel on sama näitaja {pr(A["kokkupuude"]["osa"]["3"] + A["kokkupuude"]["osa"]["4"], 0)}%: see on arvutatud '
+                           f'Jaotises „Kui avatud on minu amet?“ on sama näitaja {pr(A["kokkupuude"]["osa"]["3"] + A["kokkupuude"]["osa"]["4"], 0)}%: see on arvutatud '
                            f'Statistikaameti 2022. aasta palgastruktuuri andmetest ameti täpsusega ja hõlmab ainult palgatöötajaid. '
                            f'Ameti avatus on ILO hinnang ülesannete kaupa '
                            f'Poola ametiklassifikaatori järgi; Eesti ametite sisu võib erineda. Alla {PIIR_HOIVE_PR}% vahet seire Eesti kohta ei tõlgenda, '
@@ -773,9 +771,10 @@ def too(A, N, tana):
                       f'<div class="kaks"><ul class="loend">{rows}</ul><div>{nr_kast(ko)}</div></div>',
                       ei_naita="Koondamise põhjust. Ettevõtete selgitused tehisaru rolli kohta ei ole usaldusväärsed, seepärast seire neid ei loenda ega näita."))
 
-    out.append(hoive)
+    # 3. Oma ameti kaart ja 4. hõive statistika (kord aastas)
+    out += [minu_amet(A), hoive]
 
-    # 4. Dateeritud ennustused (enne 23.12.2026 lehel „Mida see suudab?“): enamik neist käib töökohtade kohta
+    # 5. Dateeritud ennustused (enne 23.12.2026 lehel „Mida see suudab?“): enamik neist käib töökohtade kohta
     out.append(ennustused(A, tana))
     return "".join(out), h1
 
@@ -813,7 +812,7 @@ def oppijad_ja_tootud(A, k):
     # Joonis eraldi muutujas: Python 3.10 ei luba f-stringi sees sama jutumärki ega pesastatud f-stringi (PR #152)
     joonis = figuur("Kasutas tehisaru, % rühmast", f"Eesti, {y}, mittetöötavad õppijad ja töötud",
                     J.ribad(read, 100, f"Õppijad {pr(s1, 0)}%, töötud {pr(u1, 0)}%"),
-                    [("Statistikaamet, IT71", url, "avaldatud " + kp(R.kuup["IT71"]))])
+                    [("Statistikaamet, IT71", url, "uuendatud " + kp(R.kuup["IT71"]))])
     return (f'<div class="kaks" style="margin-top:24px">{joonis}'
             f'<div><p>Õpingutes kasutas tehisaru <b>{pr(o1, 0)}%</b> õppijatest, aasta varem {pr(o0, 0)}%.</p>'
             f'<p class="allikas">Õppijad on mittetöötavad õpilased ja üliõpilased; töötav õppija on hõivatute seas. '
@@ -1228,7 +1227,7 @@ def liikuda(A, N, tana):
     lause = (f'{vk.periood.replace("kvartal", "kvartalis")} oli neid {vk.tekst}, aasta varem {eel}. '
              'Allpool on vabad kohad tegevusala järgi, IT kohta ka värsked kuulutused, ja ametid, kus töötajaid on aastatega juurde tulnud.')
     out = [pea(h1, lause, [(vk.allikas, vk.url, f"uuendatud {kp(vk.uuendatud)}")], kys("liikuda")[3])]
-    out.append('<p class="oma-amet">Otsid enda ametile lähedasi ameteid? <a href="index.html#minu-amet">Vali oma amet avalehel</a>: '
+    out.append('<p class="oma-amet">Otsid enda ametile lähedasi ameteid? <a href="too.html#minu-amet">Vali oma amet kaardilt</a>: '
                'kaart näitab ametirühmi, mille oskused kattuvad sinu ameti oskustega. '
                f'Töötukassa <a href="{M.TK_NOUSTAMINE}">karjäärinõustamine</a> on tasuta ka töötavale inimesele.</p>')
     kk = N.get("it-kuulutused-ai") or N["kuulutused-ai"]
@@ -1317,10 +1316,7 @@ def ettevote(A, N, tana):
         alus.append(("e-residentsuse andmelaud", u.lisa["R"]["url"], ""))
     alus.append((m.allikas, m.url, f"seis {kp(m.uuendatud)}"))
     out = [pea(h1, lause, alus, kys("ettevote")[3]),
-           uued_jaotis(u), ettevotete_suurus(m), korval_jaotis(N["korval-ettevotjad"]),
-           '<p class="viide">Kui paljud ettevõtted sinu tegevusalal tehisaru kasutavad, näed '
-           '<a href="index.html#ettevotja">avalehel</a>. EIS-i tehisaru toetuse ja tööandjate plaanid on lehel '
-           f'<a href="kasutus.html#tooandjad">„{kys("kasutus")[2]}“</a>.</p>']
+           uued_jaotis(u), ettevotja_ala(A), ettevotete_suurus(m), korval_jaotis(N["korval-ettevotjad"])]
     return "".join(out), h1
 
 
@@ -1570,10 +1566,10 @@ def reeglid(A, N, tana):
     return "".join(out), h1
 
 
-# ---------------------------------------------------------------- Täna (avaleht)
+# ---------------------------------------------------------------- Ettevõtted: tehisaru kasutus ja suurus
 
-def ettevotja_uks(A):
-    """Avalehe teine uks (Kadri kaart „Ainult eelvaade O1+O2“, 15.12.2026; analüüsi otsus O4): tegevusala ja suurus,
+def ettevotja_ala(A):
+    """Oma tegevusala ettevõtted ja tehisaru (15.12.2026; kuni 26.12.2026 avalehe teine uks): tegevusala ja suurus,
     vastus kahe lausega, siis „Mida edasi?“. Andmed ja valikud on samad mis töölaua paneelil „Sinu tegevusala“
     (sait/ettevotluslaud.minu_ala_andmed). Ilma skriptita on näha tabel."""
     import json
@@ -1599,14 +1595,12 @@ def ettevotja_uks(A):
               f'<h4 class="ev-alap">Tegevusala järgi</h4><div class="ev-read">{jalad}</div>'
               f'<h4 class="ev-alap">Ettevõtte suuruse järgi</h4><div class="ev-read">{jsuur}</div></figure>')
     sisu = (f'{joonis}<script type="application/json" id="ev-andmed">{js}</script>'
-            f'<ul class="ma-edasi ev-edasi"><li><a href="ettevote.html">Kui palju väikeettevõtted teenivad ja kuidas alustada palgatöö kõrvalt</a></li>'
-            f'<li><a href="ettevote.html#uued">Uued ettevõtted ja mis alal neid tekib</a></li>'
-            f'<li><a href="kasutus.html#tooandjad">Kuidas tööandjad tehisaru kasutada kavatsevad ja EIS-i toetus</a></li>'
+            f'<ul class="ma-edasi ev-edasi"><li><a href="kasutus.html#tooandjad">Kuidas tööandjad tehisaru kasutada kavatsevad ja EIS-i toetus</a></li>'
             f'<li>{y}. aasta EIS-i toetusvooru raha on jagatud; <a href="{EESTIAI_KOKKUVOTE}">Eesti.ai kokkuvõtte</a> järgi kaalutakse 2027. aastal uusi voore.</li></ul>'
             f'<details><summary>Kõik tegevusalad ja suurusklassid tabelina</summary><div class="tbl"><table><thead><tr><th>Tegevusala</th>'
             f'<th class="v">Kasutas, %</th></tr></thead><tbody>{read}</tbody></table></div>'
             f'<div class="tbl"><table><thead><tr><th>Suurus</th><th class="v">Kasutas, %</th></tr></thead><tbody>{sread}</tbody></table></div></details>'
-            f'<p class="allikas">Allikas: <a href="{SA.format("IT1490")}">Statistikaamet, IT1490</a> (EMTAK 2025), avaldatud {kp(R.kuup["IT1490"])}; '
+            f'<p class="allikas">Allikas: <a href="{SA.format("IT1490")}">Statistikaamet, IT1490</a> (EMTAK 2025), uuendatud {kp(R.kuup["IT1490"])}; '
             f'vähemalt 10 hõivatuga ettevõtted. Küsitluses loetakse kasutajaks iga ettevõte, kes tehisaru kuidagi kasutas. Tegevusala ja suuruse koosmõju ei näidata, '
             f'sest valim läheb liiga väikeseks.</p>')
     return jaotis("ettevotja", "Kas minu ala ettevõtted kasutavad tehisaru?",
@@ -1688,21 +1682,6 @@ def ettevotete_suurus(n):
                            "ühe inimese äri. Tehisaru kasutust alla 10 töötajaga ettevõtetes Statistikaamet ei mõõda.")
 
 
-# Avaleht näitab, mis muutub (Kadri 24.12.2026: „tahaks näidata just, mis on muutumises … kohtadel, mis muutuvad väga
-# kiiresti ja on samas olulised“). Varem algas see 2025. aasta hõivest ja 2022. aasta andmetega redelist.
-NADALA_AKNAD = (7, 14, 30)  # päevi; pikem aken ainult siis, kui lühemas on alla NADALA_VAHIM valitud uudise
-NADALA_VAHIM = 3
-NADALA_RIDU = 6  # ridu pealoo all; ülejäänu on uudiste lehel
-
-# Liikuvad arvud lugeja otsuse järgi. Reegel: arv uueneb vähemalt kord kvartalis või muutus aastaga vähemalt viiendiku
-# võrra, sellel on varasem väärtus samast mõõdikust ja see aitab otsustada. Mõõdikuid omavahel ei järjestata.
-LIIKUVAD = (
-    ("Töökohad Eestis", (("reg-tootud", "Töötuid Töötukassas arvel"), ("tootuse-maar", "Töötuse määr tööjõu-uuringu järgi"),
-                         ("vabad-kohad", "Vabu ametikohti"))),
-    ("Tehisaru kasutus Eestis", (("tooalane-kasutus", "Hõivatuid, kes kasutasid tööl tehisaru"),
-                                 ("kasutus-koik", "Inimesi, kes kasutasid tehisaru üldse"))),
-    ("Oma ettevõte", (("uued-ettevotted", "Uusi ettevõtteid (ka FIE-d)"),)),
-)
 EEL = re.compile(r"(aasta varem|jaanuaris|veebruaris|märtsis|aprillis|mais|juunis|juulis|augustis|septembris|oktoobris|"
                  r"novembris|detsembris) (\d[\d\s\u202f\xa0]*(?:,\d+)?%?)")
 
@@ -1718,106 +1697,6 @@ def eelmine(n):
         raise AndmeViga(f"Register {n.id}: võrdluses ei ole varasemat väärtust ({n.vordlus!r})")
     t = m[2].strip()
     return m[1], t, _arvuks(t)
-
-
-def nadala_uudised(A, tana):
-    """(akna päevad, pealugu, muud read uuemast vanemani). Valik: suur uudis, siis lugeja otsust puudutav teema (töö, kasutus,
-    oskused), siis Eesti, siis uuem. Loend ise on ajajärjekorras."""
-    for paevi in NADALA_AKNAD:
-        U = [u for u in A["uudised"] if 0 <= (tana - datetime.date.fromisoformat(u["kuupaev"])).days < paevi]
-        if len(U) >= NADALA_VAHIM:
-            break
-    if not U:
-        return paevi, None, []
-
-    def kaal(u):
-        return bool(u.get("suur")), kysimus_uudisele(u) in ("too", "kasutus", "suund"), u.get("piirkond") == "EE", u["kuupaev"]
-    U = sorted(U, key=kaal, reverse=True)
-    muud = sorted(U[1:NADALA_RIDU + 1], key=lambda u: (u["kuupaev"], u.get("piirkond") == "EE"), reverse=True)
-    return paevi, U[0], muud
-
-
-def otsuse_link(u):
-    """Leht, kus uudise teemat selgitatakse, või tühi. Riigi teade tööjõuvajaduse kohta (Töötukassa baromeeter) aitab otsustada,
-    kuhu liikuda, mitte reeglite kohta."""
-    kid = kysimus_uudisele(u)
-    if kid == "reeglid" and re.search(r"baromeeter|tööjõuvajadus|tööjõupuudus", pealkirja_tekst(u), re.I):
-        kid = "liikuda"
-    k = next((k for k in SISULEHED if k[0] == kid), None)
-    return f' · <a href="{k[1]}">{e(k[2])}</a>' if k else ""
-
-
-def nadal_jaotis(A, tana):
-    paevi, lugu, muud = nadala_uudised(A, tana)
-    if not lugu:
-        return ""
-    lang = "" if lugu.get("pealkiri_et") or lugu.get("piirkond") == "EE" else ' lang="en"'
-    kast = (f'<div class="nadal-lugu">{uudise_kokkuvote(lugu)}<p class="allikas"><time datetime="{lugu["kuupaev"]}">{kp(lugu["kuupaev"])}</time> · '
-            f'<a href="{e(lugu["url"])}">{e(lugu.get("allikas", ""))}</a>{algallika_link(lugu)}{otsuse_link(lugu)}</p></div>')
-    read = "".join(uudise_rida(u, tana=tana, lisa=otsuse_link(u)) for u in muud)
-    return (f'<section class="jaotis nadal" id="nadal" aria-labelledby="h-nadal"><h2 id="h-nadal">'
-            f'<span class="q">Mis juhtus viimase {paevi} päeva jooksul?</span><span{lang}>{e(pealkirja_tekst(lugu))}</span></h2>{kast}'
-            + (f'<div class="uus uudised"><ul>{read}</ul></div>' if read else "")
-            + '<p class="viide"><a href="uudised.html">Kõik uudised</a></p></section>')
-
-
-def muutuse_rida(nimi, siht, varem, nyyd, periood, allikas, url, sagedus):
-    """Üks liikuv arv: kaks tulpa (varem hall, viimane fookusvärv) ühe rea sees nullist. varem ja nyyd on (silt, tekst, väärtus)."""
-    mx = max(varem[2], nyyd[2]) or 1
-
-    def tulp(kl, x):
-        return (f'<span class="mu-t {kl}"><small>{e(x[0])}</small><span class="mu-rada"><i style="width:{100 * x[2] / mx:.1f}%"></i></span>'
-                f'<b>{e(x[1])}</b></span>')
-    return (f'<li><div class="mu-n"><a href="{e(siht)}">{e(nimi)}</a>'
-            f'<small>{e(periood)} · <a href="{e(url)}">{e(allikas)}</a> · {e(sagedus)}</small></div>'
-            f'<div class="mu-v">{tulp("enne", varem)}{tulp("nyyd", nyyd)}</div></li>')
-
-
-def liikuvad_jaotis(A, N, tana):
-    import lae_indeed
-    from oskused_maailm import indeed
-
-    def registrist(i, nimi):
-        n = N[i]
-        return muutuse_rida(nimi, f"{n.kodu}#{n.ankur}", eelmine(n), ("viimati", n.tekst, _arvuks(n.tekst)), n.periood, n.allikas, n.url,
-                            uueneb(n.sagedus.split(",")[0]))  # järgmise avaldamise päeva lingitud tabel ei näita; see on „Numbrid ja allikad“ lehel
-    osad = [(ryhm, [registrist(i, nimi) for i, nimi in ids]) for ryhm, ids in LIIKUVAD]
-    maailm = [registrist("github-agendid", "Koodimuudatusi GitHubis, mille algatas tehisaruagent")]
-    us = next(r for r in indeed() if r["riik"] == "US")
-    if us["aasta_varem"] is not None:
-        maailm.append(muutuse_rida("Töökuulutusi USA-s, mis mainivad tehisaru", "laud-oskused.html#oskused-vrd",
-                                   ("aasta varem", f"{pr(us['aasta_varem'])}%", us["aasta_varem"]), ("viimati", f"{pr(us['osakaal'])}%", us["osakaal"]),
-                                   f"{kp(us['kuupaev'])}, seitsme päeva keskmine", "Indeed Hiring Lab", lae_indeed.LEHT, "seire loeb iga päev"))
-    osad.append(("Maailm (ettevõtete enda andmed)", maailm))
-    t, v = N["tooalane-kasutus"], N["vabad-kohad"]
-    kasv = _arvuks(t.tekst) > eelmine(t)[2]
-    vahem = _arvuks(v.tekst) < eelmine(v)[2]
-    vastus = (f'Tehisaru kasutus tööl <b>{"kasvas" if kasv else "vähenes"} aastaga</b>, vabu ametikohti on '
-              f'{"vähem" if vahem else "rohkem"} kui aasta tagasi')
-    sisu = "".join(f'<h3 class="mu-h">{e(r)}</h3><ul class="mu">{"".join(x)}</ul>' for r, x in osad)
-    return jaotis("liikuvad", "Mis arvud praegu liiguvad?", vastus, sisu,
-                  ei_naita="Seda, kas üks muutus põhjustas teise. Tulbad on võrreldavad ainult sama rea sees, sest iga rida mõõdab eri asja.")
-
-
-def tana_leht(A, N, tana, vastused):
-    """Avaleht näitab, mis muutub: viimase nädala sündmused, liikuvad arvud ja siis lugeja enda amet või ettevõte (kaks ust,
-    Kadri kaart 15.12.2026). Aeglaselt muutuv pilt (hõive avatud ametites) on lehel „Kas töö kaob?“."""
-    h1 = f'Mis tehisaru ja tööga praegu muutub? Seis <b>{kp(tana.isoformat())}</b>'
-    lause = ('Kõigepealt on viimased olulised sündmused, siis arvud, mis on viimase aasta jooksul muutunud. '
-             'Lehe lõpus näed, mida tehisaru sinu ametis või ettevõttes teha saab.')
-    kogutud = f"kogutud {kp(A['uudiste_olek']['viimane_kontroll'][:10])}"
-    out = [pea(h1, lause, [("seire uudiste loendus", REPO + "tehisaru-seire/sait/sisu/uudised.jsonl", kogutud),
-                           ("arvude register", REPO + "tehisaru-seire/sait2/register.py", "")]),
-           '<p class="kohe">Otse enda juurde: <a href="#minu-amet">vali oma amet</a> või <a href="#ettevotja">oma ettevõtte tegevusala</a>.</p>',
-           nadal_jaotis(A, tana), liikuvad_jaotis(A, N, tana)]
-    out.append('<div class="uksed" role="group" aria-label="Kuidas vaatad?">'
-               '<button type="button" class="uks" data-uks="tootaja" aria-controls="uks-tootaja" aria-pressed="true">'
-               '<span>Töötajana</span><small>amet või tööliik</small></button>'
-               '<button type="button" class="uks" data-uks="ettevotja" aria-controls="uks-ettevotja" aria-pressed="false">'
-               '<span>Ettevõtjana</span><small>tegevusala ja suurus</small></button></div>')
-    out.append(f'<div class="uks-paneel" id="uks-tootaja">{minu_amet(A)}</div>'
-               f'<div class="uks-paneel" id="uks-ettevotja">{ettevotja_uks(A)}</div>')
-    return "".join(out), h1
 
 
 # ---------------------------------------------------------------- Uudised

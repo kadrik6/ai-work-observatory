@@ -51,7 +51,7 @@ def _tekst(h):
 
 def test_kaardil_on_kolm_nuppu_ja_iga_nupp_avab_oma_ploki(ehitatud):
     _, _, lehed = ehitatud
-    for leht in ("index.html",):
+    for leht in ("too.html",):
         sec = _jaotis(lehed[leht], "minu-amet")
         k = sec[sec.index('id="ma-kaart"'):sec.index("</article>")]
         nupud = re.findall(r'<button type="button" class="ma-n" data-p="(\w+)" aria-expanded="false" aria-controls="([\w-]+)">([^<]+)</button>', k)
@@ -213,7 +213,7 @@ def test_sarnased_ametid_on_teised_ametid_ja_suurim_kattuvus_on_ees(ehitatud):
     # tarkvaraarendaja naabrid on teised IT-ametid
     assert O["l"]["2512"] and all(k2.startswith(("25", "35", "13")) for k2, _ in O["l"]["2512"][:3])
     # plokk ütleb, et see on seire arvutus, ja ei luba lihtsat üleminekut
-    k = _jaotis(lehed["index.html"], "minu-amet")
+    k = _jaotis(lehed["too.html"], "minu-amet")
     liikuda = k[k.index('id="ma-p-liikuda"'):k.index('class="ma-kasutus"')]
     assert "Kuidas see on arvutatud?" in liikuda and "Seire arvutus ESCO põhioskustest" in _tekst(liikuda)
     assert "Seda, kas üleminek on lihtne või kas seal on vabu töökohti." in liikuda
@@ -248,7 +248,7 @@ def test_it_plokk_on_lehel_kuhu_liikuda_ja_teised_numbrid_on_viited(ehitatud):
     # plokk ei anna soovitust ega arvamust
     assert not re.search(r"soovita|peaks|tasub (kindlasti|siiski)|ei tasu|parem on", t.split("Kas IT-sse tasub liikuda?", 1)[1], re.I)
     # teistelt lehtedelt viib siia link
-    assert 'href="liikuda.html#it"' in _jaotis(lehed["suund.html"], "arendajale") and 'href="liikuda.html#it"' in _jaotis(lehed["index.html"], "minu-amet")
+    assert 'href="liikuda.html#it"' in _jaotis(lehed["suund.html"], "arendajale") and 'href="liikuda.html#it"' in _jaotis(lehed["too.html"], "minu-amet")
     assert all('id="it"' not in lehed[x] for x in ("too.html", "suund.html"))  # üks vastus, üks koht
 
 

@@ -34,7 +34,7 @@ VANAD = {
     "saidist.html": "numbrid.html",  # Kadri 24.12.2026: lehte „Saidist“ enam ei ole
     "tehisaru-maarus.html": "reeglid.html#maarus",
     "too-kirjandus.html": "too.html",
-    "too-minu-amet.html": "index.html",  # ilma ankruta: jagatud link #amet-2411 jääb alles ja avab ameti kaardi
+    "too-minu-amet.html": "too.html",  # ilma ankruta: jagatud link #amet-2411 jääb alles ja avab ameti kaardi
     "too-toovahendid.html": "laud-arendajad.html",
     "voimalus-oma-ettevote.html": "ettevote.html",
     "voimalus-samas-ametis.html": "suund.html#kuulutused",
@@ -69,6 +69,8 @@ KOLIS = {
     "suund.html#ametid": "liikuda.html#ametid",
     "suund.html#oskus": "kasutus.html#pohjused",
     "index.html#suurus": "ettevote.html#suurus",
+    "index.html#minu-amet": "too.html#minu-amet",  # 26.12.2026: ametite kaart ja ettevõtete tabel avalehelt
+    "index.html#ettevotja": "ettevote.html#ettevotja",
     "kasutus.html#usaldus": "kasutus.html#pohjused",
     "kasutus.html#ennustused": "too.html#ennustused",
 }

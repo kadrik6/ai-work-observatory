@@ -1,0 +1,445 @@
+{
+ "allikas": "ILO töödokument 140 (Gmyrek jt, 2025), hinnangud ülesannete kaupa",
+ "url": "https://github.com/pgmyrek/2025_GenAI_scores_ISCO08",
+ "doi": "https://doi.org/10.54394/HETP0387",
+ "litsents": "CC BY 4.0",
+ "fail": "Final_Scores_ISCO08_Gmyrek_et_al_2025.xlsx, veerg score_2025",
+ "loetud": "2026-12-26",
+ "markus": "et = seire lühendatud tõlge, en = ISCO-08 ülesande tekst samast failist, hinnang = ILO 0–1 (0: tehisaru ei saa teha, 1: saab teha täielikult)",
+ "ametid": [
+  {
+   "kood": "2512",
+   "nimi": "Tarkvaraarendaja",
+   "nimi_en": "Software Developers",
+   "ulesanded": [
+    {
+     "id": 1,
+     "et": "Uurib, analüüsib ja hindab nõudeid tarkvarale",
+     "en": "Researching, analysing and evaluating requirements for software applications and operating systems",
+     "hinnang": 0.605
+    },
+    {
+     "id": 2,
+     "et": "Kavandab ja arendab tarkvarasüsteeme",
+     "en": "Researching, designing, and developing computer software systems",
+     "hinnang": 0.5
+    },
+    {
+     "id": 3,
+     "et": "Hindab koos inseneridega riist- ja tarkvara liideseid",
+     "en": "Consulting with engineering staff to evaluate interfaces between hardware and software",
+     "hinnang": 0.4525
+    },
+    {
+     "id": 4,
+     "et": "Töötab välja ja juhib tarkvara testimist",
+     "en": "Developing and directing software testing and validation procedures",
+     "hinnang": 0.655
+    },
+    {
+     "id": 5,
+     "et": "Parandab vigu ja kohandab olemasolevat tarkvara",
+     "en": "Modifying existing software to correct errors, to adapt it to new hardware or to upgrade interfaces and improve performance",
+     "hinnang": 0.5
+    },
+    {
+     "id": 6,
+     "et": "Juhib programmeerimist ja dokumentatsiooni koostamist",
+     "en": "Directing software programming and development of documentation",
+     "hinnang": 0.52
+    },
+    {
+     "id": 7,
+     "et": "Koostab, ajakohastab ja dokumenteerib süsteemide hoolduse korda",
+     "en": "Assessing, developing, upgrading and documenting maintenance procedures for operating systems, communications environments and applications software",
+     "hinnang": 0.53
+    },
+    {
+     "id": 8,
+     "et": "Nõustab kliente tarkvara hoolduse asjus",
+     "en": "Consulting with customers concerning maintenance of software system",
+     "hinnang": 0.45
+    }
+   ]
+  },
+  {
+   "kood": "4311",
+   "nimi": "Raamatupidamistöötaja",
+   "nimi_en": "Accounting and Bookkeeping Clerks",
+   "ulesanded": [
+    {
+     "id": 1,
+     "et": "Kontrollib kannete ja dokumentide õigsust",
+     "en": "Checking figures, postings and documents for correct entry, mathematical accuracy and proper codes",
+     "hinnang": 0.53
+    },
+    {
+     "id": 2,
+     "et": "Sisestab, talletab ja analüüsib infot raamatupidamistarkvaras",
+     "en": "Operating computers programmed with accounting software to record, store and analyse information",
+     "hinnang": 0.7
+    },
+    {
+     "id": 3,
+     "et": "Liigitab, kirjendab ja koondab finantsandmeid",
+     "en": "Classifying, recording and summarizing numerical and financial data to compile and keep financial records, using journals and ledgers or computers",
+     "hinnang": 0.62
+    },
+    {
+     "id": 4,
+     "et": "Arvutab, koostab ja väljastab arveid ja väljavõtteid",
+     "en": "Calculating, preparing and issuing bills, invoices, account statements and other financial statements according to established procedures",
+     "hinnang": 0.71
+    },
+    {
+     "id": 5,
+     "et": "Koostab statistika- ja finantsaruandeid ning tabeleid",
+     "en": "Compiling statistical, financial, accounting or auditing reports and tables pertaining to such matters as cash receipts, expenditures, accounts payable and receivable, and profits and losses",
+     "hinnang": 0.64
+    }
+   ]
+  },
+  {
+   "kood": "4110",
+   "nimi": "Kontoritöötaja",
+   "nimi_en": "General Office Clerks",
+   "ulesanded": [
+    {
+     "id": 1,
+     "et": "Salvestab, sorteerib ja arhiveerib infot",
+     "en": "Recording, preparing, sorting, classifying and filing information",
+     "hinnang": 0.595
+    },
+    {
+     "id": 2,
+     "et": "Sorteerib, avab ja saadab posti",
+     "en": "Sorting, opening and sending mail",
+     "hinnang": 0.3875
+    },
+    {
+     "id": 3,
+     "et": "Paljundab ja edastab dokumente",
+     "en": "Photocopying and faxing documents",
+     "hinnang": 0.535
+    },
+    {
+     "id": 4,
+     "et": "Koostab tavapäraseid aruandeid ja kirju",
+     "en": "Preparing reports and correspondence of a routine nature",
+     "hinnang": 0.65
+    },
+    {
+     "id": 5,
+     "et": "Peab arvestust töötajatele antud vahendite üle",
+     "en": "Recording issue of equipment to staff",
+     "hinnang": 0.565
+    },
+    {
+     "id": 6,
+     "et": "Vastab päringutele või suunab need edasi",
+     "en": "Responding to telephone or electronic enquiries or forwarding to appropriate person",
+     "hinnang": 0.63
+    },
+    {
+     "id": 7,
+     "et": "Kontrollib arvandmeid, koostab arveid ja kirjendab tehinguid",
+     "en": "Checking figures, preparing invoices and recording details of financial transactions made",
+     "hinnang": 0.685
+    },
+    {
+     "id": 8,
+     "et": "Sisestab teksti arvutisse ja parandab vigu",
+     "en": "Transcribing information onto computers, and proofreading and correcting copy",
+     "hinnang": 0.7125
+    }
+   ]
+  },
+  {
+   "kood": "2431",
+   "nimi": "Turundusspetsialist",
+   "nimi_en": "Advertising and Marketing Professionals",
+   "ulesanded": [
+    {
+     "id": 1,
+     "et": "Kavandab ja korraldab reklaamikampaaniaid",
+     "en": "Planning, developing and organizing advertising policies and campaigns to support sales objectives",
+     "hinnang": 0.51
+    },
+    {
+     "id": 2,
+     "et": "Nõustab juhte ja kliente turundusstrateegia asjus",
+     "en": "Advising managers and clients on strategies and campaigns to reach target markets, creating consumer awareness and effectively promoting the attributes of goods and services",
+     "hinnang": 0.465
+    },
+    {
+     "id": 3,
+     "et": "Kirjutab reklaamtekste ja korraldab meediapinda",
+     "en": "Writing advertising copy and media scripts, and arranging television and film production and media placement",
+     "hinnang": 0.665
+    },
+    {
+     "id": 4,
+     "et": "Kogub ja analüüsib andmeid tarbijate eelistuste kohta",
+     "en": "Collecting and analysing data regarding consumer patterns and preferences",
+     "hinnang": 0.65
+    },
+    {
+     "id": 5,
+     "et": "Tõlgendab ja ennustab tarbijate suundumusi",
+     "en": "Interpreting and predicting current and future consumer trends",
+     "hinnang": 0.585
+    },
+    {
+     "id": 6,
+     "et": "Uurib uute toodete võimalikku nõudlust",
+     "en": "Researching potential demand and market characteristics for new goods and services",
+     "hinnang": 0.61
+    },
+    {
+     "id": 7,
+     "et": "Koostab ja viib ellu turundusprogramme",
+     "en": "Supporting business growth and development through the preparation and execution of marketing objectives, policies and programmes",
+     "hinnang": 0.465
+    },
+    {
+     "id": 8,
+     "et": "Tellib ja teeb turu-uuringuid",
+     "en": "Commissioning and undertaking market research to identify market opportunities for new and existing goods and services",
+     "hinnang": 0.605
+    },
+    {
+     "id": 9,
+     "et": "Annab nõu tootevaliku, hinna ja müügikanalite kohta",
+     "en": "Advising on all elements of marketing such as product mix, pricing, advertising and sales promotion, selling and distribution channels",
+     "hinnang": 0.4375
+    }
+   ]
+  },
+  {
+   "kood": "2422",
+   "nimi": "Poliitikanõunik",
+   "nimi_en": "Policy Administration Professionals",
+   "ulesanded": [
+    {
+     "id": 1,
+     "et": "Selgitab koos osapooltega välja, milliseid poliitikameetmeid on vaja",
+     "en": "Liaising and consulting with programme administrators and other interested parties to identify policy needs",
+     "hinnang": 0.31
+    },
+    {
+     "id": 2,
+     "et": "Otsib seadustest ja poliitikast vastuolusid ja aegunud kohti",
+     "en": "Reviewing existing policies and legislation to identify anomalies and out-of-date provisions",
+     "hinnang": 0.415
+    },
+    {
+     "id": 3,
+     "et": "Uurib ühiskonna ja majanduse suundumusi ning klientide ootusi",
+     "en": "Researching social, economic and industrial trends, and client expectations of programmes and services provided",
+     "hinnang": 0.5
+    },
+    {
+     "id": 4,
+     "et": "Sõnastab ja analüüsib valikuid ning koostab ettepanekuid",
+     "en": "Formulating and analysing policy options, preparing briefing papers and recommendations for policy changes, and advising on preferred options",
+     "hinnang": 0.44
+    },
+    {
+     "id": 5,
+     "et": "Hindab poliitika mõju, kulu ja teostatavust",
+     "en": "Assessing impacts, financial implications, interactions with other programmes and political and administrative feasibility of policies",
+     "hinnang": 0.39
+    },
+    {
+     "id": 6,
+     "et": "Hindab ohte ja riske ning kavandab vastumeetmeid",
+     "en": "Conducting threat and risk assessments and developing responses",
+     "hinnang": 0.435
+    },
+    {
+     "id": 7,
+     "et": "Kontrollib, kas tegevus ja programmid on poliitikaga kooskõlas",
+     "en": "Reviewing operations and programmes to ensure consistency with policies of the organization",
+     "hinnang": 0.435
+    }
+   ]
+  },
+  {
+   "kood": "2611",
+   "nimi": "Jurist",
+   "nimi_en": "Lawyers",
+   "ulesanded": [
+    {
+     "id": 1,
+     "et": "Annab klientidele õigusnõu ja ajab nende õigusasju",
+     "en": "Giving clients legal advice on a wide variety of subjects and undertaking legal business on clients’ behalf",
+     "hinnang": 0.3175
+    },
+    {
+     "id": 2,
+     "et": "Otsib seadusi ja varasemaid kohtuotsuseid",
+     "en": "Researching legal principles, statutes and previous court decisions related to specific cases",
+     "hinnang": 0.4
+    },
+    {
+     "id": 3,
+     "et": "Kogub tõendeid, küsitleb kliente ja tunnistajaid",
+     "en": "Gathering evidence to formulate a defence or to initiate legal actions, by such means as interviewing clients and witnesses to ascertain the facts of a case",
+     "hinnang": 0.32
+    },
+    {
+     "id": 4,
+     "et": "Hindab leitut ning kujundab strateegia ja argumendid",
+     "en": "Evaluating findings and develop strategies and arguments in preparation for presentation of cases",
+     "hinnang": 0.565
+    },
+    {
+     "id": 5,
+     "et": "Esindab klienti kohtus ja komisjonides",
+     "en": "Pleading clients’ cases before courts of law, tribunals and administrative boards or instructing barristers to plead in higher courts of justice",
+     "hinnang": 0.3
+    },
+    {
+     "id": 6,
+     "et": "Võtab vastu kohtuasju ja esineb kõrgema astme kohtus",
+     "en": "Accepting briefs and pleading in the higher court",
+     "hinnang": 0.32
+    },
+    {
+     "id": 7,
+     "et": "Tegutseb riigi nimel süüdistajana",
+     "en": "Acting as prosecutor on behalf of the Government",
+     "hinnang": 0.25
+    },
+    {
+     "id": 8,
+     "et": "Peab läbirääkimisi vaidluse lahendamiseks",
+     "en": "Negotiating settlements in matters which involve legal disputes",
+     "hinnang": 0.335
+    },
+    {
+     "id": 9,
+     "et": "Koostab õigusaktide eelnõusid",
+     "en": "Drafting legislation and preparing government regulations based on existing laws",
+     "hinnang": 0.365
+    },
+    {
+     "id": 10,
+     "et": "Koostab lepinguid, testamente ja õigusarvamusi",
+     "en": "Drawing up legal documents such as contracts, real estate transactions and wills and preparing statements of legal opinions",
+     "hinnang": 0.46
+    }
+   ]
+  },
+  {
+   "kood": "4222",
+   "nimi": "Klienditoe töötaja",
+   "nimi_en": "Contact Centre Information Clerks",
+   "ulesanded": [
+    {
+     "id": 1,
+     "et": "Vastab kõnedele ja sõnumitele, lahendab kaebusi",
+     "en": "Dealing with incoming calls and messages from clients, whether to answer queries, handle calls for service or sort out complaints",
+     "hinnang": 0.56
+    },
+    {
+     "id": 2,
+     "et": "Selgitab välja vajaduse ja sisestab selle süsteemi",
+     "en": "Identifying requirements and entering events into a computer system",
+     "hinnang": 0.625
+    },
+    {
+     "id": 3,
+     "et": "Suunab ülesandeid teistele üksustele",
+     "en": "Dispatching tasks to other units, when relevant",
+     "hinnang": 0.52
+    },
+    {
+     "id": 4,
+     "et": "Koostab arveid ja võtab vastu makseid",
+     "en": "Invoicing or handling payments, where necessary",
+     "hinnang": 0.61
+    },
+    {
+     "id": 5,
+     "et": "Saadab klientidele kirju ja infomaterjale",
+     "en": "Sending letters, information sheets and other documents to clients",
+     "hinnang": 0.655
+    },
+    {
+     "id": 6,
+     "et": "Soovitab lisatooteid ja -teenuseid",
+     "en": "Advising clients of additional products or services",
+     "hinnang": 0.515
+    }
+   ]
+  },
+  {
+   "kood": "2341",
+   "nimi": "Klassiõpetaja",
+   "nimi_en": "Primary School Teachers",
+   "ulesanded": [
+    {
+     "id": 1,
+     "et": "Koostab õppekava järgi tunniplaane",
+     "en": "Preparing daily and longer term lesson plans in accordance with curriculum guidelines",
+     "hinnang": 0.465
+    },
+    {
+     "id": 2,
+     "et": "Õpetab lapsi üksi ja rühmas, arvestades nende vajadusi",
+     "en": "Instructing children individually and in groups, using various teaching methods and materials (e.g. computers, books, games), adapting to children’s varying needs",
+     "hinnang": 0.195
+    },
+    {
+     "id": 3,
+     "et": "Hoiab klassis korda ja häid tööharjumusi",
+     "en": "Maintaining discipline and good working habits in the classroom",
+     "hinnang": 0.16
+    },
+    {
+     "id": 4,
+     "et": "Korraldab sporti, kontserte ja väljasõite",
+     "en": "Planning and conduct activities with the children such as sporting activities, concerts and excursions",
+     "hinnang": 0.2625
+    },
+    {
+     "id": 5,
+     "et": "Annab ja hindab klassi- ja kodutöid",
+     "en": "Assigning and grading class work and homework",
+     "hinnang": 0.3375
+    },
+    {
+     "id": 6,
+     "et": "Koostab, korraldab ja hindab kontrolltöid",
+     "en": "Preparing, administering, and grading tests and assignments to evaluate children’s progress",
+     "hinnang": 0.285
+    },
+    {
+     "id": 7,
+     "et": "Jälgib laste edenemist ja käitumist",
+     "en": "Observing and evaluating children’s performance and behaviour",
+     "hinnang": 0.205
+    },
+    {
+     "id": 8,
+     "et": "Valvab lapsi tunnis ja vahetunnis",
+     "en": "Supervising children during classes and at other times in the school day, including the playground during breaks",
+     "hinnang": 0.1925
+    },
+    {
+     "id": 9,
+     "et": "Arutab kolleegidega õpetamise küsimusi",
+     "en": "Participating in staff meetings and other sessions, and conferring with other teachers concerning educational issues",
+     "hinnang": 0.25
+    },
+    {
+     "id": 10,
+     "et": "Valmistub lastevanemate koosolekuteks ja osaleb neil",
+     "en": "Preparing for and attending parent meetings to discuss children’s progress and problems",
+     "hinnang": 0.26
+    }
+   ]
+  }
+ ]
+}
