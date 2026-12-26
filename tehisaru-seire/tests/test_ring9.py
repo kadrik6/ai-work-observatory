@@ -1,6 +1,6 @@
 """Ring 9 (Kadri 2.12.2026 01:12 ja kaart „A: harjumused ees“): avaleht algab uutest harjumustest ja õppimisest.
 
-Ring 10 (Kadri 2.12.2026 kaart „A: töö tehnika ette“) asendas harjumuste ja õppimise plokid; nende testid on test_sait.py-s.
+Ring 10 (Kadri 2.12.2026 kaart „A: töö tehnika ette“) asendas harjumuste ja õppimise plokid; nende testid on test_sait_avaleht.py-s.
 Alles on:
 - Koondamiste laused ei loe ettevõtte enda öeldud põhjust (Kadri 2.12.2026 00:54: „nagunii seda ausalt ei öelda“).
 """

@@ -5,7 +5,7 @@
 ```
 cd tehisaru-seire
 python3 sait/ehita.py                 # kirjutab valjund/sait/ (ei lähe repo)
-python3 -m pytest -q tests/test_sait.py
+python3 -m pytest -q tests/test_sait*.py
 node sait/kontroll/kontroll.js valjund/sait PILDIKAUST ettevotted.html saidikaart.html   # renderkontroll kohapeal
 ```
 
