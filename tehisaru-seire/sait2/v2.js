@@ -30,26 +30,26 @@ var KOLIS = {
   'suund.html#ametid': 'liikuda.html#ametid',
   'suund.html#oskus': 'kasutus.html#pohjused',
   'index.html#suurus': 'ettevote.html#suurus',
+  'index.html#minu-amet': 'too.html#minu-amet',
+  'index.html#ettevotja': 'ettevote.html#ettevotja',
   'kasutus.html#usaldus': 'kasutus.html#pohjused',
   'kasutus.html#ennustused': 'too.html#ennustused'
 };
 (function kolis() {
   if (!location.hash) return;
   var leht = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index', uus = KOLIS[leht + '.html' + location.hash];
+  // Jagatud link ameti kaardile (index.html#amet-2411), kuni 26.12.2026 oli kaart avalehel
+  if (!uus && leht === 'index' && /^#amet-\d{4}/.test(location.hash)) uus = 'too.html' + location.hash;
   if (uus) location.replace(uus);
 })();
 
-// Ameti otsing avalehel (13.12.2026; kuni 23.12.2026 ka lehel „Kas töö kaob?“). Lugeja kirjutab ameti
+// Ameti otsing lehel „Kas töö kaob?“ (13.12.2026; 23.–26.12.2026 avalehel). Lugeja kirjutab ameti
 // nime ja näeb ILO astet ja töötajate arvu; kaardil on kolm plokki („Mida õppida?“, „Mis praegu toimub?“, „Kuhu liikuda?“),
 // korraga on lahti üks. Valik jääb aadressi (#amet-2411/praegu), nii et tagasi-nupp ja jagatud link töötavad.
 (function minuAmet() {
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', minuAmet); return; }
   var a = document.getElementById('ma-andmed');
-  if (!a) {
-    // Vana jagatud link too.html#amet-2411 (kuni 23.12.2026) avab sama kaardi avalehel
-    if (/^#amet-\d{4}/.test(location.hash) && document.querySelector('.oma-amet')) location.replace('index.html' + location.hash);
-    return;
-  }
+  if (!a) return;
   var D = JSON.parse(a.textContent);
   var otsi = document.querySelector('.ma-otsi'), sis = document.getElementById('ma-sisend'),
       tul = document.getElementById('ma-tulemused'), kaart = document.getElementById('ma-kaart');
@@ -550,7 +550,7 @@ var KOLIS = {
   });
   var m0 = aadressist();
   if (m0) {
-    // Jagatud link: plokk jääb kleepuva päise alt nähtavale; kerib pärast seda, kui avalehe uks on avatud. Uuesti
+    // Jagatud link: plokk jääb kleepuva päise alt nähtavale. Uuesti
     // laadides ja tagasi tulles ei kerita (15.12.2026: „uuesti laadides algas keskelt“), brauser taastab koha ise.
     var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
     if (!nav || (nav.type !== 'reload' && nav.type !== 'back_forward')) {
@@ -668,38 +668,7 @@ var KOLIS = {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', uudised); else uudised();
 })();
 
-// Avalehe kaks ust (eelvaade O1+O2, 15.12.2026): töötajana või ettevõtjana. Ilma skriptita on mõlemad paneelid lahti.
-// Aadressi lõpp #ettevotja avab teise ukse; ameti link (#amet-…) jääb töötaja uksele.
-(function uksed() {
-  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', uksed); return; }
-  var nupud = document.querySelectorAll('.uksed button[data-uks]');
-  if (!nupud.length) return;
-  function ava(u, kirjuta) {
-    nupud.forEach(function (b) {
-      var see = b.getAttribute('data-uks') === u;
-      b.setAttribute('aria-pressed', see ? 'true' : 'false');
-      document.getElementById(b.getAttribute('aria-controls')).hidden = !see;
-    });
-    if (kirjuta && history.replaceState) history.replaceState(null, '', u === 'ettevotja' ? '#ettevotja' : location.pathname + location.search);
-  }
-  nupud.forEach(function (b) { b.addEventListener('click', function () { ava(b.getAttribute('data-uks'), true); }); });
-  // Uksed on lehe allosas (24.12.2026): peidetud paneelini link ise ei keri, seepärast avab ja kerib skript
-  function lingist() {
-    ava('ettevotja', false);
-    var pais = document.querySelector('.top'), rida = document.querySelector('.uksed');
-    window.scrollTo(0, rida.getBoundingClientRect().top + window.scrollY - (pais ? pais.offsetHeight + 8 : 0));
-  }
-  ava(location.hash === '#ettevotja' ? 'ettevotja' : 'tootaja', false);
-  if (location.hash === '#ettevotja') setTimeout(lingist, 0);
-  document.querySelectorAll('.kohe a').forEach(function (a) {
-    a.addEventListener('click', function (ev) {
-      if (a.getAttribute('href') !== '#ettevotja') { ava('tootaja', false); return; }
-      ev.preventDefault(); if (history.pushState) history.pushState(null, '', '#ettevotja'); lingist();
-    });
-  });
-})();
-
-// Ettevõtja uks: tegevusala ja suuruse valik, kaks lauset (sama loogika mis töölaua sait.js-is; töölaud v2.js-i ei laadi).
+// Leht „Oma ettevõte?“: tegevusala ja suuruse valik, kaks lauset (sama loogika mis töölaua sait.js-is; töölaud v2.js-i ei laadi).
 (function minuAla() {
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', minuAla); return; }
   var a = document.getElementById('ev-andmed');

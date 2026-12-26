@@ -33,8 +33,9 @@ MARKED = ("KORRAS", "PARANDA", "EI SAA KONTROLLIDA")
 # Lehed, mille väited on juba mujal kirjas: numbrite leht kordab registrit.
 VAHELE = {"numbrid.html"}
 # Avalehe nädala uudised on samad read, mis on juba andmetest kirjas (uudise_vaide): sinna pääseb ainult uudis, mille märge on
-# KORRAS. Päises on lehe eesmärk ja ehituse kuupäev. Ilma selleta ootaks avaleht iga päev samade ridade uut kontrolli.
-VAHELE_JAOTISED = {"index.html#nadal", "index.html#pea"}
+# KORRAS. Ploki „Paku ja vaata“ päises on ainult ehituse kuupäev; iga küsimus on oma allikalingiga rida ja läheb kontrollijale.
+# Ilma selleta ootaks avaleht iga päev samade ridade uut kontrolli.
+VAHELE_JAOTISED = {"index.html#nadal", "index.html#paku"}
 # Lingid, mis ei ole allikad (sait ise, kirjatüübid, litsentsi tekst).
 EI_OLE_ALLIKAS = ("tehisaruseire.ee", "fonts.googleapis.com", "fonts.gstatic.com", "creativecommons.org")
 ARV = re.compile(r"\d[\d\s\u00a0\u202f,.]*\d|\d")

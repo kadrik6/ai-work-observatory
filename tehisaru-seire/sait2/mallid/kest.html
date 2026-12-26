@@ -21,6 +21,10 @@
 {% else -%}
 <link rel="stylesheet" href="v2.css">
 <script src="v2.js"></script>
+{% if fail == 'index.html' -%}
+<link rel="stylesheet" href="pealeht.css">
+<script src="pealeht.js"></script>
+{% endif -%}
 {% endif -%}
 {{ analyytika | safe }}
 </head>

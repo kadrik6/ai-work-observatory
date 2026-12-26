@@ -90,7 +90,8 @@ def test_sisemised_lingid_viivad_olemas_olevale_ankrule(ehitatud):
                 continue
             assert leht in lehed, (f, href)
             if ankur:
-                assert ankur in idd[leht], (f, href)
+                # „#amet-2512“ avab skript ametite kaardi andmetest, mitte ankur
+                assert ankur in idd[leht] or (leht == "too.html" and f'["{ankur[5:]}",' in lehed[leht]), (f, href)
 
 
 def test_autori_nime_pole(ehitatud):
@@ -289,22 +290,21 @@ def test_oppijad_ja_tootud_on_kasutuse_lehel(ehitatud):
     assert kes.count('class="r f"') <= 1, "üks fookus vaate kohta: jaotise fookus on h2 number"
 
 
-def test_ameti_otsing_on_ainult_avalehel(ehitatud):
-    """23.12.2026: sama ameti kaart ja redel olid avalehel ja lehel „Kas töö kaob?“; nüüd üks kodu, mujalt viib link."""
+def test_ameti_otsing_on_ainult_lehel_kas_too_kaob(ehitatud):
+    """Üks kodu, mujalt viib link (23.12.2026). Alates 26.12.2026 on kodu leht „Kas töö kaob?“ (Kadri kaart „Jah, kogu leht nii“)."""
     import json
     v, _, lehed = ehitatud
-    assert [f for f, h in lehed.items() if 'id="ma-andmed"' in h or 'id="minu-amet"' in h] == ["index.html"]
-    assert '<a href="index.html#minu-amet">Vali see avalehel</a>' in lehed["too.html"]
-    assert '<a href="index.html#minu-amet">avaleht</a>' in lehed["laud-oskused.html"]
-    sec = _jaotis(lehed["index.html"], "minu-amet")
+    assert [f for f, h in lehed.items() if 'id="ma-andmed"' in h or 'id="minu-amet"' in h] == ["too.html"]
+    assert 'href="too.html#minu-amet"' in lehed["index.html"] and '<a href="too.html#minu-amet">„Kas töö kaob?“</a>' in lehed["laud-oskused.html"]
+    sec = _jaotis(lehed["too.html"], "minu-amet")
     D = json.loads(re.search(r'<script type="application/json" id="ma-andmed">(.*?)</script>', sec, re.S).group(1))
     assert len(D["ametid"]) > 300 and set(D["ryhmad"]) == set("123456789")
     assert all(a[3] in D["astmed"] for a in D["ametid"])
     assert 'id="ma-sisend"' in sec and "<noscript>" in sec and "<table>" in sec  # ilma skriptita jääb tabel
     js = (v / "v2.js").read_text(encoding="utf-8")
     assert "ma-andmed" in js and "#amet-" in js
-    assert "location.replace('index.html' + location.hash)" in js  # varem jagatud too.html#amet-… link jääb tööle
-    assert 'href="too.html#koondamised"' in sec and 'id="koondamised"' in lehed["too.html"]
+    assert "uus = 'too.html' + location.hash" in js  # varem jagatud index.html#amet-… link jääb tööle
+    assert re.search(r'href="(?:too\.html)?#koondamised"', sec) and 'id="koondamised"' in lehed["too.html"]
 
 
 def test_ameti_otsing_leiab_ametinimetuse_ja_on_lehe_alguses(ehitatud):
@@ -312,7 +312,7 @@ def test_ameti_otsing_leiab_ametinimetuse_ja_on_lehe_alguses(ehitatud):
     otsing ja ametirühmade pilt peavad olema lehe alguses kõrvuti."""
     import json
     v, _, lehed = ehitatud
-    sec = _jaotis(lehed["index.html"], "minu-amet")
+    sec = _jaotis(lehed["too.html"], "minu-amet")
     D = json.loads(re.search(r'<script type="application/json" id="ma-andmed">(.*?)</script>', sec, re.S).group(1))
     koodid = {a[0] for a in D["ametid"]}
     nimed = json.loads((v / "ametinimed.json").read_text(encoding="utf-8"))
@@ -340,7 +340,7 @@ def test_ameti_redel_naitab_koiki_ameteid_ja_leht_ei_hyppa(ehitatud):
     laadides). Redel: rida = ILO aste, lõik = amet; iga amet on täpselt üks lõik."""
     import json
     v, _, lehed = ehitatud
-    for leht in ("index.html",):
+    for leht in ("too.html",):
         sec = _jaotis(lehed[leht], "minu-amet")
         D = json.loads(re.search(r'<script type="application/json" id="ma-andmed">(.*?)</script>', sec, re.S).group(1))
         assert sec.count('class="rd-r"') == 6
@@ -367,7 +367,7 @@ def test_ameti_otsing_pakub_valikuid_ja_avaliku_sektori_nimetusi(ehitatud):
     mitte tulemusi. Nimed tulevad ka Statistikaameti ametite klassifikaatorist; taseme („nõunik“) puhul pakub valdkondi."""
     import json
     v, _, lehed = ehitatud
-    sec = _jaotis(lehed["index.html"], "minu-amet")
+    sec = _jaotis(lehed["too.html"], "minu-amet")
     D = json.loads(re.search(r'<script type="application/json" id="ma-andmed">(.*?)</script>', sec, re.S).group(1))
     koodid = {a[0] for a in D["ametid"]}
     nimed = {x[0]: x[1] for x in json.loads((v / "ametinimed.json").read_text(encoding="utf-8"))}
@@ -390,7 +390,7 @@ def test_ameti_kaart_naitab_esco_pohioskusi(ehitatud):
     21.12.2026) on failis test_ameti_kaart.py."""
     import json
     v, _, lehed = ehitatud
-    sec = _jaotis(lehed["index.html"], "minu-amet")
+    sec = _jaotis(lehed["too.html"], "minu-amet")
     kaart = sec[sec.index('id="ma-kaart"'):sec.index("</article>")]
     assert "Mida see töö nõuab" in kaart and "ESCO" in kaart
     nimed = json.loads((v / "ametinimed.json").read_text(encoding="utf-8"))
@@ -560,7 +560,7 @@ def test_vercel_suunad_on_puhtad_ja_pusivad():
     assert len(S) == 2 * len(aadressid.VANAD)
     assert len({s["source"] for s in S}) == len(S)
     assert all(s["permanent"] is True and ".html" not in s["destination"] for s in S)
-    assert {"source": "/too-minu-amet", "destination": "/", "permanent": True} in S
+    assert {"source": "/too-minu-amet", "destination": "/too", "permanent": True} in S
     assert {"source": "/saidikaart.html", "destination": "/", "permanent": True} in S
 
 
@@ -644,27 +644,22 @@ def test_toolaua_sellel_lehel_rida_kleepub_paise_alla(ehitatud):
     assert '<header class="v2top">' in laud and 'class="lehel lehel-rida"' in laud
 
 
-def test_avaleht_kahe_uksega_tootaja_ja_ettevotja(ehitatud):
-    """Kadri kaart „Ainult eelvaade O1+O2“ (15.12.2026): avalehel leiab kohe, kus sa seisad: töötajana (amet või
-    tööliik) või ettevõtjana (tegevusala ja suurus). Viis küsimust on menüüs, uudised uudiste lehel: avalehel neid ei ole."""
+def test_ettevotja_vaade_on_lehel_oma_ettevote(ehitatud):
+    """Kadri kaart „Ainult eelvaade O1+O2“ (15.12.2026): lugeja leiab tegevusala ja suuruse järgi, kus ta seisab.
+    26.12.2026 kolis vaade avalehelt siia (Kadri kaart „Jah, kogu leht nii“)."""
     import json
     v, _, lehed = ehitatud
-    s = lehed["index.html"]
-    assert s.index('id="liikuvad"') < s.index('class="uksed"')  # 24.12.2026: enne uksi on see, mis muutub
-    assert s.count('class="uks"') == 2 and 'aria-controls="uks-tootaja" aria-pressed="true"' in s
-    t, ev = s.index('id="uks-tootaja"'), s.index('id="uks-ettevotja"')
-    assert t < ev and 'id="ma-sisend"' in s[t:ev] and s[t:ev].count('data-t="') == 12
-    assert "laud-ettevotlus.html#l-minu-ala" not in s[t:ev]  # ettevõtja tee on oma uks, mitte teist korda link
+    s = lehed["ettevote.html"]
+    assert 'class="kysimused"' not in lehed["index.html"]  # menüü küsimusi teist korda ei ole
     D = json.loads(re.search(r'<script type="application/json" id="ev-andmed">(.*?)</script>', s, re.S).group(1))
     assert len(D["alad"]) >= 15 and len(D["suurus"]) == 5
     # joonis: iga tegevusala (v.a kokkuvõte „Töötlev tööstus kokku“) ja suurus on rida-nupp, valik ilma rippmenüüta
-    sev = s[ev:]
+    sev = _jaotis(s, "ettevotja")
     assert sev.count('class="ev-r" data-ala=') == len(D["alad"]) - 1 and 'data-ala="C"' not in sev
     assert sev.count('class="ev-r" data-suurus=') == 5 and 'id="ev-ala"' not in sev
     assert "Vali oma tegevusala" not in sev  # pealkirjas ei ole juhist
-    assert 'class="kysimused"' not in s  # menüü küsimusi teist korda ei ole
     js = (v / "v2.js").read_text(encoding="utf-8")
-    assert "data-uks" in js and "#ettevotja" in js and "D.tooliigid[t]" in js and "ev-andmed" in js
+    assert "data-uks" not in js and "#ettevotja" in js and "D.tooliigid[t]" in js and "ev-andmed" in js
 
 
 
@@ -673,7 +668,7 @@ def test_kontrolli_ring_a_vead_on_parandatud(ehitatud):
     """Põhjalik kontroll 15.12.2026: koondamiste vale seos, otsingu järjestus, uudiste negatiivne arv, surnud link,
     vana kaart, ainsus/mitmus ja pearühma rida."""
     v, _, lehed = ehitatud
-    for leht, link in (("index.html", 'href="too.html#koondamised"'),):
+    for leht, link in (("too.html", '#koondamised"'),):
         sec = _jaotis(lehed[leht], "minu-amet")
         assert link in sec, leht
         D = json.loads(re.search(r'<script type="application/json" id="ma-andmed">(.*?)</script>', sec, re.S).group(1))
@@ -694,7 +689,7 @@ def test_kontrolli_ring_a_vead_on_parandatud(ehitatud):
     assert "(hinnang ametirühmale)" in ma and "Kogu rühmas töötab" in ma and "'Kogu rühm: ' + nf(r[2])" in ma
     assert "esile(o, viimaneNoot)" in ma  # akna suuruse muutus ei kirjuta märget vanaks
     # aste ei ole kasutus: kasutus sõltub inimesest (15.12.2026)
-    assert "Aste ei ütle, kui palju tehisaru selles töös kasutatakse" in _jaotis(lehed["index.html"], "minu-amet")
+    assert "Aste ei ütle, kui palju tehisaru selles töös kasutatakse" in _jaotis(lehed["too.html"], "minu-amet")
     assert "Math.max(0, kokku - piir)" in js
     css = (v / "v2.css").read_text(encoding="utf-8")
     assert "[hidden] { display: none !important; }" in css
@@ -775,7 +770,7 @@ def test_keeletoimetuse_majareeglid(ehitatud):
         assert not m, (nimi, m.group(0))
     assert "<h1>Tööriistad ja ELi pingeread</h1>" in lehed["laud-tooriistad.html"]
     assert "<h1>Ettevõtlus</h1>" in lehed["laud-ettevotlus.html"]
-    assert '<a href="index.html#minu-amet">avaleht</a>' in lehed["laud-oskused.html"]
+    assert '<a href="too.html#minu-amet">„Kas töö kaob?“</a>' in lehed["laud-oskused.html"]
     # leht ei lingi vana nimega iseendale
     assert 'href="laud-ettevotlus.html">Oma ettevõte<' not in lehed["laud-ettevotlus.html"]
 

@@ -128,6 +128,7 @@ def test_ettevotluskonto_tingimustel_on_allikas_ja_lugemise_paev(sait):
 
 
 def test_ametikaardilt_ja_avalehelt_paaseb_molemale_uuele_lehele(sait):
+    assert 'href="liikuda.html#ametid"' in _jaotis(sait[2]["too.html"], "minu-amet")
     h = sait[2]["index.html"]
-    assert 'href="liikuda.html#ametid"' in h and 'href="ettevote.html"' in h and 'href="ettevote.html#uued"' in h
-    assert 'href="index.html#minu-amet"' in sait[2]["liikuda.html"]
+    assert 'href="ettevote.html"' in h and 'href="ettevote.html#uued"' in h and 'href="too.html#minu-amet"' in h
+    assert 'href="too.html#minu-amet"' in sait[2]["liikuda.html"]
