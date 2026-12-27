@@ -1,62 +1,62 @@
 {
   "kirjeldus": "Tööportaalide kuulutuste arv ja portaali enda jaotused. Iga portaal eraldi: arve EI liideta, sest sama kuulutus võib olla mitmes portaalis. Ühel kuulutusel võib olla mitu valdkonda ja asukohta, seega jaotuste summa võib ületada kogusumma. Isikuandmeid ei koguta, ainult portaali avalikud koondarvud.",
-  "uuendatud": "2026-12-26T07:28:00+02:00",
+  "uuendatud": "2026-12-27T07:25:00+02:00",
   "portaalid": [
     {
       "portaal": "CV.ee",
-      "kontrollitud": "2026-12-26",
+      "kontrollitud": "2026-12-27",
       "url": "https://www.cv.ee/et/search",
-      "kuulutusi_kokku": 2849,
-      "allikas_tekst": "Tööpakkumised (2849)",
+      "kuulutusi_kokku": 2805,
+      "allikas_tekst": "Tööpakkumised (2805)",
       "lugemisluba": "robots.txt ei keela",
       "ametivaldkond": [
         {
           "nimi": "Teenindus",
-          "arv": 574
+          "arv": 568
         },
         {
           "nimi": "Tootmine / töötlemine",
-          "arv": 392
+          "arv": 382
         },
         {
           "nimi": "Haridus / teadus",
-          "arv": 338
+          "arv": 330
         },
         {
           "nimi": "Tervishoid ja sotsiaaltöö",
-          "arv": 268
+          "arv": 270
         },
         {
           "nimi": "Logistika / transport",
-          "arv": 259
-        },
-        {
-          "nimi": "Ehitus / kinnisvara",
-          "arv": 228
+          "arv": 252
         },
         {
           "nimi": "Avalik sektor",
-          "arv": 227
+          "arv": 226
+        },
+        {
+          "nimi": "Ehitus / kinnisvara",
+          "arv": 223
         },
         {
           "nimi": "Müük",
-          "arv": 199
+          "arv": 195
         },
         {
           "nimi": "Infotehnoloogia",
-          "arv": 189
-        },
-        {
-          "nimi": "Tehnika",
-          "arv": 175
+          "arv": 184
         },
         {
           "nimi": "Kaubandus",
-          "arv": 168
+          "arv": 166
+        },
+        {
+          "nimi": "Tehnika",
+          "arv": 165
         },
         {
           "nimi": "Turism / hotellindus / toitlustus",
-          "arv": 160
+          "arv": 159
         },
         {
           "nimi": "Korrakaitse / päästeteenistus / julgeolek",
@@ -64,27 +64,27 @@
         },
         {
           "nimi": "Juhtimine",
-          "arv": 143
+          "arv": 138
         },
         {
           "nimi": "Finants / raamatupidamine",
-          "arv": 88
+          "arv": 86
         },
         {
           "nimi": "Energeetika / elekter",
-          "arv": 84
+          "arv": 82
         },
         {
           "nimi": "Administratiivtöö",
-          "arv": 75
+          "arv": 76
         },
         {
           "nimi": "Pangandus / kindlustus",
-          "arv": 65
+          "arv": 63
         },
         {
           "nimi": "Turundus / reklaam",
-          "arv": 61
+          "arv": 58
         },
         {
           "nimi": "Õigusabi / juura",
@@ -92,7 +92,7 @@
         },
         {
           "nimi": "Põllumajandus / keskkonnakaitse",
-          "arv": 50
+          "arv": 49
         },
         {
           "nimi": "Elektroonika / telekommunikatsioon",
@@ -100,7 +100,7 @@
         },
         {
           "nimi": "Kultuur / kunst / meelelahutus / sport",
-          "arv": 28
+          "arv": 26
         },
         {
           "nimi": "Kvaliteedikontroll",
@@ -112,7 +112,7 @@
         },
         {
           "nimi": "Personalijuhtimine",
-          "arv": 10
+          "arv": 11
         },
         {
           "nimi": "Metsandus / puidutöötlemine",
@@ -143,15 +143,15 @@
       "asukoht_maakond": [
         {
           "nimi": "Harjumaa",
-          "arv": 1527
+          "arv": 1506
         },
         {
           "nimi": "Tartumaa",
-          "arv": 279
+          "arv": 274
         },
         {
           "nimi": "Osaline kaugtöö",
-          "arv": 215
+          "arv": 211
         },
         {
           "nimi": "Ida-Virumaa",
@@ -159,15 +159,15 @@
         },
         {
           "nimi": "Pärnumaa",
-          "arv": 112
+          "arv": 109
         },
         {
           "nimi": "Lääne-Virumaa",
-          "arv": 101
+          "arv": 100
         },
         {
           "nimi": "Järvamaa",
-          "arv": 75
+          "arv": 73
         },
         {
           "nimi": "Viljandimaa",
@@ -175,15 +175,15 @@
         },
         {
           "nimi": "Raplamaa",
-          "arv": 49
-        },
-        {
-          "nimi": "Jõgevamaa",
-          "arv": 42
+          "arv": 47
         },
         {
           "nimi": "Saaremaa",
-          "arv": 42
+          "arv": 41
+        },
+        {
+          "nimi": "Jõgevamaa",
+          "arv": 40
         },
         {
           "nimi": "Võrumaa",
@@ -195,7 +195,7 @@
         },
         {
           "nimi": "Põlvamaa",
-          "arv": 25
+          "arv": 23
         },
         {
           "nimi": "Hiiumaa",
@@ -205,27 +205,27 @@
       "asukoht_linn": [
         {
           "nimi": "Tallinn",
-          "arv": 1098
+          "arv": 1083
         },
         {
           "nimi": "Tartu",
-          "arv": 187
+          "arv": 185
         },
         {
           "nimi": "Pärnu",
-          "arv": 81
-        },
-        {
-          "nimi": "Narva",
-          "arv": 39
+          "arv": 78
         },
         {
           "nimi": "Kohtla-Järve",
           "arv": 38
         },
         {
+          "nimi": "Narva",
+          "arv": 38
+        },
+        {
           "nimi": "Paide",
-          "arv": 36
+          "arv": 34
         },
         {
           "nimi": "Jõhvi",
@@ -236,15 +236,15 @@
           "arv": 32
         },
         {
-          "nimi": "Valga",
-          "arv": 27
-        },
-        {
           "nimi": "Haapsalu",
           "arv": 26
         },
         {
           "nimi": "Tapa",
+          "arv": 26
+        },
+        {
+          "nimi": "Valga",
           "arv": 26
         },
         {
@@ -257,7 +257,7 @@
         },
         {
           "nimi": "Kuressaare",
-          "arv": 19
+          "arv": 18
         },
         {
           "nimi": "Viimsi",
@@ -273,7 +273,7 @@
         },
         {
           "nimi": "Rapla",
-          "arv": 8
+          "arv": 7
         },
         {
           "nimi": "Kilingi-Nõmme",
@@ -284,11 +284,11 @@
       "top_tooandjad": [
         {
           "nimi": "Kaitseressursside Amet",
-          "arv": 72
+          "arv": 71
         },
         {
           "nimi": "Selver AS",
-          "arv": 67
+          "arv": 66
         },
         {
           "nimi": "Rimi Eesti Food AS",
@@ -299,12 +299,12 @@
           "arv": 53
         },
         {
-          "nimi": "MAXIMA Eesti OÜ",
+          "nimi": "Siseturvalisuse karjäärikeskus",
           "arv": 30
         },
         {
-          "nimi": "Siseturvalisuse karjäärikeskus",
-          "arv": 30
+          "nimi": "MAXIMA Eesti OÜ",
+          "arv": 29
         },
         {
           "nimi": "Forus",
@@ -323,16 +323,12 @@
           "arv": 12
         },
         {
-          "nimi": "SEB",
-          "arv": 10
-        },
-        {
           "nimi": "Kohtud",
           "arv": 10
         },
         {
-          "nimi": "Barona Eesti OÜ",
-          "arv": 9
+          "nimi": "SEB",
+          "arv": 10
         },
         {
           "nimi": "SA Viljandi Haigla",
@@ -351,19 +347,15 @@
           "arv": 9
         },
         {
-          "nimi": "Swedbank AS",
-          "arv": 8
-        },
-        {
           "nimi": "Haridus- ja Noorteamet",
           "arv": 8
         },
         {
-          "nimi": "Luminor",
+          "nimi": "Nordea Estonia",
           "arv": 8
         },
         {
-          "nimi": "Nordea Estonia",
+          "nimi": "Swedbank AS",
           "arv": 8
         },
         {
@@ -372,7 +364,7 @@
         }
       ],
       "top_tooandjad_url": "https://www.cv.ee/et/employers",
-      "markus": "Top-tööandjates on 22 rida (20. koha viigid 8 kuulutusega kaasa). Tööandjate koguarvu portaal ei näita.",
+      "markus": "Top-tööandjates on 20 rida (20. koha viigid 8 kuulutusega kaasa). Tööandjate koguarvu portaal ei näita.",
       "valdkonniti": [
         {
           "nimi": "Teenindus",
@@ -2120,67 +2112,67 @@
     },
     {
       "portaal": "CV Keskus",
-      "kontrollitud": "2026-12-26",
+      "kontrollitud": "2026-12-27",
       "url": "https://www.cvkeskus.ee/toopakkumised",
-      "kuulutusi_kokku": 3884,
-      "allikas_tekst": "Tööpakkumised 3 884 (kategooriate lehe päis; asukohalehel Eesti 2976 + töö välismaal 908)",
+      "kuulutusi_kokku": 3836,
+      "allikas_tekst": "Tööpakkumised 3 836 (asukohalehe päis; Eesti 2932 + töö välismaal 904)",
       "lugemisluba": "robots.txt keelab ainult firmade kuulutuste lehe /firm_joboffers.php; koondlehed lubatud",
       "ametivaldkond": [
         {
           "nimi": "Juhtimine",
-          "arv": 793
+          "arv": 792
         },
         {
           "nimi": "Infotehnoloogia",
-          "arv": 745
+          "arv": 743
         },
         {
           "nimi": "Klienditeenindus",
-          "arv": 681
+          "arv": 667
         },
         {
           "nimi": "Müük",
-          "arv": 469
+          "arv": 462
         },
         {
           "nimi": "Tööstus / Tootmine",
-          "arv": 437
+          "arv": 422
         },
         {
           "nimi": "Transport / Logistika",
-          "arv": 316
+          "arv": 304
         },
         {
           "nimi": "Tervishoid / Sotsiaaltöö",
-          "arv": 289
-        },
-        {
-          "nimi": "Haridus / Teadus",
-          "arv": 242
+          "arv": 293
         },
         {
           "nimi": "Ehitus / Kinnisvara",
-          "arv": 240
+          "arv": 238
+        },
+        {
+          "nimi": "Haridus / Teadus",
+          "arv": 237
         },
         {
           "nimi": "Mehaanika / Tehnika",
-          "arv": 210
+          "arv": 196
         },
         {
           "nimi": "Finants",
-          "arv": 195
-        },
-        {
-          "nimi": "Toitlustus",
           "arv": 188
         },
         {
+          "nimi": "Toitlustus",
+          "arv": 181
+        },
+        {
           "nimi": "Turundus / Reklaam / PR",
-          "arv": 167
+          "arv": 169
         },
         {
           "nimi": "Riigi- ja avalik haldus",
-          "arv": 161
+          "arv": 160
         },
         {
           "nimi": "Korrakaitse / Turva / Julgeolek",
@@ -2200,27 +2192,27 @@
         },
         {
           "nimi": "Õigusala",
-          "arv": 70
+          "arv": 69
         },
         {
           "nimi": "Energeetika / Loodusvarad",
-          "arv": 66
+          "arv": 63
         },
         {
           "nimi": "Põllumajandus / Metsandus",
           "arv": 62
         },
         {
-          "nimi": "Koolitus / Personalitöö",
-          "arv": 49
-        },
-        {
           "nimi": "Meedia / Loomemajandus / Tõlkimine",
           "arv": 48
         },
         {
+          "nimi": "Koolitus / Personalitöö",
+          "arv": 47
+        },
+        {
           "nimi": "Pangandus",
-          "arv": 41
+          "arv": 39
         },
         {
           "nimi": "Kultuur / Meelelahutus",
@@ -2235,27 +2227,27 @@
       "asukoht_maakond": [
         {
           "nimi": "Harjumaa",
-          "arv": 1436
+          "arv": 1411
         },
         {
           "nimi": "Kodukontor",
-          "arv": 760
+          "arv": 756
         },
         {
           "nimi": "Tartumaa",
-          "arv": 312
+          "arv": 306
         },
         {
           "nimi": "Ida-Virumaa",
-          "arv": 149
+          "arv": 145
         },
         {
           "nimi": "Pärnumaa",
-          "arv": 95
+          "arv": 94
         },
         {
           "nimi": "Lääne-Virumaa",
-          "arv": 92
+          "arv": 88
         },
         {
           "nimi": "Järvamaa",
@@ -2263,7 +2255,7 @@
         },
         {
           "nimi": "Viljandimaa",
-          "arv": 48
+          "arv": 47
         },
         {
           "nimi": "Valgamaa",
@@ -2271,23 +2263,23 @@
         },
         {
           "nimi": "Jõgevamaa",
-          "arv": 37
+          "arv": 39
         },
         {
           "nimi": "Raplamaa",
-          "arv": 34
+          "arv": 33
         },
         {
           "nimi": "Võrumaa",
-          "arv": 34
+          "arv": 33
         },
         {
           "nimi": "Saaremaa",
-          "arv": 29
+          "arv": 28
         },
         {
           "nimi": "Põlvamaa",
-          "arv": 28
+          "arv": 26
         },
         {
           "nimi": "Läänemaa",
@@ -2301,23 +2293,23 @@
       "asukoht_linn": [
         {
           "nimi": "Tallinn",
-          "arv": 1113
+          "arv": 1091
         },
         {
           "nimi": "Tartu",
-          "arv": 247
+          "arv": 242
         },
         {
           "nimi": "Pärnu",
           "arv": 69
         },
         {
-          "nimi": "Narva",
-          "arv": 36
+          "nimi": "Rakvere",
+          "arv": 34
         },
         {
-          "nimi": "Rakvere",
-          "arv": 36
+          "nimi": "Narva",
+          "arv": 33
         },
         {
           "nimi": "Viimsi",
@@ -2340,12 +2332,12 @@
           "arv": 21
         },
         {
-          "nimi": "Jüri / Aruküla",
+          "nimi": "Keila",
           "arv": 21
         },
         {
-          "nimi": "Keila",
-          "arv": 21
+          "nimi": "Jüri / Aruküla",
+          "arv": 19
         },
         {
           "nimi": "Saue",
@@ -2369,7 +2361,7 @@
         },
         {
           "nimi": "Jõgeva",
-          "arv": 6
+          "arv": 8
         },
         {
           "nimi": "Kehra",
@@ -2384,29 +2376,29 @@
           "arv": 2
         },
         {
+          "nimi": "Kose",
+          "arv": 1
+        },
+        {
           "nimi": "Lagedi",
-          "arv": 2
+          "arv": 1
         },
         {
           "nimi": "Loo",
-          "arv": 2
-        },
-        {
-          "nimi": "Kose",
           "arv": 1
         }
       ],
       "asukoht_url": "https://www.cvkeskus.ee/toopakkumised-asukohtades",
       "top_tooandjad": "puudub",
       "top_tooandjad_pohjus": "Leht /toopakkumised-firma-jargi ei näidanud automaatsel lugemisel arve (ainult küpsiseteade); kontrollitud 16.11.",
-      "markus": "Kategooriad 'Sobib ka ukrainlastele', 'Hooaja-/ajutine töö', 'Praktika' ja 'Vabatahtlik töö' on lisasildid, mitte ametivaldkonnad. 14.11 näitas kategooriate leht kõiki 26 ametivaldkonda. Firmade leht näitas ainult küpsiseteadet. || 26.12: kokku 3884 on kategooriate lehe päises ja võrdub asukohalehe Eesti ja välismaa summaga (2976 + 908). Kõik 26 ametivaldkonda olid lehel. Firmade lehte ei loetud, top_tooandjad jäi varasemaks."
+      "markus": "Kategooriad 'Sobib ka ukrainlastele', 'Hooaja-/ajutine töö', 'Praktika' ja 'Vabatahtlik töö' on lisasildid, mitte ametivaldkonnad. 14.11 näitas kategooriate leht kõiki 26 ametivaldkonda. Firmade leht näitas ainult küpsiseteadet. || 27.12: kokku 3836 on asukohalehe päises ja võrdub Eesti ja välismaa summaga (2932 + 904). Kategooriate lehel puudus 6 ametivaldkonda (jäid eelmise väärtusega: Assisteerimine / Administreerimine, Elektroonika / Telekommunikatsioon, Korrakaitse / Turva / Julgeolek, Meedia / Loomemajandus / Tõlkimine, Põllumajandus / Metsandus, Turism / Hotellindus / Iluteenused). Firmade leht ei näidanud kuulutuste arve, top_tooandjad jäi varasemaks."
     },
     {
       "portaal": "Töötukassa",
-      "kontrollitud": "2026-12-26",
+      "kontrollitud": "2026-12-27",
       "url": "https://www.tootukassa.ee/et/toopakkumised",
-      "kuulutusi_kokku": 1204,
-      "allikas_tekst": "Lehel 20 kuulutust ja nupp 'Laadi veel 1184'; kokku 1204",
+      "kuulutusi_kokku": 1183,
+      "allikas_tekst": "Lehel 20 kuulutust ja nupp 'Laadi veel 1163'; kokku 1183",
       "lugemisluba": "robots.txt keelab päringuparameetritega lehed (/et/toopakkumised?), seega filtreid ei loeta",
       "ametivaldkond": [
         {
@@ -2553,7 +2545,7 @@
         }
       ],
       "top_tooandjad": "puudub",
-      "markus": "Jaotused on 1715 Töötukassa vahendatud kuulutusest, mida CV.ee 2026-12-26 näitas, mitte Töötukassa portaali enda andmetest. Kogu arv on Töötukassa lehelt ja mõõdab teist asja, seega jaotuse summa ei pea sellega klappima. Valdkonnad on CV.ee omad. Linnad on need, mida CV.ee nimetab linnadena; teiste asulate ja ainult maakonnaga kuulutused on ainult maakondades. || Kogusumma on arvutatud (20 + 1184). Kui leht muudab nupu teksti tähendust, kontrolli.",
+      "markus": "Jaotused on 1715 Töötukassa vahendatud kuulutusest, mida CV.ee 2026-12-26 näitas, mitte Töötukassa portaali enda andmetest. Kogu arv on Töötukassa lehelt ja mõõdab teist asja, seega jaotuse summa ei pea sellega klappima. Valdkonnad on CV.ee omad. Linnad on need, mida CV.ee nimetab linnadena; teiste asulate ja ainult maakonnaga kuulutused on ainult maakondades. || Kogusumma on arvutatud (20 + 1163). Kui leht muudab nupu teksti tähendust, kontrolli.",
       "asukoht_linn": [
         {
           "nimi": "Tallinn",
@@ -4424,6 +4416,21 @@
       "kuupaev": "2026-12-26",
       "portaal": "Töötukassa",
       "kuulutusi_kokku": 1204
+    },
+    {
+      "kuupaev": "2026-12-27",
+      "portaal": "CV.ee",
+      "kuulutusi_kokku": 2805
+    },
+    {
+      "kuupaev": "2026-12-27",
+      "portaal": "CV Keskus",
+      "kuulutusi_kokku": 3836
+    },
+    {
+      "kuupaev": "2026-12-27",
+      "portaal": "Töötukassa",
+      "kuulutusi_kokku": 1183
     }
   ]
 }
