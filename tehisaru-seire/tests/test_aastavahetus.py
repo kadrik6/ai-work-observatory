@@ -36,9 +36,10 @@ def test_koondamisteated_on_viimase_12_kuu_kohta():
     assert ko.periood == "2.01.2026–1.01.2027"
 
 
-def test_kes_koondab_vastus_on_koondatute_arv_ja_aasta_on_nimega():
-    ko = SimpleNamespace(tekst="16")
-    vastus, selgitus = lehed2.koondamiste_vastus([RIDA], ko)
+@pytest.mark.parametrize("enne", ["mullu", "2025. aastal"])
+def test_kes_koondab_vastus_on_koondatute_arv_ja_aasta_on_nimega(enne):
+    rida = dict(RIDA, pealkiri_et=RIDA["pealkiri_et"].replace("mullu", enne))
+    vastus, selgitus = lehed2.koondamiste_vastus([rida], SimpleNamespace(tekst="16"))
     assert vastus == ("2026. aastal puudutasid kollektiivsed koondamised 15. detsembrini <b>3088 töötajat</b>, "
                       "2025. aastal samal ajal 2018 töötajat.")
     assert "mullu" not in vastus, "„mullu“ muutub 1. jaanuaril valeks"

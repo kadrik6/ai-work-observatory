@@ -121,7 +121,7 @@ def tootuse_vastus(reg, une):
 
 
 KOLLEKTIIVSED = re.compile(r"^Kollektiivsed koondamised puudutasid (\d{4})\. aastal (\d+\. \w+ni) (\d[\d\s]*) töötajat, "
-                           r"mullu samal ajal (\d[\d\s]*) töötajat")
+                           r"(?:mullu|\d{4}\. aastal) samal ajal (\d[\d\s]*) töötajat")
 
 
 def koondamiste_vastus(uudised, ko):
