@@ -27,7 +27,9 @@ import aadressid  # noqa: E402
 import json  # noqa: E402
 import kest as K  # noqa: E402  praeguse saidi kest: põhiaadress ja Verceli külastusloendur
 import andmekiht  # noqa: E402
+import ametikaart  # noqa: E402
 import lehed2 as L  # noqa: E402
+import osad  # noqa: E402
 import pealeht  # noqa: E402
 import register  # noqa: E402
 import toolaud as T  # noqa: E402
@@ -71,7 +73,7 @@ def andmestikud(N, fail):
     oma kodulehel; avalehel on WebSite ja DataCatalog, mis loetleb kõik. Tekst tuleb registrist, mitte käsitsi."""
     def ds(n):
         d = {"@type": "Dataset", "@id": f"{K.aadress(n.kodu)}#{n.ankur}", "url": f"{K.aadress(n.kodu)}#{n.ankur}",
-             "name": n.mis, "description": f"{n.mis}: {n.tekst}, {n.periood}. Allikas: {n.allikas}; {L.uueneb(n.sagedus)}.",
+             "name": n.mis, "description": f"{n.mis}: {n.tekst}, {n.periood}. Allikas: {n.allikas}; {osad.uueneb(n.sagedus)}.",
              "isBasedOn": n.url, "creator": {"@type": "Organization", "name": re.split(r",| \(", n.allikas)[0].strip()},
              "temporalCoverage": n.periood, "inLanguage": "et", "isAccessibleForFree": True}
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}", n.uuendatud):
@@ -215,7 +217,7 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
         encoding="utf-8")
     # Ameti otsingu ametinimetused (Kadri 14.12.2026), laaditakse alles otsingu kasutamisel
     # ja ESCO põhioskused ameti kaardile (otsus O2, 15.12.2026), laaditakse alles kaardi avamisel
-    oskused, nimed = L.oskused_json(A, tana)
+    oskused, nimed = ametikaart.oskused_json(A, tana)
     (valjund / "ametinimed.json").write_text(nimed, encoding="utf-8")
     (valjund / "oskused.json").write_text(oskused, encoding="utf-8")
     sisu, _ = L.numbrid_leht(A, N, tana)
