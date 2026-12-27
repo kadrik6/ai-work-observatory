@@ -1,6 +1,33 @@
 {
  "kandidaadid": [
   {
+   "id": "N-Fys_O5ti0",
+   "allikas": "oecd",
+   "pealkiri": "Corruption transnationale : les coûts cachés",
+   "avaldatud": "2026-12-27",
+   "url": "https://www.youtube.com/watch?v=N-Fys_O5ti0",
+   "leitud": "2026-12-27",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uLqyjy5CgpA",
+   "allikas": "oecd",
+   "pealkiri": "Comment fonctionne la corruption transnationale et que font les pays pour la combattre ?",
+   "avaldatud": "2026-12-26",
+   "url": "https://www.youtube.com/watch?v=uLqyjy5CgpA",
+   "leitud": "2026-12-27",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "QYc7rDT_3GY",
+   "allikas": "oecd",
+   "pealkiri": "Foreign bribery: The hidden costs",
+   "avaldatud": "2026-12-24",
+   "url": "https://www.youtube.com/watch?v=QYc7rDT_3GY",
+   "leitud": "2026-12-27",
+   "olek": "teemaväline"
+  },
+  {
    "id": "vjcpTt89KDw",
    "allikas": "oecd",
    "pealkiri": "Pourquoi le logement devient-il de moins en moins abordable pour les jeunes ?",
@@ -3919,26 +3946,6 @@
    "olek": "vana"
   },
   {
-   "id": "lex-fridman-ronald-sullivan",
-   "allikas": "lex-fridman",
-   "pealkiri": "#170 – Ronald Sullivan: The Ideal of Justice in the Face of Controversy and Evil",
-   "avaldatud": "2021-03-22",
-   "url": "https://lexfridman.com/ronald-sullivan/",
-   "tekst_url": "https://lexfridman.com/ronald-sullivan/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-ryan-hall-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#169 – Ryan Hall: Solving Martial Arts from First Principles",
-   "avaldatud": "2021-03-20",
-   "url": "https://lexfridman.com/ryan-hall-2/",
-   "tekst_url": "https://lexfridman.com/ryan-hall-2/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
    "id": "NbuW68IMdVI",
    "allikas": "ilo",
    "pealkiri": "Supporting entrepreneurs with digital skills in Nakivale Refugee Settlement, Uganda.",
@@ -3984,16 +3991,6 @@
    "url": "https://uttv.ee/pls/uttv/naita?id=44382",
    "leitud": "2026-12-08",
    "olek": "teemaväline"
-  },
-  {
-   "id": "lex-fridman-silvio-micali",
-   "allikas": "lex-fridman",
-   "pealkiri": "#168 – Silvio Micali: Cryptocurrency, Blockchain, Algorand, Bitcoin, and Ethereum",
-   "avaldatud": "2021-03-15",
-   "url": "https://lexfridman.com/silvio-micali/",
-   "tekst_url": "https://lexfridman.com/silvio-micali/",
-   "leitud": "2026-12-08",
-   "olek": "vana"
   },
   {
    "id": "mindscape-ama-december-2026",
@@ -4972,7 +4969,7 @@
   "uttv": 44543,
   "tds": "UC9ptGynkOPe3vFRW6otoI3g"
  },
- "uuendatud": "2026-12-26",
+ "uuendatud": "2026-12-27",
  "vead": [],
  "nahtud_vanad": [
   "-1xJ1vQXH6M",
