@@ -17,8 +17,9 @@ from pathlib import Path
 import mudelid
 from andmekiht import AndmeViga
 from komponendid import e, kp, pr
-from lehed2 import (SISULEHED, _arvuks, algallika_link, eelmine, jaotis, kysimus_uudisele, kys, pealkirja_tekst, suur_algus,
-                    uudise_kokkuvote, uudise_rida, viide)
+from lehed2 import (SISULEHED, _arvuks, algallika_link, eelmine, kysimus_uudisele, kys, pealkirja_tekst, suur_algus,
+                    uudise_kokkuvote, uudise_rida)
+from osad import jaotis, viide
 from register import LIIGID, _ryhm, oskuste_kaart
 
 SIIN = Path(__file__).resolve().parent

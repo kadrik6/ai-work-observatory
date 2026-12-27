@@ -20,6 +20,7 @@ import ehita2  # noqa: E402
 import kaart  # noqa: E402
 import kasvavad  # noqa: E402
 import lae_ikt_ope  # noqa: E402
+import ametikaart  # noqa: E402
 import lehed2  # noqa: E402
 import register  # noqa: E402
 
@@ -55,7 +56,7 @@ def test_kaardil_on_kolm_nuppu_ja_iga_nupp_avab_oma_ploki(ehitatud):
         sec = _jaotis(lehed[leht], "minu-amet")
         k = sec[sec.index('id="ma-kaart"'):sec.index("</article>")]
         nupud = re.findall(r'<button type="button" class="ma-n" data-p="(\w+)" aria-expanded="false" aria-controls="([\w-]+)">([^<]+)</button>', k)
-        assert [(p, t) for p, _, t in nupud] == list(lehed2.KAARDI_PLOKID), leht
+        assert [(p, t) for p, _, t in nupud] == list(ametikaart.KAARDI_PLOKID), leht
         for p, paneel, _ in nupud:
             assert paneel == f"ma-p-{p}" and re.search(rf'<div class="ma-paneel" id="{paneel}"[^>]* hidden', k), (leht, p)
         # kaart on jooniste all (valik ei lükka midagi allapoole) ja otsingu all on rida, mis kaardini viib
@@ -94,10 +95,10 @@ def test_a5_tase_annab_esimesena_valdkonnad_ja_pealkiri_utleb_avatuma_osa(ehitat
 
 
 def test_tehisaru_ja_andmeoskused_on_loendis_ees():
-    O, _ = lehed2.oskused_saidile()
+    O, _ = ametikaart.oskused_saidile()
     S = O["s"]
-    assert lehed2.ta_oskus("andmeanalüüs") and lehed2.ta_oskus("tehisintellekti põhimõtted") and not lehed2.ta_oskus("projektijuhtimine")
-    assert all((len(s) == 3) == lehed2.ta_oskus(s[0]) for s in S)
+    assert ametikaart.ta_oskus("andmeanalüüs") and ametikaart.ta_oskus("tehisintellekti põhimõtted") and not ametikaart.ta_oskus("projektijuhtimine")
+    assert all((len(s) == 3) == ametikaart.ta_oskus(s[0]) for s in S)
     margitud = 0
     for loendid in list(O["a"]) + [g[:2] for g in O["g"].values()]:
         for ii in loendid:

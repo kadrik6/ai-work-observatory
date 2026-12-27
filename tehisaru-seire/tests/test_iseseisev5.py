@@ -11,6 +11,7 @@ SEIRE = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(SEIRE / "sait"), str(SEIRE / "sait2")]
 import andmekiht  # noqa: E402
 import lehed2  # noqa: E402
+import osad  # noqa: E402
 import register  # noqa: E402
 
 
@@ -38,9 +39,9 @@ def test_uudiste_leht_naitab_viimast_otsingut(lehed):
 
 def test_korduv_arv_kaob_ainult_joonise_korvalt():
     kast = '<div class="nr f" id="nr-x" data-nr="x"><div class="arv">15</div><p class="mis">m</p></div>'
-    assert 'class="arv"' not in lehed2.korduv_arv("Teatati <b>15 koondamisest</b>.", "<figure></figure>" + kast)
-    assert 'class="arv"' in lehed2.korduv_arv("Teatati <b>15 koondamisest</b>.", kast)          # kast on ainus tõend
-    assert 'class="arv"' in lehed2.korduv_arv("Teatati 2015. aastal 15,4%.", "<figure></figure>" + kast)  # teine arv
+    assert 'class="arv"' not in osad.korduv_arv("Teatati <b>15 koondamisest</b>.", "<figure></figure>" + kast)
+    assert 'class="arv"' in osad.korduv_arv("Teatati <b>15 koondamisest</b>.", kast)          # kast on ainus tõend
+    assert 'class="arv"' in osad.korduv_arv("Teatati 2015. aastal 15,4%.", "<figure></figure>" + kast)  # teine arv
 
 
 def test_jaotise_suur_arv_ei_korda_pealkirja(lehed):

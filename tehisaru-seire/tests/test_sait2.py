@@ -323,11 +323,11 @@ def test_ameti_otsing_leiab_ametinimetuse_ja_on_lehe_alguses(ehitatud):
     assert sec.index('id="ma-sisend"') < sec.index('<div id="ma-koht"></div>') < sec.index('class="ma-ryhmad"') < sec.index('class="ma-vastus"') and 'class="ma-ala"' in sec
     assert 'class="v2-ribad ma-12"' in sec and sec.count('class="t k"') == 12  # 12 tööliiki, jagatud riba
     assert sec.count('data-t="') == 12 and 'class="r f"' not in sec  # 12 tööliiki (otsus O2); sinine on ainult lugeja valik
-    import lehed2 as L
+    import ametikaart
     am = [{"kood": a[0], "nimi": a[1], "fte": a[2], "aste": a[3]} for a in D["ametid"]]
     assert sum(len(t["koodid"]) for t in D["tooliigid"].values()) == len(koodid)  # iga amet täpselt ühes tööliigis
-    assert {L.tooliik_koodile(k) for k in ("2422", "2421", "2512", "1112", "2341")} == {"oigus", "finants", "it", "juhid", "haridus"}
-    TL = L.tooliigid(am)
+    assert {ametikaart.tooliik_koodile(k) for k in ("2422", "2421", "2512", "1112", "2341")} == {"oigus", "finants", "it", "juhid", "haridus"}
+    TL = ametikaart.tooliigid(am)
     assert [t["avatud"] for t in TL] == sorted((t["avatud"] for t in TL), reverse=True)
     js = (v / "v2.js").read_text(encoding="utf-8")
     assert "Math.min(3, viimane.length)" in js and "Math.max(4" not in js  # kolm tähte otsib

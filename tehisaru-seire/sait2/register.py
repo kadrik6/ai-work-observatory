@@ -338,14 +338,16 @@ def koosta(A, tana=None):
             "statistika", "Statistikaamet, PAV011", PAV011_URL, v1["uuendatud"], "kord kvartalis", int(v1["vaartus"]),
             "", dict(alad=vk_alad)))
 
-    J = [j for j in A["koondamised"]["juhtumid"] if j["kuupaev"][:4] == str(tana.year)]
-    lisa(Nr("koondamisteated", "too.html", "koondamised", f"Eesti koondamisteated meedias {tana.year}. aastal",
-            str(len(J)), f"1.01–{kp(tana.isoformat())}", "", "loendus", "Seire uudiste loendus",
-            REPO + "tehisaru-seire/sait/sisu/uudised.jsonl", max(j["kuupaev"] for j in J), "iga päev", len(J),
+    # Viimased 12 kuud, mitte kalendriaasta: 1. jaanuaril ei ole uuel aastal veel ühtegi juhtumit ja sait ei ehitunud (27.12.2026)
+    alates = (tana - datetime.timedelta(days=364)).isoformat()
+    J = [j for j in A["koondamised"]["juhtumid"] if j["kuupaev"] >= alates]
+    lisa(Nr("koondamisteated", "too.html", "koondamised", "Eesti koondamisteated meedias viimase 12 kuu jooksul",
+            str(len(J)), f"{kp(alates)}–{kp(tana.isoformat())}", "", "loendus", "Seire uudiste loendus",
+            REPO + "tehisaru-seire/sait/sisu/uudised.jsonl", max((j["kuupaev"] for j in J), default=tana.isoformat()), "iga päev", len(J),
             "Loendis on käsitsi kontrollitud juhtumid ja uudiste read, kus on Eesti ettevõtte nimi ja teema „koondamine“ "
             "(ka arhiivist). Sama ettevõtte teated 45 päeva sees on üks juhtum. Mitme ettevõtte ühisteade jääb välja, kui igal "
             "neist on loendis oma teade, ja üks käsitsi kontrollitud juhtum on välja jäetud, sest see ei puuduta tööturu muutust. "
-            f"Loendus ei ole täielik. Statistikaamet avaldab {tana.year}. aasta arvud ametite hõive kohta {tana.year + 1}. aastal.", dict(juhtumid=J),
+            f"Loendus ei ole täielik. Statistikaamet avaldab {int(a1) + 1}. aasta arvud ametite hõive kohta {int(a1) + 2}. aastal.", dict(juhtumid=J),
             ("käsitsi kontrollitud juhtumid", REPO + "tooelu-seire/koondamised_ee.json")))
 
     W = wef()
