@@ -259,6 +259,7 @@ def test_mida_oppida_oskuste_kaart_ja_tehniline_pool(ehitatud):
         assert f'id="kiht-{kiht["id"]}"' in kaart
         for o in kiht["oskused"]:
             assert o["nimi"] in kaart and K["toend"][o["toend"]] in kaart
+    assert "{" not in kaart, "loenduse oskused peavad olema lausesse pandud"
     assert kaart.count('class="kiht f"') == 1  # üks fookus
     jrk = [m for m in re.findall(r'<section class="jaotis" id="([a-z]+)"', s)]
     assert jrk[0] == "kaart" and jrk.index("oppida") < jrk.index("kuulutused") < jrk.index("arendajale") and "ametid" not in jrk
@@ -775,6 +776,19 @@ def test_keeletoimetuse_majareeglid(ehitatud):
     assert 'href="laud-ettevotlus.html">Oma ettevõte<' not in lehed["laud-ettevotlus.html"]
 
 
+def test_oskuste_kaardi_laused_kuulutuste_kohta_tulevad_paeva_andmetest():
+    """28.12.2026: käsitsi kirjutatud lause nimetas sagedaseks oskusi (Power BI, pilv), mida samal päeval nimetas 7 ja 6 kuulutust."""
+    import suund
+    r = lambda nimi, ruhm, n: {"nimi": nimi, "ruhm": ruhm, "kuulutusi": n}  # noqa: E731
+    koik = [r("Power BI", "andmed", 7), r("Python", "andmed", 20), r("Tehisaru", "tehisaru", 103), r("Excel", "andmed", 36), r("SQL", "andmed", 25)]
+    it = [r("Java", "programmeerimine", 5), r("SQL", "andmed", 19), r("Tehisaru", "tehisaru", 63), r("Python", "andmed", 16)]
+    v = suund.loenduse_oskused({"oskused": koik, "valdkonniti": [{"nimi": "Infotehnoloogia", "oskused": it}]})
+    assert v == {"andmeoskused": "Excel, SQL ja Python", "it_oskused": "SQL, Python ja Java"}
+    K = register.oskuste_kaart()
+    loendus = [o["mis"] for k in K["kihid"] for o in k["oskused"] if o["toend"] == "loendus" and "sagedam" in o["mis"]]
+    assert len(loendus) == 2 and all("{" in m for m in loendus)
+
+
 def test_suund_ehitub_ka_siis_kui_it_kuulutusi_on_liiga_vahe(tmp_path):
     """20.12.2026: pühapäeval oli loetavaid IT-kuulutusi 99 (piir 100) ja igapäevane ehitus kukkus register.py-s.
     Piir jääb samaks; leht näitab siis kõigi kuulutuste osa ja ütleb, et IT-kuulutusi oli eraldi osakaaluks liiga vähe."""
@@ -787,8 +801,10 @@ def test_suund_ehitub_ka_siis_kui_it_kuulutusi_on_liiga_vahe(tmp_path):
     for r in it["oskused"]:
         r["kuulutusi"] = min(r["kuulutusi"], it["loetavaid"])
     v, N = ehita2.ehita(tmp_path / "s", tana=TANA, A=A)
-    assert "it-kuulutused-ai" not in N and N["kuulutused-ai"].vordlus.startswith(f"IT-kuulutusi oli loetavaid {it['loetavaid']}")
+    assert "it-kuulutused-ai" not in N and "ka IT-le, protsenti ei arvutata" in N["kuulutused-ai"].vordlus
     s = (v / "suund.html").read_text(encoding="utf-8")
-    assert 'data-nr="kuulutused-ai"' in s and re.search(r"nimetab tehisaru \d+–\d+% kuulutustest", s.split('id="kuulutused"')[1])
-    assert f"IT-kuulutusi oli sel päeval loetavaid {it['loetavaid']}, eraldi osakaaluks on seda liiga vähe." in s
+    assert 'data-nr="kuulutused-ai"' in s and re.search(r"valdkondades \d+–\d+% kuulutustest", s.split('id="kuulutused"')[1])
+    # 28.12.2026: arv ilma protsendita on lehel ka alla piiri, muidu jääks mulje, et tehisaru küsitakse ainult 0–2% kuulutustest
+    n_ai = next(r["kuulutusi"] for r in it["oskused"] if r["nimi"] == "Tehisaru")
+    assert f"IT-kuulutustest nimetas tehisaru <b>{n_ai} kuulutust {it['loetavaid']}-st</b>, teistes suurtes valdkondades" in s
     assert ">Infotehnoloogia<" not in s.split('id="kuulutused"')[1].split("</section>")[0]
