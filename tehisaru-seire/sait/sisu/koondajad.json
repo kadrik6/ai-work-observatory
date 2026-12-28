@@ -23,9 +23,9 @@
    "kaotatud_tekst": "Mitmest osakonnast, sh analüütikud, disainerid ja turundusspetsialistid; vähem meeskondi ja juhtimistasandeid.",
    "kaotatud_allikas": "https://www.err.ee/1610180251/pipedrive-koondab-massiliselt-tootajaid-ja-paneb-kontoreid-kinni",
    "otsib": {
-    "kontrollitud": "2026-12-21",
+    "kontrollitud": "2026-12-28",
     "ametid": [],
-    "tekst": "Eesti asukohaga kuulutusi ei ole (21.12).",
+    "tekst": "Eesti asukohaga kuulutusi ei ole (28.12).",
     "url": "https://www.pipedrive.com/en/jobs/open-positions?location=estonia"
    },
    "omand": "Eestis asutatud, välisinvestori omanduses",
@@ -55,7 +55,7 @@
     ],
     "markus": "Kaotatud ametiliikide kõrgeim ILO 2025 tehisarule avatuse skoor (0–1).",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-23"
+    "arvutatud": "2026-12-28"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -63,8 +63,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-23) ja koondajad.json otsib",
-    "arvutatud": "2026-12-23"
+    "allikas": "ai_tookuulutused.json (2026-12-27) ja koondajad.json otsib",
+    "arvutatud": "2026-12-28"
    }
   },
   "Coolbet (VG Estonia)": {
@@ -76,14 +76,14 @@
    "kaotatud_tekst": "Umbes 130 ametikohta üle organisatsiooni; täpsed ametid selguvad pärast koondamiskonsultatsiooni.",
    "kaotatud_allikas": "https://news.err.ee/1610180281/coolbet-estonia-to-shed-up-to-134-jobs-at-tallinn-hq",
    "otsib": {
-    "kontrollitud": "2026-12-21",
+    "kontrollitud": "2026-12-28",
     "ametid": [
      {
       "nimi": "Affiliate Manager",
       "liik": "disain ja turundus"
      }
     ],
-    "tekst": "Üks kuulutus Tallinnas: Affiliate Manager (turundus, hübriidtöö) (21.12).",
+    "tekst": "Üks kuulutus Tallinnas: Affiliate Manager (turundus, hübriidtöö) (28.12).",
     "url": "https://careers.coolbet.ee/jobs"
    },
    "omand": "välisomanikuga",
@@ -97,7 +97,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-23"
+    "arvutatud": "2026-12-28"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -105,8 +105,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-23) ja koondajad.json otsib",
-    "arvutatud": "2026-12-23"
+    "allikas": "ai_tookuulutused.json (2026-12-27) ja koondajad.json otsib",
+    "arvutatud": "2026-12-28"
    }
   },
   "Swedbank": {
@@ -118,14 +118,18 @@
    "kaotatud_tekst": "Suured IT-arenduse ja andmemudelduse projektid said valmis, nii palju arendajaid pole enam vaja. Osale pakutakse ümberõpet teisele ametikohale.",
    "kaotatud_allikas": "https://news.err.ee/1610178361/swedbank-lays-off-100-in-baltic-states-warns-ai-could-mean-more-cuts",
    "otsib": {
-    "kontrollitud": "2026-12-21",
+    "kontrollitud": "2026-12-28",
     "ametid": [
+     {
+      "nimi": "Krediidiriski valdkonna juuniorspetsialist",
+      "liik": "risk ja vastavus"
+     },
      {
       "nimi": "Juuniorspetsialist kahjukäsitluse tiimi",
       "liik": "müük ja klienditeenindus"
      },
      {
-      "nimi": "Junior Model Validation Specialist",
+      "nimi": "Senior Risk Officer – Operational Resilience",
       "liik": "risk ja vastavus"
      },
      {
@@ -133,15 +137,11 @@
       "liik": "IT ja andmed"
      },
      {
-      "nimi": "Business Delivery Manager",
-      "liik": "juhtimine"
-     },
-     {
       "nimi": "ESG Risk Expert",
       "liik": "risk ja vastavus"
      }
     ],
-    "tekst": "Tallinna filtriga 5 kuulutust 57-st: kahjukäsitluse juuniorspetsialist, mudelite valideerimise juuniorspetsialist, tarkvara turbeinsener, ärilahenduste juht ja ESG riskiekspert (21.12).",
+    "tekst": "Tallinna filtriga 5 kuulutust 75-st: krediidiriski ja kahjukäsitluse juuniorspetsialistid, operatiivse vastupidavuse riskiametnik, tarkvara turbeinsener ja ESG riskiekspert (28.12).",
     "url": "https://jobs.swedbank.com/jobs?location=Tallinn"
    },
    "omand": "välisomanikuga",
@@ -161,7 +161,7 @@
     ],
     "markus": "Kaotatud ametiliikide kõrgeim ILO 2025 tehisarule avatuse skoor (0–1).",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-23"
+    "arvutatud": "2026-12-28"
    },
    "koondab_ja_palkab": {
     "signaal": true,
@@ -169,8 +169,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 1,
     "tekst": "Koondab tehisarule avatud ameteid ja otsib samal ajal 1 IT- või analüütikatöötajat (oma tööpakkumiste leht).",
-    "allikas": "ai_tookuulutused.json (2026-12-23) ja koondajad.json otsib",
-    "arvutatud": "2026-12-23"
+    "allikas": "ai_tookuulutused.json (2026-12-27) ja koondajad.json otsib",
+    "arvutatud": "2026-12-28"
    }
   },
   "Telia Eesti": {
@@ -182,7 +182,7 @@
    "kaotatud_tekst": "Oktoobri koondamise ametid ei ole avalikult teada; kontsern viib umbes 220 tehnoloogiaüksuse ametikohta riikide üksustesse. Jaanuari koondamine (30–50 kohta, IT juhtimine) on eraldi kirjes juhtumid.telia-2026-01.",
    "kaotatud_allikas": "https://news.err.ee/1610163940/telia-to-cut-100-jobs-in-estonia-as-telecom-group-plans-900-layoffs",
    "otsib": {
-    "kontrollitud": "2026-12-21",
+    "kontrollitud": "2026-12-28",
     "ametid": [
      {
       "nimi": "B2B ühendusteenuste ärivaldkonna juht",
@@ -200,12 +200,22 @@
       "avaldatud": "2026-12-19"
      },
      {
+      "nimi": "B2B küberturbe teenuste tootejuht",
+      "liik": "juhtimine",
+      "avaldatud": "2026-12-22"
+     },
+     {
+      "nimi": "B2B tootejuhid mobiili- ja FIX-teenuste valdkonda",
+      "liik": "juhtimine",
+      "avaldatud": "2026-12-22"
+     },
+     {
       "nimi": "Senior Vulnerability Analyst",
       "liik": "IT ja andmed",
       "avaldatud": "2026-12-19"
      }
     ],
-    "tekst": "Tallinna otsing annab 4 kuulutust, sh Copilot insener (tehisaru tööriistad) ja turunduse automatiseerimise spetsialist; 14.12 oli 0 (21.12).",
+    "tekst": "Tallinna otsing annab 6 kuulutust, sh Copilot insener (tehisaru tööriistad), turunduse automatiseerimise spetsialist ja kaks uut B2B tootejuhi kuulutust (28.12).",
     "url": "https://teliacompany.wd3.myworkdayjobs.com/Telia_careers?q=Tallinn"
    },
    "omand": "välisomanikuga",
@@ -219,7 +229,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-23"
+    "arvutatud": "2026-12-28"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -227,8 +237,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 2,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-23) ja koondajad.json otsib",
-    "arvutatud": "2026-12-23"
+    "allikas": "ai_tookuulutused.json (2026-12-27) ja koondajad.json otsib",
+    "arvutatud": "2026-12-28"
    },
    "juhtumid": {
     "telia-2026-01": {
@@ -257,7 +267,7 @@
         "tase": "madal"
        }
       ],
-      "arvutatud": "2026-12-23"
+      "arvutatud": "2026-12-28"
      }
     },
     "telia-2026-10": {
@@ -273,7 +283,7 @@
       "tase": "teadmata",
       "skoor_max": null,
       "liigid": [],
-      "arvutatud": "2026-12-23"
+      "arvutatud": "2026-12-28"
      }
     }
    },
@@ -292,7 +302,7 @@
    "otsib": {
     "kontrollitud": "2026-12-14",
     "ametid": [],
-    "tekst": "Kontserni (Enefit) tööpakkumiste lehel avatud kuulutusi ei kuvata (14.12). Kontroll 21.12 ebaõnnestus: Enefiti karjäärileht ei näita automaatsel lugemisel kuulutuste nimekirja; jäeti eelmine väärtus.",
+    "tekst": "Kontserni (Enefit) tööpakkumiste lehel avatud kuulutusi ei kuvata (14.12). Kontroll 28.12 ebaõnnestus: Enefiti karjäärileht ei näita automaatsel lugemisel kuulutuste nimekirja; jäeti eelmine väärtus.",
     "url": "https://www.enefit.com/et/too-ja-praktika/tule-toole"
    },
    "omand": "riigifirma",
@@ -322,7 +332,7 @@
     ],
     "markus": "Kaotatud ametiliikide kõrgeim ILO 2025 tehisarule avatuse skoor (0–1).",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-23"
+    "arvutatud": "2026-12-28"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -330,8 +340,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-23) ja koondajad.json otsib",
-    "arvutatud": "2026-12-23"
+    "allikas": "ai_tookuulutused.json (2026-12-27) ja koondajad.json otsib",
+    "arvutatud": "2026-12-28"
    }
   },
   "RMK": {
@@ -348,18 +358,14 @@
     "tekst": "koondamisteated 2026. aasta lõpus, sulgemine 31.03.2027"
    },
    "otsib": {
-    "kontrollitud": "2026-12-21",
+    "kontrollitud": "2026-12-28",
     "ametid": [
      {
-      "nimi": "Pilveinsener",
-      "liik": "IT ja andmed"
-     },
-     {
-      "nimi": "Seemlatööline",
+      "nimi": "Administraatori asendaja",
       "liik": "muu"
      },
      {
-      "nimi": "Administraatori asendaja",
+      "nimi": "Vanemadministraator (Ussimäe kontor)",
       "liik": "muu"
      },
      {
@@ -367,7 +373,7 @@
       "liik": "juhtimine"
      }
     ],
-    "tekst": "4 kuulutust: pilveinsener (tähtaeg 20.12), seemlatööline Viljandis, administraatori asendaja (0,5 koormust) ja juhatuse esimehe konkurss (tähtaeg 17.01.2027) (21.12).",
+    "tekst": "3 kuulutust: administraatori asendaja (0,5 koormust, tähtaeg 27.12), vanemadministraator Ussimäe kontorisse (tähtaeg 7.01.2027) ja juhatuse esimehe konkurss (tähtaeg 17.01.2027) (28.12).",
     "url": "https://rmk.ee/kuulutused/vabad-tookohad/"
    },
    "avatus": {
@@ -382,16 +388,16 @@
     ],
     "markus": "Kaotatud ametiliikide kõrgeim ILO 2025 tehisarule avatuse skoor (0–1).",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-23"
+    "arvutatud": "2026-12-28"
    },
    "koondab_ja_palkab": {
     "signaal": false,
     "ai_ja_andmekuulutusi_cv": 0,
     "naited": [],
-    "otsib_it_voi_analuutikat": 1,
+    "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-23) ja koondajad.json otsib",
-    "arvutatud": "2026-12-23"
+    "allikas": "ai_tookuulutused.json (2026-12-27) ja koondajad.json otsib",
+    "arvutatud": "2026-12-28"
    }
   },
   "Guestjoy OÜ (SiteMinder)": {
@@ -403,9 +409,9 @@
    "kaotatud_tekst": "Äripäeva avalõik ameteid ei nimeta (tasuline lugu).",
    "kaotatud_allikas": "https://www.aripaev.ee/uudised/2026/11/19/austraalia-borsifirma-karped-loovad-valusalt-miljonitega-ostetud-eesti-idufirmat",
    "otsib": {
-    "kontrollitud": "2026-12-21",
+    "kontrollitud": "2026-12-28",
     "ametid": [],
-    "tekst": "SiteMinderi töölehel Tallinna ega Eesti kuulutusi ei ole (21.12).",
+    "tekst": "SiteMinderi töölehel Tallinna ega Eesti kuulutusi ei ole (28.12).",
     "url": "https://www.siteminder.com/jobs/"
    },
    "omand": "Eestis asutatud, välisomaniku (SiteMinder, Austraalia) omanduses",
@@ -419,7 +425,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-23"
+    "arvutatud": "2026-12-28"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -427,8 +433,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-23) ja koondajad.json otsib",
-    "arvutatud": "2026-12-23"
+    "allikas": "ai_tookuulutused.json (2026-12-27) ja koondajad.json otsib",
+    "arvutatud": "2026-12-28"
    }
   },
   "Limestone Factories of Estonia": {
@@ -442,7 +448,7 @@
    "otsib": {
     "kontrollitud": "2026-11-23",
     "ametid": [],
-    "tekst": "Ettevõtte kodulehel tööpakkumiste lehte ei leitud (23.11); esmaspäevakontrollis 30.11, 7.12 ja 14.12 pole uut lehte.",
+    "tekst": "Ettevõtte kodulehel tööpakkumiste lehte ei leitud (23.11); esmaspäevakontrollis 30.11, 7.12 ja 14.12 pole uut lehte. Kontroll 28.12: avalehel tööpakkumiste loendit ei ole; jäeti eelmine väärtus.",
     "url": "https://limestone.ee/"
    },
    "omand": "Eestis asutatud",
@@ -456,7 +462,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-23"
+    "arvutatud": "2026-12-28"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -464,8 +470,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-23) ja koondajad.json otsib",
-    "arvutatud": "2026-12-23"
+    "allikas": "ai_tookuulutused.json (2026-12-27) ja koondajad.json otsib",
+    "arvutatud": "2026-12-28"
    }
   },
   "Finesta Baltic": {
@@ -479,7 +485,7 @@
    "otsib": {
     "kontrollitud": "2026-11-26",
     "ametid": [],
-    "tekst": "Ettevõtte kodulehte ei õnnestunud avada (26.11, 30.11, 7.12 ega 14.12); varasemad avalikud kuulutused olid tootmistööde kohta (koostajad, keevitajad).",
+    "tekst": "Ettevõtte kodulehte ei õnnestunud avada (26.11, 30.11, 7.12 ega 14.12); varasemad avalikud kuulutused olid tootmistööde kohta (koostajad, keevitajad). Kontroll 28.12 ebaõnnestus: leht ei avanenud; jäeti eelmine väärtus.",
     "url": "https://finesta.eu/"
    },
    "omand": "välismaise emaettevõttega",
@@ -493,7 +499,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-23"
+    "arvutatud": "2026-12-28"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -501,8 +507,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-23) ja koondajad.json otsib",
-    "arvutatud": "2026-12-23"
+    "allikas": "ai_tookuulutused.json (2026-12-27) ja koondajad.json otsib",
+    "arvutatud": "2026-12-28"
    }
   },
   "Barona Eesti": {
@@ -514,7 +520,7 @@
    "kaotatud_tekst": "Ameteid uudis ei nimeta; ERR-i järgi on taustaks tööstusklientide väiksem töömaht (energiahinnad, tellimuste vähesus).",
    "kaotatud_allikas": "https://www.err.ee/1610206504/toostusettevotted-tombavad-talve-eel-tegevust-koomale",
    "otsib": {
-    "kontrollitud": "2026-12-21",
+    "kontrollitud": "2026-12-28",
     "ametid": [
      {
       "nimi": "Elektriseadmete monteerija",
@@ -537,7 +543,7 @@
       "liik": "tootmise tugiteenused"
      }
     ],
-    "tekst": "5 ametit Jüris (osa kuulutusi ka vene keeles): elektriseadmete monteerija, tootmistöötaja, keevitaja, MIG/MAG keevitaja-koostaja ja uus automaatik (21.12).",
+    "tekst": "5 ametit Jüris (osa kuulutusi ka vene keeles): elektriseadmete monteerija, tootmistöötaja, keevitaja, MIG/MAG keevitaja-koostaja ja automaatik (28.12).",
     "url": "https://career.recrur.com/barona"
    },
    "omand": "välismaise emaettevõttega",
@@ -551,7 +557,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-23"
+    "arvutatud": "2026-12-28"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -559,8 +565,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-23) ja koondajad.json otsib",
-    "arvutatud": "2026-12-23"
+    "allikas": "ai_tookuulutused.json (2026-12-27) ja koondajad.json otsib",
+    "arvutatud": "2026-12-28"
    }
   },
   "Makron": {
@@ -572,9 +578,9 @@
    "kaotatud_tekst": "Ameteid uudis ei nimeta; ERR-i järgi on taustaks tööstusklientide väiksem töömaht (energiahinnad, tellimuste vähesus).",
    "kaotatud_allikas": "https://www.err.ee/1610206504/toostusettevotted-tombavad-talve-eel-tegevust-koomale",
    "otsib": {
-    "kontrollitud": "2026-12-21",
+    "kontrollitud": "2026-12-28",
     "ametid": [],
-    "tekst": "CV Keskuses aktiivseid kuulutusi ei ole (21.12).",
+    "tekst": "CV Keskuses aktiivseid kuulutusi ei ole (28.12).",
     "url": "https://www.cvkeskus.ee/makron-estonia-ou-toopakkumised-49378"
    },
    "omand": "välismaise emaettevõttega",
@@ -588,7 +594,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-23"
+    "arvutatud": "2026-12-28"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -596,8 +602,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-23) ja koondajad.json otsib",
-    "arvutatud": "2026-12-23"
+    "allikas": "ai_tookuulutused.json (2026-12-27) ja koondajad.json otsib",
+    "arvutatud": "2026-12-28"
    }
   },
   "Registrite ja Infosüsteemide Keskus (RIK)": {
@@ -617,7 +623,7 @@
    "otsib": {
     "kontrollitud": "2026-12-01",
     "ametid": [],
-    "tekst": "Kontroll ebaõnnestus: rik.ee karjäärileht blokeerib automaatse lugemise (1.12 ja 14.12). Kontroll 21.12 ebaõnnestus: rik.ee blokeerib automaatse lugemise; jäeti eelmine väärtus.",
+    "tekst": "Kontroll ebaõnnestus: rik.ee karjäärileht blokeerib automaatse lugemise (1.12 ja 14.12). Kontroll 28.12 ebaõnnestus: rik.ee/et/karjaar andis vea 404; jäeti eelmine väärtus.",
     "url": "https://www.rik.ee/et/karjaar"
    },
    "avatus": {
@@ -637,7 +643,7 @@
     ],
     "markus": "Kaotatud ametiliikide kõrgeim ILO 2025 tehisarule avatuse skoor (0–1).",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-23"
+    "arvutatud": "2026-12-28"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -645,8 +651,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-23) ja koondajad.json otsib",
-    "arvutatud": "2026-12-23"
+    "allikas": "ai_tookuulutused.json (2026-12-27) ja koondajad.json otsib",
+    "arvutatud": "2026-12-28"
    }
   },
   "Estonian Cell": {
@@ -665,7 +671,7 @@
    "otsib": {
     "kontrollitud": "2026-12-17",
     "ametid": [],
-    "tekst": "Firma kodulehel pole tööpakkumiste lehte (menüüs ainult ettevõte, tootmine, jätkusuutlikkus, kontakt); CV.ee-s 17.12 Estonian Celli kuulutusi ei olnud.",
+    "tekst": "Firma kodulehel pole tööpakkumiste lehte (menüüs ainult ettevõte, tootmine, jätkusuutlikkus, kontakt); CV.ee-s 17.12 Estonian Celli kuulutusi ei olnud. Kontroll 28.12: avalehel tööpakkumiste loendit ei ole; jäeti eelmine väärtus.",
     "url": "https://www.estoniancell.ee/"
    },
    "avatus": {
@@ -674,7 +680,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-23"
+    "arvutatud": "2026-12-28"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -682,8 +688,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-23) ja koondajad.json otsib",
-    "arvutatud": "2026-12-23"
+    "allikas": "ai_tookuulutused.json (2026-12-27) ja koondajad.json otsib",
+    "arvutatud": "2026-12-28"
    }
   },
   "CWT Estonia (Amex GBT)": {
@@ -711,7 +717,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-23"
+    "arvutatud": "2026-12-28"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -719,8 +725,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-23) ja koondajad.json otsib",
-    "arvutatud": "2026-12-23"
+    "allikas": "ai_tookuulutused.json (2026-12-27) ja koondajad.json otsib",
+    "arvutatud": "2026-12-28"
    }
   },
   "Acino Estonia": {
@@ -748,7 +754,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-23"
+    "arvutatud": "2026-12-28"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -756,8 +762,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-23) ja koondajad.json otsib",
-    "arvutatud": "2026-12-23"
+    "allikas": "ai_tookuulutused.json (2026-12-27) ja koondajad.json otsib",
+    "arvutatud": "2026-12-28"
    }
   },
   "Pesuekspert": {
@@ -785,7 +791,7 @@
     "liigid": [],
     "markus": "Uudis ameteid ei nimeta, avatust ei saa hinnata.",
     "allikas": "ILO 2025 (Gmyrek jt), lisa A1; seos ametiliikidega failis avatus/ametiliigid-isco.json",
-    "arvutatud": "2026-12-23"
+    "arvutatud": "2026-12-28"
    },
    "koondab_ja_palkab": {
     "signaal": false,
@@ -793,8 +799,8 @@
     "naited": [],
     "otsib_it_voi_analuutikat": 0,
     "tekst": "Signaali pole: koondatud ametid ei ole avatud või firma ei otsi AI-, andme- ega IT-töötajaid.",
-    "allikas": "ai_tookuulutused.json (2026-12-23) ja koondajad.json otsib",
-    "arvutatud": "2026-12-23"
+    "allikas": "ai_tookuulutused.json (2026-12-27) ja koondajad.json otsib",
+    "arvutatud": "2026-12-28"
    }
   }
  }
