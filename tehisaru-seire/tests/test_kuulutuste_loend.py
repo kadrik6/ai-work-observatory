@@ -12,7 +12,7 @@ sys.path.insert(0, str(JUUR / "sait2"))
 import andmekiht  # noqa: E402
 import kontroll  # noqa: E402
 import kuulutuste_loend as KL  # noqa: E402
-import lehed2  # noqa: E402
+import suund  # noqa: E402
 import register  # noqa: E402
 
 TANA = datetime.date(2026, 12, 23)
@@ -49,7 +49,7 @@ def test_link_on_lugejal_ja_kontrollijal_nahtav(monkeypatch):
     N = register.koosta(A, TANA) if hasattr(register, "koosta") else register.register(A, TANA)
     nr = N.get("it-kuulutused-ai") or N["kuulutused-ai"]
     assert KL.URL in kontroll.numbri_vaide(nr)["lingid"]
-    html, _ = lehed2.suund(A, N, TANA)
+    html, _ = suund.suund(A, N, TANA)
     for jaotis in ("kuulutused", "oskused", "arendajale"):
         osa = html.split(f'id="{jaotis}"')[1].split("</section>")[0]
         assert KL.URL in osa, jaotis

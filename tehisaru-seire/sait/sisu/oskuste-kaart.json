@@ -125,7 +125,7 @@
         },
         {
           "nimi": "Andmeoskus",
-          "mis": "Excel, SQL ja Power BI on tööandjate kuulutustes sagedased.",
+          "mis": "Kuulutused nimetavad andmeoskustest kõige sagedamini neid: {andmeoskused}.",
           "toend": "loendus",
           "allikad": [
             "cv",
@@ -157,7 +157,7 @@
         },
         {
           "nimi": "Alusoskused",
-          "mis": "SQL, Python ja pilv on IT-kuulutustes sagedasemad kui tehisarutööriistad.",
+          "mis": "IT-kuulutused nimetavad andme- ja programmeerimisoskustest kõige sagedamini neid: {it_oskused}.",
           "toend": "loendus",
           "allikad": [
             "cv"

@@ -17,6 +17,7 @@ import andmekiht  # noqa: E402
 import ehita2  # noqa: E402
 import kontroll  # noqa: E402
 import lehed2  # noqa: E402
+import suund  # noqa: E402
 import register  # noqa: E402
 
 TANA = datetime.date(2026, 12, 23)
@@ -113,7 +114,7 @@ def test_arendaja_juhtlause_arvud_lingivad_oma_uuringule(sait):
     for arv, url in (("26% rohkem", "10.1287/mnsc.2025.00535"), ("19% aeglasemalt", "2507.09089")):
         assert re.search(rf'<a href="[^"]*{re.escape(url)}">(<b>)?{arv}', lause), f"{arv} ei lingi oma uuringule"
     with pytest.raises(andmekiht.AndmeViga):
-        lehed2._uuring_arvuga([{"tulemus": "muu tulemus"}], "26% rohkem")
+        suund._uuring_arvuga([{"tulemus": "muu tulemus"}], "26% rohkem")
 
 
 def test_oecd_vastuolus_hindamismeetodeid_ei_naidata(sait):

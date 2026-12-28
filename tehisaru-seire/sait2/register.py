@@ -419,12 +419,13 @@ def koosta(A, tana=None):
         tehis = next(s for s in O["oskused"] if s["ruhm"] == "tehisaru")
         koik = tehis["kuulutusi"] / O["loetavaid"] * 100
         n_it = it.get("loetavaid", 0) if it else 0
+        n_it_ai = next((s["kuulutusi"] for s in it["oskused"] if s["ruhm"] == "tehisaru"), 0) if it else 0
         lisa(Nr("kuulutused-ai", "suund.html", "kuulutused", "Kuulutused, mis nimetavad tehisaru, % loetavatest",
                 f"{pr(koik, 0)}%", kp(O["kuupaev"]),
-                f"IT-kuulutusi oli loetavaid {n_it}, eraldi osakaaluks on vaja vähemalt {kasvavad.SUUR_VALDKOND}",
+                f"alla {kasvavad.SUUR_VALDKOND} loetava kuulutusega valdkonnale, ka IT-le, protsenti ei arvutata",
                 "loendus", "CV.ee kuulutused, seire loendus", CV_URL, O["kuupaev"], "iga päev", koik,
                 f"{tehis['kuulutusi']} kuulutust {O['loetavaid']}-st, mille teksti saab lugeda. Märksõnade loendus, käsitsi kontrollimata.",
-                dict(V=None, O=O, n_it=n_it), loend))
+                dict(V=None, O=O, n_it=n_it, n_it_ai=n_it_ai), loend))
 
     ope = ikt_ope()
     lop, vv = ope["lopetajad"], ope["vastuvoetud"]
