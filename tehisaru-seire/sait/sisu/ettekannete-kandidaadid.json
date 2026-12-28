@@ -1,6 +1,24 @@
 {
  "kandidaadid": [
   {
+   "id": "eFyDHTwmaCU",
+   "allikas": "ilo",
+   "pealkiri": "Хувиараа хөдөлмөр эрхлэгчдийн бүртгэл, мэдээллийн сангийн тухай #decentwork #ilo",
+   "avaldatud": "2026-12-28",
+   "url": "https://www.youtube.com/watch?v=eFyDHTwmaCU",
+   "leitud": "2026-12-28",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "EdRD8EMCbW0",
+   "allikas": "ilo",
+   "pealkiri": "МҮЭХ-ны гишүүнчлэлийн аппликейшний нээлт",
+   "avaldatud": "2026-12-28",
+   "url": "https://www.youtube.com/watch?v=EdRD8EMCbW0",
+   "leitud": "2026-12-28",
+   "olek": "teemaväline"
+  },
+  {
    "id": "N-Fys_O5ti0",
    "allikas": "oecd",
    "pealkiri": "Corruption transnationale : les coûts cachés",
@@ -3926,26 +3944,6 @@
    "olek": "vana"
   },
   {
-   "id": "lex-fridman-ryan-schiller",
-   "allikas": "lex-fridman",
-   "pealkiri": "#172 – Ryan Schiller: Librex and the Free Exchange of Ideas on College Campuses",
-   "avaldatud": "2021-03-30",
-   "url": "https://lexfridman.com/ryan-schiller/",
-   "tekst_url": "https://lexfridman.com/ryan-schiller/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-anthony-pompliano",
-   "allikas": "lex-fridman",
-   "pealkiri": "#171 – Anthony Pompliano: Bitcoin",
-   "avaldatud": "2021-03-25",
-   "url": "https://lexfridman.com/anthony-pompliano/",
-   "tekst_url": "https://lexfridman.com/anthony-pompliano/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
    "id": "NbuW68IMdVI",
    "allikas": "ilo",
    "pealkiri": "Supporting entrepreneurs with digital skills in Nakivale Refugee Settlement, Uganda.",
@@ -4969,7 +4967,7 @@
   "uttv": 44543,
   "tds": "UC9ptGynkOPe3vFRW6otoI3g"
  },
- "uuendatud": "2026-12-27",
+ "uuendatud": "2026-12-28",
  "vead": [],
  "nahtud_vanad": [
   "-1xJ1vQXH6M",
