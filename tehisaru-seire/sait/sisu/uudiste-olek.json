@@ -1,25 +1,25 @@
 {
- "viimane_kontroll": "2026-12-28T07:28:00+02:00",
+ "viimane_kontroll": "2026-12-28T12:54:00+02:00",
  "allikad": [
   {
    "nimi": "ERR uudised (RSS)",
    "ok": true,
-   "markus": "28.12 hommik: RSS avanes; asjakohast uut pole"
+   "markus": "28.12 päeval: RSS avanes; asjakohast uut pole"
   },
   {
    "nimi": "ERR News (RSS)",
    "ok": true,
-   "markus": "28.12 hommik: RSS avanes; asjakohast uut pole"
+   "markus": "28.12 päeval: RSS avanes; asjakohast uut pole"
   },
   {
    "nimi": "Uudisteotsing (Eesti)",
    "ok": true,
-   "markus": "28.12 hommik: uut Eesti koondamist ega tehisaru otsust pole; Äripäeva nädalaülevaade (tasuline arvamus) ja RIA nädala loend jäid välja"
+   "markus": "28.12 päeval: Õhtulehe lugu IT-õppekavade muutustest arhiivi (TalTechi plaan ootab senati otsust)"
   },
   {
    "nimi": "Uudisteotsing (maailm)",
    "ok": true,
-   "markus": "28.12 hommik: uut pole (Camacho uuring juba leidude kandidaat, Revelio aastaülevaade on firma enda andmed)"
+   "markus": "28.12 päeval: uut pole (India aastaülevaated ja HSBC India ümberkorraldus ilma algallikata)"
   },
   {
    "nimi": "Challenger kuuaruanne",
