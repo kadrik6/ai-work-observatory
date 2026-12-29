@@ -1,25 +1,25 @@
 {
- "viimane_kontroll": "2026-12-29T07:27:00+02:00",
+ "viimane_kontroll": "2026-12-29T12:54:00+02:00",
  "allikad": [
   {
    "nimi": "ERR uudised (RSS)",
    "ok": true,
-   "markus": "29.12 hommik: RSS avanes; Töötukassa aasta kokkuvõte (28.12) lisatud"
+   "markus": "29.12 päeval: RSS avanes; asjakohast uut pole"
   },
   {
    "nimi": "ERR News (RSS)",
    "ok": true,
-   "markus": "29.12 hommik: RSS avanes; asjakohast uut pole"
+   "markus": "29.12 päeval: RSS avanes; asjakohast uut pole"
   },
   {
    "nimi": "Uudisteotsing (Eesti)",
    "ok": true,
-   "markus": "29.12 hommik: Töötukassa aasta kokkuvõte (ERR 28.12) lisatud; Postimehe aasta koondajate ülevaade ja arvamuslood (Kitsing, Varblane) jäid välja"
+   "markus": "29.12 päeval: valitsuse aastakokkuvõte kordab Eesti.ai arve (juba real 11.12); uut pole"
   },
   {
    "nimi": "Uudisteotsing (maailm)",
    "ok": true,
-   "markus": "29.12 hommik: uut pole (Raymondi ja Dilloni uuring juba real 21.12, California seadus real 9.12; tehnoloogiakoondamiste aastaülevaated ilma algallikata)"
+   "markus": "29.12 päeval: uut pole (Meta ja Oracle koondamiskirjade lood, India küsitlus ilma algallikata)"
   },
   {
    "nimi": "Challenger kuuaruanne",
