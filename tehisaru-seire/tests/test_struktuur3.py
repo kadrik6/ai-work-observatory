@@ -17,6 +17,7 @@ for k in (ALUS / "sait", ALUS / "sait2"):
 import aadressid  # noqa: E402
 import andmekiht  # noqa: E402
 import ehita2  # noqa: E402
+import ettevote  # noqa: E402
 import lehed2 as L  # noqa: E402
 import register  # noqa: E402
 
@@ -121,7 +122,7 @@ def test_oma_ettevotte_leht_vastab_failidele_ja_utleb_piirangu(sait):
 def test_ettevotluskonto_tingimustel_on_allikas_ja_lugemise_paev(sait):
     """Maksu- ja Tolliameti leht avati ja loeti 23.12.2026. Kui tingimus muutub, muudetakse tekst ja kuupäev koos."""
     sec = _jaotis(sait[2]["ettevote.html"], "korval")
-    assert f'<a href="{L.KONTO["url"]}">Maksu- ja Tolliamet' in sec and "loetud 23.12.2026" in sec
+    assert f'<a href="{ettevote.KONTO["url"]}">Maksu- ja Tolliamet' in sec and "loetud 23.12.2026" in sec
     t = _tekst(sec)
     for x in ("20% laekunud summast", "22%, 24% või 26%", "40 000 eurot aastas", "ei saa end töötuna arvele võtta"):
         assert x in t, x

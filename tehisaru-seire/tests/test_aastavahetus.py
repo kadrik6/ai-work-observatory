@@ -40,10 +40,20 @@ def test_koondamisteated_on_viimase_12_kuu_kohta():
 def test_kes_koondab_vastus_on_koondatute_arv_ja_aasta_on_nimega(enne):
     rida = dict(RIDA, pealkiri_et=RIDA["pealkiri_et"].replace("mullu", enne))
     vastus, selgitus = lehed2.koondamiste_vastus([rida], SimpleNamespace(tekst="16"))
-    assert vastus == ("2026. aastal puudutasid kollektiivsed koondamised 15. detsembrini <b>3088 töötajat</b>, "
+    assert vastus == ("Kollektiivsed koondamised puudutasid 2026. aastal 15. detsembrini <b>3088 töötajat</b>, "
                       "2025. aastal samal ajal 2018 töötajat.")
     assert "mullu" not in vastus, "„mullu“ muutub 1. jaanuaril valeks"
     assert RIDA["url"] in selgitus and "24.12.2026" in selgitus and "Loendis on 16 juhtumit" in selgitus
+
+
+def test_kes_koondab_vastus_tuleb_uusimast_uudisest_ka_siis_kui_sonastus_on_teine():
+    """29.12.2026: uudistes oli 28. detsembri arv 3137, aga leht näitas veel 15. detsembri oma, sest sobis ainult üks sõnastus."""
+    uus = {"kuupaev": "2026-12-28", "allikas": "ERR", "url": "https://www.err.ee/x",
+           "pealkiri_et": "Töötukassa: 2026. aastal kinnitati 3137 inimese kollektiivne koondamine, 2025. aastal samal ajal 2062; töötus on madalaim"}
+    muu = dict(uus, kuupaev="2026-12-29", pealkiri_et="Pank teatas 80 inimese kollektiivsest koondamisest")
+    vastus, selgitus = lehed2.koondamiste_vastus([RIDA, muu, uus], SimpleNamespace(tekst="16"))
+    assert vastus == ("Töötukassa: 2026. aastal kinnitati <b>3137 inimese</b> kollektiivne koondamine, 2025. aastal samal ajal 2062.")
+    assert uus["url"] in selgitus and "ERR, 28.12.2026" in selgitus
 
 
 def test_kes_koondab_ilma_ametliku_arvuta_utleb_et_tegu_on_loendiga():
