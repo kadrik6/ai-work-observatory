@@ -32,6 +32,7 @@ import lehed2 as L  # noqa: E402
 import osad  # noqa: E402
 import pealeht  # noqa: E402
 import register  # noqa: E402
+import ettevote  # noqa: E402
 import suund  # noqa: E402
 import toolaud as T  # noqa: E402
 import voog as V  # noqa: E402
@@ -40,6 +41,7 @@ from mall import renderda  # noqa: E402
 
 VALJUND = SIIN.parent / "valjund" / "sait2"
 NIMI = re.compile(r"Kadri(?!oru)|Kungla")
+LEHED = {"suund": suund.suund, "ettevote": ettevote.ettevote}  # oma failis lehed; ülejäänud on veel failis lehed2.py
 
 
 # Teemalüliti ikoonid: samad mis praegusel saidil (sait/kest.py). Hele = päike, tume = kuu.
@@ -205,7 +207,7 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
     varske = any(L.varske(u, tana) for u in A["uudised"])
     tehtud = {}
     for kid, fail, menuu, taisk in L.SISULEHED:
-        sisu, _ = (suund.suund if kid == "suund" else getattr(L, kid))(A, N, tana)
+        sisu, _ = (LEHED.get(kid) or getattr(L, kid))(A, N, tana)
         tehtud[fail] = (f"{menuu} · Tehisaru seire", sisu)
     sisu, _ = pealeht.leht(A, N, tana)
     tehtud["index.html"] = ("Tehisaru seire: mis tehisaru ja tööga muutub", sisu)
