@@ -60,3 +60,28 @@ def test_kes_koondab_ilma_ametliku_arvuta_utleb_et_tegu_on_loendiga():
     vastus, selgitus = lehed2.koondamiste_vastus([], SimpleNamespace(tekst="16"))
     puhas = html.unescape(re.sub(r"<[^>]+>", "", vastus))
     assert puhas == "Loendis on 16 juhtumit, millest on viimase 12 kuu jooksul kirjutanud meedia." and not selgitus
+
+
+def test_uue_aasta_esimesed_hanked_ei_peata_ehitust_ega_lahe_pealkirja(tmp_path, monkeypatch):
+    """30.12.2026: „2027. aastal 1 hange 12-st“ on 8,3% ja pealkirja kontroll („umbes 1%“) oleks saidi ehituse peatanud."""
+    paris = andmekiht.loe_json
+
+    def jaanuar(tee):
+        d = paris(tee)
+        if Path(tee).name == "hanked-leht.json":
+            d["aastad"] = [r for r in d["aastad"] if r["aasta"] <= 2026]
+            d["aastad"].append(dict(d["aastad"][-1], aasta=2027, hankeid=12, ai_andmed=1, ai_marksonaga=1, ai_andmed_osakaal=8.3))
+            d["seis"] = dict(d["seis"], kuupaev="2027-01-05")
+        return d
+    monkeypatch.setattr(andmekiht, "loe_json", jaanuar)
+    H = andmekiht.lae()["hanked_leht"]
+    assert H["aastad"][-1]["aasta"] == 2026 and H["algav_aasta"]["aasta"] == 2027
+    ehita2.ehita(tmp_path / "s", tana=datetime.date(2027, 1, 5), avalik=True)
+    reeglid = (tmp_path / "s" / "reeglid.html").read_text(encoding="utf-8")
+    assert "Riigihangetest oli 2026. aastal" in reeglid and "2027. aastal seni 1" in reeglid
+
+
+def test_uus_aasta_laheb_pealkirja_kui_pool_aastat_on_koos():
+    H = {"aastad": [{"aasta": 2026, "hankeid": 8000}, {"aasta": 2027, "hankeid": 4100}]}
+    andmekiht.eralda_algav_aasta(H)
+    assert [r["aasta"] for r in H["aastad"]] == [2026, 2027] and "algav_aasta" not in H

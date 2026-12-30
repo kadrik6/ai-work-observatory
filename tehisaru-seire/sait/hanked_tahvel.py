@@ -111,7 +111,7 @@ def read(D):
              mrk=(f"Teised allikad annavad teise arvu: OECD aruande järgi alla 1% hangete arvust{oecd}. "
                   "Riigi siht on 2% aastaks 2027; kas siht käib märke, arvu või eelarve kohta, pole kontrollitud, seepärast sihiga ei võrrelda. "
                   "Märge on hankija enda linnuke; sisu keegi ei kontrolli."),
-             liik="mõõdetud", allikas="Riigihangete register, eForms-teated", url=REGISTER_URL, kuup=f'{D.inn["aasta"]}, osaline'),
+             liik="mõõdetud", allikas="Riigihangete register, eForms-teated", url=REGISTER_URL, kuup=f'{D.inn["aasta"]}' + (", osaline" if D.seis[:4] == str(D.inn["aasta"]) else "")),
         # Rida „Kui täpne on hangete leidmine?“ on tahvlilt maas: see on meetodi info, mitte hangete seis. Täpsus on esimese
         # rea märkuses ja plokis #tapsus.
     ]
