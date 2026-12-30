@@ -272,6 +272,14 @@ def _vaatlus(naitaja, geo, aasta, vaartus, margend, moodik, klass, allikas, url,
             "moodik": moodik, "klass": klass, "allikas": allikas, "url": url, "avaldatud": avaldatud, "kogum": kogum}
 
 
+def eralda_algav_aasta(H):
+    """Hangete aastanäitajad: äsja alanud aasta läheb eraldi väljale `algav_aasta`, kuni selles on vähemalt pool eelmise
+    aasta hangetest. Jaanuaris oleks pealkirjas muidu „2027. aastal 1 hange“ ja osa kõigist hangetest kõiguks nii, et
+    saidi ehitus jääks seisma (30.12.2026 proov 2027. aasta esimeste hangetega)."""
+    if H and len(H["aastad"]) > 1 and H["aastad"][-1]["hankeid"] < H["aastad"][-2]["hankeid"] / 2:
+        H["algav_aasta"] = H["aastad"].pop()
+
+
 def lae(juur=JUUR, sisu=SIIN / "sisu", varav=True):
     juur, sisu = Path(juur), Path(sisu)
     reg = loe_json(juur / "naitajad.json")
@@ -374,6 +382,7 @@ def lae(juur=JUUR, sisu=SIIN / "sisu", varav=True):
                        ("mudelite_voimekus", "mudelite-voimekus.json"),
                        ("ennustused", "ennustused.json")]:
         A[voti] = loe_json(sisu / nimi) if (sisu / nimi).exists() else None
+    eralda_algav_aasta(A["hanked_leht"])
     # Rühmade kaupa kasutus lehele „Kes mida teeb?“ (sait/lae_ryhmad.py, iga päev); puuduv fail = leht ei ehitu
     A["ryhmad"] = loe_csv(sisu / "ryhmad.csv") if (sisu / "ryhmad.csv").exists() else []
     lisa_kinnitatud_uuringud(A, sisu / "uuringud-lisa.json")

@@ -22,7 +22,7 @@ import andmekiht  # noqa: E402
 import eresidendid  # noqa: E402
 import ettevotlus  # noqa: E402
 import lae_e_residentsus as laadija  # noqa: E402
-from komponendid import AndmeViga  # noqa: E402
+from komponendid import AndmeViga, kp  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("sait_ehita_ring6", JUUR / "sait" / "ehita.py")
 ehita = importlib.util.module_from_spec(_spec)
@@ -119,17 +119,27 @@ def test_laadija_loeb_andmelaua_ja_kontrollib_kuu_sildi_tahendust():
 def test_salvestatud_fail_labib_laadija_kontrolli(R):
     laadija.kontroll(R)
     assert R["url"] == "https://www.e-resident.gov.ee/dashboard/"
-    # kuu silt = kuu algus: 2025. aasta jaanuarist jaanuarini on 5560, programmi enda arv 5556 (teade 6.02.2026)
-    assert R["kuud"]["2026-01"] - R["kuud"]["2025-01"] == 5560
-    assert sum(eresidendid.kvartalis(R["kuud"], 2025, q) for q in (1, 2, 3, 4)) == 5560
+    # kuu silt = kuu algus: 2025. aasta jaanuarist jaanuarini on 5560, programmi enda arv 5556 (teade 6.02.2026).
+    # Kuu võrra nihkes arv erineks sadades; mõne ettevõtte suurune parandus andmelaual ei ole viga.
+    aastaga = R["kuud"]["2026-01"] - R["kuud"]["2025-01"]
+    assert abs(aastaga - 5556) <= 25
+    assert sum(eresidendid.kvartalis(R["kuud"], 2025, q) for q in (1, 2, 3, 4)) == aastaga
 
 
 # ------------------------------------------------------------------ arvutus: ühine ajavahemik ja hinnang
 
 def test_vorreldakse_ainult_yhist_ajavahemikku(R, T):
+    # Kindel seis (andmelaud kuni 1.10.2026, Statistikaamet kuni 2026. aasta III kvartal), et test ei sõltuks sellest, millal
+    # allikad uuenevad: 29.12.2026 lisandus andmelauale kaks kuud ja kogu igapäevane andmeuuendus jäi seisma.
+    R = dict(R, kuud={k: v for k, v in R["kuud"].items() if k <= "2026-10"})
+    T = copy.deepcopy(T)
+    T["er033"]["kvartalid"] = {k: v for k, v in T["er033"]["kvartalid"].items() if k <= "2026Q3"}
     X = eresidendid.andmed(R, T)
     assert (X["aasta"], X["n"]) == (2026, 3) and [r["a"] for r in X["read"]] == [2024, 2025, 2026]
-    assert [r["eres"] for r in X["read"]] == [3549, 4101, 5238] and X["read"][-1]["koik"] == sum(
+    # Üheksa kuu arv on 1. oktoobri ja 1. jaanuari koguarvu vahe; andmelaud parandab varasemaid kuid mõne ettevõtte võrra
+    assert [r["eres"] for r in X["read"]] == [R["kuud"][f"{a}-10"] - R["kuud"][f"{a}-01"] for a in (2024, 2025, 2026)]
+    assert [r["eres"] for r in X["read"]] == pytest.approx([3549, 4101, 5238], rel=0.01)
+    assert X["read"][-1]["koik"] == sum(
         T["er033"]["kvartalid"][f"2026Q{q}"]["TOTAL"] for q in (1, 2, 3))
     # Statistikaamet avaldab IV kvartali enne, kui andmelaud uueneb: võrdlus jääb üheksa kuu peale
     T2 = copy.deepcopy(T)
@@ -162,7 +172,7 @@ def test_variant_a_arvud_algallikast_ja_osakaal_ainult_hinnanguna(sait, R, T):
     assert f'umbes {uus["osa"]:.0f}%' in hinnang and not re.search(r"\d,\d%", hinnang)  # täisarv sõnaga „umbes“
     assert "iga viienda" in hinnang and 'href="https://www.e-resident.gov.ee/blog/' in v
     # allikas on andmelaud koos seisu ja uuendamise kuupäevaga; uudise vahendatud arvu enam ei ole
-    assert 'href="https://www.e-resident.gov.ee/dashboard/"' in v and "seis 1.10.2026" in nahtav and "news.err.ee" not in sait[OMA]
+    assert 'href="https://www.e-resident.gov.ee/dashboard/"' in v and f'seis {kp(max(R["kuud"]) + "-01")}' in nahtav and "news.err.ee" not in sait[OMA]
     assert "üle 4200" not in tekst(sait[OMA])
     # tulbad on kõrvuti kolme aasta kohta; fookuses on üks rida
     a = v.split('<figure class="er-a"')[1].split("</figure>")[0]
@@ -221,11 +231,14 @@ def test_variant_c_kolm_joonist_eesti_ees(sait, T):
 def test_varske_signaal_vordleb_sama_ajavahemikku(T):
     N = ettevotlus.kvartalid(T)
     Q = T["tt2170"]["kvartalid"]
-    assert N["aasta"] == max(Q)[:4] and N["kv"] == [1, 2, 3]
+    kv = N["kv"]
+    assert N["aasta"] == max(Q)[:4] and kv == [q for q in (1, 2, 3, 4) if f'{N["aasta"]}Q{q}' in Q]
     # võrdlus on eelmise aasta sama ajavahemikuga, mitte aasta keskmisega (IV kvartal on väiksem)
     eel = str(int(N["aasta"]) - 1)
-    assert N["osa_eel"] == pytest.approx(sum(Q[f"{eel}Q{q}"]["SELF_NS"] for q in (1, 2, 3)) / sum(Q[f"{eel}Q{q}"]["EMP"] for q in (1, 2, 3)) * 100)
-    assert N["iv_vaiksem"] and N["osa_eel"] > T["tt217"]["aastad"][eel]["SELF_NS_pc"]
+    assert N["osa_eel"] == pytest.approx(sum(Q[f"{eel}Q{q}"]["SELF_NS"] for q in kv) / sum(Q[f"{eel}Q{q}"]["EMP"] for q in kv) * 100)
+    assert N["iv_vaiksem"] == (len(kv) < 4)  # täis aasta kohta märkust „osa aastast“ ei ole
+    if len(kv) < 4:
+        assert N["osa_eel"] > T["tt217"]["aastad"][eel]["SELF_NS_pc"]
     # kui aastatabel on kvartalitele järele jõudnud, eraldi signaali ei ole
     T2 = copy.deepcopy(T)
     T2["tt217"]["aastad"][N["aasta"]] = T2["tt217"]["aastad"][eel]

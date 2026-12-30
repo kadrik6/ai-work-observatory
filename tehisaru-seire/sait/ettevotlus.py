@@ -132,7 +132,7 @@ def kvartalid(T):
     osa = lambda a, kvd: sum(Q[f"{a}Q{q}"]["SELF_NS"] for q in kvd) / sum(Q[f"{a}Q{q}"]["EMP"] for q in kvd) * 100  # noqa: E731
     arv = lambda a, kvd: sum(Q[f"{a}Q{q}"]["SELF_NS"] for q in kvd) / len(kvd) * 1000  # noqa: E731
     return {"aasta": aasta, "kv": kv, "osa": osa(aasta, kv), "arv": arv(aasta, kv), "osa_eel": osa(eel, kv), "arv_eel": arv(eel, kv),
-            "iv_vaiksem": Q[f"{eel}Q4"]["SELF_NS"] < min(Q[f"{eel}Q{q}"]["SELF_NS"] for q in (1, 2, 3))}
+            "iv_vaiksem": len(kv) < 4 and Q[f"{eel}Q4"]["SELF_NS"] < min(Q[f"{eel}Q{q}"]["SELF_NS"] for q in (1, 2, 3))}
 
 
 KV_SONA = {1: "esimese kvartaliga", 2: "poole aastaga", 3: "üheksa kuuga", 4: "aastaga"}

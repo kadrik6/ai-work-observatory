@@ -494,12 +494,13 @@ def koosta(A, tana=None):
             "kui EL muudab", 0, "", dict(o=o)))
 
     H = A["hanked_leht"]["aastad"]
-    h1 = H[-1]
+    h1, algav = H[-1], A["hanked_leht"].get("algav_aasta")
     lisa(Nr("ai-hanked", "reeglid.html", "hanked", f"Tehisaru- ja andmehanked {h1['aasta']}. aastal",
             str(h1["ai_andmed"]), f"{h1['aasta']} (seis {kp(A['hanked_leht']['seis']['kuupaev'])})",
-            f"{pr(h1['ai_andmed_osakaal'])}% kõigist hangetest; {H[-2]['aasta']}: {H[-2]['ai_andmed']}", "loendus",
+            f"{pr(h1['ai_andmed_osakaal'])}% kõigist hangetest; {H[-2]['aasta']}: {H[-2]['ai_andmed']}"
+            + (f"; {algav['aasta']}. aastal seni {algav['ai_andmed']}" if algav and algav['ai_andmed'] else ""), "loendus",
             "Riigihangete register (eForms), seire loendus", "https://riigihanked.riik.ee/", A["hanked_leht"]["seis"]["kuupaev"],
-            "käsitsi", h1["ai_andmed"], "Hange loetakse tehisaru- või andmehankeks märksõnade järgi."))
+            "iga päev", h1["ai_andmed"], "Hange loetakse tehisaru- või andmehankeks märksõnade järgi."))
 
     gk = A["avalik"]["genai-kesk"]
     lisa(Nr("avalik-genai", "reeglid.html", "riik", "Keskvalitsuse uuendajatest kasutas generatiivset tehisaru",
