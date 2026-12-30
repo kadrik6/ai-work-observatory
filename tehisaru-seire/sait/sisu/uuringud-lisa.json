@@ -403,5 +403,39 @@
 "lisatud": "2026-12-22",
 "seire_kinnitatud": "2026-12-22",
 "uuringu_liik": "töödokument"
+},
+{
+"id": "camacho2026",
+"autorid": "Leonardo Camacho Peláez",
+"aasta": 2026,
+"pealkiri": "The Missing First Rung: Young Workers in AI-Exposed Occupations Before and After ChatGPT",
+"kanal": "arXiv eeltrükk 2612.39375",
+"retsenseeritud": false,
+"url": "https://arxiv.org/abs/2612.39375",
+"avaldatud": "2026-12-23",
+"meetod": "kirjeldav",
+"kus": "USA",
+"valim": "USA tööjõu-uuringu (BLS/CPS) avalikud aastakeskmised 294 ameti kohta 2014–2025; tehisarule avatuse mõõt on Anthropicu majandusindeks (detsembri 2026 versioon)",
+"leid": "Ametites, kus tehisaru praegu kõige rohkem kasutatakse, oli 2025. aastal 20–24-aastaseid töötajaid ühe 35–44-aastase kohta umbes viiendiku võrra vähem kui 2014–2019, ametites, kus tehisaru kasutust ei mõõdetud, 6% vähem. Kaotus on näha ainult 20–24-aastastel. Suurem osa langusest oli olemas juba 2022. aastal, enne ChatGPT laialdast kasutust, ja vahe kasv pärast 2022. aastat ei ole veel juhuslikust kõikumisest eristatav. Autori sõnul ei saa andmetest öelda, kas põhjus on tehisaru, kaugtöö või midagi muud.",
+"lisatud": "2026-12-25",
+"seire_kinnitatud": "2026-12-30",
+"uuringu_liik": "töödokument"
+},
+{
+"id": "ifo2026",
+"autorid": "Oliver Falck, Clemens Fuest, Yuchen Guo (ifo Instituut, LMU München)",
+"aasta": 2026,
+"pealkiri": "AI and the Labor Market: Productivity Driver or Job Killer?",
+"kanal": "EconPol Policy Report 61 (ifo Instituut / CESifo)",
+"retsenseeritud": false,
+"url": "https://www.ifo.de/DocDL/EconPol_PolicyReport_61_AI_and_Labor_Market.pdf",
+"avaldatud": "2026-11-09",
+"meetod": "kirjeldav",
+"kus": "Saksamaa ja EL-27",
+"valim": "Saksamaa Föderaalse Tööagentuuri registriandmed: kõik sotsiaalkindlustusega täistööajaga töötajad vanuses 20–64 (umbes 22 miljonit, 140 ametit), kvartalid 2013–2026 I kvartal; EL-i tööjõu-uuring 2021–2024; tehisarule avatuse mõõt Eloundou jt (2024), automatiseerimise kaal Anthropicu Claude'i kasutusandmetest",
+"leid": "Saksamaal kasvas tehisarule kõige avatumate ametite hõive 2022. aasta III kvartalist 2026. aasta alguseni 1,8%, kõige vähem avatud ametites langes see 6,4%; see lahknemine algas juba enne ChatGPT-d. 20–24-aastaste täistööajaga töötajate arv kõige avatumates ametites langes samal ajal umbes 279 000-lt 239 000-le (−14%), vanemaid töötajaid oli neis ametites veidi rohkem. EL-i tööjõu-uuringus on 2024. aastal nõrk märk, et noori võetakse vähem tööle ametites, kus tehisaru pigem asendab ülesandeid. Autorid rõhutavad, et tulemus on kirjeldav ega tõesta tehisaru mõju, sest demograafia, pikem õpe ja kaugtöö mõjutavad samu rühmi.",
+"lisatud": "2026-12-28",
+"seire_kinnitatud": "2026-12-30",
+"uuringu_liik": "töödokument"
 }
 ]

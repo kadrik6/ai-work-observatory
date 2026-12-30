@@ -1,25 +1,25 @@
 {
- "viimane_kontroll": "2026-12-30T07:28:00+02:00",
+ "viimane_kontroll": "2026-12-30T12:54:00+02:00",
  "allikad": [
   {
    "nimi": "ERR uudised (RSS)",
    "ok": true,
-   "markus": "30.12 hommik: RSS avanes; asjakohast uut pole"
+   "markus": "30.12 päeval: RSS avanes; asjakohast uut pole"
   },
   {
    "nimi": "ERR News (RSS)",
    "ok": true,
-   "markus": "30.12 hommik: RSS avanes; Töötukassa lugu ingliskeelsena (sama mis rida 28.12)"
+   "markus": "30.12 päeval: RSS avanes; asjakohast uut pole"
   },
   {
    "nimi": "Uudisteotsing (Eesti)",
    "ok": true,
-   "markus": "30.12 hommik: lisatud Riigi Digikeskuse ja RIA ümberkorraldus (arhiiv); koondamisi uusi pole"
+   "markus": "30.12 päeval: CV Keskuse aastaülevaade (Raamatupidamisuudised) ootab algallikat, cvkeskus.ee-s seda veel pole"
   },
   {
    "nimi": "Uudisteotsing (maailm)",
    "ok": true,
-   "markus": "30.12 hommik: lisatud Reedi juhi hinnang (arhiiv); Šveitsi uuring ning Raymondi ja Dilloni uuring on juba ridadel"
+   "markus": "30.12 päeval: uut pole (OECD küsitluse Iisraeli tulemused ilma algallikata, tehnoloogiakoondamiste kokkuvõtted)"
   },
   {
    "nimi": "Challenger kuuaruanne",
