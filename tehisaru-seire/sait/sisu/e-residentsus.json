@@ -1,131 +1,131 @@
 {
  "alad": [
   {
-   "arv": 12221,
+   "arv": 12468,
    "nimi": "Computer programming, consultancy and related activities"
   },
   {
-   "arv": 7201,
+   "arv": 7277,
    "nimi": "Activities of head offices and management consultancy"
   },
   {
-   "arv": 4478,
+   "arv": 4563,
    "nimi": "Retail trade"
   },
   {
-   "arv": 2371,
+   "arv": 2436,
    "nimi": "Wholesale trade"
   },
   {
-   "arv": 2336,
+   "arv": 2432,
    "nimi": "Publishing activities"
   },
   {
-   "arv": 2331,
+   "arv": 2356,
    "nimi": "Computing infrastructure, data processing, hosting and other information service activities"
   },
   {
-   "arv": 1878,
+   "arv": 1901,
    "nimi": "Financial service activities, except insurance and pension funding"
   },
   {
-   "arv": 1682,
+   "arv": 1708,
    "nimi": "Activities of advertising, market research and public relations"
   },
   {
-   "arv": 1576,
+   "arv": 1595,
    "nimi": "Other professional, scientific and technical activities"
   },
   {
-   "arv": 984,
+   "arv": 1002,
    "nimi": "Education"
   },
   {
-   "arv": 656,
+   "arv": 673,
    "nimi": "Office administrative, office support and other business support activities"
   },
   {
-   "arv": 636,
+   "arv": 641,
    "nimi": "Real estate activities"
   },
   {
-   "arv": 434,
+   "arv": 436,
    "nimi": "Activities auxiliary to financial services and insurance activities"
   },
   {
-   "arv": 418,
+   "arv": 434,
    "nimi": "Travel agency, tour operator and other reservation service and related activities"
   },
   {
-   "arv": 394,
+   "arv": 404,
    "nimi": "Architectural and engineering activities; technical testing and analysis"
   },
   {
-   "arv": 391,
+   "arv": 397,
    "nimi": "Motion picture, video and television programme production, sound recording and music publishing activities"
   },
   {
-   "arv": 387,
+   "arv": 392,
    "nimi": "Personal service activities"
   },
   {
-   "arv": 355,
+   "arv": 359,
    "nimi": "Arts creation and performing arts activities"
   },
   {
-   "arv": 278,
+   "arv": 303,
    "nimi": "Scientific research and development"
   },
   {
-   "arv": 257,
+   "arv": 266,
    "nimi": "Warehousing, storage and support activities for transportation"
   },
   {
-   "arv": 248,
+   "arv": 260,
    "nimi": "Employment activities"
   },
   {
-   "arv": 245,
+   "arv": 248,
    "nimi": "Land transport and transport via pipelines"
   },
   {
-   "arv": 238,
+   "arv": 244,
    "nimi": "Legal and accounting activities"
   },
   {
-   "arv": 204,
-   "nimi": "Sports activities and amusement and recreation activities"
-  },
-  {
-   "arv": 202,
+   "arv": 210,
    "nimi": "Activities of membership organisations"
   },
   {
-   "arv": 178,
+   "arv": 209,
+   "nimi": "Sports activities and amusement and recreation activities"
+  },
+  {
+   "arv": 179,
    "nimi": "Food and beverage service activities"
   },
   {
-   "arv": 158,
-   "nimi": "Specialised construction activities"
-  },
-  {
-   "arv": 157,
+   "arv": 162,
    "nimi": "Human health activities"
   },
   {
-   "arv": 150,
+   "arv": 159,
+   "nimi": "Specialised construction activities"
+  },
+  {
+   "arv": 152,
    "nimi": "Construction of residential and non-residential buildings"
   },
   {
-   "arv": 143,
+   "arv": 151,
    "nimi": "Programming, broadcasting, news agency and other content distribution activities"
   },
   {
-   "arv": 140,
+   "arv": 143,
    "nimi": "Rental and leasing activities"
   },
   {
-   "arv": 136,
+   "arv": 142,
    "nimi": "Telecommunication"
   },
   {
@@ -133,15 +133,15 @@
    "nimi": ""
   },
   {
-   "arv": 86,
+   "arv": 89,
    "nimi": "Accommodation"
   },
   {
-   "arv": 69,
+   "arv": 73,
    "nimi": "Manufacture of computer, electronic and optical products"
   },
   {
-   "arv": 65,
+   "arv": 66,
    "nimi": "Other manufacturing"
   },
   {
@@ -157,27 +157,27 @@
    "nimi": "Manufacture of food products"
   },
   {
-   "arv": 48,
+   "arv": 49,
    "nimi": "Electricity, gas, steam and air conditioning supply"
   },
   {
-   "arv": 44,
+   "arv": 47,
+   "nimi": "Manufacture of wearing apparel"
+  },
+  {
+   "arv": 46,
    "nimi": "Manufacture of fabricated metal products, except machinery and equipment"
   },
   {
-   "arv": 44,
+   "arv": 45,
    "nimi": "Manufacture of machinery and equipment n.e.c."
-  },
-  {
-   "arv": 44,
-   "nimi": "Manufacture of wearing apparel"
   },
   {
    "arv": 40,
    "nimi": "Services to buildings and landscape activities"
   },
   {
-   "arv": 37,
+   "arv": 38,
    "nimi": "Repair and maintenance of computers, personal and household goods, and motor vehicles and motorcycles"
   },
   {
@@ -189,11 +189,11 @@
    "nimi": "Crop and animal production, hunting and related service activities"
   },
   {
-   "arv": 32,
+   "arv": 33,
    "nimi": "Manufacture of electrical equipment"
   },
   {
-   "arv": 32,
+   "arv": 33,
    "nimi": "Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials"
   },
   {
@@ -201,16 +201,16 @@
    "nimi": "Printing and reproduction of recorded media"
   },
   {
+   "arv": 25,
+   "nimi": "Manufacture of other transport equipment"
+  },
+  {
    "arv": 23,
    "nimi": "Air transport"
   },
   {
-   "arv": 22,
+   "arv": 23,
    "nimi": "Civil engineering"
-  },
-  {
-   "arv": 21,
-   "nimi": "Manufacture of other transport equipment"
   },
   {
    "arv": 20,
@@ -234,11 +234,11 @@
   },
   {
    "arv": 14,
-   "nimi": "Libraries, archives, museums and other cultural activities"
+   "nimi": "Waste collection, recovery and disposal activities"
   },
   {
-   "arv": 14,
-   "nimi": "Waste collection, recovery and disposal activities"
+   "arv": 13,
+   "nimi": "Libraries, archives, museums and other cultural activities"
   },
   {
    "arv": 13,
@@ -262,11 +262,11 @@
   },
   {
    "arv": 9,
-   "nimi": "Manufacture of other non-metallic mineral products"
+   "nimi": "Manufacture of motor vehicles, trailers and semi-trailers"
   },
   {
-   "arv": 8,
-   "nimi": "Manufacture of motor vehicles, trailers and semi-trailers"
+   "arv": 9,
+   "nimi": "Manufacture of other non-metallic mineral products"
   },
   {
    "arv": 8,
@@ -313,8 +313,8 @@
    "nimi": "Sewerage"
   }
  ],
- "eelmisel_kuul": 547,
- "kokku": 44634,
+ "eelmisel_kuul": 406,
+ "kokku": 45496,
  "kuud": {
   "2015-02": 5,
   "2015-03": 11,
@@ -456,278 +456,280 @@
   "2026-07": 43026,
   "2026-08": 43612,
   "2026-09": 44087,
-  "2026-10": 44634
+  "2026-10": 44635,
+  "2026-11": 45090,
+  "2026-12": 45496
  },
- "loetud": "2026-12-28",
+ "loetud": "2026-12-30",
  "riigid": [
   {
-   "e_residente": 8154,
-   "ettevotteid": 3684,
+   "e_residente": 8181,
+   "ettevotteid": 3715,
    "riik": "Spain"
   },
   {
-   "e_residente": 9380,
-   "ettevotteid": 3559,
+   "e_residente": 9510,
+   "ettevotteid": 3655,
    "riik": "Ukraine"
   },
   {
-   "e_residente": 9058,
-   "ettevotteid": 3336,
+   "e_residente": 9140,
+   "ettevotteid": 3378,
    "riik": "Germany"
   },
   {
-   "e_residente": 6385,
-   "ettevotteid": 2767,
+   "e_residente": 6453,
+   "ettevotteid": 2841,
    "riik": "Turkey"
   },
   {
-   "e_residente": 6748,
-   "ettevotteid": 2589,
+   "e_residente": 6813,
+   "ettevotteid": 2632,
    "riik": "France"
   },
   {
-   "e_residente": 5943,
-   "ettevotteid": 2061,
+   "e_residente": 6001,
+   "ettevotteid": 2108,
    "riik": "Italy"
   },
   {
-   "e_residente": 5672,
-   "ettevotteid": 1834,
+   "e_residente": 5666,
+   "ettevotteid": 1837,
    "riik": "Russia"
   },
   {
-   "e_residente": 5708,
-   "ettevotteid": 1593,
+   "e_residente": 5752,
+   "ettevotteid": 1618,
    "riik": "United Kingdom"
   },
   {
-   "e_residente": 5596,
-   "ettevotteid": 1364,
+   "e_residente": 5643,
+   "ettevotteid": 1397,
    "riik": "India"
   },
   {
-   "e_residente": 7307,
-   "ettevotteid": 1301,
+   "e_residente": 7360,
+   "ettevotteid": 1320,
    "riik": "Finland"
   },
   {
-   "e_residente": 3602,
-   "ettevotteid": 1132,
+   "e_residente": 3644,
+   "ettevotteid": 1152,
    "riik": "Latvia"
   },
   {
-   "e_residente": 2949,
-   "ettevotteid": 950,
+   "e_residente": 2975,
+   "ettevotteid": 963,
    "riik": "Poland"
   },
   {
-   "e_residente": 2699,
-   "ettevotteid": 941,
+   "e_residente": 2732,
+   "ettevotteid": 960,
    "riik": "Netherlands"
   },
   {
-   "e_residente": 4847,
-   "ettevotteid": 939,
+   "e_residente": 4864,
+   "ettevotteid": 953,
    "riik": "United States"
   },
   {
-   "e_residente": 5894,
-   "ettevotteid": 719,
+   "e_residente": 5933,
+   "ettevotteid": 733,
    "riik": "China"
   },
   {
-   "e_residente": 1736,
-   "ettevotteid": 669,
+   "e_residente": 1752,
+   "ettevotteid": 683,
    "riik": "Belgium"
   },
   {
-   "e_residente": 1573,
-   "ettevotteid": 667,
+   "e_residente": 1591,
+   "ettevotteid": 678,
    "riik": "Portugal"
   },
   {
-   "e_residente": 2413,
-   "ettevotteid": 654,
+   "e_residente": 2441,
+   "ettevotteid": 667,
    "riik": "Sweden"
   },
   {
-   "e_residente": 1633,
-   "ettevotteid": 626,
+   "e_residente": 1649,
+   "ettevotteid": 637,
    "riik": "Hungary"
   },
   {
-   "e_residente": 1716,
-   "ettevotteid": 585,
+   "e_residente": 1738,
+   "ettevotteid": 589,
    "riik": "Romania"
   },
   {
-   "e_residente": 1445,
-   "ettevotteid": 573,
+   "e_residente": 1458,
+   "ettevotteid": 578,
    "riik": "Greece"
   },
   {
-   "e_residente": 1758,
-   "ettevotteid": 553,
+   "e_residente": 1776,
+   "ettevotteid": 568,
    "riik": "Brazil"
   },
   {
-   "e_residente": 3763,
-   "ettevotteid": 506,
+   "e_residente": 3779,
+   "ettevotteid": 509,
    "riik": "Japan"
   },
   {
-   "e_residente": 1424,
-   "ettevotteid": 483,
+   "e_residente": 1421,
+   "ettevotteid": 489,
    "riik": "Iran"
   },
   {
-   "e_residente": 1597,
-   "ettevotteid": 466,
+   "e_residente": 1605,
+   "ettevotteid": 479,
    "riik": "Canada"
   },
   {
-   "e_residente": 1171,
-   "ettevotteid": 421,
+   "e_residente": 1185,
+   "ettevotteid": 430,
    "riik": "Austria"
   },
   {
-   "e_residente": 1393,
-   "ettevotteid": 408,
+   "e_residente": 1415,
+   "ettevotteid": 430,
    "riik": "Egypt"
   },
   {
-   "e_residente": 1702,
-   "ettevotteid": 408,
+   "e_residente": 1721,
+   "ettevotteid": 415,
    "riik": "Lithuania"
   },
   {
-   "e_residente": 1290,
-   "ettevotteid": 393,
+   "e_residente": 1299,
+   "ettevotteid": 402,
    "riik": "Australia"
   },
   {
-   "e_residente": 1108,
+   "e_residente": 1106,
    "ettevotteid": 389,
    "riik": "Belarus"
   },
   {
-   "e_residente": 2212,
-   "ettevotteid": 364,
+   "e_residente": 2238,
+   "ettevotteid": 376,
    "riik": "Pakistan"
   },
   {
-   "e_residente": 988,
-   "ettevotteid": 351,
+   "e_residente": 1000,
+   "ettevotteid": 359,
    "riik": "Israel"
   },
   {
-   "e_residente": 981,
-   "ettevotteid": 310,
+   "e_residente": 990,
+   "ettevotteid": 317,
    "riik": "Switzerland"
   },
   {
-   "e_residente": 897,
-   "ettevotteid": 299,
+   "e_residente": 905,
+   "ettevotteid": 303,
    "riik": "Denmark"
   },
   {
-   "e_residente": 2149,
-   "ettevotteid": 270,
-   "riik": "South Korea"
-  },
-  {
-   "e_residente": 702,
-   "ettevotteid": 266,
+   "e_residente": 708,
+   "ettevotteid": 277,
    "riik": "Slovakia"
   },
   {
-   "e_residente": 767,
-   "ettevotteid": 258,
-   "riik": "Argentina"
-  },
-  {
-   "e_residente": 676,
-   "ettevotteid": 255,
+   "e_residente": 682,
+   "ettevotteid": 271,
    "riik": "Serbia"
   },
   {
-   "e_residente": 796,
-   "ettevotteid": 251,
+   "e_residente": 2155,
+   "ettevotteid": 271,
+   "riik": "South Korea"
+  },
+  {
+   "e_residente": 771,
+   "ettevotteid": 266,
+   "riik": "Argentina"
+  },
+  {
+   "e_residente": 799,
+   "ettevotteid": 255,
    "riik": "Tunisia"
   },
   {
-   "e_residente": 772,
-   "ettevotteid": 245,
+   "e_residente": 780,
+   "ettevotteid": 250,
    "riik": "Norway"
   },
   {
-   "e_residente": 783,
-   "ettevotteid": 244,
+   "e_residente": 787,
+   "ettevotteid": 247,
    "riik": "Czechia"
   },
   {
-   "e_residente": 583,
-   "ettevotteid": 227,
+   "e_residente": 586,
+   "ettevotteid": 233,
    "riik": "Croatia"
   },
   {
-   "e_residente": 636,
-   "ettevotteid": 210,
-   "riik": "Ireland"
-  },
-  {
-   "e_residente": 640,
-   "ettevotteid": 210,
+   "e_residente": 645,
+   "ettevotteid": 216,
    "riik": "Morocco"
   },
   {
-   "e_residente": 583,
-   "ettevotteid": 189,
+   "e_residente": 645,
+   "ettevotteid": 211,
+   "riik": "Ireland"
+  },
+  {
+   "e_residente": 589,
+   "ettevotteid": 193,
    "riik": "Bulgaria"
   },
   {
-   "e_residente": 474,
-   "ettevotteid": 188,
+   "e_residente": 484,
+   "ettevotteid": 191,
    "riik": "Georgia"
   },
   {
-   "e_residente": 496,
-   "ettevotteid": 182,
+   "e_residente": 498,
+   "ettevotteid": 185,
    "riik": "Azerbaijan"
   },
   {
-   "e_residente": 530,
-   "ettevotteid": 180,
+   "e_residente": 534,
+   "ettevotteid": 181,
    "riik": "Colombia"
   },
   {
-   "e_residente": 570,
-   "ettevotteid": 172,
-   "riik": "Mexico"
-  },
-  {
-   "e_residente": 516,
-   "ettevotteid": 172,
+   "e_residente": 520,
+   "ettevotteid": 176,
    "riik": "South Africa"
   },
   {
-   "e_residente": 394,
-   "ettevotteid": 166,
-   "riik": "Venezuela"
+   "e_residente": 578,
+   "ettevotteid": 174,
+   "riik": "Mexico"
   },
   {
-   "e_residente": 413,
-   "ettevotteid": 162,
+   "e_residente": 415,
+   "ettevotteid": 169,
    "riik": "Slovenia"
   },
   {
-   "e_residente": 522,
-   "ettevotteid": 145,
+   "e_residente": 399,
+   "ettevotteid": 168,
+   "riik": "Venezuela"
+  },
+  {
+   "e_residente": 534,
+   "ettevotteid": 150,
    "riik": "Algeria"
   },
   {
-   "e_residente": 429,
-   "ettevotteid": 144,
+   "e_residente": 431,
+   "ettevotteid": 147,
    "riik": "Lebanon"
   },
   {
@@ -736,99 +738,104 @@
    "riik": "Nigeria"
   },
   {
-   "e_residente": 733,
-   "ettevotteid": 113,
+   "e_residente": 756,
+   "ettevotteid": 115,
    "riik": "Bangladesh"
   },
   {
-   "e_residente": 302,
-   "ettevotteid": 105,
-   "riik": "Moldova"
-  },
-  {
-   "e_residente": 253,
-   "ettevotteid": 101,
+   "e_residente": 257,
+   "ettevotteid": 107,
    "riik": "Albania"
   },
   {
-   "e_residente": 306,
+   "e_residente": 303,
+   "ettevotteid": 106,
+   "riik": "Moldova"
+  },
+  {
+   "e_residente": 310,
    "ettevotteid": 98,
    "riik": "Kazakhstan"
   },
   {
-   "e_residente": 221,
-   "ettevotteid": 90,
+   "e_residente": 224,
+   "ettevotteid": 96,
    "riik": "North Macedonia"
   },
   {
-   "e_residente": 326,
-   "ettevotteid": 84,
+   "e_residente": 327,
+   "ettevotteid": 86,
    "riik": "Jordan"
   },
   {
    "e_residente": 203,
-   "ettevotteid": 83,
+   "ettevotteid": 85,
    "riik": "Bosnia & Herzegovina"
   },
   {
-   "e_residente": 217,
-   "ettevotteid": 80,
+   "e_residente": 218,
+   "ettevotteid": 83,
    "riik": "Cameroon"
   },
   {
-   "e_residente": 203,
+   "e_residente": 248,
+   "ettevotteid": 80,
+   "riik": "Chile"
+  },
+  {
+   "e_residente": 205,
    "ettevotteid": 79,
    "riik": "Armenia"
   },
   {
-   "e_residente": 244,
-   "ettevotteid": 79,
-   "riik": "Chile"
-  },
-  {
-   "e_residente": 234,
-   "ettevotteid": 75,
+   "e_residente": 239,
+   "ettevotteid": 76,
    "riik": "New Zealand"
   },
   {
-   "e_residente": 185,
-   "ettevotteid": 67,
+   "e_residente": 188,
+   "ettevotteid": 69,
    "riik": "Uzbekistan"
   },
   {
-   "e_residente": 317,
-   "ettevotteid": 66,
+   "e_residente": 319,
+   "ettevotteid": 67,
    "riik": "Syria"
   },
   {
    "e_residente": 148,
-   "ettevotteid": 60,
+   "ettevotteid": 63,
    "riik": "Cuba"
   },
   {
-   "e_residente": 352,
+   "e_residente": 354,
    "ettevotteid": 59,
    "riik": "Singapore"
   },
   {
    "e_residente": 234,
-   "ettevotteid": 57,
+   "ettevotteid": 59,
    "riik": "Vietnam"
   },
   {
-   "e_residente": 247,
+   "e_residente": 167,
+   "ettevotteid": 56,
+   "riik": "Cyprus"
+  },
+  {
+   "e_residente": 248,
    "ettevotteid": 54,
    "riik": "Thailand"
   },
   {
-   "e_residente": 164,
+   "e_residente": 176,
    "ettevotteid": 53,
-   "riik": "Cyprus"
+   "riik": "Peru"
   },
   {
-   "e_residente": 173,
+   "e_residente": 164,
    "ettevotteid": 51,
-   "riik": "Peru"
+   "riik": "Sri Lanka"
   },
   {
    "e_residente": 269,
@@ -836,58 +843,58 @@
    "riik": "Taiwan"
   },
   {
-   "e_residente": 163,
-   "ettevotteid": 49,
-   "riik": "Sri Lanka"
+   "e_residente": 219,
+   "ettevotteid": 48,
+   "riik": "Philippines"
   },
   {
-   "e_residente": 232,
+   "e_residente": 234,
    "ettevotteid": 46,
    "riik": "Indonesia"
   },
   {
-   "e_residente": 244,
+   "e_residente": 126,
+   "ettevotteid": 46,
+   "riik": "Malta"
+  },
+  {
+   "e_residente": 102,
+   "ettevotteid": 45,
+   "riik": "Luxembourg"
+  },
+  {
+   "e_residente": 245,
    "ettevotteid": 45,
    "riik": "Malaysia"
   },
   {
-   "e_residente": 125,
-   "ettevotteid": 45,
-   "riik": "Malta"
-  },
-  {
-   "e_residente": 218,
-   "ettevotteid": 45,
-   "riik": "Philippines"
-  },
-  {
-   "e_residente": 123,
+   "e_residente": 124,
    "ettevotteid": 44,
    "riik": "Kenya"
   },
   {
-   "e_residente": 100,
-   "ettevotteid": 44,
-   "riik": "Luxembourg"
-  },
-  {
-   "e_residente": 139,
+   "e_residente": 141,
    "ettevotteid": 43,
    "riik": "Sudan"
   },
   {
-   "e_residente": 119,
-   "ettevotteid": 39,
+   "e_residente": 122,
+   "ettevotteid": 40,
    "riik": "Iceland"
   },
   {
-   "e_residente": 217,
-   "ettevotteid": 36,
+   "e_residente": 219,
+   "ettevotteid": 39,
    "riik": "Iraq"
   },
   {
-   "e_residente": 108,
-   "ettevotteid": 34,
+   "e_residente": 112,
+   "ettevotteid": 35,
+   "riik": "Kosovo"
+  },
+  {
+   "e_residente": 110,
+   "ettevotteid": 35,
    "riik": "Libya"
   },
   {
@@ -901,9 +908,9 @@
    "riik": "Ecuador"
   },
   {
-   "e_residente": 108,
-   "ettevotteid": 32,
-   "riik": "Kosovo"
+   "e_residente": 172,
+   "ettevotteid": 30,
+   "riik": "Nepal"
   },
   {
    "e_residente": 73,
@@ -911,17 +918,12 @@
    "riik": "Dominican Republic"
   },
   {
-   "e_residente": 172,
+   "e_residente": 50,
    "ettevotteid": 29,
-   "riik": "Nepal"
-  },
-  {
-   "e_residente": 49,
-   "ettevotteid": 28,
    "riik": "Montenegro"
   },
   {
-   "e_residente": 60,
+   "e_residente": 59,
    "ettevotteid": 25,
    "riik": "Ethiopia"
   },
@@ -931,14 +933,29 @@
    "riik": "Yemen"
   },
   {
-   "e_residente": 123,
+   "e_residente": 76,
+   "ettevotteid": 23,
+   "riik": "Costa Rica"
+  },
+  {
+   "e_residente": 124,
    "ettevotteid": 23,
    "riik": "Saudi Arabia"
   },
   {
-   "e_residente": 75,
+   "e_residente": 104,
    "ettevotteid": 22,
-   "riik": "Costa Rica"
+   "riik": "Ghana"
+  },
+  {
+   "e_residente": 130,
+   "ettevotteid": 22,
+   "riik": "Hong Kong SAR China"
+  },
+  {
+   "e_residente": 104,
+   "ettevotteid": 22,
+   "riik": "Occupied Palestinian Territories"
   },
   {
    "e_residente": 67,
@@ -946,29 +963,19 @@
    "riik": "Uruguay"
   },
   {
-   "e_residente": 104,
-   "ettevotteid": 21,
-   "riik": "Ghana"
-  },
-  {
-   "e_residente": 103,
-   "ettevotteid": 21,
-   "riik": "Occupied Palestinian Territories"
-  },
-  {
    "e_residente": 68,
-   "ettevotteid": 20,
+   "ettevotteid": 21,
    "riik": "Benin"
   },
   {
-   "e_residente": 130,
-   "ettevotteid": 20,
-   "riik": "Hong Kong SAR China"
-  },
-  {
-   "e_residente": 44,
+   "e_residente": 45,
    "ettevotteid": 18,
    "riik": "El Salvador"
+  },
+  {
+   "e_residente": 46,
+   "ettevotteid": 18,
+   "riik": "Honduras"
   },
   {
    "e_residente": 84,
@@ -981,13 +988,8 @@
    "riik": "Zimbabwe"
   },
   {
-   "e_residente": 46,
-   "ettevotteid": 17,
-   "riik": "Honduras"
-  },
-  {
    "e_residente": 51,
-   "ettevotteid": 16,
+   "ettevotteid": 17,
    "riik": "Bolivia"
   },
   {
@@ -996,19 +998,29 @@
    "riik": "Guatemala"
   },
   {
-   "e_residente": 44,
-   "ettevotteid": 15,
+   "e_residente": 45,
+   "ettevotteid": 16,
    "riik": "Mauritius"
+  },
+  {
+   "e_residente": 54,
+   "ettevotteid": 14,
+   "riik": "Turkmenistan"
+  },
+  {
+   "e_residente": 36,
+   "ettevotteid": 14,
+   "riik": "Uganda"
   },
   {
    "e_residente": 36,
    "ettevotteid": 13,
-   "riik": "Uganda"
+   "riik": "Angola"
   },
   {
-   "e_residente": 34,
-   "ettevotteid": 12,
-   "riik": "Angola"
+   "e_residente": 35,
+   "ettevotteid": 13,
+   "riik": "Senegal"
   },
   {
    "e_residente": 41,
@@ -1021,11 +1033,6 @@
    "riik": "Panama"
   },
   {
-   "e_residente": 35,
-   "ettevotteid": 12,
-   "riik": "Senegal"
-  },
-  {
    "e_residente": 32,
    "ettevotteid": 12,
    "riik": "Tajikistan"
@@ -1036,9 +1043,9 @@
    "riik": "Afghanistan"
   },
   {
-   "e_residente": 55,
+   "e_residente": 42,
    "ettevotteid": 11,
-   "riik": "Turkmenistan"
+   "riik": "Togo"
   },
   {
    "e_residente": 30,
@@ -1046,7 +1053,7 @@
    "riik": "Haiti"
   },
   {
-   "e_residente": 26,
+   "e_residente": 29,
    "ettevotteid": 10,
    "riik": "Madagascar"
   },
@@ -1056,12 +1063,7 @@
    "riik": "St. Kitts & Nevis"
   },
   {
-   "e_residente": 42,
-   "ettevotteid": 10,
-   "riik": "Togo"
-  },
-  {
-   "e_residente": 25,
+   "e_residente": 27,
    "ettevotteid": 10,
    "riik": "Trinidad & Tobago"
   },
@@ -1071,7 +1073,7 @@
    "riik": "Andorra"
   },
   {
-   "e_residente": 41,
+   "e_residente": 42,
    "ettevotteid": 9,
    "riik": "Myanmar (Burma)"
   },
@@ -1081,9 +1083,14 @@
    "riik": "Rwanda"
   },
   {
-   "e_residente": 47,
+   "e_residente": 48,
    "ettevotteid": 8,
    "riik": "Dominica"
+  },
+  {
+   "e_residente": 34,
+   "ettevotteid": 8,
+   "riik": "Kuwait"
   },
   {
    "e_residente": 14,
@@ -1091,14 +1098,14 @@
    "riik": "Qatar"
   },
   {
-   "e_residente": 23,
+   "e_residente": 24,
    "ettevotteid": 7,
    "riik": "Gabon"
   },
   {
-   "e_residente": 34,
+   "e_residente": 23,
    "ettevotteid": 7,
-   "riik": "Kuwait"
+   "riik": "Guinea"
   },
   {
    "e_residente": 21,
@@ -1106,7 +1113,7 @@
    "riik": "Mali"
   },
   {
-   "e_residente": 25,
+   "e_residente": 26,
    "ettevotteid": 7,
    "riik": "Mongolia"
   },
@@ -1116,14 +1123,14 @@
    "riik": "Burkina Faso"
   },
   {
-   "e_residente": 22,
-   "ettevotteid": 6,
-   "riik": "Guinea"
-  },
-  {
    "e_residente": 16,
    "ettevotteid": 5,
    "riik": "Barbados"
+  },
+  {
+   "e_residente": 40,
+   "ettevotteid": 5,
+   "riik": "British Overseas Territories"
   },
   {
    "e_residente": 22,
@@ -1136,9 +1143,9 @@
    "riik": "Oman"
   },
   {
-   "e_residente": 40,
-   "ettevotteid": 4,
-   "riik": "British Overseas Territories"
+   "e_residente": 31,
+   "ettevotteid": 5,
+   "riik": "United Arab Emirates"
   },
   {
    "e_residente": 18,
@@ -1151,11 +1158,6 @@
    "riik": "Paraguay"
   },
   {
-   "e_residente": 31,
-   "ettevotteid": 4,
-   "riik": "United Arab Emirates"
-  },
-  {
    "e_residente": 11,
    "ettevotteid": 3,
    "riik": "Antigua & Barbuda"
@@ -1166,7 +1168,7 @@
    "riik": "Cambodia"
   },
   {
-   "e_residente": 11,
+   "e_residente": 12,
    "ettevotteid": 3,
    "riik": "Chad"
   },
@@ -1174,6 +1176,11 @@
    "e_residente": 3,
    "ettevotteid": 3,
    "riik": "Comoros"
+  },
+  {
+   "e_residente": 4,
+   "ettevotteid": 3,
+   "riik": "Equatorial Guinea"
   },
   {
    "e_residente": 14,
@@ -1201,7 +1208,7 @@
    "riik": "Suriname"
   },
   {
-   "e_residente": 14,
+   "e_residente": 15,
    "ettevotteid": 2,
    "riik": "Bahrain"
   },
@@ -1209,11 +1216,6 @@
    "e_residente": 8,
    "ettevotteid": 2,
    "riik": "Burundi"
-  },
-  {
-   "e_residente": 4,
-   "ettevotteid": 2,
-   "riik": "Equatorial Guinea"
   },
   {
    "e_residente": 13,
@@ -1231,7 +1233,7 @@
    "riik": "Liechtenstein"
   },
   {
-   "e_residente": 18,
+   "e_residente": 17,
    "ettevotteid": 2,
    "riik": "Maldives"
   },
@@ -1246,9 +1248,14 @@
    "riik": "San Marino"
   },
   {
-   "e_residente": 18,
+   "e_residente": 19,
    "ettevotteid": 2,
    "riik": "Tanzania"
+  },
+  {
+   "e_residente": 13,
+   "ettevotteid": 2,
+   "riik": "Vanuatu"
   },
   {
    "e_residente": 7,
@@ -1301,7 +1308,7 @@
    "riik": "Mauritania"
   },
   {
-   "e_residente": 3,
+   "e_residente": 4,
    "ettevotteid": 1,
    "riik": "Seychelles"
   },
@@ -1319,13 +1326,8 @@
    "e_residente": 11,
    "ettevotteid": 1,
    "riik": "St. Lucia"
-  },
-  {
-   "e_residente": 13,
-   "ettevotteid": 1,
-   "riik": "Vanuatu"
   }
  ],
  "url": "https://www.e-resident.gov.ee/dashboard/",
- "uuendatud": "2026-10-27"
+ "uuendatud": "2026-12-29"
 }
