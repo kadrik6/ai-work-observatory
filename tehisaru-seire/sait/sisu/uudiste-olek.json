@@ -1,55 +1,55 @@
 {
- "viimane_kontroll": "2026-12-29T12:54:00+02:00",
+ "viimane_kontroll": "2026-12-30T07:28:00+02:00",
  "allikad": [
   {
    "nimi": "ERR uudised (RSS)",
    "ok": true,
-   "markus": "29.12 päeval: RSS avanes; asjakohast uut pole"
+   "markus": "30.12 hommik: RSS avanes; asjakohast uut pole"
   },
   {
    "nimi": "ERR News (RSS)",
    "ok": true,
-   "markus": "29.12 päeval: RSS avanes; asjakohast uut pole"
+   "markus": "30.12 hommik: RSS avanes; Töötukassa lugu ingliskeelsena (sama mis rida 28.12)"
   },
   {
    "nimi": "Uudisteotsing (Eesti)",
    "ok": true,
-   "markus": "29.12 päeval: valitsuse aastakokkuvõte kordab Eesti.ai arve (juba real 11.12); uut pole"
+   "markus": "30.12 hommik: lisatud Riigi Digikeskuse ja RIA ümberkorraldus (arhiiv); koondamisi uusi pole"
   },
   {
    "nimi": "Uudisteotsing (maailm)",
    "ok": true,
-   "markus": "29.12 päeval: uut pole (Meta ja Oracle koondamiskirjade lood, India küsitlus ilma algallikata)"
+   "markus": "30.12 hommik: lisatud Reedi juhi hinnang (arhiiv); Šveitsi uuring ning Raymondi ja Dilloni uuring on juba ridadel"
   },
   {
    "nimi": "Challenger kuuaruanne",
    "ok": true,
-   "markus": "29.12: ei kontrollitud (järgmine 7.1.2027)"
+   "markus": "30.12: ei kontrollitud (järgmine 7.1.2027)"
   },
   {
    "nimi": "Arenguseire Keskus (RSS)",
    "ok": true,
-   "markus": "29.12 hommik: uusim 21.12, uut pole"
+   "markus": "30.12 hommik: uusim 21.12, uut pole"
   },
   {
    "nimi": "Eesti.ai uudised",
    "ok": true,
-   "markus": "29.12 hommik: uusim 11.12, uut pole"
+   "markus": "30.12 hommik: lehel kuupäevi ei näidatud, uut ei leitud"
   },
   {
    "nimi": "Statistikaamet uudised",
    "ok": true,
-   "markus": "29.12 hommik: uut asjakohast pole (teadus- ja arendustegevuse kulud, andmekool #19)"
+   "markus": "30.12 hommik: uut asjakohast pole"
   },
   {
    "nimi": "Riigi otsingud (site: ja uudised)",
    "ok": true,
-   "markus": "29.12 hommik: uut pole"
+   "markus": "30.12 hommik: RIA teade Riigi Digikeskuse kohta (29.12) lisatud arhiivi; valitsuse aastakokkuvõte juba kontrollitud"
   },
   {
    "nimi": "OECD uudised (otsing)",
    "ok": true,
-   "markus": "29.12 hommik: uut OECD uudist pole"
+   "markus": "30.12 hommik: uut OECD uudist pole"
   },
   {
    "nimi": "Riikide strateegiad",
