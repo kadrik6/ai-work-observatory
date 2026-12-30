@@ -1,6 +1,24 @@
 {
  "kandidaadid": [
   {
+   "id": "94FL1PF3654",
+   "allikas": "ilo",
+   "pealkiri": "Work Wise Youth: Empowering Young Workers in Mongolia | Selenge Province",
+   "avaldatud": "2026-12-30",
+   "url": "https://www.youtube.com/watch?v=94FL1PF3654",
+   "leitud": "2026-12-30",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44563",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 1: Energiakogukonnad ja osaluskultuur energiaplaneerimises (Pealava)",
+   "avaldatud": "2026-11-19",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44563",
+   "leitud": "2026-12-30",
+   "olek": "teemaväline"
+  },
+  {
    "id": "eFyDHTwmaCU",
    "allikas": "ilo",
    "pealkiri": "Хувиараа хөдөлмөр эрхлэгчдийн бүртгэл, мэдээллийн сангийн тухай #decentwork #ilo",
@@ -3924,26 +3942,6 @@
    "olek": "vana"
   },
   {
-   "id": "lex-fridman-tyler-cowen",
-   "allikas": "lex-fridman",
-   "pealkiri": "#174 – Tyler Cowen: Economic Growth and the Fight Against Conformity and Mediocrity",
-   "avaldatud": "2021-04-10",
-   "url": "https://lexfridman.com/tyler-cowen/",
-   "tekst_url": "https://lexfridman.com/tyler-cowen/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-nic-carter",
-   "allikas": "lex-fridman",
-   "pealkiri": "#173 – Nic Carter: Bitcoin Core Values, Layered Scaling, and Blocksize Debates",
-   "avaldatud": "2021-04-01",
-   "url": "https://lexfridman.com/nic-carter/",
-   "tekst_url": "https://lexfridman.com/nic-carter/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
    "id": "NbuW68IMdVI",
    "allikas": "ilo",
    "pealkiri": "Supporting entrepreneurs with digital skills in Nakivale Refugee Settlement, Uganda.",
@@ -4964,10 +4962,10 @@
   "oecd-ai": "UCl4praikeBNNxiSVpAvxwkA",
   "ilo": "UCrlcu5KChYyHwXlIeD7oLUg",
   "stanford-hai": "UChugFTK0KyrES9terTid8vA",
-  "uttv": 44543,
+  "uttv": 44563,
   "tds": "UC9ptGynkOPe3vFRW6otoI3g"
  },
- "uuendatud": "2026-12-29",
+ "uuendatud": "2026-12-30",
  "vead": [],
  "nahtud_vanad": [
   "-1xJ1vQXH6M",
