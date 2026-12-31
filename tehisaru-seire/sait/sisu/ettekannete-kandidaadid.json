@@ -1,6 +1,296 @@
 {
  "kandidaadid": [
   {
+   "id": "_z_dLqZ3dyE",
+   "allikas": "oecd",
+   "pealkiri": "La population se sent-elle entendue par les pouvoirs publics ?",
+   "avaldatud": "2026-12-30",
+   "url": "https://www.youtube.com/watch?v=_z_dLqZ3dyE",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "0ggk9kgxW-c",
+   "allikas": "oecd",
+   "pealkiri": "Do people feel heard by their government?",
+   "avaldatud": "2026-12-30",
+   "url": "https://www.youtube.com/watch?v=0ggk9kgxW-c",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44606",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 13: Kas ja kuidas on muutunud miljööväärtuslike alade käsitlus 15 aasta jooksul külamaastikus? (Pealava)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44606",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44607",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 14: Planeerimise tõhustamise õppetunnid: seadusemuudatused tehtud, kuidas uuendada planeerimiskultuuri? (Hurda saal)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44607",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44608",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 15: Tulevik on täna. Liikuvuse tulevikusuundadega arvestamine tänases linnaplaneerimises (Teatrisaal)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44608",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44609",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 16: Kultuuriline pragmatism Nõukogude aja argise pärandi näitel (Raamatukogu saal)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44609",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44610",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Lühisessioon 17. Halduskohtust parema planeerimiseni (Pealava)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44610",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44611",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Lühisessioon 18. Miks investeerida hoolivasse linnaruumi? (Hurda saal)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44611",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44612",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Lühisessioon 19. Liiklusharidus kui planeerimiskultuuri osa: kuidas kujundada teadlikku ja turvalist liikumiskeskkonda (Teatrisaal)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44612",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44613",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Lühisessioon 20: Hea ruumiloome toetub pärandile (Raamatukogu saal)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44613",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44614",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Lühisessioon 21. Planeerimiskultuur või halduskius? (Pealava)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44614",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44615",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Lühisessioon 22: Õiglane renoveerimine KÜ demokraatialaboris (Hurda saal)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44615",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44616",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Lühisessioon 23. Liikuvusaandmed ja -analüüs taristu projekteerimise tööriistaks (Teatrisaal)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44616",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44617",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Lühisessioon 24: Kogukond ja pärand maapiirkonna arendajatena (Raamatukogu saal)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44617",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44618",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 25: Ääremaagia &ndash; sotsiaalne innovatsioon ja ääremaa arenguvõime (Pealava)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44618",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44619",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 26: Kuidas suurtel keelemudelitel põhinev tehisintellekt muudab planeerimiskultuuri? (Hurda saal)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44619",
+   "leitud": "2026-12-31",
+   "olek": "uus",
+   "subtiitrid": false,
+   "vajab_teksti": true
+  },
+  {
+   "id": "uttv-44620",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 27: Kohanemine kahanemisega ja tasaarengu dilemmad ruumikultuuris (Teatrisaal)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44620",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44621",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 28: Muutuv pärand &ndash; ehituspärand planeerimise, arenduse ja kliima surveväljas (Raamatukogu saal)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44621",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44622",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Peasessioon: Riigiarhitekt Tõnis Arjus &ndash; muutuste juhtimine ruumiloomes (Pealava)",
+   "avaldatud": "2026-11-20",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44622",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44564",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Konverentsi avamine",
+   "avaldatud": "2026-11-19",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44564",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44565",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Peasessioon: Mart Kalm (eesti arhitektuuriajaloolane, Eesti Kunstiakadeemia professor)",
+   "avaldatud": "2026-11-19",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44565",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44566",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 2: Valglinnast linnaks: hajusa linna uued narratiivid (Hurda saal) NB! Inglise keelne sessioon!",
+   "avaldatud": "2026-11-19",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44566",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44567",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 3: Väärtuslikud maastikud ja kultuuripärand planeeringute keskkonnamõju hindamises &ndash; kas pehmed väärtused jäävad tahaplaanile? (Teatrisaal)",
+   "avaldatud": "2026-11-19",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44567",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44568",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 4: Kaasav planeerimiskultuur: Loodusalade planeerimine koos kohalike, ajutiste ja hääletute osapooltega (Raamatukogu saal)",
+   "avaldatud": "2026-11-19",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44568",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44583",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 5: Üleriigilise planeeringu köögipool: kuidas kujuneb ja muutub planeerimiskultuur? (Pealava)",
+   "avaldatud": "2026-11-19",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44583",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44584",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 6: Planeerimine identiteediloomena: kuidas sünnib tähendusrikas elukeskkond? (Hurda saal)",
+   "avaldatud": "2026-11-19",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44584",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44585",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 7: Kas tänane planeerimiskultuur uputab kultuuripärandit? (Teatrisaal)",
+   "avaldatud": "2026-11-19",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44585",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44586",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 8: Tähendusloome ja kultuur planeerimises (Raamatukogu saal)",
+   "avaldatud": "2026-11-19",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44586",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44587",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 9: Millist Tallinna üldplaneeringut Eesti vajab? (Pealava)",
+   "avaldatud": "2026-11-19",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44587",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44603",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 10: Palun vaikust! Välisõhus levivast mürast keskkonnaeksperdi pilgu läbi (Hurda saal)",
+   "avaldatud": "2026-11-19",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44603",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44604",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 11. Haljastud ja paljastud. Dekoratsioonist ökosüsteemini (Teatrisaal)",
+   "avaldatud": "2026-11-19",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44604",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
+   "id": "uttv-44605",
+   "allikas": "uttv",
+   "pealkiri": "Tartu Planeerimiskonverents 2026 Sessioon 12: Millist planeerimiskultuuri Eesti vajab? (Raamatukogu saal)",
+   "avaldatud": "2026-11-19",
+   "url": "https://uttv.ee/pls/uttv/naita?id=44605",
+   "leitud": "2026-12-31",
+   "olek": "teemaväline"
+  },
+  {
    "id": "94FL1PF3654",
    "allikas": "ilo",
    "pealkiri": "Work Wise Youth: Empowering Young Workers in Mongolia | Selenge Province",
@@ -3622,326 +3912,6 @@
    "olek": "vana"
   },
   {
-   "id": "lex-fridman-ishan-misra",
-   "allikas": "lex-fridman",
-   "pealkiri": "#206 – Ishan Misra: Self-Supervised Deep Learning in Computer Vision",
-   "avaldatud": "2021-07-31",
-   "url": "https://lexfridman.com/ishan-misra/",
-   "tekst_url": "https://lexfridman.com/ishan-misra/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-zach-bitter",
-   "allikas": "lex-fridman",
-   "pealkiri": "#205 – Zach Bitter: Ultramarathon Running",
-   "avaldatud": "2021-07-29",
-   "url": "https://lexfridman.com/zach-bitter/",
-   "tekst_url": "https://lexfridman.com/zach-bitter/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-cumrun-vafa",
-   "allikas": "lex-fridman",
-   "pealkiri": "#204 – Cumrun Vafa: String Theory",
-   "avaldatud": "2021-07-26",
-   "url": "https://lexfridman.com/cumrun-vafa/",
-   "tekst_url": "https://lexfridman.com/cumrun-vafa/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-anya-fernald",
-   "allikas": "lex-fridman",
-   "pealkiri": "#203 – Anya Fernald: Regenerative Farming and the Art of Cooking Meat",
-   "avaldatud": "2021-07-23",
-   "url": "https://lexfridman.com/anya-fernald/",
-   "tekst_url": "https://lexfridman.com/anya-fernald/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-rick-doblin",
-   "allikas": "lex-fridman",
-   "pealkiri": "#202 – Rick Doblin: Psychedelics",
-   "avaldatud": "2021-07-21",
-   "url": "https://lexfridman.com/rick-doblin/",
-   "tekst_url": "https://lexfridman.com/rick-doblin/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-konstantin-batygin",
-   "allikas": "lex-fridman",
-   "pealkiri": "#201 – Konstantin Batygin: Planet 9 and the Edge of Our Solar System",
-   "avaldatud": "2021-07-19",
-   "url": "https://lexfridman.com/konstantin-batygin/",
-   "tekst_url": "https://lexfridman.com/konstantin-batygin/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-michael-malice-3",
-   "allikas": "lex-fridman",
-   "pealkiri": "#200 – Michael Malice: Totalitarianism and Anarchy",
-   "avaldatud": "2021-07-15",
-   "url": "https://lexfridman.com/michael-malice-3/",
-   "tekst_url": "https://lexfridman.com/michael-malice-3/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-roger-reaves",
-   "allikas": "lex-fridman",
-   "pealkiri": "#199 – Roger Reaves: Smuggling Drugs for Pablo Escobar and the Medellin Cartel",
-   "avaldatud": "2021-07-11",
-   "url": "https://lexfridman.com/roger-reaves/",
-   "tekst_url": "https://lexfridman.com/roger-reaves/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-sara-walker",
-   "allikas": "lex-fridman",
-   "pealkiri": "#198 – Sara Walker: The Origin of Life on Earth and Alien Worlds",
-   "avaldatud": "2021-07-09",
-   "url": "https://lexfridman.com/sara-walker/",
-   "tekst_url": "https://lexfridman.com/sara-walker/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jocko-willink",
-   "allikas": "lex-fridman",
-   "pealkiri": "#197 – Jocko Willink: War, Leadership, and Discipline",
-   "avaldatud": "2021-07-05",
-   "url": "https://lexfridman.com/jocko-willink/",
-   "tekst_url": "https://lexfridman.com/jocko-willink/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-yeonmi-park",
-   "allikas": "lex-fridman",
-   "pealkiri": "#196 – Yeonmi Park: North Korea",
-   "avaldatud": "2021-07-01",
-   "url": "https://lexfridman.com/yeonmi-park/",
-   "tekst_url": "https://lexfridman.com/yeonmi-park/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-clara-sousa-silva",
-   "allikas": "lex-fridman",
-   "pealkiri": "#195 – Clara Sousa-Silva: Searching for Signs of Life on Venus and Other Planets",
-   "avaldatud": "2021-06-28",
-   "url": "https://lexfridman.com/clara-sousa-silva/",
-   "tekst_url": "https://lexfridman.com/clara-sousa-silva/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-bret-weinstein",
-   "allikas": "lex-fridman",
-   "pealkiri": "#194 – Bret Weinstein: Truth, Science, and Censorship in the Time of a Pandemic",
-   "avaldatud": "2021-06-25",
-   "url": "https://lexfridman.com/bret-weinstein/",
-   "tekst_url": "https://lexfridman.com/bret-weinstein/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-rob-reid",
-   "allikas": "lex-fridman",
-   "pealkiri": "#193 – Rob Reid: The Existential Threat of Engineered Viruses and Lab Leaks",
-   "avaldatud": "2021-06-21",
-   "url": "https://lexfridman.com/rob-reid/",
-   "tekst_url": "https://lexfridman.com/rob-reid/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-charles-hoskinson",
-   "allikas": "lex-fridman",
-   "pealkiri": "#192 – Charles Hoskinson: Cardano",
-   "avaldatud": "2021-06-16",
-   "url": "https://lexfridman.com/charles-hoskinson/",
-   "tekst_url": "https://lexfridman.com/charles-hoskinson/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-daniel-schmachtenberger",
-   "allikas": "lex-fridman",
-   "pealkiri": "#191 – Daniel Schmachtenberger: Steering Civilization Away from Self-Destruction",
-   "avaldatud": "2021-06-14",
-   "url": "https://lexfridman.com/daniel-schmachtenberger/",
-   "tekst_url": "https://lexfridman.com/daniel-schmachtenberger/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jordan-ellenberg",
-   "allikas": "lex-fridman",
-   "pealkiri": "#190 – Jordan Ellenberg: Mathematics of High-Dimensional Shapes and Geometries",
-   "avaldatud": "2021-06-13",
-   "url": "https://lexfridman.com/jordan-ellenberg/",
-   "tekst_url": "https://lexfridman.com/jordan-ellenberg/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-david-sinclair",
-   "allikas": "lex-fridman",
-   "pealkiri": "#189 – David Sinclair: Extending the Human Lifespan Beyond 100 Years",
-   "avaldatud": "2021-06-07",
-   "url": "https://lexfridman.com/david-sinclair/",
-   "tekst_url": "https://lexfridman.com/david-sinclair/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-vitalik-buterin-2",
-   "allikas": "lex-fridman",
-   "pealkiri": "#188 – Vitalik Buterin: Ethereum 2.0",
-   "avaldatud": "2021-06-03",
-   "url": "https://lexfridman.com/vitalik-buterin-2/",
-   "tekst_url": "https://lexfridman.com/vitalik-buterin-2/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-frank-wilczek",
-   "allikas": "lex-fridman",
-   "pealkiri": "#187 – Frank Wilczek: Physics of Quarks, Dark Matter, Complexity, Life & Aliens",
-   "avaldatud": "2021-05-29",
-   "url": "https://lexfridman.com/frank-wilczek/",
-   "tekst_url": "https://lexfridman.com/frank-wilczek/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-bryan-johnson",
-   "allikas": "lex-fridman",
-   "pealkiri": "#186 – Bryan Johnson: Kernel Brain-Computer Interfaces",
-   "avaldatud": "2021-05-24",
-   "url": "https://lexfridman.com/bryan-johnson/",
-   "tekst_url": "https://lexfridman.com/bryan-johnson/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-sam-harris",
-   "allikas": "lex-fridman",
-   "pealkiri": "#185 – Sam Harris: Consciousness, Free Will, Psychedelics, AI, UFOs, and Meaning",
-   "avaldatud": "2021-05-20",
-   "url": "https://lexfridman.com/sam-harris/",
-   "tekst_url": "https://lexfridman.com/sam-harris/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-katherine-de-kleer",
-   "allikas": "lex-fridman",
-   "pealkiri": "#184 – Katherine de Kleer: Planets, Moons, and Asteroids in Our Solar System",
-   "avaldatud": "2021-05-17",
-   "url": "https://lexfridman.com/katherine-de-kleer/",
-   "tekst_url": "https://lexfridman.com/katherine-de-kleer/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-po-shen-loh",
-   "allikas": "lex-fridman",
-   "pealkiri": "#183 – Po-Shen Loh: Mathematics, Math Olympiad, Combinatorics & Contact Tracing",
-   "avaldatud": "2021-05-14",
-   "url": "https://lexfridman.com/po-shen-loh/",
-   "tekst_url": "https://lexfridman.com/po-shen-loh/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-john-danaher",
-   "allikas": "lex-fridman",
-   "pealkiri": "#182 – John Danaher: The Path to Mastery in Jiu Jitsu, Grappling, Judo, and MMA",
-   "avaldatud": "2021-05-09",
-   "url": "https://lexfridman.com/john-danaher/",
-   "tekst_url": "https://lexfridman.com/john-danaher/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-sergey-nazarov",
-   "allikas": "lex-fridman",
-   "pealkiri": "#181 – Sergey Nazarov: Chainlink, Smart Contracts, and Oracle Networks",
-   "avaldatud": "2021-05-01",
-   "url": "https://lexfridman.com/sergey-nazarov/",
-   "tekst_url": "https://lexfridman.com/sergey-nazarov/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-jeremi-suri",
-   "allikas": "lex-fridman",
-   "pealkiri": "#180 – Jeremi Suri: History of American Power",
-   "avaldatud": "2021-04-30",
-   "url": "https://lexfridman.com/jeremi-suri/",
-   "tekst_url": "https://lexfridman.com/jeremi-suri/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-georges-st-pierre",
-   "allikas": "lex-fridman",
-   "pealkiri": "#179 – Georges St-Pierre: The Science of Fighting",
-   "avaldatud": "2021-04-26",
-   "url": "https://lexfridman.com/georges-st-pierre/",
-   "tekst_url": "https://lexfridman.com/georges-st-pierre/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-michael-malice-and-yaron-brook",
-   "allikas": "lex-fridman",
-   "pealkiri": "#178 – Michael Malice and Yaron Brook: Ayn Rand, Human Nature, and Anarchy",
-   "avaldatud": "2021-04-24",
-   "url": "https://lexfridman.com/michael-malice-and-yaron-brook/",
-   "tekst_url": "https://lexfridman.com/michael-malice-and-yaron-brook/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-risto-miikkulainen",
-   "allikas": "lex-fridman",
-   "pealkiri": "#177 – Risto Miikkulainen: Neuroevolution and Evolutionary Computation",
-   "avaldatud": "2021-04-19",
-   "url": "https://lexfridman.com/risto-miikkulainen/",
-   "tekst_url": "https://lexfridman.com/risto-miikkulainen/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-robert-breedlove",
-   "allikas": "lex-fridman",
-   "pealkiri": "#176 – Robert Breedlove: Philosophy of Bitcoin from First Principles",
-   "avaldatud": "2021-04-17",
-   "url": "https://lexfridman.com/robert-breedlove/",
-   "tekst_url": "https://lexfridman.com/robert-breedlove/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
-   "id": "lex-fridman-yannis-pappas",
-   "allikas": "lex-fridman",
-   "pealkiri": "#175 – Yannis Pappas: History and Comedy",
-   "avaldatud": "2021-04-12",
-   "url": "https://lexfridman.com/yannis-pappas/",
-   "tekst_url": "https://lexfridman.com/yannis-pappas/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
    "id": "NbuW68IMdVI",
    "allikas": "ilo",
    "pealkiri": "Supporting entrepreneurs with digital skills in Nakivale Refugee Settlement, Uganda.",
@@ -4962,10 +4932,10 @@
   "oecd-ai": "UCl4praikeBNNxiSVpAvxwkA",
   "ilo": "UCrlcu5KChYyHwXlIeD7oLUg",
   "stanford-hai": "UChugFTK0KyrES9terTid8vA",
-  "uttv": 44563,
+  "uttv": 44622,
   "tds": "UC9ptGynkOPe3vFRW6otoI3g"
  },
- "uuendatud": "2026-12-30",
+ "uuendatud": "2026-12-31",
  "vead": [],
  "nahtud_vanad": [
   "-1xJ1vQXH6M",
