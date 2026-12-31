@@ -2,7 +2,7 @@
 
 > Kui suur osa inimestest jätab generatiivse tehisaru kasutamata, sest ei oska seda kasutada?
 
-**Staatus:** ajakohane · **Allikas uuendas:** 2026-12-17 · **Kontrollitud:** 2026-12-30 · **Järgmine oodatav uuendus:** 2027-12-17
+**Staatus:** ajakohane · **Allikas uuendas:** 2026-12-17 · **Kontrollitud:** 2026-12-31 · **Järgmine oodatav uuendus:** 2027-12-17
 
 ## Number
 
