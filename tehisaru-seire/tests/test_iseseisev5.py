@@ -13,6 +13,7 @@ import andmekiht  # noqa: E402
 import lehed2  # noqa: E402
 import osad  # noqa: E402
 import register  # noqa: E402
+import uudisteleht  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -21,11 +22,11 @@ def lehed():
     tana = datetime.date.today()
     N = register.koosta(A, tana)
     return {"kasutus": lehed2.kasutus(A, N, tana)[0], "too": lehed2.too(A, N, tana)[0], "liikuda": lehed2.liikuda(A, N, tana)[0],
-            "uudised": lehed2.uudised_leht(A, N, tana)[0]}
+            "uudised": uudisteleht.uudised_leht(A, N, tana)[0]}
 
 
 def test_otsingu_lause_utleb_miks_uuemat_uudist_ei_ole():
-    f = lehed2.otsingu_lause
+    f = uudisteleht.otsingu_lause
     assert f("2026-12-21", "2026-12-23T12:58:00+02:00", {}) == \
         "Seire otsis uudiseid viimati 23.12.2026 ja valikusse sobivat uuemat uudist ei leidnud."
     assert "1 uuem uudis ootab kinnitatud algallikat" in f("2026-12-21", "2026-12-23", {"ootel_paevad": ["2026-12-22", "2026-11-05"]})
@@ -87,3 +88,11 @@ def test_tootuse_maara_kuu_on_lauses_kui_see_erineb():
     assert "aasta varem 43 273" in v.replace("\u00a0", " ").replace("\u202f", " ")
     assert "eri suunda" not in lehed2.tootuse_vastus(reg("november 2026"), une("oktoober 2026", 9.0))
     assert "2026. aasta detsembris" in lehed2.tootuse_vastus(reg("jaanuar 2027"), une("detsember 2026", 6.8))
+
+
+def test_loendist_valjas_uudised_ei_ole_ainult_kontrollimata():
+    """31.12.2026: kõik kuus väljas olnud uudist olid kontrollitud ja ootasid algallika linki, aga leht ütles „ootab kontrolli“."""
+    f = uudisteleht.kontrolli_selgitus
+    assert "väljas 6 valitud uudist, mis ootavad kontrolli või parandust." in f({"varav": True, "ootel": 6})
+    assert "väljas 1 valitud uudis, mis ootab kontrolli või parandust." in f({"varav": True, "ootel": 1})
+    assert "väljas" not in f({"varav": True, "ootel": 0}) and f({"varav": False, "ootel": 6}) == ""

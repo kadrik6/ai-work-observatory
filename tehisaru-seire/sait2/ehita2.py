@@ -35,6 +35,7 @@ import register  # noqa: E402
 import ettevote  # noqa: E402
 import suund  # noqa: E402
 import toolaud as T  # noqa: E402
+import uudisteleht  # noqa: E402
 import voog as V  # noqa: E402
 from komponendid import e, kp  # noqa: E402
 from mall import renderda  # noqa: E402
@@ -211,12 +212,12 @@ def ehita(valjund=VALJUND, tana=None, A=None, avalik=False):
         tehtud[fail] = (f"{menuu} · Tehisaru seire", sisu)
     sisu, _ = pealeht.leht(A, N, tana)
     tehtud["index.html"] = ("Tehisaru seire: mis tehisaru ja tööga muutub", sisu)
-    sisu, _ = L.uudised_leht(A, N, tana)
+    sisu, _ = uudisteleht.uudised_leht(A, N, tana)
     tehtud["uudised.html"] = ("Uudised · Tehisaru seire", sisu)
     # Atom-voog (uurimus 12.12.2026): samad read mis uudiste lehel, uusimad ees. Voog on voolugejale (leiab selle päisest),
     # lehel nähtavat linki ei ole: brauseris on voog lihtsalt kood (Kadri 15.12.2026: „Is it broken? I'm very confused“).
     (valjund / "uudised.xml").write_text(
-        V.atom(A["uudised"], tana, L.kysimus_uudisele, dict(L.UUDISTE_TEEMAD), kokkuvote=L.uudise_kokkuvote_tekst),
+        V.atom(A["uudised"], tana, L.kysimus_uudisele, dict(uudisteleht.UUDISTE_TEEMAD), kokkuvote=L.uudise_kokkuvote_tekst),
         encoding="utf-8")
     # Ameti otsingu ametinimetused (Kadri 14.12.2026), laaditakse alles otsingu kasutamisel
     # ja ESCO põhioskused ameti kaardile (otsus O2, 15.12.2026), laaditakse alles kaardi avamisel

@@ -21,6 +21,7 @@ import andmekiht  # noqa: E402
 import ehita2  # noqa: E402
 import kaart  # noqa: E402
 import lehed2  # noqa: E402
+import uudisteleht  # noqa: E402
 import vota_kaasa  # noqa: E402
 
 # tests/kuld/ehita.py kannab sama moodulinime, seepärast laaditakse vana saidi generaator failiteelt
@@ -142,7 +143,7 @@ def test_koondamisteated_loevad_arhiivi_aga_mitte_valja():
 # ---------------------------------------------------------------- uudiste leht
 
 def test_uudiste_leht_tasemeta_andmetega_on_ilma_arhiivita(tasemeta):
-    leht, h1 = lehed2.uudised_leht(tasemeta, None, TANA)
+    leht, h1 = uudisteleht.uudised_leht(tasemeta, None, TANA)
     assert 'id="u-arh"' not in leht and "data-tase" not in leht and "Kuidas seire uudiseid valib" not in leht
     assert "silt arhiiv" not in leht and "u-miks" not in leht and "u-arh-lisa" not in leht and "taust on arhiivis" not in leht
     assert "klõps avab kokkuvõtte täies pikkuses" in leht  # senine juhtlause jääb, kuni andmetes arhiivi ei ole
@@ -153,12 +154,12 @@ def test_uudiste_leht_tasemeta_andmetega_on_ilma_arhiivita(tasemeta):
 def test_pealkirja_kuupaev_ei_vaheta_kui_arhiivis_ei_ole_uuemat_rida(paris):
     read = [r for r in _read_tasemega() if not (r.get("tase") == "arhiiv" and r["kuupaev"] > "2026-12-20")]
     assert any(r.get("tase") == "arhiiv" for r in read)
-    leht, h1 = lehed2.uudised_leht(_A(paris, read), None, TANA)
+    leht, h1 = uudisteleht.uudised_leht(_A(paris, read), None, TANA)
     assert "uusim <b>20.12.2026</b>" in h1 and "u-uusim" not in leht
 
 
 def test_uudiste_leht_naitab_valitud_ridu_ja_hoiab_arhiivi_peidus(tasemega):
-    leht, h1 = lehed2.uudised_leht(tasemega, None, HILJEM)
+    leht, h1 = uudisteleht.uudised_leht(tasemega, None, HILJEM)
     read = _read_lehel(leht)
     arh = [r for r in read if 'data-tase="arhiiv"' in r]
     assert len(read) == 7 and len(arh) == 3
@@ -190,7 +191,7 @@ def test_viimase_nadala_taust_on_naha_margiga_taust(paris):
     """Kadri 24.12.2026: kontrollitud taustauudis on 7 päeva vaikimisi loendis, siis läheb arhiivi."""
     read_sisse = [r for r in _read_tasemega() if not r["pealkiri"].startswith("Tasemeta") and r["pealkiri"] != "Tühja tasemega uudis"]
     read_sisse.append(_rida("Vana arhiivi lugu", "2026-12-15", "arhiiv", valiku_pohjus=ARHIIVI_POHJUS))
-    leht, h1 = lehed2.uudised_leht(_A(paris, read_sisse), None, TANA)
+    leht, h1 = uudisteleht.uudised_leht(_A(paris, read_sisse), None, TANA)
     read = {re.search(r'<a href="[^"]*">([^<]*)', r).group(1): r for r in _read_lehel(leht)}
     varske = read["Arhiivi uudis tarkvarafirmast"]
     assert 'data-tase="taust"' in varske and "hidden" not in re.match(r"<li[^>]*>", varske).group(0)
@@ -208,7 +209,7 @@ def test_viimase_nadala_taust_on_naha_margiga_taust(paris):
 
 
 def test_teemanupud_ja_valdkonna_arvud_tulevad_valitud_ridadest(tasemega):
-    leht, _ = lehed2.uudised_leht(tasemega, None, HILJEM)
+    leht, _ = uudisteleht.uudised_leht(tasemega, None, HILJEM)
     nupud = re.findall(r'<button type="button" class="u-f" data-k="([a-z]*)"([^>]*)>', leht)
     # „Oskused ja õppimine“ on ainult arhiivis: nupp on rea lõpus, hoiab oma koha nähtamatuna ja on välja lülitatud
     assert [k for k, _ in nupud] == ["", "kasutus", "reeglid", "suund"]
@@ -221,7 +222,7 @@ def test_teemanupud_ja_valdkonna_arvud_tulevad_valitud_ridadest(tasemega):
 
 
 def test_tahtajad_ja_riigi_otsused_ainult_valitud_ridadest(tasemega):
-    leht, _ = lehed2.uudised_leht(tasemega, None, TANA)
+    leht, _ = uudisteleht.uudised_leht(tasemega, None, TANA)
     tulekul = leht[leht.index('id="kuula-tulekul"'):]
     assert "Valitud riigi otsus tähtajaga" in tulekul and "Arhiivi riigi tähtaeg" not in tulekul
     otsused = lehed2.eesti_otsused(tasemega, TANA)
@@ -254,7 +255,7 @@ def test_paris_andmed_ehituvad_ja_arhiiv_ei_ole_suur(paris):
     koos = paris["uudised_arhiiviga"]
     assert paris["uudised"] and {r["tase"] for r in koos} <= {"sait", "arhiiv"}
     assert not any(r.get("suur") for r in koos if r["tase"] == "arhiiv")
-    leht, _ = lehed2.uudised_leht(paris, None, TANA)
+    leht, _ = uudisteleht.uudised_leht(paris, None, TANA)
     arhiivis = sum(1 for r in koos if r["tase"] == "arhiiv")
     taust = sum(1 for r in koos if lehed2.varske_taust(r, TANA))
     assert leht.count('data-tase="arhiiv"') == arhiivis - taust and leht.count('data-tase="taust"') == taust
