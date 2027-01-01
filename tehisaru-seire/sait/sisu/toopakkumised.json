@@ -1,70 +1,70 @@
 {
   "kirjeldus": "Tööportaalide kuulutuste arv ja portaali enda jaotused. Iga portaal eraldi: arve EI liideta, sest sama kuulutus võib olla mitmes portaalis. Ühel kuulutusel võib olla mitu valdkonda ja asukohta, seega jaotuste summa võib ületada kogusumma. Isikuandmeid ei koguta, ainult portaali avalikud koondarvud.",
-  "uuendatud": "2026-12-31T07:26:00+02:00",
+  "uuendatud": "2027-01-01T07:27:00+02:00",
   "portaalid": [
     {
       "portaal": "CV.ee",
-      "kontrollitud": "2026-12-31",
+      "kontrollitud": "2027-01-01",
       "url": "https://www.cv.ee/et/search",
-      "kuulutusi_kokku": 2790,
-      "allikas_tekst": "Tööpakkumised (2790)",
+      "kuulutusi_kokku": 2473,
+      "allikas_tekst": "Tööpakkumised (2473)",
       "lugemisluba": "robots.txt ei keela",
       "ametivaldkond": [
         {
           "nimi": "Teenindus",
-          "arv": 542
+          "arv": 453
         },
         {
           "nimi": "Tootmine / töötlemine",
-          "arv": 387
+          "arv": 337
         },
         {
           "nimi": "Haridus / teadus",
-          "arv": 311
-        },
-        {
-          "nimi": "Tervishoid ja sotsiaaltöö",
-          "arv": 277
+          "arv": 265
         },
         {
           "nimi": "Logistika / transport",
-          "arv": 272
+          "arv": 239
         },
         {
-          "nimi": "Ehitus / kinnisvara",
-          "arv": 213
+          "nimi": "Tervishoid ja sotsiaaltöö",
+          "arv": 235
         },
         {
           "nimi": "Avalik sektor",
-          "arv": 195
+          "arv": 199
+        },
+        {
+          "nimi": "Ehitus / kinnisvara",
+          "arv": 192
         },
         {
           "nimi": "Infotehnoloogia",
-          "arv": 188
+          "arv": 184
         },
         {
           "nimi": "Müük",
-          "arv": 183
-        },
-        {
-          "nimi": "Korrakaitse / päästeteenistus / julgeolek",
-          "arv": 161
+          "arv": 180
         },
         {
           "nimi": "Tehnika",
-          "arv": 161
+          "arv": 154
         },
         {
           "nimi": "Kaubandus",
-          "arv": 155
-        },
-        {
-          "nimi": "Turism / hotellindus / toitlustus",
           "arv": 153
         },
         {
+          "nimi": "Korrakaitse / päästeteenistus / julgeolek",
+          "arv": 150
+        },
+        {
+          "nimi": "Turism / hotellindus / toitlustus",
+          "arv": 137
+        },
+        {
           "nimi": "Juhtimine",
-          "arv": 135
+          "arv": 132
         },
         {
           "nimi": "Finants / raamatupidamine",
@@ -72,31 +72,31 @@
         },
         {
           "nimi": "Energeetika / elekter",
-          "arv": 80
+          "arv": 74
         },
         {
           "nimi": "Administratiivtöö",
-          "arv": 73
+          "arv": 72
         },
         {
           "nimi": "Turundus / reklaam",
-          "arv": 63
+          "arv": 59
         },
         {
           "nimi": "Pangandus / kindlustus",
-          "arv": 55
+          "arv": 48
         },
         {
           "nimi": "Põllumajandus / keskkonnakaitse",
-          "arv": 52
+          "arv": 44
         },
         {
           "nimi": "Õigusabi / juura",
-          "arv": 46
+          "arv": 43
         },
         {
           "nimi": "Elektroonika / telekommunikatsioon",
-          "arv": 41
+          "arv": 35
         },
         {
           "nimi": "Kultuur / kunst / meelelahutus / sport",
@@ -104,15 +104,15 @@
         },
         {
           "nimi": "Kvaliteedikontroll",
-          "arv": 13
+          "arv": 16
         },
         {
           "nimi": "Personalijuhtimine",
-          "arv": 12
+          "arv": 13
         },
         {
           "nimi": "Meedia / avalikud suhted",
-          "arv": 9
+          "arv": 10
         },
         {
           "nimi": "Kolmas sektor / MTÜ-d",
@@ -143,108 +143,88 @@
       "asukoht_maakond": [
         {
           "nimi": "Harjumaa",
-          "arv": 1514
+          "arv": 1334
         },
         {
           "nimi": "Tartumaa",
-          "arv": 254
+          "arv": 221
         },
         {
           "nimi": "Osaline kaugtöö",
-          "arv": 204
+          "arv": 195
         },
         {
           "nimi": "Ida-Virumaa",
-          "arv": 174
+          "arv": 146
         },
         {
           "nimi": "Lääne-Virumaa",
-          "arv": 109
+          "arv": 100
         },
         {
           "nimi": "Pärnumaa",
-          "arv": 101
+          "arv": 89
         },
         {
           "nimi": "Järvamaa",
-          "arv": 69
-        },
-        {
-          "nimi": "Viljandimaa",
-          "arv": 58
+          "arv": 55
         },
         {
           "nimi": "Saaremaa",
-          "arv": 52
+          "arv": 49
+        },
+        {
+          "nimi": "Viljandimaa",
+          "arv": 47
         },
         {
           "nimi": "Raplamaa",
-          "arv": 46
+          "arv": 43
         },
         {
           "nimi": "Jõgevamaa",
-          "arv": 35
-        },
-        {
-          "nimi": "Läänemaa",
-          "arv": 34
-        },
-        {
-          "nimi": "Võrumaa",
           "arv": 32
         },
         {
+          "nimi": "Läänemaa",
+          "arv": 28
+        },
+        {
+          "nimi": "Võrumaa",
+          "arv": 25
+        },
+        {
           "nimi": "Põlvamaa",
-          "arv": 27
+          "arv": 22
         },
         {
           "nimi": "Hiiumaa",
-          "arv": 6
+          "arv": 4
         }
       ],
       "asukoht_linn": [
         {
           "nimi": "Tallinn",
-          "arv": 1085
+          "arv": 960
         },
         {
           "nimi": "Tartu",
-          "arv": 167
+          "arv": 150
         },
         {
           "nimi": "Pärnu",
-          "arv": 73
+          "arv": 64
         },
         {
           "nimi": "Kohtla-Järve",
-          "arv": 39
+          "arv": 38
         },
         {
           "nimi": "Narva",
-          "arv": 37
-        },
-        {
-          "nimi": "Paide",
-          "arv": 34
+          "arv": 31
         },
         {
           "nimi": "Jõhvi",
-          "arv": 30
-        },
-        {
-          "nimi": "Viljandi",
-          "arv": 30
-        },
-        {
-          "nimi": "Haapsalu",
-          "arv": 26
-        },
-        {
-          "nimi": "Kuressaare",
-          "arv": 26
-        },
-        {
-          "nimi": "Rakvere",
           "arv": 26
         },
         {
@@ -252,20 +232,40 @@
           "arv": 26
         },
         {
-          "nimi": "Valga",
-          "arv": 26
+          "nimi": "Kuressaare",
+          "arv": 25
         },
         {
-          "nimi": "Keila",
+          "nimi": "Viljandi",
+          "arv": 25
+        },
+        {
+          "nimi": "Paide",
           "arv": 24
         },
         {
+          "nimi": "Rakvere",
+          "arv": 24
+        },
+        {
+          "nimi": "Valga",
+          "arv": 24
+        },
+        {
+          "nimi": "Haapsalu",
+          "arv": 23
+        },
+        {
+          "nimi": "Keila",
+          "arv": 20
+        },
+        {
           "nimi": "Viimsi",
-          "arv": 16
+          "arv": 15
         },
         {
           "nimi": "Võru",
-          "arv": 15
+          "arv": 12
         },
         {
           "nimi": "Saue",
@@ -284,19 +284,19 @@
       "top_tooandjad": [
         {
           "nimi": "Kaitseressursside Amet",
-          "arv": 75
+          "arv": 76
         },
         {
           "nimi": "Selver AS",
-          "arv": 62
+          "arv": 60
         },
         {
           "nimi": "Bolt",
-          "arv": 52
+          "arv": 54
         },
         {
           "nimi": "Rimi Eesti Food AS",
-          "arv": 52
+          "arv": 53
         },
         {
           "nimi": "MAXIMA Eesti OÜ",
@@ -304,43 +304,27 @@
         },
         {
           "nimi": "Siseturvalisuse karjäärikeskus",
-          "arv": 25
+          "arv": 22
         },
         {
           "nimi": "Forus",
-          "arv": 23
+          "arv": 20
         },
         {
           "nimi": "Coop Eesti Keskühistu",
-          "arv": 15
-        },
-        {
-          "nimi": "Põhja-Eesti Regionaalhaigla SA",
-          "arv": 14
-        },
-        {
-          "nimi": "SOL Baltics OÜ",
           "arv": 13
         },
         {
-          "nimi": "G4S Eesti AS",
-          "arv": 9
+          "nimi": "Põhja-Eesti Regionaalhaigla SA",
+          "arv": 12
         },
         {
-          "nimi": "SA Viljandi Haigla",
-          "arv": 9
+          "nimi": "SOL Baltics OÜ",
+          "arv": 12
         },
         {
-          "nimi": "Sanitex OÜ",
+          "nimi": "Narva Haigla SA*",
           "arv": 9
-        },
-        {
-          "nimi": "TalTech (Tallinna Tehnikaülikool)",
-          "arv": 9
-        },
-        {
-          "nimi": "BLRT Grupp AS",
-          "arv": 8
         },
         {
           "nimi": "Fontes PMP",
@@ -351,74 +335,94 @@
           "arv": 8
         },
         {
-          "nimi": "Narva Haigla SA*",
+          "nimi": "SA Viljandi Haigla",
           "arv": 8
         },
         {
-          "nimi": "Nordea Estonia",
+          "nimi": "TalTech (Tallinna Tehnikaülikool)",
           "arv": 8
         },
         {
-          "nimi": "Saue Vallavalitsuse allasutus",
-          "arv": 8
+          "nimi": "Kohtud",
+          "arv": 7
+        },
+        {
+          "nimi": "LHV Bank AS",
+          "arv": 7
+        },
+        {
+          "nimi": "Siseministeeriumi infotehnoloogia- ja arenduskeskus",
+          "arv": 7
+        },
+        {
+          "nimi": "Sisu Tech OÜ",
+          "arv": 7
+        },
+        {
+          "nimi": "Tartu Ülikool",
+          "arv": 7
+        },
+        {
+          "nimi": "Threod Systems AS",
+          "arv": 7
         }
       ],
       "top_tooandjad_url": "https://www.cv.ee/et/employers",
-      "markus": "Top-tööandjates on 20 rida (20. kohal 8 kuulutust, viike üle piiri ei ole). Tööandjate koguarvu portaal ei näita.",
+      "markus": "Top-tööandjates on 21 rida (20. kohal 7 kuulutust, viigid kaasa). Tööandjate koguarvu portaal ei näita.",
       "valdkonniti": [
         {
           "nimi": "Teenindus",
-          "arv": 542,
+          "arv": 453,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 237
+              "arv": 189
             },
             {
               "nimi": "Tartu",
-              "arv": 50
+              "arv": 43
             },
             {
               "nimi": "Pärnu",
               "arv": 16
             },
             {
-              "nimi": "Viljandi",
-              "arv": 8
-            },
-            {
               "nimi": "Rakvere",
-              "arv": 8
-            },
-            {
-              "nimi": "Viimsi",
-              "arv": 8
-            },
-            {
-              "nimi": "Haapsalu",
-              "arv": 8
-            },
-            {
-              "nimi": "Võru",
               "arv": 7
             },
             {
-              "nimi": "Kuressaare",
+              "nimi": "Viimsi",
+              "arv": 7
+            },
+            {
+              "nimi": "Haapsalu",
+              "arv": 7
+            },
+            {
+              "nimi": "Viljandi",
               "arv": 6
             },
             {
               "nimi": "Keila",
+              "arv": 5
+            },
+            {
+              "nimi": "Kuressaare",
+              "arv": 5
+            },
+            {
+              "nimi": "Paide",
               "arv": 5
             }
           ],
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 334
+              "arv": 268
             },
             {
               "nimi": "Tartumaa",
-              "arv": 64
+              "arv": 56
             },
             {
               "nimi": "Pärnumaa",
@@ -426,11 +430,11 @@
             },
             {
               "nimi": "Lääne-Virumaa",
-              "arv": 19
+              "arv": 17
             },
             {
               "nimi": "Viljandimaa",
-              "arv": 13
+              "arv": 11
             },
             {
               "nimi": "Järvamaa",
@@ -438,27 +442,27 @@
             },
             {
               "nimi": "Ida-Virumaa",
-              "arv": 9
-            },
-            {
-              "nimi": "Saaremaa",
-              "arv": 9
-            },
-            {
-              "nimi": "Võrumaa",
-              "arv": 9
-            },
-            {
-              "nimi": "Läänemaa",
               "arv": 8
             },
             {
-              "nimi": "Valgamaa",
+              "nimi": "Saaremaa",
               "arv": 7
             },
             {
-              "nimi": "Põlvamaa",
+              "nimi": "Läänemaa",
+              "arv": 7
+            },
+            {
+              "nimi": "Võrumaa",
               "arv": 5
+            },
+            {
+              "nimi": "Valgamaa",
+              "arv": 4
+            },
+            {
+              "nimi": "Põlvamaa",
+              "arv": 4
             },
             {
               "nimi": "Jõgevamaa",
@@ -467,20 +471,16 @@
             {
               "nimi": "Raplamaa",
               "arv": 3
-            },
-            {
-              "nimi": "Hiiumaa",
-              "arv": 1
             }
           ],
           "tooandjad": [
             {
               "nimi": "Selver AS",
-              "arv": 62
+              "arv": 60
             },
             {
               "nimi": "Rimi Eesti Food AS",
-              "arv": 51
+              "arv": 52
             },
             {
               "nimi": "MAXIMA Eesti OÜ",
@@ -488,22 +488,14 @@
             },
             {
               "nimi": "SOL Baltics OÜ",
-              "arv": 13
+              "arv": 12
             },
             {
               "nimi": "Forus",
-              "arv": 6
-            },
-            {
-              "nimi": "G4S Eesti AS",
               "arv": 4
             },
             {
-              "nimi": "Inchcape Motors Estonia OÜ",
-              "arv": 3
-            },
-            {
-              "nimi": "Kesko Senukai Estonia",
+              "nimi": "G4S Eesti AS",
               "arv": 3
             },
             {
@@ -519,18 +511,26 @@
               "arv": 2
             },
             {
+              "nimi": "Kesko Senukai Estonia",
+              "arv": 2
+            },
+            {
               "nimi": "SA Viljandi Haigla",
               "arv": 2
+            },
+            {
+              "nimi": "Inchcape Motors Estonia OÜ",
+              "arv": 1
             }
           ]
         },
         {
           "nimi": "Tootmine / töötlemine",
-          "arv": 387,
+          "arv": 336,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 96
+              "arv": 79
             },
             {
               "nimi": "Tartu",
@@ -546,41 +546,41 @@
             },
             {
               "nimi": "Narva",
-              "arv": 9
-            },
-            {
-              "nimi": "Keila",
               "arv": 8
             },
             {
-              "nimi": "Paide",
-              "arv": 6
+              "nimi": "Keila",
+              "arv": 7
             },
             {
-              "nimi": "Viljandi",
-              "arv": 6
+              "nimi": "Haapsalu",
+              "arv": 5
             },
             {
               "nimi": "Rakvere",
-              "arv": 5
+              "arv": 4
             },
             {
               "nimi": "Valga",
-              "arv": 5
+              "arv": 4
+            },
+            {
+              "nimi": "Jõhvi",
+              "arv": 4
             }
           ],
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 170
+              "arv": 144
             },
             {
               "nimi": "Ida-Virumaa",
-              "arv": 52
+              "arv": 40
             },
             {
               "nimi": "Tartumaa",
-              "arv": 34
+              "arv": 33
             },
             {
               "nimi": "Pärnumaa",
@@ -588,18 +588,10 @@
             },
             {
               "nimi": "Lääne-Virumaa",
-              "arv": 15
-            },
-            {
-              "nimi": "Järvamaa",
-              "arv": 14
-            },
-            {
-              "nimi": "Raplamaa",
               "arv": 12
             },
             {
-              "nimi": "Viljandimaa",
+              "nimi": "Järvamaa",
               "arv": 10
             },
             {
@@ -615,12 +607,20 @@
               "arv": 8
             },
             {
+              "nimi": "Raplamaa",
+              "arv": 8
+            },
+            {
+              "nimi": "Viljandimaa",
+              "arv": 7
+            },
+            {
               "nimi": "Läänemaa",
               "arv": 7
             },
             {
               "nimi": "Põlvamaa",
-              "arv": 6
+              "arv": 5
             },
             {
               "nimi": "Võrumaa",
@@ -630,23 +630,31 @@
           "tooandjad": [
             {
               "nimi": "SOL Baltics OÜ",
-              "arv": 9
+              "arv": 8
             },
             {
               "nimi": "Iron Baltic OÜ",
               "arv": 8
             },
             {
-              "nimi": "BLRT Grupp AS",
-              "arv": 7
+              "nimi": "ABB AS",
+              "arv": 6
             },
             {
-              "nimi": "ABB AS",
+              "nimi": "BLRT Grupp AS",
               "arv": 5
             },
             {
               "nimi": "Barona Eesti OÜ",
               "arv": 5
+            },
+            {
+              "nimi": "Threod Systems AS",
+              "arv": 4
+            },
+            {
+              "nimi": "Manpower",
+              "arv": 4
             },
             {
               "nimi": "CV-Online värbamisteenused",
@@ -657,19 +665,11 @@
               "arv": 4
             },
             {
-              "nimi": "Forus",
-              "arv": 4
-            },
-            {
-              "nimi": "Threod Systems AS",
-              "arv": 3
-            },
-            {
-              "nimi": "Manpower",
-              "arv": 3
-            },
-            {
               "nimi": "NATURAL AS",
+              "arv": 2
+            },
+            {
+              "nimi": "HUUM OÜ",
               "arv": 2
             },
             {
@@ -680,23 +680,23 @@
         },
         {
           "nimi": "Haridus / teadus",
-          "arv": 311,
+          "arv": 265,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 122
+              "arv": 100
             },
             {
               "nimi": "Tartu",
-              "arv": 14
-            },
-            {
-              "nimi": "Narva",
-              "arv": 7
+              "arv": 13
             },
             {
               "nimi": "Valga",
-              "arv": 6
+              "arv": 5
+            },
+            {
+              "nimi": "Narva",
+              "arv": 4
             },
             {
               "nimi": "Viimsi",
@@ -726,23 +726,23 @@
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 170
+              "arv": 141
             },
             {
               "nimi": "Tartumaa",
-              "arv": 18
-            },
-            {
-              "nimi": "Ida-Virumaa",
               "arv": 16
             },
             {
-              "nimi": "Valgamaa",
-              "arv": 11
+              "nimi": "Ida-Virumaa",
+              "arv": 13
             },
             {
-              "nimi": "Viljandimaa",
-              "arv": 7
+              "nimi": "Valgamaa",
+              "arv": 9
+            },
+            {
+              "nimi": "Raplamaa",
+              "arv": 5
             },
             {
               "nimi": "Pärnumaa",
@@ -753,24 +753,24 @@
               "arv": 5
             },
             {
-              "nimi": "Raplamaa",
-              "arv": 5
-            },
-            {
-              "nimi": "Läänemaa",
-              "arv": 4
-            },
-            {
-              "nimi": "Järvamaa",
+              "nimi": "Viljandimaa",
               "arv": 3
             },
             {
-              "nimi": "Lääne-Virumaa",
+              "nimi": "Läänemaa",
+              "arv": 2
+            },
+            {
+              "nimi": "Järvamaa",
               "arv": 2
             },
             {
               "nimi": "Saaremaa",
               "arv": 2
+            },
+            {
+              "nimi": "Lääne-Virumaa",
+              "arv": 1
             },
             {
               "nimi": "Põlvamaa",
@@ -783,18 +783,6 @@
           ],
           "tooandjad": [
             {
-              "nimi": "Saue Vallavalitsuse allasutus",
-              "arv": 8
-            },
-            {
-              "nimi": "Tallinna Linnamäe Vene Lütseum",
-              "arv": 7
-            },
-            {
-              "nimi": "TalTech (Tallinna Tehnikaülikool)",
-              "arv": 6
-            },
-            {
               "nimi": "Haridus- ja Noorteamet",
               "arv": 6
             },
@@ -803,16 +791,16 @@
               "arv": 5
             },
             {
+              "nimi": "Saue Vallavalitsuse allasutus",
+              "arv": 5
+            },
+            {
+              "nimi": "TalTech (Tallinna Tehnikaülikool)",
+              "arv": 5
+            },
+            {
               "nimi": "Tallinna Laagna Lasteaed-Põhikool",
               "arv": 5
-            },
-            {
-              "nimi": "Tallinna Mahtra Põhikool",
-              "arv": 5
-            },
-            {
-              "nimi": "Tallinna Mustamäe Gümnaasium",
-              "arv": 4
             },
             {
               "nimi": "Kaitseressursside Amet",
@@ -829,190 +817,48 @@
             {
               "nimi": "Tallinna Seli Lasteaed",
               "arv": 3
-            }
-          ]
-        },
-        {
-          "nimi": "Tervishoid ja sotsiaaltöö",
-          "arv": 277,
-          "linnad": [
-            {
-              "nimi": "Tallinn",
-              "arv": 69
             },
             {
-              "nimi": "Pärnu",
-              "arv": 19
-            },
-            {
-              "nimi": "Tartu",
-              "arv": 11
-            },
-            {
-              "nimi": "Kuressaare",
-              "arv": 8
-            },
-            {
-              "nimi": "Paide",
-              "arv": 7
-            },
-            {
-              "nimi": "Valga",
-              "arv": 7
-            },
-            {
-              "nimi": "Tapa",
-              "arv": 5
-            },
-            {
-              "nimi": "Kohtla-Järve",
-              "arv": 4
-            },
-            {
-              "nimi": "Viljandi",
-              "arv": 4
-            },
-            {
-              "nimi": "Narva",
+              "nimi": "Tallinna Liikuri Lasteaed",
               "arv": 3
-            }
-          ],
-          "maakonnad": [
-            {
-              "nimi": "Harjumaa",
-              "arv": 98
             },
             {
-              "nimi": "Pärnumaa",
-              "arv": 23
-            },
-            {
-              "nimi": "Tartumaa",
-              "arv": 22
-            },
-            {
-              "nimi": "Järvamaa",
-              "arv": 16
-            },
-            {
-              "nimi": "Ida-Virumaa",
-              "arv": 16
-            },
-            {
-              "nimi": "Lääne-Virumaa",
-              "arv": 15
-            },
-            {
-              "nimi": "Jõgevamaa",
-              "arv": 12
-            },
-            {
-              "nimi": "Saaremaa",
-              "arv": 11
-            },
-            {
-              "nimi": "Valgamaa",
-              "arv": 11
-            },
-            {
-              "nimi": "Raplamaa",
-              "arv": 8
-            },
-            {
-              "nimi": "Viljandimaa",
-              "arv": 6
-            },
-            {
-              "nimi": "Võrumaa",
-              "arv": 6
-            },
-            {
-              "nimi": "Põlvamaa",
-              "arv": 5
-            },
-            {
-              "nimi": "Läänemaa",
-              "arv": 4
-            },
-            {
-              "nimi": "Hiiumaa",
+              "nimi": "Tallinna Kivimäe Põhikool",
               "arv": 3
-            }
-          ],
-          "tooandjad": [
-            {
-              "nimi": "Põhja-Eesti Regionaalhaigla SA",
-              "arv": 14
             },
             {
-              "nimi": "SA Viljandi Haigla",
-              "arv": 9
-            },
-            {
-              "nimi": "Narva Haigla SA*",
-              "arv": 8
-            },
-            {
-              "nimi": "Kaitseressursside Amet",
-              "arv": 5
-            },
-            {
-              "nimi": "Tallinna Erihoolekande- ja Rehabilitatsiooniteenuste Keskus",
-              "arv": 5
-            },
-            {
-              "nimi": "Tallinna Sotsiaaltöö Keskus",
-              "arv": 5
-            },
-            {
-              "nimi": "Pärnu Haigla",
-              "arv": 5
-            },
-            {
-              "nimi": "Tartu Ülikool",
-              "arv": 2
-            },
-            {
-              "nimi": "Harku Vallavalitsus",
-              "arv": 2
-            },
-            {
-              "nimi": "Sõstrad OÜ",
-              "arv": 1
-            },
-            {
-              "nimi": "Rae Noortekeskus",
-              "arv": 1
-            },
-            {
-              "nimi": "Siseturvalisuse karjäärikeskus",
-              "arv": 1
+              "nimi": "Tallinna Mahtra Põhikool",
+              "arv": 3
             }
           ]
         },
         {
           "nimi": "Logistika / transport",
-          "arv": 272,
+          "arv": 239,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 85
+              "arv": 73
             },
             {
               "nimi": "Tartu",
-              "arv": 22
+              "arv": 19
             },
             {
               "nimi": "Paide",
-              "arv": 8
+              "arv": 6
             },
             {
               "nimi": "Narva",
-              "arv": 5
+              "arv": 4
             },
             {
               "nimi": "Pärnu",
               "arv": 4
+            },
+            {
+              "nimi": "Rakvere",
+              "arv": 3
             },
             {
               "nimi": "Keila",
@@ -1029,32 +875,28 @@
             {
               "nimi": "Kohtla-Järve",
               "arv": 3
-            },
-            {
-              "nimi": "Rakvere",
-              "arv": 3
             }
           ],
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 143
+              "arv": 124
             },
             {
               "nimi": "Tartumaa",
-              "arv": 38
-            },
-            {
-              "nimi": "Ida-Virumaa",
-              "arv": 14
+              "arv": 30
             },
             {
               "nimi": "Lääne-Virumaa",
+              "arv": 12
+            },
+            {
+              "nimi": "Ida-Virumaa",
               "arv": 11
             },
             {
               "nimi": "Järvamaa",
-              "arv": 11
+              "arv": 9
             },
             {
               "nimi": "Pärnumaa",
@@ -1069,10 +911,6 @@
               "arv": 5
             },
             {
-              "nimi": "Jõgevamaa",
-              "arv": 4
-            },
-            {
               "nimi": "Viljandimaa",
               "arv": 3
             },
@@ -1085,6 +923,10 @@
               "arv": 3
             },
             {
+              "nimi": "Jõgevamaa",
+              "arv": 3
+            },
+            {
               "nimi": "Võrumaa",
               "arv": 1
             }
@@ -1092,19 +934,19 @@
           "tooandjad": [
             {
               "nimi": "Coop Eesti Keskühistu",
-              "arv": 14
+              "arv": 13
             },
             {
               "nimi": "Kaitseressursside Amet",
               "arv": 12
             },
             {
-              "nimi": "Sanitex OÜ",
-              "arv": 6
-            },
-            {
               "nimi": "MAXIMA Eesti OÜ",
               "arv": 5
+            },
+            {
+              "nimi": "Sanitex OÜ",
+              "arv": 3
             },
             {
               "nimi": "CV-Online värbamisteenused",
@@ -1127,68 +969,68 @@
               "arv": 2
             },
             {
-              "nimi": "Tallinna Tehnoloogiakolledž",
-              "arv": 2
-            },
-            {
-              "nimi": "Inchcape Motors Estonia OÜ",
-              "arv": 2
-            },
-            {
               "nimi": "Tripod Grupp OÜ",
+              "arv": 1
+            },
+            {
+              "nimi": "Delamode Estonia OÜ",
+              "arv": 1
+            },
+            {
+              "nimi": "Venipak Eesti OÜ",
               "arv": 1
             }
           ]
         },
         {
-          "nimi": "Ehitus / kinnisvara",
-          "arv": 213,
+          "nimi": "Tervishoid ja sotsiaaltöö",
+          "arv": 235,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 77
+              "arv": 61
+            },
+            {
+              "nimi": "Pärnu",
+              "arv": 12
             },
             {
               "nimi": "Tartu",
-              "arv": 11
+              "arv": 9
             },
             {
-              "nimi": "Kohtla-Järve",
-              "arv": 3
+              "nimi": "Kuressaare",
+              "arv": 8
             },
             {
-              "nimi": "Viimsi",
-              "arv": 3
+              "nimi": "Valga",
+              "arv": 7
+            },
+            {
+              "nimi": "Tapa",
+              "arv": 5
+            },
+            {
+              "nimi": "Viljandi",
+              "arv": 4
             },
             {
               "nimi": "Narva",
               "arv": 3
             },
             {
-              "nimi": "Pärnu",
+              "nimi": "Kohtla-Järve",
               "arv": 3
             },
             {
-              "nimi": "Rakvere",
-              "arv": 2
-            },
-            {
-              "nimi": "Paide",
-              "arv": 2
-            },
-            {
-              "nimi": "Keila",
-              "arv": 2
-            },
-            {
-              "nimi": "Jõhvi",
-              "arv": 2
+              "nimi": "Haapsalu",
+              "arv": 3
             }
           ],
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 120
+              "arv": 88
             },
             {
               "nimi": "Tartumaa",
@@ -1196,107 +1038,115 @@
             },
             {
               "nimi": "Ida-Virumaa",
-              "arv": 17
-            },
-            {
-              "nimi": "Lääne-Virumaa",
-              "arv": 7
-            },
-            {
-              "nimi": "Järvamaa",
-              "arv": 5
-            },
-            {
-              "nimi": "Saaremaa",
-              "arv": 5
-            },
-            {
-              "nimi": "Raplamaa",
-              "arv": 3
-            },
-            {
-              "nimi": "Viljandimaa",
-              "arv": 3
+              "arv": 15
             },
             {
               "nimi": "Pärnumaa",
-              "arv": 3
+              "arv": 14
+            },
+            {
+              "nimi": "Lääne-Virumaa",
+              "arv": 14
+            },
+            {
+              "nimi": "Saaremaa",
+              "arv": 11
             },
             {
               "nimi": "Jõgevamaa",
-              "arv": 2
+              "arv": 11
             },
             {
-              "nimi": "Läänemaa",
-              "arv": 2
+              "nimi": "Raplamaa",
+              "arv": 10
             },
             {
-              "nimi": "Põlvamaa",
-              "arv": 1
+              "nimi": "Järvamaa",
+              "arv": 10
             },
             {
               "nimi": "Valgamaa",
+              "arv": 9
+            },
+            {
+              "nimi": "Viljandimaa",
+              "arv": 6
+            },
+            {
+              "nimi": "Põlvamaa",
+              "arv": 5
+            },
+            {
+              "nimi": "Läänemaa",
+              "arv": 3
+            },
+            {
+              "nimi": "Võrumaa",
+              "arv": 3
+            },
+            {
+              "nimi": "Hiiumaa",
               "arv": 1
             }
           ],
           "tooandjad": [
             {
-              "nimi": "BLRT Grupp AS",
+              "nimi": "Põhja-Eesti Regionaalhaigla SA",
+              "arv": 12
+            },
+            {
+              "nimi": "Narva Haigla SA*",
+              "arv": 9
+            },
+            {
+              "nimi": "SA Viljandi Haigla",
+              "arv": 8
+            },
+            {
+              "nimi": "Kaitseressursside Amet",
               "arv": 5
             },
             {
-              "nimi": "SOL Baltics OÜ",
+              "nimi": "Pärnu Haigla",
+              "arv": 5
+            },
+            {
+              "nimi": "Tallinna Erihoolekande- ja Rehabilitatsiooniteenuste Keskus",
               "arv": 4
             },
             {
-              "nimi": "LEONHARD WEISS OÜ",
+              "nimi": "Tallinna Sotsiaaltöö Keskus",
               "arv": 4
             },
             {
-              "nimi": "Rail Baltic Estonia OÜ",
-              "arv": 4
-            },
-            {
-              "nimi": "Projektibüroo OÜ",
-              "arv": 3
-            },
-            {
-              "nimi": "TalTech (Tallinna Tehnikaülikool)",
-              "arv": 3
-            },
-            {
-              "nimi": "Kesko Senukai Estonia",
-              "arv": 3
-            },
-            {
-              "nimi": "Forus",
+              "nimi": "Tartu Ülikool",
               "arv": 2
             },
             {
-              "nimi": "Viimsi Vallavalitsus",
+              "nimi": "Harku Vallavalitsus",
               "arv": 2
             },
             {
-              "nimi": "M-Partner",
-              "arv": 2
+              "nimi": "Lääne-Harju Vallavalitsus",
+              "arv": 1
             },
             {
-              "nimi": "TalentFinder OÜ",
-              "arv": 2
+              "nimi": "Sõstrad OÜ",
+              "arv": 1
             },
             {
-              "nimi": "Rudus AS",
+              "nimi": "Rae Noortekeskus",
               "arv": 1
             }
           ]
         },
         {
           "nimi": "Avalik sektor",
-          "arv": 195,
+          "arv": 199,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 78
+              "arv": 80
             },
             {
               "nimi": "Tartu",
@@ -1319,11 +1169,11 @@
               "arv": 4
             },
             {
-              "nimi": "Narva",
-              "arv": 4
+              "nimi": "Kuressaare",
+              "arv": 3
             },
             {
-              "nimi": "Kuressaare",
+              "nimi": "Narva",
               "arv": 3
             },
             {
@@ -1338,7 +1188,7 @@
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 99
+              "arv": 102
             },
             {
               "nimi": "Tartumaa",
@@ -1346,7 +1196,7 @@
             },
             {
               "nimi": "Ida-Virumaa",
-              "arv": 14
+              "arv": 12
             },
             {
               "nimi": "Lääne-Virumaa",
@@ -1384,11 +1234,11 @@
           "tooandjad": [
             {
               "nimi": "Kaitseressursside Amet",
-              "arv": 40
+              "arv": 41
             },
             {
               "nimi": "Siseturvalisuse karjäärikeskus",
-              "arv": 23
+              "arv": 20
             },
             {
               "nimi": "Kohtud",
@@ -1407,15 +1257,19 @@
               "arv": 5
             },
             {
-              "nimi": "Välisluureamet",
+              "nimi": "Tarbijakaitse ja Tehnilise Järelevalve Amet",
               "arv": 4
             },
             {
-              "nimi": "Eesti Töötukassa",
+              "nimi": "Regionaal- ja Põllumajandusministeerium",
               "arv": 4
             },
             {
               "nimi": "Saku Vallavalitsus",
+              "arv": 4
+            },
+            {
+              "nimi": "Välisluureamet",
               "arv": 4
             },
             {
@@ -1425,20 +1279,166 @@
             {
               "nimi": "Siseministeeriumi infotehnoloogia- ja arenduskeskus",
               "arv": 4
+            }
+          ]
+        },
+        {
+          "nimi": "Ehitus / kinnisvara",
+          "arv": 192,
+          "linnad": [
+            {
+              "nimi": "Tallinn",
+              "arv": 68
             },
             {
-              "nimi": "Riigilaevastik",
+              "nimi": "Tartu",
+              "arv": 10
+            },
+            {
+              "nimi": "Narva",
+              "arv": 4
+            },
+            {
+              "nimi": "Kohtla-Järve",
               "arv": 3
+            },
+            {
+              "nimi": "Viimsi",
+              "arv": 3
+            },
+            {
+              "nimi": "Rakvere",
+              "arv": 2
+            },
+            {
+              "nimi": "Paide",
+              "arv": 2
+            },
+            {
+              "nimi": "Pärnu",
+              "arv": 2
+            },
+            {
+              "nimi": "Keila",
+              "arv": 1
+            },
+            {
+              "nimi": "Tapa",
+              "arv": 1
+            }
+          ],
+          "maakonnad": [
+            {
+              "nimi": "Harjumaa",
+              "arv": 109
+            },
+            {
+              "nimi": "Tartumaa",
+              "arv": 17
+            },
+            {
+              "nimi": "Ida-Virumaa",
+              "arv": 15
+            },
+            {
+              "nimi": "Lääne-Virumaa",
+              "arv": 6
+            },
+            {
+              "nimi": "Saaremaa",
+              "arv": 5
+            },
+            {
+              "nimi": "Järvamaa",
+              "arv": 4
+            },
+            {
+              "nimi": "Viljandimaa",
+              "arv": 3
+            },
+            {
+              "nimi": "Raplamaa",
+              "arv": 2
+            },
+            {
+              "nimi": "Pärnumaa",
+              "arv": 2
+            },
+            {
+              "nimi": "Jõgevamaa",
+              "arv": 1
+            },
+            {
+              "nimi": "Põlvamaa",
+              "arv": 1
+            },
+            {
+              "nimi": "Läänemaa",
+              "arv": 1
+            },
+            {
+              "nimi": "Valgamaa",
+              "arv": 1
+            }
+          ],
+          "tooandjad": [
+            {
+              "nimi": "BLRT Grupp AS",
+              "arv": 4
+            },
+            {
+              "nimi": "SOL Baltics OÜ",
+              "arv": 4
+            },
+            {
+              "nimi": "LEONHARD WEISS OÜ",
+              "arv": 4
+            },
+            {
+              "nimi": "Rail Baltic Estonia OÜ",
+              "arv": 4
+            },
+            {
+              "nimi": "Projektibüroo OÜ",
+              "arv": 3
+            },
+            {
+              "nimi": "TalTech (Tallinna Tehnikaülikool)",
+              "arv": 3
+            },
+            {
+              "nimi": "Kaitseressursside Amet",
+              "arv": 2
+            },
+            {
+              "nimi": "Forus",
+              "arv": 2
+            },
+            {
+              "nimi": "Viimsi Vallavalitsus",
+              "arv": 2
+            },
+            {
+              "nimi": "Kesko Senukai Estonia",
+              "arv": 2
+            },
+            {
+              "nimi": "TalentFinder OÜ",
+              "arv": 2
+            },
+            {
+              "nimi": "Rudus AS",
+              "arv": 1
             }
           ]
         },
         {
           "nimi": "Infotehnoloogia",
-          "arv": 188,
+          "arv": 184,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 140
+              "arv": 138
             },
             {
               "nimi": "Tartu",
@@ -1456,7 +1456,7 @@
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 151
+              "arv": 146
             },
             {
               "nimi": "Tartumaa",
@@ -1465,6 +1465,10 @@
             {
               "nimi": "Saaremaa",
               "arv": 4
+            },
+            {
+              "nimi": "Hiiumaa",
+              "arv": 1
             },
             {
               "nimi": "Ida-Virumaa",
@@ -1482,11 +1486,15 @@
           "tooandjad": [
             {
               "nimi": "Bolt",
-              "arv": 36
+              "arv": 37
             },
             {
               "nimi": "Kaitseressursside Amet",
-              "arv": 11
+              "arv": 14
+            },
+            {
+              "nimi": "Siseministeeriumi infotehnoloogia- ja arenduskeskus",
+              "arv": 7
             },
             {
               "nimi": "Sisu Tech OÜ",
@@ -1494,14 +1502,6 @@
             },
             {
               "nimi": "Playtech Estonia OÜ",
-              "arv": 6
-            },
-            {
-              "nimi": "Siseministeeriumi infotehnoloogia- ja arenduskeskus",
-              "arv": 6
-            },
-            {
-              "nimi": "SEB",
               "arv": 5
             },
             {
@@ -1509,7 +1509,7 @@
               "arv": 4
             },
             {
-              "nimi": "Elisa Eesti AS",
+              "nimi": "Riverty",
               "arv": 4
             },
             {
@@ -1527,16 +1527,20 @@
             {
               "nimi": "Cybernetica AS",
               "arv": 3
+            },
+            {
+              "nimi": "Fontes PMP",
+              "arv": 3
             }
           ]
         },
         {
           "nimi": "Müük",
-          "arv": 183,
+          "arv": 180,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 114
+              "arv": 110
             },
             {
               "nimi": "Tartu",
@@ -1544,7 +1548,7 @@
             },
             {
               "nimi": "Pärnu",
-              "arv": 4
+              "arv": 5
             },
             {
               "nimi": "Viimsi",
@@ -1578,7 +1582,7 @@
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 144
+              "arv": 141
             },
             {
               "nimi": "Tartumaa",
@@ -1586,7 +1590,7 @@
             },
             {
               "nimi": "Pärnumaa",
-              "arv": 4
+              "arv": 5
             },
             {
               "nimi": "Järvamaa",
@@ -1624,11 +1628,11 @@
           "tooandjad": [
             {
               "nimi": "Rimi Eesti Food AS",
-              "arv": 51
+              "arv": 52
             },
             {
               "nimi": "Selver AS",
-              "arv": 42
+              "arv": 40
             },
             {
               "nimi": "MAXIMA Eesti OÜ",
@@ -1636,10 +1640,6 @@
             },
             {
               "nimi": "Bolt",
-              "arv": 4
-            },
-            {
-              "nimi": "Kesko Senukai Estonia",
               "arv": 4
             },
             {
@@ -1652,6 +1652,10 @@
             },
             {
               "nimi": "CV-Online värbamisteenused",
+              "arv": 3
+            },
+            {
+              "nimi": "Kesko Senukai Estonia",
               "arv": 3
             },
             {
@@ -1673,138 +1677,16 @@
           ]
         },
         {
-          "nimi": "Korrakaitse / päästeteenistus / julgeolek",
-          "arv": 161,
-          "linnad": [
-            {
-              "nimi": "Tallinn",
-              "arv": 72
-            },
-            {
-              "nimi": "Jõhvi",
-              "arv": 8
-            },
-            {
-              "nimi": "Tapa",
-              "arv": 7
-            },
-            {
-              "nimi": "Pärnu",
-              "arv": 4
-            },
-            {
-              "nimi": "Tartu",
-              "arv": 4
-            },
-            {
-              "nimi": "Keila",
-              "arv": 2
-            },
-            {
-              "nimi": "Narva",
-              "arv": 1
-            },
-            {
-              "nimi": "Viljandi",
-              "arv": 1
-            }
-          ],
-          "maakonnad": [
-            {
-              "nimi": "Harjumaa",
-              "arv": 106
-            },
-            {
-              "nimi": "Ida-Virumaa",
-              "arv": 11
-            },
-            {
-              "nimi": "Pärnumaa",
-              "arv": 8
-            },
-            {
-              "nimi": "Lääne-Virumaa",
-              "arv": 8
-            },
-            {
-              "nimi": "Tartumaa",
-              "arv": 5
-            },
-            {
-              "nimi": "Valgamaa",
-              "arv": 2
-            },
-            {
-              "nimi": "Järvamaa",
-              "arv": 2
-            },
-            {
-              "nimi": "Viljandimaa",
-              "arv": 2
-            },
-            {
-              "nimi": "Saaremaa",
-              "arv": 1
-            },
-            {
-              "nimi": "Võrumaa",
-              "arv": 1
-            },
-            {
-              "nimi": "Raplamaa",
-              "arv": 1
-            }
-          ],
-          "tooandjad": [
-            {
-              "nimi": "Kaitseressursside Amet",
-              "arv": 59
-            },
-            {
-              "nimi": "Siseturvalisuse karjäärikeskus",
-              "arv": 20
-            },
-            {
-              "nimi": "Forus",
-              "arv": 19
-            },
-            {
-              "nimi": "G4S Eesti AS",
-              "arv": 7
-            },
-            {
-              "nimi": "Välisluureamet",
-              "arv": 3
-            },
-            {
-              "nimi": "Vanglad",
-              "arv": 2
-            },
-            {
-              "nimi": "Tallinna Munitsipaalpolitsei Amet",
-              "arv": 2
-            },
-            {
-              "nimi": "Eesti Pank",
-              "arv": 1
-            },
-            {
-              "nimi": "Maksu- ja Tolliamet",
-              "arv": 1
-            }
-          ]
-        },
-        {
           "nimi": "Tehnika",
-          "arv": 161,
+          "arv": 154,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 67
+              "arv": 62
             },
             {
               "nimi": "Tartu",
-              "arv": 7
+              "arv": 5
             },
             {
               "nimi": "Narva",
@@ -1842,15 +1724,15 @@
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 108
-            },
-            {
-              "nimi": "Tartumaa",
-              "arv": 12
+              "arv": 103
             },
             {
               "nimi": "Ida-Virumaa",
-              "arv": 9
+              "arv": 8
+            },
+            {
+              "nimi": "Tartumaa",
+              "arv": 8
             },
             {
               "nimi": "Võrumaa",
@@ -1899,16 +1781,12 @@
           ],
           "tooandjad": [
             {
+              "nimi": "Kaitseressursside Amet",
+              "arv": 9
+            },
+            {
               "nimi": "Iron Baltic OÜ",
               "arv": 8
-            },
-            {
-              "nimi": "Kaitseressursside Amet",
-              "arv": 8
-            },
-            {
-              "nimi": "BLRT Grupp AS",
-              "arv": 5
             },
             {
               "nimi": "Barona Eesti OÜ",
@@ -1916,6 +1794,10 @@
             },
             {
               "nimi": "Elektrilevi OÜ",
+              "arv": 4
+            },
+            {
+              "nimi": "BLRT Grupp AS",
               "arv": 4
             },
             {
@@ -1931,16 +1813,16 @@
               "arv": 4
             },
             {
-              "nimi": "Forus",
-              "arv": 3
-            },
-            {
               "nimi": "Utilitas",
               "arv": 3
             },
             {
-              "nimi": "Inchcape Motors Estonia OÜ",
+              "nimi": "Forus",
               "arv": 3
+            },
+            {
+              "nimi": "Threod Systems AS",
+              "arv": 2
             },
             {
               "nimi": "Magnetic MRO AS",
@@ -1950,23 +1832,23 @@
         },
         {
           "nimi": "Kaubandus",
-          "arv": 155,
+          "arv": 153,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 90
+              "arv": 86
             },
             {
               "nimi": "Tartu",
               "arv": 16
             },
             {
-              "nimi": "Viimsi",
+              "nimi": "Pärnu",
               "arv": 3
             },
             {
-              "nimi": "Pärnu",
-              "arv": 2
+              "nimi": "Viimsi",
+              "arv": 3
             },
             {
               "nimi": "Keila",
@@ -1996,19 +1878,19 @@
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 120
+              "arv": 117
             },
             {
               "nimi": "Tartumaa",
               "arv": 18
             },
             {
-              "nimi": "Järvamaa",
+              "nimi": "Pärnumaa",
               "arv": 4
             },
             {
-              "nimi": "Pärnumaa",
-              "arv": 3
+              "nimi": "Järvamaa",
+              "arv": 4
             },
             {
               "nimi": "Saaremaa",
@@ -2034,11 +1916,11 @@
           "tooandjad": [
             {
               "nimi": "Selver AS",
-              "arv": 54
+              "arv": 53
             },
             {
               "nimi": "Rimi Eesti Food AS",
-              "arv": 51
+              "arv": 52
             },
             {
               "nimi": "MAXIMA Eesti OÜ",
@@ -2047,10 +1929,6 @@
             {
               "nimi": "Forus",
               "arv": 3
-            },
-            {
-              "nimi": "G4S Eesti AS",
-              "arv": 2
             },
             {
               "nimi": "Sanitex OÜ",
@@ -2063,6 +1941,10 @@
             {
               "nimi": "Stockmann AS",
               "arv": 2
+            },
+            {
+              "nimi": "Matkasport OÜ",
+              "arv": 1
             },
             {
               "nimi": "GKR Trade OÜ",
@@ -2081,74 +1963,180 @@
               "arv": 1
             }
           ]
+        },
+        {
+          "nimi": "Korrakaitse / päästeteenistus / julgeolek",
+          "arv": 150,
+          "linnad": [
+            {
+              "nimi": "Tallinn",
+              "arv": 70
+            },
+            {
+              "nimi": "Jõhvi",
+              "arv": 8
+            },
+            {
+              "nimi": "Tapa",
+              "arv": 6
+            },
+            {
+              "nimi": "Tartu",
+              "arv": 5
+            },
+            {
+              "nimi": "Pärnu",
+              "arv": 4
+            },
+            {
+              "nimi": "Narva",
+              "arv": 1
+            }
+          ],
+          "maakonnad": [
+            {
+              "nimi": "Harjumaa",
+              "arv": 102
+            },
+            {
+              "nimi": "Ida-Virumaa",
+              "arv": 10
+            },
+            {
+              "nimi": "Pärnumaa",
+              "arv": 7
+            },
+            {
+              "nimi": "Lääne-Virumaa",
+              "arv": 7
+            },
+            {
+              "nimi": "Tartumaa",
+              "arv": 6
+            },
+            {
+              "nimi": "Valgamaa",
+              "arv": 2
+            },
+            {
+              "nimi": "Saaremaa",
+              "arv": 1
+            },
+            {
+              "nimi": "Võrumaa",
+              "arv": 1
+            },
+            {
+              "nimi": "Raplamaa",
+              "arv": 1
+            }
+          ],
+          "tooandjad": [
+            {
+              "nimi": "Kaitseressursside Amet",
+              "arv": 59
+            },
+            {
+              "nimi": "Siseturvalisuse karjäärikeskus",
+              "arv": 18
+            },
+            {
+              "nimi": "Forus",
+              "arv": 16
+            },
+            {
+              "nimi": "G4S Eesti AS",
+              "arv": 6
+            },
+            {
+              "nimi": "Välisluureamet",
+              "arv": 3
+            },
+            {
+              "nimi": "Vanglad",
+              "arv": 2
+            },
+            {
+              "nimi": "Tallinna Munitsipaalpolitsei Amet",
+              "arv": 2
+            },
+            {
+              "nimi": "Eesti Pank",
+              "arv": 1
+            },
+            {
+              "nimi": "Maksu- ja Tolliamet",
+              "arv": 1
+            }
+          ]
         }
       ],
-      "valdkonniti_kuupaev": "2026-12-31",
+      "valdkonniti_kuupaev": "2027-01-01",
       "valdkonniti_markus": "Arvutatud CV.ee avaliku otsingu kõigist kuulutustest; mitme valdkonnaga kuulutus on iga valdkonna all. Tööandjates pole silti „Töötukassa vahendatud pakkumised“. Linnad on need, mida CV.ee nimetab linnadena; teiste asulate ja ainult maakonnaga kuulutused on ainult maakondades."
     },
     {
       "portaal": "CV Keskus",
-      "kontrollitud": "2026-12-31",
+      "kontrollitud": "2027-01-01",
       "url": "https://www.cvkeskus.ee/toopakkumised",
-      "kuulutusi_kokku": 3918,
-      "allikas_tekst": "Asukohalehel Eesti 2952 + töö välismaal 966 = 3918",
+      "kuulutusi_kokku": 3640,
+      "allikas_tekst": "Asukohalehel Eesti 2670 + töö välismaal 970 = 3640",
       "lugemisluba": "robots.txt keelab ainult firmade kuulutuste lehe /firm_joboffers.php; koondlehed lubatud",
       "ametivaldkond": [
         {
           "nimi": "Infotehnoloogia",
-          "arv": 817
+          "arv": 788
         },
         {
           "nimi": "Juhtimine",
-          "arv": 799
+          "arv": 785
         },
         {
           "nimi": "Klienditeenindus",
-          "arv": 677
+          "arv": 600
         },
         {
           "nimi": "Müük",
-          "arv": 500
+          "arv": 484
         },
         {
           "nimi": "Tööstus / Tootmine",
-          "arv": 411
+          "arv": 380
         },
         {
           "nimi": "Transport / Logistika",
-          "arv": 316
+          "arv": 280
         },
         {
           "nimi": "Tervishoid / Sotsiaaltöö",
-          "arv": 289
+          "arv": 252
         },
         {
           "nimi": "Ehitus / Kinnisvara",
-          "arv": 240
+          "arv": 219
         },
         {
           "nimi": "Haridus / Teadus",
-          "arv": 232
+          "arv": 202
         },
         {
           "nimi": "Mehaanika / Tehnika",
-          "arv": 198
-        },
-        {
-          "nimi": "Toitlustus",
-          "arv": 182
+          "arv": 187
         },
         {
           "nimi": "Turundus / Reklaam / PR",
-          "arv": 179
+          "arv": 183
         },
         {
           "nimi": "Finants",
           "arv": 178
         },
         {
+          "nimi": "Toitlustus",
+          "arv": 164
+        },
+        {
           "nimi": "Riigi- ja avalik haldus",
-          "arv": 154
+          "arv": 145
         },
         {
           "nimi": "Korrakaitse / Turva / Julgeolek",
@@ -2167,16 +2155,16 @@
           "arv": 73
         },
         {
-          "nimi": "Energeetika / Loodusvarad",
-          "arv": 62
-        },
-        {
           "nimi": "Põllumajandus / Metsandus",
           "arv": 62
         },
         {
           "nimi": "Õigusala",
-          "arv": 58
+          "arv": 55
+        },
+        {
+          "nimi": "Energeetika / Loodusvarad",
+          "arv": 54
         },
         {
           "nimi": "Meedia / Loomemajandus / Tõlkimine",
@@ -2188,11 +2176,11 @@
         },
         {
           "nimi": "Pangandus",
-          "arv": 37
+          "arv": 36
         },
         {
           "nimi": "Kultuur / Meelelahutus",
-          "arv": 15
+          "arv": 13
         },
         {
           "nimi": "Merendus",
@@ -2203,59 +2191,59 @@
       "asukoht_maakond": [
         {
           "nimi": "Harjumaa",
-          "arv": 1385
+          "arv": 1212
         },
         {
           "nimi": "Kodukontor",
-          "arv": 835
+          "arv": 851
         },
         {
           "nimi": "Tartumaa",
-          "arv": 295
+          "arv": 271
         },
         {
           "nimi": "Ida-Virumaa",
-          "arv": 143
+          "arv": 112
         },
         {
           "nimi": "Lääne-Virumaa",
-          "arv": 98
+          "arv": 91
         },
         {
           "nimi": "Pärnumaa",
-          "arv": 96
+          "arv": 88
         },
         {
           "nimi": "Järvamaa",
-          "arv": 53
-        },
-        {
-          "nimi": "Viljandimaa",
-          "arv": 52
-        },
-        {
-          "nimi": "Valgamaa",
           "arv": 44
         },
         {
+          "nimi": "Valgamaa",
+          "arv": 42
+        },
+        {
+          "nimi": "Viljandimaa",
+          "arv": 41
+        },
+        {
           "nimi": "Jõgevamaa",
-          "arv": 39
+          "arv": 35
         },
         {
           "nimi": "Saaremaa",
-          "arv": 37
+          "arv": 34
         },
         {
           "nimi": "Raplamaa",
-          "arv": 33
+          "arv": 32
         },
         {
           "nimi": "Võrumaa",
-          "arv": 33
+          "arv": 31
         },
         {
           "nimi": "Põlvamaa",
-          "arv": 25
+          "arv": 20
         },
         {
           "nimi": "Läänemaa",
@@ -2263,49 +2251,41 @@
         },
         {
           "nimi": "Hiiumaa",
-          "arv": 5
+          "arv": 3
         }
       ],
       "asukoht_linn": [
         {
           "nimi": "Tallinn",
-          "arv": 1064
+          "arv": 924
         },
         {
           "nimi": "Tartu",
-          "arv": 231
+          "arv": 213
         },
         {
           "nimi": "Pärnu",
-          "arv": 72
+          "arv": 65
         },
         {
           "nimi": "Rakvere",
-          "arv": 40
+          "arv": 37
         },
         {
           "nimi": "Narva",
-          "arv": 31
+          "arv": 26
         },
         {
           "nimi": "Keila",
-          "arv": 23
-        },
-        {
-          "nimi": "Rae",
           "arv": 22
         },
         {
           "nimi": "Viimsi",
-          "arv": 21
+          "arv": 19
         },
         {
           "nimi": "Maardu",
-          "arv": 20
-        },
-        {
-          "nimi": "Laagri",
-          "arv": 19
+          "arv": 18
         },
         {
           "nimi": "Kohtla Järve / Jõhvi",
@@ -2316,6 +2296,14 @@
           "arv": 17
         },
         {
+          "nimi": "Rae",
+          "arv": 16
+        },
+        {
+          "nimi": "Laagri",
+          "arv": 15
+        },
+        {
           "nimi": "Haapsalu",
           "arv": 12
         },
@@ -2324,20 +2312,20 @@
           "arv": 11
         },
         {
+          "nimi": "Tabasalu",
+          "arv": 9
+        },
+        {
           "nimi": "Jõgeva",
-          "arv": 11
+          "arv": 9
         },
         {
           "nimi": "Paldiski",
           "arv": 8
         },
         {
-          "nimi": "Tabasalu",
-          "arv": 8
-        },
-        {
           "nimi": "Saku",
-          "arv": 6
+          "arv": 7
         },
         {
           "nimi": "Kehra",
@@ -2367,67 +2355,67 @@
       "asukoht_url": "https://www.cvkeskus.ee/toopakkumised-asukohtades",
       "top_tooandjad": "puudub",
       "top_tooandjad_pohjus": "Leht /toopakkumised-firma-jargi ei näidanud automaatsel lugemisel arve (ainult küpsiseteade); kontrollitud 16.11.",
-      "markus": "Kategooriad 'Sobib ka ukrainlastele', 'Hooaja-/ajutine töö', 'Praktika' ja 'Vabatahtlik töö' on lisasildid, mitte ametivaldkonnad. 14.11 näitas kategooriate leht kõiki 26 ametivaldkonda. Firmade leht näitas ainult küpsiseteadet. || 31.12: kokku 3918 on asukohalehe Eesti ja välismaa rea summa (2952 + 966); päist lehel ei loetud. Kategooriate lehel puudus 6 ametivaldkonda (jäid eelmise väärtusega: Assisteerimine / Administreerimine, Elektroonika / Telekommunikatsioon, Korrakaitse / Turva / Julgeolek, Meedia / Loomemajandus / Tõlkimine, Põllumajandus / Metsandus, Turism / Hotellindus / Iluteenused). Firmade leht ei näidanud kuulutuste arve selgelt, top_tooandjad jäi varasemaks."
+      "markus": "Kategooriad 'Sobib ka ukrainlastele', 'Hooaja-/ajutine töö', 'Praktika' ja 'Vabatahtlik töö' on lisasildid, mitte ametivaldkonnad. 14.11 näitas kategooriate leht kõiki 26 ametivaldkonda. Firmade leht näitas ainult küpsiseteadet. || 1.01: kokku 3640 on asukohalehe Eesti ja välismaa rea summa (2670 + 970); päist lehel ei loetud. Kategooriate lehel puudus 6 ametivaldkonda (jäid eelmise väärtusega: Assisteerimine / Administreerimine, Elektroonika / Telekommunikatsioon, Korrakaitse / Turva / Julgeolek, Meedia / Loomemajandus / Tõlkimine, Põllumajandus / Metsandus, Turism / Hotellindus / Iluteenused). Firmade leht ei näidanud kuulutuste arve selgelt, top_tooandjad jäi varasemaks."
     },
     {
       "portaal": "Töötukassa",
-      "kontrollitud": "2026-12-31",
+      "kontrollitud": "2027-01-01",
       "url": "https://www.tootukassa.ee/et/toopakkumised",
-      "kuulutusi_kokku": 1194,
-      "allikas_tekst": "Lehel 20 kuulutust ja nupp 'Laadi veel 1174'; kokku 1194",
+      "kuulutusi_kokku": 1023,
+      "allikas_tekst": "Lehel 20 kuulutust ja nupp 'Laadi veel 1003'; kokku 1023",
       "lugemisluba": "robots.txt keelab päringuparameetritega lehed (/et/toopakkumised?), seega filtreid ei loeta",
       "ametivaldkond": [
         {
           "nimi": "Teenindus",
-          "arv": 345
+          "arv": 266
         },
         {
           "nimi": "Tootmine / töötlemine",
-          "arv": 286
-        },
-        {
-          "nimi": "Tervishoid ja sotsiaaltöö",
-          "arv": 200
+          "arv": 240
         },
         {
           "nimi": "Logistika / transport",
-          "arv": 191
+          "arv": 167
+        },
+        {
+          "nimi": "Tervishoid ja sotsiaaltöö",
+          "arv": 163
         },
         {
           "nimi": "Ehitus / kinnisvara",
-          "arv": 152
+          "arv": 134
         },
         {
           "nimi": "Haridus / teadus",
-          "arv": 130
+          "arv": 106
         },
         {
           "nimi": "Turism / hotellindus / toitlustus",
-          "arv": 102
+          "arv": 91
         },
         {
           "nimi": "Tehnika",
-          "arv": 51
-        },
-        {
-          "nimi": "Põllumajandus / keskkonnakaitse",
-          "arv": 49
+          "arv": 50
         },
         {
           "nimi": "Korrakaitse / päästeteenistus / julgeolek",
-          "arv": 47
+          "arv": 42
+        },
+        {
+          "nimi": "Põllumajandus / keskkonnakaitse",
+          "arv": 41
         },
         {
           "nimi": "Turundus / reklaam",
-          "arv": 38
-        },
-        {
-          "nimi": "Energeetika / elekter",
-          "arv": 29
+          "arv": 35
         },
         {
           "nimi": "Juhtimine",
-          "arv": 21
+          "arv": 22
+        },
+        {
+          "nimi": "Energeetika / elekter",
+          "arv": 22
         },
         {
           "nimi": "Finants / raamatupidamine",
@@ -2435,15 +2423,15 @@
         },
         {
           "nimi": "Administratiivtöö",
-          "arv": 18
+          "arv": 16
         },
         {
           "nimi": "Infotehnoloogia",
-          "arv": 15
+          "arv": 16
         },
         {
           "nimi": "Avalik sektor",
-          "arv": 11
+          "arv": 14
         },
         {
           "nimi": "Õigusabi / juura",
@@ -2461,131 +2449,131 @@
       "asukoht_maakond": [
         {
           "nimi": "Harjumaa",
-          "arv": 785
+          "arv": 647
         },
         {
           "nimi": "Tartumaa",
-          "arv": 193
+          "arv": 160
         },
         {
           "nimi": "Ida-Virumaa",
-          "arv": 149
+          "arv": 122
         },
         {
           "nimi": "Lääne-Virumaa",
-          "arv": 93
+          "arv": 85
         },
         {
           "nimi": "Pärnumaa",
-          "arv": 79
+          "arv": 66
         },
         {
           "nimi": "Järvamaa",
-          "arv": 60
+          "arv": 47
         },
         {
           "nimi": "Valgamaa",
-          "arv": 54
-        },
-        {
-          "nimi": "Viljandimaa",
-          "arv": 49
+          "arv": 46
         },
         {
           "nimi": "Saaremaa",
-          "arv": 45
+          "arv": 42
         },
         {
-          "nimi": "Raplamaa",
-          "arv": 40
-        },
-        {
-          "nimi": "Jõgevamaa",
-          "arv": 34
-        },
-        {
-          "nimi": "Läänemaa",
-          "arv": 30
-        },
-        {
-          "nimi": "Põlvamaa",
-          "arv": 27
-        },
-        {
-          "nimi": "Võrumaa",
-          "arv": 26
-        },
-        {
-          "nimi": "Hiiumaa",
-          "arv": 6
-        }
-      ],
-      "top_tooandjad": "puudub",
-      "markus": "Jaotused on 1716 Töötukassa vahendatud kuulutusest, mida CV.ee 2026-12-31 näitas, mitte Töötukassa portaali enda andmetest. Kogu arv on Töötukassa lehelt ja mõõdab teist asja, seega jaotuse summa ei pea sellega klappima. Valdkonnad on CV.ee omad. Linnad on need, mida CV.ee nimetab linnadena; teiste asulate ja ainult maakonnaga kuulutused on ainult maakondades. || Kogusumma on arvutatud (20 + 1174). Kui leht muudab nupu teksti tähendust, kontrolli.",
-      "asukoht_linn": [
-        {
-          "nimi": "Tallinn",
-          "arv": 525
-        },
-        {
-          "nimi": "Tartu",
-          "arv": 115
-        },
-        {
-          "nimi": "Pärnu",
-          "arv": 56
-        },
-        {
-          "nimi": "Kohtla-Järve",
+          "nimi": "Viljandimaa",
           "arv": 39
         },
         {
+          "nimi": "Raplamaa",
+          "arv": 37
+        },
+        {
+          "nimi": "Jõgevamaa",
+          "arv": 31
+        },
+        {
+          "nimi": "Läänemaa",
+          "arv": 24
+        },
+        {
+          "nimi": "Põlvamaa",
+          "arv": 22
+        },
+        {
+          "nimi": "Võrumaa",
+          "arv": 19
+        },
+        {
+          "nimi": "Hiiumaa",
+          "arv": 4
+        }
+      ],
+      "top_tooandjad": "puudub",
+      "markus": "Jaotused on 1456 Töötukassa vahendatud kuulutusest, mida CV.ee 2027-01-01 näitas, mitte Töötukassa portaali enda andmetest. Kogu arv on Töötukassa lehelt ja mõõdab teist asja, seega jaotuse summa ei pea sellega klappima. Valdkonnad on CV.ee omad. Linnad on need, mida CV.ee nimetab linnadena; teiste asulate ja ainult maakonnaga kuulutused on ainult maakondades. || Kogusumma on arvutatud (20 + 1003). Kui leht muudab nupu teksti tähendust, kontrolli.",
+      "asukoht_linn": [
+        {
+          "nimi": "Tallinn",
+          "arv": 431
+        },
+        {
+          "nimi": "Tartu",
+          "arv": 98
+        },
+        {
+          "nimi": "Pärnu",
+          "arv": 46
+        },
+        {
+          "nimi": "Kohtla-Järve",
+          "arv": 38
+        },
+        {
           "nimi": "Narva",
-          "arv": 30
-        },
-        {
-          "nimi": "Paide",
-          "arv": 30
-        },
-        {
-          "nimi": "Valga",
           "arv": 24
         },
         {
           "nimi": "Rakvere",
-          "arv": 24
+          "arv": 22
         },
         {
-          "nimi": "Jõhvi",
-          "arv": 23
-        },
-        {
-          "nimi": "Viljandi",
-          "arv": 23
+          "nimi": "Valga",
+          "arv": 22
         },
         {
           "nimi": "Kuressaare",
-          "arv": 22
+          "arv": 21
         },
         {
-          "nimi": "Haapsalu",
-          "arv": 22
+          "nimi": "Paide",
+          "arv": 20
         },
         {
-          "nimi": "Keila",
+          "nimi": "Jõhvi",
           "arv": 19
         },
         {
+          "nimi": "Viljandi",
+          "arv": 19
+        },
+        {
+          "nimi": "Haapsalu",
+          "arv": 19
+        },
+        {
+          "nimi": "Keila",
+          "arv": 16
+        },
+        {
           "nimi": "Tapa",
-          "arv": 14
+          "arv": 15
         },
         {
           "nimi": "Võru",
-          "arv": 11
+          "arv": 8
         },
         {
           "nimi": "Viimsi",
-          "arv": 6
+          "arv": 5
         },
         {
           "nimi": "Rapla",
@@ -2595,119 +2583,115 @@
       "valdkonniti": [
         {
           "nimi": "Teenindus",
-          "arv": 345,
+          "arv": 266,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 138
+              "arv": 96
             },
             {
               "nimi": "Tartu",
-              "arv": 30
+              "arv": 24
             },
             {
               "nimi": "Pärnu",
-              "arv": 10
+              "arv": 9
             },
             {
               "nimi": "Rakvere",
-              "arv": 7
+              "arv": 6
             },
             {
               "nimi": "Haapsalu",
-              "arv": 7
-            },
-            {
-              "nimi": "Võru",
               "arv": 6
             },
             {
               "nimi": "Viljandi",
-              "arv": 5
+              "arv": 4
             },
             {
               "nimi": "Keila",
               "arv": 4
             },
             {
-              "nimi": "Kuressaare",
+              "nimi": "Paide",
               "arv": 4
             },
             {
-              "nimi": "Paide",
-              "arv": 4
+              "nimi": "Kohtla-Järve",
+              "arv": 3
+            },
+            {
+              "nimi": "Kuressaare",
+              "arv": 3
             }
           ],
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 202
+              "arv": 143
             },
             {
               "nimi": "Tartumaa",
-              "arv": 43
+              "arv": 36
             },
             {
               "nimi": "Lääne-Virumaa",
-              "arv": 18
+              "arv": 16
             },
             {
               "nimi": "Pärnumaa",
-              "arv": 14
+              "arv": 13
             },
             {
               "nimi": "Viljandimaa",
-              "arv": 9
+              "arv": 8
+            },
+            {
+              "nimi": "Järvamaa",
+              "arv": 7
             },
             {
               "nimi": "Ida-Virumaa",
-              "arv": 8
-            },
-            {
-              "nimi": "Võrumaa",
-              "arv": 8
-            },
-            {
-              "nimi": "Valgamaa",
               "arv": 7
             },
             {
               "nimi": "Läänemaa",
-              "arv": 7
-            },
-            {
-              "nimi": "Saaremaa",
               "arv": 6
             },
             {
-              "nimi": "Järvamaa",
-              "arv": 6
+              "nimi": "Valgamaa",
+              "arv": 4
             },
             {
               "nimi": "Põlvamaa",
-              "arv": 5
+              "arv": 4
             },
             {
               "nimi": "Jõgevamaa",
               "arv": 4
             },
             {
-              "nimi": "Raplamaa",
-              "arv": 3
+              "nimi": "Saaremaa",
+              "arv": 4
             },
             {
-              "nimi": "Hiiumaa",
-              "arv": 1
+              "nimi": "Võrumaa",
+              "arv": 4
+            },
+            {
+              "nimi": "Raplamaa",
+              "arv": 3
             }
           ]
         },
         {
           "nimi": "Tootmine / töötlemine",
-          "arv": 286,
+          "arv": 240,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 61
+              "arv": 47
             },
             {
               "nimi": "Kohtla-Järve",
@@ -2715,7 +2699,7 @@
             },
             {
               "nimi": "Tartu",
-              "arv": 14
+              "arv": 13
             },
             {
               "nimi": "Pärnu",
@@ -2723,173 +2707,77 @@
             },
             {
               "nimi": "Narva",
-              "arv": 9
+              "arv": 8
             },
             {
               "nimi": "Keila",
-              "arv": 6
-            },
-            {
-              "nimi": "Rakvere",
               "arv": 5
-            },
-            {
-              "nimi": "Paide",
-              "arv": 5
-            },
-            {
-              "nimi": "Viljandi",
-              "arv": 5
-            },
-            {
-              "nimi": "Valga",
-              "arv": 5
-            }
-          ],
-          "maakonnad": [
-            {
-              "nimi": "Harjumaa",
-              "arv": 102
-            },
-            {
-              "nimi": "Ida-Virumaa",
-              "arv": 52
-            },
-            {
-              "nimi": "Tartumaa",
-              "arv": 26
-            },
-            {
-              "nimi": "Lääne-Virumaa",
-              "arv": 15
-            },
-            {
-              "nimi": "Pärnumaa",
-              "arv": 14
-            },
-            {
-              "nimi": "Järvamaa",
-              "arv": 11
-            },
-            {
-              "nimi": "Raplamaa",
-              "arv": 10
-            },
-            {
-              "nimi": "Viljandimaa",
-              "arv": 9
-            },
-            {
-              "nimi": "Valgamaa",
-              "arv": 8
-            },
-            {
-              "nimi": "Jõgevamaa",
-              "arv": 8
-            },
-            {
-              "nimi": "Saaremaa",
-              "arv": 7
-            },
-            {
-              "nimi": "Läänemaa",
-              "arv": 7
-            },
-            {
-              "nimi": "Põlvamaa",
-              "arv": 6
-            },
-            {
-              "nimi": "Võrumaa",
-              "arv": 2
-            }
-          ]
-        },
-        {
-          "nimi": "Tervishoid ja sotsiaaltöö",
-          "arv": 200,
-          "linnad": [
-            {
-              "nimi": "Tallinn",
-              "arv": 45
-            },
-            {
-              "nimi": "Pärnu",
-              "arv": 14
-            },
-            {
-              "nimi": "Kuressaare",
-              "arv": 8
-            },
-            {
-              "nimi": "Tartu",
-              "arv": 8
-            },
-            {
-              "nimi": "Paide",
-              "arv": 7
-            },
-            {
-              "nimi": "Valga",
-              "arv": 7
-            },
-            {
-              "nimi": "Kohtla-Järve",
-              "arv": 4
-            },
-            {
-              "nimi": "Tapa",
-              "arv": 3
             },
             {
               "nimi": "Haapsalu",
-              "arv": 3
+              "arv": 5
             },
             {
               "nimi": "Rakvere",
-              "arv": 3
+              "arv": 4
+            },
+            {
+              "nimi": "Valga",
+              "arv": 4
+            },
+            {
+              "nimi": "Jõhvi",
+              "arv": 4
             }
           ],
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 64
-            },
-            {
-              "nimi": "Tartumaa",
-              "arv": 19
-            },
-            {
-              "nimi": "Pärnumaa",
-              "arv": 18
-            },
-            {
-              "nimi": "Järvamaa",
-              "arv": 16
-            },
-            {
-              "nimi": "Lääne-Virumaa",
-              "arv": 13
-            },
-            {
-              "nimi": "Jõgevamaa",
-              "arv": 12
-            },
-            {
-              "nimi": "Saaremaa",
-              "arv": 11
-            },
-            {
-              "nimi": "Valgamaa",
-              "arv": 11
-            },
-            {
-              "nimi": "Raplamaa",
-              "arv": 8
+              "arv": 80
             },
             {
               "nimi": "Ida-Virumaa",
+              "arv": 40
+            },
+            {
+              "nimi": "Tartumaa",
+              "arv": 24
+            },
+            {
+              "nimi": "Pärnumaa",
+              "arv": 14
+            },
+            {
+              "nimi": "Lääne-Virumaa",
+              "arv": 12
+            },
+            {
+              "nimi": "Valgamaa",
+              "arv": 8
+            },
+            {
+              "nimi": "Järvamaa",
+              "arv": 8
+            },
+            {
+              "nimi": "Jõgevamaa",
+              "arv": 8
+            },
+            {
+              "nimi": "Viljandimaa",
               "arv": 7
+            },
+            {
+              "nimi": "Saaremaa",
+              "arv": 7
+            },
+            {
+              "nimi": "Läänemaa",
+              "arv": 7
+            },
+            {
+              "nimi": "Raplamaa",
+              "arv": 6
             },
             {
               "nimi": "Põlvamaa",
@@ -2897,41 +2785,33 @@
             },
             {
               "nimi": "Võrumaa",
-              "arv": 5
-            },
-            {
-              "nimi": "Läänemaa",
-              "arv": 4
-            },
-            {
-              "nimi": "Hiiumaa",
-              "arv": 3
-            },
-            {
-              "nimi": "Viljandimaa",
               "arv": 2
             }
           ]
         },
         {
           "nimi": "Logistika / transport",
-          "arv": 191,
+          "arv": 167,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 51
+              "arv": 43
             },
             {
               "nimi": "Tartu",
-              "arv": 20
+              "arv": 18
             },
             {
               "nimi": "Paide",
-              "arv": 7
+              "arv": 5
             },
             {
               "nimi": "Narva",
-              "arv": 5
+              "arv": 4
+            },
+            {
+              "nimi": "Rakvere",
+              "arv": 3
             },
             {
               "nimi": "Keila",
@@ -2952,32 +2832,28 @@
             {
               "nimi": "Kohtla-Järve",
               "arv": 3
-            },
-            {
-              "nimi": "Rakvere",
-              "arv": 3
             }
           ],
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 83
+              "arv": 68
             },
             {
               "nimi": "Tartumaa",
-              "arv": 35
-            },
-            {
-              "nimi": "Ida-Virumaa",
-              "arv": 14
+              "arv": 28
             },
             {
               "nimi": "Lääne-Virumaa",
+              "arv": 12
+            },
+            {
+              "nimi": "Ida-Virumaa",
               "arv": 11
             },
             {
               "nimi": "Järvamaa",
-              "arv": 10
+              "arv": 8
             },
             {
               "nimi": "Saaremaa",
@@ -2990,10 +2866,6 @@
             {
               "nimi": "Raplamaa",
               "arv": 5
-            },
-            {
-              "nimi": "Jõgevamaa",
-              "arv": 4
             },
             {
               "nimi": "Viljandimaa",
@@ -3008,29 +2880,141 @@
               "arv": 3
             },
             {
+              "nimi": "Jõgevamaa",
+              "arv": 3
+            },
+            {
               "nimi": "Võrumaa",
               "arv": 1
             }
           ]
         },
         {
-          "nimi": "Ehitus / kinnisvara",
-          "arv": 152,
+          "nimi": "Tervishoid ja sotsiaaltöö",
+          "arv": 163,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 45
+              "arv": 40
+            },
+            {
+              "nimi": "Kuressaare",
+              "arv": 8
+            },
+            {
+              "nimi": "Pärnu",
+              "arv": 7
+            },
+            {
+              "nimi": "Valga",
+              "arv": 7
             },
             {
               "nimi": "Tartu",
-              "arv": 5
+              "arv": 6
+            },
+            {
+              "nimi": "Tapa",
+              "arv": 3
             },
             {
               "nimi": "Kohtla-Järve",
               "arv": 3
             },
             {
+              "nimi": "Haapsalu",
+              "arv": 3
+            },
+            {
+              "nimi": "Rakvere",
+              "arv": 2
+            },
+            {
+              "nimi": "Paide",
+              "arv": 2
+            }
+          ],
+          "maakonnad": [
+            {
+              "nimi": "Harjumaa",
+              "arv": 57
+            },
+            {
+              "nimi": "Tartumaa",
+              "arv": 15
+            },
+            {
+              "nimi": "Lääne-Virumaa",
+              "arv": 12
+            },
+            {
+              "nimi": "Saaremaa",
+              "arv": 11
+            },
+            {
+              "nimi": "Jõgevamaa",
+              "arv": 11
+            },
+            {
+              "nimi": "Raplamaa",
+              "arv": 10
+            },
+            {
+              "nimi": "Järvamaa",
+              "arv": 10
+            },
+            {
+              "nimi": "Pärnumaa",
+              "arv": 9
+            },
+            {
+              "nimi": "Valgamaa",
+              "arv": 9
+            },
+            {
+              "nimi": "Põlvamaa",
+              "arv": 5
+            },
+            {
+              "nimi": "Ida-Virumaa",
+              "arv": 5
+            },
+            {
+              "nimi": "Läänemaa",
+              "arv": 3
+            },
+            {
+              "nimi": "Viljandimaa",
+              "arv": 2
+            },
+            {
+              "nimi": "Võrumaa",
+              "arv": 2
+            },
+            {
+              "nimi": "Hiiumaa",
+              "arv": 1
+            }
+          ]
+        },
+        {
+          "nimi": "Ehitus / kinnisvara",
+          "arv": 134,
+          "linnad": [
+            {
+              "nimi": "Tallinn",
+              "arv": 38
+            },
+            {
               "nimi": "Narva",
+              "arv": 4
+            },
+            {
+              "nimi": "Tartu",
+              "arv": 4
+            },
+            {
+              "nimi": "Kohtla-Järve",
               "arv": 3
             },
             {
@@ -3043,41 +3027,41 @@
             },
             {
               "nimi": "Keila",
-              "arv": 2
+              "arv": 1
+            },
+            {
+              "nimi": "Tapa",
+              "arv": 1
+            },
+            {
+              "nimi": "Viimsi",
+              "arv": 1
             },
             {
               "nimi": "Jõhvi",
-              "arv": 2
-            },
-            {
-              "nimi": "Haapsalu",
-              "arv": 2
-            },
-            {
-              "nimi": "Pärnu",
               "arv": 1
             }
           ],
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 79
+              "arv": 71
             },
             {
               "nimi": "Ida-Virumaa",
-              "arv": 17
+              "arv": 15
             },
             {
               "nimi": "Tartumaa",
-              "arv": 12
+              "arv": 11
             },
             {
               "nimi": "Lääne-Virumaa",
-              "arv": 7
+              "arv": 6
             },
             {
               "nimi": "Järvamaa",
-              "arv": 5
+              "arv": 4
             },
             {
               "nimi": "Saaremaa",
@@ -3089,22 +3073,18 @@
             },
             {
               "nimi": "Jõgevamaa",
-              "arv": 2
+              "arv": 1
             },
             {
               "nimi": "Raplamaa",
-              "arv": 2
-            },
-            {
-              "nimi": "Läänemaa",
-              "arv": 2
-            },
-            {
-              "nimi": "Pärnumaa",
               "arv": 1
             },
             {
               "nimi": "Põlvamaa",
+              "arv": 1
+            },
+            {
+              "nimi": "Läänemaa",
               "arv": 1
             },
             {
@@ -3115,27 +3095,27 @@
         },
         {
           "nimi": "Haridus / teadus",
-          "arv": 130,
+          "arv": 106,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 49
+              "arv": 44
             },
             {
               "nimi": "Tartu",
-              "arv": 7
-            },
-            {
-              "nimi": "Valga",
               "arv": 6
             },
             {
-              "nimi": "Narva",
+              "nimi": "Valga",
               "arv": 5
             },
             {
               "nimi": "Kohtla-Järve",
               "arv": 3
+            },
+            {
+              "nimi": "Narva",
+              "arv": 2
             },
             {
               "nimi": "Pärnu",
@@ -3161,46 +3141,34 @@
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 65
+              "arv": 56
             },
             {
               "nimi": "Ida-Virumaa",
-              "arv": 13
+              "arv": 10
             },
             {
               "nimi": "Tartumaa",
-              "arv": 11
-            },
-            {
-              "nimi": "Valgamaa",
               "arv": 9
             },
             {
-              "nimi": "Viljandimaa",
-              "arv": 6
+              "nimi": "Valgamaa",
+              "arv": 7
             },
             {
               "nimi": "Võrumaa",
               "arv": 5
             },
             {
-              "nimi": "Pärnumaa",
-              "arv": 4
-            },
-            {
               "nimi": "Raplamaa",
               "arv": 4
             },
             {
-              "nimi": "Läänemaa",
-              "arv": 3
+              "nimi": "Pärnumaa",
+              "arv": 4
             },
             {
               "nimi": "Järvamaa",
-              "arv": 3
-            },
-            {
-              "nimi": "Lääne-Virumaa",
               "arv": 2
             },
             {
@@ -3208,7 +3176,19 @@
               "arv": 2
             },
             {
+              "nimi": "Viljandimaa",
+              "arv": 2
+            },
+            {
+              "nimi": "Lääne-Virumaa",
+              "arv": 1
+            },
+            {
               "nimi": "Põlvamaa",
+              "arv": 1
+            },
+            {
+              "nimi": "Läänemaa",
               "arv": 1
             },
             {
@@ -3219,18 +3199,18 @@
         },
         {
           "nimi": "Turism / hotellindus / toitlustus",
-          "arv": 102,
+          "arv": 91,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 34
+              "arv": 27
             },
             {
               "nimi": "Tartu",
-              "arv": 16
+              "arv": 14
             },
             {
-              "nimi": "Pärnu",
+              "nimi": "Rakvere",
               "arv": 4
             },
             {
@@ -3238,7 +3218,7 @@
               "arv": 4
             },
             {
-              "nimi": "Rakvere",
+              "nimi": "Pärnu",
               "arv": 3
             },
             {
@@ -3265,11 +3245,11 @@
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 46
+              "arv": 39
             },
             {
               "nimi": "Tartumaa",
-              "arv": 19
+              "arv": 16
             },
             {
               "nimi": "Lääne-Virumaa",
@@ -3277,11 +3257,7 @@
             },
             {
               "nimi": "Ida-Virumaa",
-              "arv": 6
-            },
-            {
-              "nimi": "Pärnumaa",
-              "arv": 4
+              "arv": 5
             },
             {
               "nimi": "Viljandimaa",
@@ -3292,11 +3268,11 @@
               "arv": 3
             },
             {
-              "nimi": "Järvamaa",
+              "nimi": "Pärnumaa",
               "arv": 3
             },
             {
-              "nimi": "Saaremaa",
+              "nimi": "Järvamaa",
               "arv": 3
             },
             {
@@ -3304,18 +3280,18 @@
               "arv": 2
             },
             {
-              "nimi": "Jõgevamaa",
-              "arv": 1
+              "nimi": "Saaremaa",
+              "arv": 2
             },
             {
-              "nimi": "Läänemaa",
+              "nimi": "Jõgevamaa",
               "arv": 1
             }
           ]
         },
         {
           "nimi": "Tehnika",
-          "arv": 51,
+          "arv": 50,
           "linnad": [
             {
               "nimi": "Tallinn",
@@ -3327,10 +3303,6 @@
             },
             {
               "nimi": "Viljandi",
-              "arv": 2
-            },
-            {
-              "nimi": "Tartu",
               "arv": 2
             },
             {
@@ -3347,6 +3319,10 @@
             },
             {
               "nimi": "Kohtla-Järve",
+              "arv": 1
+            },
+            {
+              "nimi": "Tartu",
               "arv": 1
             },
             {
@@ -3361,11 +3337,7 @@
             },
             {
               "nimi": "Ida-Virumaa",
-              "arv": 8
-            },
-            {
-              "nimi": "Tartumaa",
-              "arv": 4
+              "arv": 7
             },
             {
               "nimi": "Lääne-Virumaa",
@@ -3404,6 +3376,10 @@
               "arv": 1
             },
             {
+              "nimi": "Tartumaa",
+              "arv": 1
+            },
+            {
               "nimi": "Järvamaa",
               "arv": 1
             },
@@ -3414,72 +3390,12 @@
           ]
         },
         {
-          "nimi": "Põllumajandus / keskkonnakaitse",
-          "arv": 49,
-          "linnad": [
-            {
-              "nimi": "Tallinn",
-              "arv": 2
-            },
-            {
-              "nimi": "Kohtla-Järve",
-              "arv": 1
-            }
-          ],
-          "maakonnad": [
-            {
-              "nimi": "Pärnumaa",
-              "arv": 7
-            },
-            {
-              "nimi": "Põlvamaa",
-              "arv": 6
-            },
-            {
-              "nimi": "Lääne-Virumaa",
-              "arv": 6
-            },
-            {
-              "nimi": "Valgamaa",
-              "arv": 4
-            },
-            {
-              "nimi": "Ida-Virumaa",
-              "arv": 4
-            },
-            {
-              "nimi": "Harjumaa",
-              "arv": 4
-            },
-            {
-              "nimi": "Tartumaa",
-              "arv": 4
-            },
-            {
-              "nimi": "Viljandimaa",
-              "arv": 4
-            },
-            {
-              "nimi": "Saaremaa",
-              "arv": 3
-            },
-            {
-              "nimi": "Järvamaa",
-              "arv": 3
-            },
-            {
-              "nimi": "Võrumaa",
-              "arv": 2
-            }
-          ]
-        },
-        {
           "nimi": "Korrakaitse / päästeteenistus / julgeolek",
-          "arv": 47,
+          "arv": 42,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 17
+              "arv": 16
             },
             {
               "nimi": "Jõhvi",
@@ -3494,10 +3410,6 @@
               "arv": 2
             },
             {
-              "nimi": "Keila",
-              "arv": 1
-            },
-            {
               "nimi": "Tartu",
               "arv": 1
             }
@@ -3505,11 +3417,11 @@
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 31
+              "arv": 29
             },
             {
               "nimi": "Pärnumaa",
-              "arv": 4
+              "arv": 3
             },
             {
               "nimi": "Ida-Virumaa",
@@ -3526,28 +3438,76 @@
             {
               "nimi": "Tartumaa",
               "arv": 1
+            }
+          ]
+        },
+        {
+          "nimi": "Põllumajandus / keskkonnakaitse",
+          "arv": 41,
+          "linnad": [
+            {
+              "nimi": "Tallinn",
+              "arv": 2
+            },
+            {
+              "nimi": "Kohtla-Järve",
+              "arv": 1
+            }
+          ],
+          "maakonnad": [
+            {
+              "nimi": "Lääne-Virumaa",
+              "arv": 6
+            },
+            {
+              "nimi": "Pärnumaa",
+              "arv": 6
+            },
+            {
+              "nimi": "Ida-Virumaa",
+              "arv": 5
+            },
+            {
+              "nimi": "Valgamaa",
+              "arv": 3
+            },
+            {
+              "nimi": "Põlvamaa",
+              "arv": 3
+            },
+            {
+              "nimi": "Saaremaa",
+              "arv": 3
+            },
+            {
+              "nimi": "Harjumaa",
+              "arv": 3
             },
             {
               "nimi": "Järvamaa",
-              "arv": 1
+              "arv": 3
+            },
+            {
+              "nimi": "Võrumaa",
+              "arv": 2
+            },
+            {
+              "nimi": "Tartumaa",
+              "arv": 2
             },
             {
               "nimi": "Viljandimaa",
-              "arv": 1
+              "arv": 2
             }
           ]
         },
         {
           "nimi": "Turundus / reklaam",
-          "arv": 38,
+          "arv": 35,
           "linnad": [
             {
               "nimi": "Tallinn",
               "arv": 21
-            },
-            {
-              "nimi": "Tartu",
-              "arv": 2
             },
             {
               "nimi": "Jõhvi",
@@ -3555,6 +3515,10 @@
             },
             {
               "nimi": "Narva",
+              "arv": 1
+            },
+            {
+              "nimi": "Tartu",
               "arv": 1
             },
             {
@@ -3569,15 +3533,15 @@
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 24
-            },
-            {
-              "nimi": "Tartumaa",
-              "arv": 4
+              "arv": 23
             },
             {
               "nimi": "Ida-Virumaa",
-              "arv": 4
+              "arv": 3
+            },
+            {
+              "nimi": "Tartumaa",
+              "arv": 2
             },
             {
               "nimi": "Lääne-Virumaa",
@@ -3602,45 +3566,65 @@
           ]
         },
         {
-          "nimi": "Energeetika / elekter",
-          "arv": 29,
+          "nimi": "Juhtimine",
+          "arv": 22,
           "linnad": [
             {
               "nimi": "Tallinn",
-              "arv": 9
+              "arv": 6
             },
             {
-              "nimi": "Tartu",
-              "arv": 3
+              "nimi": "Pärnu",
+              "arv": 2
+            },
+            {
+              "nimi": "Viljandi",
+              "arv": 2
+            },
+            {
+              "nimi": "Jõhvi",
+              "arv": 1
+            },
+            {
+              "nimi": "Haapsalu",
+              "arv": 1
             },
             {
               "nimi": "Kohtla-Järve",
-              "arv": 2
+              "arv": 1
             }
           ],
           "maakonnad": [
             {
               "nimi": "Harjumaa",
-              "arv": 16
+              "arv": 6
+            },
+            {
+              "nimi": "Viljandimaa",
+              "arv": 4
+            },
+            {
+              "nimi": "Pärnumaa",
+              "arv": 3
             },
             {
               "nimi": "Ida-Virumaa",
-              "arv": 5
-            },
-            {
-              "nimi": "Tartumaa",
-              "arv": 4
+              "arv": 3
             },
             {
               "nimi": "Raplamaa",
               "arv": 1
             },
             {
-              "nimi": "Viljandimaa",
+              "nimi": "Läänemaa",
               "arv": 1
             },
             {
-              "nimi": "Valgamaa",
+              "nimi": "Põlvamaa",
+              "arv": 1
+            },
+            {
+              "nimi": "Hiiumaa",
               "arv": 1
             },
             {
@@ -3650,9 +3634,9 @@
           ]
         }
       ],
-      "valdkonniti_kuupaev": "2026-12-31",
+      "valdkonniti_kuupaev": "2027-01-01",
       "top_tooandjad_pohjus": "CV.ee näitab Töötukassa vahendatud kuulutusi tööandja nimeta; Töötukassa enda otsingulehti robots.txt keelab.",
-      "jaotuse_kuulutusi": 1716,
+      "jaotuse_kuulutusi": 1456,
       "jaotuse_allikas": "https://www.cv.ee/et/search (tööandja „Töötukassa vahendatud pakkumised“)",
       "ametivaldkond_url": "https://www.cv.ee/et/categories",
       "asukoht_url": "https://www.cv.ee/et/locations"
@@ -4483,6 +4467,21 @@
       "kuupaev": "2026-12-31",
       "portaal": "Töötukassa",
       "kuulutusi_kokku": 1194
+    },
+    {
+      "kuupaev": "2027-01-01",
+      "portaal": "CV.ee",
+      "kuulutusi_kokku": 2473
+    },
+    {
+      "kuupaev": "2027-01-01",
+      "portaal": "CV Keskus",
+      "kuulutusi_kokku": 3640
+    },
+    {
+      "kuupaev": "2027-01-01",
+      "portaal": "Töötukassa",
+      "kuulutusi_kokku": 1023
     }
   ]
 }
