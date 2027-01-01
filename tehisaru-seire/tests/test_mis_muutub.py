@@ -12,6 +12,7 @@ sys.path[:0] = [str(JUUR / "sait"), str(JUUR / "sait2")]
 import andmekiht  # noqa: E402
 import ehita2  # noqa: E402
 import lehed2 as L  # noqa: E402
+import liikuda  # noqa: E402
 import pealeht as P  # noqa: E402
 
 TANA = datetime.date(2026, 12, 24)
@@ -121,4 +122,4 @@ def test_vabade_kohtade_pealkirja_suund_tuleb_andmetest(sait):
         vk.vaartus = eel * kordaja
         for r in vk.lisa["alad"]:
             r["arv"] = 1
-        assert sona in L.liikuda(A, {**N, "vabad-kohad": vk}, datetime.date(2026, 12, 24))[1]
+        assert sona in liikuda.liikuda(A, {**N, "vabad-kohad": vk}, datetime.date(2026, 12, 24))[1]

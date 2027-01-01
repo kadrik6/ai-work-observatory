@@ -19,6 +19,7 @@ import andmekiht  # noqa: E402
 import ehita2  # noqa: E402
 import ettevote  # noqa: E402
 import lehed2 as L  # noqa: E402
+import liikuda  # noqa: E402
 import register  # noqa: E402
 
 TANA = datetime.date(2026, 12, 23)
@@ -84,11 +85,11 @@ def test_vabad_kohad_tegevusala_jargi_ja_kindel_lause(sait):
     # kui avaldamata alad kokku on suuremad kui suurim avaldatud ala, ei tohi öelda „kõige rohkem“ ilma piiranguta
     peidus = copy.deepcopy(n)
     peidus.vaartus = sum(r["arv"] for r in alad) + suurim["arv"] + 1
-    assert "avaldatud aladest kõige rohkem" in L.vabad_kohad(peidus)
+    assert "avaldatud aladest kõige rohkem" in liikuda.vabad_kohad(peidus)
     vale = copy.deepcopy(n)
     vale.vaartus = sum(r["arv"] for r in alad) - 1
     with pytest.raises(L.AndmeViga):
-        L.vabad_kohad(vale)
+        liikuda.vabad_kohad(vale)
 
 
 def test_kuhu_liikuda_pealkiri_kukub_kui_kasv_ei_ole_vahe_avatud_ametites(sait):
@@ -101,7 +102,7 @@ def test_kuhu_liikuda_pealkiri_kukub_kui_kasv_ei_ole_vahe_avatud_ametites(sait):
     for r in N2["kasvavad-ametid"].lisa["kasv"]:
         r["avatud"] = 90
     with pytest.raises(L.AndmeViga):
-        L.liikuda(A, N2, TANA)
+        liikuda.liikuda(A, N2, TANA)
 
 
 def test_oma_ettevotte_leht_vastab_failidele_ja_utleb_piirangu(sait):

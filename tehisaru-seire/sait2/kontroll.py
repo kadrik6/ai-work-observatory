@@ -261,11 +261,11 @@ def _on_esivanem(n, id_hulk):
 
 def faktirida(u):
     """Arhiivi rida, mida loeb vaikimisi nähtav faktiloend: Eesti koondamisteade (lehe „Kas töö kaob?“ loend ja arv)
-    ja OSKA IKT-aruanne (leht „Mida õppida?“). Need käivad kontrollijast läbi nagu valitud uudised."""
-    import lehed2
+    ja OSKA IKT-aruanne (leht „Kuhu liikuda?“). Need käivad kontrollijast läbi nagu valitud uudised."""
+    import liikuda
     return u.get("tase") == "arhiiv" and (
         (u.get("piirkond") == "EE" and u.get("teema") == "koondamine" and bool(u.get("ettevote")))
-        or u.get("url") == lehed2.OSKA_IKT_URL)
+        or u.get("url") == liikuda.OSKA_IKT_URL)
 
 
 def inventuur(A, N, valjund, tana=None):

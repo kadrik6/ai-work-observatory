@@ -11,6 +11,7 @@ SEIRE = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(SEIRE / "sait"), str(SEIRE / "sait2")]
 import andmekiht  # noqa: E402
 import lehed2  # noqa: E402
+import liikuda  # noqa: E402
 import osad  # noqa: E402
 import register  # noqa: E402
 import uudisteleht  # noqa: E402
@@ -21,7 +22,7 @@ def lehed():
     A = andmekiht.lae()
     tana = datetime.date.today()
     N = register.koosta(A, tana)
-    return {"kasutus": lehed2.kasutus(A, N, tana)[0], "too": lehed2.too(A, N, tana)[0], "liikuda": lehed2.liikuda(A, N, tana)[0],
+    return {"kasutus": lehed2.kasutus(A, N, tana)[0], "too": lehed2.too(A, N, tana)[0], "liikuda": liikuda.liikuda(A, N, tana)[0],
             "uudised": uudisteleht.uudised_leht(A, N, tana)[0]}
 
 
