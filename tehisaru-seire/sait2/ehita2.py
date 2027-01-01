@@ -33,6 +33,7 @@ import osad  # noqa: E402
 import pealeht  # noqa: E402
 import register  # noqa: E402
 import ettevote  # noqa: E402
+import liikuda  # noqa: E402
 import suund  # noqa: E402
 import toolaud as T  # noqa: E402
 import uudisteleht  # noqa: E402
@@ -42,7 +43,7 @@ from mall import renderda  # noqa: E402
 
 VALJUND = SIIN.parent / "valjund" / "sait2"
 NIMI = re.compile(r"Kadri(?!oru)|Kungla")
-LEHED = {"suund": suund.suund, "ettevote": ettevote.ettevote}  # oma failis lehed; ülejäänud on veel failis lehed2.py
+LEHED = {"suund": suund.suund, "liikuda": liikuda.liikuda, "ettevote": ettevote.ettevote}  # oma failis lehed; ülejäänud on veel failis lehed2.py
 
 
 # Teemalüliti ikoonid: samad mis praegusel saidil (sait/kest.py). Hele = päike, tume = kuu.

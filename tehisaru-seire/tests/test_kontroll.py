@@ -17,6 +17,7 @@ import andmekiht  # noqa: E402
 import ehita2  # noqa: E402
 import kontroll  # noqa: E402
 import lehed2  # noqa: E402
+import liikuda  # noqa: E402
 
 UUDIS = {"kuupaev": "2026-12-01", "pealkiri": "Näidisamet avaldas arvu", "url": "https://naide.example/uudis",
          "allikas": "Näidisleht", "liik": "uudis", "piirkond": "EE", "arv_tekst": "120 töötajat",
@@ -206,9 +207,8 @@ def test_algallikas_sama_lingiga_ei_muuda_rasi():
 
 
 def test_faktirida_on_arhiivi_koondamisteade_voi_oska_rida():
-    import lehed2
     teade = dict(UUDIS, tase="arhiiv", teema="koondamine", ettevote="Näidis AS")
     assert kontroll.faktirida(teade)
     assert not kontroll.faktirida(dict(teade, piirkond="US"))
     assert not kontroll.faktirida(dict(teade, ettevote=""))
-    assert kontroll.faktirida(dict(UUDIS, tase="arhiiv", url=lehed2.OSKA_IKT_URL))
+    assert kontroll.faktirida(dict(UUDIS, tase="arhiiv", url=liikuda.OSKA_IKT_URL))

@@ -21,7 +21,7 @@ import kaart  # noqa: E402
 import kasvavad  # noqa: E402
 import lae_ikt_ope  # noqa: E402
 import ametikaart  # noqa: E402
-import lehed2  # noqa: E402
+import liikuda as liikuda_leht  # noqa: E402
 import register  # noqa: E402
 
 TANA = datetime.date(2026, 12, 21)
@@ -282,7 +282,7 @@ def test_it_ploki_pealkiri_ei_vaida_rekordit_kui_uusim_aasta_ei_ole_suurim(A, eh
     """Kaks seisu: praegu on uusim aasta rea suurim; kui järgmine aasta on väiksem, jääb rekordi lause pealkirjast ära."""
     _, N, _ = ehitatud
     O = kasvavad.oskused(A)
-    praegu = lehed2.it_liikuda(A, N, O)
+    praegu = liikuda_leht.it_liikuda(A, N, O)
     lp = N["ikt-lopetajad"]
     lop = lp.lisa["ope"]["lopetajad"]
     y = max(lop)
@@ -291,21 +291,21 @@ def test_it_ploki_pealkiri_ei_vaida_rekordit_kui_uusim_aasta_ei_ole_suurim(A, eh
     N2 = dict(N)
     N2["ikt-lopetajad"] = copy.deepcopy(lp)
     N2["ikt-lopetajad"].lisa["ope"]["lopetajad"][y - 1] = lop[y] + 50
-    teine = lehed2.it_liikuda(A, N2, O)
+    teine = liikuda_leht.it_liikuda(A, N2, O)
     assert "aasta suurim" not in teine
     # kui õppetasemete rida puudub, jääb lause ära ja ehitus ei kuku
     N2["ikt-lopetajad"].lisa["ope"]["tasemed"] = None
-    assert "bakalaureuseõppest" not in lehed2.it_liikuda(A, N2, O)
+    assert "bakalaureuseõppest" not in liikuda_leht.it_liikuda(A, N2, O)
 
 
 def test_oska_arvud_on_lehel_ainult_siis_kui_uudiste_kirjes_on_samad_arvud(A):
-    u = next(x for x in A["uudised"] if x.get("url") == lehed2.OSKA_IKT_URL)
+    u = next(x for x in A["uudised"] if x.get("url") == liikuda_leht.OSKA_IKT_URL)
     assert u.get("kontrollitud") is True
-    taies = lehed2.oska_ikt(A["uudised"])
+    taies = liikuda_leht.oska_ikt(A["uudised"])
     assert "23,5%" in taies and "ligi 48%" in taies and "7,7%" in taies and "seire ei ole neid algandmetest kontrollinud" in taies
     for muudetud in ([], [dict(u, arv_tekst="alla 25-aastaste hõive IKT-ametites −21,0%")], [dict(u, kontrollitud=False)]):
-        rida = lehed2.oska_ikt(muudetud)
-        assert "%" not in rida and lehed2.OSKA_IKT_URL in rida and rida.startswith("<li>")
+        rida = liikuda_leht.oska_ikt(muudetud)
+        assert "%" not in rida and liikuda_leht.OSKA_IKT_URL in rida and rida.startswith("<li>")
 
 
 # ---------------------------------------------------------------- A4 laadija (sait/lae_ikt_ope.py)
