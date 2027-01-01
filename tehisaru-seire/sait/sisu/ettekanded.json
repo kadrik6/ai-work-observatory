@@ -879,6 +879,31 @@
 ],
 "kontroll": "Kokkuvõte transkripti põhjal (lexfridman.com/boris-cherny-katelyn-lesse-transcript), loetud peatükid „Claude writes 100% of Claude Code“, „Hiring engineers and advice for young people“ ja „AI effect on jobs and meaning“; kuupäev episoodi lehe järgi. Kontrollitud 22.12.2026.",
 "seire_kinnitatud": "2026-12-22"
+},
+{
+"id": "uttv-44619",
+"esineja": "Liisa-Ly Pakosta, Heiki Kalberg, Siim Kuusik, Tiit Oidjärv ja Pille Metspalu",
+"amet": "Justiits- ja Digiministeerium; AB Artes Terrae OÜ; Tallinna Linnaplaneerimise Amet; Majandus- ja Kommunikatsiooniministeerium; Eesti Planeerijate Ühing",
+"pealkiri": "Sessioon 26: Kuidas suurtel keelemudelitel põhinev tehisintellekt muudab planeerimiskultuuri?",
+"allikas": "uttv",
+"uritus": "Tartu Planeerimiskonverents 2026",
+"uritus_url": "https://uttv.ee/pls/uttv/naita?id=44619",
+"kuupaev": "2026-11-20",
+"video": "https://uttv.ee/pls/uttv/naita?id=44619",
+"keel": "eesti",
+"teemad": [
+"too",
+"riik"
+],
+"ruhm": "too",
+"kokkuvote": "Sessioon arutab, millistes planeeringumenetluse etappides tehisaru aitab: kirjelduse järgi sobib see eelkõige andmemahukateks ja korduvateks töödeks nagu andmete kogumine, alternatiivide võrdlemine ja mõjude hindamine. Kaalutlusõigust nõudvates etappides eeldab tehisaru kasutamine selget õigusraamistikku, läbipaistvust ja inimkontrolli; näidetena tutvustatakse riigi planeeringute andmemudelit ja Narva üldplaneeringut.",
+"mottes": [
+"Tehisaru sobib planeerimises kirjelduse järgi eelkõige andmemahukate ja korduvate ülesannete toetamiseks.",
+"Otsustusvastutus jääb inimesele; kaalutlusõigusega etappides on vaja selget õigusraamistikku ja läbipaistvust.",
+"Kirjeldus tugineb väliskirjandusele ja praktikute kogemusele, mitte mõõtmisele."
+],
+"kontroll": "Subtiitrid puuduvad (UTTV). Kokkuvõte ainult ametliku UTTV lehe sessiooni kirjelduse ja esinejate loetelu põhjal, kuupäev lehelt; ettekannete sisu ei ole kontrollitud. 1.01.2027.",
+"seire_kinnitatud": "2027-01-01"
 }
 ]
 }
