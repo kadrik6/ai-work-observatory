@@ -1,6 +1,16 @@
 {
  "kandidaadid": [
   {
+   "id": "lex-fridman-bruce-schneier",
+   "allikas": "lex-fridman",
+   "pealkiri": "#508 – AI Breaking Cryptography, Encryption, Security, Hacking, Spying & Privacy",
+   "avaldatud": "2026-12-31",
+   "url": "https://lexfridman.com/bruce-schneier/",
+   "tekst_url": "https://lexfridman.com/bruce-schneier-transcript",
+   "leitud": "2027-01-01",
+   "olek": "uus"
+  },
+  {
    "id": "_z_dLqZ3dyE",
    "allikas": "oecd",
    "pealkiri": "La population se sent-elle entendue par les pouvoirs publics ?",
@@ -3902,16 +3912,6 @@
    "olek": "vana"
   },
   {
-   "id": "lex-fridman-chris-duffin",
-   "allikas": "lex-fridman",
-   "pealkiri": "#207 – Chris Duffin: The Mad Scientist of Strength",
-   "avaldatud": "2021-08-03",
-   "url": "https://lexfridman.com/chris-duffin/",
-   "tekst_url": "https://lexfridman.com/chris-duffin/",
-   "leitud": "2026-12-09",
-   "olek": "vana"
-  },
-  {
    "id": "NbuW68IMdVI",
    "allikas": "ilo",
    "pealkiri": "Supporting entrepreneurs with digital skills in Nakivale Refugee Settlement, Uganda.",
@@ -4935,7 +4935,7 @@
   "uttv": 44622,
   "tds": "UC9ptGynkOPe3vFRW6otoI3g"
  },
- "uuendatud": "2026-12-31",
+ "uuendatud": "2027-01-01",
  "vead": [],
  "nahtud_vanad": [
   "-1xJ1vQXH6M",
