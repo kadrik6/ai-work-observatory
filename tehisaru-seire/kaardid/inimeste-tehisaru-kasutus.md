@@ -2,7 +2,7 @@
 
 > Kui suur osa Eesti inimestest kasutab generatiivse tehisaru tööriistu võrreldes teiste riikidega?
 
-**Staatus:** ajakohane · **Allikas uuendas:** 2026-12-17 · **Kontrollitud:** 2026-12-31 · **Järgmine oodatav uuendus:** 2027-12-17
+**Staatus:** ajakohane · **Allikas uuendas:** 2026-12-17 · **Kontrollitud:** 2027-01-01 · **Järgmine oodatav uuendus:** 2027-12-17
 
 ## Number
 
