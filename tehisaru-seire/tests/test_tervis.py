@@ -16,17 +16,19 @@ A, B = "a" * 40, "b" * 40
 
 
 class GH:
-    def __init__(self, sha=A, aeg="2026-12-24T06:00:00Z", vordlus="identical", statistika="2026-12-24T06:00:00Z"):
-        self.sha, self.aeg, self.vordlus, self.statistika = sha, tervis.aeg_utc(aeg), vordlus, statistika
+    def __init__(self, sha=A, aeg="2026-12-24T06:00:00Z", vordlus="identical", uudised="2026-12-24T06:00:00Z", **tood):
+        self.sha, self.aeg, self.vordlus = sha, tervis.aeg_utc(aeg), vordlus
+        self.uudised, self.tood = tervis.aeg_utc(uudised), tood
 
-    def viimane_saidi_commit(self):
-        return self.sha, self.aeg
+    def viimane_commit(self, *teed):
+        return (A, self.uudised) if teed == (tervis.UUDISTE_SEIS,) else (self.sha, self.aeg)
 
     def vordle(self, alus, siht):
         return self.vordlus
 
     def viimane_onnestunud(self, too):
-        return tervis.aeg_utc(self.statistika) if self.statistika else None
+        aeg = self.tood.get(too.removesuffix(".yml").replace("-", "_"), "2026-12-24T06:00:00Z")
+        return tervis.aeg_utc(aeg) if aeg else None
 
 
 def laadija(muuda=None):
@@ -68,10 +70,25 @@ def test_versioon_puudub():
     assert len(v) == 1 and "versioon.json" in v[0]
 
 
-def test_statistikatoo_pole_kaks_paeva_onnestunud():
-    v = tervis.kontrolli("https://x", laadija(), GH(statistika="2026-12-22T06:00:00Z"), NYYD)
-    assert len(v) == 1 and "sait-andmed" in v[0]
-    assert "kunagi" in tervis.kontrolli("https://x", laadija(), GH(statistika=None), NYYD)[0]
+def test_igapaevane_too_pole_kaks_paeva_onnestunud():
+    for too in ("sait_andmed", "hanked"):
+        v = tervis.kontrolli("https://x", laadija(), GH(**{too: "2026-12-22T06:00:00Z"}), NYYD)
+        assert len(v) == 1 and too.replace("_", "-") in v[0] and "viimati 22.12 06:00" in v[0]
+        v = tervis.kontrolli("https://x", laadija(), GH(**{too: None}), NYYD)
+        assert len(v) == 1 and "mitte kunagi" in v[0]
+
+
+def test_valvatavad_tood_ja_uudiste_seis_on_repos_olemas():
+    for too in tervis.TOOD:
+        assert (JUUR.parent / ".github" / "workflows" / f"{too}.yml").exists(), too
+    assert (JUUR.parent / tervis.UUDISTE_SEIS).exists()
+
+
+def test_uudiste_saatmine_seisab():
+    # üks vahele jäänud kord ei ole veel viga, terve päev on
+    assert tervis.kontrolli("https://x", laadija(), GH(uudised="2026-12-23T11:00:00Z"), NYYD) == []
+    v = tervis.kontrolli("https://x", laadija(), GH(uudised="2026-12-23T05:30:00Z"), NYYD)
+    assert len(v) == 1 and "uudiste seis" in v[0] and "viimati 23.12 05:30" in v[0]
 
 
 def test_kontrolli_paring_ei_kanna_isikuandmeid():
