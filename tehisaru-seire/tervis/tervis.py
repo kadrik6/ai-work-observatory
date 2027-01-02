@@ -5,7 +5,9 @@ Valve (`.github/workflows/valve.yml`) märkab ainult töövoogu, mis kukub. See 
 2. turvapäis on avaldatud saidil päriselt olemas;
 3. Vercel on avaldanud viimase saidimuudatuse (versioon.json vs main), muidu on Verceli ehitus kukkunud;
 4. uudised ei ole vanemad kui UUDISED_PAEVI päeva;
-5. igapäevane statistikatöö on viimase STATISTIKA_TUNDI tunni jooksul õnnestunud (kukkunud või käivitamata töö).
+5. iga päev tehtavad tööd (TOOD) on viimasel ajal õnnestunud: kukkunud või käivitamata töö. Hangete tööl oma ajakava ei ole ja
+   30.11–24.12.2026 ei märganud keegi, et seda ei käivitatud (lisatud 2.01.2027);
+6. uudiste kogumise seis (UUDISTE_SEIS) on jõudnud main'i: uudiste saatmine jääb seisma, kui test kukub.
 
 Kui midagi on valesti, lõpeb skript koodiga 1. Siis avab valve GitHubis teate ja sulgeb selle, kui kontroll jälle läbib.
 Ainult standardteek. Käivitus: python3 tervis/tervis.py [--aadress URL]
@@ -22,7 +24,10 @@ import urllib.request
 AADRESS = "https://ai-work-observatory.vercel.app"
 LEHED = ["/", "/uudised", "/numbrid", "/fondid/fondid.css"]
 UUDISED_PAEVI = 5
-STATISTIKA_TUNDI = 48
+TOOD = {"sait-andmed": "igapäevane statistikatöö", "hanked": "riigihangete laadimine"}  # töövoog: nimi teates
+TOO_TUNDI = 48
+UUDISTE_SEIS = "tehisaru-seire/sait/sisu/uudiste-olek.json"  # muutub iga uudiste saatmisega, tavaliselt kaks korda päevas
+UUDISTE_TUNDI = 30
 AVALDAMISE_OOTEAEG_TUNDI = 3  # Vercel ehitab mõne minutiga; nii kaua ootame enne, kui ütleme, et ehitus jäi tegemata
 SAIDI_TEED = ["tehisaru-seire", "vercel.json"]  # nende muutus käivitab saidi ehituse (vercel-ehita.yml)
 KLIENT = "ai-work-observatory-tervisekontroll"
@@ -53,10 +58,10 @@ class GitHub:
             raise RuntimeError(f"GitHubi päring {tee} andis vastuse {olek}")
         return json.loads(sisu)
 
-    def viimane_saidi_commit(self):
-        """(sha, aeg) uusima main'i commit'i kohta, mis muutis saiti."""
+    def viimane_commit(self, *teed):
+        """(sha, aeg) uusima main'i commit'i kohta, mis muutis mõnda neist teedest."""
         koik = []
-        for tee in SAIDI_TEED:
+        for tee in teed:
             c = self._get(f"commits?sha=main&path={tee}&per_page=1")
             if c:
                 koik.append((c[0]["commit"]["committer"]["date"], c[0]["sha"]))
@@ -106,7 +111,7 @@ def kontrolli_avaldamist(versioon, gh, nyyd):
         avaldatud = json.loads(versioon)["commit"]
     except (ValueError, KeyError, TypeError):
         return ["versioon.json puudub või on vigane: ei saa kontrollida, milline versioon on avaldatud"]
-    sha, aeg = gh.viimane_saidi_commit()
+    sha, aeg = gh.viimane_commit(*SAIDI_TEED)
     if sha == avaldatud or nyyd - aeg < dt.timedelta(hours=AVALDAMISE_OOTEAEG_TUNDI):
         return []
     if gh.vordle(avaldatud, sha) in ("ahead", "diverged"):
@@ -115,10 +120,21 @@ def kontrolli_avaldamist(versioon, gh, nyyd):
     return []
 
 
-def kontrolli_statistikat(viimane, nyyd):
-    if viimane is None or nyyd - viimane > dt.timedelta(hours=STATISTIKA_TUNDI):
-        millal = "kunagi" if viimane is None else f"{viimane:%d.%m %H:%M} UTC"
-        return [f"igapäevane statistikatöö sait-andmed pole {STATISTIKA_TUNDI} tunni jooksul õnnestunud (viimati {millal})"]
+def kontrolli_toid(gh, nyyd):
+    vead = []
+    for too, nimi in TOOD.items():
+        viimane = gh.viimane_onnestunud(f"{too}.yml")
+        if viimane is None or nyyd - viimane > dt.timedelta(hours=TOO_TUNDI):
+            millal = "mitte kunagi" if viimane is None else f"viimati {viimane:%d.%m %H:%M} UTC"
+            vead.append(f"{nimi} ({too}) pole {TOO_TUNDI} tunni jooksul õnnestunud ({millal})")
+    return vead
+
+
+def kontrolli_uudiste_saatmist(gh, nyyd):
+    _, aeg = gh.viimane_commit(UUDISTE_SEIS)
+    if nyyd - aeg > dt.timedelta(hours=UUDISTE_TUNDI):
+        return [f"uudiste seis pole {UUDISTE_TUNDI} tunni jooksul main'i jõudnud (viimati {aeg:%d.%m %H:%M} UTC): "
+                "sait/sisu_maini.sh jäi käivitamata või peatus testi taga"]
     return []
 
 
@@ -128,7 +144,8 @@ def kontrolli(aadress, laadija, gh, nyyd):
     vead += kontrolli_uudiseid(xml if olek == 200 else b"", nyyd)
     olek, _, versioon = laadija(aadress + "/versioon.json")
     vead += kontrolli_avaldamist(versioon if olek == 200 else b"", gh, nyyd)
-    vead += kontrolli_statistikat(gh.viimane_onnestunud("sait-andmed.yml"), nyyd)
+    vead += kontrolli_toid(gh, nyyd)
+    vead += kontrolli_uudiste_saatmist(gh, nyyd)
     return vead
 
 
