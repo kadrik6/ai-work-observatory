@@ -215,20 +215,31 @@ def test_ei_anna_nouannet_ega_nime(sait, leht):
     assert "Kadri" not in t and "Kungla" not in t
 
 
+def _uuringu_kordused(h):
+    """Anthropicu intervjuu-uuringu arvud, mis on lehel rohkem või vähem kui üks kord. Paljast arvu „175“ otsitakse ainult
+    nendest jaotistest, mis nimetavad Anthropicut: mujal on iga päev muutuvad kuulutuste arvud ja üks neist võib juhuslikult
+    olla sama suur (14.12.2026 „2 175“, 26.12.2026 CV.ee rühm, 2.01.2027 oskus „Klienditeenindus“)."""
+    t = tekst(h)
+    uuring = " ".join(x for x in map(tekst, re.findall(r"<section.*?</section>", h, re.S)) if "Anthropic" in x)
+    eraldi = r"(?<![\d,.])(?<!\d ){}(?![\d,.]\d| \d{{3}}\b|\d)"
+    return [(arv, kus) for arv, kus, kust in (("175", "uuringu jaotised", uuring), ("175 muutust", "kogu leht", t),
+                                             ("66 intervjuud", "kogu leht", t))
+            if len(re.findall(eraldi.format(re.escape(arv)), kust)) != 1]
+
+
 def test_umberjaotuse_arvud_ei_kordu(sait):
     """Iga number ilmub lehel üks kord: Anthropicu joonise arve ei korrata mujal lehel."""
-    t = tekst(sait[SAMAS])
-    # 14.12.2026: alamstring "175" leidis ka kuulutuste jagaja „2 175“; loe ainult eraldi seisvat arvu
-    # (mitte tuhandete osa „2 175“, mitte „1758“ ega „17,5“)
-    eraldi = r"(?<![\d,.])(?<!\d[ \u00a0\u202f]){}(?![\d,.]\d|[ \u00a0\u202f]\d{{3}}\b|\d)"
-    # 26.12.2026: CV.ee rühmas oli samal päeval juhuslikult 175 kuulutust. Kuulutuste arvud muutuvad iga päev ega ole
-    # Anthropicu arvu kordus; need võetakse enne loendamist välja kindla sõnastuse järgi.
-    kuulutused = r"\d[\d \u00a0\u202f]*loetavat kuulutust \d[\d \u00a0\u202f]*-st"
-    assert re.search(kuulutused, t), "kuulutuste rühmade sõnastus muutus: uuenda mustrit"
-    t = re.sub(kuulutused, "", t)
-    for arv in ("175", "66 intervjuud"):
-        assert len(re.findall(eraldi.format(re.escape(arv)), t)) == 1, arv
-    assert len(re.findall(eraldi.format("175"), "2 175 kuulutust; 1758; 175 muutust")) == 1
+    assert _uuringu_kordused(sait[SAMAS]) == []
+
+
+def test_umberjaotuse_kordus_leitakse_aga_kuulutuste_arv_ei_loe(sait):
+    def lisa(t):
+        return sait[SAMAS].replace("</main>", f"<section>{t}</section></main>")
+    assert "</main>" in sait[SAMAS]
+    for kuulutus in ("Klienditeenindus 10,2% (175)", "Infotehnoloogia 175 loetavat kuulutust 2\u00a0175-st"):
+        assert _uuringu_kordused(lisa(kuulutus)) == [], kuulutus
+    for kordus in ("Anthropic loendas <b>175</b> kirjeldust", "Uuringus oli 175 muutust", "Tehti 66 intervjuud"):
+        assert _uuringu_kordused(lisa(kordus)), kordus
 
 
 def test_mudelipakkujate_protsent_ei_kordu(sait):
